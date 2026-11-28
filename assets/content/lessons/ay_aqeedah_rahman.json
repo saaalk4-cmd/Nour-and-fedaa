@@ -1,0 +1,49 @@
+{
+  "id": "ay_aqeedah_rahman",
+  "title": "الرحمن الرحيم",
+  "icon": "💗",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "quran",
+  "source_note": "من سورة الفاتحة ٣ «الرحمن الرحيم»، والنص القرآني مطابق لمصحف تنزيل. أسئلة بسيطة عن اسمين من أسماء الله في الفاتحة.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "في سورة الفاتحة: «الرحمن …»",
+      "options": [
+        "الكريم",
+        "الرحيم",
+        "العظيم"
+      ],
+      "answer": 1,
+      "prompt": "📖"
+    },
+    {
+      "type": "choose",
+      "question": "في أيّ سورة نقرأ «الرحمن الرحيم» في كل صلاة؟",
+      "options": [
+        "الفاتحة",
+        "الكوثر",
+        "الفيل"
+      ],
+      "answer": 0,
+      "prompt": "🕌"
+    },
+    {
+      "type": "choose",
+      "question": "«الرحمن» و«الرحيم» من أسماء…",
+      "options": [
+        "الملائكة",
+        "الأنبياء",
+        "الله"
+      ],
+      "answer": 2,
+      "prompt": "✨"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

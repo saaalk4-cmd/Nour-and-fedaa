@@ -1,0 +1,56 @@
+{
+  "id": "ay_ar_22",
+  "title": "أل الشمسية",
+  "icon": "📖",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_atfal_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أيّ كلمة لامها لا تُنطق (شمسية)؟",
+      "options": [
+        "القَمَرُ",
+        "الشَّمْسُ",
+        "البَابُ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كلمة لامها لا تُنطق (شمسية)؟",
+      "options": [
+        "الوَلَدُ",
+        "الكِتَابُ",
+        "النُّورُ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كلمة لامها لا تُنطق (شمسية)؟",
+      "options": [
+        "الدِّيكُ",
+        "الفِيلُ",
+        "العِنَبُ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كلمة لامها لا تُنطق (شمسية)؟",
+      "options": [
+        "الحُوتُ",
+        "السَّمَكُ",
+        "المَاءُ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

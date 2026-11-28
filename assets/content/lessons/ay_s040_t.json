@@ -1,0 +1,58 @@
+{
+  "id": "ay_s040_t",
+  "title": "احتفال وحدة «يومي مع الله»",
+  "icon": "🎉",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: ay_ar_15، ay_ar_16، a_salah_takbir، a_aqeedah_ihsan.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أيّ حرف عليه تنوين فتح؟",
+      "options": [
+        "عٍ",
+        "عً",
+        "عٌ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كلمة آخرها تنوين كسر؟",
+      "options": [
+        "وَلَدٍ",
+        "وَلَدٌ",
+        "وَلَدًا"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "ثم يقول وهو قائم:",
+      "options": [
+        "ربنا لك الحمد",
+        "السلام عليكم",
+        "بسم الله"
+      ],
+      "answer": 0,
+      "prompt": "🧍"
+    },
+    {
+      "type": "choose",
+      "question": "«فإن لم تكن تراه فإنه...»",
+      "options": [
+        "ينساك",
+        "يراك",
+        "لا يعلم"
+      ],
+      "answer": 1,
+      "prompt": "👁️"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

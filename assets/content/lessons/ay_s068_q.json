@@ -1,0 +1,37 @@
+{
+  "id": "ay_s068_q",
+  "title": "سورة التكاثر",
+  "icon": "📖",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "quran",
+  "source_note": "النص من مشروع تنزيل عبر AlQuran Cloud، والتلاوة للشيخ محمد أيوب (مجمع الملك فهد) أونلاين. ترخيص التلاوة مؤكَّد بقرار صاحب المشروع (٢٧ نوفمبر ٢٠٢٦). سؤال الفهم من ألفاظ السورة نفسها.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "surah",
+      "surah": 102,
+      "repeat_each": 1
+    },
+    {
+      "type": "surah",
+      "surah": 110,
+      "repeat_each": 1
+    },
+    {
+      "type": "choose",
+      "question": "ماذا ألهاكم في أول سورة التكاثر؟",
+      "options": [
+        "اللعب",
+        "النوم",
+        "التكاثر"
+      ],
+      "answer": 2,
+      "prompt": "📖"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

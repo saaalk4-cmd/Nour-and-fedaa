@@ -1,0 +1,56 @@
+{
+  "id": "ay_ar_24",
+  "title": "أقرأ وأختار الصورة",
+  "icon": "📖",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_atfal_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "اقرأ: قَمَرٌ",
+      "options": [
+        "☀️",
+        "🌳",
+        "🌙"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "اقرأ: شَمْسٌ",
+      "options": [
+        "☀️",
+        "🌙",
+        "🐟"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "اقرأ: سَمَكَةٌ",
+      "options": [
+        "🐱",
+        "🐟",
+        "🌹"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "اقرأ: وَرْدَةٌ",
+      "options": [
+        "🌳",
+        "🐟",
+        "🌹"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

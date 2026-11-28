@@ -1,0 +1,60 @@
+{
+  "id": "ay_ar_28",
+  "title": "أقرأ الجملة",
+  "icon": "📖",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_atfal_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أيّ جملة تناسب الصورة؟",
+      "options": [
+        "الوَلَدُ نَائِمٌ",
+        "القَمَرُ جَمِيلٌ",
+        "البَابُ مَفْتُوحٌ"
+      ],
+      "answer": 1,
+      "prompt": "🌙"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ جملة تناسب الصورة؟",
+      "options": [
+        "القِطَّةُ تَأْكُلُ",
+        "السَّمَكَةُ تَسْبَحُ",
+        "الوَلَدُ يَقْرَأُ"
+      ],
+      "answer": 2,
+      "prompt": "📖"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ جملة تناسب الصورة؟",
+      "options": [
+        "السَّمَكَةُ تَسْبَحُ",
+        "العُصْفُورُ يَطِيرُ",
+        "الوَلَدُ يَقْرَأُ"
+      ],
+      "answer": 0,
+      "prompt": "🐟"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ جملة تناسب الصورة؟",
+      "options": [
+        "السَّمَكَةُ تَسْبَحُ",
+        "العُصْفُورُ يَطِيرُ",
+        "القَمَرُ جَمِيلٌ"
+      ],
+      "answer": 1,
+      "prompt": "🐦"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

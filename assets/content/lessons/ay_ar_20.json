@@ -1,0 +1,56 @@
+{
+  "id": "ay_ar_20",
+  "title": "المدود الثلاثة",
+  "icon": "📖",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_atfal_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "بأيّ حرف المدّ في «بَابٌ»؟",
+      "options": [
+        "الواو",
+        "الياء",
+        "الألف"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "بأيّ حرف المدّ في «نُورٌ»؟",
+      "options": [
+        "الواو",
+        "الألف",
+        "الياء"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "بأيّ حرف المدّ في «فِيلٌ»؟",
+      "options": [
+        "الواو",
+        "الياء",
+        "الألف"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "بأيّ حرف المدّ في «سُوقٌ»؟",
+      "options": [
+        "الياء",
+        "الألف",
+        "الواو"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

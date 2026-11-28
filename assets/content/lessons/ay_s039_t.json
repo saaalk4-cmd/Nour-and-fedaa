@@ -1,0 +1,80 @@
+{
+  "id": "ay_s039_t",
+  "title": "مراجعة الوحدة",
+  "icon": "🔁",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: a_salah_takbir، a_aqeedah_ihsan، a_adhkar_greet، a_akhlaq_clean، ay_ar_13، ay_ar_14.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "وماذا يقول حين يركع؟",
+      "options": [
+        "سبحان الله",
+        "الله أكبر",
+        "الحمد لله"
+      ],
+      "answer": 1,
+      "prompt": "🙇"
+    },
+    {
+      "type": "choose",
+      "question": "أنت وحدك في الغرفة. هل يراك الله؟",
+      "options": [
+        "لا",
+        "أحيانًا",
+        "نعم، الله يراني دائمًا"
+      ],
+      "answer": 2,
+      "prompt": "🏠"
+    },
+    {
+      "type": "choose",
+      "question": "ما الخصلتان المذكورتان في الحديث؟",
+      "options": [
+        "إطعام الطعام وإلقاء السلام",
+        "اللعب والنوم",
+        "الجري والقفز"
+      ],
+      "answer": 0,
+      "prompt": "🍲"
+    },
+    {
+      "type": "choose",
+      "question": "أنهيت شرب العصير. أين تضع العلبة؟",
+      "options": [
+        "على الأرض",
+        "في سلة المهملات",
+        "تحت المقعد"
+      ],
+      "answer": 1,
+      "prompt": "🧃"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ حرف عليه تنوين فتح؟",
+      "options": [
+        "رٌ",
+        "رٍ",
+        "رً"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "أيّ حرف عليه تنوين كسر؟",
+      "options": [
+        "صً",
+        "صٍ",
+        "صٌ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

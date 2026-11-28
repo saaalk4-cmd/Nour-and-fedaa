@@ -1,0 +1,80 @@
+{
+  "id": "ay_s049_t",
+  "title": "مراجعة الوحدة",
+  "icon": "🔁",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: ay_salah_qibla، ay_aqeedah_rahman، a_adhkar_after_meal، a_akhlaq_help، ay_ar_17، ay_ar_18.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "الكعبة في المسجد…",
+      "options": [
+        "الأقصى",
+        "الحرام",
+        "القريب"
+      ],
+      "answer": 1,
+      "prompt": "🕌"
+    },
+    {
+      "type": "choose",
+      "question": "«الرحمن» و«الرحيم» من أسماء…",
+      "options": [
+        "الملائكة",
+        "الأنبياء",
+        "الله"
+      ],
+      "answer": 2,
+      "prompt": "✨"
+    },
+    {
+      "type": "choose",
+      "question": "بماذا يبدأ الدعاء؟",
+      "options": [
+        "الحمد لله",
+        "بسم الله",
+        "السلام عليكم"
+      ],
+      "answer": 0,
+      "prompt": "🤲"
+    },
+    {
+      "type": "choose",
+      "question": "أمي تحمل أكياسًا كثيرة. ماذا أفعل؟",
+      "options": [
+        "أساعدها",
+        "أكمل اللعب",
+        "أختبئ"
+      ],
+      "answer": 0,
+      "prompt": "🛍️"
+    },
+    {
+      "type": "choose",
+      "question": "في أيّ كلمة مدّ بالألف؟",
+      "options": [
+        "نَارٌ",
+        "نَهْرٌ",
+        "نَمِرٌ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "في أيّ كلمة مدّ بالواو؟",
+      "options": [
+        "سَمَكٌ",
+        "سَيْفٌ",
+        "سُوقٌ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

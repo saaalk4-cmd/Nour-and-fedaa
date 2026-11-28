@@ -1,0 +1,57 @@
+{
+  "id": "ay_ar_15",
+  "title": "التنوين ٣",
+  "icon": "🔤",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_atfal_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أيّ حرف عليه تنوين كسر؟",
+      "options": [
+        "عٍ",
+        "عً",
+        "عٌ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "أيّ حرف عليه تنوين فتح؟",
+      "options": [
+        "عٍ",
+        "عً",
+        "عٌ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "أيّ حرف عليه تنوين ضم؟",
+      "options": [
+        "عٍ",
+        "عً",
+        "عٌ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "ما العلامة على الحرف «عٌ»؟",
+      "options": [
+        "تنوين كسر",
+        "تنوين فتح",
+        "تنوين ضم"
+      ],
+      "answer": 2,
+      "prompt": "عٌ"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

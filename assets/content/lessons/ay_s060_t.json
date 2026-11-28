@@ -1,0 +1,57 @@
+{
+  "id": "ay_s060_t",
+  "title": "احتفال وحدة «إيماني»",
+  "icon": "🎉",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: ay_ar_23، ay_ar_24، ay_salah_jamaa، a_aqeedah_pillars.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "«الوَلَدُ»: اللام…",
+      "options": [
+        "شمسية",
+        "قمرية"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "اقرأ: سَمَكَةٌ",
+      "options": [
+        "🐱",
+        "🐟",
+        "🌹"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "صلاة الجماعة أفضل بكم درجة؟",
+      "options": [
+        "بعشر",
+        "بسبع وعشرين",
+        "بثلاث"
+      ],
+      "answer": 1,
+      "prompt": "🔢"
+    },
+    {
+      "type": "choose",
+      "question": "على كم بُني الإسلام؟",
+      "options": [
+        "ثلاث",
+        "خمس",
+        "سبع"
+      ],
+      "answer": 1,
+      "prompt": "🖐️"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

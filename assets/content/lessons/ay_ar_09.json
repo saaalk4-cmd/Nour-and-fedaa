@@ -1,0 +1,67 @@
+{
+  "id": "ay_ar_09",
+  "title": "السكون",
+  "icon": "🔤",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_atfal_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أيّ حرف عليه سكون؟",
+      "options": [
+        "بَ",
+        "بُ",
+        "بْ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "أيّ حرف عليه سكون؟",
+      "options": [
+        "تْ",
+        "تَ",
+        "تُ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "أيّ حرف عليه سكون؟",
+      "options": [
+        "ثَ",
+        "ثْ",
+        "ثُ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "أيّ حرف عليه سكون؟",
+      "options": [
+        "جَ",
+        "جُ",
+        "جْ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "ما العلامة على الحرف «بْ»؟",
+      "options": [
+        "فتحة",
+        "سكون",
+        "ضمة"
+      ],
+      "answer": 1,
+      "prompt": "بْ"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

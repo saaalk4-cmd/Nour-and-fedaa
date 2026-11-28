@@ -1,0 +1,56 @@
+{
+  "id": "ay_ar_12",
+  "title": "الشدة في الكلمة",
+  "icon": "📖",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_atfal_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "في أيّ كلمة شدّة؟",
+      "options": [
+        "قَلَمٌ",
+        "قَمَرٌ",
+        "قِطَّةٌ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "في أيّ كلمة شدّة؟",
+      "options": [
+        "بَطَّةٌ",
+        "بَيْتٌ",
+        "بَابٌ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "في أيّ كلمة شدّة؟",
+      "options": [
+        "مَلِكٌ",
+        "مُعَلِّمٌ",
+        "مَطَرٌ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "في أيّ كلمة شدّة؟",
+      "options": [
+        "سَمَكٌ",
+        "سَفَرٌ",
+        "سُكَّرٌ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "ay_ar_07",
+  "title": "فتحة وضمة وكسرة",
+  "icon": "🔤",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_atfal_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أيّ حرف عليه فتحة؟",
+      "options": [
+        "كَ",
+        "كُ",
+        "كِ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "أيّ حرف عليه ضمة؟",
+      "options": [
+        "لَ",
+        "لُ",
+        "لِ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "أيّ حرف عليه كسرة؟",
+      "options": [
+        "مَ",
+        "مُ",
+        "مِ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "أيّ حرف عليه فتحة؟",
+      "options": [
+        "نَ",
+        "نُ",
+        "نِ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "ما العلامة على الحرف «كِ»؟",
+      "options": [
+        "فتحة",
+        "ضمة",
+        "كسرة"
+      ],
+      "answer": 2,
+      "prompt": "كِ"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

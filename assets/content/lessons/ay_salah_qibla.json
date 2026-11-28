@@ -1,0 +1,49 @@
+{
+  "id": "ay_salah_qibla",
+  "title": "القبلة",
+  "icon": "🕋",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "quran",
+  "source_note": "مبني على سورة البقرة ١٤٤ «فولّ وجهك شطر المسجد الحرام»، والنص القرآني مطابق لمصحف تنزيل عبر AlQuran Cloud. ليست اقتباسًا قرآنيًا.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "إلى أين نتّجه في الصلاة؟",
+      "options": [
+        "إلى الكعبة",
+        "إلى البحر",
+        "إلى الشمس"
+      ],
+      "answer": 0,
+      "prompt": "🕋"
+    },
+    {
+      "type": "choose",
+      "question": "الكعبة في المسجد…",
+      "options": [
+        "الأقصى",
+        "الحرام",
+        "القريب"
+      ],
+      "answer": 1,
+      "prompt": "🕌"
+    },
+    {
+      "type": "choose",
+      "question": "ماذا نسمّي الجهة التي نصلّي إليها؟",
+      "options": [
+        "الشارع",
+        "السوق",
+        "القبلة"
+      ],
+      "answer": 2,
+      "prompt": "🧭"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

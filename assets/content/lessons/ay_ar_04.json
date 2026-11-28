@@ -1,0 +1,56 @@
+{
+  "id": "ay_ar_04",
+  "title": "كلمات مفتوحة",
+  "icon": "📖",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_atfal_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أيّ كلمة كل حروفها مفتوحة؟",
+      "options": [
+        "كَتَبَ",
+        "كُتُبٌ",
+        "كِتَابٌ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كلمة كل حروفها مفتوحة؟",
+      "options": [
+        "ذُهِبَ",
+        "ذَهَبَ",
+        "ذِهْنٌ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كلمة كل حروفها مفتوحة؟",
+      "options": [
+        "جُلُوسٌ",
+        "جِلْدٌ",
+        "جَلَسَ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كلمة كل حروفها مفتوحة؟",
+      "options": [
+        "فَتَحَ",
+        "فُتِحَ",
+        "فِيلٌ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

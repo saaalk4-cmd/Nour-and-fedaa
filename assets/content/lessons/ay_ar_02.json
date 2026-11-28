@@ -1,0 +1,67 @@
+{
+  "id": "ay_ar_02",
+  "title": "الفتحة ٢",
+  "icon": "🔤",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_atfal_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أيّ حرف عليه فتحة؟",
+      "options": [
+        "حُ",
+        "حَ",
+        "حِ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "أيّ حرف عليه فتحة؟",
+      "options": [
+        "خُ",
+        "خِ",
+        "خَ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "أيّ حرف عليه فتحة؟",
+      "options": [
+        "دَ",
+        "دُ",
+        "دِ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "أيّ حرف عليه فتحة؟",
+      "options": [
+        "ذُ",
+        "ذَ",
+        "ذِ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "ما العلامة على الحرف «حَ»؟",
+      "options": [
+        "فتحة",
+        "ضمة",
+        "كسرة"
+      ],
+      "answer": 0,
+      "prompt": "حَ"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

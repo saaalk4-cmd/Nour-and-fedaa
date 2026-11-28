@@ -1,0 +1,57 @@
+{
+  "id": "ay_ar_13",
+  "title": "التنوين ١",
+  "icon": "🔤",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_atfal_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أيّ حرف عليه تنوين ضم؟",
+      "options": [
+        "رً",
+        "رٌ",
+        "رٍ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "أيّ حرف عليه تنوين فتح؟",
+      "options": [
+        "رٌ",
+        "رٍ",
+        "رً"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "أيّ حرف عليه تنوين كسر؟",
+      "options": [
+        "رٍ",
+        "رٌ",
+        "رً"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "ما العلامة على الحرف «رٍ»؟",
+      "options": [
+        "تنوين كسر",
+        "تنوين ضم",
+        "تنوين فتح"
+      ],
+      "answer": 0,
+      "prompt": "رٍ"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

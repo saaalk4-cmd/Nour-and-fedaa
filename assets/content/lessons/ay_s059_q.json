@@ -1,0 +1,32 @@
+{
+  "id": "ay_s059_q",
+  "title": "سورة الهمزة",
+  "icon": "📖",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "quran",
+  "source_note": "النص من مشروع تنزيل عبر AlQuran Cloud، والتلاوة للشيخ محمد أيوب (مجمع الملك فهد) أونلاين. ترخيص التلاوة مؤكَّد بقرار صاحب المشروع (٢٧ نوفمبر ٢٠٢٦). سؤال الفهم من ألفاظ السورة نفسها.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "surah",
+      "surah": 104,
+      "repeat_each": 1
+    },
+    {
+      "type": "choose",
+      "question": "ماذا جمع الهمزة اللمزة في السورة؟",
+      "options": [
+        "أصحابًا",
+        "كتبًا",
+        "مالًا"
+      ],
+      "answer": 2,
+      "prompt": "📖"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

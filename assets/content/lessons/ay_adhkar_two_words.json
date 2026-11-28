@@ -1,0 +1,53 @@
+{
+  "id": "ay_adhkar_two_words",
+  "title": "كلمتان حبيبتان",
+  "icon": "⚖️",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري ٦٤٠٦؛ النص من مجموعة hadith-api المفتوحة ومطابق لـ sunnah.com، وأسئلة الفهم مأخوذة من نص الحديث نفسه.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_6406"
+    },
+    {
+      "type": "choose",
+      "question": "الكلمتان خفيفتان على…",
+      "options": [
+        "اللسان",
+        "اليد",
+        "الرجل"
+      ],
+      "answer": 0,
+      "prompt": "👅"
+    },
+    {
+      "type": "choose",
+      "question": "وحبيبتان إلى…",
+      "options": [
+        "الناس",
+        "الرحمن",
+        "الأصحاب"
+      ],
+      "answer": 1,
+      "prompt": "💗"
+    },
+    {
+      "type": "choose",
+      "question": "ما الكلمتان؟",
+      "options": [
+        "الله أكبر، الحمد لله",
+        "بسم الله، السلام عليكم",
+        "سبحان الله العظيم، سبحان الله وبحمده"
+      ],
+      "answer": 2,
+      "prompt": "📿"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

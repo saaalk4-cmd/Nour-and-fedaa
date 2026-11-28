@@ -1,0 +1,56 @@
+{
+  "id": "ay_ar_25",
+  "title": "أقرأ الكلمة",
+  "icon": "📖",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_atfal_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "اقرأ: بَيْتٌ",
+      "options": [
+        "🚗",
+        "🏠",
+        "🌳"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "اقرأ: كِتَابٌ",
+      "options": [
+        "✏️",
+        "⚽",
+        "📖"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "اقرأ: قِطَّةٌ",
+      "options": [
+        "🐱",
+        "🐶",
+        "🐟"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "اقرأ: تُفَّاحَةٌ",
+      "options": [
+        "🍌",
+        "🍎",
+        "🍇"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

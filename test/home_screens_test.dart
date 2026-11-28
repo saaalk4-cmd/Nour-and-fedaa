@@ -64,6 +64,16 @@ void main() {
     expect(t.takeException(), isNull);
   });
 
+  testWidgets('kids home shows today\'s session card', (t) async {
+    await _show(t, homeForBand(_childBornYearsAgo(6), const {}),
+        today: const CourseSession(
+            n: 12, unit: 2, unitTitle: 'ربي ونبيي', lessons: ['a', 'b']));
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('today_session_card')), findsOneWidget);
+    expect(find.text('حصة اليوم'), findsOneWidget);
+    expect(t.takeException(), isNull);
+  });
+
   testWidgets('age 3 gets the toddler home', (t) async {
     await _show(t, homeForBand(_childBornYearsAgo(3), const {}));
     expect(find.byType(ToddlerHome), findsOneWidget);

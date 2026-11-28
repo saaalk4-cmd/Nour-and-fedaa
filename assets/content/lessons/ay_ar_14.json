@@ -1,0 +1,57 @@
+{
+  "id": "ay_ar_14",
+  "title": "التنوين ٢",
+  "icon": "🔤",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_atfal_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أيّ حرف عليه تنوين فتح؟",
+      "options": [
+        "صٌ",
+        "صٍ",
+        "صً"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "أيّ حرف عليه تنوين ضم؟",
+      "options": [
+        "صٌ",
+        "صً",
+        "صٍ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "أيّ حرف عليه تنوين كسر؟",
+      "options": [
+        "صً",
+        "صٍ",
+        "صٌ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "ما العلامة على الحرف «صٍ»؟",
+      "options": [
+        "تنوين فتح",
+        "تنوين كسر",
+        "تنوين ضم"
+      ],
+      "answer": 1,
+      "prompt": "صٍ"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

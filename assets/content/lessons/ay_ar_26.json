@@ -1,0 +1,56 @@
+{
+  "id": "ay_ar_26",
+  "title": "أكمل الجملة ١",
+  "icon": "📖",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_atfal_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "السَّمَكَةُ تَسْبَحُ فِي …",
+      "options": [
+        "الشَّجَرَةِ",
+        "السَّمَاءِ",
+        "المَاءِ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "العُصْفُورُ يَطِيرُ فِي …",
+      "options": [
+        "السَّمَاءِ",
+        "المَاءِ",
+        "البَيْتِ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "نَكْتُبُ بِـ …",
+      "options": [
+        "الكُرَةِ",
+        "القَلَمِ",
+        "المِلْعَقَةِ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "نَأْكُلُ بِاليَدِ …",
+      "options": [
+        "اليُسْرَى",
+        "الكَبِيرَةِ",
+        "اليُمْنَى"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

@@ -95,6 +95,18 @@ class _LessonTile extends ConsumerWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(lesson?.icon ?? '⭐', style: const TextStyle(fontSize: 90)),
+                if (lesson != null && !lesson.textFreeForChild) ...[
+                  const SizedBox(width: 16),
+                  Flexible(
+                    child: Text(lesson.title,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                            color: AppColors.navy,
+                            fontSize: 24,
+                            fontWeight: FontWeight.w800)),
+                  ),
+                ],
                 const SizedBox(width: 24),
                 Text(done ? '✅' : (locked ? '🔒' : '▶️'),
                     style: const TextStyle(fontSize: 48)),

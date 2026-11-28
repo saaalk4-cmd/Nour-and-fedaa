@@ -1,0 +1,67 @@
+{
+  "id": "ay_ar_03",
+  "title": "الفتحة ٣",
+  "icon": "🔤",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_atfal_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أيّ حرف عليه فتحة؟",
+      "options": [
+        "رُ",
+        "رِ",
+        "رَ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "أيّ حرف عليه فتحة؟",
+      "options": [
+        "زَ",
+        "زُ",
+        "زِ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "أيّ حرف عليه فتحة؟",
+      "options": [
+        "سُ",
+        "سَ",
+        "سِ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "أيّ حرف عليه فتحة؟",
+      "options": [
+        "شُ",
+        "شِ",
+        "شَ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "ما العلامة على الحرف «رَ»؟",
+      "options": [
+        "ضمة",
+        "فتحة",
+        "كسرة"
+      ],
+      "answer": 1,
+      "prompt": "رَ"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "ay_ar_05",
+  "title": "الضمة",
+  "icon": "🔤",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_atfal_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أيّ حرف عليه ضمة؟",
+      "options": [
+        "صَ",
+        "صُ",
+        "صِ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "أيّ حرف عليه ضمة؟",
+      "options": [
+        "ضَ",
+        "ضِ",
+        "ضُ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "أيّ حرف عليه ضمة؟",
+      "options": [
+        "طُ",
+        "طَ",
+        "طِ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "أيّ حرف عليه ضمة؟",
+      "options": [
+        "ظَ",
+        "ظُ",
+        "ظِ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "ما العلامة على الحرف «صُ»؟",
+      "options": [
+        "ضمة",
+        "فتحة",
+        "كسرة"
+      ],
+      "answer": 0,
+      "prompt": "صُ"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

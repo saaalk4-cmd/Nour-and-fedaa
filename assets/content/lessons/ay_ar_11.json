@@ -1,0 +1,67 @@
+{
+  "id": "ay_ar_11",
+  "title": "الشدة",
+  "icon": "🔤",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_atfal_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أيّ حرف عليه شدّة؟",
+      "options": [
+        "حّ",
+        "حَ",
+        "حُ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "أيّ حرف عليه شدّة؟",
+      "options": [
+        "خَ",
+        "خّ",
+        "خُ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "أيّ حرف عليه شدّة؟",
+      "options": [
+        "دَ",
+        "دُ",
+        "دّ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "أيّ حرف عليه شدّة؟",
+      "options": [
+        "ذّ",
+        "ذَ",
+        "ذُ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "ما العلامة على الحرف «حّ»؟",
+      "options": [
+        "فتحة",
+        "ضمة",
+        "شدّة"
+      ],
+      "answer": 2,
+      "prompt": "حّ"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

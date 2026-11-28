@@ -1,0 +1,56 @@
+{
+  "id": "ay_ar_17",
+  "title": "المدّ بالألف",
+  "icon": "📖",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_atfal_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "في أيّ كلمة مدّ بالألف؟",
+      "options": [
+        "قَلَمٌ",
+        "وَرْدٌ",
+        "بَابٌ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "في أيّ كلمة مدّ بالألف؟",
+      "options": [
+        "نَارٌ",
+        "نَهْرٌ",
+        "نَمِرٌ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "في أيّ كلمة مدّ بالألف؟",
+      "options": [
+        "دُبٌّ",
+        "دَارٌ",
+        "دَرْسٌ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "في أيّ كلمة مدّ بالألف؟",
+      "options": [
+        "تَمْرٌ",
+        "تِينٌ",
+        "تَاجٌ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

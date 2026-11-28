@@ -1,0 +1,58 @@
+{
+  "id": "ay_s020_t",
+  "title": "احتفال وحدة «ربي ونبيي»",
+  "icon": "🎉",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "quran",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: ay_ar_07، ay_ar_08، a_salah_rakat، a_aqeedah_tawhid.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أيّ حرف عليه ضمة؟",
+      "options": [
+        "لَ",
+        "لُ",
+        "لِ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "أيّ حرف عليه ضمة؟",
+      "options": [
+        "يُ",
+        "يِ",
+        "يَ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "كم ركعة في صلاة المغرب؟",
+      "options": [
+        "٣",
+        "٤",
+        "٢"
+      ],
+      "answer": 0,
+      "prompt": "🌇"
+    },
+    {
+      "type": "choose",
+      "question": "الله واحدٌ أم كثير؟",
+      "options": [
+        "كثير",
+        "واحدٌ أحد",
+        "اثنان"
+      ],
+      "answer": 1,
+      "prompt": "☝️"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

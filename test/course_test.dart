@@ -71,4 +71,59 @@ void main() {
             '{"sessions":[{"n":2,"unit":1,"unit_title":"u","lessons":["a"]}]}'),
         throwsFormatException);
   });
+
+  test('atfal year: 70 sessions, Quran first, all lessons valid and reachable',
+      () async {
+    final all = await SessionRepository().forBand(AgeBand.atfal);
+    expect(all.length, 70);
+    final repo = LessonRepository();
+    final surahs = <int>{};
+    for (final s in all) {
+      expect(s.lessons.length, 2);
+      final q = await repo.byId(s.lessons[0]);
+      expect(q.sourceType, 'quran', reason: q.id);
+      surahs.addAll(q.steps.where((x) => x.type == StepType.surah).map((x) => x.surah));
+      final b = await repo.byId(s.lessons[1]);
+      expect(b.band, AgeBand.atfal, reason: b.id);
+      for (final st in [...q.steps, ...b.steps]) {
+        if (st.type == StepType.choose) {
+          expect(st.options.toSet().length, st.options.length, reason: b.id);
+        }
+      }
+    }
+    expect(surahs.containsAll({109, 111, 106, 107, 105, 104, 102}), isTrue);
+    // كل دروس العربية الـ٢٨ موجودة بالترتيب في الحصص ١، ٣، ٥، ٧ من كل وحدة.
+    final arabic = [
+      for (final s in all)
+        if (s.lessons[1].startsWith('ay_ar_')) s.lessons[1]
+    ];
+    expect(arabic.length, 28);
+    expect(arabic, [...arabic]..sort());
+  });
+
+  test('atfal Arabic marks: the right option really carries the asked mark',
+      () async {
+    final repo = LessonRepository();
+    const names = {
+      'فتحة': '\u064e', 'ضمة': '\u064f', 'كسرة': '\u0650', 'سكون': '\u0652',
+      'شدّة': '\u0651', 'تنوين فتح': '\u064b', 'تنوين ضم': '\u064c', 'تنوين كسر': '\u064d',
+    };
+    for (var i = 1; i <= 28; i++) {
+      final l = await repo.byId('ay_ar_${i.toString().padLeft(2, '0')}');
+      for (final s in l.steps.where((s) => s.type == StepType.choose)) {
+        final q = s.question!;
+        if (q.startsWith('أيّ حرف عليه ')) {
+          final mark = names[q.substring(13, q.length - 1)]!;
+          expect(s.options[s.answer].endsWith(mark), isTrue, reason: '${l.id} $q');
+          for (var j = 0; j < s.options.length; j++) {
+            if (j != s.answer) expect(s.options[j].endsWith(mark), isFalse);
+          }
+        }
+        if (q.startsWith('ما العلامة على الحرف')) {
+          final mark = names[s.options[s.answer]]!;
+          expect(s.prompt!.endsWith(mark), isTrue, reason: '${l.id} $q');
+        }
+      }
+    }
+  });
 }

@@ -1,0 +1,56 @@
+{
+  "id": "ay_ar_10",
+  "title": "السكون في الكلمة",
+  "icon": "📖",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_atfal_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "في أيّ كلمة حرف ساكن؟",
+      "options": [
+        "قَمَرٌ",
+        "قَلْبٌ",
+        "قَلَمٌ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "في أيّ كلمة حرف ساكن؟",
+      "options": [
+        "شَجَرٌ",
+        "سَمَكٌ",
+        "شَمْسٌ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "في أيّ كلمة حرف ساكن؟",
+      "options": [
+        "بَحْرٌ",
+        "بَقَرٌ",
+        "جَمَلٌ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "في أيّ كلمة حرف ساكن؟",
+      "options": [
+        "وَلَدٌ",
+        "كَلْبٌ",
+        "بَلَدٌ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

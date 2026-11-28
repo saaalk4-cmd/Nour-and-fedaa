@@ -1,0 +1,57 @@
+{
+  "id": "ay_ar_08",
+  "title": "الحركات الثلاث",
+  "icon": "🔤",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_atfal_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أيّ حرف عليه كسرة؟",
+      "options": [
+        "هَ",
+        "هِ",
+        "هُ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "أيّ حرف عليه فتحة؟",
+      "options": [
+        "وِ",
+        "وُ",
+        "وَ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "أيّ حرف عليه ضمة؟",
+      "options": [
+        "يُ",
+        "يِ",
+        "يَ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "ما العلامة على الحرف «هُ»؟",
+      "options": [
+        "ضمة",
+        "كسرة",
+        "فتحة"
+      ],
+      "answer": 0,
+      "prompt": "هُ"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "ay_ar_19",
+  "title": "المدّ بالياء",
+  "icon": "📖",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_atfal_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "في أيّ كلمة مدّ بالياء؟",
+      "options": [
+        "فُولٌ",
+        "فِيلٌ",
+        "فَمٌ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "في أيّ كلمة مدّ بالياء؟",
+      "options": [
+        "دُبٌّ",
+        "دَارٌ",
+        "دِيكٌ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "في أيّ كلمة مدّ بالياء؟",
+      "options": [
+        "تِينٌ",
+        "تَمْرٌ",
+        "تَاجٌ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "في أيّ كلمة مدّ بالياء؟",
+      "options": [
+        "طَبْلٌ",
+        "طِينٌ",
+        "طُولٌ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "ay_ar_06",
+  "title": "الكسرة",
+  "icon": "🔤",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_atfal_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أيّ حرف عليه كسرة؟",
+      "options": [
+        "عَ",
+        "عُ",
+        "عِ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "أيّ حرف عليه كسرة؟",
+      "options": [
+        "غِ",
+        "غَ",
+        "غُ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "أيّ حرف عليه كسرة؟",
+      "options": [
+        "فَ",
+        "فِ",
+        "فُ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "أيّ حرف عليه كسرة؟",
+      "options": [
+        "قَ",
+        "قُ",
+        "قِ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "ما العلامة على الحرف «عِ»؟",
+      "options": [
+        "فتحة",
+        "كسرة",
+        "ضمة"
+      ],
+      "answer": 1,
+      "prompt": "عِ"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

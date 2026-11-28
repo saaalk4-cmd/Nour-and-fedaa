@@ -1,0 +1,49 @@
+{
+  "id": "ay_akhlaq_trust",
+  "title": "الأمانة",
+  "icon": "🤝",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "educational",
+  "source_note": "محتوى تربوي عام لمواقف يومية، بلا نسبة لنبي أو آية أو حديث.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "وجدتَ قلم زميلك تحت المقعد. ماذا تفعل؟",
+      "options": [
+        "أعيده إليه",
+        "آخذه لي",
+        "أرميه"
+      ],
+      "answer": 0,
+      "prompt": "✏️"
+    },
+    {
+      "type": "choose",
+      "question": "أعطتك أمك نقودًا لتشتري خبزًا. ماذا تفعل بالباقي؟",
+      "options": [
+        "أشتري به حلوى",
+        "أعيده إلى أمي",
+        "أخفيه"
+      ],
+      "answer": 1,
+      "prompt": "🍞"
+    },
+    {
+      "type": "choose",
+      "question": "استعرتَ لعبة من صديقك. ماذا تفعل؟",
+      "options": [
+        "أكسرها",
+        "لا أعيدها",
+        "أحافظ عليها وأعيدها"
+      ],
+      "answer": 2,
+      "prompt": "🧸"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

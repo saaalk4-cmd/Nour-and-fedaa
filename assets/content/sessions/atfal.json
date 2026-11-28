@@ -1,0 +1,635 @@
+{
+ "band": "atfal",
+ "sessions": [
+  {
+   "n": 1,
+   "unit": 1,
+   "unit_title": "ديني الإسلام",
+   "lessons": [
+    "ay_s001_q",
+    "ay_ar_01"
+   ]
+  },
+  {
+   "n": 2,
+   "unit": 1,
+   "unit_title": "ديني الإسلام",
+   "lessons": [
+    "ay_s002_q",
+    "a_salah_five"
+   ]
+  },
+  {
+   "n": 3,
+   "unit": 1,
+   "unit_title": "ديني الإسلام",
+   "lessons": [
+    "ay_s003_q",
+    "ay_ar_02"
+   ]
+  },
+  {
+   "n": 4,
+   "unit": 1,
+   "unit_title": "ديني الإسلام",
+   "lessons": [
+    "ay_s004_q",
+    "a_aqeedah_pillars"
+   ]
+  },
+  {
+   "n": 5,
+   "unit": 1,
+   "unit_title": "ديني الإسلام",
+   "lessons": [
+    "ay_s005_q",
+    "ay_ar_03"
+   ]
+  },
+  {
+   "n": 6,
+   "unit": 1,
+   "unit_title": "ديني الإسلام",
+   "lessons": [
+    "ay_s006_q",
+    "a_adhkar_food"
+   ]
+  },
+  {
+   "n": 7,
+   "unit": 1,
+   "unit_title": "ديني الإسلام",
+   "lessons": [
+    "ay_s007_q",
+    "ay_ar_04"
+   ]
+  },
+  {
+   "n": 8,
+   "unit": 1,
+   "unit_title": "ديني الإسلام",
+   "lessons": [
+    "ay_s008_q",
+    "a_akhlaq_truth"
+   ]
+  },
+  {
+   "n": 9,
+   "unit": 1,
+   "unit_title": "ديني الإسلام",
+   "lessons": [
+    "ay_s009_q",
+    "ay_s009_t"
+   ]
+  },
+  {
+   "n": 10,
+   "unit": 1,
+   "unit_title": "ديني الإسلام",
+   "lessons": [
+    "ay_s010_q",
+    "ay_s010_t"
+   ]
+  },
+  {
+   "n": 11,
+   "unit": 2,
+   "unit_title": "ربي ونبيي",
+   "lessons": [
+    "ay_s011_q",
+    "ay_ar_05"
+   ]
+  },
+  {
+   "n": 12,
+   "unit": 2,
+   "unit_title": "ربي ونبيي",
+   "lessons": [
+    "ay_s012_q",
+    "a_salah_rakat"
+   ]
+  },
+  {
+   "n": 13,
+   "unit": 2,
+   "unit_title": "ربي ونبيي",
+   "lessons": [
+    "ay_s013_q",
+    "ay_ar_06"
+   ]
+  },
+  {
+   "n": 14,
+   "unit": 2,
+   "unit_title": "ربي ونبيي",
+   "lessons": [
+    "ay_s014_q",
+    "a_aqeedah_tawhid"
+   ]
+  },
+  {
+   "n": 15,
+   "unit": 2,
+   "unit_title": "ربي ونبيي",
+   "lessons": [
+    "ay_s015_q",
+    "ay_ar_07"
+   ]
+  },
+  {
+   "n": 16,
+   "unit": 2,
+   "unit_title": "ربي ونبيي",
+   "lessons": [
+    "ay_s016_q",
+    "a_adhkar_sleep"
+   ]
+  },
+  {
+   "n": 17,
+   "unit": 2,
+   "unit_title": "ربي ونبيي",
+   "lessons": [
+    "ay_s017_q",
+    "ay_ar_08"
+   ]
+  },
+  {
+   "n": 18,
+   "unit": 2,
+   "unit_title": "ربي ونبيي",
+   "lessons": [
+    "ay_s018_q",
+    "a_akhlaq_mercy"
+   ]
+  },
+  {
+   "n": 19,
+   "unit": 2,
+   "unit_title": "ربي ونبيي",
+   "lessons": [
+    "ay_s019_q",
+    "ay_s019_t"
+   ]
+  },
+  {
+   "n": 20,
+   "unit": 2,
+   "unit_title": "ربي ونبيي",
+   "lessons": [
+    "ay_s020_q",
+    "ay_s020_t"
+   ]
+  },
+  {
+   "n": 21,
+   "unit": 3,
+   "unit_title": "صلاتي",
+   "lessons": [
+    "ay_s021_q",
+    "ay_ar_09"
+   ]
+  },
+  {
+   "n": 22,
+   "unit": 3,
+   "unit_title": "صلاتي",
+   "lessons": [
+    "ay_s022_q",
+    "a_salah_wudu"
+   ]
+  },
+  {
+   "n": 23,
+   "unit": 3,
+   "unit_title": "صلاتي",
+   "lessons": [
+    "ay_s023_q",
+    "ay_ar_10"
+   ]
+  },
+  {
+   "n": 24,
+   "unit": 3,
+   "unit_title": "صلاتي",
+   "lessons": [
+    "ay_s024_q",
+    "a_aqeedah_iman"
+   ]
+  },
+  {
+   "n": 25,
+   "unit": 3,
+   "unit_title": "صلاتي",
+   "lessons": [
+    "ay_s025_q",
+    "ay_ar_11"
+   ]
+  },
+  {
+   "n": 26,
+   "unit": 3,
+   "unit_title": "صلاتي",
+   "lessons": [
+    "ay_s026_q",
+    "a_adhkar_sneeze"
+   ]
+  },
+  {
+   "n": 27,
+   "unit": 3,
+   "unit_title": "صلاتي",
+   "lessons": [
+    "ay_s027_q",
+    "ay_ar_12"
+   ]
+  },
+  {
+   "n": 28,
+   "unit": 3,
+   "unit_title": "صلاتي",
+   "lessons": [
+    "ay_s028_q",
+    "a_akhlaq_respect"
+   ]
+  },
+  {
+   "n": 29,
+   "unit": 3,
+   "unit_title": "صلاتي",
+   "lessons": [
+    "ay_s029_q",
+    "ay_s029_t"
+   ]
+  },
+  {
+   "n": 30,
+   "unit": 3,
+   "unit_title": "صلاتي",
+   "lessons": [
+    "ay_s030_q",
+    "ay_s030_t"
+   ]
+  },
+  {
+   "n": 31,
+   "unit": 4,
+   "unit_title": "يومي مع الله",
+   "lessons": [
+    "ay_s031_q",
+    "ay_ar_13"
+   ]
+  },
+  {
+   "n": 32,
+   "unit": 4,
+   "unit_title": "يومي مع الله",
+   "lessons": [
+    "ay_s032_q",
+    "a_salah_takbir"
+   ]
+  },
+  {
+   "n": 33,
+   "unit": 4,
+   "unit_title": "يومي مع الله",
+   "lessons": [
+    "ay_s033_q",
+    "ay_ar_14"
+   ]
+  },
+  {
+   "n": 34,
+   "unit": 4,
+   "unit_title": "يومي مع الله",
+   "lessons": [
+    "ay_s034_q",
+    "a_aqeedah_ihsan"
+   ]
+  },
+  {
+   "n": 35,
+   "unit": 4,
+   "unit_title": "يومي مع الله",
+   "lessons": [
+    "ay_s035_q",
+    "ay_ar_15"
+   ]
+  },
+  {
+   "n": 36,
+   "unit": 4,
+   "unit_title": "يومي مع الله",
+   "lessons": [
+    "ay_s036_q",
+    "a_adhkar_greet"
+   ]
+  },
+  {
+   "n": 37,
+   "unit": 4,
+   "unit_title": "يومي مع الله",
+   "lessons": [
+    "ay_s037_q",
+    "ay_ar_16"
+   ]
+  },
+  {
+   "n": 38,
+   "unit": 4,
+   "unit_title": "يومي مع الله",
+   "lessons": [
+    "ay_s038_q",
+    "a_akhlaq_clean"
+   ]
+  },
+  {
+   "n": 39,
+   "unit": 4,
+   "unit_title": "يومي مع الله",
+   "lessons": [
+    "ay_s039_q",
+    "ay_s039_t"
+   ]
+  },
+  {
+   "n": 40,
+   "unit": 4,
+   "unit_title": "يومي مع الله",
+   "lessons": [
+    "ay_s040_q",
+    "ay_s040_t"
+   ]
+  },
+  {
+   "n": 41,
+   "unit": 5,
+   "unit_title": "أخلاقي",
+   "lessons": [
+    "ay_s041_q",
+    "ay_ar_17"
+   ]
+  },
+  {
+   "n": 42,
+   "unit": 5,
+   "unit_title": "أخلاقي",
+   "lessons": [
+    "ay_s042_q",
+    "ay_salah_qibla"
+   ]
+  },
+  {
+   "n": 43,
+   "unit": 5,
+   "unit_title": "أخلاقي",
+   "lessons": [
+    "ay_s043_q",
+    "ay_ar_18"
+   ]
+  },
+  {
+   "n": 44,
+   "unit": 5,
+   "unit_title": "أخلاقي",
+   "lessons": [
+    "ay_s044_q",
+    "ay_aqeedah_rahman"
+   ]
+  },
+  {
+   "n": 45,
+   "unit": 5,
+   "unit_title": "أخلاقي",
+   "lessons": [
+    "ay_s045_q",
+    "ay_ar_19"
+   ]
+  },
+  {
+   "n": 46,
+   "unit": 5,
+   "unit_title": "أخلاقي",
+   "lessons": [
+    "ay_s046_q",
+    "a_adhkar_after_meal"
+   ]
+  },
+  {
+   "n": 47,
+   "unit": 5,
+   "unit_title": "أخلاقي",
+   "lessons": [
+    "ay_s047_q",
+    "ay_ar_20"
+   ]
+  },
+  {
+   "n": 48,
+   "unit": 5,
+   "unit_title": "أخلاقي",
+   "lessons": [
+    "ay_s048_q",
+    "a_akhlaq_help"
+   ]
+  },
+  {
+   "n": 49,
+   "unit": 5,
+   "unit_title": "أخلاقي",
+   "lessons": [
+    "ay_s049_q",
+    "ay_s049_t"
+   ]
+  },
+  {
+   "n": 50,
+   "unit": 5,
+   "unit_title": "أخلاقي",
+   "lessons": [
+    "ay_s050_q",
+    "ay_s050_t"
+   ]
+  },
+  {
+   "n": 51,
+   "unit": 6,
+   "unit_title": "إيماني",
+   "lessons": [
+    "ay_s051_q",
+    "ay_ar_21"
+   ]
+  },
+  {
+   "n": 52,
+   "unit": 6,
+   "unit_title": "إيماني",
+   "lessons": [
+    "ay_s052_q",
+    "ay_salah_jamaa"
+   ]
+  },
+  {
+   "n": 53,
+   "unit": 6,
+   "unit_title": "إيماني",
+   "lessons": [
+    "ay_s053_q",
+    "ay_ar_22"
+   ]
+  },
+  {
+   "n": 54,
+   "unit": 6,
+   "unit_title": "إيماني",
+   "lessons": [
+    "ay_s054_q",
+    "a_aqeedah_pillars"
+   ]
+  },
+  {
+   "n": 55,
+   "unit": 6,
+   "unit_title": "إيماني",
+   "lessons": [
+    "ay_s055_q",
+    "ay_ar_23"
+   ]
+  },
+  {
+   "n": 56,
+   "unit": 6,
+   "unit_title": "إيماني",
+   "lessons": [
+    "ay_s056_q",
+    "ay_adhkar_two_words"
+   ]
+  },
+  {
+   "n": 57,
+   "unit": 6,
+   "unit_title": "إيماني",
+   "lessons": [
+    "ay_s057_q",
+    "ay_ar_24"
+   ]
+  },
+  {
+   "n": 58,
+   "unit": 6,
+   "unit_title": "إيماني",
+   "lessons": [
+    "ay_s058_q",
+    "ay_akhlaq_trust"
+   ]
+  },
+  {
+   "n": 59,
+   "unit": 6,
+   "unit_title": "إيماني",
+   "lessons": [
+    "ay_s059_q",
+    "ay_s059_t"
+   ]
+  },
+  {
+   "n": 60,
+   "unit": 6,
+   "unit_title": "إيماني",
+   "lessons": [
+    "ay_s060_q",
+    "ay_s060_t"
+   ]
+  },
+  {
+   "n": 61,
+   "unit": 7,
+   "unit_title": "مراجعة السنة",
+   "lessons": [
+    "ay_s061_q",
+    "ay_ar_25"
+   ]
+  },
+  {
+   "n": 62,
+   "unit": 7,
+   "unit_title": "مراجعة السنة",
+   "lessons": [
+    "ay_s062_q",
+    "a_salah_rakat"
+   ]
+  },
+  {
+   "n": 63,
+   "unit": 7,
+   "unit_title": "مراجعة السنة",
+   "lessons": [
+    "ay_s063_q",
+    "ay_ar_26"
+   ]
+  },
+  {
+   "n": 64,
+   "unit": 7,
+   "unit_title": "مراجعة السنة",
+   "lessons": [
+    "ay_s064_q",
+    "a_aqeedah_iman"
+   ]
+  },
+  {
+   "n": 65,
+   "unit": 7,
+   "unit_title": "مراجعة السنة",
+   "lessons": [
+    "ay_s065_q",
+    "ay_ar_27"
+   ]
+  },
+  {
+   "n": 66,
+   "unit": 7,
+   "unit_title": "مراجعة السنة",
+   "lessons": [
+    "ay_s066_q",
+    "a_adhkar_sleep"
+   ]
+  },
+  {
+   "n": 67,
+   "unit": 7,
+   "unit_title": "مراجعة السنة",
+   "lessons": [
+    "ay_s067_q",
+    "ay_ar_28"
+   ]
+  },
+  {
+   "n": 68,
+   "unit": 7,
+   "unit_title": "مراجعة السنة",
+   "lessons": [
+    "ay_s068_q",
+    "ay_akhlaq_thanks"
+   ]
+  },
+  {
+   "n": 69,
+   "unit": 7,
+   "unit_title": "مراجعة السنة",
+   "lessons": [
+    "ay_s069_q",
+    "ay_s069_t"
+   ]
+  },
+  {
+   "n": 70,
+   "unit": 7,
+   "unit_title": "مراجعة السنة",
+   "lessons": [
+    "ay_s070_q",
+    "ay_s070_t"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "ay_ar_23",
+  "title": "شمسية أم قمرية؟",
+  "icon": "📖",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_atfal_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "«التُّفَّاحُ»: اللام…",
+      "options": [
+        "شمسية",
+        "قمرية"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "«الوَلَدُ»: اللام…",
+      "options": [
+        "شمسية",
+        "قمرية"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "«الزَّيْتُ»: اللام…",
+      "options": [
+        "شمسية",
+        "قمرية"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "«العِنَبُ»: اللام…",
+      "options": [
+        "شمسية",
+        "قمرية"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

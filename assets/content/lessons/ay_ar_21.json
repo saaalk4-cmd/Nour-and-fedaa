@@ -1,0 +1,56 @@
+{
+  "id": "ay_ar_21",
+  "title": "أل القمرية",
+  "icon": "📖",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_atfal_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أيّ كلمة لامها تُنطق (قمرية)؟",
+      "options": [
+        "القَمَرُ",
+        "الشَّمْسُ",
+        "النُّورُ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كلمة لامها تُنطق (قمرية)؟",
+      "options": [
+        "الدِّيكُ",
+        "الكِتَابُ",
+        "السَّمَكُ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كلمة لامها تُنطق (قمرية)؟",
+      "options": [
+        "التُّفَّاحُ",
+        "الزَّيْتُ",
+        "البَيْتُ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كلمة لامها تُنطق (قمرية)؟",
+      "options": [
+        "الفِيلُ",
+        "الشَّجَرَةُ",
+        "الرَّجُلُ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "ay_s002_q",
+  "title": "سورة الكافرون",
+  "icon": "📖",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "quran",
+  "source_note": "النص من مشروع تنزيل عبر AlQuran Cloud، والتلاوة للشيخ محمد أيوب (مجمع الملك فهد) أونلاين. ترخيص التلاوة مؤكَّد بقرار صاحب المشروع (٢٧ نوفمبر ٢٠٢٦). سؤال الفهم من ألفاظ السورة نفسها.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "surah",
+      "surah": 109,
+      "repeat_each": 3
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}
