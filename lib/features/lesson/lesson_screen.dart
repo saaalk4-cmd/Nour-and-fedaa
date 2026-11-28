@@ -299,7 +299,16 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
                       color: AppColors.navy)),
             if (!_textFree)
               Text(step.question!,
-                  textAlign: TextAlign.center, style: t.headlineSmall),
+                  textAlign: TextAlign.center, style: t.headlineSmall)
+            else if (step.audio == null)
+              // لا صوت بعد: السؤال بخط صغير ليقرأه ولي الأمر للطفل.
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Text('👨‍👩‍👧 ${step.question!}',
+                    key: const Key('parent_reads_question'),
+                    textAlign: TextAlign.center,
+                    style: t.titleSmall?.copyWith(color: Colors.black54)),
+              ),
             if (step.audio != null)
               IconButton(
                 key: const Key('question_audio'),

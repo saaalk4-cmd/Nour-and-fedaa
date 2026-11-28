@@ -318,8 +318,41 @@ void chooseTests() {
     await tester.pumpAndSettle();
     expect(audio.played.last, 'assets/audio/b/tg_2.mp3');
     expect(find.text('أيّ صورة تبدأ بحرف الباء؟'), findsNothing);
+    expect(find.byKey(const Key('parent_reads_question')), findsNothing);
     expect(find.text('بطة'), findsNothing);
     expect(find.byKey(const Key('question_audio')), findsOneWidget);
+  });
+
+  testWidgets('toddler game without audio yet: the parent sees the question small',
+      (tester) async {
+    final lesson = Lesson.fromJson({
+      'id': 'tn',
+      'title': 'لعبة',
+      'band': 'buraem',
+      'source_type': 'educational',
+      'steps': [
+        {
+          'type': 'choose',
+          'question': 'نأكل باليد اليمنى؟',
+          'options': ['👍', '👎'],
+          'answer': 0,
+        },
+        {'type': 'reward', 'stars': 2},
+      ],
+    });
+    final router = GoRouter(routes: [
+      GoRoute(path: '/', builder: (_, __) => const LessonScreen(lessonId: 'tn')),
+    ]);
+    await tester.pumpWidget(ProviderScope(
+      overrides: [
+        lessonProvider('tn').overrideWith((_) async => lesson),
+        lessonAudioProvider.overrideWithValue(_FastAudio()),
+      ],
+      child: MaterialApp.router(routerConfig: router),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('parent_reads_question')), findsOneWidget);
+    expect(find.byKey(const Key('question_audio')), findsNothing);
   });
 
   testWidgets('choose step: wrong answer allows retry, right answer unlocks next',
