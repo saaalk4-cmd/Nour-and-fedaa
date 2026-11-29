@@ -31,3 +31,4 @@ secrets.*
 
 # Firebase native config (values live in lib/firebase_options.dart)
 google-services.json
+__pycache__/
