@@ -18,7 +18,8 @@
         "كسرة"
       ],
       "answer": 0,
-      "prompt": "بَ"
+      "prompt": "بَ",
+      "audio": "assets/audio/atfal/a_arabic_l3_harakat_0.mp3"
     },
     {
       "type": "choose",
@@ -29,7 +30,8 @@
         "فتحة"
       ],
       "answer": 1,
-      "prompt": "بُ"
+      "prompt": "بُ",
+      "audio": "assets/audio/atfal/a_arabic_l3_harakat_1.mp3"
     },
     {
       "type": "choose",
@@ -40,7 +42,8 @@
         "كسرة"
       ],
       "answer": 2,
-      "prompt": "بِ"
+      "prompt": "بِ",
+      "audio": "assets/audio/atfal/a_arabic_l3_harakat_2.mp3"
     },
     {
       "type": "choose",
@@ -50,11 +53,13 @@
         "بَ",
         "بِ"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/atfal/a_arabic_l3_harakat_3.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

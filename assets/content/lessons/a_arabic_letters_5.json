@@ -26,7 +26,8 @@
         "ظرف",
         "عنب"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/atfal/a_arabic_letters_5_1.mp3"
     },
     {
       "type": "choose",
@@ -42,7 +43,8 @@
         "غيمة",
         "عنب"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/atfal/a_arabic_letters_5_2.mp3"
     },
     {
       "type": "choose",
@@ -58,7 +60,8 @@
         "عنب",
         "فيل"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/atfal/a_arabic_letters_5_3.mp3"
     },
     {
       "type": "choose",
@@ -74,11 +77,13 @@
         "فيل",
         "عنب"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/atfal/a_arabic_letters_5_4.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

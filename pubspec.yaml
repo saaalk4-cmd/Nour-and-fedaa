@@ -41,6 +41,7 @@ flutter:
     - assets/content/sessions/
     - assets/audio/
     - assets/audio/by/
+    - assets/audio/atfal/
     - assets/brand/
 
 flutter_launcher_icons:

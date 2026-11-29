@@ -18,7 +18,8 @@
         "نار"
       ],
       "answer": 0,
-      "prompt": "🚪"
+      "prompt": "🚪",
+      "audio": "assets/audio/atfal/a_arabic_l3_build_0.mp3"
     },
     {
       "type": "choose",
@@ -29,7 +30,8 @@
         "قمر"
       ],
       "answer": 1,
-      "prompt": "✏️"
+      "prompt": "✏️",
+      "audio": "assets/audio/atfal/a_arabic_l3_build_1.mp3"
     },
     {
       "type": "choose",
@@ -40,7 +42,8 @@
         "شمس"
       ],
       "answer": 2,
-      "prompt": "☀️"
+      "prompt": "☀️",
+      "audio": "assets/audio/atfal/a_arabic_l3_build_2.mp3"
     },
     {
       "type": "choose",
@@ -51,11 +54,13 @@
         "برد"
       ],
       "answer": 0,
-      "prompt": "🌹"
+      "prompt": "🌹",
+      "audio": "assets/audio/atfal/a_arabic_l3_build_3.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

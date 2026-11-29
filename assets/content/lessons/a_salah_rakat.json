@@ -20,7 +20,8 @@
         "٤"
       ],
       "answer": 0,
-      "prompt": "🌅"
+      "prompt": "🌅",
+      "audio": "assets/audio/atfal/a_salah_rakat_1.mp3"
     },
     {
       "type": "choose",
@@ -31,7 +32,8 @@
         "٣"
       ],
       "answer": 1,
-      "prompt": "☀️"
+      "prompt": "☀️",
+      "audio": "assets/audio/atfal/a_salah_rakat_2.mp3"
     },
     {
       "type": "choose",
@@ -42,7 +44,8 @@
         "٤"
       ],
       "answer": 2,
-      "prompt": "🌤️"
+      "prompt": "🌤️",
+      "audio": "assets/audio/atfal/a_salah_rakat_3.mp3"
     },
     {
       "type": "choose",
@@ -53,7 +56,8 @@
         "٢"
       ],
       "answer": 0,
-      "prompt": "🌇"
+      "prompt": "🌇",
+      "audio": "assets/audio/atfal/a_salah_rakat_4.mp3"
     },
     {
       "type": "choose",
@@ -64,12 +68,14 @@
         "٣"
       ],
       "answer": 1,
-      "prompt": "🌙"
+      "prompt": "🌙",
+      "audio": "assets/audio/atfal/a_salah_rakat_5.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
   ],
-  "level": 2
+  "level": 2,
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

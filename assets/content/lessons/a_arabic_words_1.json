@@ -20,7 +20,8 @@
         "خ"
       ],
       "answer": 0,
-      "prompt": "باب"
+      "prompt": "باب",
+      "audio": "assets/audio/atfal/a_arabic_words_1_1.mp3"
     },
     {
       "type": "choose",
@@ -31,7 +32,8 @@
         "ز"
       ],
       "answer": 1,
-      "prompt": "بيت"
+      "prompt": "بيت",
+      "audio": "assets/audio/atfal/a_arabic_words_1_2.mp3"
     },
     {
       "type": "choose",
@@ -42,7 +44,8 @@
         "ق"
       ],
       "answer": 2,
-      "prompt": "قلم"
+      "prompt": "قلم",
+      "audio": "assets/audio/atfal/a_arabic_words_1_3.mp3"
     },
     {
       "type": "choose",
@@ -53,7 +56,8 @@
         "ز"
       ],
       "answer": 0,
-      "prompt": "شمس"
+      "prompt": "شمس",
+      "audio": "assets/audio/atfal/a_arabic_words_1_4.mp3"
     },
     {
       "type": "choose",
@@ -64,12 +68,14 @@
         "ح"
       ],
       "answer": 1,
-      "prompt": "كتاب"
+      "prompt": "كتاب",
+      "audio": "assets/audio/atfal/a_arabic_words_1_5.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
   ],
-  "level": 2
+  "level": 2,
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

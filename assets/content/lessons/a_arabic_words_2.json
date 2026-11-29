@@ -20,7 +20,8 @@
         "ز"
       ],
       "answer": 0,
-      "prompt": "فيل"
+      "prompt": "فيل",
+      "audio": "assets/audio/atfal/a_arabic_words_2_1.mp3"
     },
     {
       "type": "choose",
@@ -31,7 +32,8 @@
         "م"
       ],
       "answer": 1,
-      "prompt": "ورد"
+      "prompt": "ورد",
+      "audio": "assets/audio/atfal/a_arabic_words_2_2.mp3"
     },
     {
       "type": "choose",
@@ -42,7 +44,8 @@
         "ق"
       ],
       "answer": 2,
-      "prompt": "قمر"
+      "prompt": "قمر",
+      "audio": "assets/audio/atfal/a_arabic_words_2_3.mp3"
     },
     {
       "type": "choose",
@@ -53,7 +56,8 @@
         "ح"
       ],
       "answer": 0,
-      "prompt": "نهر"
+      "prompt": "نهر",
+      "audio": "assets/audio/atfal/a_arabic_words_2_4.mp3"
     },
     {
       "type": "choose",
@@ -64,12 +68,14 @@
         "ب"
       ],
       "answer": 1,
-      "prompt": "زيت"
+      "prompt": "زيت",
+      "audio": "assets/audio/atfal/a_arabic_words_2_5.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
   ],
-  "level": 2
+  "level": 2,
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }
