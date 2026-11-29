@@ -25,7 +25,8 @@
         "👍",
         "👎"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/by/q_sneeze_0.mp3"
     },
     {
       "type": "choose",
@@ -35,7 +36,8 @@
         "🤧",
         "🍽️"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/by/q_sneeze_1.mp3"
     },
     {
       "type": "reward",

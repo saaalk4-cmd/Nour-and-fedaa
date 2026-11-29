@@ -26,7 +26,8 @@
         "⚽",
         "🛏️"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/by/q_sleep_0.mp3"
     },
     {
       "type": "choose",
@@ -35,7 +36,8 @@
         "👍",
         "👎"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/by/q_sleep_1.mp3"
     },
     {
       "type": "reward",

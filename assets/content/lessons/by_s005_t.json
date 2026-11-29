@@ -26,7 +26,8 @@
         "🌽",
         "🐻"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/by/letterq_02.mp3"
     },
     {
       "type": "choose",
@@ -36,7 +37,8 @@
         "🚀",
         "🦆"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/by/letterq_01.mp3"
     },
     {
       "type": "choose",
@@ -46,7 +48,8 @@
         "🐻",
         "✉️"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/by/letterq_02.mp3"
     },
     {
       "type": "reward",

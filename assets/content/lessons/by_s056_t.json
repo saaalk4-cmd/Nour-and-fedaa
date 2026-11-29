@@ -25,7 +25,8 @@
         "👍",
         "👎"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/by/q_nabi_0.mp3"
     },
     {
       "type": "reward",

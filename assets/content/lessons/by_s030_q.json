@@ -10,7 +10,8 @@
   "steps": [
     {
       "type": "listen",
-      "prompt": "📖"
+      "prompt": "📖",
+      "audio": "assets/audio/by/surah_listen_113.mp3"
     },
     {
       "type": "surah",
@@ -19,7 +20,8 @@
     },
     {
       "type": "listen",
-      "prompt": "📖"
+      "prompt": "📖",
+      "audio": "assets/audio/by/surah_listen_112.mp3"
     },
     {
       "type": "surah",
@@ -30,5 +32,6 @@
       "type": "reward",
       "stars": 2
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

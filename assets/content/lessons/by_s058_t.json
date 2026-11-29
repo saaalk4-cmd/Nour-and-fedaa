@@ -15,7 +15,8 @@
         "👍",
         "👎"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/by/q_food_0.mp3"
     },
     {
       "type": "choose",
@@ -25,7 +26,8 @@
         "⚽",
         "🛏️"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/by/q_sleep_0.mp3"
     },
     {
       "type": "choose",
@@ -34,11 +36,13 @@
         "👍",
         "👎"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/by/q_sneeze_0.mp3"
     },
     {
       "type": "reward",
       "stars": 2
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }
