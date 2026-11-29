@@ -1,0 +1,635 @@
+{
+ "band": "nashia",
+ "sessions": [
+  {
+   "n": 1,
+   "unit": 1,
+   "unit_title": "أنا مسلم",
+   "lessons": [
+    "ny_s001_q",
+    "ny_ar_01"
+   ]
+  },
+  {
+   "n": 2,
+   "unit": 1,
+   "unit_title": "أنا مسلم",
+   "lessons": [
+    "ny_s002_q",
+    "n_salah_wudu"
+   ]
+  },
+  {
+   "n": 3,
+   "unit": 1,
+   "unit_title": "أنا مسلم",
+   "lessons": [
+    "ny_s003_q",
+    "ny_ar_02"
+   ]
+  },
+  {
+   "n": 4,
+   "unit": 1,
+   "unit_title": "أنا مسلم",
+   "lessons": [
+    "ny_s004_q",
+    "ny_aqeedah_pillars"
+   ]
+  },
+  {
+   "n": 5,
+   "unit": 1,
+   "unit_title": "أنا مسلم",
+   "lessons": [
+    "ny_s005_q",
+    "ny_ar_03"
+   ]
+  },
+  {
+   "n": 6,
+   "unit": 1,
+   "unit_title": "أنا مسلم",
+   "lessons": [
+    "ny_s006_q",
+    "ny_adhkar_food"
+   ]
+  },
+  {
+   "n": 7,
+   "unit": 1,
+   "unit_title": "أنا مسلم",
+   "lessons": [
+    "ny_s007_q",
+    "ny_ar_04"
+   ]
+  },
+  {
+   "n": 8,
+   "unit": 1,
+   "unit_title": "أنا مسلم",
+   "lessons": [
+    "ny_s008_q",
+    "ny_akhlaq_tongue"
+   ]
+  },
+  {
+   "n": 9,
+   "unit": 1,
+   "unit_title": "أنا مسلم",
+   "lessons": [
+    "ny_s009_q",
+    "ny_s009_t"
+   ]
+  },
+  {
+   "n": 10,
+   "unit": 1,
+   "unit_title": "أنا مسلم",
+   "lessons": [
+    "ny_s010_q",
+    "ny_s010_t"
+   ]
+  },
+  {
+   "n": 11,
+   "unit": 2,
+   "unit_title": "صلاتي نوري",
+   "lessons": [
+    "ny_s011_q",
+    "ny_ar_05"
+   ]
+  },
+  {
+   "n": 12,
+   "unit": 2,
+   "unit_title": "صلاتي نوري",
+   "lessons": [
+    "ny_s012_q",
+    "ny_salah_rivers"
+   ]
+  },
+  {
+   "n": 13,
+   "unit": 2,
+   "unit_title": "صلاتي نوري",
+   "lessons": [
+    "ny_s013_q",
+    "ny_ar_06"
+   ]
+  },
+  {
+   "n": 14,
+   "unit": 2,
+   "unit_title": "صلاتي نوري",
+   "lessons": [
+    "ny_s014_q",
+    "n_aqeedah_jibril"
+   ]
+  },
+  {
+   "n": 15,
+   "unit": 2,
+   "unit_title": "صلاتي نوري",
+   "lessons": [
+    "ny_s015_q",
+    "ny_ar_07"
+   ]
+  },
+  {
+   "n": 16,
+   "unit": 2,
+   "unit_title": "صلاتي نوري",
+   "lessons": [
+    "ny_s016_q",
+    "ny_adhkar_sleep"
+   ]
+  },
+  {
+   "n": 17,
+   "unit": 2,
+   "unit_title": "صلاتي نوري",
+   "lessons": [
+    "ny_s017_q",
+    "ny_ar_08"
+   ]
+  },
+  {
+   "n": 18,
+   "unit": 2,
+   "unit_title": "صلاتي نوري",
+   "lessons": [
+    "ny_s018_q",
+    "n_akhlaq_trust"
+   ]
+  },
+  {
+   "n": 19,
+   "unit": 2,
+   "unit_title": "صلاتي نوري",
+   "lessons": [
+    "ny_s019_q",
+    "ny_s019_t"
+   ]
+  },
+  {
+   "n": 20,
+   "unit": 2,
+   "unit_title": "صلاتي نوري",
+   "lessons": [
+    "ny_s020_q",
+    "ny_s020_t"
+   ]
+  },
+  {
+   "n": 21,
+   "unit": 3,
+   "unit_title": "طهارتي",
+   "lessons": [
+    "ny_s021_q",
+    "ny_ar_09"
+   ]
+  },
+  {
+   "n": 22,
+   "unit": 3,
+   "unit_title": "طهارتي",
+   "lessons": [
+    "ny_s022_q",
+    "ny_salah_tahara"
+   ]
+  },
+  {
+   "n": 23,
+   "unit": 3,
+   "unit_title": "طهارتي",
+   "lessons": [
+    "ny_s023_q",
+    "ny_ar_10"
+   ]
+  },
+  {
+   "n": 24,
+   "unit": 3,
+   "unit_title": "طهارتي",
+   "lessons": [
+    "ny_s024_q",
+    "ny_aqeedah_ikhlas"
+   ]
+  },
+  {
+   "n": 25,
+   "unit": 3,
+   "unit_title": "طهارتي",
+   "lessons": [
+    "ny_s025_q",
+    "ny_ar_11"
+   ]
+  },
+  {
+   "n": 26,
+   "unit": 3,
+   "unit_title": "طهارتي",
+   "lessons": [
+    "ny_s026_q",
+    "ny_adhkar_sneeze"
+   ]
+  },
+  {
+   "n": 27,
+   "unit": 3,
+   "unit_title": "طهارتي",
+   "lessons": [
+    "ny_s027_q",
+    "ny_ar_12"
+   ]
+  },
+  {
+   "n": 28,
+   "unit": 3,
+   "unit_title": "طهارتي",
+   "lessons": [
+    "ny_s028_q",
+    "ny_akhlaq_love"
+   ]
+  },
+  {
+   "n": 29,
+   "unit": 3,
+   "unit_title": "طهارتي",
+   "lessons": [
+    "ny_s029_q",
+    "ny_s029_t"
+   ]
+  },
+  {
+   "n": 30,
+   "unit": 3,
+   "unit_title": "طهارتي",
+   "lessons": [
+    "ny_s030_q",
+    "ny_s030_t"
+   ]
+  },
+  {
+   "n": 31,
+   "unit": 4,
+   "unit_title": "وقتي مع الله",
+   "lessons": [
+    "ny_s031_q",
+    "ny_ar_13"
+   ]
+  },
+  {
+   "n": 32,
+   "unit": 4,
+   "unit_title": "وقتي مع الله",
+   "lessons": [
+    "ny_s032_q",
+    "ny_salah_ontime"
+   ]
+  },
+  {
+   "n": 33,
+   "unit": 4,
+   "unit_title": "وقتي مع الله",
+   "lessons": [
+    "ny_s033_q",
+    "ny_ar_14"
+   ]
+  },
+  {
+   "n": 34,
+   "unit": 4,
+   "unit_title": "وقتي مع الله",
+   "lessons": [
+    "ny_s034_q",
+    "ny_aqeedah_angels"
+   ]
+  },
+  {
+   "n": 35,
+   "unit": 4,
+   "unit_title": "وقتي مع الله",
+   "lessons": [
+    "ny_s035_q",
+    "ny_ar_15"
+   ]
+  },
+  {
+   "n": 36,
+   "unit": 4,
+   "unit_title": "وقتي مع الله",
+   "lessons": [
+    "ny_s036_q",
+    "ny_adhkar_tasbih"
+   ]
+  },
+  {
+   "n": 37,
+   "unit": 4,
+   "unit_title": "وقتي مع الله",
+   "lessons": [
+    "ny_s037_q",
+    "ny_ar_16"
+   ]
+  },
+  {
+   "n": 38,
+   "unit": 4,
+   "unit_title": "وقتي مع الله",
+   "lessons": [
+    "ny_s038_q",
+    "n_akhlaq_neighbors"
+   ]
+  },
+  {
+   "n": 39,
+   "unit": 4,
+   "unit_title": "وقتي مع الله",
+   "lessons": [
+    "ny_s039_q",
+    "ny_s039_t"
+   ]
+  },
+  {
+   "n": 40,
+   "unit": 4,
+   "unit_title": "وقتي مع الله",
+   "lessons": [
+    "ny_s040_q",
+    "ny_s040_t"
+   ]
+  },
+  {
+   "n": 41,
+   "unit": 5,
+   "unit_title": "أخلاق المسلم",
+   "lessons": [
+    "ny_s041_q",
+    "ny_ar_17"
+   ]
+  },
+  {
+   "n": 42,
+   "unit": 5,
+   "unit_title": "أخلاق المسلم",
+   "lessons": [
+    "ny_s042_q",
+    "ny_salah_jamaa"
+   ]
+  },
+  {
+   "n": 43,
+   "unit": 5,
+   "unit_title": "أخلاق المسلم",
+   "lessons": [
+    "ny_s043_q",
+    "ny_ar_18"
+   ]
+  },
+  {
+   "n": 44,
+   "unit": 5,
+   "unit_title": "أخلاق المسلم",
+   "lessons": [
+    "ny_s044_q",
+    "ny_aqeedah_amal"
+   ]
+  },
+  {
+   "n": 45,
+   "unit": 5,
+   "unit_title": "أخلاق المسلم",
+   "lessons": [
+    "ny_s045_q",
+    "ny_ar_19"
+   ]
+  },
+  {
+   "n": 46,
+   "unit": 5,
+   "unit_title": "أخلاق المسلم",
+   "lessons": [
+    "ny_s046_q",
+    "ny_adhkar_istighfar"
+   ]
+  },
+  {
+   "n": 47,
+   "unit": 5,
+   "unit_title": "أخلاق المسلم",
+   "lessons": [
+    "ny_s047_q",
+    "ny_ar_20"
+   ]
+  },
+  {
+   "n": 48,
+   "unit": 5,
+   "unit_title": "أخلاق المسلم",
+   "lessons": [
+    "ny_s048_q",
+    "ny_akhlaq_speech"
+   ]
+  },
+  {
+   "n": 49,
+   "unit": 5,
+   "unit_title": "أخلاق المسلم",
+   "lessons": [
+    "ny_s049_q",
+    "ny_s049_t"
+   ]
+  },
+  {
+   "n": 50,
+   "unit": 5,
+   "unit_title": "أخلاق المسلم",
+   "lessons": [
+    "ny_s050_q",
+    "ny_s050_t"
+   ]
+  },
+  {
+   "n": 51,
+   "unit": 6,
+   "unit_title": "صدقي وأمانتي",
+   "lessons": [
+    "ny_s051_q",
+    "ny_ar_21"
+   ]
+  },
+  {
+   "n": 52,
+   "unit": 6,
+   "unit_title": "صدقي وأمانتي",
+   "lessons": [
+    "ny_s052_q",
+    "n_salah_wudu"
+   ]
+  },
+  {
+   "n": 53,
+   "unit": 6,
+   "unit_title": "صدقي وأمانتي",
+   "lessons": [
+    "ny_s053_q",
+    "ny_ar_22"
+   ]
+  },
+  {
+   "n": 54,
+   "unit": 6,
+   "unit_title": "صدقي وأمانتي",
+   "lessons": [
+    "ny_s054_q",
+    "n_aqeedah_jibril"
+   ]
+  },
+  {
+   "n": 55,
+   "unit": 6,
+   "unit_title": "صدقي وأمانتي",
+   "lessons": [
+    "ny_s055_q",
+    "ny_ar_23"
+   ]
+  },
+  {
+   "n": 56,
+   "unit": 6,
+   "unit_title": "صدقي وأمانتي",
+   "lessons": [
+    "ny_s056_q",
+    "n_adhkar_two_words"
+   ]
+  },
+  {
+   "n": 57,
+   "unit": 6,
+   "unit_title": "صدقي وأمانتي",
+   "lessons": [
+    "ny_s057_q",
+    "ny_ar_24"
+   ]
+  },
+  {
+   "n": 58,
+   "unit": 6,
+   "unit_title": "صدقي وأمانتي",
+   "lessons": [
+    "ny_s058_q",
+    "ny_akhlaq_truth"
+   ]
+  },
+  {
+   "n": 59,
+   "unit": 6,
+   "unit_title": "صدقي وأمانتي",
+   "lessons": [
+    "ny_s059_q",
+    "ny_s059_t"
+   ]
+  },
+  {
+   "n": 60,
+   "unit": 6,
+   "unit_title": "صدقي وأمانتي",
+   "lessons": [
+    "ny_s060_q",
+    "ny_s060_t"
+   ]
+  },
+  {
+   "n": 61,
+   "unit": 7,
+   "unit_title": "مراجعة السنة",
+   "lessons": [
+    "ny_s061_q",
+    "ny_ar_25"
+   ]
+  },
+  {
+   "n": 62,
+   "unit": 7,
+   "unit_title": "مراجعة السنة",
+   "lessons": [
+    "ny_s062_q",
+    "ny_salah_rivers"
+   ]
+  },
+  {
+   "n": 63,
+   "unit": 7,
+   "unit_title": "مراجعة السنة",
+   "lessons": [
+    "ny_s063_q",
+    "ny_ar_26"
+   ]
+  },
+  {
+   "n": 64,
+   "unit": 7,
+   "unit_title": "مراجعة السنة",
+   "lessons": [
+    "ny_s064_q",
+    "ny_aqeedah_pillars"
+   ]
+  },
+  {
+   "n": 65,
+   "unit": 7,
+   "unit_title": "مراجعة السنة",
+   "lessons": [
+    "ny_s065_q",
+    "ny_ar_27"
+   ]
+  },
+  {
+   "n": 66,
+   "unit": 7,
+   "unit_title": "مراجعة السنة",
+   "lessons": [
+    "ny_s066_q",
+    "ny_adhkar_tasbih"
+   ]
+  },
+  {
+   "n": 67,
+   "unit": 7,
+   "unit_title": "مراجعة السنة",
+   "lessons": [
+    "ny_s067_q",
+    "ny_ar_28"
+   ]
+  },
+  {
+   "n": 68,
+   "unit": 7,
+   "unit_title": "مراجعة السنة",
+   "lessons": [
+    "ny_s068_q",
+    "n_akhlaq_bullying"
+   ]
+  },
+  {
+   "n": 69,
+   "unit": 7,
+   "unit_title": "مراجعة السنة",
+   "lessons": [
+    "ny_s069_q",
+    "ny_s069_t"
+   ]
+  },
+  {
+   "n": 70,
+   "unit": 7,
+   "unit_title": "مراجعة السنة",
+   "lessons": [
+    "ny_s070_q",
+    "ny_s070_t"
+   ]
+  }
+ ]
+}

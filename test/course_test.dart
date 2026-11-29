@@ -101,6 +101,35 @@ void main() {
     expect(arabic, [...arabic]..sort());
   });
 
+  test('nashia year: 70 sessions, Quran first, all lessons valid and reachable',
+      () async {
+    final all = await SessionRepository().forBand(AgeBand.nashia);
+    expect(all.length, 70);
+    final repo = LessonRepository();
+    final surahs = <int>{};
+    for (final s in all) {
+      expect(s.lessons.length, 2);
+      final q = await repo.byId(s.lessons[0]);
+      expect(q.sourceType, 'quran', reason: q.id);
+      surahs.addAll(q.steps.where((x) => x.type == StepType.surah).map((x) => x.surah));
+      final b = await repo.byId(s.lessons[1]);
+      expect(b.band, AgeBand.nashia, reason: b.id);
+      for (final st in [...q.steps, ...b.steps]) {
+        if (st.type == StepType.choose) {
+          expect(st.options.toSet().length, st.options.length, reason: b.id);
+          expect(st.answer, inInclusiveRange(0, st.options.length - 1), reason: b.id);
+        }
+      }
+    }
+    expect(surahs.containsAll({93, 94, 95, 97, 99, 100, 101}), isTrue);
+    final arabic = [
+      for (final s in all)
+        if (s.lessons[1].startsWith('ny_ar_')) s.lessons[1]
+    ];
+    expect(arabic.length, 28);
+    expect(arabic, [...arabic]..sort());
+  });
+
   test('atfal Arabic marks: the right option really carries the asked mark',
       () async {
     final repo = LessonRepository();

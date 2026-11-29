@@ -1,0 +1,56 @@
+{
+  "id": "ny_ar_10",
+  "title": "الفعل المضارع",
+  "icon": "📝",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_nashia_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أيّ فعل مضارع؟",
+      "options": [
+        "يَقْرَأُ",
+        "قَرَأَ",
+        "اقْرَأْ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "أيّ فعل مضارع؟",
+      "options": [
+        "لَعِبْنَا",
+        "نَلْعَبُ",
+        "الْعَبُوا"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "أكمل: الآنَ … الطِّفْلُ الحَلِيبَ.",
+      "options": [
+        "شَرِبَ",
+        "اشْرَبْ",
+        "يَشْرَبُ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "يبدأ الفعل المضارع بأحد حروف…",
+      "options": [
+        "«أنيت»: أ، ن، ي، ت",
+        "المدّ",
+        "اللام الشمسية"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

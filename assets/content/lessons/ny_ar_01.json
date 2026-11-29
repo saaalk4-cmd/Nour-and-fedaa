@@ -1,0 +1,56 @@
+{
+  "id": "ny_ar_01",
+  "title": "الاسم والفعل والحرف ١",
+  "icon": "📝",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_nashia_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "«كِتَابٌ» نوعها…",
+      "options": [
+        "اسم",
+        "فعل",
+        "حرف"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "«كَتَبَ» نوعها…",
+      "options": [
+        "اسم",
+        "فعل",
+        "حرف"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "«فِي» نوعها…",
+      "options": [
+        "اسم",
+        "فعل",
+        "حرف"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "«مَدْرَسَةٌ» نوعها…",
+      "options": [
+        "اسم",
+        "فعل",
+        "حرف"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

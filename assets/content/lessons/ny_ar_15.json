@@ -1,0 +1,55 @@
+{
+  "id": "ny_ar_15",
+  "title": "الجملة الفعلية",
+  "icon": "📝",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_nashia_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أيّ جملة فعلية؟",
+      "options": [
+        "المُعَلِّمُ حَاضِرٌ",
+        "الفَصْلُ نَظِيفٌ",
+        "حَضَرَ المُعَلِّمُ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "تبدأ الجملة الفعلية بـ…",
+      "options": [
+        "فعل",
+        "اسم",
+        "حرف جر"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "أيّ جملة فعلية؟",
+      "options": [
+        "العُصْفُورُ صَغِيرٌ",
+        "يَطِيرُ العُصْفُورُ",
+        "القَفَصُ وَاسِعٌ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "«سَافَرَ أَبِي» جملة…",
+      "options": [
+        "اسمية",
+        "فعلية"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

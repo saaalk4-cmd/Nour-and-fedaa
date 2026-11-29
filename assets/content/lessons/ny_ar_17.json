@@ -1,0 +1,56 @@
+{
+  "id": "ny_ar_17",
+  "title": "الصفة والموصوف ١",
+  "icon": "📝",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_nashia_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أكمل: هَذَا وَلَدٌ …",
+      "options": [
+        "مُؤَدَّبَةٌ",
+        "مُؤَدَّبٌ",
+        "مُؤَدَّبُونَ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "أكمل: رَأَيْتُ زَهْرَةً …",
+      "options": [
+        "جَمِيلٌ",
+        "جَمِيلَةٌ",
+        "جَمِيلَةً"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "ما الصفة في «سَكَنْتُ بَيْتًا كَبِيرًا»؟",
+      "options": [
+        "كَبِيرًا",
+        "بَيْتًا",
+        "سَكَنْتُ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "ما الموصوف في «القَمَرُ المُنِيرُ جَمِيلٌ»؟",
+      "options": [
+        "المُنِيرُ",
+        "القَمَرُ",
+        "جَمِيلٌ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

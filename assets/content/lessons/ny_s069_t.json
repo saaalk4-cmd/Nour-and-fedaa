@@ -1,0 +1,77 @@
+{
+  "id": "ny_s069_t",
+  "title": "مراجعة الوحدة",
+  "icon": "🔁",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: ny_salah_rivers، ny_aqeedah_pillars، ny_adhkar_tasbih، n_akhlaq_bullying، ny_ar_25، ny_ar_26.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "كم مرة يغتسل في النهر كل يوم؟",
+      "options": [
+        "مرة",
+        "خمسًا",
+        "عشرًا"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "أيّ هذه من أركان الإسلام في الحديث؟",
+      "options": [
+        "إيتاء الزكاة",
+        "السفر",
+        "التجارة"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "ما الذكر في الحديث؟",
+      "options": [
+        "الله أكبر",
+        "لا إله إلا الله",
+        "سبحان الله وبحمده"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "زملاؤك يسخرون من طالب جديد. ماذا تفعل؟",
+      "options": [
+        "أضحك معهم",
+        "أقف معه وأخبر المعلّم",
+        "أصوّره"
+      ],
+      "answer": 1,
+      "prompt": "🏫"
+    },
+    {
+      "type": "choose",
+      "question": "ما العلامة في آخر التعجب: «مَا أَجْمَلَ السَّمَاءَ …»",
+      "options": [
+        "؟",
+        "!",
+        "،"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كلمة صحيحة الكتابة؟",
+      "options": [
+        "شَجَرَةٌ",
+        "شَجَرَتٌ",
+        "شَجَرَهٌ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

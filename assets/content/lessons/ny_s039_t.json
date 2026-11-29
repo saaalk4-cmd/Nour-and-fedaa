@@ -1,0 +1,77 @@
+{
+  "id": "ny_s039_t",
+  "title": "مراجعة الوحدة",
+  "icon": "🔁",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: ny_salah_ontime، ny_aqeedah_angels، ny_adhkar_tasbih، n_akhlaq_neighbors، ny_ar_13، ny_ar_14.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "ثم أيّ؟",
+      "options": [
+        "برّ الوالدين",
+        "السفر",
+        "التجارة"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "«سلام هي حتى مطلع …»",
+      "options": [
+        "الشمس",
+        "القمر",
+        "الفجر"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "ما الذكر في الحديث؟",
+      "options": [
+        "الله أكبر",
+        "لا إله إلا الله",
+        "سبحان الله وبحمده"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "الوقت متأخر والجيران نائمون. ماذا تفعل؟",
+      "options": [
+        "ألعب بصوت عالٍ",
+        "أخفض صوتي",
+        "أطرق بابهم"
+      ],
+      "answer": 1,
+      "prompt": "🌙"
+    },
+    {
+      "type": "choose",
+      "question": "تبدأ الجملة الاسمية بـ…",
+      "options": [
+        "فعل",
+        "اسم",
+        "حرف جر"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "أكمل بالخبر الصحيح: الشَّمْسُ …",
+      "options": [
+        "مُشْرِقَةٌ",
+        "مُشْرِقَةً",
+        "مُشْرِقَةٍ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "ny_s033_q",
+  "title": "سورة القدر",
+  "icon": "📖",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "quran",
+  "source_note": "النص من مشروع تنزيل عبر AlQuran Cloud، والتلاوة للشيخ محمد أيوب (مجمع الملك فهد) أونلاين. ترخيص التلاوة مؤكَّد بقرار صاحب المشروع (٢٧ نوفمبر ٢٠٢٦). سؤال الفهم من ألفاظ السورة نفسها.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "surah",
+      "surah": 97,
+      "repeat_each": 3
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

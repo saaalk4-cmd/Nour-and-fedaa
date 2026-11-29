@@ -1,0 +1,50 @@
+{
+  "id": "ny_akhlaq_truth",
+  "title": "الصدق يهدي إلى البر",
+  "icon": "✅",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 6094؛ النص من مجموعة hadith-api المفتوحة ومطابق لـ sunnah.com، وأسئلة الفهم مأخوذة من نص الحديث نفسه.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_6094"
+    },
+    {
+      "type": "choose",
+      "question": "«إنّ الصدق يهدي إلى …»",
+      "options": [
+        "الفجور",
+        "البر",
+        "التعب"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "«وإنّ البر يهدي إلى …»",
+      "options": [
+        "النار",
+        "السوق",
+        "الجنة"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "«وإنّ الكذب يهدي إلى …»",
+      "options": [
+        "الفجور",
+        "البر",
+        "الجنة"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

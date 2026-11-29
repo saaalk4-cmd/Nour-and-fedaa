@@ -1,0 +1,46 @@
+{
+  "id": "ny_aqeedah_amal",
+  "title": "كل عمل محفوظ",
+  "icon": "⚖️",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "quran",
+  "source_note": "سورة الزلزلة ٤–٨، والنص القرآني مطابق لمصحف تنزيل عبر AlQuran Cloud. الأسئلة من ألفاظ الآيات نفسها.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "«فمن يعمل مثقال ذرة خيرًا …»",
+      "options": [
+        "ينسه",
+        "يره",
+        "يتركه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "«يومئذ تحدّث …» (الأرض)",
+      "options": [
+        "أسرارها",
+        "أشجارها",
+        "أخبارها"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "«يومئذ يصدر الناس أشتاتًا ليُروا …»",
+      "options": [
+        "أعمالهم",
+        "أموالهم",
+        "بيوتهم"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

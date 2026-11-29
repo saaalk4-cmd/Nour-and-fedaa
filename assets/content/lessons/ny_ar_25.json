@@ -1,0 +1,56 @@
+{
+  "id": "ny_ar_25",
+  "title": "علامات الترقيم",
+  "icon": "📝",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_nashia_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "ما العلامة في آخر السؤال: «أَيْنَ الكِتَابُ …»",
+      "options": [
+        "؟",
+        ".",
+        "!"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "ما العلامة في آخر التعجب: «مَا أَجْمَلَ السَّمَاءَ …»",
+      "options": [
+        "؟",
+        "!",
+        "،"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "ما العلامة في آخر الجملة التامة: «العِلْمُ نُورٌ …»",
+      "options": [
+        "؟",
+        "!",
+        "."
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "ما العلامة بين المعدودات: «اشْتَرَيْتُ تُفَّاحًا … وَمَوْزًا»",
+      "options": [
+        "،",
+        "؟",
+        "!"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

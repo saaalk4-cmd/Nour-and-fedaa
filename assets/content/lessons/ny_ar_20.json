@@ -1,0 +1,56 @@
+{
+  "id": "ny_ar_20",
+  "title": "حروف الجر ٢",
+  "icon": "📝",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_nashia_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "الاسم بعد حرف الجر يكون…",
+      "options": [
+        "مرفوعًا",
+        "مجرورًا",
+        "منصوبًا"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "أكمل: جَلَسَ الطَّائِرُ عَلَى …",
+      "options": [
+        "الغُصْنُ",
+        "الغُصْنَ",
+        "الغُصْنِ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "ما حرف الجر في «سَافَرْنَا بِالقِطَارِ»؟",
+      "options": [
+        "الباء",
+        "القطار",
+        "سافرنا"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "أيّ جملة فيها حرف جر؟",
+      "options": [
+        "نَامَ الطِّفْلُ",
+        "نَامَ الطِّفْلُ فِي سَرِيرِهِ",
+        "الطِّفْلُ نَائِمٌ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

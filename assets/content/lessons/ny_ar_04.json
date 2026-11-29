@@ -1,0 +1,56 @@
+{
+  "id": "ny_ar_04",
+  "title": "أنواع الجمع",
+  "icon": "📝",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_nashia_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "جمع «مُسْلِمٌ» جمعَ مذكرٍ سالمًا:",
+      "options": [
+        "مُسْلِمُونَ",
+        "مُسْلِمَاتٌ",
+        "مُسْلِمَانِ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "جمع «مُعَلِّمَةٌ» جمعَ مؤنثٍ سالمًا:",
+      "options": [
+        "مُعَلِّمُونَ",
+        "مُعَلِّمَاتٌ",
+        "مُعَلِّمَتَانِ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "جمع «قَلَمٌ» جمعَ تكسير:",
+      "options": [
+        "قَلَمَانِ",
+        "قَلَمَاتٌ",
+        "أَقْلَامٌ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "«بُيُوتٌ» جمعُ…",
+      "options": [
+        "تكسير",
+        "مذكر سالم",
+        "مؤنث سالم"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

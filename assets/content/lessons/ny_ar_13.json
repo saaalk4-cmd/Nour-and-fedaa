@@ -1,0 +1,55 @@
+{
+  "id": "ny_ar_13",
+  "title": "الجملة الاسمية",
+  "icon": "📝",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_nashia_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أيّ جملة اسمية؟",
+      "options": [
+        "السَّمَاءُ صَافِيَةٌ",
+        "طَلَعَتِ الشَّمْسُ",
+        "نَامَ الطِّفْلُ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "تبدأ الجملة الاسمية بـ…",
+      "options": [
+        "فعل",
+        "اسم",
+        "حرف جر"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "أيّ جملة اسمية؟",
+      "options": [
+        "قَرَأَ عَلِيٌّ",
+        "يَلْعَبُ الوَلَدُ",
+        "الوَرْدُ جَمِيلٌ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "«العِلْمُ نُورٌ» جملة…",
+      "options": [
+        "فعلية",
+        "اسمية"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

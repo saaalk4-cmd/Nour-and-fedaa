@@ -1,0 +1,56 @@
+{
+  "id": "ny_ar_02",
+  "title": "الاسم والفعل والحرف ٢",
+  "icon": "📝",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_nashia_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أيّ كلمة فعل؟",
+      "options": [
+        "حَدِيقَةٌ",
+        "يَلْعَبُ",
+        "عَلَى"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كلمة حرف؟",
+      "options": [
+        "بَابٌ",
+        "جَلَسَ",
+        "مِنْ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كلمة اسم؟",
+      "options": [
+        "شَجَرَةٌ",
+        "ذَهَبَ",
+        "إِلَى"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "في جملة «ذَهَبَ أَحْمَدُ إِلَى المَسْجِدِ»، ما الحرف؟",
+      "options": [
+        "ذَهَبَ",
+        "إِلَى",
+        "أَحْمَدُ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

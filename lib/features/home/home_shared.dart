@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../data/providers.dart';
+import '../../domain/arabic_digits.dart';
 
 /// شريط التنقل السفلي لفئات الأطفال الأكبر.
 class HomeTabs extends StatelessWidget {
@@ -133,6 +136,63 @@ class SectionCard extends StatelessWidget {
                   ],
                 ),
               ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// «حصة اليوم» من منهج السنة: رقم الحصة ووحدتها ودرساها.
+class TodaySessionCard extends ConsumerWidget {
+  const TodaySessionCard({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final today = ref.watch(todaySessionProvider).valueOrNull;
+    if (today == null) return const SizedBox.shrink();
+    final s = today.session;
+    final doneCount = s.lessons.where(today.done.contains).length;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: Material(
+        color: AppColors.terracotta,
+        borderRadius: BorderRadius.circular(26),
+        child: InkWell(
+          key: const Key('today_session_card'),
+          borderRadius: BorderRadius.circular(26),
+          onTap: () => context.push('/session/${s.n}'),
+          child: Padding(
+            padding: const EdgeInsets.all(18),
+            child: Row(
+              children: [
+                const Text('🗓️', style: TextStyle(fontSize: 42)),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text('حصة اليوم',
+                          style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 24,
+                              fontWeight: FontWeight.w800)),
+                      Text(
+                          'الحصة ${toArabicDigits(s.n)} من ${toArabicDigits(today.total)} • ${s.unitTitle}',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(color: Colors.white, fontSize: 16)),
+                    ],
+                  ),
+                ),
+                for (var i = 0; i < s.lessons.length; i++)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 3),
+                    child: Text(i < doneCount ? '🌸' : '⚪',
+                        style: const TextStyle(fontSize: 24)),
+                  ),
+              ],
             ),
           ),
         ),

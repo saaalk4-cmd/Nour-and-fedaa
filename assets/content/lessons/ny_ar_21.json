@@ -1,0 +1,55 @@
+{
+  "id": "ny_ar_21",
+  "title": "الاسم الموصول",
+  "icon": "📝",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_nashia_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أكمل: جَاءَ الوَلَدُ … فَازَ.",
+      "options": [
+        "الَّتِي",
+        "الَّذِينَ",
+        "الَّذِي"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "أكمل: نَجَحَتِ الطَّالِبَةُ … اجْتَهَدَتْ.",
+      "options": [
+        "الَّتِي",
+        "الَّذِي",
+        "الَّذِينَ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "أكمل: أُحِبُّ الأَصْدِقَاءَ … يَصْدُقُونَ.",
+      "options": [
+        "الَّذِي",
+        "الَّذِينَ",
+        "الَّتِي"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "«الَّذِي» للمفرد…",
+      "options": [
+        "المؤنث",
+        "المذكر"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

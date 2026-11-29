@@ -1,0 +1,55 @@
+{
+  "id": "ny_ar_05",
+  "title": "المذكّر والمؤنّث",
+  "icon": "📝",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_nashia_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "مؤنث «طَالِبٌ»:",
+      "options": [
+        "طُلَّابٌ",
+        "طَالِبَةٌ",
+        "طَالِبَانِ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كلمة مؤنثة؟",
+      "options": [
+        "قَمَرٌ",
+        "بَابٌ",
+        "شَجَرَةٌ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "مذكر «مُمَرِّضَةٌ»:",
+      "options": [
+        "مُمَرِّضٌ",
+        "مُمَرِّضَاتٌ",
+        "مَرِيضٌ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "«شَمْسٌ»: مذكر أم مؤنث؟",
+      "options": [
+        "مؤنث",
+        "مذكر"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

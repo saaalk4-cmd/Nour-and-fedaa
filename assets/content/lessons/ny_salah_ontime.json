@@ -1,0 +1,50 @@
+{
+  "id": "ny_salah_ontime",
+  "title": "الصلاة على وقتها",
+  "icon": "⏰",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 527؛ النص من مجموعة hadith-api المفتوحة ومطابق لـ sunnah.com، وأسئلة الفهم مأخوذة من نص الحديث نفسه.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_527"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ العمل أحبّ إلى الله؟",
+      "options": [
+        "النوم مبكرًا",
+        "كثرة الكلام",
+        "الصلاة على وقتها"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "ثم أيّ؟",
+      "options": [
+        "برّ الوالدين",
+        "السفر",
+        "التجارة"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "كم عملًا ذُكر في الحديث؟",
+      "options": [
+        "خمسة",
+        "ثلاثة",
+        "عشرة"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

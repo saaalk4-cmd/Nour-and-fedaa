@@ -1,0 +1,50 @@
+{
+  "id": "ny_adhkar_food",
+  "title": "يا غلام سمِّ الله",
+  "icon": "🍽️",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 5376؛ النص من مجموعة hadith-api المفتوحة ومطابق لـ sunnah.com، وأسئلة الفهم مأخوذة من نص الحديث نفسه.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_5376"
+    },
+    {
+      "type": "choose",
+      "question": "ماذا قال النبي ﷺ للغلام أولًا؟",
+      "options": [
+        "اغسل يدك",
+        "اجلس",
+        "سمِّ الله"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "بأيّ يد نأكل؟",
+      "options": [
+        "باليمين",
+        "بالشمال",
+        "بأيّ يد"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "من أين نأكل من الطبق؟",
+      "options": [
+        "من وسطه",
+        "مما يليك",
+        "من أمام غيري"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

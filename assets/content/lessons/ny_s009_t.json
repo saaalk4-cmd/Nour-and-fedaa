@@ -1,0 +1,77 @@
+{
+  "id": "ny_s009_t",
+  "title": "مراجعة الوحدة",
+  "icon": "🔁",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: n_salah_wudu، ny_aqeedah_pillars، ny_adhkar_food، ny_akhlaq_tongue، ny_ar_01، ny_ar_02.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "ماذا فعل بعد غسل الكفّين؟",
+      "options": [
+        "مضمض واستنشق",
+        "غسل رجليه",
+        "صلّى"
+      ],
+      "answer": 0,
+      "prompt": "💧"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ هذه من أركان الإسلام في الحديث؟",
+      "options": [
+        "إيتاء الزكاة",
+        "السفر",
+        "التجارة"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "ماذا قال النبي ﷺ للغلام أولًا؟",
+      "options": [
+        "اغسل يدك",
+        "اجلس",
+        "سمِّ الله"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "«والمهاجر من هجر …»",
+      "options": [
+        "بيته",
+        "أصحابه",
+        "ما نهى الله عنه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "«كَتَبَ» نوعها…",
+      "options": [
+        "اسم",
+        "فعل",
+        "حرف"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كلمة اسم؟",
+      "options": [
+        "شَجَرَةٌ",
+        "ذَهَبَ",
+        "إِلَى"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

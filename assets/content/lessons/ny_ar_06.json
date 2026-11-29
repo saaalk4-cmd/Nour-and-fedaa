@@ -1,0 +1,56 @@
+{
+  "id": "ny_ar_06",
+  "title": "ضمائر المتكلم والمخاطب",
+  "icon": "📝",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_nashia_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أكمل: … أَقْرَأُ القُرْآنَ.",
+      "options": [
+        "هُوَ",
+        "هِيَ",
+        "أَنَا"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "أكمل: يَا سَارَةُ، … تَلْعَبِينَ فِي الحَدِيقَةِ.",
+      "options": [
+        "أَنْتِ",
+        "أَنْتَ",
+        "أَنَا"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "أكمل: … نُصَلِّي فِي المَسْجِدِ.",
+      "options": [
+        "أَنْتُمْ",
+        "نَحْنُ",
+        "هُمْ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "أكمل: يَا أَحْمَدُ، … طَالِبٌ مُجْتَهِدٌ.",
+      "options": [
+        "أَنْتِ",
+        "هِيَ",
+        "أَنْتَ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

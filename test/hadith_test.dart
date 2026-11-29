@@ -53,7 +53,25 @@ void main() {
     expect(takbir.matn, contains('رَبَّنَا لَكَ الْحَمْدُ'));
     final istighfar = await repo.byId('bukhari_6307');
     expect(istighfar.matn, contains('أَكْثَرَ مِنْ سَبْعِينَ مَرَّةً'));
+    // أحاديث منهج الناشئة.
+    final nashia = {
+      'bukhari_10': 'مِنْ لِسَانِهِ وَيَدِهِ',
+      'bukhari_13': 'مَا يُحِبُّ لِنَفْسِهِ',
+      'bukhari_135': 'حَتَّى يَتَوَضَّأَ',
+      'bukhari_528': 'يَمْحُو اللَّهُ بِهَا الْخَطَايَا',
+      'bukhari_6018': 'فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ',
+      'bukhari_6094': 'إِنَّ الصِّدْقَ يَهْدِي إِلَى الْبِرِّ',
+    };
+    final extra = <dynamic>[];
+    for (final e in nashia.entries) {
+      final h = await repo.byId(e.key);
+      expect(h.matn, contains(e.value), reason: e.key);
+      extra.add(h);
+    }
+    // الحدث في ١٣٥ يُعرض قول النبي ﷺ وحده، وبقية الرواية محفوظة.
+    expect((await repo.byId('bukhari_135')).matn.contains('فُسَاءٌ'), isFalse);
     for (final h in [
+      ...extra,
       pillars,
       food,
       sleep,

@@ -1,0 +1,56 @@
+{
+  "id": "ny_ar_09",
+  "title": "الفعل الماضي",
+  "icon": "📝",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_nashia_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أيّ فعل ماضٍ؟",
+      "options": [
+        "يَشْرَبُ",
+        "اشْرَبْ",
+        "شَرِبَ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "أيّ فعل ماضٍ؟",
+      "options": [
+        "نَامَ",
+        "يَنَامُ",
+        "نَمْ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "أكمل: أَمْسِ … أَحْمَدُ الدَّرْسَ.",
+      "options": [
+        "يَكْتُبُ",
+        "كَتَبَ",
+        "اكْتُبْ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "الفعل الماضي يدلّ على…",
+      "options": [
+        "حدث يقع الآن",
+        "طلب حدث",
+        "حدث وانتهى"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

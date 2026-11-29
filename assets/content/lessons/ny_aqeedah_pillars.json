@@ -1,0 +1,60 @@
+{
+  "id": "ny_aqeedah_pillars",
+  "title": "بُني الإسلام على خمس",
+  "icon": "🕌",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 8؛ النص من مجموعة hadith-api المفتوحة ومطابق لـ sunnah.com، وأسئلة الفهم مأخوذة من نص الحديث نفسه.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_8"
+    },
+    {
+      "type": "choose",
+      "question": "بُني الإسلام على…",
+      "options": [
+        "ثلاث",
+        "خمس",
+        "سبع"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "أول ما ذُكر في الحديث:",
+      "options": [
+        "الحج",
+        "صوم رمضان",
+        "شهادة أن لا إله إلا الله وأن محمدًا رسول الله"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "أيّ هذه من أركان الإسلام في الحديث؟",
+      "options": [
+        "إيتاء الزكاة",
+        "السفر",
+        "التجارة"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "الصوم المذكور في الحديث صوم…",
+      "options": [
+        "يوم الاثنين",
+        "رمضان",
+        "يوم عرفة"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

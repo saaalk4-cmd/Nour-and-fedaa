@@ -1,0 +1,66 @@
+{
+  "id": "ny_s050_t",
+  "title": "احتفال وحدة «أخلاق المسلم»",
+  "icon": "🎉",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: ny_ar_19، ny_ar_20، ny_salah_jamaa، ny_aqeedah_amal، ny_akhlaq_speech.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أكمل: ذَهَبْتُ … المَدْرَسَةِ.",
+      "options": [
+        "عَنْ",
+        "إِلَى",
+        "فِي"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "ما حرف الجر في «سَافَرْنَا بِالقِطَارِ»؟",
+      "options": [
+        "الباء",
+        "القطار",
+        "سافرنا"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "صلاة الجماعة تفضل صلاة الفذّ بكم درجة؟",
+      "options": [
+        "بسبع وعشرين",
+        "بعشر",
+        "بخمس"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "«يومئذ تحدّث …» (الأرض)",
+      "options": [
+        "أسرارها",
+        "أشجارها",
+        "أخبارها"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "«فليكرم …»",
+      "options": [
+        "نفسه",
+        "ماله",
+        "ضيفه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

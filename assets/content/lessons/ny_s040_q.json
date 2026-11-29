@@ -1,0 +1,32 @@
+{
+  "id": "ny_s040_q",
+  "title": "سورة القدر",
+  "icon": "📖",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "quran",
+  "source_note": "النص من مشروع تنزيل عبر AlQuran Cloud، والتلاوة للشيخ محمد أيوب (مجمع الملك فهد) أونلاين. ترخيص التلاوة مؤكَّد بقرار صاحب المشروع (٢٧ نوفمبر ٢٠٢٦). سؤال الفهم من ألفاظ السورة نفسها.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "surah",
+      "surah": 97,
+      "repeat_each": 1
+    },
+    {
+      "type": "choose",
+      "question": "«ليلة القدر خير من …»",
+      "options": [
+        "ألف يوم",
+        "ألف شهر",
+        "مئة شهر"
+      ],
+      "answer": 1,
+      "prompt": "📖"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

@@ -70,6 +70,7 @@ class TweenHome extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 14),
+            const TodaySessionCard(),
             Consumer(builder: (context, ref, _) {
               final a =
                   ref.watch(childActivityProvider).valueOrNull ?? const ChildActivity();

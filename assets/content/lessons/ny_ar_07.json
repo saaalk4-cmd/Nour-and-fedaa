@@ -1,0 +1,56 @@
+{
+  "id": "ny_ar_07",
+  "title": "ضمائر الغائب",
+  "icon": "📝",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_nashia_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "الوَلَدُ يَكْتُبُ الدَّرْسَ ← … يَكْتُبُ الدَّرْسَ.",
+      "options": [
+        "هُوَ",
+        "هِيَ",
+        "هُمْ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "الأُمُّ تَطْبُخُ الطَّعَامَ ← … تَطْبُخُ الطَّعَامَ.",
+      "options": [
+        "هُوَ",
+        "هِيَ",
+        "هُمْ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "الأَوْلَادُ يَلْعَبُونَ ← … يَلْعَبُونَ.",
+      "options": [
+        "هُوَ",
+        "هِيَ",
+        "هُمْ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "الضمير المناسب لـ«البِنْتَانِ»:",
+      "options": [
+        "هُمَا",
+        "هِيَ",
+        "هُنَّ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

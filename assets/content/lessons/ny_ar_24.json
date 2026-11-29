@@ -1,0 +1,56 @@
+{
+  "id": "ny_ar_24",
+  "title": "الأضداد",
+  "icon": "📝",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_nashia_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "ضد «طَوِيلٌ»:",
+      "options": [
+        "عَالٍ",
+        "كَبِيرٌ",
+        "قَصِيرٌ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "ضد «نَجَحَ»:",
+      "options": [
+        "رَسَبَ",
+        "فَازَ",
+        "كَتَبَ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "ضد «الصِّدْقُ»:",
+      "options": [
+        "الأَمَانَةُ",
+        "الكَذِبُ",
+        "الشَّجَاعَةُ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "ضد «قَرِيبٌ»:",
+      "options": [
+        "جَارٌ",
+        "صَدِيقٌ",
+        "بَعِيدٌ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

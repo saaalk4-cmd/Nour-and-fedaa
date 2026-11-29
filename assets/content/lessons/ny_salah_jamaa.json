@@ -1,0 +1,50 @@
+{
+  "id": "ny_salah_jamaa",
+  "title": "فضل صلاة الجماعة",
+  "icon": "👥",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 645؛ النص من مجموعة hadith-api المفتوحة ومطابق لـ sunnah.com، وأسئلة الفهم مأخوذة من نص الحديث نفسه.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_645"
+    },
+    {
+      "type": "choose",
+      "question": "صلاة الجماعة تفضل صلاة الفذّ بكم درجة؟",
+      "options": [
+        "بسبع وعشرين",
+        "بعشر",
+        "بخمس"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "«الفذّ» هو الذي يصلّي…",
+      "options": [
+        "مع الجماعة",
+        "وحده",
+        "في المسجد"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "من روى الحديث؟",
+      "options": [
+        "أبو هريرة",
+        "أنس بن مالك",
+        "عبد الله بن عمر"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

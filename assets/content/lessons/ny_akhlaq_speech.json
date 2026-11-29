@@ -1,0 +1,50 @@
+{
+  "id": "ny_akhlaq_speech",
+  "title": "فليقل خيرًا أو ليصمت",
+  "icon": "💬",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 6018؛ النص من مجموعة hadith-api المفتوحة ومطابق لـ sunnah.com، وأسئلة الفهم مأخوذة من نص الحديث نفسه.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_6018"
+    },
+    {
+      "type": "choose",
+      "question": "«فليقل خيرًا أو …»",
+      "options": [
+        "ليصمت",
+        "ليصرخ",
+        "ليذهب"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "«فلا يؤذِ …»",
+      "options": [
+        "صديقه فقط",
+        "جاره",
+        "نفسه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "«فليكرم …»",
+      "options": [
+        "نفسه",
+        "ماله",
+        "ضيفه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

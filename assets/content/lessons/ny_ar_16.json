@@ -1,0 +1,55 @@
+{
+  "id": "ny_ar_16",
+  "title": "الفعل والفاعل",
+  "icon": "📝",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_nashia_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "ما الفاعل في «فَازَ الفَرِيقُ»؟",
+      "options": [
+        "الفَرِيقُ",
+        "فَازَ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "ما الفاعل في «قَرَأَتْ مَرْيَمُ القِصَّةَ»؟",
+      "options": [
+        "قَرَأَتْ",
+        "مَرْيَمُ",
+        "القِصَّةَ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "ما الفعل في «يَزْرَعُ الفَلَّاحُ القَمْحَ»؟",
+      "options": [
+        "الفَلَّاحُ",
+        "القَمْحَ",
+        "يَزْرَعُ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "الفاعل دائمًا…",
+      "options": [
+        "مرفوع",
+        "منصوب",
+        "مجرور"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

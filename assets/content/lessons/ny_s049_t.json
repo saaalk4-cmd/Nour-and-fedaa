@@ -1,0 +1,76 @@
+{
+  "id": "ny_s049_t",
+  "title": "مراجعة الوحدة",
+  "icon": "🔁",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: ny_salah_jamaa، ny_aqeedah_amal، ny_adhkar_istighfar، ny_akhlaq_speech، ny_ar_17، ny_ar_18.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "«الفذّ» هو الذي يصلّي…",
+      "options": [
+        "مع الجماعة",
+        "وحده",
+        "في المسجد"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "«يومئذ يصدر الناس أشتاتًا ليُروا …»",
+      "options": [
+        "أعمالهم",
+        "أموالهم",
+        "بيوتهم"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "كم مرة كان النبي ﷺ يستغفر في اليوم؟",
+      "options": [
+        "أكثر من سبعين مرة",
+        "مرة واحدة",
+        "عشر مرات"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "«فلا يؤذِ …»",
+      "options": [
+        "صديقه فقط",
+        "جاره",
+        "نفسه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "أكمل: رَأَيْتُ زَهْرَةً …",
+      "options": [
+        "جَمِيلٌ",
+        "جَمِيلَةٌ",
+        "جَمِيلَةً"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "أكمل: فِي الحَدِيقَةِ شَجَرَةٌ …",
+      "options": [
+        "عَالِيَتَانِ",
+        "عَالِيَةٌ",
+        "عَالِيَاتٌ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

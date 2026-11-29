@@ -1,0 +1,32 @@
+{
+  "id": "ny_s049_q",
+  "title": "سورة الزلزلة",
+  "icon": "📖",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "quran",
+  "source_note": "النص من مشروع تنزيل عبر AlQuran Cloud، والتلاوة للشيخ محمد أيوب (مجمع الملك فهد) أونلاين. ترخيص التلاوة مؤكَّد بقرار صاحب المشروع (٢٧ نوفمبر ٢٠٢٦). سؤال الفهم من ألفاظ السورة نفسها.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "surah",
+      "surah": 99,
+      "repeat_each": 1
+    },
+    {
+      "type": "choose",
+      "question": "«فمن يعمل مثقال ذرة خيرًا …»",
+      "options": [
+        "ينسه",
+        "يره",
+        "يتركه"
+      ],
+      "answer": 1,
+      "prompt": "📖"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

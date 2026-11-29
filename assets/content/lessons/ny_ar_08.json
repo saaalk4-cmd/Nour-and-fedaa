@@ -1,0 +1,56 @@
+{
+  "id": "ny_ar_08",
+  "title": "أسماء الإشارة",
+  "icon": "📝",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_nashia_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أكمل: … كِتَابٌ مُفِيدٌ.",
+      "options": [
+        "هَذِهِ",
+        "هَذَا",
+        "هَؤُلَاءِ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "أكمل: … حَدِيقَةٌ جَمِيلَةٌ.",
+      "options": [
+        "هَذَا",
+        "هَذَانِ",
+        "هَذِهِ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "أكمل: … طُلَّابٌ مُجْتَهِدُونَ.",
+      "options": [
+        "هَؤُلَاءِ",
+        "هَذَا",
+        "هَذِهِ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "اسم الإشارة للمفرد المذكر البعيد:",
+      "options": [
+        "هَذَا",
+        "ذَلِكَ",
+        "هَذِهِ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

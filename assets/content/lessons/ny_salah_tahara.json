@@ -1,0 +1,40 @@
+{
+  "id": "ny_salah_tahara",
+  "title": "لا صلاة بلا وضوء",
+  "icon": "💧",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 135؛ النص من مجموعة hadith-api المفتوحة ومطابق لـ sunnah.com، وأسئلة الفهم مأخوذة من نص الحديث نفسه.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_135"
+    },
+    {
+      "type": "choose",
+      "question": "«لا تُقبل صلاة من أحدث حتى …»",
+      "options": [
+        "ينام",
+        "يتوضأ",
+        "يأكل"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "من روى هذا الحديث؟",
+      "options": [
+        "أنس بن مالك",
+        "عمر بن الخطاب",
+        "أبو هريرة"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "ny_adhkar_sneeze",
+  "title": "أدب العطاس",
+  "icon": "🤧",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 6224؛ النص من مجموعة hadith-api المفتوحة ومطابق لـ sunnah.com، وأسئلة الفهم مأخوذة من نص الحديث نفسه.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_6224"
+    },
+    {
+      "type": "choose",
+      "question": "إذا عطس أحدنا يقول:",
+      "options": [
+        "سبحان الله",
+        "الحمد لله",
+        "الله أكبر"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "ويقول له أخوه أو صاحبه:",
+      "options": [
+        "شكرًا",
+        "بسم الله",
+        "يرحمك الله"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "ثم يردّ العاطس:",
+      "options": [
+        "يهديكم الله ويصلح بالكم",
+        "وعليكم السلام",
+        "جزاك الله خيرًا"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

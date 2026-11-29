@@ -1,0 +1,56 @@
+{
+  "id": "ny_ar_22",
+  "title": "أدوات الاستفهام",
+  "icon": "📝",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_nashia_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أكمل: … اسْمُكَ؟",
+      "options": [
+        "مَا",
+        "مَتَى",
+        "أَيْنَ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "أكمل: … تَسْكُنُ؟",
+      "options": [
+        "مَنْ",
+        "أَيْنَ",
+        "كَمْ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "أكمل: … عُمْرُكَ؟",
+      "options": [
+        "أَيْنَ",
+        "مَنْ",
+        "كَمْ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "أكمل: … يَبْدَأُ رَمَضَانُ؟",
+      "options": [
+        "مَتَى",
+        "مَنْ",
+        "مَاذَا"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

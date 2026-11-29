@@ -1,0 +1,68 @@
+{
+  "id": "ny_s020_t",
+  "title": "احتفال وحدة «صلاتي نوري»",
+  "icon": "🎉",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: ny_ar_07، ny_ar_08، ny_salah_rivers، n_aqeedah_jibril، n_akhlaq_trust.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "الأُمُّ تَطْبُخُ الطَّعَامَ ← … تَطْبُخُ الطَّعَامَ.",
+      "options": [
+        "هُوَ",
+        "هِيَ",
+        "هُمْ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "أكمل: … طُلَّابٌ مُجْتَهِدُونَ.",
+      "options": [
+        "هَؤُلَاءِ",
+        "هَذَا",
+        "هَذِهِ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "بماذا شبّه النبي ﷺ الصلوات الخمس؟",
+      "options": [
+        "بنهر بباب أحدنا يغتسل فيه",
+        "بجبل عالٍ",
+        "بشجرة كبيرة"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "من السائل الذي جاء إلى النبي ﷺ؟",
+      "options": [
+        "رجل من الصحابة",
+        "جبريل",
+        "أعرابي"
+      ],
+      "answer": 1,
+      "prompt": "❓"
+    },
+    {
+      "type": "choose",
+      "question": "ائتمنك صديقك على سرّ. ماذا تفعل؟",
+      "options": [
+        "أخبر الجميع",
+        "أحفظه",
+        "أكتبه على الإنترنت"
+      ],
+      "answer": 1,
+      "prompt": "🤫"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

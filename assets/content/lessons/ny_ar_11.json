@@ -1,0 +1,56 @@
+{
+  "id": "ny_ar_11",
+  "title": "فعل الأمر",
+  "icon": "📝",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_nashia_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أيّ فعل أمر؟",
+      "options": [
+        "جَلَسَ",
+        "اجْلِسْ",
+        "يَجْلِسُ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "أيّ فعل أمر؟",
+      "options": [
+        "كَتَبَ",
+        "يَكْتُبُ",
+        "اكْتُبْ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "الأمر من «يَفْتَحُ»:",
+      "options": [
+        "افْتَحْ",
+        "فَتَحَ",
+        "مَفْتُوحٌ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "نستعمل فعل الأمر لـ…",
+      "options": [
+        "حدث انتهى",
+        "طلب حدوث شيء",
+        "وصف شيء"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

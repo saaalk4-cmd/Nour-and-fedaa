@@ -1,0 +1,56 @@
+{
+  "id": "ny_ar_18",
+  "title": "الصفة والموصوف ٢",
+  "icon": "📝",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_nashia_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أكمل: هَؤُلَاءِ طُلَّابٌ …",
+      "options": [
+        "مُجْتَهِدٌ",
+        "مُجْتَهِدَانِ",
+        "مُجْتَهِدُونَ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "أكمل: جَاءَتْ بِنْتَانِ …",
+      "options": [
+        "صَغِيرَتَانِ",
+        "صَغِيرَةٌ",
+        "صَغِيرَانِ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "أكمل: فِي الحَدِيقَةِ شَجَرَةٌ …",
+      "options": [
+        "عَالِيَتَانِ",
+        "عَالِيَةٌ",
+        "عَالِيَاتٌ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "تتبع الصفةُ الموصوفَ في…",
+      "options": [
+        "الطول فقط",
+        "لا تتبعه",
+        "التذكير والتأنيث والعدد"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

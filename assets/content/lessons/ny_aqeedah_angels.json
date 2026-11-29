@@ -1,0 +1,46 @@
+{
+  "id": "ny_aqeedah_angels",
+  "title": "الملائكة وليلة القدر",
+  "icon": "✨",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "quran",
+  "source_note": "سورة القدر ٣–٥، والنص القرآني مطابق لمصحف تنزيل عبر AlQuran Cloud. الأسئلة من ألفاظ الآيات نفسها.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "في سورة القدر: «تنزّل … والروح فيها بإذن ربهم»",
+      "options": [
+        "الملائكة",
+        "الأنبياء",
+        "الناس"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "«ليلة القدر خير من …»",
+      "options": [
+        "ألف يوم",
+        "ألف شهر",
+        "مئة شهر"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "«سلام هي حتى مطلع …»",
+      "options": [
+        "الشمس",
+        "القمر",
+        "الفجر"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

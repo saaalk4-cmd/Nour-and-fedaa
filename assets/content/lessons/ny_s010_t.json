@@ -1,0 +1,67 @@
+{
+  "id": "ny_s010_t",
+  "title": "احتفال وحدة «أنا مسلم»",
+  "icon": "🎉",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: ny_ar_03، ny_ar_04، n_salah_wudu، ny_aqeedah_pillars، ny_akhlaq_tongue.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "جمع «وَلَدٌ»:",
+      "options": [
+        "أَوْلَادٌ",
+        "وَلَدَانِ",
+        "وِلَادَةٌ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "جمع «قَلَمٌ» جمعَ تكسير:",
+      "options": [
+        "قَلَمَانِ",
+        "قَلَمَاتٌ",
+        "أَقْلَامٌ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "ماذا فعل برأسه؟",
+      "options": [
+        "غسله ثلاثًا",
+        "تركه",
+        "مسح به"
+      ],
+      "answer": 2,
+      "prompt": "🙂"
+    },
+    {
+      "type": "choose",
+      "question": "بُني الإسلام على…",
+      "options": [
+        "ثلاث",
+        "خمس",
+        "سبع"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "أخطأ زميلك في الإجابة. ما الذي يوافق الحديث؟",
+      "options": [
+        "أشجّعه بكلمة طيبة",
+        "أسخر منه",
+        "أدفعه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "id": "ny_s059_t",
+  "title": "مراجعة الوحدة",
+  "icon": "🔁",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: n_salah_wudu، n_aqeedah_jibril، n_adhkar_two_words، ny_akhlaq_truth، ny_ar_21، ny_ar_22.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "ماذا فعل بعد غسل الكفّين؟",
+      "options": [
+        "مضمض واستنشق",
+        "غسل رجليه",
+        "صلّى"
+      ],
+      "answer": 0,
+      "prompt": "💧"
+    },
+    {
+      "type": "choose",
+      "question": "كم شيئًا ذُكر في جواب «الإيمان»؟",
+      "options": [
+        "أربعة",
+        "خمسة",
+        "ستة"
+      ],
+      "answer": 2,
+      "prompt": "🔢"
+    },
+    {
+      "type": "choose",
+      "question": "الكلمتان في الحديث: خفيفتان على...",
+      "options": [
+        "اللسان",
+        "القلب",
+        "اليد"
+      ],
+      "answer": 0,
+      "prompt": "👅"
+    },
+    {
+      "type": "choose",
+      "question": "«وإنّ البر يهدي إلى …»",
+      "options": [
+        "النار",
+        "السوق",
+        "الجنة"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "أكمل: نَجَحَتِ الطَّالِبَةُ … اجْتَهَدَتْ.",
+      "options": [
+        "الَّتِي",
+        "الَّذِي",
+        "الَّذِينَ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "أكمل: … عُمْرُكَ؟",
+      "options": [
+        "أَيْنَ",
+        "مَنْ",
+        "كَمْ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

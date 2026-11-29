@@ -1,0 +1,50 @@
+{
+  "id": "ny_akhlaq_love",
+  "title": "أحبّ لأخي ما أحبّ لنفسي",
+  "icon": "💞",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 13؛ النص من مجموعة hadith-api المفتوحة ومطابق لـ sunnah.com، وأسئلة الفهم مأخوذة من نص الحديث نفسه. وسؤال التطبيق موقف يومي يوافق معنى الحديث الظاهر.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_13"
+    },
+    {
+      "type": "choose",
+      "question": "«لا يؤمن أحدكم حتى يحبّ لأخيه …»",
+      "options": [
+        "ما يكره",
+        "نصف ما يحب",
+        "ما يحبّ لنفسه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "فاز زميلك بجائزة. ما الذي يوافق الحديث؟",
+      "options": [
+        "أفرح له وأهنّئه",
+        "أحزن",
+        "أتجاهله"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "من روى الحديث؟",
+      "options": [
+        "أبو هريرة",
+        "أنس بن مالك",
+        "عبد الله بن عمر"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "ny_aqeedah_ikhlas",
+  "title": "قل هو الله أحد",
+  "icon": "☝️",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "quran",
+  "source_note": "سورة الإخلاص، والنص القرآني مطابق لمصحف تنزيل عبر AlQuran Cloud. الأسئلة من ألفاظ الآيات نفسها.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "surah",
+      "surah": 112,
+      "repeat_each": 1
+    },
+    {
+      "type": "choose",
+      "question": "«قل هو الله …»",
+      "options": [
+        "كبير",
+        "قريب",
+        "أحد"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "«الله …»",
+      "options": [
+        "الصمد",
+        "الرحيم",
+        "الكريم"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "«لم يلد ولم …»",
+      "options": [
+        "ينم",
+        "يولد",
+        "يأكل"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "«ولم يكن له كفوًا …»",
+      "options": [
+        "شيء",
+        "أبدًا",
+        "أحد"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

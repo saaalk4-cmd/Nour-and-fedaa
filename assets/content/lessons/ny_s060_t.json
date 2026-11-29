@@ -1,0 +1,68 @@
+{
+  "id": "ny_s060_t",
+  "title": "احتفال وحدة «صدقي وأمانتي»",
+  "icon": "🎉",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: ny_ar_23، ny_ar_24، n_salah_wudu، n_aqeedah_jibril، ny_akhlaq_truth.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "مرادف «شُجَاعٌ»:",
+      "options": [
+        "جَبَانٌ",
+        "كَسُولٌ",
+        "جَرِيءٌ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "ضد «الصِّدْقُ»:",
+      "options": [
+        "الأَمَانَةُ",
+        "الكَذِبُ",
+        "الشَّجَاعَةُ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "ماذا فعل برأسه؟",
+      "options": [
+        "غسله ثلاثًا",
+        "تركه",
+        "مسح به"
+      ],
+      "answer": 2,
+      "prompt": "🙂"
+    },
+    {
+      "type": "choose",
+      "question": "من السائل الذي جاء إلى النبي ﷺ؟",
+      "options": [
+        "رجل من الصحابة",
+        "جبريل",
+        "أعرابي"
+      ],
+      "answer": 1,
+      "prompt": "❓"
+    },
+    {
+      "type": "choose",
+      "question": "«وإنّ الكذب يهدي إلى …»",
+      "options": [
+        "الفجور",
+        "البر",
+        "الجنة"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "ny_adhkar_istighfar",
+  "title": "الاستغفار",
+  "icon": "🤲",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 6307؛ النص من مجموعة hadith-api المفتوحة ومطابق لـ sunnah.com، وأسئلة الفهم مأخوذة من نص الحديث نفسه.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_6307"
+    },
+    {
+      "type": "choose",
+      "question": "كم مرة كان النبي ﷺ يستغفر في اليوم؟",
+      "options": [
+        "أكثر من سبعين مرة",
+        "مرة واحدة",
+        "عشر مرات"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "«إني لأستغفر الله و…»",
+      "options": [
+        "أحمده",
+        "أتوب إليه",
+        "أذكره"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "من روى الحديث؟",
+      "options": [
+        "عائشة",
+        "أنس بن مالك",
+        "أبو هريرة"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

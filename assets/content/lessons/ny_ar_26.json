@@ -1,0 +1,56 @@
+{
+  "id": "ny_ar_26",
+  "title": "التاء المربوطة والمفتوحة",
+  "icon": "📝",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_nashia_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أيّ كلمة صحيحة الكتابة؟",
+      "options": [
+        "مَدْرَسَتٌ",
+        "مَدْرَسَةٌ",
+        "مَدْرَسَهٌ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كلمة صحيحة الكتابة؟",
+      "options": [
+        "بِنْةٌ",
+        "بِنْهٌ",
+        "بِنْتٌ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كلمة صحيحة الكتابة؟",
+      "options": [
+        "شَجَرَةٌ",
+        "شَجَرَتٌ",
+        "شَجَرَهٌ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كلمة صحيحة الكتابة؟",
+      "options": [
+        "صَوْةٌ",
+        "صَوْتٌ",
+        "صَوْهٌ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

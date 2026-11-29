@@ -1,0 +1,78 @@
+{
+  "id": "ny_s019_t",
+  "title": "مراجعة الوحدة",
+  "icon": "🔁",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: ny_salah_rivers، n_aqeedah_jibril، ny_adhkar_sleep، n_akhlaq_trust، ny_ar_05، ny_ar_06.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "كم مرة يغتسل في النهر كل يوم؟",
+      "options": [
+        "مرة",
+        "خمسًا",
+        "عشرًا"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "كم شيئًا ذُكر في جواب «الإيمان»؟",
+      "options": [
+        "أربعة",
+        "خمسة",
+        "ستة"
+      ],
+      "answer": 2,
+      "prompt": "🔢"
+    },
+    {
+      "type": "choose",
+      "question": "ماذا كان النبي ﷺ يقول إذا أراد أن ينام؟",
+      "options": [
+        "باسمك اللهم أموت وأحيا",
+        "الحمد لله",
+        "سبحان الله"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "أعطاك البائع باقيًا أكثر من حقك. ماذا تفعل؟",
+      "options": [
+        "أعيد الزيادة",
+        "أحتفظ بها",
+        "أشتري بها حلوى"
+      ],
+      "answer": 0,
+      "prompt": "🪙"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كلمة مؤنثة؟",
+      "options": [
+        "قَمَرٌ",
+        "بَابٌ",
+        "شَجَرَةٌ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "أكمل: … نُصَلِّي فِي المَسْجِدِ.",
+      "options": [
+        "أَنْتُمْ",
+        "نَحْنُ",
+        "هُمْ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

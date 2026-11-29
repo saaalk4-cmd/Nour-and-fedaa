@@ -1,0 +1,37 @@
+{
+  "id": "ny_s018_q",
+  "title": "سورة الشرح",
+  "icon": "📖",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "quran",
+  "source_note": "النص من مشروع تنزيل عبر AlQuran Cloud، والتلاوة للشيخ محمد أيوب (مجمع الملك فهد) أونلاين. ترخيص التلاوة مؤكَّد بقرار صاحب المشروع (٢٧ نوفمبر ٢٠٢٦). سؤال الفهم من ألفاظ السورة نفسها.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "surah",
+      "surah": 94,
+      "repeat_each": 1
+    },
+    {
+      "type": "surah",
+      "surah": 111,
+      "repeat_each": 1
+    },
+    {
+      "type": "choose",
+      "question": "«فإنّ مع العسر …»",
+      "options": [
+        "يسرًا",
+        "عسرًا",
+        "صبرًا"
+      ],
+      "answer": 0,
+      "prompt": "📖"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "ny_ar_23",
+  "title": "المترادفات",
+  "icon": "📝",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_nashia_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "مرادف «سَعِيدٌ»:",
+      "options": [
+        "حَزِينٌ",
+        "فَرْحَانُ",
+        "غَاضِبٌ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "مرادف «شُجَاعٌ»:",
+      "options": [
+        "جَبَانٌ",
+        "كَسُولٌ",
+        "جَرِيءٌ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "مرادف «بَدَأَ»:",
+      "options": [
+        "شَرَعَ",
+        "انْتَهَى",
+        "تَوَقَّفَ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "مرادف «جَمِيلٌ»:",
+      "options": [
+        "قَبِيحٌ",
+        "حَسَنٌ",
+        "صَغِيرٌ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/brand_mark.dart';
 import '../../data/models/child.dart';
-import '../../data/providers.dart';
 import '../../domain/arabic_digits.dart';
 import 'home_shared.dart';
 import 'next_lesson.dart';
@@ -50,7 +49,7 @@ class KidsHome extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 16),
-            const _TodaySessionCard(),
+            const TodaySessionCard(),
             Consumer(
               builder: (context, ref, _) {
                 final next = ref.watch(nextLessonProvider).valueOrNull;
@@ -189,63 +188,6 @@ class _ContinueCard extends StatelessWidget {
               const SizedBox(width: 10),
               const Icon(Icons.chevron_left, color: AppColors.navy, size: 32),
             ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// «حصة اليوم» من منهج السنة: رقم الحصة ووحدتها ودرساها.
-class _TodaySessionCard extends ConsumerWidget {
-  const _TodaySessionCard();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final today = ref.watch(todaySessionProvider).valueOrNull;
-    if (today == null) return const SizedBox.shrink();
-    final s = today.session;
-    final doneCount = s.lessons.where(today.done.contains).length;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 16),
-      child: Material(
-        color: AppColors.terracotta,
-        borderRadius: BorderRadius.circular(26),
-        child: InkWell(
-          key: const Key('today_session_card'),
-          borderRadius: BorderRadius.circular(26),
-          onTap: () => context.push('/session/${s.n}'),
-          child: Padding(
-            padding: const EdgeInsets.all(18),
-            child: Row(
-              children: [
-                const Text('🗓️', style: TextStyle(fontSize: 42)),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text('حصة اليوم',
-                          style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 24,
-                              fontWeight: FontWeight.w800)),
-                      Text(
-                          'الحصة ${toArabicDigits(s.n)} من ${toArabicDigits(today.total)} • ${s.unitTitle}',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(color: Colors.white, fontSize: 16)),
-                    ],
-                  ),
-                ),
-                for (var i = 0; i < s.lessons.length; i++)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 3),
-                    child: Text(i < doneCount ? '🌸' : '⚪',
-                        style: const TextStyle(fontSize: 24)),
-                  ),
-              ],
-            ),
           ),
         ),
       ),

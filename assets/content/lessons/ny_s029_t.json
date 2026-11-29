@@ -1,0 +1,76 @@
+{
+  "id": "ny_s029_t",
+  "title": "مراجعة الوحدة",
+  "icon": "🔁",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: ny_salah_tahara، ny_aqeedah_ikhlas، ny_adhkar_sneeze، ny_akhlaq_love، ny_ar_09، ny_ar_10.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "من روى هذا الحديث؟",
+      "options": [
+        "أنس بن مالك",
+        "عمر بن الخطاب",
+        "أبو هريرة"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "«لم يلد ولم …»",
+      "options": [
+        "ينم",
+        "يولد",
+        "يأكل"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "إذا عطس أحدنا يقول:",
+      "options": [
+        "سبحان الله",
+        "الحمد لله",
+        "الله أكبر"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "فاز زميلك بجائزة. ما الذي يوافق الحديث؟",
+      "options": [
+        "أفرح له وأهنّئه",
+        "أحزن",
+        "أتجاهله"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "أيّ فعل ماضٍ؟",
+      "options": [
+        "نَامَ",
+        "يَنَامُ",
+        "نَمْ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "أكمل: الآنَ … الطِّفْلُ الحَلِيبَ.",
+      "options": [
+        "شَرِبَ",
+        "اشْرَبْ",
+        "يَشْرَبُ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

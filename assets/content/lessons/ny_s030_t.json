@@ -1,0 +1,66 @@
+{
+  "id": "ny_s030_t",
+  "title": "احتفال وحدة «طهارتي»",
+  "icon": "🎉",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: ny_ar_11، ny_ar_12، ny_salah_tahara، ny_aqeedah_ikhlas، ny_akhlaq_love.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أيّ فعل أمر؟",
+      "options": [
+        "كَتَبَ",
+        "يَكْتُبُ",
+        "اكْتُبْ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "«ارْسُمْ» فعل…",
+      "options": [
+        "ماضٍ",
+        "أمر",
+        "مضارع"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "من روى هذا الحديث؟",
+      "options": [
+        "أنس بن مالك",
+        "عمر بن الخطاب",
+        "أبو هريرة"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "«قل هو الله …»",
+      "options": [
+        "كبير",
+        "قريب",
+        "أحد"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "من روى الحديث؟",
+      "options": [
+        "أبو هريرة",
+        "أنس بن مالك",
+        "عبد الله بن عمر"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

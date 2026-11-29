@@ -1,0 +1,56 @@
+{
+  "id": "ny_ar_19",
+  "title": "حروف الجر ١",
+  "icon": "📝",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_nashia_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أيّ كلمة حرف جر؟",
+      "options": [
+        "عَلَى",
+        "قَلَمٌ",
+        "جَلَسَ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "أكمل: ذَهَبْتُ … المَدْرَسَةِ.",
+      "options": [
+        "عَنْ",
+        "إِلَى",
+        "فِي"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "أكمل: الكِتَابُ … الحَقِيبَةِ.",
+      "options": [
+        "إِلَى",
+        "عَنْ",
+        "فِي"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "أكمل: عُدْتُ … المَدْرَسَةِ ظُهْرًا.",
+      "options": [
+        "مِنَ",
+        "فِي",
+        "عَلَى"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}
