@@ -29,7 +29,8 @@
         "الإيمان بالنجوم"
       ],
       "answer": 0,
-      "prompt": "✨"
+      "prompt": "✨",
+      "audio": "assets/audio/atfal/a_aqeedah_iman_3.mp3"
     },
     {
       "type": "choose",

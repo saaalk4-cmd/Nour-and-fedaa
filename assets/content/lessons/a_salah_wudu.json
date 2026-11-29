@@ -33,7 +33,8 @@
         "عشر مرات"
       ],
       "answer": 1,
-      "prompt": "🙂"
+      "prompt": "🙂",
+      "audio": "assets/audio/atfal/a_salah_wudu_2.mp3"
     },
     {
       "type": "choose",

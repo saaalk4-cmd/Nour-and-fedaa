@@ -17,7 +17,8 @@
         "عشر مرات"
       ],
       "answer": 1,
-      "prompt": "🙂"
+      "prompt": "🙂",
+      "audio": "assets/audio/atfal/a_salah_wudu_2.mp3"
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "الإيمان بالنجوم"
       ],
       "answer": 0,
-      "prompt": "✨"
+      "prompt": "✨",
+      "audio": "assets/audio/atfal/a_aqeedah_iman_3.mp3"
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "يهديكم الله"
       ],
       "answer": 1,
-      "prompt": "🤧"
+      "prompt": "🤧",
+      "audio": "assets/audio/atfal/a_adhkar_sneeze_1.mp3"
     },
     {
       "type": "choose",
