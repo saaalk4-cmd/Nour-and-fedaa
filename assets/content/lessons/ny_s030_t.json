@@ -6,7 +6,7 @@
   "band": "nashia",
   "source_type": "sahih_sunnah",
   "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: ny_ar_11، ny_ar_12، ny_salah_tahara، ny_aqeedah_ikhlas، ny_akhlaq_love.",
-  "content_verified": false,
+  "content_verified": true,
   "steps": [
     {
       "type": "choose",
@@ -42,8 +42,8 @@
       "type": "choose",
       "question": "«قل هو الله …»",
       "options": [
-        "كبير",
-        "قريب",
+        "يلد",
+        "كفوًا",
         "أحد"
       ],
       "answer": 2

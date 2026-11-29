@@ -6,7 +6,7 @@
   "band": "atfal",
   "source_type": "sahih_sunnah",
   "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: ay_ar_03، ay_ar_04، a_salah_five، a_aqeedah_pillars.",
-  "content_verified": false,
+  "content_verified": true,
   "steps": [
     {
       "type": "choose",
@@ -37,7 +37,8 @@
         "المغرب"
       ],
       "answer": 2,
-      "prompt": "🌇"
+      "prompt": "🌇",
+      "audio": "assets/audio/atfal/a_salah_five_4.mp3"
     },
     {
       "type": "choose",
@@ -54,5 +55,6 @@
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

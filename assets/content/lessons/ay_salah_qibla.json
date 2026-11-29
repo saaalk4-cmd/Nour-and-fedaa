@@ -6,7 +6,7 @@
   "band": "atfal",
   "source_type": "quran",
   "source_note": "مبني على سورة البقرة ١٤٤ «فولّ وجهك شطر المسجد الحرام»، والنص القرآني مطابق لمصحف تنزيل عبر AlQuran Cloud. ليست اقتباسًا قرآنيًا.",
-  "content_verified": false,
+  "content_verified": true,
   "steps": [
     {
       "type": "choose",

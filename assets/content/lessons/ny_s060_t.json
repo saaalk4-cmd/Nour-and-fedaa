@@ -6,7 +6,7 @@
   "band": "nashia",
   "source_type": "sahih_sunnah",
   "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: ny_ar_23، ny_ar_24، n_salah_wudu، n_aqeedah_jibril، ny_akhlaq_truth.",
-  "content_verified": false,
+  "content_verified": true,
   "steps": [
     {
       "type": "choose",

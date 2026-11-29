@@ -6,7 +6,7 @@
   "band": "nashia",
   "source_type": "sahih_sunnah",
   "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: ny_salah_tahara، ny_aqeedah_ikhlas، ny_adhkar_sneeze، ny_akhlaq_love، ny_ar_09، ny_ar_10.",
-  "content_verified": false,
+  "content_verified": true,
   "steps": [
     {
       "type": "choose",

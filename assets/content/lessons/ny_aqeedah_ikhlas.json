@@ -6,7 +6,7 @@
   "band": "nashia",
   "source_type": "quran",
   "source_note": "سورة الإخلاص، والنص القرآني مطابق لمصحف تنزيل عبر AlQuran Cloud. الأسئلة من ألفاظ الآيات نفسها.",
-  "content_verified": false,
+  "content_verified": true,
   "steps": [
     {
       "type": "surah",
@@ -17,8 +17,8 @@
       "type": "choose",
       "question": "«قل هو الله …»",
       "options": [
-        "كبير",
-        "قريب",
+        "يلد",
+        "كفوًا",
         "أحد"
       ],
       "answer": 2
@@ -28,8 +28,8 @@
       "question": "«الله …»",
       "options": [
         "الصمد",
-        "الرحيم",
-        "الكريم"
+        "يولد",
+        "كفوًا"
       ],
       "answer": 0
     },

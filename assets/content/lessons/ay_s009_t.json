@@ -6,7 +6,7 @@
   "band": "atfal",
   "source_type": "sahih_sunnah",
   "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: a_salah_five، a_aqeedah_pillars، a_adhkar_food، a_akhlaq_truth، ay_ar_01، ay_ar_02.",
-  "content_verified": false,
+  "content_verified": true,
   "steps": [
     {
       "type": "choose",
@@ -17,7 +17,8 @@
         "العصر"
       ],
       "answer": 0,
-      "prompt": "🌅"
+      "prompt": "🌅",
+      "audio": "assets/audio/atfal/a_salah_five_2.mp3"
     },
     {
       "type": "choose",
@@ -50,7 +51,8 @@
         "لا أجيب"
       ],
       "answer": 1,
-      "prompt": "🛏️"
+      "prompt": "🛏️",
+      "audio": "assets/audio/atfal/a_akhlaq_truth_2.mp3"
     },
     {
       "type": "choose",
@@ -76,5 +78,6 @@
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

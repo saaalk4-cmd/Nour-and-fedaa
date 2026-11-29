@@ -6,7 +6,7 @@
   "band": "atfal",
   "source_type": "sahih_sunnah",
   "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: ay_ar_15، ay_ar_16، a_salah_takbir، a_aqeedah_ihsan.",
-  "content_verified": false,
+  "content_verified": true,
   "steps": [
     {
       "type": "choose",

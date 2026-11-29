@@ -6,7 +6,7 @@
   "band": "nashia",
   "source_type": "educational",
   "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_nashia_year.py.",
-  "content_verified": false,
+  "content_verified": true,
   "steps": [
     {
       "type": "choose",

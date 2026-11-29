@@ -6,7 +6,7 @@
   "band": "nashia",
   "source_type": "sahih_sunnah",
   "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: ny_ar_19، ny_ar_20، ny_salah_jamaa، ny_aqeedah_amal، ny_akhlaq_speech.",
-  "content_verified": false,
+  "content_verified": true,
   "steps": [
     {
       "type": "choose",

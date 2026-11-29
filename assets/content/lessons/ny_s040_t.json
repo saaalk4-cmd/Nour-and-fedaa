@@ -6,7 +6,7 @@
   "band": "nashia",
   "source_type": "sahih_sunnah",
   "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: ny_ar_15، ny_ar_16، ny_salah_ontime، ny_aqeedah_angels، n_akhlaq_neighbors.",
-  "content_verified": false,
+  "content_verified": true,
   "steps": [
     {
       "type": "choose",

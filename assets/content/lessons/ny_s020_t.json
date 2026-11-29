@@ -6,7 +6,7 @@
   "band": "nashia",
   "source_type": "sahih_sunnah",
   "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: ny_ar_07، ny_ar_08، ny_salah_rivers، n_aqeedah_jibril، n_akhlaq_trust.",
-  "content_verified": false,
+  "content_verified": true,
   "steps": [
     {
       "type": "choose",

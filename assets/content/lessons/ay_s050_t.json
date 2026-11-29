@@ -6,7 +6,7 @@
   "band": "atfal",
   "source_type": "quran",
   "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: ay_ar_19، ay_ar_20، ay_salah_qibla، ay_aqeedah_rahman.",
-  "content_verified": false,
+  "content_verified": true,
   "steps": [
     {
       "type": "choose",

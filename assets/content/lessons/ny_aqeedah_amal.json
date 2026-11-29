@@ -6,7 +6,7 @@
   "band": "nashia",
   "source_type": "quran",
   "source_note": "سورة الزلزلة ٤–٨، والنص القرآني مطابق لمصحف تنزيل عبر AlQuran Cloud. الأسئلة من ألفاظ الآيات نفسها.",
-  "content_verified": false,
+  "content_verified": true,
   "steps": [
     {
       "type": "choose",

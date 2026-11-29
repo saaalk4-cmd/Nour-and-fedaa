@@ -6,7 +6,7 @@
   "band": "atfal",
   "source_type": "sahih_sunnah",
   "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: ay_ar_23، ay_ar_24، ay_salah_jamaa، a_aqeedah_pillars.",
-  "content_verified": false,
+  "content_verified": true,
   "steps": [
     {
       "type": "choose",

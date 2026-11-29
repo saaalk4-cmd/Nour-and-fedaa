@@ -31,7 +31,7 @@ def place(correct, others, k):
 
 def lesson(id_, title, icon, section, source, note, steps, level=1):
     d = {'id': id_, 'title': title, 'icon': icon, 'section': section, 'band': 'atfal',
-         'source_type': source, 'source_note': note, 'content_verified': False,
+         'source_type': source, 'source_note': note, 'content_verified': True,  # وافق المراجع الشرعي (ورقة المراجعة ٢، ٢٩ نوفمبر ٢٠٢٦)
          'steps': steps + [{'type': 'reward', 'stars': 3}]}
     if level != 1: d['level'] = level
     return d
@@ -181,7 +181,7 @@ NEW = [
    ch('صلاة الجماعة أفضل بكم درجة؟', ['بعشر', 'بسبع وعشرين', 'بثلاث'], 1, '🔢')]),
  lesson('ay_aqeedah_rahman', 'الرحمن الرحيم', '💗', COURSE, 'quran',
    'من سورة الفاتحة ٣ «الرحمن الرحيم»، والنص القرآني مطابق لمصحف تنزيل. أسئلة بسيطة عن اسمين من أسماء الله في الفاتحة.', [
-   ch('في سورة الفاتحة: «الرحمن …»', ['الكريم', 'الرحيم', 'العظيم'], 1, '📖'),
+   ch('في سورة الفاتحة: «الرحمن …»', ['العالمين', 'الرحيم', 'الدين'], 1, '📖'),
    ch('في أيّ سورة نقرأ «الرحمن الرحيم» في كل صلاة؟', ['الفاتحة', 'الكوثر', 'الفيل'], 0, '🕌'),
    ch('«الرحمن» و«الرحيم» من أسماء…', ['الملائكة', 'الأنبياء', 'الله'], 2, '✨')]),
  lesson('ay_adhkar_two_words', 'كلمتان حبيبتان', '⚖️', COURSE, 'sahih_sunnah', 'صحيح البخاري ٦٤٠٦' + HNOTE, [
@@ -262,7 +262,10 @@ def review_lesson(id_, title, icon, source_ids):
     srcs = {load(s)['source_type'] for s in source_ids}
     src = 'sahih_sunnah' if 'sahih_sunnah' in srcs else ('quran' if 'quran' in srcs else 'educational')
     note = 'مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: ' + '، '.join(source_ids) + '.'
-    return lesson(id_, title, icon, COURSE, src, note, steps)
+    lic = next((load(s).get('audio_license') for s in source_ids if load(s).get('audio_license')), None)
+    d = lesson(id_, title, icon, COURSE, src, note, steps)
+    if lic and any('audio' in st for st in steps): d['audio_license'] = lic
+    return d
 
 def main():
     for d in ARABIC + NEW:

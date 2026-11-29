@@ -6,7 +6,7 @@
   "band": "buraem",
   "source_type": "educational",
   "source_note": "مراجعة حروف الوحدة.",
-  "content_verified": false,
+  "content_verified": true,
   "steps": [
     {
       "type": "choose",

@@ -6,7 +6,7 @@
   "band": "nashia",
   "source_type": "sahih_sunnah",
   "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: ny_salah_ontime، ny_aqeedah_angels، ny_adhkar_tasbih، n_akhlaq_neighbors، ny_ar_13، ny_ar_14.",
-  "content_verified": false,
+  "content_verified": true,
   "steps": [
     {
       "type": "choose",
@@ -32,8 +32,8 @@
       "type": "choose",
       "question": "ما الذكر في الحديث؟",
       "options": [
-        "الله أكبر",
-        "لا إله إلا الله",
+        "صباح الخير",
+        "شكرًا لك",
         "سبحان الله وبحمده"
       ],
       "answer": 2

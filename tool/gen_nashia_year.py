@@ -35,7 +35,7 @@ def qs(items, k0):
 
 def lesson(id_, title, icon, source, note, steps):
     return {'id': id_, 'title': title, 'icon': icon, 'section': COURSE, 'band': 'nashia',
-            'source_type': source, 'source_note': note, 'content_verified': False,
+            'source_type': source, 'source_note': note, 'content_verified': True,  # وافق المراجع الشرعي (ورقة المراجعة ٣، ٢٩ نوفمبر ٢٠٢٦)
             'steps': steps + [{'type': 'reward', 'stars': 3}]}
 
 AR_NOTE = 'محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_nashia_year.py.'
@@ -228,8 +228,8 @@ NEW = [
    ('الصوم المذكور في الحديث صوم…', 'رمضان', ['يوم الاثنين', 'يوم عرفة'])], 1),
  lesson('ny_aqeedah_ikhlas', 'قل هو الله أحد', '☝️', 'quran', 'سورة الإخلاص' + QREF,
    [{'type': 'surah', 'surah': 112, 'repeat_each': 1}] + qs([
-   ('«قل هو الله …»', 'أحد', ['كبير', 'قريب']),
-   ('«الله …»', 'الصمد', ['الرحيم', 'الكريم']),
+   ('«قل هو الله …»', 'أحد', ['يلد', 'كفوًا']),
+   ('«الله …»', 'الصمد', ['يولد', 'كفوًا']),
    ('«لم يلد ولم …»', 'يولد', ['ينم', 'يأكل']),
    ('«ولم يكن له كفوًا …»', 'أحد', ['شيء', 'أبدًا'])], 2)),
  lesson('ny_aqeedah_angels', 'الملائكة وليلة القدر', '✨', 'quran', 'سورة القدر ٣–٥' + QREF, qs([
@@ -254,7 +254,7 @@ NEW = [
    ('ويقول له أخوه أو صاحبه:', 'يرحمك الله', ['شكرًا', 'بسم الله']),
    ('ثم يردّ العاطس:', 'يهديكم الله ويصلح بالكم', ['وعليكم السلام', 'جزاك الله خيرًا'])], 1),
  hl('ny_adhkar_tasbih', 'سبحان الله وبحمده', '📿', 6405, [
-   ('ما الذكر في الحديث؟', 'سبحان الله وبحمده', ['الله أكبر', 'لا إله إلا الله']),
+   ('ما الذكر في الحديث؟', 'سبحان الله وبحمده', ['صباح الخير', 'شكرًا لك']),
    ('كم مرة في اليوم؟', 'مئة مرة', ['عشر مرات', 'مرة واحدة']),
    ('تُحطّ خطاياه وإن كانت مثل…', 'زبد البحر', ['رمل الصحراء', 'نجوم السماء'])], 2),
  hl('ny_adhkar_istighfar', 'الاستغفار', '🤲', 6307, [
@@ -338,7 +338,10 @@ def review_lesson(id_, title, icon, source_ids):
     srcs = {load(s)['source_type'] for s in source_ids}
     src = 'sahih_sunnah' if 'sahih_sunnah' in srcs else ('quran' if 'quran' in srcs else 'educational')
     note = 'مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: ' + '، '.join(source_ids) + '.'
-    return lesson(id_, title, icon, src, note, steps)
+    lic = next((load(s).get('audio_license') for s in source_ids if load(s).get('audio_license')), None)
+    d = lesson(id_, title, icon, src, note, steps)
+    if lic and any('audio' in st for st in steps): d['audio_license'] = lic
+    return d
 
 def write(d):
     with open(os.path.join(LESSONS, d['id'] + '.json'), 'w') as f:

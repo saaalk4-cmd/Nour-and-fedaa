@@ -6,7 +6,7 @@
   "band": "atfal",
   "source_type": "sahih_sunnah",
   "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: ay_salah_qibla، ay_aqeedah_rahman، a_adhkar_after_meal، a_akhlaq_help، ay_ar_17، ay_ar_18.",
-  "content_verified": false,
+  "content_verified": true,
   "steps": [
     {
       "type": "choose",
@@ -50,7 +50,8 @@
         "أختبئ"
       ],
       "answer": 0,
-      "prompt": "🛍️"
+      "prompt": "🛍️",
+      "audio": "assets/audio/atfal/a_akhlaq_help_0.mp3"
     },
     {
       "type": "choose",
@@ -76,5 +77,6 @@
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

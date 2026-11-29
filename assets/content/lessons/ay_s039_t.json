@@ -6,7 +6,7 @@
   "band": "atfal",
   "source_type": "sahih_sunnah",
   "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: a_salah_takbir، a_aqeedah_ihsan، a_adhkar_greet، a_akhlaq_clean، ay_ar_13، ay_ar_14.",
-  "content_verified": false,
+  "content_verified": true,
   "steps": [
     {
       "type": "choose",
@@ -50,7 +50,8 @@
         "تحت المقعد"
       ],
       "answer": 1,
-      "prompt": "🧃"
+      "prompt": "🧃",
+      "audio": "assets/audio/atfal/a_akhlaq_clean_2.mp3"
     },
     {
       "type": "choose",
@@ -76,5 +77,6 @@
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

@@ -6,7 +6,7 @@
   "band": "nashia",
   "source_type": "sahih_sunnah",
   "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: ny_ar_03، ny_ar_04، n_salah_wudu، ny_aqeedah_pillars، ny_akhlaq_tongue.",
-  "content_verified": false,
+  "content_verified": true,
   "steps": [
     {
       "type": "choose",

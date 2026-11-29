@@ -193,7 +193,7 @@ UNITS = [
 
 def lesson(id_, title, icon, source, note, steps):
     d = {'id': id_, 'title': title, 'icon': icon, 'section': 'course', 'band': 'buraem',
-         'source_type': source, 'source_note': note, 'content_verified': False,
+         'source_type': source, 'source_note': note, 'content_verified': True,  # وافق المراجع الشرعي (ورقة المراجعة ٢، ٢٩ نوفمبر ٢٠٢٦)
          'steps': steps + [{'type': 'reward', 'stars': 2}]}
     if any('audio' in s for s in steps):
         d['audio_license'] = LIC
