@@ -28,7 +28,8 @@
         "رمضان"
       ],
       "answer": 2,
-      "prompt": "🌙"
+      "prompt": "🌙",
+      "audio": "assets/audio/atfal/a_aqeedah_pillars_3.mp3"
     },
     {
       "type": "choose",
@@ -76,5 +77,6 @@
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

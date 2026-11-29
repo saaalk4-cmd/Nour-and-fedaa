@@ -40,7 +40,8 @@
         "يهديكم الله"
       ],
       "answer": 1,
-      "prompt": "☀️"
+      "prompt": "☀️",
+      "audio": "assets/audio/atfal/a_adhkar_sleep_2.mp3"
     },
     {
       "type": "choose",

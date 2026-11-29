@@ -49,7 +49,8 @@
         "اثنان"
       ],
       "answer": 1,
-      "prompt": "☝️"
+      "prompt": "☝️",
+      "audio": "assets/audio/atfal/a_aqeedah_tawhid_1.mp3"
     },
     {
       "type": "reward",

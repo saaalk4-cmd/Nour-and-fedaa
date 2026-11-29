@@ -29,7 +29,8 @@
         "رمضان"
       ],
       "answer": 2,
-      "prompt": "🌙"
+      "prompt": "🌙",
+      "audio": "assets/audio/atfal/a_aqeedah_pillars_3.mp3"
     },
     {
       "type": "choose",
@@ -40,7 +41,8 @@
         "صباح الخير"
       ],
       "answer": 0,
-      "prompt": "🍽️"
+      "prompt": "🍽️",
+      "audio": "assets/audio/atfal/a_adhkar_food_1.mp3"
     },
     {
       "type": "choose",
