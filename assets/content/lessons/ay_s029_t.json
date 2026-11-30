@@ -64,7 +64,8 @@
         "بُ",
         "بْ"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/atfal/t_d31916f1aa0b.mp3"
     },
     {
       "type": "choose",
@@ -74,7 +75,8 @@
         "بَقَرٌ",
         "جَمَلٌ"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/atfal/t_9dd0921e0ca5.mp3"
     },
     {
       "type": "reward",

@@ -15,7 +15,8 @@
         "شمسية",
         "قمرية"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/atfal/t_985687d149ec.mp3"
     },
     {
       "type": "choose",
@@ -36,7 +37,8 @@
         "بثلاث"
       ],
       "answer": 1,
-      "prompt": "🔢"
+      "prompt": "🔢",
+      "audio": "assets/audio/atfal/t_243ed853715a.mp3"
     },
     {
       "type": "choose",

@@ -16,7 +16,8 @@
         "خّ",
         "خُ"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/atfal/t_7d51bf598ce9.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "مُعَلِّمٌ",
         "مَطَرٌ"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/atfal/t_ba633d49e74b.mp3"
     },
     {
       "type": "choose",

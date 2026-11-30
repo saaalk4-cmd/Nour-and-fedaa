@@ -16,7 +16,8 @@
         "عً",
         "عٌ"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/atfal/t_ac683a39c48d.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "عً",
         "عٌ"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/atfal/t_6c8ebf18507e.mp3"
     },
     {
       "type": "choose",
@@ -36,7 +38,8 @@
         "عً",
         "عٌ"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/atfal/t_7bf15db03b22.mp3"
     },
     {
       "type": "choose",
@@ -47,11 +50,13 @@
         "تنوين ضم"
       ],
       "answer": 2,
-      "prompt": "عٌ"
+      "prompt": "عٌ",
+      "audio": "assets/audio/atfal/t_6c4914a0b1ba.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

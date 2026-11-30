@@ -15,7 +15,8 @@
         "شمسية",
         "قمرية"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/atfal/t_276721442b95.mp3"
     },
     {
       "type": "choose",
@@ -24,7 +25,8 @@
         "شمسية",
         "قمرية"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/atfal/t_985687d149ec.mp3"
     },
     {
       "type": "choose",
@@ -33,7 +35,8 @@
         "شمسية",
         "قمرية"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/atfal/t_d363003122a5.mp3"
     },
     {
       "type": "choose",
@@ -42,11 +45,13 @@
         "شمسية",
         "قمرية"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/atfal/t_f0f321e2b91e.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

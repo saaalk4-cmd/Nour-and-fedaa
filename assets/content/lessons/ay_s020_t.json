@@ -16,7 +16,8 @@
         "لُ",
         "لِ"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/atfal/t_922bc6cb0c3d.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "يِ",
         "يَ"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/atfal/t_922bc6cb0c3d.mp3"
     },
     {
       "type": "choose",

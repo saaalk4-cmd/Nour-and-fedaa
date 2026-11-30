@@ -17,7 +17,8 @@
         "أرميه"
       ],
       "answer": 0,
-      "prompt": "✏️"
+      "prompt": "✏️",
+      "audio": "assets/audio/atfal/t_f9740c55ee92.mp3"
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "أخفيه"
       ],
       "answer": 1,
-      "prompt": "🍞"
+      "prompt": "🍞",
+      "audio": "assets/audio/atfal/t_9d94104d4752.mp3"
     },
     {
       "type": "choose",
@@ -39,11 +41,13 @@
         "أحافظ عليها وأعيدها"
       ],
       "answer": 2,
-      "prompt": "🧸"
+      "prompt": "🧸",
+      "audio": "assets/audio/atfal/t_07027a50f8ed.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

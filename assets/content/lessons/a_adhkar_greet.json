@@ -21,7 +21,8 @@
         "لا نُلقيه"
       ],
       "answer": 1,
-      "prompt": "👋"
+      "prompt": "👋",
+      "audio": "assets/audio/atfal/t_243448aac5d5.mp3"
     },
     {
       "type": "choose",
@@ -32,11 +33,13 @@
         "الجري والقفز"
       ],
       "answer": 0,
-      "prompt": "🍲"
+      "prompt": "🍲",
+      "audio": "assets/audio/atfal/t_e4c756116ef9.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

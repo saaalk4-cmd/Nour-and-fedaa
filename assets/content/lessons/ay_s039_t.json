@@ -29,7 +29,8 @@
         "نعم، الله يراني دائمًا"
       ],
       "answer": 2,
-      "prompt": "🏠"
+      "prompt": "🏠",
+      "audio": "assets/audio/atfal/t_c150c0708bcd.mp3"
     },
     {
       "type": "choose",
@@ -40,7 +41,8 @@
         "الجري والقفز"
       ],
       "answer": 0,
-      "prompt": "🍲"
+      "prompt": "🍲",
+      "audio": "assets/audio/atfal/t_e4c756116ef9.mp3"
     },
     {
       "type": "choose",
@@ -62,7 +64,8 @@
         "رٍ",
         "رً"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/atfal/t_6c8ebf18507e.mp3"
     },
     {
       "type": "choose",
@@ -72,7 +75,8 @@
         "صٍ",
         "صٌ"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/atfal/t_ac683a39c48d.mp3"
     },
     {
       "type": "reward",

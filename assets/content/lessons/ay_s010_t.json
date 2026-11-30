@@ -16,7 +16,8 @@
         "زُ",
         "زِ"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/atfal/t_6e054f7f4543.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "جِلْدٌ",
         "جَلَسَ"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/atfal/t_fb0fa74a09e1.mp3"
     },
     {
       "type": "choose",

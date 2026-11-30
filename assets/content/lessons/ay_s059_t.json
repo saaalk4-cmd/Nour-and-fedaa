@@ -17,7 +17,8 @@
         "بثلاث"
       ],
       "answer": 1,
-      "prompt": "🔢"
+      "prompt": "🔢",
+      "audio": "assets/audio/atfal/t_243ed853715a.mp3"
     },
     {
       "type": "choose",
@@ -40,7 +41,8 @@
         "الرجل"
       ],
       "answer": 0,
-      "prompt": "👅"
+      "prompt": "👅",
+      "audio": "assets/audio/atfal/t_50c90854de36.mp3"
     },
     {
       "type": "choose",
@@ -51,7 +53,8 @@
         "أخفيه"
       ],
       "answer": 1,
-      "prompt": "🍞"
+      "prompt": "🍞",
+      "audio": "assets/audio/atfal/t_9d94104d4752.mp3"
     },
     {
       "type": "choose",
@@ -61,7 +64,8 @@
         "الكِتَابُ",
         "السَّمَكُ"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/atfal/t_260b70ff754b.mp3"
     },
     {
       "type": "choose",
@@ -71,7 +75,8 @@
         "الفِيلُ",
         "العِنَبُ"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/atfal/t_63bd861b999e.mp3"
     },
     {
       "type": "reward",

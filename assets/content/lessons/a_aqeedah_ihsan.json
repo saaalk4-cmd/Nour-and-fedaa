@@ -33,7 +33,8 @@
         "تعبده"
       ],
       "answer": 1,
-      "prompt": "👁️"
+      "prompt": "👁️",
+      "audio": "assets/audio/atfal/t_dc19135e9864.mp3"
     },
     {
       "type": "choose",
@@ -44,7 +45,8 @@
         "نعم، الله يراني دائمًا"
       ],
       "answer": 2,
-      "prompt": "🏠"
+      "prompt": "🏠",
+      "audio": "assets/audio/atfal/t_c150c0708bcd.mp3"
     },
     {
       "type": "reward",

@@ -64,7 +64,8 @@
         "صُ",
         "صِ"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/atfal/t_922bc6cb0c3d.mp3"
     },
     {
       "type": "choose",
@@ -74,7 +75,8 @@
         "غَ",
         "غُ"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/atfal/t_be8c27b85417.mp3"
     },
     {
       "type": "reward",

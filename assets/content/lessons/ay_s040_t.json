@@ -16,7 +16,8 @@
         "عً",
         "عٌ"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/atfal/t_6c8ebf18507e.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "وَلَدٌ",
         "وَلَدًا"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/atfal/t_ddf5b835b317.mp3"
     },
     {
       "type": "choose",
@@ -49,7 +51,8 @@
         "تعبده"
       ],
       "answer": 1,
-      "prompt": "👁️"
+      "prompt": "👁️",
+      "audio": "assets/audio/atfal/t_dc19135e9864.mp3"
     },
     {
       "type": "reward",

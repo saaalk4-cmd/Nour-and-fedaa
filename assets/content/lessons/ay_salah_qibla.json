@@ -17,7 +17,8 @@
         "إلى الشمس"
       ],
       "answer": 0,
-      "prompt": "🕋"
+      "prompt": "🕋",
+      "audio": "assets/audio/atfal/t_0554d96952b1.mp3"
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "القريب"
       ],
       "answer": 1,
-      "prompt": "🕌"
+      "prompt": "🕌",
+      "audio": "assets/audio/atfal/t_0f76f38f9a6b.mp3"
     },
     {
       "type": "choose",
@@ -39,11 +41,13 @@
         "القبلة"
       ],
       "answer": 2,
-      "prompt": "🧭"
+      "prompt": "🧭",
+      "audio": "assets/audio/atfal/t_b545bf429bac.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

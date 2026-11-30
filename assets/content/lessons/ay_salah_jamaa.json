@@ -21,7 +21,8 @@
         "لا فرق"
       ],
       "answer": 0,
-      "prompt": "👥"
+      "prompt": "👥",
+      "audio": "assets/audio/atfal/t_1a942af64a9f.mp3"
     },
     {
       "type": "choose",
@@ -32,11 +33,13 @@
         "بثلاث"
       ],
       "answer": 1,
-      "prompt": "🔢"
+      "prompt": "🔢",
+      "audio": "assets/audio/atfal/t_243ed853715a.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

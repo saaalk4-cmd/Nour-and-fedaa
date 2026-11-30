@@ -16,7 +16,8 @@
         "وَرْدٌ",
         "بَابٌ"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/atfal/t_a5057acf6c03.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "نَهْرٌ",
         "نَمِرٌ"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/atfal/t_a5057acf6c03.mp3"
     },
     {
       "type": "choose",
@@ -36,7 +38,8 @@
         "دَارٌ",
         "دَرْسٌ"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/atfal/t_a5057acf6c03.mp3"
     },
     {
       "type": "choose",
@@ -46,11 +49,13 @@
         "تِينٌ",
         "تَاجٌ"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/atfal/t_a5057acf6c03.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

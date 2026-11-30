@@ -53,7 +53,8 @@
         "أعطني غيرها"
       ],
       "answer": 1,
-      "prompt": "🎁"
+      "prompt": "🎁",
+      "audio": "assets/audio/atfal/t_ef5c91133bfe.mp3"
     },
     {
       "type": "choose",
@@ -73,7 +74,8 @@
         "القَلَمِ",
         "المِلْعَقَةِ"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/atfal/t_fb4fd27f2ce8.mp3"
     },
     {
       "type": "reward",

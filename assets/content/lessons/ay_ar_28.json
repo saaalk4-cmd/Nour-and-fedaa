@@ -17,7 +17,8 @@
         "البَابُ مَفْتُوحٌ"
       ],
       "answer": 1,
-      "prompt": "🌙"
+      "prompt": "🌙",
+      "audio": "assets/audio/atfal/t_86134aca74ba.mp3"
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "الوَلَدُ يَقْرَأُ"
       ],
       "answer": 2,
-      "prompt": "📖"
+      "prompt": "📖",
+      "audio": "assets/audio/atfal/t_86134aca74ba.mp3"
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "الوَلَدُ يَقْرَأُ"
       ],
       "answer": 0,
-      "prompt": "🐟"
+      "prompt": "🐟",
+      "audio": "assets/audio/atfal/t_86134aca74ba.mp3"
     },
     {
       "type": "choose",
@@ -50,11 +53,13 @@
         "القَمَرُ جَمِيلٌ"
       ],
       "answer": 1,
-      "prompt": "🐦"
+      "prompt": "🐦",
+      "audio": "assets/audio/atfal/t_86134aca74ba.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

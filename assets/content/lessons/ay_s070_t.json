@@ -16,7 +16,8 @@
         "اللَّيْلِ",
         "المَاءِ"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/atfal/t_eb4614502388.mp3"
     },
     {
       "type": "choose",
@@ -27,7 +28,8 @@
         "الوَلَدُ يَقْرَأُ"
       ],
       "answer": 0,
-      "prompt": "🐟"
+      "prompt": "🐟",
+      "audio": "assets/audio/atfal/t_86134aca74ba.mp3"
     },
     {
       "type": "choose",
