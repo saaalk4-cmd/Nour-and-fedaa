@@ -41,7 +41,8 @@
         "اليد"
       ],
       "answer": 0,
-      "prompt": "👅"
+      "prompt": "👅",
+      "audio": "assets/audio/nashia/t_a78f76d5f184.mp3"
     },
     {
       "type": "choose",
@@ -51,7 +52,8 @@
         "السوق",
         "الجنة"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_d0d27e8a747c.mp3"
     },
     {
       "type": "choose",
@@ -61,7 +63,8 @@
         "الَّذِي",
         "الَّذِينَ"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_07d7dd4b3665.mp3"
     },
     {
       "type": "choose",
@@ -71,7 +74,8 @@
         "مَنْ",
         "كَمْ"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_117e584de410.mp3"
     },
     {
       "type": "reward",

@@ -20,7 +20,8 @@
         "شكرًا لك",
         "سبحان الله وبحمده"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_ed4cf54fa364.mp3"
     },
     {
       "type": "choose",
@@ -30,7 +31,8 @@
         "عشر مرات",
         "مرة واحدة"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_25bd90455b48.mp3"
     },
     {
       "type": "choose",
@@ -40,11 +42,13 @@
         "زبد البحر",
         "نجوم السماء"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_f3c02f3b3cb7.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

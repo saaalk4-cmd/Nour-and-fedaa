@@ -20,7 +20,8 @@
         "البر",
         "التعب"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_6dafea97a2b0.mp3"
     },
     {
       "type": "choose",
@@ -30,7 +31,8 @@
         "السوق",
         "الجنة"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_d0d27e8a747c.mp3"
     },
     {
       "type": "choose",
@@ -40,11 +42,13 @@
         "البر",
         "الجنة"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_bc99c6dd1e96.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

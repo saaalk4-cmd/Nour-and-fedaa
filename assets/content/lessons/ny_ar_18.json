@@ -16,7 +16,8 @@
         "مُجْتَهِدَانِ",
         "مُجْتَهِدُونَ"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_b968cbf46c3e.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "صَغِيرَةٌ",
         "صَغِيرَانِ"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_babf494598bb.mp3"
     },
     {
       "type": "choose",
@@ -36,7 +38,8 @@
         "عَالِيَةٌ",
         "عَالِيَاتٌ"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_abfb14b3c99d.mp3"
     },
     {
       "type": "choose",
@@ -46,11 +49,13 @@
         "لا تتبعه",
         "التذكير والتأنيث والعدد"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_87d76a0f52ea.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

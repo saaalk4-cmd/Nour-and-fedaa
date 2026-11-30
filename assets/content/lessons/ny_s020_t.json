@@ -62,7 +62,8 @@
         "أكتبه على الإنترنت"
       ],
       "answer": 1,
-      "prompt": "🤫"
+      "prompt": "🤫",
+      "audio": "assets/audio/nashia/t_def9a3fe03e3.mp3"
     },
     {
       "type": "reward",

@@ -16,7 +16,8 @@
         "اسم",
         "حرف جر"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_db7fc187d22f.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "القَمْحَ",
         "يَزْرَعُ"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_a5316f3f24be.mp3"
     },
     {
       "type": "choose",
@@ -36,7 +38,8 @@
         "كثرة الكلام",
         "الصلاة على وقتها"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_0e49a85ec14d.mp3"
     },
     {
       "type": "choose",
@@ -46,7 +49,8 @@
         "ألف شهر",
         "مئة شهر"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_50dd1f2ce409.mp3"
     },
     {
       "type": "choose",
@@ -57,11 +61,13 @@
         "أساعده في حملها"
       ],
       "answer": 2,
-      "prompt": "🛍️"
+      "prompt": "🛍️",
+      "audio": "assets/audio/nashia/t_d45b0045d2f9.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

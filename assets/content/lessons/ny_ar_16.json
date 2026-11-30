@@ -15,7 +15,8 @@
         "الفَرِيقُ",
         "فَازَ"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_23bfdb18c7f5.mp3"
     },
     {
       "type": "choose",
@@ -25,7 +26,8 @@
         "مَرْيَمُ",
         "القِصَّةَ"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_d8307bdd5ff1.mp3"
     },
     {
       "type": "choose",
@@ -35,7 +37,8 @@
         "القَمْحَ",
         "يَزْرَعُ"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_a5316f3f24be.mp3"
     },
     {
       "type": "choose",
@@ -45,11 +48,13 @@
         "منصوب",
         "مجرور"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_413584995e5a.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

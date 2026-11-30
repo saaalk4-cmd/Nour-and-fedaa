@@ -20,7 +20,8 @@
         "بعشر",
         "بخمس"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_507f14d344dc.mp3"
     },
     {
       "type": "choose",
@@ -30,7 +31,8 @@
         "وحده",
         "في المسجد"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_68919b6c1ab1.mp3"
     },
     {
       "type": "choose",
@@ -40,11 +42,13 @@
         "أنس بن مالك",
         "عبد الله بن عمر"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_52a1b9fcbdcc.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

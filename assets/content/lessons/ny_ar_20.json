@@ -16,7 +16,8 @@
         "مجرورًا",
         "منصوبًا"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_093f5177bf06.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "الغُصْنَ",
         "الغُصْنِ"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_c59c82cd39d5.mp3"
     },
     {
       "type": "choose",
@@ -36,7 +38,8 @@
         "القطار",
         "سافرنا"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_de0f3ab0a24d.mp3"
     },
     {
       "type": "choose",
@@ -46,11 +49,13 @@
         "نَامَ الطِّفْلُ فِي سَرِيرِهِ",
         "الطِّفْلُ نَائِمٌ"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_bb96077dfccd.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

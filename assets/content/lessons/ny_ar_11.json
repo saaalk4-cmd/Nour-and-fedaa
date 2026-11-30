@@ -16,7 +16,8 @@
         "اجْلِسْ",
         "يَجْلِسُ"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_9a179ccd1a51.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "يَكْتُبُ",
         "اكْتُبْ"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_9a179ccd1a51.mp3"
     },
     {
       "type": "choose",
@@ -36,7 +38,8 @@
         "فَتَحَ",
         "مَفْتُوحٌ"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_b60f17fc2144.mp3"
     },
     {
       "type": "choose",
@@ -46,11 +49,13 @@
         "طلب حدوث شيء",
         "وصف شيء"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_d708bef8941c.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

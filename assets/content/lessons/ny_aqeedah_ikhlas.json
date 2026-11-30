@@ -21,7 +21,8 @@
         "كفوًا",
         "أحد"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_53bfd663c3f1.mp3"
     },
     {
       "type": "choose",
@@ -31,7 +32,8 @@
         "يولد",
         "كفوًا"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_218de906b2a8.mp3"
     },
     {
       "type": "choose",
@@ -41,7 +43,8 @@
         "يولد",
         "يأكل"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_2091ebb1e0d4.mp3"
     },
     {
       "type": "choose",
@@ -51,11 +54,13 @@
         "أبدًا",
         "أحد"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_472a7eca5660.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

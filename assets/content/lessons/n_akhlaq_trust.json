@@ -29,7 +29,8 @@
         "أكتبه على الإنترنت"
       ],
       "answer": 1,
-      "prompt": "🤫"
+      "prompt": "🤫",
+      "audio": "assets/audio/nashia/t_def9a3fe03e3.mp3"
     },
     {
       "type": "choose",
@@ -40,7 +41,8 @@
         "في الموعد سليمًا"
       ],
       "answer": 2,
-      "prompt": "📘"
+      "prompt": "📘",
+      "audio": "assets/audio/nashia/t_1f1edd90ceda.mp3"
     },
     {
       "type": "choose",
@@ -51,7 +53,8 @@
         "أتركها"
       ],
       "answer": 0,
-      "prompt": "👛"
+      "prompt": "👛",
+      "audio": "assets/audio/nashia/t_5adf1371f31c.mp3"
     },
     {
       "type": "reward",

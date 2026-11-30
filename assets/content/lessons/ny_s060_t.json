@@ -16,7 +16,8 @@
         "كَسُولٌ",
         "جَرِيءٌ"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_2b174a3d3128.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "الكَذِبُ",
         "الشَّجَاعَةُ"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_9c3623ef7c26.mp3"
     },
     {
       "type": "choose",
@@ -60,7 +62,8 @@
         "البر",
         "الجنة"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_bc99c6dd1e96.mp3"
     },
     {
       "type": "reward",

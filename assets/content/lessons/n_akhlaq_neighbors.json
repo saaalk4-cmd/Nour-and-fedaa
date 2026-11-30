@@ -17,7 +17,8 @@
         "أُعلي صوت الموسيقى"
       ],
       "answer": 0,
-      "prompt": "🤒"
+      "prompt": "🤒",
+      "audio": "assets/audio/nashia/t_e99ca25ef3ba.mp3"
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "أطرق بابهم"
       ],
       "answer": 1,
-      "prompt": "🌙"
+      "prompt": "🌙",
+      "audio": "assets/audio/nashia/t_bd4ba306ea59.mp3"
     },
     {
       "type": "choose",
@@ -39,11 +41,13 @@
         "أساعده في حملها"
       ],
       "answer": 2,
-      "prompt": "🛍️"
+      "prompt": "🛍️",
+      "audio": "assets/audio/nashia/t_d45b0045d2f9.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

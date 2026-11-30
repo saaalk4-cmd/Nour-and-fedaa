@@ -16,7 +16,8 @@
         "الفَصْلُ نَظِيفٌ",
         "حَضَرَ المُعَلِّمُ"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_200c2bc055b5.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "اسم",
         "حرف جر"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_db7fc187d22f.mp3"
     },
     {
       "type": "choose",
@@ -36,7 +38,8 @@
         "يَطِيرُ العُصْفُورُ",
         "القَفَصُ وَاسِعٌ"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_200c2bc055b5.mp3"
     },
     {
       "type": "choose",
@@ -45,11 +48,13 @@
         "اسمية",
         "فعلية"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_0d359935e428.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

@@ -16,7 +16,8 @@
         "قَلَمٌ",
         "جَلَسَ"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_45621a1515b7.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "إِلَى",
         "فِي"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_5d0c8d3fee75.mp3"
     },
     {
       "type": "choose",
@@ -36,7 +38,8 @@
         "عَنْ",
         "فِي"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_6d103b37b912.mp3"
     },
     {
       "type": "choose",
@@ -46,11 +49,13 @@
         "فِي",
         "عَلَى"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_456aa228e270.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

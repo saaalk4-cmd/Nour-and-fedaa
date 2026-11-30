@@ -38,7 +38,8 @@
         "شكرًا لك",
         "سبحان الله وبحمده"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_ed4cf54fa364.mp3"
     },
     {
       "type": "choose",

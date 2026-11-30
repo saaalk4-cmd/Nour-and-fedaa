@@ -20,7 +20,8 @@
         "يتوضأ",
         "يأكل"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_1d9e232a233c.mp3"
     },
     {
       "type": "choose",
@@ -30,11 +31,13 @@
         "عمر بن الخطاب",
         "أبو هريرة"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_60d6069e41da.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

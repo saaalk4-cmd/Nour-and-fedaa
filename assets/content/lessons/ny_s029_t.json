@@ -16,7 +16,8 @@
         "عمر بن الخطاب",
         "أبو هريرة"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_60d6069e41da.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "يولد",
         "يأكل"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_2091ebb1e0d4.mp3"
     },
     {
       "type": "choose",
@@ -36,7 +38,8 @@
         "الحمد لله",
         "الله أكبر"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_35767fc1bcb1.mp3"
     },
     {
       "type": "choose",
@@ -46,7 +49,8 @@
         "أحزن",
         "أتجاهله"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_82c549347244.mp3"
     },
     {
       "type": "choose",
@@ -56,7 +60,8 @@
         "يَنَامُ",
         "نَمْ"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_1f180b8d8ec2.mp3"
     },
     {
       "type": "choose",
@@ -66,11 +71,13 @@
         "اشْرَبْ",
         "يَشْرَبُ"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_8767dfaa5194.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

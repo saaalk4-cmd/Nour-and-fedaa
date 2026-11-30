@@ -16,7 +16,8 @@
         "السفر",
         "التجارة"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_0b1008c19b2d.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "القمر",
         "الفجر"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_1b37a05e4834.mp3"
     },
     {
       "type": "choose",
@@ -36,7 +38,8 @@
         "شكرًا لك",
         "سبحان الله وبحمده"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_ed4cf54fa364.mp3"
     },
     {
       "type": "choose",
@@ -47,7 +50,8 @@
         "أطرق بابهم"
       ],
       "answer": 1,
-      "prompt": "🌙"
+      "prompt": "🌙",
+      "audio": "assets/audio/nashia/t_bd4ba306ea59.mp3"
     },
     {
       "type": "choose",
@@ -57,7 +61,8 @@
         "اسم",
         "حرف جر"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_f8b9604e6d0e.mp3"
     },
     {
       "type": "choose",
@@ -67,11 +72,13 @@
         "مُشْرِقَةً",
         "مُشْرِقَةٍ"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_712aeb27b5a3.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }
