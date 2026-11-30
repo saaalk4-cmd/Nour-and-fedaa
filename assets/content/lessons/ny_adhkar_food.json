@@ -20,7 +20,8 @@
         "اجلس",
         "سمِّ الله"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_ef2615c0da36.mp3"
     },
     {
       "type": "choose",
@@ -30,7 +31,8 @@
         "بالشمال",
         "بأيّ يد"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_23f4ccd2c5f4.mp3"
     },
     {
       "type": "choose",
@@ -40,11 +42,13 @@
         "مما يليك",
         "من أمام غيري"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_172ea7ceca35.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

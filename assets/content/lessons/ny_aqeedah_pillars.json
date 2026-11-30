@@ -20,7 +20,8 @@
         "خمس",
         "سبع"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_d23961ecece6.mp3"
     },
     {
       "type": "choose",
@@ -30,7 +31,8 @@
         "صوم رمضان",
         "شهادة أن لا إله إلا الله وأن محمدًا رسول الله"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_92176f733e02.mp3"
     },
     {
       "type": "choose",
@@ -40,7 +42,8 @@
         "السفر",
         "التجارة"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_6c429cae6fa6.mp3"
     },
     {
       "type": "choose",
@@ -50,11 +53,13 @@
         "رمضان",
         "يوم عرفة"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_f6cf0ee168d2.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

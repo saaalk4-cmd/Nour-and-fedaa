@@ -17,7 +17,8 @@
         "صلّى"
       ],
       "answer": 0,
-      "prompt": "💧"
+      "prompt": "💧",
+      "audio": "assets/audio/nashia/t_fe9bf2d8b203.mp3"
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "ستة"
       ],
       "answer": 2,
-      "prompt": "🔢"
+      "prompt": "🔢",
+      "audio": "assets/audio/nashia/t_152dbac0c356.mp3"
     },
     {
       "type": "choose",
@@ -75,5 +77,6 @@
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

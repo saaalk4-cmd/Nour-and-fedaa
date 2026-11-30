@@ -36,7 +36,8 @@
         "بجبل عالٍ",
         "بشجرة كبيرة"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_ad521633e5df.mp3"
     },
     {
       "type": "choose",
@@ -46,7 +47,8 @@
         "خمس",
         "سبع"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_d23961ecece6.mp3"
     },
     {
       "type": "choose",
@@ -63,5 +65,6 @@
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

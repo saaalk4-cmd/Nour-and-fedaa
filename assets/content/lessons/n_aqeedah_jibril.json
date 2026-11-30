@@ -21,7 +21,8 @@
         "أعرابي"
       ],
       "answer": 1,
-      "prompt": "❓"
+      "prompt": "❓",
+      "audio": "assets/audio/nashia/t_7368be7c1707.mp3"
     },
     {
       "type": "choose",
@@ -32,7 +33,8 @@
         "ليبيع شيئًا"
       ],
       "answer": 0,
-      "prompt": "📚"
+      "prompt": "📚",
+      "audio": "assets/audio/nashia/t_e301d3cb7c79.mp3"
     },
     {
       "type": "choose",
@@ -43,7 +45,8 @@
         "ستة"
       ],
       "answer": 2,
-      "prompt": "🔢"
+      "prompt": "🔢",
+      "audio": "assets/audio/nashia/t_152dbac0c356.mp3"
     },
     {
       "type": "choose",
@@ -54,11 +57,13 @@
         "أمام الناس فقط"
       ],
       "answer": 0,
-      "prompt": "💡"
+      "prompt": "💡",
+      "audio": "assets/audio/nashia/t_3444a18d460e.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

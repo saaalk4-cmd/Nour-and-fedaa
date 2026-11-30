@@ -42,6 +42,7 @@ flutter:
     - assets/audio/
     - assets/audio/by/
     - assets/audio/atfal/
+    - assets/audio/nashia/
     - assets/brand/
 
 flutter_launcher_icons:

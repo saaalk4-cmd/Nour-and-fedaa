@@ -17,7 +17,8 @@
         "أشتري بها حلوى"
       ],
       "answer": 0,
-      "prompt": "🪙"
+      "prompt": "🪙",
+      "audio": "assets/audio/nashia/t_bfae71959a0a.mp3"
     },
     {
       "type": "choose",
@@ -56,5 +57,6 @@
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

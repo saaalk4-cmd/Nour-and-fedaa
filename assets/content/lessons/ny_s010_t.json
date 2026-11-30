@@ -16,7 +16,8 @@
         "وَلَدَانِ",
         "وِلَادَةٌ"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_a459971917ad.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "قَلَمَاتٌ",
         "أَقْلَامٌ"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_1948796c7402.mp3"
     },
     {
       "type": "choose",
@@ -37,7 +39,8 @@
         "مسح به"
       ],
       "answer": 2,
-      "prompt": "🙂"
+      "prompt": "🙂",
+      "audio": "assets/audio/nashia/t_64704e1bad90.mp3"
     },
     {
       "type": "choose",
@@ -47,7 +50,8 @@
         "خمس",
         "سبع"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_d23961ecece6.mp3"
     },
     {
       "type": "choose",
@@ -57,11 +61,13 @@
         "أسخر منه",
         "أدفعه"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_07bcb1804f4f.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

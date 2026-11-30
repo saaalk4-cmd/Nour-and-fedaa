@@ -16,7 +16,8 @@
         "خمسًا",
         "عشرًا"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_d4581d31e5d5.mp3"
     },
     {
       "type": "choose",
@@ -27,7 +28,8 @@
         "ستة"
       ],
       "answer": 2,
-      "prompt": "🔢"
+      "prompt": "🔢",
+      "audio": "assets/audio/nashia/t_152dbac0c356.mp3"
     },
     {
       "type": "choose",
@@ -37,7 +39,8 @@
         "الحمد لله",
         "سبحان الله"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_0223e606dd1f.mp3"
     },
     {
       "type": "choose",
@@ -48,7 +51,8 @@
         "أشتري بها حلوى"
       ],
       "answer": 0,
-      "prompt": "🪙"
+      "prompt": "🪙",
+      "audio": "assets/audio/nashia/t_bfae71959a0a.mp3"
     },
     {
       "type": "choose",
@@ -58,7 +62,8 @@
         "بَابٌ",
         "شَجَرَةٌ"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_05de1d09bd67.mp3"
     },
     {
       "type": "choose",
@@ -68,11 +73,13 @@
         "نَحْنُ",
         "هُمْ"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_9b0999169062.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

@@ -20,7 +20,8 @@
         "لسانه ويده",
         "طعامه"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_8981c787c8b2.mp3"
     },
     {
       "type": "choose",
@@ -30,7 +31,8 @@
         "أصحابه",
         "ما نهى الله عنه"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_21d53527d49c.mp3"
     },
     {
       "type": "choose",
@@ -40,11 +42,13 @@
         "أسخر منه",
         "أدفعه"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_07bcb1804f4f.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

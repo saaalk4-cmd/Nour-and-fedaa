@@ -17,7 +17,8 @@
         "صلّى"
       ],
       "answer": 0,
-      "prompt": "💧"
+      "prompt": "💧",
+      "audio": "assets/audio/nashia/t_fe9bf2d8b203.mp3"
     },
     {
       "type": "choose",
@@ -27,7 +28,8 @@
         "السفر",
         "التجارة"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_6c429cae6fa6.mp3"
     },
     {
       "type": "choose",
@@ -37,7 +39,8 @@
         "اجلس",
         "سمِّ الله"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_ef2615c0da36.mp3"
     },
     {
       "type": "choose",
@@ -47,7 +50,8 @@
         "أصحابه",
         "ما نهى الله عنه"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_21d53527d49c.mp3"
     },
     {
       "type": "choose",
@@ -57,7 +61,8 @@
         "فعل",
         "حرف"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_435d1102bee9.mp3"
     },
     {
       "type": "choose",
@@ -67,11 +72,13 @@
         "ذَهَبَ",
         "إِلَى"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_7845f7caa485.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }
