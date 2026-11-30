@@ -6,7 +6,9 @@
 - الحصص: assets/content/sessions/nashia.json (تعيد استخدام دروس الناشئة الموجودة حيث تناسب)
 الأسئلة الدينية من نص المصحف أو من الأحاديث الموثّقة في assets/content/hadith فقط.
 """
-import json, os
+import json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from audio_tts import attach  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LESSONS = os.path.join(ROOT, 'assets/content/lessons')
@@ -307,7 +309,7 @@ def quran_lesson(sid, ui, k):
         steps = [{'type': 'surah', 'surah': n, 'repeat_each': 1}]
     if k >= 8:
         q, right, wrong = COMPREHEND[n]
-        opts, pos = place(right, wrong, k + ui)
+        opts, pos = place(right, wrong, ui)
         steps.append(ch(q, opts, pos, '📖'))
     return lesson(f'{sid}_q', f'سورة {name}', '📖', 'quran', QNOTE, steps)
 
@@ -349,6 +351,7 @@ def write(d):
 
 def main():
     for d in ARABIC + NEW:
+        attach(d, 'nashia')
         write(d)
     sessions, n = [], 0
     for ui, (utitle, salah, aq, dh, ak) in enumerate(UNITS):
@@ -357,6 +360,7 @@ def main():
             n += 1
             sid = f'ny_s{n:03d}'
             a = quran_lesson(sid, ui, k)
+            attach(a, 'nashia')
             write(a)
             if k in (1, 3, 5, 7): b = arl[(k - 1) // 2]
             elif k == 2: b = salah

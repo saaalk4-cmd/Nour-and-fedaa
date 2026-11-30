@@ -6,7 +6,9 @@
 - الحصص: assets/content/sessions/atfal.json (تعيد استخدام دروس الأطفال الموجودة حيث تناسب)
 الأسئلة الدينية من نص المصحف أو من الأحاديث الموثّقة في assets/content/hadith فقط.
 """
-import json, os
+import json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from audio_tts import attach  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LESSONS = os.path.join(ROOT, 'assets/content/lessons')
@@ -228,7 +230,7 @@ def quran_lesson(sid, ui, k):
         steps = [{'type': 'surah', 'surah': n, 'repeat_each': 1}]
     if k >= 8:
         q, right, wrong = COMPREHEND[n]
-        opts, pos = place(right, wrong, k + ui)
+        opts, pos = place(right, wrong, ui)
         steps.append(ch(q, opts, pos, '📖'))
     return lesson(f'{sid}_q', f'سورة {name}', '📖', COURSE, 'quran', QNOTE, steps)
 
@@ -269,6 +271,7 @@ def review_lesson(id_, title, icon, source_ids):
 
 def main():
     for d in ARABIC + NEW:
+        attach(d, 'atfal')
         with open(os.path.join(LESSONS, d['id'] + '.json'), 'w') as f:
             f.write(json.dumps(d, ensure_ascii=False, indent=2) + '\n')
     sessions, n = [], 0
@@ -278,6 +281,7 @@ def main():
             n += 1
             sid = f'ay_s{n:03d}'
             a = quran_lesson(sid, ui, k)
+            attach(a, 'atfal')
             with open(os.path.join(LESSONS, a['id'] + '.json'), 'w') as f:
                 f.write(json.dumps(a, ensure_ascii=False, indent=2) + '\n')
             if k in (1, 3, 5, 7):

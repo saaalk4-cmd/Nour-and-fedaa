@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""صوت أسئلة الاختيار: نص منطوق ← ملف باسم بصمة النص.
+
+- spoken(lesson_id, step): النص الذي يُنطق للسؤال، أو None إن لم يُنطق.
+  دروس القراءة والنحو (ay_ar_*, ny_ar_*) يُنطق فيها السؤال وحده حتى يبقى الاختيار قراءةً.
+- path(band, text): assets/audio/<band>/t_<sha1>.mp3
+- attach(d, band): يربط كل خطوة اختيار لها ملف موجود (يُستدعى من مولّدات المناهج).
+
+CLI:
+  python3 tool/audio_tts.py queue <band>   ← سطور path|text لما لم يُولَّد بعد (بلا تكرار)
+  python3 tool/audio_tts.py attach <band>  ← يربط الملفات بدروس حصص الفئة المحفوظة
+"""
+import hashlib, json, os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LESSONS = os.path.join(ROOT, 'assets/content/lessons')
+LIC = ("مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ "
+       "الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر.")
+READING = ('ay_ar_', 'ny_ar_')
+NO_AUDIO = {'ay_ar_24', 'ay_ar_25'}  # «اقرأ: …» — النطق يكشف الإجابة
+EMOJI_FREE = lambda s: all(ord(c) < 0x2190 or 0x0600 <= ord(c) <= 0x06FF or c in '«»…—،؟' for c in s)
+
+def spoken(lesson_id, step):
+    # دروس المراجعة تنسخ خطوات دروس أخرى بصوتها، فلا تُنطق من جديد.
+    if step.get('type') != 'choose' or lesson_id in NO_AUDIO or re.match(r'^(ay|ny)_s\d+_t$', lesson_id):
+        return None
+    q = step['question'].strip()
+    if lesson_id.startswith(READING):
+        return q
+    opts = step['options']
+    if not all(EMOJI_FREE(o) for o in opts) or any('،' in o for o in opts):
+        return q
+    return q + ' ' + '، أو '.join(o.strip() for o in opts) + '.'
+
+def rel(band, text):
+    return f'assets/audio/{band}/t_{hashlib.sha1(text.encode()).hexdigest()[:12]}.mp3'
+
+def attach(d, band):
+    n = 0
+    for st in d['steps']:
+        if st.get('type') != 'choose' or 'audio' in st:
+            continue
+        t = spoken(d['id'], st)
+        if t and os.path.exists(os.path.join(ROOT, rel(band, t))):
+            st['audio'] = rel(band, t)
+            n += 1
+    if any('audio' in st for st in d['steps']):
+        d.setdefault('audio_license', LIC)
+    return n
+
+def session_lessons(band):
+    s = json.load(open(os.path.join(ROOT, f'assets/content/sessions/{band}.json')))['sessions']
+    out = []
+    for x in s:
+        for l in x['lessons']:
+            if l not in out: out.append(l)
+    return out
+
+def main():
+    cmd, band = sys.argv[1], sys.argv[2]
+    if cmd == 'queue':
+        seen = set()
+        for lid in session_lessons(band):
+            d = json.load(open(os.path.join(LESSONS, lid + '.json')))
+            for st in d['steps']:
+                if 'audio' in st: continue
+                t = spoken(lid, st)
+                if not t or t in seen: continue
+                seen.add(t)
+                if not os.path.exists(os.path.join(ROOT, rel(band, t))):
+                    print(f'{rel(band, t)}|{t}')
+    elif cmd == 'attach':
+        total = 0
+        for lid in session_lessons(band):
+            p = os.path.join(LESSONS, lid + '.json')
+            d = json.load(open(p))
+            n = attach(d, band)
+            if n:
+                total += n
+                with open(p, 'w', encoding='utf-8') as f:
+                    f.write(json.dumps(d, ensure_ascii=False, indent=2) + '\n')
+        print('attached', total)
+
+if __name__ == '__main__':
+    main()
