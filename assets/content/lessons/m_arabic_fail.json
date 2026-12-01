@@ -16,7 +16,8 @@
         "الطالبُ",
         "الدرسَ"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_2c779706b462.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "عليٌّ",
         "القصةَ"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_25ac7684abfc.mp3"
     },
     {
       "type": "choose",
@@ -36,7 +38,8 @@
         "فازَ",
         "لا يوجد"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_b4b3d2b71a68.mp3"
     },
     {
       "type": "choose",
@@ -46,7 +49,8 @@
         "الضمة",
         "الكسرة"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_39c129334ece.mp3"
     },
     {
       "type": "choose",
@@ -56,11 +60,13 @@
         "الضمة",
         "السكون"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_bc4c7f13fbea.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

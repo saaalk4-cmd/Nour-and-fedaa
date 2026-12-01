@@ -17,7 +17,8 @@
         "لا أذاكر"
       ],
       "answer": 0,
-      "prompt": "📚"
+      "prompt": "📚",
+      "audio": "assets/audio/murahiqun/t_dc69a403473b.mp3"
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "أخفي ذلك عن أهلي"
       ],
       "answer": 1,
-      "prompt": "📱"
+      "prompt": "📱",
+      "audio": "assets/audio/murahiqun/t_fc4e13c4b6e0.mp3"
     },
     {
       "type": "choose",
@@ -39,11 +41,13 @@
         "بالأهم والأقرب موعدًا"
       ],
       "answer": 2,
-      "prompt": "📝"
+      "prompt": "📝",
+      "audio": "assets/audio/murahiqun/t_d15939870bc9.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

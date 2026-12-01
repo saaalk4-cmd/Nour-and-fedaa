@@ -17,7 +17,8 @@
         "نافعٌ",
         "إنّ"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_c47d38a16358.mp3"
     },
     {
       "type": "choose",
@@ -27,7 +28,8 @@
         "مجرور",
         "منصوب"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_e677225efa96.mp3"
     },
     {
       "type": "choose",
@@ -37,7 +39,8 @@
         "لكنّ",
         "ظلّ"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_c3c4ece2d9f4.mp3"
     },
     {
       "type": "choose",
@@ -47,11 +50,13 @@
         "الفرجَ",
         "لعلّ"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_620b69c6f7ee.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

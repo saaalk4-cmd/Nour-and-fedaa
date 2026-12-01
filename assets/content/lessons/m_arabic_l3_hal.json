@@ -17,7 +17,8 @@
         "الولدُ",
         "مبتسمًا"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_24204798d7c7.mp3"
     },
     {
       "type": "choose",
@@ -27,7 +28,8 @@
         "متى؟",
         "أين؟"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_87191f8471c0.mp3"
     },
     {
       "type": "choose",
@@ -37,7 +39,8 @@
         "منصوب",
         "مجرور"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_f85c7b31757b.mp3"
     },
     {
       "type": "choose",
@@ -47,11 +50,13 @@
         "منتصرٍ",
         "منتصرًا"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_10eadd04687c.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

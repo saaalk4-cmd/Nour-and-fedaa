@@ -17,7 +17,8 @@
         "الطالبُ",
         "المجتهدُ"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_8ed671bc1517.mp3"
     },
     {
       "type": "choose",
@@ -27,7 +28,8 @@
         "الإعراب فقط",
         "لا يتبعه في شيء"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_0af40e713264.mp3"
     },
     {
       "type": "choose",
@@ -37,7 +39,8 @@
         "كبيرٌ",
         "الكبيرَ"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_48485f110c5b.mp3"
     },
     {
       "type": "choose",
@@ -47,11 +50,13 @@
         "الجميلةِ",
         "جميلةً"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_f94d346e669c.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

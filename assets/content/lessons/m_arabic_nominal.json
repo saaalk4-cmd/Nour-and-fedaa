@@ -16,7 +16,8 @@
         "صافيةٌ",
         "لا يوجد"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_1a96beced9cb.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "نورٌ",
         "لا يوجد"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_7632716263f4.mp3"
     },
     {
       "type": "choose",
@@ -36,7 +38,8 @@
         "مجروران",
         "مرفوعان"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_5dfefa87ba02.mp3"
     },
     {
       "type": "choose",
@@ -46,7 +49,8 @@
         "فعل",
         "حرف جر"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_c116fe43e0c4.mp3"
     },
     {
       "type": "choose",
@@ -56,11 +60,13 @@
         "جميلٌ",
         "اليومَ"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_186a69fad5a1.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

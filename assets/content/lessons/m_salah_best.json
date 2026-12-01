@@ -21,7 +21,8 @@
         "السفر"
       ],
       "answer": 0,
-      "prompt": "🕌"
+      "prompt": "🕌",
+      "audio": "assets/audio/murahiqun/t_2aec351612d9.mp3"
     },
     {
       "type": "choose",
@@ -32,7 +33,8 @@
         "الصيام"
       ],
       "answer": 1,
-      "prompt": "👨‍👩‍👦"
+      "prompt": "👨‍👩‍👦",
+      "audio": "assets/audio/murahiqun/t_f3c19601b1ed.mp3"
     },
     {
       "type": "choose",
@@ -43,11 +45,13 @@
         "عبد الله (صاحب الدار)"
       ],
       "answer": 2,
-      "prompt": "❓"
+      "prompt": "❓",
+      "audio": "assets/audio/murahiqun/t_34043dc4f9c8.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

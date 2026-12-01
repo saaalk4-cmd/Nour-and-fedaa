@@ -17,7 +17,8 @@
         "خبرها",
         "مفعولها"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_6648784ed357.mp3"
     },
     {
       "type": "choose",
@@ -27,7 +28,8 @@
         "كان",
         "جميلًا"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_fd2df64c71a0.mp3"
     },
     {
       "type": "choose",
@@ -37,7 +39,8 @@
         "إنّ",
         "ليت"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_99b0ee8b678b.mp3"
     },
     {
       "type": "choose",
@@ -47,11 +50,13 @@
         "الطالبُ",
         "أصبح"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_e6d9bf989ec2.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

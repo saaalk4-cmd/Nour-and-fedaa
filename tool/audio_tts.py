@@ -2,7 +2,7 @@
 """صوت أسئلة الاختيار: نص منطوق ← ملف باسم بصمة النص.
 
 - spoken(lesson_id, step): النص الذي يُنطق للسؤال، أو None إن لم يُنطق.
-  دروس القراءة والنحو (ay_ar_*, ny_ar_*) يُنطق فيها السؤال وحده حتى يبقى الاختيار قراءةً.
+  دروس القراءة والنحو (ay_ar_*, ny_ar_*, m_arabic_*) يُنطق فيها السؤال وحده حتى يبقى الاختيار قراءةً.
 - path(band, text): assets/audio/<band>/t_<sha1>.mp3
 - attach(d, band): يربط كل خطوة اختيار لها ملف موجود (يُستدعى من مولّدات المناهج).
 
@@ -16,7 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LESSONS = os.path.join(ROOT, 'assets/content/lessons')
 LIC = ("مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ "
        "الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر.")
-READING = ('ay_ar_', 'ny_ar_')
+READING = ('ay_ar_', 'ny_ar_', 'm_arabic_')
 NO_AUDIO = {'ay_ar_24', 'ay_ar_25'}  # «اقرأ: …» — النطق يكشف الإجابة
 EMOJI_FREE = lambda s: all(ord(c) < 0x2190 or 0x0600 <= ord(c) <= 0x06FF or c in '«»…—،؟' for c in s)
 
@@ -24,7 +24,7 @@ def spoken(lesson_id, step):
     # دروس المراجعة تنسخ خطوات دروس أخرى بصوتها، فلا تُنطق من جديد.
     if step.get('type') != 'choose' or lesson_id in NO_AUDIO or re.match(r'^(ay|ny)_s\d+_t$', lesson_id):
         return None
-    q = step['question'].strip()
+    q = step['question'].strip().replace('___', '…')  # الفراغ يُنطق وقفة
     if lesson_id.startswith(READING):
         return q
     opts = step['options']
@@ -49,7 +49,15 @@ def attach(d, band):
     return n
 
 def session_lessons(band):
-    s = json.load(open(os.path.join(ROOT, f'assets/content/sessions/{band}.json')))['sessions']
+    sp = os.path.join(ROOT, f'assets/content/sessions/{band}.json')
+    if not os.path.exists(sp):
+        # فئة بلا منهج سنة بعد (المراهقون): كل دروسها.
+        out = []
+        for f in sorted(os.listdir(LESSONS)):
+            d = json.load(open(os.path.join(LESSONS, f)))
+            if d.get('band') == band: out.append(d['id'])
+        return out
+    s = json.load(open(sp))['sessions']
     out = []
     for x in s:
         for l in x['lessons']:

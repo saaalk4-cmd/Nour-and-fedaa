@@ -17,7 +17,8 @@
         "يكتبُ",
         "كتبَ"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_000f68ac0a29.mp3"
     },
     {
       "type": "choose",
@@ -27,7 +28,8 @@
         "الضمة",
         "الواو"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_fbd44ff968e0.mp3"
     },
     {
       "type": "choose",
@@ -37,7 +39,8 @@
         "يتأخروا",
         "يتأخرونَا"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_0dc48e1db819.mp3"
     },
     {
       "type": "choose",
@@ -47,11 +50,13 @@
         "السكون",
         "حذف النون"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_9bc2c3827a25.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

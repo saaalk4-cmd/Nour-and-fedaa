@@ -20,7 +20,8 @@
         "مرة واحدة",
         "ثلاث مرات"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_7bc5923c56e1.mp3"
     },
     {
       "type": "choose",
@@ -30,7 +31,8 @@
         "وأنام",
         "وأسافر"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_44b98c3500db.mp3"
     },
     {
       "type": "choose",
@@ -40,11 +42,13 @@
         "الإكثار من الاستغفار كل يوم",
         "الاستغفار في رمضان فقط"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_e4a309148c47.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

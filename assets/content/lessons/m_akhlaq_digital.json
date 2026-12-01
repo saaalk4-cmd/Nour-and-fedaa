@@ -17,7 +17,8 @@
         "أضيف عليه"
       ],
       "answer": 1,
-      "prompt": "📰"
+      "prompt": "📰",
+      "audio": "assets/audio/murahiqun/t_87a59b82723c.mp3"
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "أعطيه العنوان فقط"
       ],
       "answer": 1,
-      "prompt": "🚫"
+      "prompt": "🚫",
+      "audio": "assets/audio/murahiqun/t_e869415acd62.mp3"
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "أحاوره بأدب أو أتوقف"
       ],
       "answer": 2,
-      "prompt": "💬"
+      "prompt": "💬",
+      "audio": "assets/audio/murahiqun/t_66cd099a9a49.mp3"
     },
     {
       "type": "choose",
@@ -50,11 +53,13 @@
         "أكتبها في منشور"
       ],
       "answer": 1,
-      "prompt": "🔑"
+      "prompt": "🔑",
+      "audio": "assets/audio/murahiqun/t_06ecd3fdc11c.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }
