@@ -1,0 +1,50 @@
+{
+  "id": "mr_adhkar_two_words",
+  "title": "كلمتان حبيبتان",
+  "icon": "⚖️",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 6406؛ النص من مجموعة hadith-api المفتوحة ومطابق لـ sunnah.com، وأسئلة الفهم مأخوذة من نص الحديث نفسه.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_6406"
+    },
+    {
+      "type": "choose",
+      "question": "الكلمتان في الحديث: خفيفتان على…",
+      "options": [
+        "اللسان",
+        "القلب",
+        "اليد"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "وثقيلتان في…",
+      "options": [
+        "الحقيبة",
+        "الميزان",
+        "الطريق"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "الكلمتان: سبحان الله العظيم، و…",
+      "options": [
+        "صباح الخير",
+        "شكرًا لك",
+        "سبحان الله وبحمده"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "id": "mr_s020_t",
+  "title": "ختام وحدة «حلاوة الإيمان»",
+  "icon": "🎉",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: mr_ar_05، mr_ar_06، mr_salah_jamaa، mr_iman_sweetness، m_akhlaq_parents.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "تُرفع الأسماء الخمسة بـ…",
+      "options": [
+        "الألف",
+        "الضمة",
+        "الواو"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "أكمل: مَرَرْتُ بِـ… كَثِيرَةٍ.",
+      "options": [
+        "مَسَاجِدٍ",
+        "مَسَاجِدَ",
+        "مَسَاجِدُ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "صلاة الجماعة تفضل صلاة الفذّ بكم درجة؟",
+      "options": [
+        "بعشر",
+        "بسبع وعشرين",
+        "بخمس"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "«وأن يحبّ المرء لا يحبّه إلا …»",
+      "options": [
+        "لماله",
+        "لله",
+        "لجماله"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "والداك متعبان بعد يوم طويل. ماذا تفعل؟",
+      "options": [
+        "أطلب طلبات كثيرة",
+        "أُحدث فوضى",
+        "أساعد في البيت"
+      ],
+      "answer": 2,
+      "prompt": "🧹",
+      "audio": "assets/audio/murahiqun/t_3aa9b7035aaa.mp3"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
+}

@@ -1,0 +1,56 @@
+{
+  "id": "mr_ar_07",
+  "title": "المبني والمعرب",
+  "icon": "📝",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي (نحو المرحلة الإعدادية). بلا محتوى ديني. يولّده tool/gen_murahiqun_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "الاسم المعرب آخره…",
+      "options": [
+        "يتغيّر بتغيّر موقعه",
+        "ثابت لا يتغيّر",
+        "ساكن دائمًا"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كلمة مبنية؟",
+      "options": [
+        "كِتَابٌ",
+        "هَذَا",
+        "قَلَمٌ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "الفعل الماضي…",
+      "options": [
+        "معرب دائمًا",
+        "مجزوم دائمًا",
+        "مبنيّ دائمًا"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "الفعل المضارع في الغالب…",
+      "options": [
+        "معرب",
+        "مبنيّ دائمًا",
+        "مجرور"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

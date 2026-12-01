@@ -1,0 +1,66 @@
+{
+  "id": "mr_s030_t",
+  "title": "ختام وحدة «ديني يسر»",
+  "icon": "🎉",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: mr_ar_08، mr_ar_09، mr_salah_rivers، mr_iman_yusr، mr_akhlaq_strong.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "في «كَتَبْتُ الدَّرْسَ» الضمير المتصل:",
+      "options": [
+        "الكاف",
+        "الهاء",
+        "التاء"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "حكم نائب الفاعل:",
+      "options": [
+        "النصب",
+        "الرفع",
+        "الجر"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "بماذا شبّه النبي ﷺ الصلوات الخمس؟",
+      "options": [
+        "بجبل عالٍ",
+        "بشجرة كبيرة",
+        "بنهر بباب أحدنا يغتسل فيه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "«ولن يشادّ الدين أحد إلا …»",
+      "options": [
+        "تركه",
+        "نسيه",
+        "غلبه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "أغضبك أخوك. ما الذي يوافق الحديث؟",
+      "options": [
+        "أضربه",
+        "أملك نفسي وأهدأ",
+        "أصرخ في وجهه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

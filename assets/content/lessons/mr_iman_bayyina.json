@@ -1,0 +1,51 @@
+{
+  "id": "mr_iman_bayyina",
+  "title": "وما أُمروا إلا ليعبدوا الله",
+  "icon": "☝️",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "quran",
+  "source_note": "سورة البينة ٣ و٥ و٧، والنص القرآني مطابق لمصحف تنزيل عبر AlQuran Cloud. الأسئلة من ألفاظ الآيات نفسها.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "surah",
+      "surah": 98,
+      "repeat_each": 1
+    },
+    {
+      "type": "choose",
+      "question": "«وما أمروا إلا ليعبدوا الله مخلصين له …»",
+      "options": [
+        "الدين",
+        "المال",
+        "العمل"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "«إن الذين آمنوا وعملوا الصالحات أولئك هم خير …»",
+      "options": [
+        "الأيام",
+        "البرية",
+        "البلاد"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "«فيها كتب …»",
+      "options": [
+        "كثيرة",
+        "قديمة",
+        "قيمة"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

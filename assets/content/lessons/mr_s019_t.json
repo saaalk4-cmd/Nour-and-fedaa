@@ -1,0 +1,80 @@
+{
+  "id": "mr_s019_t",
+  "title": "مراجعة الوحدة",
+  "icon": "🔁",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: mr_salah_jamaa، mr_iman_sweetness، m_adhkar_tasbih، m_akhlaq_parents، mr_ar_03، mr_ar_04.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "«الفذّ» هو الذي يصلّي…",
+      "options": [
+        "مع الجماعة",
+        "في المسجد",
+        "وحده"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "كم خصلة ذُكرت في الحديث؟",
+      "options": [
+        "خمس",
+        "اثنتان",
+        "ثلاث"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "ما الذكر المذكور في الحديث؟",
+      "options": [
+        "سبحان الله وبحمده",
+        "الله أكبر",
+        "لا حول ولا قوة إلا بالله"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_dd3b50a465e6.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "اختلفت مع والدك في رأي. كيف تعبّر؟",
+      "options": [
+        "بأدب وهدوء",
+        "بالصراخ",
+        "بالانسحاب غاضبًا"
+      ],
+      "answer": 0,
+      "prompt": "🗨️",
+      "audio": "assets/audio/murahiqun/t_63e69fef3de5.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "يُنصب جمع المذكر السالم ويُجرّ بـ…",
+      "options": [
+        "الياء",
+        "الواو",
+        "الكسرة"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "في «رَأَيْتُ الطَّالِبَاتِ» علامة النصب:",
+      "options": [
+        "الفتحة",
+        "الياء",
+        "الكسرة"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
+}

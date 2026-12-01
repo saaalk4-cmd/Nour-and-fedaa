@@ -1,0 +1,83 @@
+{
+  "id": "mr_s069_t",
+  "title": "مراجعة الوحدة",
+  "icon": "🔁",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: m_salah_best، mr_iman_time، m_akhlaq_digital، m_akhlaq_time، mr_ar_17، mr_ar_18.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "ماذا جاء بعد الصلاة على وقتها؟",
+      "options": [
+        "الصدقة",
+        "برّ الوالدين",
+        "الصيام"
+      ],
+      "answer": 1,
+      "prompt": "👨‍👩‍👦",
+      "audio": "assets/audio/murahiqun/t_f3c19601b1ed.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "عندك وقت فراغ بعد المذاكرة. ما الذي يوافق الحديث؟",
+      "options": [
+        "أستثمره في شيء نافع",
+        "أضيّعه كله بلا فائدة",
+        "أنام طوال اليوم"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "كلمة مرور حسابك:",
+      "options": [
+        "أشاركها مع أصدقائي",
+        "أحفظها لنفسي",
+        "أكتبها في منشور"
+      ],
+      "answer": 1,
+      "prompt": "🔑",
+      "audio": "assets/audio/murahiqun/t_06ecd3fdc11c.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "تقضي ساعات طويلة على الهاتف دون فائدة. ماذا تفعل؟",
+      "options": [
+        "أزيد المدة",
+        "أضع لنفسي وقتًا محددًا",
+        "أخفي ذلك عن أهلي"
+      ],
+      "answer": 1,
+      "prompt": "📱",
+      "audio": "assets/audio/murahiqun/t_fc4e13c4b6e0.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "أكمل: قَرَأْتُ … قِصَصٍ.",
+      "options": [
+        "ثَلَاثَةَ",
+        "ثَلَاثٌ",
+        "ثَلَاثَ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "اسم الفاعل من «اسْتَخْدَمَ»:",
+      "options": [
+        "مُسْتَخْدَمٌ",
+        "مُسْتَخْدِمٌ",
+        "اسْتِخْدَامٌ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
+}

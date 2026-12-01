@@ -1,0 +1,56 @@
+{
+  "id": "mr_ar_01",
+  "title": "علامات الإعراب الأصلية",
+  "icon": "📝",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي (نحو المرحلة الإعدادية). بلا محتوى ديني. يولّده tool/gen_murahiqun_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "علامة الرفع الأصلية:",
+      "options": [
+        "الضمة",
+        "الفتحة",
+        "الكسرة"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "علامة النصب الأصلية:",
+      "options": [
+        "الضمة",
+        "الفتحة",
+        "السكون"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "علامة الجر الأصلية:",
+      "options": [
+        "الفتحة",
+        "الضمة",
+        "الكسرة"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "علامة الجزم الأصلية:",
+      "options": [
+        "السكون",
+        "الكسرة",
+        "الفتحة"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

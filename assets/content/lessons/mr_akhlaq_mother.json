@@ -1,0 +1,50 @@
+{
+  "id": "mr_akhlaq_mother",
+  "title": "أحق الناس بحسن صحبتي",
+  "icon": "👩",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 5971؛ النص من مجموعة hadith-api المفتوحة ومطابق لـ sunnah.com، وأسئلة الفهم مأخوذة من نص الحديث نفسه.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_5971"
+    },
+    {
+      "type": "choose",
+      "question": "«من أحقّ بحسن صحابتي؟» قال:",
+      "options": [
+        "صديقك",
+        "أمّك",
+        "أخوك"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "كم مرة قال النبي ﷺ «أمّك»؟",
+      "options": [
+        "مرة واحدة",
+        "مرتين",
+        "ثلاث مرات"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "ثم قال: «ثم …»",
+      "options": [
+        "أبوك",
+        "جارك",
+        "معلّمك"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

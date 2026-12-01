@@ -1,0 +1,50 @@
+{
+  "id": "mr_iman_sweetness",
+  "title": "حلاوة الإيمان",
+  "icon": "🍯",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 16؛ النص من مجموعة hadith-api المفتوحة ومطابق لـ sunnah.com، وأسئلة الفهم مأخوذة من نص الحديث نفسه.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_16"
+    },
+    {
+      "type": "choose",
+      "question": "«ثلاث من كنّ فيه وجد حلاوة …»",
+      "options": [
+        "الإيمان",
+        "الطعام",
+        "الدنيا"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "«وأن يحبّ المرء لا يحبّه إلا …»",
+      "options": [
+        "لماله",
+        "لله",
+        "لجماله"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "كم خصلة ذُكرت في الحديث؟",
+      "options": [
+        "خمس",
+        "اثنتان",
+        "ثلاث"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

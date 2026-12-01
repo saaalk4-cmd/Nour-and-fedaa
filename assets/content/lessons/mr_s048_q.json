@@ -1,0 +1,37 @@
+{
+  "id": "mr_s048_q",
+  "title": "سورة الغاشية",
+  "icon": "📖",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "quran",
+  "source_note": "النص من مشروع تنزيل عبر AlQuran Cloud، والتلاوة للشيخ محمد أيوب (مجمع الملك فهد) أونلاين. ترخيص التلاوة مؤكَّد بقرار صاحب المشروع (٢٧ نوفمبر ٢٠٢٦). سؤال الفهم من ألفاظ السورة نفسها.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "surah",
+      "surah": 88,
+      "repeat_each": 1
+    },
+    {
+      "type": "surah",
+      "surah": 82,
+      "repeat_each": 1
+    },
+    {
+      "type": "choose",
+      "question": "«أفلا ينظرون إلى … كيف خلقت»",
+      "options": [
+        "الخيل",
+        "الإبل",
+        "الطير"
+      ],
+      "answer": 1,
+      "prompt": "📖"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

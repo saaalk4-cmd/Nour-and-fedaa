@@ -1,0 +1,50 @@
+{
+  "id": "mr_akhlaq_sadaqa",
+  "title": "الكلمة الطيبة صدقة",
+  "icon": "🌸",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 2989؛ النص من مجموعة hadith-api المفتوحة ومطابق لـ sunnah.com، وأسئلة الفهم مأخوذة من نص الحديث نفسه.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_2989"
+    },
+    {
+      "type": "choose",
+      "question": "«والكلمة الطيبة …»",
+      "options": [
+        "زينة",
+        "عادة",
+        "صدقة"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "«ويميط الأذى عن …»",
+      "options": [
+        "الطريق",
+        "البيت",
+        "نفسه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "«وكل خطوة يخطوها إلى …»",
+      "options": [
+        "السوق",
+        "الصلاة",
+        "الملعب"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

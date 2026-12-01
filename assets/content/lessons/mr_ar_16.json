@@ -1,0 +1,56 @@
+{
+  "id": "mr_ar_16",
+  "title": "الاستثناء بـ«إلا»",
+  "icon": "📝",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي (نحو المرحلة الإعدادية). بلا محتوى ديني. يولّده tool/gen_murahiqun_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "في «حَضَرَ الطُّلَّابُ إِلَّا خَالِدًا» المستثنى:",
+      "options": [
+        "خَالِدًا",
+        "الطُّلَّابُ",
+        "حَضَرَ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "أداة الاستثناء في الجملة نفسها:",
+      "options": [
+        "حَضَرَ",
+        "إِلَّا",
+        "الطُّلَّابُ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "حكم المستثنى في «نَجَحَ الطُّلَّابُ إِلَّا وَاحِدًا»:",
+      "options": [
+        "الرفع",
+        "الجر",
+        "النصب"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "أكمل: قَرَأْتُ الكُتُبَ إِلَّا …",
+      "options": [
+        "كِتَابًا",
+        "كِتَابٌ",
+        "كِتَابٍ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

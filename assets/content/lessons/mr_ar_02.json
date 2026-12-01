@@ -1,0 +1,56 @@
+{
+  "id": "mr_ar_02",
+  "title": "إعراب المثنى",
+  "icon": "📝",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي (نحو المرحلة الإعدادية). بلا محتوى ديني. يولّده tool/gen_murahiqun_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "يُرفع المثنى بـ…",
+      "options": [
+        "الواو",
+        "الألف",
+        "الضمة"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "يُنصب المثنى ويُجرّ بـ…",
+      "options": [
+        "الألف",
+        "الواو",
+        "الياء"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "في «رَأَيْتُ الطَّالِبَيْنِ» علامة النصب:",
+      "options": [
+        "الياء",
+        "الألف",
+        "الفتحة"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "في «جَاءَ المُعَلِّمَانِ» علامة الرفع:",
+      "options": [
+        "الياء",
+        "الألف",
+        "الضمة"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

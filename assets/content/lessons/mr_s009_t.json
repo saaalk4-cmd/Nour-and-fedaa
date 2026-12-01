@@ -1,0 +1,82 @@
+{
+  "id": "mr_s009_t",
+  "title": "مراجعة الوحدة",
+  "icon": "🔁",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: m_salah_best، mr_iman_niyyah، m_adhkar_istighfar، mr_akhlaq_mother، m_arabic_nominal، m_arabic_fail.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "ماذا جاء بعد الصلاة على وقتها؟",
+      "options": [
+        "الصدقة",
+        "برّ الوالدين",
+        "الصيام"
+      ],
+      "answer": 1,
+      "prompt": "👨‍👩‍👦",
+      "audio": "assets/audio/murahiqun/t_f3c19601b1ed.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "من روى الحديث؟",
+      "options": [
+        "أبو هريرة",
+        "عمر بن الخطاب",
+        "أنس بن مالك"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "كم كان النبي ﷺ يستغفر في اليوم؟",
+      "options": [
+        "أكثر من سبعين مرة",
+        "مرة واحدة",
+        "ثلاث مرات"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_7bc5923c56e1.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "كم مرة قال النبي ﷺ «أمّك»؟",
+      "options": [
+        "مرة واحدة",
+        "مرتين",
+        "ثلاث مرات"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "في جملة «السماءُ صافيةٌ»، ما المبتدأ؟",
+      "options": [
+        "السماءُ",
+        "صافيةٌ",
+        "لا يوجد"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_1a96beced9cb.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "في جملة «قرأَ عليٌّ القصةَ»، ما المفعول به؟",
+      "options": [
+        "قرأَ",
+        "عليٌّ",
+        "القصةَ"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_25ac7684abfc.mp3"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
+}

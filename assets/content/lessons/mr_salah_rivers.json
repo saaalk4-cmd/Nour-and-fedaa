@@ -1,0 +1,50 @@
+{
+  "id": "mr_salah_rivers",
+  "title": "الصلوات الخمس كالنهر",
+  "icon": "🏞️",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 528؛ النص من مجموعة hadith-api المفتوحة ومطابق لـ sunnah.com، وأسئلة الفهم مأخوذة من نص الحديث نفسه.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_528"
+    },
+    {
+      "type": "choose",
+      "question": "بماذا شبّه النبي ﷺ الصلوات الخمس؟",
+      "options": [
+        "بجبل عالٍ",
+        "بشجرة كبيرة",
+        "بنهر بباب أحدنا يغتسل فيه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "كم مرة يغتسل في النهر كل يوم؟",
+      "options": [
+        "خمسًا",
+        "مرة",
+        "عشرًا"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "ماذا يمحو الله بالصلوات الخمس؟",
+      "options": [
+        "البيوت",
+        "الخطايا",
+        "الأموال"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

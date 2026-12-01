@@ -1,0 +1,50 @@
+{
+  "id": "mr_adhkar_sleep",
+  "title": "ذكر النوم والاستيقاظ",
+  "icon": "🌙",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 6324؛ النص من مجموعة hadith-api المفتوحة ومطابق لـ sunnah.com، وأسئلة الفهم مأخوذة من نص الحديث نفسه.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_6324"
+    },
+    {
+      "type": "choose",
+      "question": "ماذا كان النبي ﷺ يقول إذا أراد أن ينام؟",
+      "options": [
+        "الحمد لله",
+        "سبحان الله",
+        "باسمك اللهم أموت وأحيا"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "وإذا استيقظ: «الحمد لله الذي … بعد ما أماتنا»",
+      "options": [
+        "أحيانا",
+        "أطعمنا",
+        "هدانا"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "«… وإليه …»",
+      "options": [
+        "المصير",
+        "النشور",
+        "الرجوع"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

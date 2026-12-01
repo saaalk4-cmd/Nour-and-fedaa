@@ -1,3 +1,4 @@
+import 'package:buraq/data/repositories/hadith_repository.dart';
 import 'package:buraq/data/repositories/lesson_repository.dart';
 import 'package:buraq/data/repositories/session_repository.dart';
 import 'package:buraq/domain/age_band.dart';
@@ -127,6 +128,37 @@ void main() {
         if (s.lessons[1].startsWith('ny_ar_')) s.lessons[1]
     ];
     expect(arabic.length, 28);
+    expect(arabic, [...arabic]..sort());
+  });
+
+  test('murahiqun year: 70 sessions, Quran first, all lessons valid and reachable',
+      () async {
+    final all = await SessionRepository().forBand(AgeBand.murahiqun);
+    expect(all.length, 70);
+    final repo = LessonRepository();
+    final surahs = <int>{};
+    final hadith = HadithRepository();
+    for (final s in all) {
+      expect(s.lessons.length, 2);
+      final q = await repo.byId(s.lessons[0]);
+      expect(q.sourceType, 'quran', reason: q.id);
+      surahs.addAll(q.steps.where((x) => x.type == StepType.surah).map((x) => x.surah));
+      final b = await repo.byId(s.lessons[1]);
+      expect(b.band, AgeBand.murahiqun, reason: b.id);
+      for (final st in [...q.steps, ...b.steps]) {
+        if (st.type == StepType.choose) {
+          expect(st.options.toSet().length, st.options.length, reason: b.id);
+          expect(st.answer, inInclusiveRange(0, st.options.length - 1), reason: b.id);
+        }
+        if (st.type == StepType.hadith) await hadith.byId(st.hadith!);
+      }
+    }
+    expect(surahs.containsAll({83, 84, 86, 88, 92, 96, 98}), isTrue);
+    final arabic = [
+      for (final s in all)
+        if (s.lessons[1].startsWith('mr_ar_')) s.lessons[1]
+    ];
+    expect(arabic.length, 20);
     expect(arabic, [...arabic]..sort());
   });
 

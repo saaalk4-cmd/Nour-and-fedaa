@@ -1,0 +1,56 @@
+{
+  "id": "mr_ar_13",
+  "title": "التمييز",
+  "icon": "📝",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي (نحو المرحلة الإعدادية). بلا محتوى ديني. يولّده tool/gen_murahiqun_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "في «اشْتَرَيْتُ عِشْرِينَ كِتَابًا» التمييز:",
+      "options": [
+        "كِتَابًا",
+        "عِشْرِينَ",
+        "اشْتَرَيْتُ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "في «زَادَ الطَّالِبُ عِلْمًا» التمييز:",
+      "options": [
+        "الطَّالِبُ",
+        "عِلْمًا",
+        "زَادَ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "التمييز يزيل…",
+      "options": [
+        "الفعل",
+        "الفاعل",
+        "الإبهام"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "حكم التمييز في الغالب:",
+      "options": [
+        "النصب",
+        "الرفع",
+        "الجزم"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

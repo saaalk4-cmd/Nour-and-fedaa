@@ -1,0 +1,79 @@
+{
+  "id": "mr_s059_t",
+  "title": "مراجعة الوحدة",
+  "icon": "🔁",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: mr_salah_jamaa، mr_iman_bayyina، mr_akhlaq_noanger، mr_akhlaq_zann، m_arabic_l2_kana، m_arabic_l2_inna.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "«الفذّ» هو الذي يصلّي…",
+      "options": [
+        "مع الجماعة",
+        "في المسجد",
+        "وحده"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "«فيها كتب …»",
+      "options": [
+        "كثيرة",
+        "قديمة",
+        "قيمة"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "ماذا طلب الرجل من النبي ﷺ؟",
+      "options": [
+        "أوصني",
+        "أعطني",
+        "علّمني الكتابة"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "«فإن الظن أكذب …»",
+      "options": [
+        "الناس",
+        "الأيام",
+        "الحديث"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "في جملة «كان الجوُّ جميلًا»، ما خبر كان؟",
+      "options": [
+        "الجوُّ",
+        "كان",
+        "جميلًا"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_fd2df64c71a0.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ مما يلي من أخوات إنّ؟",
+      "options": [
+        "كان",
+        "لكنّ",
+        "ظلّ"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_c3c4ece2d9f4.mp3"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
+}

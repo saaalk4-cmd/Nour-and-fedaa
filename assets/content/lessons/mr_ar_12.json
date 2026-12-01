@@ -1,0 +1,56 @@
+{
+  "id": "mr_ar_12",
+  "title": "المفعول فيه (الظرف)",
+  "icon": "📝",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي (نحو المرحلة الإعدادية). بلا محتوى ديني. يولّده tool/gen_murahiqun_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "في «سَافَرْتُ صَبَاحًا» الظرف:",
+      "options": [
+        "سَافَرْتُ",
+        "التاء",
+        "صَبَاحًا"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "«صَبَاحًا» ظرف…",
+      "options": [
+        "زمان",
+        "مكان",
+        "حال"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "في «جَلَسْتُ تَحْتَ الشَّجَرَةِ» ظرف المكان:",
+      "options": [
+        "الشَّجَرَةِ",
+        "تَحْتَ",
+        "جَلَسْتُ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "الظرف يجيب عن سؤال…",
+      "options": [
+        "كيف؟",
+        "لماذا؟",
+        "متى؟ أو أين؟"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

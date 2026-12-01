@@ -1,0 +1,56 @@
+{
+  "id": "mr_ar_11",
+  "title": "المفعول لأجله",
+  "icon": "📝",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي (نحو المرحلة الإعدادية). بلا محتوى ديني. يولّده tool/gen_murahiqun_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "في «وَقَفْتُ احْتِرَامًا لِلْمُعَلِّمِ» المفعول لأجله:",
+      "options": [
+        "لِلْمُعَلِّمِ",
+        "احْتِرَامًا",
+        "وَقَفْتُ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "المفعول لأجله يبيّن…",
+      "options": [
+        "زمان الفعل",
+        "مكان الفعل",
+        "سبب الفعل"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "أكمل: ذَاكَرْتُ … فِي النَّجَاحِ.",
+      "options": [
+        "رَغْبَةً",
+        "رَاغِبٌ",
+        "يَرْغَبُ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "حكم المفعول لأجله:",
+      "options": [
+        "الرفع",
+        "النصب",
+        "الجزم"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

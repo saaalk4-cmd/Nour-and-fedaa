@@ -1,0 +1,50 @@
+{
+  "id": "mr_akhlaq_brother",
+  "title": "المسلم أخو المسلم",
+  "icon": "🤝",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 2442؛ النص من مجموعة hadith-api المفتوحة ومطابق لـ sunnah.com، وأسئلة الفهم مأخوذة من نص الحديث نفسه. وسؤال التطبيق موقف يومي يوافق معنى الحديث الظاهر.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_2442"
+    },
+    {
+      "type": "choose",
+      "question": "«المسلم أخو المسلم، لا … ولا يسلمه»",
+      "options": [
+        "يظلمه",
+        "يزوره",
+        "يعرفه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "زميلك يحتاج مساعدة في درس صعب. ما الذي يوافق الحديث؟",
+      "options": [
+        "أتركه",
+        "أساعده",
+        "أسخر منه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "من روى الحديث؟",
+      "options": [
+        "أنس بن مالك",
+        "عمر بن الخطاب",
+        "عبد الله بن عمر"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

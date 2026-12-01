@@ -1,0 +1,50 @@
+{
+  "id": "mr_akhlaq_zann",
+  "title": "إياكم والظن",
+  "icon": "🔍",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 6064؛ النص من مجموعة hadith-api المفتوحة ومطابق لـ sunnah.com، وأسئلة الفهم مأخوذة من نص الحديث نفسه.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_6064"
+    },
+    {
+      "type": "choose",
+      "question": "«إياكم و…»",
+      "options": [
+        "الصدق",
+        "الظن",
+        "العمل"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "«فإن الظن أكذب …»",
+      "options": [
+        "الناس",
+        "الأيام",
+        "الحديث"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "«وكونوا عباد الله …»",
+      "options": [
+        "إخوانًا",
+        "أعداءً",
+        "غرباء"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

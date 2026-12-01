@@ -1,0 +1,50 @@
+{
+  "id": "mr_akhlaq_noanger",
+  "title": "لا تغضب",
+  "icon": "🧊",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 6116؛ النص من مجموعة hadith-api المفتوحة ومطابق لـ sunnah.com، وأسئلة الفهم مأخوذة من نص الحديث نفسه.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_6116"
+    },
+    {
+      "type": "choose",
+      "question": "ماذا طلب الرجل من النبي ﷺ؟",
+      "options": [
+        "أوصني",
+        "أعطني",
+        "علّمني الكتابة"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "بماذا أوصاه؟",
+      "options": [
+        "لا تنم",
+        "لا تغضب",
+        "لا تأكل"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "كم مرة ردّد الرجل طلبه؟",
+      "options": [
+        "مرة واحدة",
+        "لم يردّد",
+        "مرارًا"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

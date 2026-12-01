@@ -1,0 +1,71 @@
+{
+  "id": "mr_s070_t",
+  "title": "ختام وحدة «وقتي وحياتي»",
+  "icon": "🎉",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: mr_ar_19، mr_ar_20، m_salah_best، mr_iman_time، m_akhlaq_time.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "المشبَّه في «الطَّالِبُ كَالنَّحْلَةِ فِي نَشَاطِهِ»:",
+      "options": [
+        "النَّحْلَةِ",
+        "الطَّالِبُ",
+        "نَشَاطِهِ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "في النص نفسه: إلى متى راجع دروسه؟",
+      "options": [
+        "حتى طلعت الشمس",
+        "حتى العصر",
+        "حتى المساء"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "ما أحبّ العمل إلى الله في الحديث؟",
+      "options": [
+        "الصلاة على وقتها",
+        "كثرة الكلام",
+        "السفر"
+      ],
+      "answer": 0,
+      "prompt": "🕌",
+      "audio": "assets/audio/murahiqun/t_2aec351612d9.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "كم نعمة ذُكرت في الحديث؟",
+      "options": [
+        "ثلاث",
+        "خمس",
+        "اثنتان"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "عندك مهام كثيرة. بماذا تبدأ؟",
+      "options": [
+        "بالأسهل دائمًا",
+        "بلا ترتيب",
+        "بالأهم والأقرب موعدًا"
+      ],
+      "answer": 2,
+      "prompt": "📝",
+      "audio": "assets/audio/murahiqun/t_d15939870bc9.mp3"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
+}

@@ -1,0 +1,50 @@
+{
+  "id": "mr_iman_body",
+  "title": "المؤمنون كالجسد",
+  "icon": "🫶",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 6011؛ النص من مجموعة hadith-api المفتوحة ومطابق لـ sunnah.com، وأسئلة الفهم مأخوذة من نص الحديث نفسه.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_6011"
+    },
+    {
+      "type": "choose",
+      "question": "بماذا شبّه النبي ﷺ المؤمنين في تراحمهم؟",
+      "options": [
+        "بالبيت",
+        "بالشجرة",
+        "بالجسد"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "«إذا اشتكى عضوًا تداعى له سائر جسده بالسهر و…»",
+      "options": [
+        "الحمى",
+        "النوم",
+        "الراحة"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "من روى الحديث؟",
+      "options": [
+        "أنس بن مالك",
+        "النعمان بن بشير",
+        "عبد الله بن عمر"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "mr_ar_17",
+  "title": "العدد والمعدود",
+  "icon": "📝",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي (نحو المرحلة الإعدادية). بلا محتوى ديني. يولّده tool/gen_murahiqun_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أكمل: فِي الفَصْلِ … طُلَّابٍ.",
+      "options": [
+        "خَمْسُ",
+        "خَمْسَةُ",
+        "خَمْسٌ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "أكمل: قَرَأْتُ … قِصَصٍ.",
+      "options": [
+        "ثَلَاثَةَ",
+        "ثَلَاثٌ",
+        "ثَلَاثَ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "العدد من ٣ إلى ١٠…",
+      "options": [
+        "يخالف المعدود في التذكير والتأنيث",
+        "يوافق المعدود دائمًا",
+        "لا يُذكر معه معدود"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "العددان «واحد» و«اثنان»…",
+      "options": [
+        "يخالفان المعدود",
+        "يوافقان المعدود",
+        "لا يُستعملان"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

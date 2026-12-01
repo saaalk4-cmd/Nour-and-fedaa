@@ -1,0 +1,76 @@
+{
+  "id": "mr_s049_t",
+  "title": "مراجعة الوحدة",
+  "icon": "🔁",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: mr_salah_tahara، mr_iman_body، mr_akhlaq_sadaqa، mr_akhlaq_brother، mr_ar_14، mr_ar_15.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "من روى الحديث؟",
+      "options": [
+        "عبد الله بن عمر",
+        "أبو هريرة",
+        "عمر بن الخطاب"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "من روى الحديث؟",
+      "options": [
+        "أنس بن مالك",
+        "النعمان بن بشير",
+        "عبد الله بن عمر"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "«والكلمة الطيبة …»",
+      "options": [
+        "زينة",
+        "عادة",
+        "صدقة"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "زميلك يحتاج مساعدة في درس صعب. ما الذي يوافق الحديث؟",
+      "options": [
+        "أتركه",
+        "أساعده",
+        "أسخر منه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "أكمل: لَنْ … المُجْتَهِدُ.",
+      "options": [
+        "يَفْشَلُ",
+        "يَفْشَلْ",
+        "يَفْشَلَ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "«لا تَكْذِبْ»: «لا» هنا…",
+      "options": [
+        "نافية",
+        "ناهية",
+        "زائدة"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

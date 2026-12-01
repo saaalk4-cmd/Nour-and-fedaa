@@ -1,0 +1,78 @@
+{
+  "id": "mr_s039_t",
+  "title": "مراجعة الوحدة",
+  "icon": "🔁",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: mr_sawm_ramadan، m_aqeedah_jibril، mr_adhkar_two_words، mr_sawm_zur، mr_ar_10، mr_ar_11.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "ما جزاؤه في الحديث؟",
+      "options": [
+        "زاد ماله",
+        "طال عمره",
+        "غُفر له ما تقدّم من ذنبه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "«فإن لم تكن تراه فإنه...»",
+      "options": [
+        "يغفر لك",
+        "يحبك",
+        "يراك"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_713176a5e9f0.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "الكلمتان في الحديث: خفيفتان على…",
+      "options": [
+        "اللسان",
+        "القلب",
+        "اليد"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "«فليس لله حاجة في أن يدع …»",
+      "options": [
+        "نومه",
+        "عمله",
+        "طعامه وشرابه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "المفعول المطلق مصدر من لفظ…",
+      "options": [
+        "الفاعل",
+        "الفعل",
+        "الحرف"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "أكمل: ذَاكَرْتُ … فِي النَّجَاحِ.",
+      "options": [
+        "رَغْبَةً",
+        "رَاغِبٌ",
+        "يَرْغَبُ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
+}

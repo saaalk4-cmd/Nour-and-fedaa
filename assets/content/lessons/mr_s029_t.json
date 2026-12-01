@@ -1,0 +1,78 @@
+{
+  "id": "mr_s029_t",
+  "title": "مراجعة الوحدة",
+  "icon": "🔁",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: mr_salah_rivers، mr_iman_yusr، mr_adhkar_sleep، mr_akhlaq_strong، m_arabic_jar، mr_ar_07.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "كم مرة يغتسل في النهر كل يوم؟",
+      "options": [
+        "خمسًا",
+        "مرة",
+        "عشرًا"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "«فسدّدوا وقاربوا و…»",
+      "options": [
+        "أبشروا",
+        "اسكتوا",
+        "ارجعوا"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "ماذا كان النبي ﷺ يقول إذا أراد أن ينام؟",
+      "options": [
+        "الحمد لله",
+        "سبحان الله",
+        "باسمك اللهم أموت وأحيا"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "«إنما الشديد الذي يملك نفسه عند …»",
+      "options": [
+        "الغضب",
+        "الطعام",
+        "النوم"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "أي كلمة مما يلي حرف جر؟",
+      "options": [
+        "قد",
+        "على",
+        "سوف"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_9f5e5badca81.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "الفعل الماضي…",
+      "options": [
+        "معرب دائمًا",
+        "مجزوم دائمًا",
+        "مبنيّ دائمًا"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
+}

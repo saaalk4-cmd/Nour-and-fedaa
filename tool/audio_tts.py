@@ -16,13 +16,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LESSONS = os.path.join(ROOT, 'assets/content/lessons')
 LIC = ("مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ "
        "الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر.")
-READING = ('ay_ar_', 'ny_ar_', 'm_arabic_')
+READING = ('ay_ar_', 'ny_ar_', 'mr_ar_', 'm_arabic_')
 NO_AUDIO = {'ay_ar_24', 'ay_ar_25'}  # «اقرأ: …» — النطق يكشف الإجابة
 EMOJI_FREE = lambda s: all(ord(c) < 0x2190 or 0x0600 <= ord(c) <= 0x06FF or c in '«»…—،؟' for c in s)
 
 def spoken(lesson_id, step):
     # دروس المراجعة تنسخ خطوات دروس أخرى بصوتها، فلا تُنطق من جديد.
-    if step.get('type') != 'choose' or lesson_id in NO_AUDIO or re.match(r'^(ay|ny)_s\d+_t$', lesson_id):
+    if step.get('type') != 'choose' or lesson_id in NO_AUDIO or re.match(r'^(ay|ny|mr)_s\d+_t$', lesson_id):
         return None
     q = step['question'].strip().replace('___', '…')  # الفراغ يُنطق وقفة
     if lesson_id.startswith(READING):

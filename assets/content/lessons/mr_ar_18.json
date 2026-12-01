@@ -1,0 +1,56 @@
+{
+  "id": "mr_ar_18",
+  "title": "اسم الفاعل واسم المفعول",
+  "icon": "📝",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي (نحو المرحلة الإعدادية). بلا محتوى ديني. يولّده tool/gen_murahiqun_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "اسم الفاعل من «كَتَبَ»:",
+      "options": [
+        "مَكْتُوبٌ",
+        "كِتَابَةٌ",
+        "كَاتِبٌ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "اسم المفعول من «فَهِمَ»:",
+      "options": [
+        "مَفْهُومٌ",
+        "فَاهِمٌ",
+        "فَهْمٌ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "اسم الفاعل من «اسْتَخْدَمَ»:",
+      "options": [
+        "مُسْتَخْدَمٌ",
+        "مُسْتَخْدِمٌ",
+        "اسْتِخْدَامٌ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "«مَشْرُوبٌ» اسم…",
+      "options": [
+        "فاعل",
+        "مكان",
+        "مفعول"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "mr_ar_04",
+  "title": "إعراب جمع المؤنث السالم",
+  "icon": "📝",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي (نحو المرحلة الإعدادية). بلا محتوى ديني. يولّده tool/gen_murahiqun_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "يُرفع جمع المؤنث السالم بـ…",
+      "options": [
+        "الضمة",
+        "الواو",
+        "الفتحة"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "يُنصب جمع المؤنث السالم بـ…",
+      "options": [
+        "الفتحة",
+        "الكسرة نيابةً عن الفتحة",
+        "الياء"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "في «رَأَيْتُ الطَّالِبَاتِ» علامة النصب:",
+      "options": [
+        "الفتحة",
+        "الياء",
+        "الكسرة"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كلمة جمع مؤنث سالم؟",
+      "options": [
+        "مُعَلِّمَاتٌ",
+        "مُعَلِّمُونَ",
+        "مَدَارِسُ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

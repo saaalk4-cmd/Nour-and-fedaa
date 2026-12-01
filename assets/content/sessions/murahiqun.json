@@ -1,0 +1,635 @@
+{
+ "band": "murahiqun",
+ "sessions": [
+  {
+   "n": 1,
+   "unit": 1,
+   "unit_title": "النية والإخلاص",
+   "lessons": [
+    "mr_s001_q",
+    "m_arabic_nominal"
+   ]
+  },
+  {
+   "n": 2,
+   "unit": 1,
+   "unit_title": "النية والإخلاص",
+   "lessons": [
+    "mr_s002_q",
+    "m_salah_best"
+   ]
+  },
+  {
+   "n": 3,
+   "unit": 1,
+   "unit_title": "النية والإخلاص",
+   "lessons": [
+    "mr_s003_q",
+    "m_arabic_fail"
+   ]
+  },
+  {
+   "n": 4,
+   "unit": 1,
+   "unit_title": "النية والإخلاص",
+   "lessons": [
+    "mr_s004_q",
+    "mr_iman_niyyah"
+   ]
+  },
+  {
+   "n": 5,
+   "unit": 1,
+   "unit_title": "النية والإخلاص",
+   "lessons": [
+    "mr_s005_q",
+    "mr_ar_01"
+   ]
+  },
+  {
+   "n": 6,
+   "unit": 1,
+   "unit_title": "النية والإخلاص",
+   "lessons": [
+    "mr_s006_q",
+    "m_adhkar_istighfar"
+   ]
+  },
+  {
+   "n": 7,
+   "unit": 1,
+   "unit_title": "النية والإخلاص",
+   "lessons": [
+    "mr_s007_q",
+    "mr_ar_02"
+   ]
+  },
+  {
+   "n": 8,
+   "unit": 1,
+   "unit_title": "النية والإخلاص",
+   "lessons": [
+    "mr_s008_q",
+    "mr_akhlaq_mother"
+   ]
+  },
+  {
+   "n": 9,
+   "unit": 1,
+   "unit_title": "النية والإخلاص",
+   "lessons": [
+    "mr_s009_q",
+    "mr_s009_t"
+   ]
+  },
+  {
+   "n": 10,
+   "unit": 1,
+   "unit_title": "النية والإخلاص",
+   "lessons": [
+    "mr_s010_q",
+    "mr_s010_t"
+   ]
+  },
+  {
+   "n": 11,
+   "unit": 2,
+   "unit_title": "حلاوة الإيمان",
+   "lessons": [
+    "mr_s011_q",
+    "mr_ar_03"
+   ]
+  },
+  {
+   "n": 12,
+   "unit": 2,
+   "unit_title": "حلاوة الإيمان",
+   "lessons": [
+    "mr_s012_q",
+    "mr_salah_jamaa"
+   ]
+  },
+  {
+   "n": 13,
+   "unit": 2,
+   "unit_title": "حلاوة الإيمان",
+   "lessons": [
+    "mr_s013_q",
+    "mr_ar_04"
+   ]
+  },
+  {
+   "n": 14,
+   "unit": 2,
+   "unit_title": "حلاوة الإيمان",
+   "lessons": [
+    "mr_s014_q",
+    "mr_iman_sweetness"
+   ]
+  },
+  {
+   "n": 15,
+   "unit": 2,
+   "unit_title": "حلاوة الإيمان",
+   "lessons": [
+    "mr_s015_q",
+    "mr_ar_05"
+   ]
+  },
+  {
+   "n": 16,
+   "unit": 2,
+   "unit_title": "حلاوة الإيمان",
+   "lessons": [
+    "mr_s016_q",
+    "m_adhkar_tasbih"
+   ]
+  },
+  {
+   "n": 17,
+   "unit": 2,
+   "unit_title": "حلاوة الإيمان",
+   "lessons": [
+    "mr_s017_q",
+    "mr_ar_06"
+   ]
+  },
+  {
+   "n": 18,
+   "unit": 2,
+   "unit_title": "حلاوة الإيمان",
+   "lessons": [
+    "mr_s018_q",
+    "m_akhlaq_parents"
+   ]
+  },
+  {
+   "n": 19,
+   "unit": 2,
+   "unit_title": "حلاوة الإيمان",
+   "lessons": [
+    "mr_s019_q",
+    "mr_s019_t"
+   ]
+  },
+  {
+   "n": 20,
+   "unit": 2,
+   "unit_title": "حلاوة الإيمان",
+   "lessons": [
+    "mr_s020_q",
+    "mr_s020_t"
+   ]
+  },
+  {
+   "n": 21,
+   "unit": 3,
+   "unit_title": "ديني يسر",
+   "lessons": [
+    "mr_s021_q",
+    "m_arabic_jar"
+   ]
+  },
+  {
+   "n": 22,
+   "unit": 3,
+   "unit_title": "ديني يسر",
+   "lessons": [
+    "mr_s022_q",
+    "mr_salah_rivers"
+   ]
+  },
+  {
+   "n": 23,
+   "unit": 3,
+   "unit_title": "ديني يسر",
+   "lessons": [
+    "mr_s023_q",
+    "mr_ar_07"
+   ]
+  },
+  {
+   "n": 24,
+   "unit": 3,
+   "unit_title": "ديني يسر",
+   "lessons": [
+    "mr_s024_q",
+    "mr_iman_yusr"
+   ]
+  },
+  {
+   "n": 25,
+   "unit": 3,
+   "unit_title": "ديني يسر",
+   "lessons": [
+    "mr_s025_q",
+    "mr_ar_08"
+   ]
+  },
+  {
+   "n": 26,
+   "unit": 3,
+   "unit_title": "ديني يسر",
+   "lessons": [
+    "mr_s026_q",
+    "mr_adhkar_sleep"
+   ]
+  },
+  {
+   "n": 27,
+   "unit": 3,
+   "unit_title": "ديني يسر",
+   "lessons": [
+    "mr_s027_q",
+    "mr_ar_09"
+   ]
+  },
+  {
+   "n": 28,
+   "unit": 3,
+   "unit_title": "ديني يسر",
+   "lessons": [
+    "mr_s028_q",
+    "mr_akhlaq_strong"
+   ]
+  },
+  {
+   "n": 29,
+   "unit": 3,
+   "unit_title": "ديني يسر",
+   "lessons": [
+    "mr_s029_q",
+    "mr_s029_t"
+   ]
+  },
+  {
+   "n": 30,
+   "unit": 3,
+   "unit_title": "ديني يسر",
+   "lessons": [
+    "mr_s030_q",
+    "mr_s030_t"
+   ]
+  },
+  {
+   "n": 31,
+   "unit": 4,
+   "unit_title": "صيامي",
+   "lessons": [
+    "mr_s031_q",
+    "mr_ar_10"
+   ]
+  },
+  {
+   "n": 32,
+   "unit": 4,
+   "unit_title": "صيامي",
+   "lessons": [
+    "mr_s032_q",
+    "mr_sawm_ramadan"
+   ]
+  },
+  {
+   "n": 33,
+   "unit": 4,
+   "unit_title": "صيامي",
+   "lessons": [
+    "mr_s033_q",
+    "mr_ar_11"
+   ]
+  },
+  {
+   "n": 34,
+   "unit": 4,
+   "unit_title": "صيامي",
+   "lessons": [
+    "mr_s034_q",
+    "m_aqeedah_jibril"
+   ]
+  },
+  {
+   "n": 35,
+   "unit": 4,
+   "unit_title": "صيامي",
+   "lessons": [
+    "mr_s035_q",
+    "mr_ar_12"
+   ]
+  },
+  {
+   "n": 36,
+   "unit": 4,
+   "unit_title": "صيامي",
+   "lessons": [
+    "mr_s036_q",
+    "mr_adhkar_two_words"
+   ]
+  },
+  {
+   "n": 37,
+   "unit": 4,
+   "unit_title": "صيامي",
+   "lessons": [
+    "mr_s037_q",
+    "mr_ar_13"
+   ]
+  },
+  {
+   "n": 38,
+   "unit": 4,
+   "unit_title": "صيامي",
+   "lessons": [
+    "mr_s038_q",
+    "mr_sawm_zur"
+   ]
+  },
+  {
+   "n": 39,
+   "unit": 4,
+   "unit_title": "صيامي",
+   "lessons": [
+    "mr_s039_q",
+    "mr_s039_t"
+   ]
+  },
+  {
+   "n": 40,
+   "unit": 4,
+   "unit_title": "صيامي",
+   "lessons": [
+    "mr_s040_q",
+    "mr_s040_t"
+   ]
+  },
+  {
+   "n": 41,
+   "unit": 5,
+   "unit_title": "أخي المسلم",
+   "lessons": [
+    "mr_s041_q",
+    "mr_ar_14"
+   ]
+  },
+  {
+   "n": 42,
+   "unit": 5,
+   "unit_title": "أخي المسلم",
+   "lessons": [
+    "mr_s042_q",
+    "mr_salah_tahara"
+   ]
+  },
+  {
+   "n": 43,
+   "unit": 5,
+   "unit_title": "أخي المسلم",
+   "lessons": [
+    "mr_s043_q",
+    "mr_ar_15"
+   ]
+  },
+  {
+   "n": 44,
+   "unit": 5,
+   "unit_title": "أخي المسلم",
+   "lessons": [
+    "mr_s044_q",
+    "mr_iman_body"
+   ]
+  },
+  {
+   "n": 45,
+   "unit": 5,
+   "unit_title": "أخي المسلم",
+   "lessons": [
+    "mr_s045_q",
+    "m_arabic_l3_five"
+   ]
+  },
+  {
+   "n": 46,
+   "unit": 5,
+   "unit_title": "أخي المسلم",
+   "lessons": [
+    "mr_s046_q",
+    "mr_akhlaq_sadaqa"
+   ]
+  },
+  {
+   "n": 47,
+   "unit": 5,
+   "unit_title": "أخي المسلم",
+   "lessons": [
+    "mr_s047_q",
+    "mr_ar_16"
+   ]
+  },
+  {
+   "n": 48,
+   "unit": 5,
+   "unit_title": "أخي المسلم",
+   "lessons": [
+    "mr_s048_q",
+    "mr_akhlaq_brother"
+   ]
+  },
+  {
+   "n": 49,
+   "unit": 5,
+   "unit_title": "أخي المسلم",
+   "lessons": [
+    "mr_s049_q",
+    "mr_s049_t"
+   ]
+  },
+  {
+   "n": 50,
+   "unit": 5,
+   "unit_title": "أخي المسلم",
+   "lessons": [
+    "mr_s050_q",
+    "mr_s050_t"
+   ]
+  },
+  {
+   "n": 51,
+   "unit": 6,
+   "unit_title": "قلبي سليم",
+   "lessons": [
+    "mr_s051_q",
+    "m_arabic_l2_kana"
+   ]
+  },
+  {
+   "n": 52,
+   "unit": 6,
+   "unit_title": "قلبي سليم",
+   "lessons": [
+    "mr_s052_q",
+    "mr_salah_jamaa"
+   ]
+  },
+  {
+   "n": 53,
+   "unit": 6,
+   "unit_title": "قلبي سليم",
+   "lessons": [
+    "mr_s053_q",
+    "m_arabic_l2_inna"
+   ]
+  },
+  {
+   "n": 54,
+   "unit": 6,
+   "unit_title": "قلبي سليم",
+   "lessons": [
+    "mr_s054_q",
+    "mr_iman_bayyina"
+   ]
+  },
+  {
+   "n": 55,
+   "unit": 6,
+   "unit_title": "قلبي سليم",
+   "lessons": [
+    "mr_s055_q",
+    "m_arabic_l3_hal"
+   ]
+  },
+  {
+   "n": 56,
+   "unit": 6,
+   "unit_title": "قلبي سليم",
+   "lessons": [
+    "mr_s056_q",
+    "mr_akhlaq_noanger"
+   ]
+  },
+  {
+   "n": 57,
+   "unit": 6,
+   "unit_title": "قلبي سليم",
+   "lessons": [
+    "mr_s057_q",
+    "m_arabic_l3_naat"
+   ]
+  },
+  {
+   "n": 58,
+   "unit": 6,
+   "unit_title": "قلبي سليم",
+   "lessons": [
+    "mr_s058_q",
+    "mr_akhlaq_zann"
+   ]
+  },
+  {
+   "n": 59,
+   "unit": 6,
+   "unit_title": "قلبي سليم",
+   "lessons": [
+    "mr_s059_q",
+    "mr_s059_t"
+   ]
+  },
+  {
+   "n": 60,
+   "unit": 6,
+   "unit_title": "قلبي سليم",
+   "lessons": [
+    "mr_s060_q",
+    "mr_s060_t"
+   ]
+  },
+  {
+   "n": 61,
+   "unit": 7,
+   "unit_title": "وقتي وحياتي",
+   "lessons": [
+    "mr_s061_q",
+    "mr_ar_17"
+   ]
+  },
+  {
+   "n": 62,
+   "unit": 7,
+   "unit_title": "وقتي وحياتي",
+   "lessons": [
+    "mr_s062_q",
+    "m_salah_best"
+   ]
+  },
+  {
+   "n": 63,
+   "unit": 7,
+   "unit_title": "وقتي وحياتي",
+   "lessons": [
+    "mr_s063_q",
+    "mr_ar_18"
+   ]
+  },
+  {
+   "n": 64,
+   "unit": 7,
+   "unit_title": "وقتي وحياتي",
+   "lessons": [
+    "mr_s064_q",
+    "mr_iman_time"
+   ]
+  },
+  {
+   "n": 65,
+   "unit": 7,
+   "unit_title": "وقتي وحياتي",
+   "lessons": [
+    "mr_s065_q",
+    "mr_ar_19"
+   ]
+  },
+  {
+   "n": 66,
+   "unit": 7,
+   "unit_title": "وقتي وحياتي",
+   "lessons": [
+    "mr_s066_q",
+    "m_akhlaq_digital"
+   ]
+  },
+  {
+   "n": 67,
+   "unit": 7,
+   "unit_title": "وقتي وحياتي",
+   "lessons": [
+    "mr_s067_q",
+    "mr_ar_20"
+   ]
+  },
+  {
+   "n": 68,
+   "unit": 7,
+   "unit_title": "وقتي وحياتي",
+   "lessons": [
+    "mr_s068_q",
+    "m_akhlaq_time"
+   ]
+  },
+  {
+   "n": 69,
+   "unit": 7,
+   "unit_title": "وقتي وحياتي",
+   "lessons": [
+    "mr_s069_q",
+    "mr_s069_t"
+   ]
+  },
+  {
+   "n": 70,
+   "unit": 7,
+   "unit_title": "وقتي وحياتي",
+   "lessons": [
+    "mr_s070_q",
+    "mr_s070_t"
+   ]
+  }
+ ]
+}

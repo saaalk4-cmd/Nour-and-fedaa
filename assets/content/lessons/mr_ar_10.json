@@ -1,0 +1,56 @@
+{
+  "id": "mr_ar_10",
+  "title": "المفعول المطلق",
+  "icon": "📝",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي (نحو المرحلة الإعدادية). بلا محتوى ديني. يولّده tool/gen_murahiqun_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "في «فَرِحْتُ فَرَحًا كَبِيرًا» المفعول المطلق:",
+      "options": [
+        "فَرَحًا",
+        "كَبِيرًا",
+        "فَرِحْتُ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "المفعول المطلق مصدر من لفظ…",
+      "options": [
+        "الفاعل",
+        "الفعل",
+        "الحرف"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "حكم المفعول المطلق:",
+      "options": [
+        "الرفع",
+        "الجر",
+        "النصب"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "أكمل: نَامَ الطِّفْلُ … عَمِيقًا.",
+      "options": [
+        "نَوْمًا",
+        "نَائِمًا",
+        "يَنَامُ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

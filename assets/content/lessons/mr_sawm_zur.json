@@ -1,0 +1,50 @@
+{
+  "id": "mr_sawm_zur",
+  "title": "من لم يدع قول الزور",
+  "icon": "🗣️",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 1903؛ النص من مجموعة hadith-api المفتوحة ومطابق لـ sunnah.com، وأسئلة الفهم مأخوذة من نص الحديث نفسه.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_1903"
+    },
+    {
+      "type": "choose",
+      "question": "«من لم يدع قول … والعمل به»",
+      "options": [
+        "الحق",
+        "الزور",
+        "الخير"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "«فليس لله حاجة في أن يدع …»",
+      "options": [
+        "نومه",
+        "عمله",
+        "طعامه وشرابه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "من روى الحديث؟",
+      "options": [
+        "أبو هريرة",
+        "أنس بن مالك",
+        "عبد الله بن عمر"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

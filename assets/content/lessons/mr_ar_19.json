@@ -1,0 +1,56 @@
+{
+  "id": "mr_ar_19",
+  "title": "التشبيه",
+  "icon": "📝",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي (نحو المرحلة الإعدادية). بلا محتوى ديني. يولّده tool/gen_murahiqun_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "في «العِلْمُ كَالنُّورِ» أداة التشبيه:",
+      "options": [
+        "الكاف",
+        "العِلْمُ",
+        "النُّورِ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "المشبَّه في «الطَّالِبُ كَالنَّحْلَةِ فِي نَشَاطِهِ»:",
+      "options": [
+        "النَّحْلَةِ",
+        "الطَّالِبُ",
+        "نَشَاطِهِ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "وجه الشبه في الجملة نفسها:",
+      "options": [
+        "الطالب",
+        "الكاف",
+        "النشاط"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "أيّ جملة فيها تشبيه؟",
+      "options": [
+        "الجُنْدِيُّ كَالأَسَدِ",
+        "الجُنْدِيُّ شُجَاعٌ",
+        "جَاءَ الجُنْدِيُّ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

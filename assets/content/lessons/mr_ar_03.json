@@ -1,0 +1,56 @@
+{
+  "id": "mr_ar_03",
+  "title": "إعراب جمع المذكر السالم",
+  "icon": "📝",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي (نحو المرحلة الإعدادية). بلا محتوى ديني. يولّده tool/gen_murahiqun_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "يُرفع جمع المذكر السالم بـ…",
+      "options": [
+        "الألف",
+        "الضمة",
+        "الواو"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "يُنصب جمع المذكر السالم ويُجرّ بـ…",
+      "options": [
+        "الياء",
+        "الواو",
+        "الكسرة"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "أكمل بالفاعل: نَجَحَ …",
+      "options": [
+        "المُجْتَهِدِينَ",
+        "المُجْتَهِدُونَ",
+        "المُجْتَهِدَيْنِ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "أكمل بالاسم المجرور: سَلَّمْتُ عَلَى …",
+      "options": [
+        "المُعَلِّمُونَ",
+        "المُعَلِّمَانِ",
+        "المُعَلِّمِينَ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

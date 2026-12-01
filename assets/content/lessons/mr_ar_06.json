@@ -1,0 +1,56 @@
+{
+  "id": "mr_ar_06",
+  "title": "الممنوع من الصرف",
+  "icon": "📝",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي (نحو المرحلة الإعدادية). بلا محتوى ديني. يولّده tool/gen_murahiqun_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "الممنوع من الصرف لا يُنوَّن، ويُجرّ بـ…",
+      "options": [
+        "الكسرة",
+        "السكون",
+        "الفتحة نيابةً عن الكسرة"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "أيّ اسم ممنوع من الصرف؟",
+      "options": [
+        "أَحْمَدُ",
+        "مُحَمَّدٌ",
+        "عَلِيٌّ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "أكمل: مَرَرْتُ بِـ… كَثِيرَةٍ.",
+      "options": [
+        "مَسَاجِدٍ",
+        "مَسَاجِدَ",
+        "مَسَاجِدُ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كلمة ممنوعة من الصرف؟",
+      "options": [
+        "كُتُبٌ",
+        "أَقْلَامٌ",
+        "مَصَابِيحُ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

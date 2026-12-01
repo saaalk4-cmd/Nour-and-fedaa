@@ -1,0 +1,50 @@
+{
+  "id": "mr_iman_niyyah",
+  "title": "الأعمال بالنية",
+  "icon": "🎯",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 54؛ النص من مجموعة hadith-api المفتوحة ومطابق لـ sunnah.com، وأسئلة الفهم مأخوذة من نص الحديث نفسه.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_54"
+    },
+    {
+      "type": "choose",
+      "question": "«الأعمال بـ…»",
+      "options": [
+        "الكثرة",
+        "القوة",
+        "النية"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "«ولكل امرئ ما …»",
+      "options": [
+        "نوى",
+        "عمل",
+        "قال"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "من روى الحديث؟",
+      "options": [
+        "أبو هريرة",
+        "عمر بن الخطاب",
+        "أنس بن مالك"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

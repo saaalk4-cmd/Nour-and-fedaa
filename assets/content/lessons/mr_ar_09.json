@@ -1,0 +1,56 @@
+{
+  "id": "mr_ar_09",
+  "title": "نائب الفاعل",
+  "icon": "📝",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي (نحو المرحلة الإعدادية). بلا محتوى ديني. يولّده tool/gen_murahiqun_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "في «كُتِبَ الدَّرْسُ» نائب الفاعل:",
+      "options": [
+        "كُتِبَ",
+        "لا يوجد",
+        "الدَّرْسُ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "الفعل في «فُتِحَ البَابُ» مبنيّ لـ…",
+      "options": [
+        "المجهول",
+        "المعلوم",
+        "الأمر"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "حكم نائب الفاعل:",
+      "options": [
+        "النصب",
+        "الرفع",
+        "الجر"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "المبني للمجهول من «شَرَحَ»:",
+      "options": [
+        "شَرَحَ",
+        "يَشْرَحُ",
+        "شُرِحَ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

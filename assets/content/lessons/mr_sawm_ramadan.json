@@ -1,0 +1,50 @@
+{
+  "id": "mr_sawm_ramadan",
+  "title": "من صام رمضان",
+  "icon": "🌙",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 38؛ النص من مجموعة hadith-api المفتوحة ومطابق لـ sunnah.com، وأسئلة الفهم مأخوذة من نص الحديث نفسه.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_38"
+    },
+    {
+      "type": "choose",
+      "question": "«من صام رمضان إيمانًا و…»",
+      "options": [
+        "رياءً",
+        "احتسابًا",
+        "تعبًا"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "ما جزاؤه في الحديث؟",
+      "options": [
+        "زاد ماله",
+        "طال عمره",
+        "غُفر له ما تقدّم من ذنبه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "من روى الحديث؟",
+      "options": [
+        "أبو هريرة",
+        "عمر بن الخطاب",
+        "النعمان بن بشير"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

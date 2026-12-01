@@ -1,0 +1,56 @@
+{
+  "id": "mr_ar_14",
+  "title": "المضارع المنصوب",
+  "icon": "📝",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي (نحو المرحلة الإعدادية). بلا محتوى ديني. يولّده tool/gen_murahiqun_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أيّ حرف من نواصب المضارع؟",
+      "options": [
+        "لَمْ",
+        "لَنْ",
+        "لا الناهية"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "أكمل: لَنْ … المُجْتَهِدُ.",
+      "options": [
+        "يَفْشَلُ",
+        "يَفْشَلْ",
+        "يَفْشَلَ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "أكمل: أُرِيدُ أَنْ … القُرْآنَ.",
+      "options": [
+        "أَحْفَظَ",
+        "أَحْفَظُ",
+        "أَحْفَظْ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "علامة نصب «يَكْتُبَ»:",
+      "options": [
+        "السكون",
+        "الفتحة",
+        "الضمة"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

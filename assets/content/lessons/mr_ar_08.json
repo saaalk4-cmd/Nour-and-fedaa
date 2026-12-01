@@ -1,0 +1,56 @@
+{
+  "id": "mr_ar_08",
+  "title": "الضمائر المتصلة والمنفصلة",
+  "icon": "📝",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي (نحو المرحلة الإعدادية). بلا محتوى ديني. يولّده tool/gen_murahiqun_year.py.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أيّ ضمير منفصل؟",
+      "options": [
+        "الهاء في «كِتَابُهُ»",
+        "هُوَ",
+        "التاء في «كَتَبْتُ»"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "في «كَتَبْتُ الدَّرْسَ» الضمير المتصل:",
+      "options": [
+        "الكاف",
+        "الهاء",
+        "التاء"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "في «كِتَابُكَ جَمِيلٌ» الضمير المتصل:",
+      "options": [
+        "الكاف",
+        "التاء",
+        "الهاء"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "الضمائر كلها…",
+      "options": [
+        "معربة",
+        "مبنية",
+        "ممنوعة من الصرف"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}
