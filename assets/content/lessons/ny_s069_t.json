@@ -50,7 +50,8 @@
         "أصوّره"
       ],
       "answer": 1,
-      "prompt": "🏫"
+      "prompt": "🏫",
+      "audio": "assets/audio/nashia/t_01afbec64eda.mp3"
     },
     {
       "type": "choose",
@@ -60,7 +61,8 @@
         "!",
         "،"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_763a1dd9a07c.mp3"
     },
     {
       "type": "choose",
@@ -70,7 +72,8 @@
         "شَجَرَتٌ",
         "شَجَرَهٌ"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_35ff9f89f750.mp3"
     },
     {
       "type": "reward",

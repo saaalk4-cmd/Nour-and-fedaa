@@ -17,7 +17,8 @@
         "أصوّره"
       ],
       "answer": 1,
-      "prompt": "🏫"
+      "prompt": "🏫",
+      "audio": "assets/audio/nashia/t_01afbec64eda.mp3"
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "لا أنشرها وأخبر شخصًا كبيرًا"
       ],
       "answer": 2,
-      "prompt": "📱"
+      "prompt": "📱",
+      "audio": "assets/audio/nashia/t_e192dc0184d5.mp3"
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "أقلّده"
       ],
       "answer": 0,
-      "prompt": "📖"
+      "prompt": "📖",
+      "audio": "assets/audio/nashia/t_2f7520ea0f91.mp3"
     },
     {
       "type": "choose",
@@ -50,11 +53,13 @@
         "أتنمّر على غيري"
       ],
       "answer": 1,
-      "prompt": "🗣️"
+      "prompt": "🗣️",
+      "audio": "assets/audio/nashia/t_d21043a7847d.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

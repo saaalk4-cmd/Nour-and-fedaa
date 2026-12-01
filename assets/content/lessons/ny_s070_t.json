@@ -16,7 +16,8 @@
         "موزًا",
         "خبزًا"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_0994c7eca7c2.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "لتلعب",
         "لتستيقظ لصلاة الفجر"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_24cbf7d3b75b.mp3"
     },
     {
       "type": "choose",
@@ -59,7 +61,8 @@
         "لا أنشرها وأخبر شخصًا كبيرًا"
       ],
       "answer": 2,
-      "prompt": "📱"
+      "prompt": "📱",
+      "audio": "assets/audio/nashia/t_e192dc0184d5.mp3"
     },
     {
       "type": "reward",
