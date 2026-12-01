@@ -16,7 +16,8 @@
         "الهاء",
         "التاء"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_a6ffa5a2b6d8.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "الرفع",
         "الجر"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_70bee45c3606.mp3"
     },
     {
       "type": "choose",
@@ -62,5 +64,6 @@
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

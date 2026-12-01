@@ -16,7 +16,8 @@
         "هُوَ",
         "التاء في «كَتَبْتُ»"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_bb37e5c54166.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "الهاء",
         "التاء"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_a6ffa5a2b6d8.mp3"
     },
     {
       "type": "choose",
@@ -36,7 +38,8 @@
         "التاء",
         "الهاء"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_6cf36b268943.mp3"
     },
     {
       "type": "choose",
@@ -46,11 +49,13 @@
         "مبنية",
         "ممنوعة من الصرف"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_842a52427af9.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

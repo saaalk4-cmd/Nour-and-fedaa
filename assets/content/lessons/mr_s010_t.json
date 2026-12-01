@@ -16,7 +16,8 @@
         "الفتحة",
         "السكون"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_6a5a07382141.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "الألف",
         "الفتحة"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_0f10a02653e6.mp3"
     },
     {
       "type": "choose",

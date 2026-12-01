@@ -16,7 +16,8 @@
         "كَبِيرًا",
         "فَرِحْتُ"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_889a9606309f.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "الفعل",
         "الحرف"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_5ff82314bfef.mp3"
     },
     {
       "type": "choose",
@@ -36,7 +38,8 @@
         "الجر",
         "النصب"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_bb2e7cce6329.mp3"
     },
     {
       "type": "choose",
@@ -46,11 +49,13 @@
         "نَائِمًا",
         "يَنَامُ"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_1d7044a24d4e.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

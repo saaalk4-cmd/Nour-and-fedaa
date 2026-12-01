@@ -16,7 +16,8 @@
         "ثابت لا يتغيّر",
         "ساكن دائمًا"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_afdce67c549a.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "هَذَا",
         "قَلَمٌ"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_aaad514167bc.mp3"
     },
     {
       "type": "choose",
@@ -36,7 +38,8 @@
         "مجزوم دائمًا",
         "مبنيّ دائمًا"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_f2a95125c640.mp3"
     },
     {
       "type": "choose",
@@ -46,11 +49,13 @@
         "مبنيّ دائمًا",
         "مجرور"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_f15dc38ac144.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

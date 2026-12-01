@@ -16,7 +16,8 @@
         "الطَّالِبُ",
         "نَشَاطِهِ"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_e08dcc13aa0a.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "حتى العصر",
         "حتى المساء"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_b5f0750555e7.mp3"
     },
     {
       "type": "choose",

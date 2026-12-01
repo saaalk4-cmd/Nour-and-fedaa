@@ -59,7 +59,8 @@
         "الواو",
         "الكسرة"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_ecdc5c28396e.mp3"
     },
     {
       "type": "choose",
@@ -69,7 +70,8 @@
         "الياء",
         "الكسرة"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_3e348db18fa4.mp3"
     },
     {
       "type": "reward",

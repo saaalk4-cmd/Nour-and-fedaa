@@ -16,7 +16,8 @@
         "قبل الفجر",
         "عند الغروب"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_40edd2511eab.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "لعب",
         "راجع دروسه"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_f35221e6f002.mp3"
     },
     {
       "type": "choose",
@@ -36,7 +38,8 @@
         "حتى العصر",
         "حتى المساء"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_b5f0750555e7.mp3"
     },
     {
       "type": "choose",
@@ -46,11 +49,13 @@
         "ماضٍ",
         "أمر"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_700f189c8fbd.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

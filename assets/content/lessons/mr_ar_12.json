@@ -16,7 +16,8 @@
         "التاء",
         "صَبَاحًا"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_18365193d749.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "مكان",
         "حال"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_23e086bb1d34.mp3"
     },
     {
       "type": "choose",
@@ -36,7 +38,8 @@
         "تَحْتَ",
         "جَلَسْتُ"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_2b7d6e8d9c93.mp3"
     },
     {
       "type": "choose",
@@ -46,11 +49,13 @@
         "لماذا؟",
         "متى؟ أو أين؟"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_5f27b4109115.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

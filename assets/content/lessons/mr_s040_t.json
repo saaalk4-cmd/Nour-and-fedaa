@@ -16,7 +16,8 @@
         "مكان",
         "حال"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_23e086bb1d34.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "الفاعل",
         "الإبهام"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_7ba44eeebae5.mp3"
     },
     {
       "type": "choose",

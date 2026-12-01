@@ -16,7 +16,8 @@
         "الألف",
         "الضمة"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_c3356b24a01b.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "الواو",
         "الياء"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_ea531bea46df.mp3"
     },
     {
       "type": "choose",
@@ -36,7 +38,8 @@
         "الألف",
         "الفتحة"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_0f10a02653e6.mp3"
     },
     {
       "type": "choose",
@@ -46,11 +49,13 @@
         "الألف",
         "الضمة"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_f4bae303b7bd.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

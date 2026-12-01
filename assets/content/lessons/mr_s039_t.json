@@ -57,7 +57,8 @@
         "الفعل",
         "الحرف"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_5ff82314bfef.mp3"
     },
     {
       "type": "choose",
@@ -67,7 +68,8 @@
         "رَاغِبٌ",
         "يَرْغَبُ"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_b4014d490948.mp3"
     },
     {
       "type": "reward",

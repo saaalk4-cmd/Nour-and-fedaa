@@ -16,7 +16,8 @@
         "الضمة",
         "الواو"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_707a486545f5.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "مَسَاجِدَ",
         "مَسَاجِدُ"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_5a625737eb04.mp3"
     },
     {
       "type": "choose",

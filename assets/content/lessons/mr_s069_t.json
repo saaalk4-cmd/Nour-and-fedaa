@@ -62,7 +62,8 @@
         "ثَلَاثٌ",
         "ثَلَاثَ"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_f4e2c7df50ff.mp3"
     },
     {
       "type": "choose",
@@ -72,7 +73,8 @@
         "مُسْتَخْدِمٌ",
         "اسْتِخْدَامٌ"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_4bfbb0885bdc.mp3"
     },
     {
       "type": "reward",

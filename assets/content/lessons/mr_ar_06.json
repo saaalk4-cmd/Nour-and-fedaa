@@ -16,7 +16,8 @@
         "السكون",
         "الفتحة نيابةً عن الكسرة"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_8b1adaba8b89.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "مُحَمَّدٌ",
         "عَلِيٌّ"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_6efb7117cfb5.mp3"
     },
     {
       "type": "choose",
@@ -36,7 +38,8 @@
         "مَسَاجِدَ",
         "مَسَاجِدُ"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_5a625737eb04.mp3"
     },
     {
       "type": "choose",
@@ -46,11 +49,13 @@
         "أَقْلَامٌ",
         "مَصَابِيحُ"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_cb9d3780c9b2.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }
