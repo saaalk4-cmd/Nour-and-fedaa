@@ -50,6 +50,7 @@ class KidsHome extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             const TodaySessionCard(),
+            const FamilyChallengeCard(dark: true),
             Consumer(
               builder: (context, ref, _) {
                 final next = ref.watch(nextLessonProvider).valueOrNull;

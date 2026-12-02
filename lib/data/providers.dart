@@ -6,6 +6,7 @@ import 'repositories/account_repository.dart';
 import 'notifications/reminder_scheduler.dart';
 import 'notifications/reminder_service.dart';
 import '../domain/reminders.dart';
+import '../domain/family_challenge.dart';
 import '../domain/age_band.dart';
 import '../domain/lesson.dart';
 import 'repositories/badge_repository.dart';
@@ -210,3 +211,22 @@ final reminderSettingsProvider = FutureProvider<ReminderSettings>(
 /// إعادة جدولة التذكيرات مرة عند فتح التطبيق (تُقرأ في الرئيسية).
 final reminderBootProvider = FutureProvider<void>(
     (ref) async => ref.read(reminderServiceProvider).refresh());
+
+/// تحدّي الأسرة لهذا الأسبوع (null = لا أطفال).
+final familyChallengeProvider =
+    FutureProvider.autoDispose<FamilyChallenge?>((ref) async {
+  final kids = await ref.watch(childRepositoryProvider).all();
+  if (kids.isEmpty) return null;
+  final since = weekStart(DateTime.now());
+  var done = 0;
+  for (final c in kids) {
+    final course = await ref.watch(sessionRepositoryProvider).forBand(c.band());
+    final at = <String, DateTime>{
+      for (final (id, t) in await ref.watch(progressRepositoryProvider).completed(c.id))
+        if (t != null) id: t,
+    };
+    done += sessionsFinishedSince(course, at, since);
+  }
+  return FamilyChallenge(
+      done: done, goal: kids.length * sessionsPerChildPerWeek, kids: kids.length);
+});

@@ -44,6 +44,7 @@ class TeenHome extends StatelessWidget {
                     fontWeight: FontWeight.w800)),
             const SizedBox(height: 18),
             const TodaySessionCard(),
+            const FamilyChallengeCard(dark: true),
             Consumer(builder: (context, ref, _) {
               final next = ref.watch(nextLessonProvider).valueOrNull;
               final status = next == null || next.done == 0

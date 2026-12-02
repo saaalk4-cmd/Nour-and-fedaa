@@ -209,3 +209,60 @@ class TodaySessionCard extends ConsumerWidget {
     );
   }
 }
+
+/// تحدّي الأسرة: شريط واحد للأسرة كلها، بلا نصيب لكل طفل.
+class FamilyChallengeCard extends ConsumerWidget {
+  const FamilyChallengeCard({super.key, this.dark = false});
+
+  final bool dark;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final c = ref.watch(familyChallengeProvider).valueOrNull;
+    if (c == null) return const SizedBox.shrink();
+    final fg = dark ? AppColors.cream : AppColors.navy;
+    final title = c.kids > 1 ? 'تحدّي الأسرة هذا الأسبوع' : 'تحدّي الأسبوع';
+    final status = c.reached
+        ? 'ما شاء الله! حقّقتم هدف الأسبوع'
+        : '${toArabicDigits(c.done)} من ${toArabicDigits(c.goal)} حصص';
+    return Container(
+      key: const Key('family_challenge'),
+      margin: const EdgeInsets.only(bottom: 16),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: dark ? const Color(0xFF16204A) : Colors.white,
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(color: AppColors.gold.withValues(alpha: 0.6)),
+      ),
+      child: Row(
+        children: [
+          Text(c.reached ? '🏆' : (c.kids > 1 ? '👨‍👩‍👧' : '🎯'),
+              style: const TextStyle(fontSize: 34)),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title,
+                    style: TextStyle(
+                        color: fg, fontSize: 18, fontWeight: FontWeight.w800)),
+                const SizedBox(height: 6),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(6),
+                  child: LinearProgressIndicator(
+                    value: c.fraction,
+                    minHeight: 8,
+                    backgroundColor: const Color(0xFFEBDDBE),
+                    color: AppColors.gold,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(status, style: TextStyle(color: fg)),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

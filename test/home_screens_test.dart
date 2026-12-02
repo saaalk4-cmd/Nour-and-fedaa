@@ -7,6 +7,7 @@ import 'package:buraq/features/home/toddler_home.dart';
 import 'package:buraq/features/home/tween_home.dart';
 import 'package:buraq/data/providers.dart';
 import 'package:buraq/domain/course_session.dart';
+import 'package:buraq/domain/family_challenge.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -27,6 +28,8 @@ Future<void> _show(WidgetTester t, Widget home,
   await t.pumpWidget(ProviderScope(
     overrides: [
       dueReviewProvider.overrideWith((_) async => dueIds),
+      familyChallengeProvider.overrideWith(
+          (_) async => const FamilyChallenge(done: 3, goal: 4, kids: 2)),
       todaySessionProvider.overrideWith((_) async => today == null
           ? null
           : (session: today, done: {today.lessons.first}, total: 70)),
@@ -72,6 +75,8 @@ void main() {
     expect(find.byKey(const Key('today_session_card')), findsOneWidget);
     expect(find.text('حصة اليوم'), findsOneWidget);
     expect(find.byKey(const Key('course_map_button')), findsOneWidget);
+    expect(find.text('تحدّي الأسرة هذا الأسبوع'), findsOneWidget);
+    expect(find.text('٣ من ٤ حصص'), findsOneWidget);
     expect(t.takeException(), isNull);
   });
 
