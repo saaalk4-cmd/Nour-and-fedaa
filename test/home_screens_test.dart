@@ -71,6 +71,7 @@ void main() {
     await t.pumpAndSettle();
     expect(find.byKey(const Key('today_session_card')), findsOneWidget);
     expect(find.text('حصة اليوم'), findsOneWidget);
+    expect(find.byKey(const Key('course_map_button')), findsOneWidget);
     expect(t.takeException(), isNull);
   });
 

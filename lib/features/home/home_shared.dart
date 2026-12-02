@@ -192,6 +192,12 @@ class TodaySessionCard extends ConsumerWidget {
                     child: Text(i < doneCount ? '🌸' : '⚪',
                         style: const TextStyle(fontSize: 24)),
                   ),
+                IconButton(
+                  key: const Key('course_map_button'),
+                  tooltip: 'خريطة المنهج',
+                  onPressed: () => context.push('/course'),
+                  icon: const Icon(Icons.map_rounded, color: Colors.white),
+                ),
               ],
             ),
           ),

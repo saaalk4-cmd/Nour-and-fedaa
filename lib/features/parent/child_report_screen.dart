@@ -8,6 +8,7 @@ import '../../data/providers.dart';
 import '../../domain/age_band.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/badges.dart';
+import '../../domain/course_session.dart';
 import '../home/sections.dart';
 
 const _weekdays = ['الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد'];
@@ -19,6 +20,7 @@ class ChildReport {
     required this.bySection,
     required this.recent,
     required this.badges,
+    this.course,
   });
 
   final Child child;
@@ -32,6 +34,9 @@ class ChildReport {
   /// (عنوان الدرس، وقت الإتمام) الأحدث أولًا، بحد أقصى ٥.
   final List<(String, DateTime?)> recent;
   final List<BadgeDef> badges;
+
+  /// تقدّمه في منهج السنة (null = لا منهج لفئته).
+  final ({int completed, int total, CourseSession? current})? course;
 
   int get weekMinutes => days.fold(0, (s, d) => s + d.$2);
 }
@@ -57,8 +62,13 @@ final childReportProvider =
     for (final b in await ref.watch(badgeRepositoryProvider).earned(id))
       if (badgeById(b) != null) badgeById(b)!
   ];
+  final sessions = await ref.watch(sessionRepositoryProvider).forBand(child.band());
+  final course = sessions.isEmpty
+      ? null
+      : courseProgress(sessions, {for (final (id, _) in done) id});
   return ChildReport(
     child: child,
+    course: course,
     days: [for (final (d, s) in usage) (d, s ~/ 60)],
     bySection: bySection,
     recent: recent,
@@ -128,6 +138,35 @@ class ChildReportScreen extends ConsumerWidget {
             ],
           ),
         ),
+        if (r.course != null) ...[
+          const Divider(height: 32),
+          Text('منهج السنة', style: t.titleMedium),
+          const SizedBox(height: 8),
+          Text(
+            'أنهى ${toArabicDigits(r.course!.completed)} من ${toArabicDigits(r.course!.total)} حصة',
+            key: const Key('report_course_progress'),
+          ),
+          const SizedBox(height: 8),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(6),
+            child: LinearProgressIndicator(
+              value: r.course!.total == 0
+                  ? 0
+                  : r.course!.completed / r.course!.total,
+              minHeight: 8,
+              backgroundColor: const Color(0xFFEBDDBE),
+              color: AppColors.leaf,
+            ),
+          ),
+          if (r.course!.current != null &&
+              r.course!.completed < r.course!.total) ...[
+            const SizedBox(height: 8),
+            Text(
+              'الحصة الحالية: ${toArabicDigits(r.course!.current!.n)} • ${r.course!.current!.unitTitle}',
+              style: t.bodySmall,
+            ),
+          ],
+        ],
         const Divider(height: 32),
         Text('ما تعلّمه حتى الآن', style: t.titleMedium),
         const SizedBox(height: 8),

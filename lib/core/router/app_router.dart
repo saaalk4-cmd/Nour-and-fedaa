@@ -6,6 +6,7 @@ import '../../features/home/home_screen.dart';
 import '../../features/home/section_screen.dart';
 import '../../features/home/who_learns_screen.dart';
 import '../../features/lesson/lesson_screen.dart';
+import '../../features/session/course_map_screen.dart';
 import '../../features/session/session_screen.dart';
 import '../../features/onboarding/account_screen.dart';
 import '../../features/onboarding/add_child_screen.dart';
@@ -75,6 +76,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, state) =>
             SessionScreen(number: int.parse(state.pathParameters['n']!)),
       ),
+      GoRoute(path: '/course', builder: (_, __) => const CourseMapScreen()),
       GoRoute(path: '/parent', builder: (_, __) => const ParentGateScreen()),
       GoRoute(
         path: '/parent/about',

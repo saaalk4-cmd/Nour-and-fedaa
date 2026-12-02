@@ -51,3 +51,26 @@ CourseSession? pickTodaySession(List<CourseSession> all, Set<String> done) {
   }
   return all.last;
 }
+
+/// تقدّم الطفل في منهج السنة: عدد الحصص المكتملة، والحصة الحالية.
+({int completed, int total, CourseSession? current}) courseProgress(
+    List<CourseSession> all, Set<String> done) {
+  final completed = all.where((s) => s.isDone(done)).length;
+  return (
+    completed: completed,
+    total: all.length,
+    current: pickTodaySession(all, done),
+  );
+}
+
+/// حالة الحصة في خريطة المنهج.
+enum SessionState { done, current, locked }
+
+SessionState sessionState(
+    CourseSession s, CourseSession? current, Set<String> done) {
+  if (s.isDone(done)) return SessionState.done;
+  if (current != null && s.n == current.n) return SessionState.current;
+  // حصة بدأ الطفل أحد دروسها تُفتح أيضًا، فلا يُحبس عن درس بدأه.
+  if (s.lessons.any(done.contains)) return SessionState.current;
+  return SessionState.locked;
+}

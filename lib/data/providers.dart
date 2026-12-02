@@ -158,3 +158,16 @@ final sessionByNumberProvider = FutureProvider.autoDispose
   };
   return (session: all[n - 1], done: done);
 });
+
+/// منهج الفئة كاملًا للطفل المختار مع ما أتمّه (لخريطة المنهج).
+final courseMapProvider = FutureProvider.autoDispose<
+    ({List<CourseSession> all, Set<String> done})?>((ref) async {
+  final child = await ref.watch(selectedChildProvider.future);
+  if (child == null) return null;
+  final all = await ref.watch(sessionRepositoryProvider).forBand(child.band());
+  if (all.isEmpty) return null;
+  final done = {
+    for (final (id, _) in await ref.watch(progressRepositoryProvider).completed(child.id)) id
+  };
+  return (all: all, done: done);
+});
