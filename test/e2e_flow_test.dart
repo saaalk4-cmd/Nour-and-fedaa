@@ -39,6 +39,8 @@ Future<void> tapText(WidgetTester t, String text) async {
 }
 
 Future<void> typePin(WidgetTester t, String pin) async {
+  // على أجهزة CI البطيئة قد تتأخر شاشة الرمز بعد إنشاء الحساب.
+  await waitFor(t, find.byType(PinEntry));
   for (final d in pin.split('')) {
     await t.tap(find.descendant(
         of: find.byType(PinEntry),
