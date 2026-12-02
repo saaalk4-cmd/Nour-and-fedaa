@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../data/models/child.dart';
 import '../../data/providers.dart';
 import '../../domain/age_band.dart';
+import 'graduation_screen.dart';
 import 'kids_home.dart';
 import 'time_up_screen.dart';
 import 'teen_home.dart';
@@ -34,6 +35,10 @@ class HomeScreen extends ConsumerWidget {
           return const Scaffold(body: SizedBox.shrink());
         }
         if (ref.watch(limitReachedProvider)) return const TimeUpScreen();
+        final grad = ref.watch(graduationProvider((c.id, c.band()))).valueOrNull;
+        if (grad != null && !ref.watch(graduationSeenProvider).contains(c.id)) {
+          return GraduationScreen(child: c, band: grad);
+        }
         return homeForBand(c, states);
       },
     );
