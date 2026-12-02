@@ -68,6 +68,7 @@ void main() {
     expect(r.askAbout!.lesson, 'الصدق');
     expect(r.askAbout!.question, 'كسرتَ كوبًا بالخطأ. ماذا تفعل؟');
     expect(r.askAbout!.answer, 'أقول الحقيقة');
+    expect(r.unitsDone, isEmpty);
   });
 
   testWidgets('report screen shows the week, sections and the retake button',

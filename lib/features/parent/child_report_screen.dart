@@ -11,6 +11,7 @@ import '../../domain/badges.dart';
 import '../../domain/course_session.dart';
 import '../../domain/lesson.dart';
 import '../home/sections.dart';
+import 'certificate.dart';
 
 const _weekdays = [
   'الإثنين',
@@ -31,6 +32,7 @@ class ChildReport {
     required this.badges,
     this.course,
     this.askAbout,
+    this.unitsDone = const [],
   });
 
   final Child child;
@@ -51,6 +53,9 @@ class ChildReport {
   /// سؤال من آخر درس أتمّه ليسأله ولي الأمر لطفله، مع إجابته:
   /// يحوّل التعلّم إلى حديث في البيت، ويشعر الطفل أن أحدًا يهتم.
   final ({String question, String answer, String lesson})? askAbout;
+
+  /// وحدات المنهج المكتملة: لكل منها شهادة يشاركها ولي الأمر.
+  final List<String> unitsDone;
 
   int get weekMinutes => days.fold(0, (s, d) => s + d.$2);
 }
@@ -87,6 +92,7 @@ final childReportProvider =
     child: child,
     course: course,
     askAbout: askAbout,
+    unitsDone: _unitsDone(sessions, {for (final (id, _) in done) id}),
     days: [for (final (d, s) in usage) (d, s ~/ 60)],
     bySection: bySection,
     recent: recent,
@@ -238,6 +244,23 @@ class ChildReportScreen extends ConsumerWidget {
                       '${toArabicDigits(at.day)}/${toArabicDigits(at.month)}'),
             ),
         ],
+        if (r.unitsDone.isNotEmpty) ...[
+          const Divider(height: 32),
+          Text('الشهادات', style: t.titleMedium),
+          const SizedBox(height: 8),
+          Wrap(spacing: 8, runSpacing: 8, children: [
+            for (final u in r.unitsDone)
+              ActionChip(
+                key: Key('certificate_$u'),
+                avatar: const Text('🏅'),
+                label: Text(u),
+                onPressed: () => showCertificate(context,
+                    nickname: r.child.nickname,
+                    unitTitle: u,
+                    bandLabel: r.child.band().label),
+              ),
+          ]),
+        ],
         if (r.badges.isNotEmpty) ...[
           const Divider(height: 32),
           Text('الشارات', style: t.titleMedium),
@@ -278,4 +301,13 @@ class ChildReportScreen extends ConsumerWidget {
     return (question: q, answer: answer, lesson: l.title);
   }
   return null;
+}
+
+List<String> _unitsDone(List<CourseSession> all, Set<String> done) {
+  final ok = <int, bool>{}, names = <int, String>{};
+  for (final s in all) {
+    ok[s.unit] = (ok[s.unit] ?? true) && s.isDone(done);
+    names[s.unit] = s.unitTitle;
+  }
+  return [for (final e in ok.entries) if (e.value) names[e.key]!];
 }
