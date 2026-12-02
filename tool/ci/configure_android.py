@@ -1,7 +1,7 @@
 """Configure the Android scaffold that CI generates with `flutter create`.
 
 flutter_local_notifications needs:
-  * core library desugaring in android/app/build.gradle.kts
+  * core library desugaring in android/app/build.gradle.kts, and compileSdk 37
   * RECEIVE_BOOT_COMPLETED + the two scheduled-notification receivers in the
     manifest, so reminders survive a reboot and actually fire.
 
@@ -26,6 +26,13 @@ BOOT = '    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPL
 
 
 def patch_gradle(src: str) -> str:
+    # flutter_local_notifications 23 and androidx.core 1.19 compile against API 37.
+    # compileSdk only; targetSdk and minSdk stay as Flutter sets them.
+    sdk = '    compileSdk = flutter.compileSdkVersion\n'
+    if sdk in src:
+        src = src.replace(sdk, '    compileSdk = maxOf(flutter.compileSdkVersion, 37)\n', 1)
+    elif 'compileSdk = maxOf(' not in src:
+        raise SystemExit('compileSdk line not found in build.gradle.kts')
     if 'isCoreLibraryDesugaringEnabled' in src:
         return src
     anchor = '    compileOptions {\n'

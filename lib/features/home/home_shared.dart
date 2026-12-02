@@ -14,9 +14,6 @@ class HomeTabs extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    void soon() => ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('قريبًا إن شاء الله')),
-        );
     return NavigationBarTheme(
       data: NavigationBarThemeData(
         backgroundColor: dark ? const Color(0xFF16204A) : Colors.white,
@@ -34,10 +31,13 @@ class HomeTabs extends StatelessWidget {
       child: NavigationBar(
         selectedIndex: 0,
         onDestinationSelected: (i) {
-          if (i == 3) {
-            context.push('/parent');
-          } else if (i != 0) {
-            soon();
+          switch (i) {
+            case 1:
+              context.push('/course');
+            case 2:
+              context.push('/achievements');
+            case 3:
+              context.push('/parent');
           }
         },
         destinations: const [
