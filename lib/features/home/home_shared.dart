@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/celebration.dart';
 import '../../data/providers.dart';
 import '../../domain/arabic_digits.dart';
 
@@ -98,7 +99,8 @@ class SectionCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Opacity(
       opacity: soon ? 0.6 : 1,
-      child: Material(
+      child: Bouncy(
+          child: Material(
         color: color,
         borderRadius: BorderRadius.circular(26),
         child: InkWell(
@@ -139,7 +141,7 @@ class SectionCard extends StatelessWidget {
             ),
           ),
         ),
-      ),
+      )),
     );
   }
 }
@@ -156,7 +158,8 @@ class TodaySessionCard extends ConsumerWidget {
     final doneCount = s.lessons.where(today.done.contains).length;
     return Padding(
       padding: const EdgeInsets.only(bottom: 16),
-      child: Material(
+      child: Bouncy(
+          child: Material(
         color: AppColors.terracotta,
         borderRadius: BorderRadius.circular(26),
         child: InkWell(
@@ -182,7 +185,8 @@ class TodaySessionCard extends ConsumerWidget {
                           'الحصة ${toArabicDigits(s.n)} من ${toArabicDigits(today.total)} • ${s.unitTitle}',
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(color: Colors.white, fontSize: 16)),
+                          style: const TextStyle(
+                              color: Colors.white, fontSize: 16)),
                     ],
                   ),
                 ),
@@ -197,7 +201,8 @@ class TodaySessionCard extends ConsumerWidget {
                   tooltip: 'خريطة المنهج',
                   visualDensity: VisualDensity.compact,
                   padding: EdgeInsets.zero,
-                  constraints: const BoxConstraints(minWidth: 40, minHeight: 48),
+                  constraints:
+                      const BoxConstraints(minWidth: 40, minHeight: 48),
                   onPressed: () => context.push('/course'),
                   icon: const Icon(Icons.map_rounded, color: Colors.white),
                 ),
@@ -205,7 +210,7 @@ class TodaySessionCard extends ConsumerWidget {
             ),
           ),
         ),
-      ),
+      )),
     );
   }
 }
@@ -247,15 +252,7 @@ class FamilyChallengeCard extends ConsumerWidget {
                     style: TextStyle(
                         color: fg, fontSize: 18, fontWeight: FontWeight.w800)),
                 const SizedBox(height: 6),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(6),
-                  child: LinearProgressIndicator(
-                    value: c.fraction,
-                    minHeight: 8,
-                    backgroundColor: const Color(0xFFEBDDBE),
-                    color: AppColors.gold,
-                  ),
-                ),
+                AnimatedBar(value: c.fraction),
                 const SizedBox(height: 6),
                 Text(status, style: TextStyle(color: fg)),
               ],

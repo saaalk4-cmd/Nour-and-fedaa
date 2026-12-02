@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/celebration.dart';
 import '../../data/providers.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/course_session.dart';
@@ -59,14 +60,10 @@ class _MapBody extends ConsumerWidget {
                 fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 10),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(8),
-            child: LinearProgressIndicator(
-              value: p.total == 0 ? 0 : p.completed / p.total,
-              minHeight: 10,
-              backgroundColor: const Color(0xFFEBDDBE),
-              color: AppColors.leaf,
-            ),
+          AnimatedBar(
+            value: p.total == 0 ? 0 : p.completed / p.total,
+            minHeight: 10,
+            color: AppColors.leaf,
           ),
           const SizedBox(height: 20),
           for (final e in units.entries)

@@ -160,3 +160,67 @@ class PopIn extends StatelessWidget {
     );
   }
 }
+
+/// تنكمش البطاقة قليلًا تحت الإصبع ثم ترتد: إحساس لمس حقيقي.
+/// لا تعترض الضغطة نفسها؛ ما بداخلها يستقبلها كالمعتاد.
+class Bouncy extends StatefulWidget {
+  const Bouncy({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  State<Bouncy> createState() => _BouncyState();
+}
+
+class _BouncyState extends State<Bouncy> {
+  bool _down = false;
+
+  void _set(bool v) {
+    if (_down != v) setState(() => _down = v);
+  }
+
+  @override
+  Widget build(BuildContext context) => Listener(
+        onPointerDown: (_) => _set(true),
+        onPointerUp: (_) => _set(false),
+        onPointerCancel: (_) => _set(false),
+        child: AnimatedScale(
+          scale: _down ? 0.96 : 1,
+          duration: const Duration(milliseconds: 120),
+          curve: Curves.easeOut,
+          child: widget.child,
+        ),
+      );
+}
+
+/// شريط تقدّم يمتلئ بحركة عند ظهوره أو تغيّره.
+class AnimatedBar extends StatelessWidget {
+  const AnimatedBar({
+    super.key,
+    required this.value,
+    this.minHeight = 8,
+    this.color = AppColors.gold,
+    this.background = const Color(0xFFEBDDBE),
+  });
+
+  final double value;
+  final double minHeight;
+  final Color color;
+  final Color background;
+
+  @override
+  Widget build(BuildContext context) => TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0, end: value.clamp(0, 1).toDouble()),
+        duration: const Duration(milliseconds: 900),
+        curve: Curves.easeOutCubic,
+        builder: (_, v, __) => ClipRRect(
+          borderRadius: BorderRadius.circular(minHeight),
+          child: LinearProgressIndicator(
+            value: v,
+            minHeight: minHeight,
+            backgroundColor: background,
+            color: color,
+          ),
+        ),
+      );
+}

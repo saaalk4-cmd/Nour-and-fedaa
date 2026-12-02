@@ -90,7 +90,8 @@ class _LessonTile extends ConsumerWidget {
     final lesson = ref.watch(lessonProvider(lessonId)).valueOrNull;
     return Padding(
       padding: const EdgeInsets.only(bottom: 20),
-      child: Material(
+      child: Bouncy(
+          child: Material(
         color: done
             ? const Color(0xFFCFE8C9)
             : locked
@@ -125,7 +126,7 @@ class _LessonTile extends ConsumerWidget {
             ),
           ),
         ),
-      ),
+      )),
     );
   }
 }
