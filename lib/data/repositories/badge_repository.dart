@@ -1,6 +1,7 @@
 import 'package:sqflite/sqflite.dart';
 
 import '../../domain/badges.dart';
+import '../../domain/course_session.dart';
 import '../db/app_database.dart';
 
 class BadgeRepository {
@@ -15,7 +16,9 @@ class BadgeRepository {
   }
 
   /// يمنح كل شارة استُحقت ولم تُمنح بعد، ويعيد الجديد منها فقط.
-  Future<List<BadgeDef>> evaluate(int childId, {DateTime? now}) async {
+  /// [course]: منهج سنة فئة الطفل، لشارات الحصص والوحدات.
+  Future<List<BadgeDef>> evaluate(int childId,
+      {DateTime? now, List<CourseSession> course = const []}) async {
     final db = await AppDatabase.instance.database;
     final lessons = Sqflite.firstIntValue(await db.rawQuery(
             "SELECT COUNT(*) FROM progress WHERE child_id = ? AND status = 'done'",
@@ -24,7 +27,24 @@ class BadgeRepository {
     final stars = Sqflite.firstIntValue(
             await db.rawQuery('SELECT stars FROM children WHERE id = ?', [childId])) ??
         0;
-    final stats = BadgeStats(lessonsDone: lessons, stars: stars);
+    var sessions = 0, units = 0;
+    if (course.isNotEmpty) {
+      final rows = await db.query('progress',
+          columns: ['lesson_id'],
+          where: "child_id = ? AND status = 'done'",
+          whereArgs: [childId]);
+      final done = {for (final r in rows) r['lesson_id']! as String};
+      final c = courseStats(course, done);
+      sessions = c.sessions;
+      units = c.units;
+    }
+    final stats = BadgeStats(
+      lessonsDone: lessons,
+      stars: stars,
+      sessionsDone: sessions,
+      unitsDone: units,
+      courseTotal: course.length,
+    );
     final have = (await earned(childId)).toSet();
     final fresh = <BadgeDef>[];
     for (final b in badgeDefs) {

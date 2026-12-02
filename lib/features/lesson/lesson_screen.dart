@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/theme/app_theme.dart';
 import '../../data/lesson_audio.dart';
 import '../../data/providers.dart';
+import '../../domain/course_session.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/badges.dart';
 import '../../domain/lesson.dart';
@@ -114,7 +115,13 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
           lessonId: widget.lesson.id,
           stars: _step.stars,
         );
-    final fresh = await ref.read(badgeRepositoryProvider).evaluate(childId);
+    final child = await ref.read(selectedChildProvider.future);
+    final course = child == null
+        ? const <CourseSession>[]
+        : await ref.read(sessionRepositoryProvider).forBand(child.band());
+    final fresh = await ref
+        .read(badgeRepositoryProvider)
+        .evaluate(childId, course: course);
     ref.read(syncServiceProvider)?.pushChildInBackground(childId);
     ref.invalidate(selectedChildProvider);
     ref.invalidate(dueReviewProvider);
