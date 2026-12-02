@@ -9,9 +9,18 @@ import '../../domain/age_band.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/badges.dart';
 import '../../domain/course_session.dart';
+import '../../domain/lesson.dart';
 import '../home/sections.dart';
 
-const _weekdays = ['الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد'];
+const _weekdays = [
+  'الإثنين',
+  'الثلاثاء',
+  'الأربعاء',
+  'الخميس',
+  'الجمعة',
+  'السبت',
+  'الأحد'
+];
 
 class ChildReport {
   const ChildReport({
@@ -21,6 +30,7 @@ class ChildReport {
     required this.recent,
     required this.badges,
     this.course,
+    this.askAbout,
   });
 
   final Child child;
@@ -38,6 +48,10 @@ class ChildReport {
   /// تقدّمه في منهج السنة (null = لا منهج لفئته).
   final ({int completed, int total, CourseSession? current})? course;
 
+  /// سؤال من آخر درس أتمّه ليسأله ولي الأمر لطفله، مع إجابته:
+  /// يحوّل التعلّم إلى حديث في البيت، ويشعر الطفل أن أحدًا يهتم.
+  final ({String question, String answer, String lesson})? askAbout;
+
   int get weekMinutes => days.fold(0, (s, d) => s + d.$2);
 }
 
@@ -50,9 +64,11 @@ final childReportProvider =
   final lessons = ref.watch(lessonRepositoryProvider);
   final bySection = <String, int>{};
   final recent = <(String, DateTime?)>[];
+  ({String question, String answer, String lesson})? askAbout;
   for (final (lessonId, at) in done) {
     try {
       final l = await lessons.byId(lessonId);
+      askAbout ??= askAboutFrom(l);
       final name = findSection(l.section ?? '')?.title ?? 'أخرى';
       bySection[name] = (bySection[name] ?? 0) + 1;
       if (recent.length < 5) recent.add((l.title, at));
@@ -62,13 +78,15 @@ final childReportProvider =
     for (final b in await ref.watch(badgeRepositoryProvider).earned(id))
       if (badgeById(b) != null) badgeById(b)!
   ];
-  final sessions = await ref.watch(sessionRepositoryProvider).forBand(child.band());
+  final sessions =
+      await ref.watch(sessionRepositoryProvider).forBand(child.band());
   final course = sessions.isEmpty
       ? null
       : courseProgress(sessions, {for (final (id, _) in done) id});
   return ChildReport(
     child: child,
     course: course,
+    askAbout: askAbout,
     days: [for (final (d, s) in usage) (d, s ~/ 60)],
     bySection: bySection,
     recent: recent,
@@ -102,9 +120,11 @@ class ChildReportScreen extends ConsumerWidget {
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
-        Text('${r.child.avatarEmoji} ${r.child.nickname}', style: t.headlineSmall),
+        Text('${r.child.avatarEmoji} ${r.child.nickname}',
+            style: t.headlineSmall),
         const SizedBox(height: 16),
-        Text('وقت الاستخدام: ${toArabicDigits(r.weekMinutes)} دقيقة هذا الأسبوع',
+        Text(
+            'وقت الاستخدام: ${toArabicDigits(r.weekMinutes)} دقيقة هذا الأسبوع',
             style: t.titleMedium),
         const SizedBox(height: 12),
         SizedBox(
@@ -129,8 +149,8 @@ class ChildReportScreen extends ConsumerWidget {
                       ),
                       const SizedBox(height: 4),
                       FittedBox(
-                        child: Text(_weekdays[d.weekday - 1],
-                            style: t.labelSmall),
+                        child:
+                            Text(_weekdays[d.weekday - 1], style: t.labelSmall),
                       ),
                     ],
                   ),
@@ -167,6 +187,29 @@ class ChildReportScreen extends ConsumerWidget {
             ),
           ],
         ],
+        if (r.askAbout != null) ...[
+          const Divider(height: 32),
+          Text('اسأل ${r.child.nickname} اليوم', style: t.titleMedium),
+          const SizedBox(height: 8),
+          Container(
+            key: const Key('ask_about'),
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: AppColors.cream,
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('من درس «${r.askAbout!.lesson}»', style: t.bodySmall),
+                const SizedBox(height: 6),
+                Text(r.askAbout!.question, style: t.titleSmall),
+                const SizedBox(height: 6),
+                Text('الإجابة: ${r.askAbout!.answer}', style: t.bodyMedium),
+              ],
+            ),
+          ),
+        ],
         const Divider(height: 32),
         Text('ما تعلّمه حتى الآن', style: t.titleMedium),
         const SizedBox(height: 8),
@@ -200,7 +243,8 @@ class ChildReportScreen extends ConsumerWidget {
           Text('الشارات', style: t.titleMedium),
           const SizedBox(height: 8),
           Wrap(spacing: 12, children: [
-            for (final b in r.badges) Chip(label: Text('${b.emoji} ${b.title}')),
+            for (final b in r.badges)
+              Chip(label: Text('${b.emoji} ${b.title}')),
           ]),
         ],
         if (hasCheck) ...[
@@ -218,4 +262,20 @@ class ChildReportScreen extends ConsumerWidget {
       ],
     );
   }
+}
+
+/// أول سؤال اختيار في الدرس بصيغة يسألها ولي الأمر (null = لا يوجد).
+({String question, String answer, String lesson})? askAboutFrom(Lesson l) {
+  for (final st in l.steps) {
+    if (st.type != StepType.choose || st.question == null) continue;
+    final answer = st.optionLabels.isNotEmpty
+        ? st.optionLabels[st.answer]
+        : st.options[st.answer];
+    var q = st.question!.replaceAll('___', '…').trim();
+    // الرمز يُضاف حين يكون حرفًا أو كلمة (مثل «ب»)، لا حين يكون صورة زخرفية.
+    final p = st.prompt?.trim() ?? '';
+    if (RegExp(r'[\u0600-\u06FF]').hasMatch(p)) q = '$p — $q';
+    return (question: q, answer: answer, lesson: l.title);
+  }
+  return null;
 }

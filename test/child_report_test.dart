@@ -64,6 +64,10 @@ void main() {
     expect(r.recent.first.$1, 'الصدق'); // الأحدث أولًا
     expect(r.weekMinutes, 5);
     expect(r.badges.map((b) => b.id), contains('first_lesson'));
+    // سؤال لولي الأمر من آخر درس أتمّه
+    expect(r.askAbout!.lesson, 'الصدق');
+    expect(r.askAbout!.question, 'كسرتَ كوبًا بالخطأ. ماذا تفعل؟');
+    expect(r.askAbout!.answer, 'أقول الحقيقة');
   });
 
   testWidgets('report screen shows the week, sections and the retake button',
