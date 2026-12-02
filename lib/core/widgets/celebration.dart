@@ -225,11 +225,12 @@ class AnimatedBar extends StatelessWidget {
       );
 }
 
-/// أوضاع الفانوس: يلوّح (الافتراضي)، يحتفل، ينام.
+/// أوضاع الفانوس: يلوّح (الافتراضي)، يحتفل، ينام، يفكّر.
 enum MascotPose {
   wave('assets/brand/mascot.png'),
   cheer('assets/brand/mascot_cheer.png'),
-  sleep('assets/brand/mascot_sleep.png');
+  sleep('assets/brand/mascot_sleep.png'),
+  think('assets/brand/mascot_think.png');
 
   const MascotPose(this.asset);
   final String asset;

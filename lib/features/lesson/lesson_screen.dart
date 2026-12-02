@@ -356,12 +356,21 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
               ],
             ),
             const SizedBox(height: 16),
+            // بعد الخطأ: الفانوس يفكّر مع الطفل، تشجيع لا لوم.
             SizedBox(
-              height: 32,
+              height: 72,
               child: _wrong.isNotEmpty && !_solved
-                  ? (_textFree
-                      ? const Text('🔁', style: TextStyle(fontSize: 32))
-                      : Text('حاول مرة أخرى', style: t.titleMedium))
+                  ? Row(
+                      key: const Key('try_again'),
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Mascot(size: 68, pose: MascotPose.think),
+                        const SizedBox(width: 8),
+                        _textFree
+                            ? const Text('🔁', style: TextStyle(fontSize: 32))
+                            : Text('حاول مرة أخرى', style: t.titleMedium),
+                      ],
+                    )
                   : null,
             ),
             const SizedBox(height: 16),

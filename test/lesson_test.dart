@@ -390,6 +390,7 @@ void chooseTests() {
     await tester.tap(find.byKey(const Key('option_0')));
     await tester.pump();
     expect(find.text('حاول مرة أخرى'), findsOneWidget);
+    expect(find.byKey(const Key('mascot')), findsOneWidget); // الفانوس يفكّر
     expect(find.byKey(const Key('next_button')), findsNothing);
 
     await tester.tap(find.byKey(const Key('option_1')));
