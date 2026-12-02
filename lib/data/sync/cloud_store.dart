@@ -9,7 +9,10 @@ abstract class CloudStore {
   Future<Map<String, dynamic>?> loadSettings(String uid);
   Future<void> saveSettings(String uid, Map<String, dynamic> data);
 
-  /// يحذف كل بيانات الأسرة من السحابة (عند حذف الحساب).
+  /// بلاغ من ولي الأمر عن خطأ في درس، يقرؤه المراجع من لوحة Firebase.
+  Future<void> addReport(String uid, Map<String, dynamic> data);
+
+  /// يحذف كل بيانات الأسرة من السحابة (عند حذف الحساب)، والبلاغات معها.
   Future<void> deleteAll(String uid);
 }
 
@@ -48,10 +51,18 @@ class FirestoreCloudStore implements CloudStore {
       _parent(uid).set(data, SetOptions(merge: true));
 
   @override
+  Future<void> addReport(String uid, Map<String, dynamic> data) =>
+      _parent(uid).collection('reports').add({
+        ...data,
+        'createdAt': FieldValue.serverTimestamp(),
+      });
+
+  @override
   Future<void> deleteAll(String uid) async {
     final kids = await _parent(uid).collection('children').get();
+    final reports = await _parent(uid).collection('reports').get();
     final batch = _db.batch();
-    for (final d in kids.docs) {
+    for (final d in [...kids.docs, ...reports.docs]) {
       batch.delete(d.reference);
     }
     batch.delete(_parent(uid));
@@ -63,6 +74,11 @@ class FirestoreCloudStore implements CloudStore {
 class MemoryCloudStore implements CloudStore {
   final children = <String, Map<String, Map<String, dynamic>>>{};
   final settings = <String, Map<String, dynamic>>{};
+  final reports = <String, List<Map<String, dynamic>>>{};
+
+  @override
+  Future<void> addReport(String uid, Map<String, dynamic> data) async =>
+      (reports[uid] ??= []).add(Map.of(data));
 
   @override
   Future<List<Map<String, dynamic>>> loadChildren(String uid) async =>
@@ -87,5 +103,6 @@ class MemoryCloudStore implements CloudStore {
   Future<void> deleteAll(String uid) async {
     children.remove(uid);
     settings.remove(uid);
+    reports.remove(uid);
   }
 }

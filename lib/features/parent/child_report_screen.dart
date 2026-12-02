@@ -12,6 +12,7 @@ import '../../domain/course_session.dart';
 import '../../domain/lesson.dart';
 import '../home/sections.dart';
 import 'certificate.dart';
+import 'report_problem.dart';
 
 const _weekdays = [
   'الإثنين',
@@ -33,6 +34,7 @@ class ChildReport {
     this.course,
     this.askAbout,
     this.unitsDone = const [],
+    this.recentIds = const [],
   });
 
   final Child child;
@@ -57,6 +59,9 @@ class ChildReport {
   /// وحدات المنهج المكتملة: لكل منها شهادة يشاركها ولي الأمر.
   final List<String> unitsDone;
 
+  /// معرّفات «آخر الدروس» بنفس ترتيبها، لزر «أبلغ عن خطأ».
+  final List<String> recentIds;
+
   int get weekMinutes => days.fold(0, (s, d) => s + d.$2);
 }
 
@@ -69,6 +74,7 @@ final childReportProvider =
   final lessons = ref.watch(lessonRepositoryProvider);
   final bySection = <String, int>{};
   final recent = <(String, DateTime?)>[];
+  final recentIds = <String>[];
   ({String question, String answer, String lesson})? askAbout;
   for (final (lessonId, at) in done) {
     try {
@@ -76,7 +82,10 @@ final childReportProvider =
       askAbout ??= askAboutFrom(l);
       final name = findSection(l.section ?? '')?.title ?? 'أخرى';
       bySection[name] = (bySection[name] ?? 0) + 1;
-      if (recent.length < 5) recent.add((l.title, at));
+      if (recent.length < 5) {
+        recent.add((l.title, at));
+        recentIds.add(lessonId);
+      }
     } catch (_) {/* درس لم يعد موجودًا */}
   }
   final badges = [
@@ -92,6 +101,7 @@ final childReportProvider =
     child: child,
     course: course,
     askAbout: askAbout,
+    recentIds: recentIds,
     unitsDone: _unitsDone(sessions, {for (final (id, _) in done) id}),
     days: [for (final (d, s) in usage) (d, s ~/ 60)],
     bySection: bySection,
@@ -232,16 +242,28 @@ class ChildReportScreen extends ConsumerWidget {
         if (r.recent.isNotEmpty) ...[
           const Divider(height: 32),
           Text('آخر الدروس', style: t.titleMedium),
-          for (final (title, at) in r.recent)
+          for (final (i, (title, at)) in r.recent.indexed)
             ListTile(
+
               dense: true,
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.star_rounded, color: AppColors.gold),
               title: Text(title),
-              trailing: at == null
-                  ? null
-                  : Text(
-                      '${toArabicDigits(at.day)}/${toArabicDigits(at.month)}'),
+              trailing: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (at != null)
+                    Text('${toArabicDigits(at.day)}/${toArabicDigits(at.month)}'),
+                  if (i < r.recentIds.length)
+                    IconButton(
+                      key: Key('report_problem_$i'),
+                      tooltip: 'أبلغ عن خطأ في هذا الدرس',
+                      icon: const Icon(Icons.outlined_flag),
+                      onPressed: () => showReportProblem(context,
+                          lessonId: r.recentIds[i], lessonTitle: title),
+                    ),
+                ],
+              ),
             ),
         ],
         if (r.unitsDone.isNotEmpty) ...[

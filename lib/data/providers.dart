@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'models/child.dart';
 import 'models/parent_account.dart';
 import 'repositories/account_repository.dart';
+import 'repositories/report_repository.dart';
 import 'notifications/reminder_scheduler.dart';
 import 'notifications/reminder_service.dart';
 import '../domain/reminders.dart';
@@ -230,3 +231,16 @@ final familyChallengeProvider =
   return FamilyChallenge(
       done: done, goal: kids.length * sessionsPerChildPerWeek, kids: kids.length);
 });
+
+final reportRepositoryProvider = Provider((_) => ReportRepository());
+
+/// يرسل بلاغات الأخطاء المعلّقة إن توفر الحساب (عند الفتح وبعد كل بلاغ).
+Future<void> flushReports(Ref ref) async {
+  final sync = ref.read(syncServiceProvider);
+  if (sync == null) return;
+  try {
+    await ref.read(reportRepositoryProvider).flush(sync.store, sync.uid);
+  } catch (_) {/* يُعاد عند الفتح التالي */}
+}
+
+final reportsBootProvider = FutureProvider<void>((ref) => flushReports(ref));
