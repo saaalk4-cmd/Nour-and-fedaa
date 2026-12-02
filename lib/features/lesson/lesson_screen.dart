@@ -9,6 +9,7 @@ import '../../domain/course_session.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/badges.dart';
 import '../../domain/lesson.dart';
+import '../../domain/praise.dart';
 import 'quran_hadith_steps.dart';
 
 /// شاشة الدرس: استماع ← ترديد ← مكافأة. بلا قراءة، أزرار كبيرة.
@@ -209,7 +210,9 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
             ],
           ),
           caption: [
-            _earned > 0 ? 'أحسنت! +${toArabicDigits(_earned)}' : 'أحسنت!',
+            _earned > 0
+                ? '${praiseFor(widget.lesson.id)} +${toArabicDigits(_earned)}'
+                : praiseFor(widget.lesson.id),
             for (final b in _newBadges) '${b.emoji} ${b.title}',
           ].join('\n'),
           next: FilledButton(

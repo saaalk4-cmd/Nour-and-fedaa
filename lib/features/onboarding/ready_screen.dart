@@ -21,9 +21,20 @@ class ReadyScreen extends StatelessWidget {
           SizedBox(
             width: double.infinity,
             child: GoldButton(
-              label: 'ادخل إلى براق',
-              onPressed: () => context.go('/home'),
+              key: const Key('start_first_session'),
+              label: 'ابدأ الحصة الأولى',
+              // أول نجاح في أول دقيقتين: الحصة ١ مباشرة، والرئيسية خلفها.
+              onPressed: () {
+                context.go('/home');
+                context.push('/session/1');
+              },
             ),
+          ),
+          const SizedBox(height: 8),
+          TextButton(
+            key: const Key('enter_home'),
+            onPressed: () => context.go('/home'),
+            child: const Text('ادخل إلى الرئيسية', style: TextStyle(fontSize: 18)),
           ),
         ],
       ),

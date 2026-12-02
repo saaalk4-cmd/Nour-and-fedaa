@@ -148,7 +148,14 @@ final todaySessionProvider = FutureProvider.autoDispose<
 
 /// حصة بعينها برقمها.
 final sessionByNumberProvider = FutureProvider.autoDispose
-    .family<({CourseSession session, Set<String> done, int total, bool textFree})?,
+    .family<
+        ({
+          CourseSession session,
+          Set<String> done,
+          int total,
+          bool textFree,
+          bool unitDone,
+        })?,
         int>((ref, n) async {
   final child = await ref.watch(selectedChildProvider.future);
   if (child == null) return null;
@@ -162,6 +169,11 @@ final sessionByNumberProvider = FutureProvider.autoDispose
     done: done,
     total: all.length,
     textFree: child.band() == AgeBand.buraem,
+    // الوحدة كلها مكتملة وهذه آخر حصصها: لحظة احتفال أكبر.
+    unitDone: all
+            .where((x) => x.unit == all[n - 1].unit)
+            .every((x) => x.isDone(done)) &&
+        (n == all.length || all[n].unit != all[n - 1].unit),
   );
 });
 

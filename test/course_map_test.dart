@@ -6,6 +6,8 @@ import 'package:buraq/features/session/session_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:buraq/features/onboarding/ready_screen.dart';
 
 List<CourseSession> _course() => [
       for (var n = 1; n <= 20; n++)
@@ -18,6 +20,24 @@ List<CourseSession> _course() => [
 
 void main() {
   sessionDoneTests();
+
+  testWidgets('ready screen opens session 1 with home behind it', (t) async {
+    final router = GoRouter(initialLocation: '/ready', routes: [
+      GoRoute(path: '/ready', builder: (_, __) => const ReadyScreen()),
+      GoRoute(path: '/home', builder: (_, __) => const Text('home')),
+      GoRoute(
+          path: '/session/:n',
+          builder: (_, s) => Text('session ${s.pathParameters['n']}')),
+    ]);
+    await t.pumpWidget(MaterialApp.router(routerConfig: router));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('start_first_session')));
+    await t.pumpAndSettle();
+    expect(find.text('session 1'), findsOneWidget);
+    router.pop();
+    await t.pumpAndSettle();
+    expect(find.text('home'), findsOneWidget);
+  });
   test('course progress counts finished sessions and finds the current one', () {
     final all = _course();
     final done = {'l1a', 'l1b', 'l2a', 'l2b', 'l3a'};
@@ -70,7 +90,10 @@ void main() {
 }
 
 Future<void> _showSession(WidgetTester t,
-    {required Set<String> done, required int total, bool textFree = false}) async {
+    {required Set<String> done,
+    required int total,
+    bool textFree = false,
+    bool unitDone = false}) async {
   t.view.physicalSize = const Size(1080, 2400);
   t.view.devicePixelRatio = 2.5;
   addTearDown(t.view.reset);
@@ -78,7 +101,12 @@ Future<void> _showSession(WidgetTester t,
   await t.pumpWidget(ProviderScope(
     overrides: [
       sessionByNumberProvider(5).overrideWith((_) async =>
-          (session: s, done: done, total: total, textFree: textFree)),
+          (
+          session: s,
+          done: done,
+          total: total,
+          textFree: textFree,
+          unitDone: unitDone)),
     ],
     child: MaterialApp(
       theme: AppTheme.light(),
@@ -98,8 +126,16 @@ void sessionDoneTests() {
   testWidgets('finished session celebrates and offers the next one', (t) async {
     await _showSession(t, done: {'a', 'b'}, total: 70);
     expect(find.byKey(const Key('session_done')), findsOneWidget);
-    expect(find.text('أحسنت! أتممت الحصة ٥'), findsOneWidget);
+    expect(find.textContaining('أتممت الحصة ٥'), findsOneWidget);
+    expect(find.byKey(const Key('unit_done')), findsNothing);
     expect(find.byKey(const Key('next_session_button')), findsOneWidget);
+  });
+
+  testWidgets('last session of a finished unit gets the unit celebration',
+      (t) async {
+    await _showSession(t, done: {'a', 'b'}, total: 70, unitDone: true);
+    expect(find.byKey(const Key('unit_done')), findsOneWidget);
+    expect(find.text('أتممت وحدة «u» كاملة!'), findsOneWidget);
   });
 
   testWidgets('last session has no next button', (t) async {
@@ -111,7 +147,7 @@ void sessionDoneTests() {
   testWidgets('toddlers get the celebration without text', (t) async {
     await _showSession(t, done: {'a', 'b'}, total: 70, textFree: true);
     expect(find.text('🎉'), findsOneWidget);
-    expect(find.textContaining('أحسنت'), findsNothing);
+    expect(find.textContaining('أتممت'), findsNothing);
     expect(find.text('▶️'), findsWidgets);
   });
 }

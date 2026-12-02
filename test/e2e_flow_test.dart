@@ -107,7 +107,7 @@ void main() {
     await tapText(t, 'التالي');
     await tapText(t, 'تأكيد');
     await tapText(t, 'تخطَّ الآن');
-    await tapText(t, 'ادخل إلى براق');
+    await tapText(t, 'ادخل إلى الرئيسية');
     await waitFor(t, find.text('ابدأ أول درس'));
     expect(find.text('ابدأ أول درس'), findsOneWidget);
 

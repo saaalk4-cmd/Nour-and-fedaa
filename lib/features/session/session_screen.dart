@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/theme/app_theme.dart';
 import '../../data/providers.dart';
 import '../../domain/arabic_digits.dart';
+import '../../domain/praise.dart';
 
 /// شاشة الحصة: دروسها بلاطات كبيرة بالترتيب، وعلامة ✓ لما اكتمل.
 /// بلا قراءة للبراعم: الرقم والوحدة يظهران صغيرين لولي الأمر فقط.
@@ -57,6 +58,7 @@ class SessionScreen extends ConsumerWidget {
                     number: s.n,
                     hasNext: s.n < d.total,
                     textFree: d.textFree,
+                    unitTitle: d.unitDone ? s.unitTitle : null,
                   ),
               ],
             ),
@@ -133,11 +135,15 @@ class _SessionDone extends StatelessWidget {
     required this.number,
     required this.hasNext,
     required this.textFree,
+    this.unitTitle,
   });
 
   final int number;
   final bool hasNext;
   final bool textFree;
+
+  /// اسم الوحدة إن كانت هذه آخر حصة فيها واكتملت كلها.
+  final String? unitTitle;
 
   @override
   Widget build(BuildContext context) {
@@ -151,11 +157,24 @@ class _SessionDone extends StatelessWidget {
       ),
       child: Column(
         children: [
-          const Text('🎉', style: TextStyle(fontSize: 64)),
+          Text(unitTitle != null ? '🏅' : '🎉',
+              key: unitTitle != null ? const Key('unit_done') : null,
+              style: const TextStyle(fontSize: 64)),
+          if (!textFree && unitTitle != null) ...[
+            const SizedBox(height: 8),
+            Text(
+              'أتممت وحدة «$unitTitle» كاملة!',
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                  color: AppColors.gold,
+                  fontSize: 24,
+                  fontWeight: FontWeight.w800),
+            ),
+          ],
           if (!textFree) ...[
             const SizedBox(height: 8),
             Text(
-              'أحسنت! أتممت الحصة ${toArabicDigits(number)}',
+              '${praiseFor('session_$number')} أتممت الحصة ${toArabicDigits(number)}',
               textAlign: TextAlign.center,
               style: const TextStyle(
                   color: AppColors.cream,
