@@ -31,6 +31,10 @@ jobs:
             sed -i 's/android:label="[^"]*"/android:label="براق"/' android/app/src/main/AndroidManifest.xml
           fi
 
+      # الإشعارات المجدولة تحتاج desugaring ومستقبِلات في الـmanifest
+      - name: Configure Android for scheduled notifications
+        run: python3 tool/ci/configure_android.py android
+
       - run: flutter pub get
       - name: Generate launcher icons
         run: dart run flutter_launcher_icons

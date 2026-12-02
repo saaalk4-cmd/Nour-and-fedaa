@@ -124,6 +124,8 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
         .read(badgeRepositoryProvider)
         .evaluate(childId, course: course);
     ref.read(syncServiceProvider)?.pushChildInBackground(childId);
+    // درس اليوم تمّ: لا داعي لتذكير اليوم، ونص الغد يذكر الحصة الجديدة.
+    ref.read(reminderServiceProvider).refresh();
     ref.invalidate(selectedChildProvider);
     ref.invalidate(dueReviewProvider);
     if (mounted) {

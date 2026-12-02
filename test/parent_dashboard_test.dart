@@ -6,6 +6,8 @@ import 'package:buraq/data/providers.dart';
 import 'package:buraq/data/repositories/child_repository.dart';
 import 'package:buraq/data/repositories/settings_repository.dart';
 import 'package:buraq/data/repositories/usage_repository.dart';
+import 'package:buraq/data/notifications/reminder_scheduler.dart';
+import 'package:buraq/features/parent/parent_dashboard_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -88,5 +90,38 @@ void main() {
       await tester.pumpWidget(const SizedBox());
       container.dispose();
     });
+  });
+
+  testWidgets('parent turns on the daily reminder and picks an hour',
+      (t) async {
+    t.view.physicalSize = const Size(1080, 4000);
+    t.view.devicePixelRatio = 2.5;
+    addTearDown(t.view.reset);
+    final sched = NoopReminderScheduler();
+    await t.pumpWidget(ProviderScope(
+      overrides: [
+        reminderSchedulerProvider.overrideWithValue(sched),
+        childrenProvider.overrideWith((_) async => const []),
+      ],
+      child: const MaterialApp(home: ParentDashboardScreen()),
+    ));
+    Future<void> settle() async {
+      for (var i = 0; i < 10; i++) {
+        await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+        await t.pump(const Duration(milliseconds: 50));
+      }
+    }
+
+    await settle();
+    expect(find.byKey(const Key('reminder_hour_18')), findsNothing);
+    await t.tap(find.byKey(const Key('reminder_daily')));
+    await settle();
+    expect(find.byKey(const Key('reminder_hour_18')), findsOneWidget);
+    await t.tap(find.byKey(const Key('reminder_hour_18')));
+    await settle();
+    final saved = await t.runAsync(() => SettingsRepository().reminderSettings());
+    expect(saved!.daily, isTrue);
+    expect(saved.hour, 18);
+    expect(saved.weekly, isFalse);
   });
 }

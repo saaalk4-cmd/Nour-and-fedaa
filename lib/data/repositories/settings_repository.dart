@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:crypto/crypto.dart';
 import 'package:sqflite/sqflite.dart';
 
+import '../../domain/reminders.dart';
 import '../db/app_database.dart';
 
 /// معرّفات أقسام التطبيق الرئيسية.
@@ -97,4 +98,18 @@ class SettingsRepository {
 
   Future<void> setDailyLimitMinutes(int minutes) =>
       _set('daily_limit_min', minutes.toString());
+
+  // ---------- تذكيرات ولي الأمر ----------
+
+  Future<ReminderSettings> reminderSettings() async => ReminderSettings(
+        daily: await _get('reminder_daily') == '1',
+        hour: int.tryParse(await _get('reminder_hour') ?? '') ?? 17,
+        weekly: await _get('reminder_weekly') == '1',
+      );
+
+  Future<void> setReminderSettings(ReminderSettings s) async {
+    await _set('reminder_daily', s.daily ? '1' : '0');
+    await _set('reminder_hour', s.hour.toString());
+    await _set('reminder_weekly', s.weekly ? '1' : '0');
+  }
 }

@@ -1,0 +1,66 @@
+"""Configure the Android scaffold that CI generates with `flutter create`.
+
+flutter_local_notifications needs:
+  * core library desugaring in android/app/build.gradle.kts
+  * RECEIVE_BOOT_COMPLETED + the two scheduled-notification receivers in the
+    manifest, so reminders survive a reboot and actually fire.
+
+Idempotent, and fails loudly if the generated files change shape.
+
+    python3 tool/ci/configure_android.py android
+"""
+import os
+import sys
+
+RECEIVERS = '''        <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver" />
+        <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="com.htc.intent.action.QUICKBOOT_POWERON"/>
+            </intent-filter>
+        </receiver>
+'''
+BOOT = '    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>\n'
+
+
+def patch_gradle(src: str) -> str:
+    if 'isCoreLibraryDesugaringEnabled' in src:
+        return src
+    anchor = '    compileOptions {\n'
+    if src.count(anchor) != 1:
+        raise SystemExit('compileOptions block not found in build.gradle.kts')
+    src = src.replace(anchor, anchor + '        isCoreLibraryDesugaringEnabled = true\n', 1)
+    src += '\ndependencies {\n    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")\n}\n'
+    return src
+
+
+def patch_manifest(src: str) -> str:
+    if 'ScheduledNotificationReceiver' not in src:
+        if src.count('</application>') != 1:
+            raise SystemExit('</application> not found in AndroidManifest.xml')
+        src = src.replace('</application>', RECEIVERS + '    </application>', 1)
+    if 'RECEIVE_BOOT_COMPLETED' not in src:
+        i = src.index('>', src.index('<manifest')) + 1
+        src = src[:i] + '\n' + BOOT + src[i:]
+    return src
+
+
+def edit(path, fn):
+    with open(path, encoding='utf-8') as f:
+        src = f.read()
+    out = fn(src)
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write(out)
+
+
+def main() -> None:
+    root = sys.argv[1]
+    edit(os.path.join(root, 'app', 'build.gradle.kts'), patch_gradle)
+    edit(os.path.join(root, 'app', 'src', 'main', 'AndroidManifest.xml'), patch_manifest)
+    print('android scaffold configured for scheduled notifications')
+
+
+if __name__ == '__main__':
+    main()

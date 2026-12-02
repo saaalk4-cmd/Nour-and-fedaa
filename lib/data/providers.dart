@@ -3,6 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'models/child.dart';
 import 'models/parent_account.dart';
 import 'repositories/account_repository.dart';
+import 'notifications/reminder_scheduler.dart';
+import 'notifications/reminder_service.dart';
+import '../domain/reminders.dart';
 import '../domain/age_band.dart';
 import '../domain/lesson.dart';
 import 'repositories/badge_repository.dart';
@@ -189,3 +192,21 @@ final courseMapProvider = FutureProvider.autoDispose<
   };
   return (all: all, done: done);
 });
+
+final reminderSchedulerProvider =
+    Provider<ReminderScheduler>((_) => defaultReminderScheduler());
+
+final reminderServiceProvider = Provider((ref) => ReminderService(
+      scheduler: ref.watch(reminderSchedulerProvider),
+      settings: ref.watch(settingsRepositoryProvider),
+      children: ref.watch(childRepositoryProvider),
+      progress: ref.watch(progressRepositoryProvider),
+      sessions: ref.watch(sessionRepositoryProvider),
+    ));
+
+final reminderSettingsProvider = FutureProvider<ReminderSettings>(
+    (ref) => ref.watch(settingsRepositoryProvider).reminderSettings());
+
+/// إعادة جدولة التذكيرات مرة عند فتح التطبيق (تُقرأ في الرئيسية).
+final reminderBootProvider = FutureProvider<void>(
+    (ref) async => ref.read(reminderServiceProvider).refresh());

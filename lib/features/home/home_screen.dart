@@ -18,6 +18,7 @@ class HomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final child = ref.watch(selectedChildProvider);
+    ref.watch(reminderBootProvider);
     final states =
         ref.watch(sectionStatesProvider).valueOrNull ?? const <String, bool>{};
 

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../data/models/child.dart';
 import '../../data/providers.dart';
+import '../../domain/reminders.dart';
 import '../../data/repositories/settings_repository.dart';
 import '../../domain/age_band.dart';
 import '../../domain/arabic_digits.dart';
@@ -130,6 +131,8 @@ class _ParentDashboardScreenState extends ConsumerState<ParentDashboardScreen> {
                 ),
             ],
           ),
+          const SizedBox(height: 24),
+          const _RemindersSection(),
           const SizedBox(height: 24),
           Text('الأقسام الظاهرة للأطفال', style: titleStyle),
           const SizedBox(height: 8),
@@ -285,6 +288,75 @@ class _ChildCard extends ConsumerWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// تذكيرات ولي الأمر: مطفأة حتى يفعّلها هو، وتذهب إليه لا إلى الطفل.
+class _RemindersSection extends ConsumerWidget {
+  const _RemindersSection();
+
+  static String hourLabel(int h) => h < 12
+      ? '${toArabicDigits(h)} صباحًا'
+      : '${toArabicDigits(h == 12 ? 12 : h - 12)} مساءً';
+
+  Future<void> _save(
+      BuildContext context, WidgetRef ref, ReminderSettings next) async {
+    final turningOn = (next.daily || next.weekly);
+    if (turningOn) {
+      final ok = await ref.read(reminderSchedulerProvider).requestPermission();
+      if (!ok) {
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+              content: Text('اسمح لبراق بالإشعارات من إعدادات الهاتف لتصلك التذكيرات')));
+        }
+        return;
+      }
+    }
+    await ref.read(settingsRepositoryProvider).setReminderSettings(next);
+    ref.invalidate(reminderSettingsProvider);
+    await ref.read(reminderServiceProvider).refresh();
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final s = ref.watch(reminderSettingsProvider).valueOrNull ??
+        const ReminderSettings();
+    final titleStyle = Theme.of(context).textTheme.titleLarge;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('التذكير', style: titleStyle),
+        const SizedBox(height: 4),
+        const Text('يصلك أنت لا طفلك، ولا يصل في يوم أتمّ فيه طفلك درسه'),
+        SwitchListTile(
+          key: const Key('reminder_daily'),
+          contentPadding: EdgeInsets.zero,
+          title: const Text('تذكير يومي بحصة اليوم'),
+          value: s.daily,
+          onChanged: (v) => _save(context, ref, s.copyWith(daily: v)),
+        ),
+        if (s.daily)
+          Wrap(
+            spacing: 8,
+            children: [
+              for (final h in ReminderSettings.hourChoices)
+                ChoiceChip(
+                  key: Key('reminder_hour_$h'),
+                  label: Text(hourLabel(h)),
+                  selected: s.hour == h,
+                  onSelected: (_) => _save(context, ref, s.copyWith(hour: h)),
+                ),
+            ],
+          ),
+        SwitchListTile(
+          key: const Key('reminder_weekly'),
+          contentPadding: EdgeInsets.zero,
+          title: const Text('ملخص الأسبوع يوم الجمعة'),
+          value: s.weekly,
+          onChanged: (v) => _save(context, ref, s.copyWith(weekly: v)),
+        ),
+      ],
     );
   }
 }
