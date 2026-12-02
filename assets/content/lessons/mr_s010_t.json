@@ -6,7 +6,7 @@
   "band": "murahiqun",
   "source_type": "sahih_sunnah",
   "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: mr_ar_01، mr_ar_02، m_salah_best، mr_iman_niyyah، mr_akhlaq_mother.",
-  "content_verified": false,
+  "content_verified": true,
   "steps": [
     {
       "type": "choose",

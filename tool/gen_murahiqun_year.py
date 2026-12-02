@@ -15,7 +15,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LESSONS = os.path.join(ROOT, 'assets/content/lessons')
 BAND = 'murahiqun'
 COURSE = 'course'  # لا يظهر في أقسام التدريب الحر
-VERIFIED = False  # يصير True بعد موافقة المراجع الشرعي على ورقة المراجعة ٤
+VERIFIED = True  # وافق المراجع الشرعي (ورقة المراجعة ٤، ٣ ديسمبر ٢٠٢٦)
 
 def ch(q, opts, ans, prompt=None):
     assert len(set(opts)) == len(opts), opts

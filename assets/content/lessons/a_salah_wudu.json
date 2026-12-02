@@ -5,8 +5,8 @@
   "section": "prayer",
   "band": "atfal",
   "source_type": "sahih_sunnah",
-  "source_note": "صحيح البخاري ١٥٩؛ النص من مجموعة hadith-api المفتوحة ومطابق لـ sunnah.com، وأسئلة الفهم مأخوذة من نص الحديث نفسه.",
-  "content_verified": false,
+  "source_note": "صحيح البخاري ١٥٩؛ النص من مجموعة hadith-api المفتوحة ومطابق لـ sunnah.com، وأسئلة الفهم مأخوذة من نص الحديث نفسه. روجع شرعيًا ووُوفق عليه (ورقة المراجعة ٥، ٣ ديسمبر ٢٠٢٦، بتأكيد صاحب المشروع).",
+  "content_verified": true,
   "steps": [
     {
       "type": "hadith",

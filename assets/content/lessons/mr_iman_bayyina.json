@@ -6,7 +6,7 @@
   "band": "murahiqun",
   "source_type": "quran",
   "source_note": "سورة البينة ٣ و٥ و٧، والنص القرآني مطابق لمصحف تنزيل عبر AlQuran Cloud. الأسئلة من ألفاظ الآيات نفسها.",
-  "content_verified": false,
+  "content_verified": true,
   "steps": [
     {
       "type": "surah",

@@ -6,7 +6,7 @@
   "band": "murahiqun",
   "source_type": "sahih_sunnah",
   "source_note": "صحيح البخاري 6114؛ النص من مجموعة hadith-api المفتوحة ومطابق لـ sunnah.com، وأسئلة الفهم مأخوذة من نص الحديث نفسه. وسؤال التطبيق موقف يومي يوافق معنى الحديث الظاهر.",
-  "content_verified": false,
+  "content_verified": true,
   "steps": [
     {
       "type": "hadith",

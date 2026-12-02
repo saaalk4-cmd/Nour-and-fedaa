@@ -6,7 +6,7 @@
   "band": "murahiqun",
   "source_type": "sahih_sunnah",
   "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: m_arabic_l3_five، mr_ar_16، mr_salah_tahara، mr_iman_body، mr_akhlaq_brother.",
-  "content_verified": false,
+  "content_verified": true,
   "steps": [
     {
       "type": "choose",

@@ -6,7 +6,7 @@
   "band": "murahiqun",
   "source_type": "sahih_sunnah",
   "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: mr_ar_05، mr_ar_06، mr_salah_jamaa، mr_iman_sweetness، m_akhlaq_parents.",
-  "content_verified": false,
+  "content_verified": true,
   "steps": [
     {
       "type": "choose",

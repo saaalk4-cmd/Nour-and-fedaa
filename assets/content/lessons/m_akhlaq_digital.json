@@ -5,8 +5,8 @@
   "section": "akhlaq",
   "band": "murahiqun",
   "source_type": "educational",
-  "source_note": "محتوى تربوي عام لمواقف يومية، بلا نسبة لنبي أو آية أو حديث.",
-  "content_verified": false,
+  "source_note": "محتوى تربوي عام لمواقف يومية، بلا نسبة لنبي أو آية أو حديث. روجع شرعيًا ووُوفق عليه (ورقة المراجعة ٥، ٣ ديسمبر ٢٠٢٦، بتأكيد صاحب المشروع).",
+  "content_verified": true,
   "steps": [
     {
       "type": "choose",

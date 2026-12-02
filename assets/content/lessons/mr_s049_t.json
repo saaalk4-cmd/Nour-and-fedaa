@@ -6,7 +6,7 @@
   "band": "murahiqun",
   "source_type": "sahih_sunnah",
   "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: mr_salah_tahara، mr_iman_body، mr_akhlaq_sadaqa، mr_akhlaq_brother، mr_ar_14، mr_ar_15.",
-  "content_verified": false,
+  "content_verified": true,
   "steps": [
     {
       "type": "choose",

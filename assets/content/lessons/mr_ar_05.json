@@ -6,7 +6,7 @@
   "band": "murahiqun",
   "source_type": "educational",
   "source_note": "محتوى تعليمي لغوي (نحو المرحلة الإعدادية). بلا محتوى ديني. يولّده tool/gen_murahiqun_year.py.",
-  "content_verified": false,
+  "content_verified": true,
   "steps": [
     {
       "type": "choose",

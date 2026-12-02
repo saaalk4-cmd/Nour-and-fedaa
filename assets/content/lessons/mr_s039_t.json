@@ -6,7 +6,7 @@
   "band": "murahiqun",
   "source_type": "sahih_sunnah",
   "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: mr_sawm_ramadan، m_aqeedah_jibril، mr_adhkar_two_words، mr_sawm_zur، mr_ar_10، mr_ar_11.",
-  "content_verified": false,
+  "content_verified": true,
   "steps": [
     {
       "type": "choose",

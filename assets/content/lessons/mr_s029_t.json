@@ -6,7 +6,7 @@
   "band": "murahiqun",
   "source_type": "sahih_sunnah",
   "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: mr_salah_rivers، mr_iman_yusr، mr_adhkar_sleep، mr_akhlaq_strong، m_arabic_jar، mr_ar_07.",
-  "content_verified": false,
+  "content_verified": true,
   "steps": [
     {
       "type": "choose",
