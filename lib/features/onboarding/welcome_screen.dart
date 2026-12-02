@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/brand_mark.dart';
+import '../../core/widgets/celebration.dart';
 import 'onboarding_scaffold.dart';
 
 class WelcomeScreen extends StatelessWidget {
@@ -18,8 +19,10 @@ class WelcomeScreen extends StatelessWidget {
           child: Column(
             children: [
               const Spacer(flex: 2),
-              const BrandMark(width: 190),
-              const SizedBox(height: 36),
+              const BrandMark(width: 140),
+              const SizedBox(height: 16),
+              const Mascot(size: 170),
+              const SizedBox(height: 20),
               const Text(
                 'أهلًا بك في براق',
                 style: TextStyle(

@@ -224,3 +224,53 @@ class AnimatedBar extends StatelessWidget {
         ),
       );
 }
+
+/// الفانوس: الشخصية المرافقة في براق. يطفو بهدوء صعودًا وهبوطًا.
+class Mascot extends StatefulWidget {
+  const Mascot({super.key, this.size = 160});
+
+  final double size;
+
+  /// يُطفأ في الاختبارات (test/flutter_test_config.dart) لأن الحركة لا تنتهي.
+  static bool animate = true;
+
+  @override
+  State<Mascot> createState() => _MascotState();
+}
+
+class _MascotState extends State<Mascot> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+      vsync: this, duration: const Duration(milliseconds: 1800));
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    if (Mascot.animate && !reduce && !_c.isAnimating) {
+      _c.repeat(reverse: true);
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final img = Image.asset('assets/brand/mascot.png',
+        key: const Key('mascot'),
+        width: widget.size,
+        height: widget.size,
+        semanticLabel: 'فانوس براق');
+    return AnimatedBuilder(
+      animation: _c,
+      builder: (_, child) => Transform.translate(
+        offset: Offset(0, -6 * Curves.easeInOut.transform(_c.value)),
+        child: child,
+      ),
+      child: img,
+    );
+  }
+}

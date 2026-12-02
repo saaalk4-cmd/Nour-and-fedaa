@@ -212,6 +212,7 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
         return ConfettiBurst(
             child: _page(
           emoji: '🌟',
+          hero: const Mascot(size: 150),
           progress: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -277,6 +278,7 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
 
   Widget _page({
     required String emoji,
+    Widget? hero,
     Widget? button,
     Widget? progress,
     String? caption,
@@ -289,7 +291,7 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(emoji, style: const TextStyle(fontSize: 96)),
+                hero ?? Text(emoji, style: const TextStyle(fontSize: 96)),
                 const SizedBox(height: 24),
                 if (progress != null) ...[progress, const SizedBox(height: 24)],
                 if (caption != null) ...[

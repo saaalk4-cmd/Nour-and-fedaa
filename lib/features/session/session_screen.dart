@@ -160,10 +160,16 @@ class _SessionDone extends StatelessWidget {
       ),
       child: Column(
         children: [
-          PopIn(
-            child: Text(unitTitle != null ? '🏅' : '🎉',
-                key: unitTitle != null ? const Key('unit_done') : null,
-                style: const TextStyle(fontSize: 64)),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Mascot(size: 96),
+              PopIn(
+                child: Text(unitTitle != null ? '🏅' : '🎉',
+                    key: unitTitle != null ? const Key('unit_done') : null,
+                    style: const TextStyle(fontSize: 64)),
+              ),
+            ],
           ),
           if (!textFree && unitTitle != null) ...[
             const SizedBox(height: 8),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/celebration.dart';
 import '../../data/providers.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/badges.dart';
@@ -117,7 +118,10 @@ class AchievementsScreen extends ConsumerWidget {
             const _Card(
               key: Key('achievements_empty'),
               title: 'رحلتك تبدأ الآن',
-              child: Text('أكمل أول درس لتظهر إنجازاتك هنا'),
+              child: Column(children: [
+                Center(child: Mascot(size: 120)),
+                Text('أكمل أول درس لتظهر إنجازاتك هنا'),
+              ]),
             ),
           if (a.surahs.isNotEmpty)
             _Card(

@@ -23,6 +23,7 @@ void main() {
   testWidgets('a new child sees a welcoming empty state', (t) async {
     await _show(t, const Achievements());
     expect(find.byKey(const Key('achievements_empty')), findsOneWidget);
+    expect(find.byKey(const Key('mascot')), findsOneWidget);
     expect(find.text('🔒 أول درس'), findsOneWidget);
   });
 
