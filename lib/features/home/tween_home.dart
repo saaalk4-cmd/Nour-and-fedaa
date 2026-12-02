@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/brand_mark.dart';
+import '../../core/widgets/celebration.dart';
 import '../../data/models/child.dart';
 import '../../domain/arabic_digits.dart';
 import 'home_shared.dart';
@@ -66,6 +67,7 @@ class TweenHome extends StatelessWidget {
                           fontSize: 20,
                           fontWeight: FontWeight.w800)),
                 ),
+                const Mascot(size: 48),
                 const ParentLockButton(color: AppColors.cream),
               ],
             ),

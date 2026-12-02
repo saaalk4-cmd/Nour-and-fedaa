@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/brand_mark.dart';
+import '../../core/widgets/celebration.dart';
 import '../../data/models/child.dart';
 import '../../domain/arabic_digits.dart';
 import 'home_shared.dart';
@@ -40,13 +41,20 @@ class KidsHome extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 12),
-            Text(
-              'السلام عليكم يا ${child.nickname}',
-              style: const TextStyle(
-                color: AppColors.cream,
-                fontSize: 26,
-                fontWeight: FontWeight.w800,
-              ),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    'السلام عليكم يا ${child.nickname}',
+                    style: const TextStyle(
+                      color: AppColors.cream,
+                      fontSize: 26,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+                const Mascot(size: 64),
+              ],
             ),
             const SizedBox(height: 16),
             const TodaySessionCard(),
