@@ -180,7 +180,7 @@ class TodaySessionCard extends ConsumerWidget {
                               fontWeight: FontWeight.w800)),
                       Text(
                           'الحصة ${toArabicDigits(s.n)} من ${toArabicDigits(today.total)} • ${s.unitTitle}',
-                          maxLines: 1,
+                          maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(color: Colors.white, fontSize: 16)),
                     ],
@@ -195,6 +195,9 @@ class TodaySessionCard extends ConsumerWidget {
                 IconButton(
                   key: const Key('course_map_button'),
                   tooltip: 'خريطة المنهج',
+                  visualDensity: VisualDensity.compact,
+                  padding: EdgeInsets.zero,
+                  constraints: const BoxConstraints(minWidth: 40, minHeight: 48),
                   onPressed: () => context.push('/course'),
                   icon: const Icon(Icons.map_rounded, color: Colors.white),
                 ),

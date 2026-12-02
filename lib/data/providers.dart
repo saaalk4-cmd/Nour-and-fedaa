@@ -148,7 +148,8 @@ final todaySessionProvider = FutureProvider.autoDispose<
 
 /// حصة بعينها برقمها.
 final sessionByNumberProvider = FutureProvider.autoDispose
-    .family<({CourseSession session, Set<String> done})?, int>((ref, n) async {
+    .family<({CourseSession session, Set<String> done, int total, bool textFree})?,
+        int>((ref, n) async {
   final child = await ref.watch(selectedChildProvider.future);
   if (child == null) return null;
   final all = await ref.watch(sessionRepositoryProvider).forBand(child.band());
@@ -156,7 +157,12 @@ final sessionByNumberProvider = FutureProvider.autoDispose
   final done = {
     for (final (id, _) in await ref.watch(progressRepositoryProvider).completed(child.id)) id
   };
-  return (session: all[n - 1], done: done);
+  return (
+    session: all[n - 1],
+    done: done,
+    total: all.length,
+    textFree: child.band() == AgeBand.buraem,
+  );
 });
 
 /// منهج الفئة كاملًا للطفل المختار مع ما أتمّه (لخريطة المنهج).

@@ -49,7 +49,14 @@ class SessionScreen extends ConsumerWidget {
                       await context.push('/lesson/${s.lessons[i]}');
                       ref.invalidate(sessionByNumberProvider(number));
                       ref.invalidate(todaySessionProvider);
+                      ref.invalidate(courseMapProvider);
                     },
+                  ),
+                if (s.isDone(d.done))
+                  _SessionDone(
+                    number: s.n,
+                    hasNext: s.n < d.total,
+                    textFree: d.textFree,
                   ),
               ],
             ),
@@ -114,6 +121,72 @@ class _LessonTile extends ConsumerWidget {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// بعد إتمام درسي الحصة: تهنئة وزر للحصة التالية.
+/// للبراعم بلا نص: 🎉 وزر ▶️ فقط.
+class _SessionDone extends StatelessWidget {
+  const _SessionDone({
+    required this.number,
+    required this.hasNext,
+    required this.textFree,
+  });
+
+  final int number;
+  final bool hasNext;
+  final bool textFree;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      key: const Key('session_done'),
+      margin: const EdgeInsets.only(top: 4),
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: AppColors.navy,
+        borderRadius: BorderRadius.circular(28),
+      ),
+      child: Column(
+        children: [
+          const Text('🎉', style: TextStyle(fontSize: 64)),
+          if (!textFree) ...[
+            const SizedBox(height: 8),
+            Text(
+              'أحسنت! أتممت الحصة ${toArabicDigits(number)}',
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                  color: AppColors.cream,
+                  fontSize: 22,
+                  fontWeight: FontWeight.w800),
+            ),
+          ],
+          if (hasNext) ...[
+            const SizedBox(height: 16),
+            SizedBox(
+              width: double.infinity,
+              height: 64,
+              child: FilledButton(
+                key: const Key('next_session_button'),
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppColors.gold,
+                  foregroundColor: AppColors.navy,
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(20)),
+                ),
+                onPressed: () =>
+                    context.pushReplacement('/session/${number + 1}'),
+                child: textFree
+                    ? const Text('▶️', style: TextStyle(fontSize: 32))
+                    : const Text('الحصة التالية',
+                        style: TextStyle(
+                            fontSize: 20, fontWeight: FontWeight.w800)),
+              ),
+            ),
+          ],
+        ],
       ),
     );
   }
