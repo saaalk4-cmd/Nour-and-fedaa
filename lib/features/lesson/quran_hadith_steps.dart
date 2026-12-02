@@ -133,9 +133,11 @@ class _SurahStepViewState extends ConsumerState<SurahStepView> {
       );
 
   Widget _withText(BuildContext context, Surah s) {
+    // خط Amiri Quran: رسم المصحف بعلامات الضبط كاملة (رخصة OFL).
     TextStyle ayahStyle(bool on) => TextStyle(
+          fontFamily: 'AmiriQuran',
           fontSize: 28,
-          height: 2.0,
+          height: 2.2,
           color: AppColors.navy,
           backgroundColor: on ? AppColors.gold.withValues(alpha: 0.35) : null,
         );

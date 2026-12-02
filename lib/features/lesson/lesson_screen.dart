@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/celebration.dart';
 import '../../data/lesson_audio.dart';
 import '../../data/providers.dart';
 import '../../domain/course_session.dart';
@@ -31,7 +32,8 @@ class LessonScreen extends ConsumerWidget {
         title: lesson.maybeWhen(
           data: (l) => l.textFreeForChild
               ? const SizedBox.shrink()
-              : Text(l.subtitle == null ? l.title : '${l.title} – ${l.subtitle}'),
+              : Text(
+                  l.subtitle == null ? l.title : '${l.title} – ${l.subtitle}'),
           orElse: () => const SizedBox.shrink(),
         ),
       ),
@@ -143,7 +145,9 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
     final audio = ref.read(lessonAudioProvider);
     final stepAudio = _step.audio;
     // صوت الخطوة إن وُجد (درس طويل بعدة مقاطع)، وإلا صوت الدرس.
-    await (stepAudio != null ? audio.playAsset(stepAudio) : audio.play(widget.lesson));
+    await (stepAudio != null
+        ? audio.playAsset(stepAudio)
+        : audio.play(widget.lesson));
     if (!mounted) return;
     setState(() {
       _playing = false;
@@ -175,7 +179,9 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
                 Padding(
                   padding: const EdgeInsets.all(6),
                   child: Icon(
-                    i < _repeats ? Icons.star_rounded : Icons.star_border_rounded,
+                    i < _repeats
+                        ? Icons.star_rounded
+                        : Icons.star_border_rounded,
                     size: 40,
                     color: AppColors.gold,
                   ),
@@ -203,13 +209,18 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
       case StepType.hadith:
         return HadithStepView(step: _step, next: _nextButton());
       case StepType.reward:
-        return _page(
+        return ConfettiBurst(
+            child: _page(
           emoji: '🌟',
           progress: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               for (var i = 0; i < _step.stars; i++)
-                const Icon(Icons.star_rounded, size: 64, color: AppColors.gold),
+                PopIn(
+                  delayMs: 150 * i,
+                  child: const Icon(Icons.star_rounded,
+                      size: 64, color: AppColors.gold),
+                ),
             ],
           ),
           caption: [
@@ -225,7 +236,7 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
                 context.canPop() ? context.pop() : context.go('/home'),
             child: const Icon(Icons.check_rounded, size: 40),
           ),
-        );
+        ));
     }
   }
 
@@ -385,9 +396,8 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
         child: Container(
           width: _isLong(step) ? 300 : 130,
           height: _isLong(step) ? null : 140,
-          constraints: _isLong(step)
-              ? const BoxConstraints(minHeight: 96)
-              : null,
+          constraints:
+              _isLong(step) ? const BoxConstraints(minHeight: 96) : null,
           padding: _isLong(step)
               ? const EdgeInsets.symmetric(vertical: 12)
               : EdgeInsets.zero,

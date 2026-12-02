@@ -27,6 +27,8 @@ class AppTheme {
     );
     return ThemeData(
       useMaterial3: true,
+      // Baloo Bhaijaan 2: خط عربي مستدير ودود للأطفال (رخصة OFL، في assets/fonts).
+      fontFamily: 'Baloo',
       colorScheme: scheme,
       scaffoldBackgroundColor: AppColors.cream,
       textTheme: const TextTheme(

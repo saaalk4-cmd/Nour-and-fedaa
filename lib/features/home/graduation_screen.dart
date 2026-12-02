@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/celebration.dart';
 import '../../data/models/child.dart';
 import '../../data/providers.dart';
 import '../../domain/age_band.dart';
@@ -16,8 +17,8 @@ AgeBand? graduatedTo(String? lastSeen, AgeBand now) {
 
 /// يُقرأ مرة لكل طفل عند فتح الرئيسية، ويسجّل فئته الحالية.
 /// المفتاح (رقم الطفل، فئته الآن) بقيمة ثابتة، فلا يُعاد الفحص مع كل نسخة جديدة من الطفل.
-final graduationProvider = FutureProvider.family<AgeBand?, (int, AgeBand)>(
-    (ref, key) async {
+final graduationProvider =
+    FutureProvider.family<AgeBand?, (int, AgeBand)>((ref, key) async {
   final settings = ref.watch(settingsRepositoryProvider);
   final (id, band) = key;
   final k = 'band_seen_$id';
@@ -52,57 +53,62 @@ class GraduationScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       backgroundColor: AppColors.navy,
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(28),
-          child: Column(
-            children: [
-              const Spacer(),
-              Text('🎓 ${_bandEmoji[band] ?? ''}',
-                  style: const TextStyle(fontSize: 96)),
-              const SizedBox(height: 20),
-              Text('كبرت يا ${child.nickname}!',
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                      color: AppColors.gold,
-                      fontSize: 34,
-                      fontWeight: FontWeight.w800)),
-              const SizedBox(height: 12),
-              Text('أصبحت من ${band.label} (${band.rangeLabel})',
-                  key: const Key('graduation_band'),
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                      color: AppColors.cream,
-                      fontSize: 22,
-                      fontWeight: FontWeight.w700)),
-              const SizedBox(height: 12),
-              Text(_bandPromise[band] ?? '',
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(color: AppColors.cream, fontSize: 18)),
-              const Spacer(),
-              SizedBox(
-                width: double.infinity,
-                height: 64,
-                child: FilledButton(
-                  key: const Key('graduation_continue'),
-                  style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.gold,
-                    foregroundColor: AppColors.navy,
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(20)),
+      body: ConfettiBurst(
+          count: 110,
+          child: SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.all(28),
+              child: Column(
+                children: [
+                  const Spacer(),
+                  PopIn(
+                    child: Text('🎓 ${_bandEmoji[band] ?? ''}',
+                        style: const TextStyle(fontSize: 96)),
                   ),
-                  onPressed: () => ref
-                      .read(graduationSeenProvider.notifier)
-                      .update((s) => {...s, child.id}),
-                  child: const Text('لنبدأ',
-                      style:
-                          TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
-                ),
+                  const SizedBox(height: 20),
+                  Text('كبرت يا ${child.nickname}!',
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                          color: AppColors.gold,
+                          fontSize: 34,
+                          fontWeight: FontWeight.w800)),
+                  const SizedBox(height: 12),
+                  Text('أصبحت من ${band.label} (${band.rangeLabel})',
+                      key: const Key('graduation_band'),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                          color: AppColors.cream,
+                          fontSize: 22,
+                          fontWeight: FontWeight.w700)),
+                  const SizedBox(height: 12),
+                  Text(_bandPromise[band] ?? '',
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                          color: AppColors.cream, fontSize: 18)),
+                  const Spacer(),
+                  SizedBox(
+                    width: double.infinity,
+                    height: 64,
+                    child: FilledButton(
+                      key: const Key('graduation_continue'),
+                      style: FilledButton.styleFrom(
+                        backgroundColor: AppColors.gold,
+                        foregroundColor: AppColors.navy,
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(20)),
+                      ),
+                      onPressed: () => ref
+                          .read(graduationSeenProvider.notifier)
+                          .update((s) => {...s, child.id}),
+                      child: const Text('لنبدأ',
+                          style: TextStyle(
+                              fontSize: 22, fontWeight: FontWeight.w800)),
+                    ),
+                  ),
+                ],
               ),
-            ],
-          ),
-        ),
-      ),
+            ),
+          )),
     );
   }
 }

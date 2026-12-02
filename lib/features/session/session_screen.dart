@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/celebration.dart';
 import '../../data/providers.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/praise.dart';
@@ -54,12 +55,13 @@ class SessionScreen extends ConsumerWidget {
                     },
                   ),
                 if (s.isDone(d.done))
-                  _SessionDone(
+                  ConfettiBurst(
+                      child: _SessionDone(
                     number: s.n,
                     hasNext: s.n < d.total,
                     textFree: d.textFree,
                     unitTitle: d.unitDone ? s.unitTitle : null,
-                  ),
+                  )),
               ],
             ),
           );
@@ -157,9 +159,11 @@ class _SessionDone extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Text(unitTitle != null ? '🏅' : '🎉',
-              key: unitTitle != null ? const Key('unit_done') : null,
-              style: const TextStyle(fontSize: 64)),
+          PopIn(
+            child: Text(unitTitle != null ? '🏅' : '🎉',
+                key: unitTitle != null ? const Key('unit_done') : null,
+                style: const TextStyle(fontSize: 64)),
+          ),
           if (!textFree && unitTitle != null) ...[
             const SizedBox(height: 8),
             Text(
