@@ -54,7 +54,13 @@ class ParentsCornerScreen extends ConsumerWidget {
           Text('الخلاف الفقهي', style: t.titleLarge),
           const SizedBox(height: 8),
           const Text(
-              'نقتصر في هذه المرحلة على ما اتُّفق عليه وما ثبت بمصدره، ونؤجل المسائل الخلافية إلى أن يُحدَّد المراجع الشرعي.'),
+              'نقتصر على ما اتُّفق عليه وما ثبت بمصدره، ولا ندخل في المسائل الخلافية مع الصغار. وكل الدروس الدينية راجعها مراجع شرعي قبل نشرها.'),
+          const Divider(height: 32),
+          Text('الأصوات', style: t.titleLarge),
+          const SizedBox(height: 8),
+          const Text(
+              'تلاوة القرآن بصوت الشيخ محمد أيوب. أصوات الدروس والأسئلة مولّدة بتقنية ElevenLabs.',
+              key: Key('voices_credit')),
           const Divider(height: 32),
           Text('الخصوصية', style: t.titleLarge),
           const SizedBox(height: 8),
