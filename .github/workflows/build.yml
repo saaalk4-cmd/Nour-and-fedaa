@@ -1,4 +1,4 @@
-name: Build APK
+name: Build APK and AAB
 
 on:
   push:
@@ -42,3 +42,40 @@ jobs:
         with:
           name: buraq-apk
           path: build/app/outputs/flutter-apk/app-release.apk
+
+      # ملف AAB لـGoogle Play. يُوقَّع بمفتاح الرفع إن وُجدت الأسرار الأربعة
+      # (docs/RELEASE.md)، وإلا يُبنى بمفتاح التصحيح للتجربة فقط ولا يُرفع إلى Play.
+      - name: Configure upload-key signing
+        id: signing
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ] || [ -z "$KEYSTORE_PASSWORD" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASSWORD" ]; then
+            echo "No upload-key secrets: the bundle will be debug-signed (not for Play)."
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          {
+            echo "storeFile=$RUNNER_TEMP/upload.jks"
+            echo "storePassword=$KEYSTORE_PASSWORD"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "keyPassword=$KEY_PASSWORD"
+          } > android/key.properties
+          python3 tool/ci/enable_release_signing.py android/app/build.gradle.kts
+          echo "signed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Build app bundle
+        run: flutter build appbundle --release --build-number=${{ github.run_number }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.signing.outputs.signed == 'true' && 'buraq-aab-play' || 'buraq-aab-debug-signed' }}
+          path: build/app/outputs/bundle/release/app-release.aab
+
+      - name: Remove signing files
+        if: always()
+        run: rm -f android/key.properties "$RUNNER_TEMP/upload.jks"
