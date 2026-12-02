@@ -20,7 +20,8 @@
         "الطول",
         "الصُّرَعة"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_0c9263856310.mp3"
     },
     {
       "type": "choose",
@@ -30,7 +31,8 @@
         "الطعام",
         "النوم"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_bb38019d5c68.mp3"
     },
     {
       "type": "choose",
@@ -40,11 +42,13 @@
         "أملك نفسي وأهدأ",
         "أصرخ في وجهه"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_a890cb579b29.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

@@ -20,7 +20,8 @@
         "احتسابًا",
         "تعبًا"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_9fc75f495849.mp3"
     },
     {
       "type": "choose",
@@ -30,7 +31,8 @@
         "طال عمره",
         "غُفر له ما تقدّم من ذنبه"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_35b4ae802db1.mp3"
     },
     {
       "type": "choose",
@@ -40,11 +42,13 @@
         "عمر بن الخطاب",
         "النعمان بن بشير"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_29a3d31e64ec.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

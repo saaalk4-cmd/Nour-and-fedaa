@@ -20,7 +20,8 @@
         "بالشجرة",
         "بالجسد"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_f0c28e043e19.mp3"
     },
     {
       "type": "choose",
@@ -30,7 +31,8 @@
         "النوم",
         "الراحة"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_cb824f4f5c8e.mp3"
     },
     {
       "type": "choose",
@@ -40,11 +42,13 @@
         "النعمان بن بشير",
         "عبد الله بن عمر"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_c3b847021913.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

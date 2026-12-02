@@ -20,7 +20,8 @@
         "أمّك",
         "أخوك"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_5a873551fc02.mp3"
     },
     {
       "type": "choose",
@@ -30,7 +31,8 @@
         "مرتين",
         "ثلاث مرات"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_8f6c1c78aaa4.mp3"
     },
     {
       "type": "choose",
@@ -40,11 +42,13 @@
         "جارك",
         "معلّمك"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_67410e5149f3.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }

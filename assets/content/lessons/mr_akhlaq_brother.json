@@ -20,7 +20,8 @@
         "يزوره",
         "يعرفه"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_d05e624708a8.mp3"
     },
     {
       "type": "choose",
@@ -30,7 +31,8 @@
         "أساعده",
         "أسخر منه"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_d65e8e54aaf6.mp3"
     },
     {
       "type": "choose",
@@ -40,11 +42,13 @@
         "عمر بن الخطاب",
         "عبد الله بن عمر"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_b5f936650c72.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر."
 }
