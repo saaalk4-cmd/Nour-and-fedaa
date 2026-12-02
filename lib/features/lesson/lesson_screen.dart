@@ -212,7 +212,7 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
         return ConfettiBurst(
             child: _page(
           emoji: '🌟',
-          hero: const Mascot(size: 150),
+          hero: const Mascot(size: 160, pose: MascotPose.cheer),
           progress: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [

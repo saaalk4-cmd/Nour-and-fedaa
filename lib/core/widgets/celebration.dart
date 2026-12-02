@@ -225,11 +225,22 @@ class AnimatedBar extends StatelessWidget {
       );
 }
 
+/// أوضاع الفانوس: يلوّح (الافتراضي)، يحتفل، ينام.
+enum MascotPose {
+  wave('assets/brand/mascot.png'),
+  cheer('assets/brand/mascot_cheer.png'),
+  sleep('assets/brand/mascot_sleep.png');
+
+  const MascotPose(this.asset);
+  final String asset;
+}
+
 /// الفانوس: الشخصية المرافقة في براق. يطفو بهدوء صعودًا وهبوطًا.
 class Mascot extends StatefulWidget {
-  const Mascot({super.key, this.size = 160});
+  const Mascot({super.key, this.size = 160, this.pose = MascotPose.wave});
 
   final double size;
+  final MascotPose pose;
 
   /// يُطفأ في الاختبارات (test/flutter_test_config.dart) لأن الحركة لا تنتهي.
   static bool animate = true;
@@ -259,7 +270,7 @@ class _MascotState extends State<Mascot> with SingleTickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    final img = Image.asset('assets/brand/mascot.png',
+    final img = Image.asset(widget.pose.asset,
         key: const Key('mascot'),
         width: widget.size,
         height: widget.size,

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/celebration.dart';
 
 /// تظهر عند بلوغ الحد اليومي: لطيفة وبلا لوم، والتمديد من لوحة ولي الأمر.
 class TimeUpScreen extends StatelessWidget {
@@ -17,7 +18,8 @@ class TimeUpScreen extends StatelessWidget {
           child: Column(
             children: [
               const Spacer(),
-              const Text('🌙', style: TextStyle(fontSize: 110)),
+              // الفانوس نام: رسالة لطيفة أن وقت اليوم انتهى، بلا ضغط للعودة الآن.
+              const Mascot(size: 200, pose: MascotPose.sleep),
               const SizedBox(height: 24),
               const Text(
                 'انتهى وقت اليوم',
