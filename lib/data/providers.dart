@@ -21,6 +21,7 @@ import 'repositories/settings_repository.dart';
 import '../domain/course_session.dart';
 import 'repositories/usage_repository.dart';
 import '../domain/hadith.dart';
+import 'quran/ayah_audio_cache.dart';
 import 'quran/quran_player.dart';
 import 'quran/quran_source.dart';
 import 'quran/sqlite_quran_cache.dart';
@@ -119,8 +120,10 @@ final syncServiceProvider = Provider<SyncService?>((ref) {
 final quranSourceProvider = Provider<QuranSource>((_) =>
     CachingQuranSource(remote: AlQuranCloudSource(), cache: SqliteQuranCache()));
 
+final ayahAudioCacheProvider = Provider((_) => AyahAudioCache());
+
 final quranPlayerProvider = Provider<QuranPlayer>((ref) {
-  final p = AudioQuranPlayer();
+  final p = AudioQuranPlayer(cache: ref.watch(ayahAudioCacheProvider));
   ref.onDispose(p.stop);
   return p;
 });
@@ -244,3 +247,39 @@ Future<void> flushReports(Ref ref) async {
 }
 
 final reportsBootProvider = FutureProvider<void>((ref) => flushReports(ref));
+
+/// يحفظ نص وتلاوة سور حصة اليوم والتالية على الهاتف (عند فتح الرئيسية).
+/// صامت: أي فشل يُترك للمرة القادمة.
+final offlinePrefetchProvider = FutureProvider<int>((ref) async {
+  try {
+    final child = await ref.read(selectedChildProvider.future);
+    if (child == null) return 0;
+    final all = await ref.read(sessionRepositoryProvider).forBand(child.band());
+    final done = {
+      for (final (id, _) in await ref.read(progressRepositoryProvider).completed(child.id)) id
+    };
+    final today = pickTodaySession(all, done);
+    if (today == null) return 0;
+    final sessions = [today, if (today.n < all.length) all[today.n]];
+    final surahs = <int>{};
+    for (final s in sessions) {
+      for (final id in s.lessons) {
+        try {
+          final l = await ref.read(lessonRepositoryProvider).byId(id);
+          for (final st in l.steps) {
+            if (st.type == StepType.surah && st.surah > 0) surahs.add(st.surah);
+          }
+        } catch (_) {}
+      }
+    }
+    final urls = <String>[];
+    for (final n in surahs) {
+      final s = await ref.read(quranSourceProvider).surah(n); // يحفظ النص أيضًا
+      if (s.basmala != null) urls.add(s.basmala!.audioUrl);
+      urls.addAll(s.ayahs.map((a) => a.audioUrl));
+    }
+    return await ref.read(ayahAudioCacheProvider).prefetch(urls);
+  } catch (_) {
+    return 0;
+  }
+});

@@ -1,6 +1,8 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
 
+import 'ayah_audio_cache.dart';
+
 /// يتلو قائمة آيات بالترتيب، مع تكرار كل آية [repeatEach] مرة (للحفظ).
 abstract class QuranPlayer {
   Future<void> playAll(
@@ -12,6 +14,10 @@ abstract class QuranPlayer {
 }
 
 class AudioQuranPlayer implements QuranPlayer {
+  AudioQuranPlayer({this.cache});
+
+  /// إن وُجدت الآية محفوظة على الهاتف تُشغَّل منه بلا إنترنت.
+  final AyahAudioCache? cache;
   AudioPlayer? _player;
   bool _stopped = false;
 
@@ -30,7 +36,10 @@ class AudioQuranPlayer implements QuranPlayer {
         onAyah?.call(i);
         try {
           final done = _p.onPlayerComplete.first;
-          await _p.play(UrlSource(urls[i]));
+          final src = await cache?.resolve(urls[i]) ?? urls[i];
+          await _p.play(src.startsWith('http')
+              ? UrlSource(src)
+              : DeviceFileSource(src));
           await done;
         } catch (e) {
           debugPrint('ayah audio failed: $e');

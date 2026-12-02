@@ -21,6 +21,7 @@ class HomeScreen extends ConsumerWidget {
     final child = ref.watch(selectedChildProvider);
     ref.watch(reminderBootProvider);
     ref.watch(reportsBootProvider);
+    ref.watch(offlinePrefetchProvider);
     final states =
         ref.watch(sectionStatesProvider).valueOrNull ?? const <String, bool>{};
 
