@@ -335,8 +335,10 @@ class FamilyChallengeCard extends ConsumerWidget {
       ),
       child: Row(
         children: [
-          Text(c.reached ? '🏆' : (c.kids > 1 ? '👨‍👩‍👧' : '🎯'),
-              style: const TextStyle(fontSize: 34)),
+          if (c.kids > 1 && !c.reached)
+            const Text('👨‍👩‍👧', style: TextStyle(fontSize: 34))
+          else
+            Icon3D(c.reached ? 'trophy' : 'target', size: 44),
           const SizedBox(width: 12),
           Expanded(
             child: Column(

@@ -123,11 +123,12 @@ class AchievementsScreen extends ConsumerWidget {
               const SizedBox(height: 8),
               Row(
                 children: [
-                  Expanded(child: _Stat('⭐', toArabicDigits(a.stars), 'نجمة')),
+                  Expanded(
+                      child: _Stat('star', toArabicDigits(a.stars), 'نجمة')),
                   const SizedBox(width: 12),
                   Expanded(
                       child: _Stat(
-                          '🔥', toArabicDigits(a.streak), 'أيام متتالية')),
+                          'flame', toArabicDigits(a.streak), 'أيام متتالية')),
                 ],
               ),
               const SizedBox(height: 16),
@@ -210,7 +211,7 @@ class _Stat extends StatelessWidget {
           ],
         ),
         child: Column(children: [
-          Text(emoji, style: const TextStyle(fontSize: 32)),
+          Icon3D(emoji, size: 40),
           Text(value,
               style: const TextStyle(
                   color: AppColors.navy,

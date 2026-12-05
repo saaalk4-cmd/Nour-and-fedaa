@@ -1,10 +1,15 @@
 import sys
 from PIL import Image, ImageDraw, ImageFilter
 src, out = sys.argv[1], sys.argv[2]
+# الأسماء بترتيب الشبكة 3×2 (اختياري: تُمرَّر بعد مجلد الإخراج).
 im = Image.open(src).convert('RGB')
-names = ['quran','prayer','aqeedah','arabic','adhkar','akhlaq']
+names = sys.argv[3].split(',') if len(sys.argv) > 3 else ['quran','prayer','aqeedah','arabic','adhkar','akhlaq']
+# عتبة الأبيض (أخفض = يمسح الظلال، أعلى = يحفظ الأجزاء الفاتحة).
+LO, CH = (int(v) for v in sys.argv[4].split(',')) if len(sys.argv) > 4 else (185, 24)
+only = sys.argv[5].split(',') if len(sys.argv) > 5 else None
 W,H = im.size; cw,ch = W//3, H//2
 for i,n in enumerate(names):
+    if only and n not in only: continue
     c = im.crop(((i%3)*cw,(i//3)*ch,(i%3+1)*cw,(i//3+1)*ch)).convert('RGBA')
     # flood fill from borders: near-white connected to edges -> transparent
     w,h = c.size
@@ -20,7 +25,7 @@ for i,n in enumerate(names):
         if (x,y) in seen or not (0<=x<w and 0<=y<h): continue
         seen.add((x,y))
         r,g,b,_ = px[x,y]
-        if min(r,g,b) > 185 and max(r,g,b)-min(r,g,b) < 24:
+        if min(r,g,b) > LO and max(r,g,b)-min(r,g,b) < CH:
             m[x,y] = 255
             q.extend(((x+1,y),(x-1,y),(x,y+1),(x,y-1)))
     # soften edge

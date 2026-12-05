@@ -127,8 +127,7 @@ class TweenHome extends StatelessWidget {
                       child: _StatCard(
                         title: 'أيام متتالية',
                         value: toArabicDigits(a.streak),
-                        leading:
-                            const Text('🔥', style: TextStyle(fontSize: 40)),
+                        leading: const Icon3D('flame', size: 48),
                       ),
                     ),
                   ],
@@ -263,10 +262,7 @@ class _ChallengeCard extends StatelessWidget {
         onTap: onTap,
         child: const Row(
           children: [
-            IconBubble(
-                color: AppColors.terracotta,
-                size: 58,
-                child: Text('🎯', style: TextStyle(fontSize: 30))),
+            Icon3D('target', size: 60),
             SizedBox(width: 14),
             Expanded(
               child: Column(

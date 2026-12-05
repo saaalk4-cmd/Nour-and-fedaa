@@ -411,3 +411,20 @@ class _ShakeState extends State<Shake> with SingleTickerProviderStateMixin {
         child: widget.child,
       );
 }
+
+/// أيقونة مجسّمة من assets/brand/icons باسمها.
+class Icon3D extends StatelessWidget {
+  const Icon3D(this.name, {super.key, this.size = 40});
+
+  final String name;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => Image.asset(
+        'assets/brand/icons/$name.png',
+        width: size,
+        height: size,
+        filterQuality: FilterQuality.medium,
+        excludeFromSemantics: true,
+      );
+}

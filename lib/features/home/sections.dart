@@ -44,9 +44,9 @@ const appSections = <AppSection>[
 
 /// بلاطات البراعم (2–4): وحدات المنهج الصغيرة.
 const toddlerTiles = <AppSection>[
-  AppSection('t_listen', '🎧', 'أسمع وأردد', Color(0xFFE6DCF2)),
+  AppSection('t_listen', '🎧', 'أسمع وأردد', Color(0xFFE6DCF2), icon: 'listen'),
   AppSection('t_letters', 'أ ب ت', 'أصوات الحروف', Color(0xFFD6EEE7)),
-  AppSection('t_adab', '🌷', 'آدابي', Color(0xFFFBDDD2)),
+  AppSection('t_adab', '🌷', 'آدابي', Color(0xFFFBDDD2), icon: 'adab'),
   AppSection('t_know', '🌙', 'أتعرّف على ربي', Color(0xFFFBEBC8),
       icon: 'aqeedah'),
   AppSection('t_salah', '🕌', 'أتعلّم الصلاة', Color(0xFFD9E7F5),
