@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
+import '../../core/widgets/tactile.dart';
 import '../../data/providers.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/praise.dart';
@@ -32,10 +33,18 @@ class SessionScreen extends ConsumerWidget {
               padding: const EdgeInsets.all(24),
               children: [
                 Text(
-                  'الحصة ${toArabicDigits(s.n)} • ${s.unitTitle}',
+                  'الحصة ${toArabicDigits(s.n)}',
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                       color: AppColors.navy,
+                      fontSize: 30,
+                      fontWeight: FontWeight.w800),
+                ),
+                Text(
+                  s.unitTitle,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                      color: AppColors.navy.withValues(alpha: 0.65),
                       fontSize: 18,
                       fontWeight: FontWeight.w700),
                 ),
@@ -90,43 +99,43 @@ class _LessonTile extends ConsumerWidget {
     final lesson = ref.watch(lessonProvider(lessonId)).valueOrNull;
     return Padding(
       padding: const EdgeInsets.only(bottom: 20),
-      child: Bouncy(
-          child: Material(
+      child: Tactile(
         color: done
-            ? const Color(0xFFCFE8C9)
+            ? const Color(0xFFDDF2D6)
             : locked
-                ? Colors.grey.shade300
+                ? const Color(0xFFE6E1D8)
                 : Colors.white,
-        borderRadius: BorderRadius.circular(28),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(28),
-          onTap: locked ? null : onTap,
-          child: SizedBox(
-            height: 170,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(lesson?.icon ?? '⭐', style: const TextStyle(fontSize: 90)),
-                if (lesson != null && !lesson.textFreeForChild) ...[
-                  const SizedBox(width: 16),
-                  Flexible(
-                    child: Text(lesson.title,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                            color: AppColors.navy,
-                            fontSize: 24,
-                            fontWeight: FontWeight.w800)),
-                  ),
-                ],
-                const SizedBox(width: 24),
-                Text(done ? '✅' : (locked ? '🔒' : '▶️'),
-                    style: const TextStyle(fontSize: 48)),
+        radius: 28,
+        depth: 7,
+        padding: EdgeInsets.zero,
+        gradient: false,
+        border: done ? AppColors.leaf : null,
+        onTap: locked ? null : onTap,
+        child: SizedBox(
+          height: 170,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(lesson?.icon ?? '⭐', style: const TextStyle(fontSize: 90)),
+              if (lesson != null && !lesson.textFreeForChild) ...[
+                const SizedBox(width: 16),
+                Flexible(
+                  child: Text(lesson.title,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                          color: AppColors.navy,
+                          fontSize: 24,
+                          fontWeight: FontWeight.w800)),
+                ),
               ],
-            ),
+              const SizedBox(width: 24),
+              Text(done ? '✅' : (locked ? '🔒' : '▶️'),
+                  style: const TextStyle(fontSize: 48)),
+            ],
           ),
         ),
-      )),
+      ),
     );
   }
 }
@@ -155,8 +164,12 @@ class _SessionDone extends StatelessWidget {
       margin: const EdgeInsets.only(top: 4),
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: AppColors.navy,
+        gradient: const LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0xFF1C2A5E), AppColors.navy]),
         borderRadius: BorderRadius.circular(28),
+        border: Border.all(color: AppColors.gold.withValues(alpha: 0.5)),
       ),
       child: Column(
         children: [
@@ -195,24 +208,20 @@ class _SessionDone extends StatelessWidget {
           ],
           if (hasNext) ...[
             const SizedBox(height: 16),
-            SizedBox(
-              width: double.infinity,
-              height: 64,
-              child: FilledButton(
-                key: const Key('next_session_button'),
-                style: FilledButton.styleFrom(
-                  backgroundColor: AppColors.gold,
-                  foregroundColor: AppColors.navy,
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(20)),
-                ),
-                onPressed: () =>
-                    context.pushReplacement('/session/${number + 1}'),
+            Tactile(
+              tapKey: const Key('next_session_button'),
+              color: AppColors.gold,
+              radius: 22,
+              padding: const EdgeInsets.symmetric(vertical: 14),
+              onTap: () => context.pushReplacement('/session/${number + 1}'),
+              child: Center(
                 child: textFree
                     ? const Text('▶️', style: TextStyle(fontSize: 32))
                     : const Text('الحصة التالية',
                         style: TextStyle(
-                            fontSize: 20, fontWeight: FontWeight.w800)),
+                            color: AppColors.navy,
+                            fontSize: 22,
+                            fontWeight: FontWeight.w800)),
               ),
             ),
           ],
