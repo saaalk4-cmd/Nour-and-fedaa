@@ -6,6 +6,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/tactile.dart';
 import '../../data/providers.dart';
+import '../../data/repositories/settings_repository.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/age_band.dart';
 import '../../domain/lesson.dart';
@@ -46,7 +47,12 @@ class SectionScreen extends ConsumerWidget {
               error: (_, __) => const Center(child: Text('تعذّر تحميل الدروس')),
               data: (list) => list.isEmpty
                   ? _soon(context)
-                  : _LessonList(lessons: list, childId: child?.id, color: head),
+                  : _LessonList(
+                      lessons: list,
+                      childId: child?.id,
+                      color: head,
+                      cards: sectionId == SectionIds.adhkar && !textFree,
+                    ),
             ),
           ),
         ],
@@ -126,11 +132,19 @@ final _doneProvider =
 );
 
 class _LessonList extends ConsumerWidget {
-  const _LessonList({required this.lessons, required this.childId, this.color});
+  const _LessonList({
+    required this.lessons,
+    required this.childId,
+    this.color,
+    this.cards = false,
+  });
 
   final List<Lesson> lessons;
   final int? childId;
   final Color? color;
+
+  /// قسم الأذكار: مدخل «بطاقات أذكاري» أعلى القائمة.
+  final bool cards;
 
   bool _isDone(WidgetRef ref, Lesson l) =>
       childId != null &&
@@ -151,6 +165,30 @@ class _LessonList extends ConsumerWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
       children: [
+        if (cards)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 18),
+            child: Tactile(
+              tapKey: const Key('open_adhkar_cards'),
+              color: color ?? AppColors.navy,
+              onTap: () => context.push('/adhkar-cards'),
+              child: const Row(
+                children: [
+                  Icon3D('adhkar', size: 48),
+                  SizedBox(width: 12),
+                  Expanded(
+                    child: Text('بطاقات أذكاري',
+                        style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 22,
+                            fontWeight: FontWeight.w800)),
+                  ),
+                  Icon(Icons.chevron_left_rounded,
+                      color: Colors.white, size: 34),
+                ],
+              ),
+            ),
+          ),
         for (var i = 0; i < lessons.length; i++)
           Padding(
             padding: const EdgeInsets.only(bottom: 14),
