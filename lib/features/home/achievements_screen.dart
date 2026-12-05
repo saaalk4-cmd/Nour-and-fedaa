@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
+import '../../core/widgets/tactile.dart';
 import '../../data/providers.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/badges.dart';
@@ -91,13 +92,20 @@ class AchievementsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final a = ref.watch(achievementsProvider);
     return Scaffold(
-      backgroundColor: AppColors.cream,
+      backgroundColor: AppColors.navy,
+      extendBodyBehindAppBar: true,
       appBar: AppBar(
-          backgroundColor: AppColors.cream, title: const Text('إنجازاتي')),
-      body: a.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, __) => const Center(child: Text('تعذّر التحميل')),
-        data: (a) => _body(context, a),
+          backgroundColor: Colors.transparent,
+          foregroundColor: AppColors.cream,
+          title: const Text('إنجازاتي')),
+      body: NightSky(
+        child: a.when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (_, __) => const Center(
+              child: Text('تعذّر التحميل',
+                  style: TextStyle(color: AppColors.cream))),
+          data: (a) => _body(context, a),
+        ),
       ),
     );
   }
@@ -106,72 +114,79 @@ class AchievementsScreen extends ConsumerWidget {
     final nothing =
         a.surahs.isEmpty && a.hadiths.isEmpty && a.otherLessons == 0;
     return SafeArea(
-      child: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
-        children: [
-          Row(
+      child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(20, 44, 20, 24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Expanded(child: _Stat('⭐', toArabicDigits(a.stars), 'نجمة')),
-              const SizedBox(width: 12),
-              Expanded(
-                  child: _Stat('🔥', toArabicDigits(a.streak), 'أيام متتالية')),
+              const Center(child: Mascot(size: 120, pose: MascotPose.cheer)),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  Expanded(child: _Stat('⭐', toArabicDigits(a.stars), 'نجمة')),
+                  const SizedBox(width: 12),
+                  Expanded(
+                      child: _Stat(
+                          '🔥', toArabicDigits(a.streak), 'أيام متتالية')),
+                ],
+              ),
+              const SizedBox(height: 16),
+              if (nothing)
+                const _Card(
+                  key: Key('achievements_empty'),
+                  title: 'رحلتك تبدأ الآن',
+                  child: Column(children: [
+                    Text('أكمل أول درس لتظهر إنجازاتك هنا',
+                        style: TextStyle(color: AppColors.cream)),
+                  ]),
+                ),
+              if (a.surahs.isNotEmpty)
+                _Card(
+                  key: const Key('achievements_quran'),
+                  title: '📖 من القرآن (${toArabicDigits(a.surahs.length)})',
+                  child: _Chips(a.surahs),
+                ),
+              if (a.hadiths.isNotEmpty)
+                _Card(
+                  key: const Key('achievements_hadith'),
+                  title:
+                      '📜 أحاديث تعلّمتها (${toArabicDigits(a.hadiths.length)})',
+                  child: _Chips(a.hadiths),
+                ),
+              if (a.units.isNotEmpty)
+                _Card(
+                  key: const Key('achievements_units'),
+                  title: '🏅 وحدات أتممتها',
+                  child: _Chips(a.units),
+                ),
+              if (a.otherLessons > 0)
+                _Card(
+                  title: '✏️ دروس أخرى',
+                  child: Text(
+                      '${toArabicDigits(a.otherLessons)} درسًا في العربية والصلاة والأخلاق',
+                      style: const TextStyle(color: AppColors.cream)),
+                ),
+              _Card(
+                title: 'الشارات',
+                child: Wrap(
+                  spacing: 10,
+                  runSpacing: 10,
+                  children: [
+                    for (final b in badgeDefs)
+                      Opacity(
+                        opacity: a.earned.contains(b.id) ? 1 : 0.35,
+                        child: Chip(
+                          key: Key('achievement_badge_${b.id}'),
+                          label: Text(a.earned.contains(b.id)
+                              ? '${b.emoji} ${b.title}'
+                              : '🔒 ${b.title}'),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
             ],
-          ),
-          const SizedBox(height: 16),
-          if (nothing)
-            const _Card(
-              key: Key('achievements_empty'),
-              title: 'رحلتك تبدأ الآن',
-              child: Column(children: [
-                Center(child: Mascot(size: 120)),
-                Text('أكمل أول درس لتظهر إنجازاتك هنا'),
-              ]),
-            ),
-          if (a.surahs.isNotEmpty)
-            _Card(
-              key: const Key('achievements_quran'),
-              title: '📖 من القرآن (${toArabicDigits(a.surahs.length)})',
-              child: _Chips(a.surahs),
-            ),
-          if (a.hadiths.isNotEmpty)
-            _Card(
-              key: const Key('achievements_hadith'),
-              title: '📜 أحاديث تعلّمتها (${toArabicDigits(a.hadiths.length)})',
-              child: _Chips(a.hadiths),
-            ),
-          if (a.units.isNotEmpty)
-            _Card(
-              key: const Key('achievements_units'),
-              title: '🏅 وحدات أتممتها',
-              child: _Chips(a.units),
-            ),
-          if (a.otherLessons > 0)
-            _Card(
-              title: '✏️ دروس أخرى',
-              child: Text(
-                  '${toArabicDigits(a.otherLessons)} درسًا في العربية والصلاة والأخلاق'),
-            ),
-          _Card(
-            title: 'الشارات',
-            child: Wrap(
-              spacing: 10,
-              runSpacing: 10,
-              children: [
-                for (final b in badgeDefs)
-                  Opacity(
-                    opacity: a.earned.contains(b.id) ? 1 : 0.35,
-                    child: Chip(
-                      key: Key('achievement_badge_${b.id}'),
-                      label: Text(a.earned.contains(b.id)
-                          ? '${b.emoji} ${b.title}'
-                          : '🔒 ${b.title}'),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-        ],
-      ),
+          )),
     );
   }
 }
@@ -184,15 +199,26 @@ class _Stat extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-            color: Colors.white, borderRadius: BorderRadius.circular(22)),
+          gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [shade(AppColors.gold, 0.08), AppColors.gold]),
+          borderRadius: BorderRadius.circular(22),
+          boxShadow: [
+            BoxShadow(
+                color: shade(AppColors.gold, -0.2), offset: const Offset(0, 5)),
+          ],
+        ),
         child: Column(children: [
           Text(emoji, style: const TextStyle(fontSize: 32)),
           Text(value,
               style: const TextStyle(
                   color: AppColors.navy,
-                  fontSize: 26,
+                  fontSize: 28,
                   fontWeight: FontWeight.w800)),
-          Text(label, style: const TextStyle(color: AppColors.navy)),
+          Text(label,
+              style: const TextStyle(
+                  color: AppColors.navy, fontWeight: FontWeight.w700)),
         ]),
       );
 }
@@ -208,13 +234,16 @@ class _Card extends StatelessWidget {
         margin: const EdgeInsets.only(bottom: 14),
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-            color: Colors.white, borderRadius: BorderRadius.circular(22)),
+          color: Colors.white.withValues(alpha: 0.07),
+          borderRadius: BorderRadius.circular(22),
+          border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(title,
                 style: const TextStyle(
-                    color: AppColors.navy,
+                    color: AppColors.cream,
                     fontSize: 18,
                     fontWeight: FontWeight.w800)),
             const SizedBox(height: 10),
@@ -235,8 +264,10 @@ class _Chips extends StatelessWidget {
         children: [
           for (final t in items)
             Chip(
-              label: Text(t),
-              backgroundColor: AppColors.gold.withValues(alpha: 0.18),
+              label: Text(t,
+                  style: const TextStyle(
+                      color: AppColors.navy, fontWeight: FontWeight.w700)),
+              backgroundColor: AppColors.cream,
               side: BorderSide.none,
             ),
         ],

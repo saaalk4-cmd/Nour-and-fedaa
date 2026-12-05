@@ -31,6 +31,10 @@ class AppTheme {
       fontFamily: 'Baloo',
       colorScheme: scheme,
       scaffoldBackgroundColor: AppColors.cream,
+      // انتقال ناعم بين الشاشات: الجديدة تنزلق وتظهر، والقديمة تتلاشى.
+      pageTransitionsTheme: const PageTransitionsTheme(builders: {
+        TargetPlatform.android: FadeForwardsPageTransitionsBuilder(),
+      }),
       textTheme: const TextTheme(
         headlineMedium: TextStyle(
           fontSize: 30,
