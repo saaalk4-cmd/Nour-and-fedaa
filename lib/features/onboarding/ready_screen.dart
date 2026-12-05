@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../core/widgets/brand_mark.dart';
+import '../../core/widgets/celebration.dart';
 import 'onboarding_scaffold.dart';
 
 class ReadyScreen extends StatelessWidget {
@@ -16,7 +16,9 @@ class ReadyScreen extends StatelessWidget {
       child: Column(
         children: [
           const Spacer(),
-          const BrandMark(width: 160),
+          const ConfettiBurst(
+            child: Mascot(size: 190, pose: MascotPose.clap),
+          ),
           const Spacer(),
           SizedBox(
             width: double.infinity,
@@ -34,7 +36,8 @@ class ReadyScreen extends StatelessWidget {
           TextButton(
             key: const Key('enter_home'),
             onPressed: () => context.go('/home'),
-            child: const Text('ادخل إلى الرئيسية', style: TextStyle(fontSize: 18)),
+            child:
+                const Text('ادخل إلى الرئيسية', style: TextStyle(fontSize: 18)),
           ),
         ],
       ),

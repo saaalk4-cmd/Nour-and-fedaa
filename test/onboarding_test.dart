@@ -4,6 +4,7 @@ import 'package:buraq/data/providers.dart';
 import 'package:buraq/features/onboarding/add_child_screen.dart';
 import 'package:buraq/features/onboarding/band_confirm_screen.dart';
 import 'package:buraq/features/onboarding/welcome_screen.dart';
+import 'package:buraq/features/onboarding/onboarding_scaffold.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -25,8 +26,8 @@ Future<void> _pump(WidgetTester t, Widget home, {ChildDraft? draft}) async {
   await t.pump();
 }
 
-ElevatedButton _next(WidgetTester t) =>
-    t.widget<ElevatedButton>(find.widgetWithText(ElevatedButton, 'التالي'));
+GoldButton _next(WidgetTester t) =>
+    t.widget<GoldButton>(find.widgetWithText(GoldButton, 'التالي'));
 
 void main() {
   testWidgets('welcome screen greets and offers to start', (t) async {

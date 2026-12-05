@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/brand_mark.dart';
+import '../../core/widgets/tactile.dart';
 
 /// هيكل مشترك لشاشات التسجيل: رأس بالعلامة، عنوان، محتوى، وزر سفلي.
 class OnboardingScaffold extends StatelessWidget {
@@ -85,7 +86,7 @@ class OnboardingScaffold extends StatelessWidget {
   }
 }
 
-/// زر رئيسي ذهبي كبير.
+/// زر رئيسي ذهبي كبير مجسّم؛ يبهت حين يكون معطّلًا.
 class GoldButton extends StatelessWidget {
   const GoldButton({super.key, required this.label, required this.onPressed});
 
@@ -93,21 +94,24 @@ class GoldButton extends StatelessWidget {
   final VoidCallback? onPressed;
 
   @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      height: 64,
-      child: ElevatedButton(
-        onPressed: onPressed,
-        style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.gold,
-          foregroundColor: AppColors.navy,
-          disabledBackgroundColor: AppColors.gold.withValues(alpha: 0.4),
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
-          textStyle: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
+  Widget build(BuildContext context) => AnimatedOpacity(
+        duration: const Duration(milliseconds: 200),
+        opacity: onPressed == null ? 0.45 : 1,
+        child: Tactile(
+          color: AppColors.gold,
+          radius: 22,
+          padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
+          onTap: onPressed,
+          child: SizedBox(
+            height: 30,
+            child: Center(
+              child: Text(label,
+                  style: const TextStyle(
+                      color: AppColors.navy,
+                      fontSize: 22,
+                      fontWeight: FontWeight.w800)),
+            ),
+          ),
         ),
-        child: Text(label),
-      ),
-    );
-  }
+      );
 }
