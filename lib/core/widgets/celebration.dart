@@ -230,7 +230,10 @@ enum MascotPose {
   wave('assets/brand/mascot.png'),
   cheer('assets/brand/mascot_cheer.png'),
   sleep('assets/brand/mascot_sleep.png'),
-  think('assets/brand/mascot_think.png');
+  think('assets/brand/mascot_think.png'),
+  explain('assets/brand/mascot_explain.png'),
+  point('assets/brand/mascot_point.png'),
+  clap('assets/brand/mascot_clap.png');
 
   const MascotPose(this.asset);
   final String asset;

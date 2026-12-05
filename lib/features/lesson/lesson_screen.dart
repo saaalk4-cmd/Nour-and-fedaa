@@ -185,6 +185,8 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
       case StepType.listen:
         return _page(
           emoji: _step.prompt ?? widget.lesson.icon ?? '🎧',
+          hero: _withMascot(
+              _step.prompt ?? widget.lesson.icon ?? '🎧', MascotPose.explain),
           button: _bigButton(
             key: const Key('listen_button'),
             icon: _playing ? Icons.graphic_eq : Icons.play_arrow_rounded,
@@ -196,6 +198,8 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
         final times = _step.times;
         return _page(
           emoji: _step.prompt ?? widget.lesson.icon ?? '🗣️',
+          hero: _withMascot(_step.prompt ?? widget.lesson.icon ?? '🗣️',
+              _repeats >= times ? MascotPose.clap : MascotPose.point),
           progress: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -303,6 +307,22 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
           height: 156,
           child: Icon(icon, size: 90, color: Colors.white),
         ),
+      );
+
+  /// رمز الخطوة ومعه الفانوس بوضعية تناسبها (يشرح، يشير، يصفّق).
+  Widget _withMascot(String emoji, MascotPose pose) => Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Mascot(size: 112, pose: pose),
+          const SizedBox(width: 8),
+          if (emoji == '🎧')
+            const Icon3D('listen', size: 110)
+          else
+            Flexible(
+                child: Text(emoji,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(fontSize: 88))),
+        ],
       );
 
   Widget _page({

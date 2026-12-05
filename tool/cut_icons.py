@@ -7,7 +7,10 @@ names = sys.argv[3].split(',') if len(sys.argv) > 3 else ['quran','prayer','aqee
 # عتبة الأبيض (أخفض = يمسح الظلال، أعلى = يحفظ الأجزاء الفاتحة).
 LO, CH = (int(v) for v in sys.argv[4].split(',')) if len(sys.argv) > 4 else (185, 24)
 only = sys.argv[5].split(',') if len(sys.argv) > 5 else None
-W,H = im.size; cw,ch = W//3, H//2
+# الشبكة: 3×2 افتراضيًا، أو صف واحد بعدد الأسماء إن كانت ثلاثة.
+ROWS = 2 if len(names) > 3 else 1
+SIZE = 256 if ROWS == 2 else 512
+W,H = im.size; cw,ch = W//3, H//ROWS
 for i,n in enumerate(names):
     if only and n not in only: continue
     c = im.crop(((i%3)*cw,(i//3)*ch,(i%3+1)*cw,(i//3+1)*ch)).convert('RGBA')
@@ -28,6 +31,24 @@ for i,n in enumerate(names):
         if min(r,g,b) > LO and max(r,g,b)-min(r,g,b) < CH:
             m[x,y] = 255
             q.extend(((x+1,y),(x-1,y),(x,y+1),(x,y-1)))
+    # فراغات بيضاء مغلقة (داخل حلقة التعليق أو بين الذراع والجسم): تُفرَّغ إن كبرت،
+    # وتبقى اللمعات الصغيرة في العيون.
+    seen2 = set()
+    for sy in range(h):
+        for sx in range(w):
+            if m[sx,sy] or (sx,sy) in seen2: continue
+            r,g,b,_ = px[sx,sy]
+            if not (min(r,g,b) > 238 and max(r,g,b)-min(r,g,b) < 12): continue
+            comp=[]; st=[(sx,sy)]; seen2.add((sx,sy))
+            while st:
+                x,y = st.pop(); comp.append((x,y))
+                for nx,ny in ((x+1,y),(x-1,y),(x,y+1),(x,y-1)):
+                    if 0<=nx<w and 0<=ny<h and (nx,ny) not in seen2 and not m[nx,ny]:
+                        r,g,b,_ = px[nx,ny]
+                        if min(r,g,b) > 238 and max(r,g,b)-min(r,g,b) < 12:
+                            seen2.add((nx,ny)); st.append((nx,ny))
+            if len(comp) > 300:
+                for x,y in comp: m[x,y] = 255
     # soften edge
     mask = mask.filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.GaussianBlur(1.2))
     alpha = Image.eval(mask, lambda v: 255-v)
@@ -35,6 +56,6 @@ for i,n in enumerate(names):
     bb = alpha.point(lambda v: 255 if v>40 else 0).getbbox()
     c = c.crop(bb)
     s = max(c.size); sq = Image.new('RGBA',(s,s),(0,0,0,0)); sq.paste(c,((s-c.size[0])//2,(s-c.size[1])//2))
-    sq = sq.resize((256,256), Image.LANCZOS)
+    sq = sq.resize((SIZE,SIZE), Image.LANCZOS)
     sq.save(f'{out}/{n}.png', optimize=True)
     print(n, bb)
