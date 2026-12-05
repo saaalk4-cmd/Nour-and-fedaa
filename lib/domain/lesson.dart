@@ -14,6 +14,9 @@ enum StepType {
   match,
   order,
   memory,
+
+  /// تتبّع حرف بالإصبع ([LessonStep.prompt] هو الحرف).
+  trace,
 }
 
 /// خطوة في الدرس: استماع، ترديد، اختيار، أو مكافأة.
@@ -106,6 +109,10 @@ class LessonStep {
     final count = (j['count'] as int?) ?? 0;
     if (type == StepType.match && pairs.length < 2) {
       throw const FormatException('لعبة توصيل بأقل من زوجين');
+    }
+    if (type == StepType.trace &&
+        (j['prompt'] is! String || (j['prompt'] as String).isEmpty)) {
+      throw const FormatException('تتبّع بلا حرف');
     }
     if (type == StepType.memory && cards.length < 2) {
       throw const FormatException('لعبة ذاكرة بأقل من بطاقتين');

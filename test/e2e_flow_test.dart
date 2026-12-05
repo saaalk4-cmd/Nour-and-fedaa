@@ -12,6 +12,7 @@ import 'package:buraq/data/repositories/settings_repository.dart';
 import 'package:buraq/domain/lesson.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:buraq/features/lesson/game_steps.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
@@ -58,6 +59,8 @@ void main() {
 
   testWidgets('a parent signs up, adds a 6-year-old, and the child earns stars',
       (t) async {
+    TraceStepView.maskOverride = {0};
+    addTearDown(() => TraceStepView.maskOverride = null);
     t.view.physicalSize = const Size(1080, 2340);
     t.view.devicePixelRatio = 2.6;
     addTearDown(t.view.reset);
@@ -146,6 +149,12 @@ void main() {
             await tapKey('memory_$i');
             await tapKey('memory_${i + s.cards.length}');
           }
+        case StepType.trace:
+          // الحبر خلية الزاوية فقط: لمسة واحدة هناك تكفي.
+          final pad = t.getRect(find.byKey(const Key('trace_pad')));
+          await t.dragFrom(
+              pad.topLeft + const Offset(4, 4), const Offset(2, 2));
+          await t.pump();
         case StepType.order:
           for (var i = 0; i < s.items.length; i++) {
             await tapKey('order_item_$i');

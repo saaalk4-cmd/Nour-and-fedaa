@@ -1,4 +1,4 @@
-"""يضيف خطوات الألعاب (توصيل، ذاكرة، ترتيب آيات) قبل خطوة المكافأة.
+"""يضيف خطوات الألعاب (تتبّع حرف، توصيل، ذاكرة، ترتيب آيات) قبل خطوة المكافأة.
 
 آمن للتكرار: لا يضيف لعبة موجودة. لا يكتب نصًا قرآنيًا: خطوة ترتيب الآيات
 تحمل رقم السورة وعدد الآيات فقط، والنص يُجلب من المصدر الموثّق وقت العرض.
@@ -37,6 +37,8 @@ def letters():
         if len(pairs) < 2:
             continue
         changed = insert_before_reward(d, {
+            'type': 'trace', 'question': 'مرّ بإصبعك على الحرف', 'prompt': pairs[0][0]})
+        changed |= insert_before_reward(d, {
             'type': 'match', 'question': 'وصّل كل حرف بصورة كلمة تبدأ به', 'pairs': pairs})
         changed |= insert_before_reward(d, {
             'type': 'memory', 'question': 'اقلب بطاقتين متشابهتين', 'cards': [p[1] for p in pairs]})

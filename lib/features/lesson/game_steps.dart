@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:math';
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -567,4 +568,218 @@ class _MemoryCard extends StatelessWidget {
           );
         },
       );
+}
+
+// ───────────────────────────── تتبّع الحرف
+
+/// حرف كبير باهت يمرّ عليه الطفل بإصبعه. نقسم المساحة شبكةً ونعرف الخلايا
+/// التي فيها حبر الحرف؛ يُحلّ حين يغطي الطفل أغلبها.
+class TraceStepView extends StatefulWidget {
+  const TraceStepView({
+    super.key,
+    required this.step,
+    required this.onSolved,
+    this.next,
+    this.textFree = false,
+  });
+
+  final LessonStep step;
+  final bool textFree;
+  final VoidCallback onSolved;
+  final Widget? next;
+
+  /// دقة الشبكة (خلايا في كل ضلع).
+  static const grid = 24;
+
+  /// نسبة تغطية الحرف المطلوبة.
+  static const needed = 0.85;
+
+  /// للاختبار: خلايا الحبر بدل رسم الحرف فعلًا.
+  static Set<int>? maskOverride;
+
+  /// تغطية خلايا الحبر بخلايا اللمس.
+  static double coverage(Set<int> ink, Set<int> touched) =>
+      ink.isEmpty ? 0 : ink.where(touched.contains).length / ink.length;
+
+  @override
+  State<TraceStepView> createState() => _TraceStepViewState();
+}
+
+class _TraceStepViewState extends State<TraceStepView> {
+  final List<List<Offset>> _strokes = [];
+  final Set<int> _touched = {};
+  Set<int>? _ink;
+  double? _side;
+  bool _solved = false;
+
+  String get _letter => widget.step.prompt ?? 'ب';
+
+  Future<void> _buildMask(double side) async {
+    if (TraceStepView.maskOverride != null) {
+      setState(() => _ink = TraceStepView.maskOverride);
+      return;
+    }
+    const n = TraceStepView.grid;
+    // ارسم بحجم الشبكة مباشرة: كل بكسل خلية.
+    final small = ui.PictureRecorder();
+    Canvas(small)
+      ..scale(n / side)
+      ..drawImage(await _full(side), Offset.zero, Paint());
+    final data = await (await small.endRecording().toImage(n, n))
+        .toByteData(format: ui.ImageByteFormat.rawRgba);
+    if (data == null || !mounted) return;
+    final ink = <int>{};
+    for (var k = 0; k < n * n; k++) {
+      if (data.getUint8(k * 4 + 3) > 60) ink.add(k);
+    }
+    setState(() => _ink = ink);
+  }
+
+  Future<ui.Image> _full(double side) {
+    final rec = ui.PictureRecorder();
+    final tp = _letterPainter(side, Colors.black);
+    tp.paint(Canvas(rec), _letterOffset(tp, side));
+    return rec.endRecording().toImage(side.ceil(), side.ceil());
+  }
+
+  /// يوسّط الحرف رأسيًا في اللوحة.
+  static Offset _letterOffset(TextPainter tp, double side) =>
+      Offset(0, (side - tp.height) / 2);
+
+  TextPainter _letterPainter(double side, Color color) {
+    final tp = TextPainter(
+      text: TextSpan(
+          text: _letter,
+          style: TextStyle(
+              fontFamily: 'Baloo',
+              fontSize: side * 0.6,
+              height: 1,
+              color: color,
+              fontWeight: FontWeight.w800)),
+      textDirection: TextDirection.rtl,
+      textAlign: TextAlign.center,
+    )..layout(minWidth: side, maxWidth: side);
+    return tp;
+  }
+
+  void _add(Offset p) {
+    final side = _side;
+    if (side == null || _solved) return;
+    setState(() {
+      _strokes.last.add(p);
+      const n = TraceStepView.grid;
+      final cell = side / n;
+      // فرشاة بعرض خليتين تقريبًا.
+      for (var dy = -1; dy <= 1; dy++) {
+        for (var dx = -1; dx <= 1; dx++) {
+          final cx = (p.dx / cell).floor() + dx;
+          final cy = (p.dy / cell).floor() + dy;
+          if (cx >= 0 && cy >= 0 && cx < n && cy < n) _touched.add(cy * n + cx);
+        }
+      }
+    });
+    final ink = _ink;
+    if (ink != null &&
+        TraceStepView.coverage(ink, _touched) >= TraceStepView.needed) {
+      Sfx.play(SfxSound.correct);
+      setState(() => _solved = true);
+      widget.onSolved();
+    }
+  }
+
+  void _clear() => setState(() {
+        _strokes.clear();
+        _touched.clear();
+      });
+
+  @override
+  Widget build(BuildContext context) {
+    return _GameFrame(
+      title: widget.step.question ?? 'مرّ بإصبعك على الحرف',
+      textFree: widget.textFree,
+      solved: _solved,
+      next: widget.next,
+      child: Column(children: [
+        LayoutBuilder(builder: (context, box) {
+          final side = min(box.maxWidth, 340.0);
+          if (_side != side) {
+            _side = side;
+            WidgetsBinding.instance
+                .addPostFrameCallback((_) => _buildMask(side));
+          }
+          return Container(
+            key: const Key('trace_pad'),
+            width: side,
+            height: side,
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(28),
+              border: Border.all(
+                  color: _solved ? AppColors.leaf : AppColors.gold, width: 3),
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(26),
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onPanStart: (d) {
+                  _strokes.add([]);
+                  _add(d.localPosition);
+                },
+                onPanUpdate: (d) => _add(d.localPosition),
+                child: CustomPaint(
+                  size: Size(side, side),
+                  painter: _TracePainter(
+                    letter: _letterPainter(
+                        side, AppColors.navy.withValues(alpha: 0.13)),
+                    strokes: _strokes,
+                    color: _solved ? AppColors.leaf : AppColors.terracotta,
+                  ),
+                ),
+              ),
+            ),
+          );
+        }),
+        const SizedBox(height: 12),
+        if (!_solved)
+          IconButton.filledTonal(
+            key: const Key('trace_clear'),
+            iconSize: 32,
+            onPressed: _clear,
+            icon: const Icon(Icons.refresh_rounded),
+          ),
+      ]),
+    );
+  }
+}
+
+class _TracePainter extends CustomPainter {
+  _TracePainter(
+      {required this.letter, required this.strokes, required this.color});
+
+  final TextPainter letter;
+  final List<List<Offset>> strokes;
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    letter.paint(canvas, _TraceStepViewState._letterOffset(letter, size.width));
+    final p = Paint()
+      ..color = color
+      ..strokeWidth = size.width / 16
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round
+      ..style = PaintingStyle.stroke;
+    for (final s in strokes) {
+      if (s.isEmpty) continue;
+      final path = Path()..moveTo(s.first.dx, s.first.dy);
+      for (final o in s.skip(1)) {
+        path.lineTo(o.dx, o.dy);
+      }
+      if (s.length == 1) path.lineTo(s.first.dx + 0.1, s.first.dy);
+      canvas.drawPath(path, p);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_TracePainter old) => true;
 }

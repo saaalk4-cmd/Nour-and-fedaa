@@ -258,6 +258,14 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
           onSolved: _gameSolved,
           next: _solved ? _nextButton() : null,
         );
+      case StepType.trace:
+        return TraceStepView(
+          key: ValueKey('step_trace_$_index'),
+          step: _step,
+          textFree: _textFree,
+          onSolved: _gameSolved,
+          next: _solved ? _nextButton() : null,
+        );
       case StepType.memory:
         return MemoryStepView(
           key: ValueKey('step_memory_$_index'),

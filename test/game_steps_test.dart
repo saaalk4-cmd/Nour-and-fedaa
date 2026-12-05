@@ -142,4 +142,37 @@ void main() {
     expect(solved, 1);
     expect(find.text('🕌'), findsNWidgets(2));
   });
+
+  test('trace coverage counts only the letter cells', () {
+    expect(TraceStepView.coverage({1, 2, 3, 4}, {1, 2, 9}), 0.5);
+    expect(TraceStepView.coverage({}, {1}), 0);
+  });
+
+  testWidgets('trace: drawing over the letter solves it', (t) async {
+    var solved = 0;
+    // الحبر: الصف الأوسط من الشبكة.
+    const n = TraceStepView.grid;
+    TraceStepView.maskOverride = {for (var x = 2; x < n - 2; x++) 12 * n + x};
+    addTearDown(() => TraceStepView.maskOverride = null);
+    await _pump(
+        t,
+        TraceStepView(
+          step: LessonStep.fromJson({'type': 'trace', 'prompt': 'ب'}),
+          onSolved: () => solved++,
+        ));
+    final pad = t.getRect(find.byKey(const Key('trace_pad')));
+    final y = pad.top + pad.height * (12.5 / n);
+    // خطّ قصير لا يكفي
+    await t.dragFrom(Offset(pad.left + 20, y), const Offset(40, 0));
+    await t.pumpAndSettle();
+    expect(solved, 0);
+    final g = await t.startGesture(Offset(pad.left + 6, y));
+    for (var x = 6.0; x < pad.width - 6; x += 6) {
+      await g.moveTo(Offset(pad.left + x, y));
+    }
+    await g.up();
+    await t.pumpAndSettle();
+    expect(solved, 1);
+    expect(find.byKey(const Key('game_done')), findsOneWidget);
+  });
 }

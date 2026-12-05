@@ -113,6 +113,11 @@
       ]
     },
     {
+      "type": "trace",
+      "question": "مرّ بإصبعك على الحرف",
+      "prompt": "ذ"
+    },
+    {
       "type": "reward",
       "stars": 3
     }
