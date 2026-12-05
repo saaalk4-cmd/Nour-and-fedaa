@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/tactile.dart';
 import '../../data/providers.dart';
+import '../../domain/garden.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/badges.dart';
 import '../../domain/lesson.dart';
@@ -130,6 +132,29 @@ class AchievementsScreen extends ConsumerWidget {
                       child: _Stat(
                           'flame', toArabicDigits(a.streak), 'أيام متتالية')),
                 ],
+              ),
+              const SizedBox(height: 14),
+              Tactile(
+                tapKey: const Key('open_garden'),
+                color: const Color(0xFF8CC269),
+                radius: 22,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                onTap: () => context.push('/garden'),
+                child: Row(children: [
+                  Text(GardenState.fromStars(a.stars).plants.last.glyph,
+                      style: const TextStyle(fontSize: 34)),
+                  const SizedBox(width: 12),
+                  const Expanded(
+                    child: Text('حديقتي',
+                        style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 22,
+                            fontWeight: FontWeight.w800)),
+                  ),
+                  const Icon(Icons.arrow_back_ios_new_rounded,
+                      color: Colors.white, textDirection: TextDirection.ltr),
+                ]),
               ),
               const SizedBox(height: 16),
               if (nothing)

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/widgets/tactile.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/brand_mark.dart';
 import '../../data/models/child.dart';
@@ -91,12 +92,14 @@ class _Garden extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return Tactile(
+      tapKey: const Key('open_garden'),
+      color: Colors.white,
+      gradient: false,
+      radius: 22,
+      depth: 5,
       padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(22),
-      ),
+      onTap: () => context.push('/garden'),
       child: Row(
         children: [
           const Text('حديقتي',

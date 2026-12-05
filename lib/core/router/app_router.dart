@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/boot/boot_screen.dart';
+import '../../features/home/garden_screen.dart';
 import '../../features/home/achievements_screen.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/home/section_screen.dart';
@@ -51,8 +52,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/onboarding/check',
-        builder: (_, state) => LevelCheckScreen(
-            returnTo: state.uri.queryParameters['return']),
+        builder: (_, state) =>
+            LevelCheckScreen(returnTo: state.uri.queryParameters['return']),
       ),
       GoRoute(
         path: '/onboarding/ready',
@@ -81,6 +82,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           path: '/achievements',
           builder: (_, __) => const AchievementsScreen()),
       GoRoute(path: '/course', builder: (_, __) => const CourseMapScreen()),
+      GoRoute(path: '/garden', builder: (_, __) => const GardenScreen()),
       GoRoute(path: '/parent', builder: (_, __) => const ParentGateScreen()),
       GoRoute(
         path: '/parent/about',
