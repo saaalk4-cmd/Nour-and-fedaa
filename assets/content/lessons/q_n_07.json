@@ -19,6 +19,12 @@
       "repeat_each": 3
     },
     {
+      "type": "order",
+      "surah": 102,
+      "count": 5,
+      "question": "رتّب الآيات كما حفظتها"
+    },
+    {
       "type": "reward",
       "stars": 3
     }

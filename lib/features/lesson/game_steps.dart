@@ -1,0 +1,570 @@
+import 'dart:async';
+import 'dart:math';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/feedback/sfx.dart';
+import '../../core/theme/app_theme.dart';
+import '../../core/widgets/celebration.dart';
+import '../../core/widgets/tactile.dart';
+import '../../data/providers.dart';
+import '../../domain/arabic_digits.dart';
+import '../../domain/lesson.dart';
+
+/// خلط عناصر الألعاب. يُطفأ في الاختبارات ليبقى الترتيب معروفًا.
+class GameShuffle {
+  static bool enabled = true;
+
+  static List<int> order(int n, [Random? r]) {
+    final idx = List<int>.generate(n, (i) => i);
+    if (!enabled) return idx;
+    final rnd = r ?? Random();
+    // نضمن ألا يبقى الترتيب كما هو (وإلا صار اللغز محلولًا).
+    do {
+      idx.shuffle(rnd);
+    } while (n > 1 && _sorted(idx));
+    return idx;
+  }
+
+  static bool _sorted(List<int> l) {
+    for (var i = 0; i < l.length; i++) {
+      if (l[i] != i) return false;
+    }
+    return true;
+  }
+}
+
+/// تخطيط مشترك للألعاب: السؤال (لغير البراعم)، ساحة اللعب، ثم «أحسنت» و«التالي».
+class _GameFrame extends StatelessWidget {
+  const _GameFrame({
+    required this.title,
+    required this.textFree,
+    required this.solved,
+    required this.child,
+    this.next,
+  });
+
+  final String? title;
+  final bool textFree;
+  final bool solved;
+  final Widget child;
+  final Widget? next;
+
+  @override
+  Widget build(BuildContext context) => SafeArea(
+        child: Column(
+          children: [
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (!textFree && title != null) ...[
+                      Text(title!,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                              color: AppColors.navy,
+                              fontSize: 24,
+                              fontWeight: FontWeight.w800)),
+                      const SizedBox(height: 16),
+                    ],
+                    child,
+                  ],
+                ),
+              ),
+            ),
+            if (solved)
+              PopIn(
+                child: Row(
+                  key: const Key('game_done'),
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Mascot(size: 72, pose: MascotPose.clap),
+                    const SizedBox(width: 8),
+                    Text(textFree ? '⭐' : 'أحسنت!',
+                        style: const TextStyle(
+                            color: AppColors.leaf,
+                            fontSize: 28,
+                            fontWeight: FontWeight.w800)),
+                  ],
+                ),
+              ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(24, 4, 24, 16),
+              child: SizedBox(height: 72, child: next),
+            ),
+          ],
+        ),
+      );
+}
+
+/// بلاطة لعب صغيرة: رمز كبير أو كلمة.
+Widget _tile(
+  String text, {
+  required Key key,
+  required Color color,
+  required VoidCallback? onTap,
+  Color? border,
+  double size = 34,
+  String? font,
+}) =>
+    Tactile(
+      tapKey: key,
+      color: color,
+      gradient: false,
+      radius: 20,
+      depth: 5,
+      sound: false,
+      border: border,
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+      onTap: onTap,
+      child: Center(
+        child: Text(text,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+                fontSize: size,
+                fontFamily: font,
+                height: font == null ? 1.2 : 1.9,
+                color: AppColors.navy,
+                fontWeight: FontWeight.w800)),
+      ),
+    );
+
+// ───────────────────────────── توصيل الأزواج
+
+/// يلمس الطفل عنصرًا من اليمين ثم ما يقابله من اليسار.
+class MatchStepView extends StatefulWidget {
+  const MatchStepView({
+    super.key,
+    required this.step,
+    required this.textFree,
+    required this.onSolved,
+    this.next,
+  });
+
+  final LessonStep step;
+  final bool textFree;
+  final VoidCallback onSolved;
+  final Widget? next;
+
+  @override
+  State<MatchStepView> createState() => _MatchStepViewState();
+}
+
+class _MatchStepViewState extends State<MatchStepView> {
+  late final List<int> _rightOrder =
+      GameShuffle.order(widget.step.pairs.length);
+  final Set<int> _done = {};
+  int? _picked;
+  int _wrongTick = 0;
+  int? _wrongRight;
+
+  void _pickLeft(int i) {
+    if (_done.contains(i)) return;
+    Sfx.play(SfxSound.tap);
+    setState(() => _picked = i);
+  }
+
+  void _pickRight(int j) {
+    final p = _picked;
+    if (p == null || _done.contains(j)) return;
+    if (p == j) {
+      Sfx.play(SfxSound.correct);
+      setState(() {
+        _done.add(j);
+        _picked = null;
+      });
+      if (_done.length == widget.step.pairs.length) widget.onSolved();
+    } else {
+      Sfx.play(SfxSound.wrong);
+      setState(() {
+        _wrongTick++;
+        _wrongRight = j;
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final pairs = widget.step.pairs;
+    Color colorFor(int i, {required bool left}) => _done.contains(i)
+        ? const Color(0xFFDDF2D6)
+        : (left && _picked == i)
+            ? const Color(0xFFFBEBC8)
+            : Colors.white;
+    return _GameFrame(
+      title: widget.step.question ?? 'وصّل كل شيء بما يناسبه',
+      textFree: widget.textFree,
+      solved: _done.length == pairs.length,
+      next: widget.next,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: Column(children: [
+              for (var i = 0; i < pairs.length; i++)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: _tile(
+                    pairs[i].$1,
+                    key: Key('match_a_$i'),
+                    color: colorFor(i, left: true),
+                    border: _picked == i ? AppColors.gold : null,
+                    onTap: () => _pickLeft(i),
+                  ),
+                ),
+            ]),
+          ),
+          const SizedBox(width: 18),
+          Expanded(
+            child: Column(children: [
+              for (final j in _rightOrder)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: Shake(
+                    trigger: _wrongRight == j ? _wrongTick : 0,
+                    child: _tile(
+                      pairs[j].$2,
+                      key: Key('match_b_$j'),
+                      color: colorFor(j, left: false),
+                      size: pairs[j].$2.characters.length > 3 ? 22 : 34,
+                      onTap: () => _pickRight(j),
+                    ),
+                  ),
+                ),
+            ]),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// ───────────────────────────── الترتيب
+
+/// يلمس الطفل العناصر بترتيبها الصحيح فتنتقل إلى الخانات بالأعلى.
+/// إن لم تُعطَ عناصر فالعناصر آيات السورة من نصها الموثّق.
+class OrderStepView extends ConsumerWidget {
+  const OrderStepView({
+    super.key,
+    required this.step,
+    required this.textFree,
+    required this.onSolved,
+    this.next,
+  });
+
+  final LessonStep step;
+  final bool textFree;
+  final VoidCallback onSolved;
+  final Widget? next;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (step.items.isNotEmpty) {
+      return _OrderGame(
+        items: step.items,
+        title: step.question ?? 'رتّب بالترتيب الصحيح',
+        textFree: textFree,
+        onSolved: onSolved,
+        next: next,
+      );
+    }
+    final s = ref.watch(surahProvider(step.surah));
+    return s.when(
+      loading: () => const Center(child: CircularProgressIndicator()),
+      error: (_, __) => Center(
+        child: IconButton.filled(
+          key: const Key('order_retry'),
+          iconSize: 40,
+          onPressed: () => ref.invalidate(surahProvider(step.surah)),
+          icon: const Icon(Icons.refresh),
+        ),
+      ),
+      data: (surah) => _OrderGame(
+        items: [
+          for (final a in surah.ayahs.take(step.count))
+            '${a.text} ﴿${toArabicDigits(a.numberInSurah)}﴾',
+        ],
+        title: step.question ?? 'رتّب آيات ${surah.name}',
+        textFree: textFree,
+        quran: true,
+        onSolved: onSolved,
+        next: next,
+      ),
+    );
+  }
+}
+
+class _OrderGame extends StatefulWidget {
+  const _OrderGame({
+    required this.items,
+    required this.title,
+    required this.textFree,
+    required this.onSolved,
+    this.quran = false,
+    this.next,
+  });
+
+  final List<String> items;
+  final String title;
+  final bool textFree;
+  final bool quran;
+  final VoidCallback onSolved;
+  final Widget? next;
+
+  @override
+  State<_OrderGame> createState() => _OrderGameState();
+}
+
+class _OrderGameState extends State<_OrderGame> {
+  late final List<int> _pool = GameShuffle.order(widget.items.length);
+  int _placed = 0;
+  int _wrongTick = 0;
+  int? _wrong;
+
+  void _tap(int i) {
+    if (i < _placed) return;
+    if (i == _placed) {
+      Sfx.play(SfxSound.correct);
+      setState(() => _placed++);
+      if (_placed == widget.items.length) widget.onSolved();
+    } else {
+      Sfx.play(SfxSound.wrong);
+      setState(() {
+        _wrongTick++;
+        _wrong = i;
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final items = widget.items;
+    final font = widget.quran ? 'AmiriQuran' : null;
+    final size =
+        widget.quran ? 22.0 : (items.first.characters.length > 3 ? 22.0 : 34.0);
+    return _GameFrame(
+      title: widget.title,
+      textFree: widget.textFree,
+      solved: _placed == items.length,
+      next: widget.next,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          // الخانات
+          for (var i = 0; i < items.length; i++)
+            Container(
+              key: Key('order_slot_$i'),
+              margin: const EdgeInsets.only(bottom: 10),
+              constraints: const BoxConstraints(minHeight: 56),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              decoration: BoxDecoration(
+                color:
+                    i < _placed ? const Color(0xFFDDF2D6) : Colors.transparent,
+                borderRadius: BorderRadius.circular(18),
+                border: Border.all(
+                    color: i < _placed
+                        ? AppColors.leaf
+                        : AppColors.navy.withValues(alpha: 0.25),
+                    width: 2),
+              ),
+              child: Row(children: [
+                IconBubble(
+                  color: i < _placed ? AppColors.leaf : AppColors.navy,
+                  size: 34,
+                  child: Text(toArabicDigits(i + 1),
+                      style: const TextStyle(
+                          color: Colors.white, fontWeight: FontWeight.w800)),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: i < _placed
+                      ? PopIn(
+                          child: Text(items[i],
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                  fontFamily: font,
+                                  fontSize: size,
+                                  height: widget.quran ? 1.9 : 1.2,
+                                  color: AppColors.navy,
+                                  fontWeight: FontWeight.w700)),
+                        )
+                      : const SizedBox.shrink(),
+                ),
+              ]),
+            ),
+          const SizedBox(height: 14),
+          // العناصر المتبقية
+          Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 10,
+            runSpacing: 10,
+            children: [
+              for (final i in _pool)
+                if (i >= _placed)
+                  Shake(
+                    trigger: _wrong == i ? _wrongTick : 0,
+                    child: ConstrainedBox(
+                      // الحروف والرموز القصيرة بلاطات صغيرة متجاورة.
+                      constraints: items[i].characters.length <= 3
+                          ? const BoxConstraints.tightFor(width: 88)
+                          : BoxConstraints(
+                              minWidth: 90, maxWidth: widget.quran ? 600 : 260),
+                      child: _tile(items[i],
+                          key: Key('order_item_$i'),
+                          color: Colors.white,
+                          size: size,
+                          font: font,
+                          onTap: () => _tap(i)),
+                    ),
+                  ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// ───────────────────────────── بطاقات الذاكرة
+
+/// بطاقات مقلوبة: يقلب الطفل اثنتين، فإن تطابقتا بقيتا مكشوفتين.
+class MemoryStepView extends StatefulWidget {
+  const MemoryStepView({
+    super.key,
+    required this.step,
+    required this.onSolved,
+    this.next,
+    this.textFree = false,
+  });
+
+  final LessonStep step;
+  final bool textFree;
+  final VoidCallback onSolved;
+  final Widget? next;
+
+  /// مهلة قبل قلب بطاقتين غير متطابقتين.
+  static Duration flipBack = const Duration(milliseconds: 800);
+
+  @override
+  State<MemoryStepView> createState() => _MemoryStepViewState();
+}
+
+class _MemoryStepViewState extends State<MemoryStepView> {
+  late final List<String> _deck = () {
+    final c = widget.step.cards;
+    final all = [...c, ...c];
+    return [for (final i in GameShuffle.order(all.length)) all[i]];
+  }();
+  final Set<int> _open = {};
+  final Set<int> _matched = {};
+  Timer? _t;
+
+  @override
+  void dispose() {
+    _t?.cancel();
+    super.dispose();
+  }
+
+  void _flip(int k) {
+    if (_open.length == 2 || _open.contains(k) || _matched.contains(k)) return;
+    Sfx.play(SfxSound.tap);
+    setState(() => _open.add(k));
+    if (_open.length < 2) return;
+    final [a, b] = _open.toList();
+    if (_deck[a] == _deck[b]) {
+      Sfx.play(SfxSound.correct);
+      setState(() {
+        _matched.addAll(_open);
+        _open.clear();
+      });
+      if (_matched.length == _deck.length) widget.onSolved();
+    } else {
+      _t = Timer(MemoryStepView.flipBack, () {
+        if (mounted) setState(_open.clear);
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final cols = _deck.length <= 6 ? 3 : 4;
+    return _GameFrame(
+      title: widget.step.question ?? 'اقلب بطاقتين متشابهتين',
+      textFree: widget.textFree,
+      solved: _matched.length == _deck.length,
+      next: widget.next,
+      child: GridView.count(
+        crossAxisCount: cols,
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        mainAxisSpacing: 12,
+        crossAxisSpacing: 12,
+        children: [
+          for (var k = 0; k < _deck.length; k++)
+            _MemoryCard(
+              key: Key('memory_$k'),
+              face: _deck[k],
+              open: _open.contains(k) || _matched.contains(k),
+              matched: _matched.contains(k),
+              onTap: () => _flip(k),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _MemoryCard extends StatelessWidget {
+  const _MemoryCard({
+    super.key,
+    required this.face,
+    required this.open,
+    required this.matched,
+    required this.onTap,
+  });
+
+  final String face;
+  final bool open;
+  final bool matched;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => TweenAnimationBuilder<double>(
+        tween: Tween(end: open ? 1 : 0),
+        duration: const Duration(milliseconds: 260),
+        builder: (_, v, __) {
+          final showFace = v >= 0.5;
+          return Transform(
+            alignment: Alignment.center,
+            transform: Matrix4.identity()
+              ..setEntry(3, 2, 0.001)
+              ..rotateY(pi * v),
+            child: Transform(
+              alignment: Alignment.center,
+              transform: Matrix4.identity()..rotateY(showFace ? pi : 0),
+              child: Tactile(
+                color: showFace
+                    ? (matched ? const Color(0xFFDDF2D6) : Colors.white)
+                    : AppColors.navy,
+                radius: 18,
+                depth: 5,
+                sound: false,
+                padding: EdgeInsets.zero,
+                border: showFace ? null : AppColors.gold,
+                onTap: onTap,
+                child: Center(
+                  child: showFace
+                      ? Text(face, style: const TextStyle(fontSize: 40))
+                      : const Text('✦',
+                          style:
+                              TextStyle(fontSize: 30, color: AppColors.gold)),
+                ),
+              ),
+            ),
+          );
+        },
+      );
+}

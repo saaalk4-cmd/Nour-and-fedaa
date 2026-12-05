@@ -66,8 +66,8 @@ void main() {
       await databaseFactory.setDatabasesPath(
           Directory.systemTemp.createTempSync('buraq_e2e').path);
     });
-    final lesson =
-        (await t.runAsync(() => LessonRepository().byId('a_arabic_letters_1')))!;
+    final lesson = (await t
+        .runAsync(() => LessonRepository().byId('a_arabic_letters_1')))!;
     final year = DateTime.now().year - 6;
 
     await t.pumpWidget(ProviderScope(
@@ -94,13 +94,13 @@ void main() {
 
     // ترحيب ← حساب (وضع محلي في الاختبار)
     await tapText(t, 'ابدأ');
-    await t.enterText(find.byKey(const Key('email_field')), 'parent@example.com');
+    await t.enterText(
+        find.byKey(const Key('email_field')), 'parent@example.com');
     await t.enterText(find.byKey(const Key('password_field')), '123456');
     await tapText(t, 'إنشاء الحساب');
 
     // الرمز السري مرتين
-    expect(
-        await t.runAsync(() => SettingsRepository().read('account_email')),
+    expect(await t.runAsync(() => SettingsRepository().read('account_email')),
         'parent@example.com');
     await typePin(t, '1234');
     await typePin(t, '1234');
@@ -125,10 +125,35 @@ void main() {
     await t.tap(find.byKey(const Key('next_button')));
     await settle(t);
 
-    // أسئلة الاختيار: الإجابة الصحيحة من بيانات الدرس نفسها
-    for (final s in lesson.steps.where((s) => s.type == StepType.choose)) {
-      await t.tap(find.byKey(Key('option_${s.answer}')));
+    // الأسئلة والألعاب: الحل الصحيح من بيانات الدرس نفسها (الألعاب بلا خلط في الاختبار).
+    Future<void> tapKey(String k) async {
+      await t.ensureVisible(find.byKey(Key(k)));
+      await t.tap(find.byKey(Key(k)));
       await t.pump();
+    }
+
+    for (final s in lesson.steps.skip(1)) {
+      switch (s.type) {
+        case StepType.choose:
+          await tapKey('option_${s.answer}');
+        case StepType.match:
+          for (var i = 0; i < s.pairs.length; i++) {
+            await tapKey('match_a_$i');
+            await tapKey('match_b_$i');
+          }
+        case StepType.memory:
+          for (var i = 0; i < s.cards.length; i++) {
+            await tapKey('memory_$i');
+            await tapKey('memory_${i + s.cards.length}');
+          }
+        case StepType.order:
+          for (var i = 0; i < s.items.length; i++) {
+            await tapKey('order_item_$i');
+          }
+        default:
+          continue;
+      }
+      await settle(t);
       await t.tap(find.byKey(const Key('next_button')));
       await settle(t);
     }

@@ -81,6 +81,38 @@
       "audio": "assets/audio/atfal/a_arabic_letters_2_4.mp3"
     },
     {
+      "type": "match",
+      "question": "وصّل كل حرف بصورة كلمة تبدأ به",
+      "pairs": [
+        [
+          "ج",
+          "🐪"
+        ],
+        [
+          "ح",
+          "🐎"
+        ],
+        [
+          "خ",
+          "🐑"
+        ],
+        [
+          "د",
+          "🐻"
+        ]
+      ]
+    },
+    {
+      "type": "memory",
+      "question": "اقلب بطاقتين متشابهتين",
+      "cards": [
+        "🐪",
+        "🐎",
+        "🐑",
+        "🐻"
+      ]
+    },
+    {
       "type": "reward",
       "stars": 3
     }

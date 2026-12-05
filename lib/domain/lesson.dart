@@ -2,7 +2,19 @@ import 'dart:convert';
 
 import 'age_band.dart';
 
-enum StepType { listen, repeat, choose, surah, hadith, reward }
+enum StepType {
+  listen,
+  repeat,
+  choose,
+  surah,
+  hadith,
+  reward,
+
+  /// ألعاب: توصيل أزواج، ترتيب، بطاقات الذاكرة.
+  match,
+  order,
+  memory,
+}
 
 /// خطوة في الدرس: استماع، ترديد، اختيار، أو مكافأة.
 class LessonStep {
@@ -19,6 +31,10 @@ class LessonStep {
     this.repeatEach = 1,
     this.hadith,
     this.audio,
+    this.pairs = const [],
+    this.items = const [],
+    this.cards = const [],
+    this.count = 0,
   });
 
   final StepType type;
@@ -47,12 +63,26 @@ class LessonStep {
   /// خطوة choose: صوت يقرأ السؤال وخياراته (زر سماعة). ترخيصه هو audio_license للدرس.
   final String? audio;
 
+  /// خطوة match: أزواج [يمين، يسار] يوصّلها الطفل.
+  final List<(String, String)> pairs;
+
+  /// خطوة order: العناصر بترتيبها الصحيح (تُعرض مخلوطة). إن كانت فارغة
+  /// و[surah] محدّدة، فالعناصر أول [count] آيات من نص السورة الموثّق.
+  final List<String> items;
+
+  /// خطوة memory: رموز تُكرَّر كل منها مرتين وتُقلب.
+  final List<String> cards;
+
+  /// خطوة order من سورة: عدد الآيات المرتّبة.
+  final int count;
+
   factory LessonStep.fromJson(Map<String, dynamic> j) {
     final type = StepType.values.firstWhere(
       (t) => t.name == j['type'],
       orElse: () => throw FormatException('نوع خطوة غير معروف: ${j['type']}'),
     );
-    final options = ((j['options'] as List<dynamic>?) ?? const []).cast<String>();
+    final options =
+        ((j['options'] as List<dynamic>?) ?? const []).cast<String>();
     final labels =
         ((j['option_labels'] as List<dynamic>?) ?? const []).cast<String>();
     final answer = (j['answer'] as int?) ?? 0;
@@ -67,8 +97,27 @@ class LessonStep {
         throw const FormatException('عدد التسميات لا يطابق الخيارات');
       }
     }
+    final pairs = [
+      for (final p in (j['pairs'] as List<dynamic>?) ?? const [])
+        ((p as List<dynamic>)[0] as String, p[1] as String),
+    ];
+    final items = ((j['items'] as List<dynamic>?) ?? const []).cast<String>();
+    final cards = ((j['cards'] as List<dynamic>?) ?? const []).cast<String>();
+    final count = (j['count'] as int?) ?? 0;
+    if (type == StepType.match && pairs.length < 2) {
+      throw const FormatException('لعبة توصيل بأقل من زوجين');
+    }
+    if (type == StepType.memory && cards.length < 2) {
+      throw const FormatException('لعبة ذاكرة بأقل من بطاقتين');
+    }
     final surah = (j['surah'] as int?) ?? 0;
-    if (type == StepType.surah && (surah < 1 || surah > 114)) {
+    if (type == StepType.order &&
+        items.length < 2 &&
+        (surah == 0 || count < 2)) {
+      throw const FormatException('لعبة ترتيب بلا عناصر كافية');
+    }
+    if ((type == StepType.surah || (type == StepType.order && items.isEmpty)) &&
+        (surah < 1 || surah > 114)) {
       throw const FormatException('رقم السورة غير صالح');
     }
     if (type == StepType.hadith && j['hadith'] is! String) {
@@ -87,6 +136,10 @@ class LessonStep {
       repeatEach: (j['repeat_each'] as int?) ?? 1,
       hadith: j['hadith'] as String?,
       audio: j['audio'] as String?,
+      pairs: pairs,
+      items: items,
+      cards: cards,
+      count: count,
     );
   }
 }

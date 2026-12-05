@@ -13,6 +13,7 @@ import '../../domain/arabic_digits.dart';
 import '../../domain/badges.dart';
 import '../../domain/lesson.dart';
 import '../../domain/praise.dart';
+import 'game_steps.dart';
 import 'quran_hadith_steps.dart';
 
 /// شاشة الدرس: استماع ← ترديد ← مكافأة. بلا قراءة، أزرار كبيرة.
@@ -144,6 +145,11 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
     }
   }
 
+  void _gameSolved() {
+    Sfx.play(SfxSound.cheer);
+    setState(() => _solved = true);
+  }
+
   Future<void> _play() async {
     if (_playing) return;
     setState(() => _playing = true);
@@ -236,6 +242,30 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
         );
       case StepType.hadith:
         return HadithStepView(step: _step, next: _nextButton());
+      case StepType.match:
+        return MatchStepView(
+          key: ValueKey('step_match_$_index'),
+          step: _step,
+          textFree: _textFree,
+          onSolved: _gameSolved,
+          next: _solved ? _nextButton() : null,
+        );
+      case StepType.order:
+        return OrderStepView(
+          key: ValueKey('step_order_$_index'),
+          step: _step,
+          textFree: _textFree,
+          onSolved: _gameSolved,
+          next: _solved ? _nextButton() : null,
+        );
+      case StepType.memory:
+        return MemoryStepView(
+          key: ValueKey('step_memory_$_index'),
+          step: _step,
+          textFree: _textFree,
+          onSolved: _gameSolved,
+          next: _solved ? _nextButton() : null,
+        );
       case StepType.reward:
         return ConfettiBurst(
             child: _page(
