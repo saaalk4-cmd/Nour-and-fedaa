@@ -47,6 +47,14 @@ jobs:
           name: buraq-apk
           path: build/app/outputs/flutter-apk/app-release.apk
 
+      # نسخة أصغر لأغلب الهواتف الحديثة (arm64 فقط) للتحميل المباشر.
+      # Google Play يوزّع من الـAAB لكل جهاز ما يناسبه فلا يحتاجها.
+      - run: flutter build apk --release --split-per-abi --target-platform android-arm64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: buraq-apk-arm64
+          path: build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+
       # ملف AAB لـGoogle Play. يُوقَّع بمفتاح الرفع إن وُجدت الأسرار الأربعة
       # (docs/RELEASE.md)، وإلا يُبنى بمفتاح التصحيح للتجربة فقط ولا يُرفع إلى Play.
       - name: Configure upload-key signing
