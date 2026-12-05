@@ -7,8 +7,10 @@ import '../../core/widgets/brand_mark.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/tactile.dart';
 import '../../data/models/child.dart';
+import '../../domain/friday.dart';
 import '../../domain/arabic_digits.dart';
 import 'home_shared.dart';
+import 'tween_home.dart';
 import 'next_lesson.dart';
 import 'sections.dart';
 
@@ -74,6 +76,7 @@ class KidsHome extends StatelessWidget {
               ),
               const SizedBox(height: 14),
               const TodaySessionCard(),
+              if (FridayChallenge.isFriday()) const FridayChallengeCard(),
               Consumer(
                 builder: (context, ref, _) {
                   final next = ref.watch(nextLessonProvider).valueOrNull;

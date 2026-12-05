@@ -1,5 +1,7 @@
 import 'package:sqflite/sqflite.dart';
 
+import '../../domain/friday.dart';
+import '../../domain/streak.dart';
 import '../../domain/badges.dart';
 import '../../domain/course_session.dart';
 import '../db/app_database.dart';
@@ -24,8 +26,8 @@ class BadgeRepository {
             "SELECT COUNT(*) FROM progress WHERE child_id = ? AND status = 'done'",
             [childId])) ??
         0;
-    final stars = Sqflite.firstIntValue(
-            await db.rawQuery('SELECT stars FROM children WHERE id = ?', [childId])) ??
+    final stars = Sqflite.firstIntValue(await db
+            .rawQuery('SELECT stars FROM children WHERE id = ?', [childId])) ??
         0;
     var sessions = 0, units = 0;
     if (course.isNotEmpty) {
@@ -38,12 +40,26 @@ class BadgeRepository {
       sessions = c.sessions;
       units = c.units;
     }
+    final today = now ?? FridayChallenge.now();
+    var friday = 0;
+    if (FridayChallenge.isFriday(today)) {
+      final rows = await db.query('progress',
+          columns: ['completed_at'],
+          where:
+              "child_id = ? AND status = 'done' AND completed_at IS NOT NULL",
+          whereArgs: [childId]);
+      friday = lessonsOn([
+        for (final r in rows)
+          if (DateTime.tryParse(r['completed_at']! as String) case final d?) d
+      ], today);
+    }
     final stats = BadgeStats(
       lessonsDone: lessons,
       stars: stars,
       sessionsDone: sessions,
       unitsDone: units,
       courseTotal: course.length,
+      fridayLessons: friday,
     );
     final have = (await earned(childId)).toSet();
     final fresh = <BadgeDef>[];

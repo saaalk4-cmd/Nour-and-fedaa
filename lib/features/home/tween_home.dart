@@ -7,6 +7,7 @@ import '../../core/widgets/brand_mark.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/tactile.dart';
 import '../../data/models/child.dart';
+import '../../domain/friday.dart';
 import '../../domain/arabic_digits.dart';
 import 'home_shared.dart';
 import 'next_lesson.dart';
@@ -134,10 +135,12 @@ class TweenHome extends StatelessWidget {
                 );
               }),
               const SizedBox(height: 14),
-              Consumer(
-                builder: (context, ref, _) =>
-                    _ChallengeCard(onTap: () => openNextLesson(context, ref)),
-              ),
+              FridayChallenge.isFriday()
+                  ? const FridayChallengeCard()
+                  : Consumer(
+                      builder: (context, ref, _) => _ChallengeCard(
+                          onTap: () => openNextLesson(context, ref)),
+                    ),
               const SizedBox(height: 14),
               Consumer(builder: (context, ref, _) {
                 final earned =
@@ -250,6 +253,68 @@ class _StatCard extends StatelessWidget {
           ],
         ),
       );
+}
+
+/// بطاقة تحدّي الجمعة: ثلاثة دروس اليوم، بشريط تقدّم، وشارة عند الإتمام.
+class FridayChallengeCard extends ConsumerWidget {
+  const FridayChallengeCard({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final a =
+        ref.watch(childActivityProvider).valueOrNull ?? const ChildActivity();
+    final done = a.today.clamp(0, FridayChallenge.goal);
+    final won =
+        a.badges.contains('friday_star') && done >= FridayChallenge.goal;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: Tactile(
+        tapKey: const Key('friday_challenge'),
+        color: const Color(0xFF2F6B55),
+        onTap: () => openNextLesson(context, ref),
+        child: Row(
+          children: [
+            const Icon3D('prayer', size: 60),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text('تحدّي الجمعة',
+                      style: TextStyle(
+                          color: AppColors.cream,
+                          fontSize: 22,
+                          fontWeight: FontWeight.w800)),
+                  const SizedBox(height: 2),
+                  Text(
+                      won
+                          ? 'أحسنت! نلت شارة نجم الجمعة 🕌'
+                          : 'أكمل ${toArabicDigits(FridayChallenge.goal)} دروس اليوم واربح شارة «نجم الجمعة»',
+                      style: const TextStyle(
+                          color: AppColors.cream, fontSize: 15)),
+                  const SizedBox(height: 8),
+                  Row(children: [
+                    Expanded(
+                      child: GlossyBar(
+                          value: done / FridayChallenge.goal,
+                          height: 12,
+                          color: AppColors.gold),
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                        '${toArabicDigits(done)}/${toArabicDigits(FridayChallenge.goal)}',
+                        style: const TextStyle(
+                            color: AppColors.gold,
+                            fontWeight: FontWeight.w800)),
+                  ]),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 class _ChallengeCard extends StatelessWidget {

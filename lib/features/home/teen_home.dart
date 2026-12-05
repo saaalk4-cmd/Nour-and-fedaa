@@ -6,8 +6,10 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/brand_mark.dart';
 import '../../core/widgets/tactile.dart';
 import '../../data/models/child.dart';
+import '../../domain/friday.dart';
 import '../../domain/arabic_digits.dart';
 import 'home_shared.dart';
+import 'tween_home.dart';
 import 'next_lesson.dart';
 import 'sections.dart';
 
@@ -48,6 +50,7 @@ class TeenHome extends StatelessWidget {
                       fontWeight: FontWeight.w800)),
               const SizedBox(height: 18),
               const TodaySessionCard(),
+              if (FridayChallenge.isFriday()) const FridayChallengeCard(),
               const FamilyChallengeCard(dark: true),
               Consumer(builder: (context, ref, _) {
                 final next = ref.watch(nextLessonProvider).valueOrNull;

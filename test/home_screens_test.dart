@@ -8,6 +8,7 @@ import 'package:buraq/features/home/tween_home.dart';
 import 'package:buraq/data/providers.dart';
 import 'package:buraq/domain/course_session.dart';
 import 'package:buraq/domain/family_challenge.dart';
+import 'package:buraq/domain/friday.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -55,7 +56,8 @@ void main() {
     expect(find.byKey(const Key('review_button')), findsOneWidget);
   });
 
-  testWidgets('toddler home shows today\'s session with one of two lessons done',
+  testWidgets(
+      'toddler home shows today\'s session with one of two lessons done',
       (t) async {
     await _show(t, homeForBand(_childBornYearsAgo(3), const {}),
         today: const CourseSession(
@@ -110,6 +112,31 @@ void main() {
     expect(find.byType(TweenHome), findsOneWidget);
     expect(find.text('تحدّي اليوم'), findsOneWidget);
     expect(find.text('هدف اليوم'), findsOneWidget);
+  });
+
+  testWidgets('on Friday the tween challenge becomes the Friday challenge',
+      (t) async {
+    FridayChallenge.now = () => DateTime(2026, 12, 4);
+    addTearDown(() => FridayChallenge.now = () => DateTime(2026, 12, 5));
+    await t.pumpWidget(ProviderScope(
+      overrides: [
+        dueReviewProvider.overrideWith((_) async => const []),
+        familyChallengeProvider.overrideWith((_) async => null),
+        todaySessionProvider.overrideWith((_) async => null),
+        childActivityProvider
+            .overrideWith((_) async => const ChildActivity(today: 2)),
+      ],
+      child: MaterialApp(
+        theme: AppTheme.light(),
+        home: Directionality(
+            textDirection: TextDirection.rtl,
+            child: homeForBand(_childBornYearsAgo(9), const {})),
+      ),
+    ));
+    await t.pumpAndSettle();
+    expect(find.text('تحدّي الجمعة'), findsOneWidget);
+    expect(find.text('تحدّي اليوم'), findsNothing);
+    expect(find.text('٢/٣'), findsOneWidget);
   });
 
   testWidgets('age 13 gets the teen home', (t) async {

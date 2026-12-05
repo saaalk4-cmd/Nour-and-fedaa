@@ -1,4 +1,5 @@
 import 'course_session.dart';
+import 'friday.dart';
 
 /// شارة: مكافأة لطيفة بلا مقارنة بين الأطفال.
 class BadgeDef {
@@ -19,6 +20,7 @@ class BadgeStats {
     this.sessionsDone = 0,
     this.unitsDone = 0,
     this.courseTotal = 0,
+    this.fridayLessons = 0,
   });
 
   final int lessonsDone;
@@ -28,6 +30,9 @@ class BadgeStats {
   final int sessionsDone;
   final int unitsDone;
   final int courseTotal;
+
+  /// دروس أُتمّت اليوم إن كان اليوم جمعة (وإلا ٠).
+  final int fridayLessons;
 }
 
 /// إحصاءات منهج السنة من حصصه وما أتمّه الطفل.
@@ -49,6 +54,8 @@ final badgeDefs = <BadgeDef>[
   BadgeDef('ten_stars', '⭐', 'عشر نجوم', (s) => s.stars >= 10),
   BadgeDef('first_session', '🗓️', 'أول حصة', (s) => s.sessionsDone >= 1),
   BadgeDef('first_unit', '🏅', 'أول وحدة', (s) => s.unitsDone >= 1),
+  BadgeDef('friday_star', '🕌', 'نجم الجمعة',
+      (s) => s.fridayLessons >= FridayChallenge.goal),
   BadgeDef('half_course', '🌙', 'نصف المنهج',
       (s) => s.courseTotal > 0 && s.sessionsDone * 2 >= s.courseTotal),
   BadgeDef('full_course', '🏆', 'أتممت السنة',

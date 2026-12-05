@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:buraq/core/feedback/sfx.dart';
 import 'package:buraq/core/widgets/celebration.dart';
 import 'package:buraq/core/widgets/tactile.dart';
+import 'package:buraq/domain/friday.dart';
 import 'package:buraq/features/lesson/game_steps.dart';
 
 /// إعداد مشترك لكل الاختبارات: حركة الفانوس المتكررة لا تنتهي فتعطّل pumpAndSettle.
@@ -11,5 +12,7 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   NightSky.animate = false;
   Sfx.silent = true;
   GameShuffle.enabled = false;
+  // يوم ثابت غير الجمعة، فلا تتغيّر الرئيسية حسب يوم تشغيل الاختبارات.
+  FridayChallenge.now = () => DateTime(2026, 12, 5);
   await testMain();
 }
