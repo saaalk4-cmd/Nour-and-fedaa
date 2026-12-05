@@ -2,7 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/theme/app_theme.dart';
+import '../../core/widgets/celebration.dart';
+import '../../core/widgets/tactile.dart';
 import '../../data/providers.dart';
+import '../../domain/arabic_digits.dart';
 import '../../domain/age_band.dart';
 import '../../domain/lesson.dart';
 import 'sections.dart';
@@ -17,44 +21,102 @@ class SectionScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final s = findSection(sectionId);
     final child = ref.watch(selectedChildProvider).valueOrNull;
+    final textFree = child?.band() == AgeBand.buraem;
     final lessons = child == null
         ? const AsyncValue<List<Lesson>>.data([])
         : ref.watch(
             sectionLessonsProvider((section: sectionId, band: child.band())));
+    final color = s?.color ?? AppColors.navy;
+    // ألوان البراعم فاتحة: نغمّقها للرأس.
+    final head =
+        HSLColor.fromColor(color).lightness > 0.6 ? shade(color, -0.35) : color;
     return Scaffold(
-      // البراعم لا يقرؤون: نعرض أيقونة القسم بدل اسمه.
+      backgroundColor: AppColors.cream,
       appBar: AppBar(
-        title: child?.band() == AgeBand.buraem
-            ? Semantics(
-                label: s?.title,
-                child: ExcludeSemantics(
-                  child: Text(s?.emoji ?? '🌙',
-                      style: const TextStyle(fontSize: 32)),
-                ),
-              )
-            : Text(s?.title ?? 'براق'),
+        backgroundColor: head,
+        foregroundColor: AppColors.cream,
+        elevation: 0,
       ),
-      body: lessons.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, __) => const Center(child: Text('تعذّر تحميل الدروس')),
-        data: (list) => list.isEmpty
-            ? _soon(context, s)
-            : _LessonList(lessons: list, childId: child?.id, color: s?.color),
+      body: Column(
+        children: [
+          _Header(section: s, color: head, textFree: textFree),
+          Expanded(
+            child: lessons.when(
+              loading: () => const Center(child: CircularProgressIndicator()),
+              error: (_, __) => const Center(child: Text('تعذّر تحميل الدروس')),
+              data: (list) => list.isEmpty
+                  ? _soon(context)
+                  : _LessonList(lessons: list, childId: child?.id, color: head),
+            ),
+          ),
+        ],
       ),
     );
   }
 
-  Widget _soon(BuildContext context, AppSection? s) => Center(
+  Widget _soon(BuildContext context) => Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(s?.emoji ?? '🌙', style: const TextStyle(fontSize: 80)),
+            const Mascot(size: 130, pose: MascotPose.sleep),
             const SizedBox(height: 16),
             Text('قريبًا إن شاء الله',
                 style: Theme.of(context).textTheme.titleLarge),
           ],
         ),
       );
+}
+
+/// رأس القسم: لونه، وأيقونته المجسّمة كبيرة، واسمه (لغير البراعم).
+class _Header extends StatelessWidget {
+  const _Header(
+      {required this.section, required this.color, required this.textFree});
+
+  final AppSection? section;
+  final Color color;
+  final bool textFree;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = section;
+    final icon = s?.iconAsset != null
+        ? Image.asset(s!.iconAsset!,
+            width: 120, height: 120, excludeFromSemantics: true)
+        : Text(s?.emoji ?? '🌙', style: const TextStyle(fontSize: 72));
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(20, 0, 20, 22),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [color, shade(color, -0.08)],
+        ),
+        borderRadius: const BorderRadius.vertical(bottom: Radius.circular(36)),
+      ),
+      child: Semantics(
+        label: s?.title,
+        child: textFree
+            ? Center(child: ExcludeSemantics(child: PopIn(child: icon)))
+            : Row(
+                children: [
+                  ExcludeSemantics(child: PopIn(child: icon)),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: ExcludeSemantics(
+                      child: Text(s?.title ?? 'براق',
+                          style: const TextStyle(
+                              color: AppColors.cream,
+                              fontSize: 30,
+                              fontWeight: FontWeight.w800,
+                              height: 1.25)),
+                    ),
+                  ),
+                ],
+              ),
+      ),
+    );
+  }
 }
 
 final _doneProvider =
@@ -87,38 +149,24 @@ class _LessonList extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return ListView(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
       children: [
-        for (final l in lessons)
-          Card(
-            color: color,
-            margin: const EdgeInsets.only(bottom: 12),
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-            child: l.textFreeForChild
+        for (var i = 0; i < lessons.length; i++)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 14),
+            child: lessons[i].textFreeForChild
                 ? _IconTile(
-                    lesson: l,
-                    done: _isDone(ref, l),
-                    onTap: () => _open(context, ref, l),
+                    lesson: lessons[i],
+                    done: _isDone(ref, lessons[i]),
+                    color: color,
+                    onTap: () => _open(context, ref, lessons[i]),
                   )
-                : ListTile(
-                    key: Key('lesson_${l.id}'),
-                    contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 20, vertical: 14),
-                    title: Text(
-                      l.subtitle == null
-                          ? l.title
-                          : '${l.title} – ${l.subtitle}',
-                      style: const TextStyle(
-                          fontSize: 24, fontWeight: FontWeight.w700),
-                    ),
-                    leading:
-                        const Icon(Icons.play_circle_fill_rounded, size: 48),
-                    trailing: _isDone(ref, l)
-                        ? const Icon(Icons.star_rounded,
-                            color: Color(0xFFDDAF68), size: 36)
-                        : null,
-                    onTap: () => _open(context, ref, l),
+                : _TitleTile(
+                    lesson: lessons[i],
+                    number: i + 1,
+                    done: _isDone(ref, lessons[i]),
+                    color: color ?? AppColors.navy,
+                    onTap: () => _open(context, ref, lessons[i]),
                   ),
           ),
       ],
@@ -126,25 +174,96 @@ class _LessonList extends ConsumerWidget {
   }
 }
 
+/// درس بعنوان مكتوب: رقمه في دائرة بلون القسم، ونجمة إن اكتمل.
+class _TitleTile extends StatelessWidget {
+  const _TitleTile({
+    required this.lesson,
+    required this.number,
+    required this.done,
+    required this.color,
+    required this.onTap,
+  });
+
+  final Lesson lesson;
+  final int number;
+  final bool done;
+  final Color color;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Tactile(
+        tapKey: Key('lesson_${lesson.id}'),
+        color: Colors.white,
+        gradient: false,
+        radius: 24,
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        border: done ? AppColors.gold : null,
+        onTap: onTap,
+        child: Row(
+          children: [
+            IconBubble(
+              color: color,
+              size: 48,
+              child: Text(toArabicDigits(number),
+                  style: const TextStyle(
+                      color: Colors.white, fontWeight: FontWeight.w800)),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(lesson.title,
+                      style: const TextStyle(
+                          color: AppColors.navy,
+                          fontSize: 22,
+                          fontWeight: FontWeight.w800)),
+                  if (lesson.subtitle != null)
+                    Text(lesson.subtitle!,
+                        style: TextStyle(
+                            color: AppColors.navy.withValues(alpha: 0.65),
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600)),
+                ],
+              ),
+            ),
+            done
+                ? const Icon3D('star', size: 38)
+                : Icon(Icons.play_circle_fill_rounded, size: 40, color: color),
+          ],
+        ),
+      );
+}
+
 /// بلاطة أيقونة كبيرة بلا نص مكتوب (للبراعم). الاسم متاح لقارئ الشاشة فقط.
 class _IconTile extends StatelessWidget {
-  const _IconTile(
-      {required this.lesson, required this.done, required this.onTap});
+  const _IconTile({
+    required this.lesson,
+    required this.done,
+    required this.onTap,
+    this.color,
+  });
 
   final Lesson lesson;
   final bool done;
   final VoidCallback onTap;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
     return Semantics(
       button: true,
       label: lesson.title,
-      child: InkWell(
-        key: Key('lesson_${lesson.id}'),
-        borderRadius: BorderRadius.circular(24),
+      child: Tactile(
+        tapKey: Key('lesson_${lesson.id}'),
+        color: Colors.white,
+        gradient: false,
+        radius: 28,
+        padding: EdgeInsets.zero,
+        border: done ? AppColors.gold : color,
         onTap: onTap,
         child: SizedBox(
+          width: double.infinity,
           height: 120,
           child: Stack(
             alignment: Alignment.center,
@@ -156,8 +275,7 @@ class _IconTile extends StatelessWidget {
               if (done)
                 const PositionedDirectional(
                   end: 16,
-                  child: Icon(Icons.star_rounded,
-                      color: Color(0xFFDDAF68), size: 40),
+                  child: Icon3D('star', size: 44),
                 ),
             ],
           ),
