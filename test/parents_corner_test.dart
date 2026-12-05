@@ -59,9 +59,9 @@ void main() {
             e.audioStatus!.startsWith('تلاوة أونلاين') ||
             e.audioStatus!.startsWith('موجود • الترخيص:')),
         isTrue);
-    // الصوت التجريبي يظهر لولي الأمر مع تنبيه أنه غير صالح للنشر.
+    // ترخيص الصوت يظهر لولي الأمر: مجاني غير تجاري مع نسبته لـElevenLabs.
     expect(
-        lessons.any((e) => e.audioStatus!.contains('نسخة تجريبية')), isTrue);
+        lessons.any((e) => e.audioStatus!.contains('استخدام غير تجاري')), isTrue);
     expect(lessons.any((e) => e.audioStatus!.startsWith('تلاوة أونلاين')), isTrue);
   });
 

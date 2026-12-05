@@ -2,8 +2,8 @@
 to the matching choose step of each a_* lesson (only when the file exists)."""
 import json, os, re, glob
 
-LIC = ("مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — نسخة تجريبية للاختبار فقط؛ "
-       "الخطة المجانية لا تسمح بالاستخدام التجاري، فيُستبدل بتسجيل مرخّص قبل النشر.")
+LIC = ("مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — "
+       "التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة.")
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 linked = 0
 for mp3 in sorted(glob.glob(os.path.join(root, 'assets/audio/atfal/*.mp3'))):
