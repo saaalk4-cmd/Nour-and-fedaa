@@ -51,6 +51,7 @@ flutter:
     - assets/audio/nashia/
     - assets/audio/murahiqun/
     - assets/brand/
+    - assets/brand/icons/
     - assets/fonts/
   fonts:
     - family: Baloo

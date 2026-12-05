@@ -187,6 +187,7 @@ class TweenHome extends StatelessWidget {
                       title: s.title,
                       color: AppColors.cream,
                       accent: s.color,
+                      iconAsset: s.iconAsset,
                       soon: s.soon,
                       emojiSize: 26,
                       titleSize: 16,

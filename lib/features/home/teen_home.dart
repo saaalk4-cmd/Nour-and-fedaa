@@ -107,10 +107,13 @@ class TeenHome extends StatelessWidget {
                         children: [
                           SizedBox(
                             width: 36,
-                            child: Text(t.emoji,
-                                textAlign: TextAlign.center,
-                                style: const TextStyle(
-                                    fontSize: 22, color: AppColors.cream)),
+                            child: t.iconAsset != null
+                                ? Image.asset(t.iconAsset!,
+                                    height: 34, excludeFromSemantics: true)
+                                : Text(t.emoji,
+                                    textAlign: TextAlign.center,
+                                    style: const TextStyle(
+                                        fontSize: 22, color: AppColors.cream)),
                           ),
                           const SizedBox(width: 10),
                           Expanded(

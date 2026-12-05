@@ -106,6 +106,7 @@ class KidsHome extends StatelessWidget {
                       title: s.title,
                       color: AppColors.cream,
                       accent: s.color,
+                      iconAsset: s.iconAsset,
                       emojiSize: 34,
                       titleSize: 19,
                       onTap: () => context.push('/section/${s.id}'),

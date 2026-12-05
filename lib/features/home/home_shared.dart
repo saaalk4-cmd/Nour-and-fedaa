@@ -121,9 +121,13 @@ class SectionCard extends StatelessWidget {
     this.textColor = AppColors.navy,
     this.emojiSize = 40,
     this.titleSize = 20,
+    this.iconAsset,
   });
 
   final String emoji;
+
+  /// أيقونة مجسّمة تحلّ محل الإيموجي (تظهر بلا دائرة: لها ظلّها وعمقها).
+  final String? iconAsset;
   final String title;
   final Color color;
   final Color? accent;
@@ -157,7 +161,13 @@ class SectionCard extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                if (accent != null)
+                if (iconAsset != null && !soon)
+                  Image.asset(iconAsset!,
+                      width: emojiSize * 2.1,
+                      height: emojiSize * 2.1,
+                      filterQuality: FilterQuality.medium,
+                      excludeFromSemantics: true)
+                else if (accent != null)
                   IconBubble(
                       color: accent!, size: emojiSize * 1.7, child: glyph)
                 else

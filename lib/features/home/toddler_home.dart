@@ -62,6 +62,7 @@ class ToddlerHome extends StatelessWidget {
                             title: t.title,
                             color: t.color,
                             soon: t.soon,
+                            iconAsset: t.iconAsset,
                             emojiSize: t.emoji.length > 2 ? 34 : 52,
                             titleSize: 22,
                             onTap: () => context.push('/section/${t.id}'),
