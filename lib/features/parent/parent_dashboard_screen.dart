@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/feedback/sfx.dart';
 import '../../data/models/child.dart';
 import '../../data/providers.dart';
 import '../../domain/reminders.dart';
@@ -133,6 +134,7 @@ class _ParentDashboardScreenState extends ConsumerState<ParentDashboardScreen> {
           ),
           const SizedBox(height: 24),
           const _RemindersSection(),
+          const _SfxSwitch(),
           const SizedBox(height: 24),
           Text('الأقسام الظاهرة للأطفال', style: titleStyle),
           const SizedBox(height: 8),
@@ -359,4 +361,29 @@ class _RemindersSection extends ConsumerWidget {
       ],
     );
   }
+}
+
+/// أصوات التفاعل والاهتزاز داخل الدروس (مفعّلة افتراضيًا).
+class _SfxSwitch extends ConsumerStatefulWidget {
+  const _SfxSwitch();
+
+  @override
+  ConsumerState<_SfxSwitch> createState() => _SfxSwitchState();
+}
+
+class _SfxSwitchState extends ConsumerState<_SfxSwitch> {
+  bool _on = Sfx.enabled;
+
+  @override
+  Widget build(BuildContext context) => SwitchListTile(
+        key: const Key('sfx_switch'),
+        title: const Text('🔔  أصوات التفاعل والاهتزاز'),
+        subtitle: const Text('نقرة خفيفة، وجرس عند الإجابة الصحيحة'),
+        value: _on,
+        onChanged: (v) async {
+          setState(() => _on = v);
+          Sfx.enabled = v;
+          await ref.read(settingsRepositoryProvider).setSfxEnabled(v);
+        },
+      );
 }

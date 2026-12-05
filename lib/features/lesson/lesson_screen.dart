@@ -3,7 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../core/feedback/sfx.dart';
 import '../../core/widgets/celebration.dart';
+import '../../core/widgets/tactile.dart';
 import '../../data/lesson_audio.dart';
 import '../../data/providers.dart';
 import '../../domain/course_session.dart';
@@ -85,7 +87,10 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
       _heard = false;
       _wrong.clear();
       _solved = false;
-      if (_step.type == StepType.reward) _complete();
+      if (_step.type == StepType.reward) {
+        Sfx.play(SfxSound.cheer);
+        _complete();
+      }
     });
     _autoPlayQuestion();
   }
@@ -157,6 +162,25 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
 
   @override
   Widget build(BuildContext context) {
+    final steps = widget.lesson.steps.length;
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(24, 4, 24, 0),
+          child: GlossyBar(
+            key: const Key('lesson_progress'),
+            value: steps <= 1 ? 1 : _index / (steps - 1),
+            height: 14,
+            color: AppColors.leaf,
+            track: const Color(0xFFEBDDBE),
+          ),
+        ),
+        Expanded(child: _stepView()),
+      ],
+    );
+  }
+
+  Widget _stepView() {
     switch (_step.type) {
       case StepType.listen:
         return _page(
@@ -230,30 +254,36 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
                 : praiseFor(widget.lesson.id),
             for (final b in _newBadges) '${b.emoji} ${b.title}',
           ].join('\n'),
-          next: FilledButton(
+          next: _wideButton(
             key: const Key('finish_button'),
-            style: _nextStyle,
-            onPressed: () =>
-                context.canPop() ? context.pop() : context.go('/home'),
-            child: const Icon(Icons.check_rounded, size: 40),
+            icon: Icons.check_rounded,
+            color: AppColors.leaf,
+            onTap: () => context.canPop() ? context.pop() : context.go('/home'),
           ),
         ));
     }
   }
 
-  static final _nextStyle = FilledButton.styleFrom(
-    backgroundColor: AppColors.navy,
-    foregroundColor: AppColors.cream,
-    minimumSize: const Size(140, 72),
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(36)),
-  );
-
-  Widget _nextButton() => FilledButton(
-        key: const Key('next_button'),
-        style: _nextStyle,
-        onPressed: _next,
+  Widget _wideButton({
+    required Key key,
+    required IconData icon,
+    required VoidCallback onTap,
+    Color color = AppColors.navy,
+  }) =>
+      Tactile(
+        tapKey: key,
+        color: color,
+        radius: 32,
+        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 64),
+        onTap: onTap,
         // arrow_forward ينعكس تلقائيًا في RTL فيشير لليسار (للأمام).
-        child: const Icon(Icons.arrow_forward_rounded, size: 40),
+        child: Icon(icon, size: 40, color: Colors.white),
+      );
+
+  Widget _nextButton() => _wideButton(
+        key: const Key('next_button'),
+        icon: Icons.arrow_forward_rounded,
+        onTap: _next,
       );
 
   Widget _bigButton({
@@ -261,18 +291,17 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
     required IconData icon,
     required VoidCallback? onTap,
   }) =>
-      Material(
-        color: onTap == null ? Colors.grey.shade400 : AppColors.terracotta,
-        shape: const CircleBorder(),
-        child: InkWell(
-          key: key,
-          customBorder: const CircleBorder(),
-          onTap: onTap,
-          child: SizedBox(
-            width: 160,
-            height: 160,
-            child: Icon(icon, size: 90, color: Colors.white),
-          ),
+      Tactile(
+        tapKey: key,
+        color: onTap == null ? const Color(0xFFB9B4AA) : AppColors.terracotta,
+        radius: 80,
+        depth: 8,
+        padding: EdgeInsets.zero,
+        onTap: onTap,
+        child: SizedBox(
+          width: 156,
+          height: 156,
+          child: Icon(icon, size: 90, color: Colors.white),
         ),
       );
 
@@ -359,19 +388,36 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
             // بعد الخطأ: الفانوس يفكّر مع الطفل، تشجيع لا لوم.
             SizedBox(
               height: 72,
-              child: _wrong.isNotEmpty && !_solved
-                  ? Row(
-                      key: const Key('try_again'),
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        const Mascot(size: 68, pose: MascotPose.think),
-                        const SizedBox(width: 8),
-                        _textFree
-                            ? const Text('🔁', style: TextStyle(fontSize: 32))
-                            : Text('حاول مرة أخرى', style: t.titleMedium),
-                      ],
+              child: _solved
+                  ? PopIn(
+                      child: Row(
+                        key: const Key('well_done'),
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          const Mascot(size: 68, pose: MascotPose.cheer),
+                          const SizedBox(width: 8),
+                          _textFree
+                              ? const Text('⭐', style: TextStyle(fontSize: 34))
+                              : Text('أحسنت!',
+                                  style: t.titleLarge
+                                      ?.copyWith(color: AppColors.leaf)),
+                        ],
+                      ),
                     )
-                  : null,
+                  : _wrong.isNotEmpty
+                      ? Row(
+                          key: const Key('try_again'),
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            const Mascot(size: 68, pose: MascotPose.think),
+                            const SizedBox(width: 8),
+                            _textFree
+                                ? const Text('🔁',
+                                    style: TextStyle(fontSize: 32))
+                                : Text('حاول مرة أخرى', style: t.titleLarge),
+                          ],
+                        )
+                      : null,
             ),
             const SizedBox(height: 16),
             SizedBox(height: 72, child: _solved ? _nextButton() : null),
@@ -385,30 +431,37 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
     final isRight = _solved && i == step.answer;
     final isWrong = _wrong.contains(i);
     final bg = isRight
-        ? const Color(0xFFCFE8C9)
+        ? const Color(0xFFDDF2D6)
         : isWrong
             ? Colors.grey.shade300
             : Colors.white;
-    return Material(
-      color: bg,
-      borderRadius: BorderRadius.circular(24),
-      child: InkWell(
-        key: Key('option_$i'),
-        borderRadius: BorderRadius.circular(24),
+    return Shake(
+      trigger: isWrong ? 1 : 0,
+      child: Tactile(
+        tapKey: Key('option_$i'),
+        sound: false,
+        color: bg,
+        radius: 24,
+        depth: 5,
+        padding: EdgeInsets.zero,
+        border: isRight ? AppColors.leaf : null,
+        gradient: false,
         onTap: _solved || isWrong
             ? null
             : () => setState(() {
                   if (i == step.answer) {
                     _solved = true;
+                    Sfx.play(SfxSound.correct);
                   } else {
                     _wrong.add(i);
+                    Sfx.play(SfxSound.wrong);
                   }
                 }),
         child: Container(
           width: _isLong(step) ? 300 : 130,
-          height: _isLong(step) ? null : 140,
+          height: _isLong(step) ? null : 136,
           constraints:
-              _isLong(step) ? const BoxConstraints(minHeight: 96) : null,
+              _isLong(step) ? const BoxConstraints(minHeight: 92) : null,
           padding: _isLong(step)
               ? const EdgeInsets.symmetric(vertical: 12)
               : EdgeInsets.zero,

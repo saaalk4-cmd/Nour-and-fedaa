@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
+import '../feedback/sfx.dart';
 import '../theme/app_theme.dart';
 
 /// يُغمّق اللون أو يفتّحه بنسبة (سالب = أغمق).
@@ -26,6 +27,7 @@ class Tactile extends StatefulWidget {
     this.border,
     this.gradient = true,
     this.tapKey,
+    this.sound = true,
   });
 
   final Widget child;
@@ -39,6 +41,9 @@ class Tactile extends StatefulWidget {
 
   /// مفتاح لعنصر اللمس نفسه (للاختبارات).
   final Key? tapKey;
+
+  /// نقرة صوتية عند اللمس (تُطفأ حين يصدر صاحبها صوتًا خاصًا).
+  final bool sound;
 
   @override
   State<Tactile> createState() => _TactileState();
@@ -65,7 +70,12 @@ class _TactileState extends State<Tactile> {
         onTapDown: (_) => _set(true),
         onTapUp: (_) => _set(false),
         onTapCancel: () => _set(false),
-        onTap: widget.onTap,
+        onTap: widget.onTap == null
+            ? null
+            : () {
+                if (widget.sound) Sfx.play(SfxSound.tap);
+                widget.onTap!();
+              },
         child: Padding(
           padding: EdgeInsets.only(bottom: widget.depth),
           child: Stack(
@@ -360,5 +370,44 @@ class GlossyBar extends StatelessWidget {
             ),
           ),
         ),
+      );
+}
+
+/// يهتزّ ما بداخله يمينًا ويسارًا كلما تغيّر [trigger]: «ليس هذا» بلا كلمة لوم.
+class Shake extends StatefulWidget {
+  const Shake({super.key, required this.trigger, required this.child});
+
+  final int trigger;
+  final Widget child;
+
+  @override
+  State<Shake> createState() => _ShakeState();
+}
+
+class _ShakeState extends State<Shake> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+      vsync: this, duration: const Duration(milliseconds: 420));
+
+  @override
+  void didUpdateWidget(Shake old) {
+    super.didUpdateWidget(old);
+    final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    if (old.trigger != widget.trigger && !reduce) _c.forward(from: 0);
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+        animation: _c,
+        builder: (_, child) => Transform.translate(
+          offset: Offset(sin(_c.value * pi * 6) * 10 * (1 - _c.value), 0),
+          child: child,
+        ),
+        child: widget.child,
       );
 }

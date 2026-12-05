@@ -215,43 +215,54 @@ class HadithStepView extends ConsumerWidget {
       loading: () => const Center(child: CircularProgressIndicator()),
       error: (_, __) => const Center(child: Text('تعذّر تحميل الحديث')),
       data: (h) => SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.all(24),
-          children: [
-            const Text('📜', textAlign: TextAlign.center, style: TextStyle(fontSize: 64)),
-            const SizedBox(height: 12),
-            Text('عن ${h.narrator}',
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.titleMedium),
-            const SizedBox(height: 12),
-            Container(
-              padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(24),
-                border: Border.all(color: AppColors.gold, width: 2),
-              ),
-              child: Text(h.matn,
-                  key: const Key('hadith_matn'),
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                      fontSize: 24, height: 1.9, color: AppColors.navy)),
-            ),
-            const SizedBox(height: 12),
-            Text('${h.reference}${h.grade == null ? '' : ' — ${h.grade}'}',
-                key: const Key('hadith_ref'),
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.titleSmall),
-            TextButton.icon(
-              key: const Key('hadith_source'),
-              onPressed: () => openExternalForParent(context, ref, h.url),
-              icon: const Icon(Icons.lock_outline, size: 18),
-              label: const Text('المصدر (لولي الأمر)'),
-            ),
-            const SizedBox(height: 16),
-            Center(child: SizedBox(height: 72, child: next)),
-          ],
-        ),
+        child: Column(children: [
+          Expanded(
+              child: SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const Text('📜',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 64)),
+                  const SizedBox(height: 12),
+                  Text('عن ${h.narrator}',
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.titleMedium),
+                  const SizedBox(height: 12),
+                  Container(
+                    padding: const EdgeInsets.all(20),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(24),
+                      border: Border.all(color: AppColors.gold, width: 2),
+                    ),
+                    child: Text(h.matn,
+                        key: const Key('hadith_matn'),
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                            fontSize: 24, height: 1.9, color: AppColors.navy)),
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                      '${h.reference}${h.grade == null ? '' : ' — ${h.grade}'}',
+                      key: const Key('hadith_ref'),
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.titleSmall),
+                  TextButton.icon(
+                    key: const Key('hadith_source'),
+                    onPressed: () => openExternalForParent(context, ref, h.url),
+                    icon: const Icon(Icons.lock_outline, size: 18),
+                    label: const Text('المصدر (لولي الأمر)'),
+                  ),
+                ]),
+          )),
+          // «التالي» ثابت أسفل الشاشة: لا يضيع تحت نص طويل.
+          Padding(
+            padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
+            child: Center(child: SizedBox(height: 72, child: next)),
+          ),
+        ]),
       ),
     );
   }

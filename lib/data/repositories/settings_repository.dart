@@ -112,4 +112,10 @@ class SettingsRepository {
     await _set('reminder_hour', s.hour.toString());
     await _set('reminder_weekly', s.weekly ? '1' : '0');
   }
+
+  // ---------- أصوات التفاعل ----------
+
+  Future<bool> sfxEnabled() async => await _get('sfx_on') != '0';
+
+  Future<void> setSfxEnabled(bool on) => _set('sfx_on', on ? '1' : '0');
 }

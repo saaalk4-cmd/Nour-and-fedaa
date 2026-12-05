@@ -45,6 +45,7 @@ flutter:
     - assets/content/hadith/
     - assets/content/sessions/
     - assets/audio/
+    - assets/sfx/
     - assets/audio/by/
     - assets/audio/atfal/
     - assets/audio/nashia/

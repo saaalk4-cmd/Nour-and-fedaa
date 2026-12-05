@@ -5,8 +5,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'app.dart';
+import 'core/feedback/sfx.dart';
 import 'core/widgets/friendly_error.dart';
 import 'data/providers.dart';
+import 'data/repositories/settings_repository.dart';
 import 'firebase_options.dart';
 
 Future<void> main() async {
@@ -18,6 +20,9 @@ Future<void> main() async {
           [f], await rootBundle.loadString('assets/fonts/OFL-$f.txt'));
     }
   });
+  try {
+    Sfx.enabled = await SettingsRepository().sfxEnabled();
+  } catch (_) {/* الافتراضي: مفعّلة */}
   var firebaseReady = false;
   final options = DefaultFirebaseOptions.currentPlatform;
   if (options != null) {
