@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/feedback/sfx.dart';
+import '../../core/theme/app_theme.dart';
 import '../../data/models/child.dart';
 import '../../data/providers.dart';
 import '../../domain/reminders.dart';
@@ -13,7 +14,8 @@ import '../../domain/badges.dart';
 import '../home/sections.dart';
 
 class _ChildStats {
-  const _ChildStats(this.lessons, this.totalMinutes, this.todayMinutes, this.levels, this.badges, this.dueReviews);
+  const _ChildStats(this.lessons, this.totalMinutes, this.todayMinutes,
+      this.levels, this.badges, this.dueReviews);
   final int lessons;
   final int totalMinutes;
   final int todayMinutes;
@@ -27,8 +29,9 @@ final _childStatsProvider =
   final repo = ref.watch(childRepositoryProvider);
   final lessons = await repo.completedLessons(childId);
   final seconds = await repo.totalSecondsUsed(childId);
-  final today =
-      await ref.watch(usageRepositoryProvider).secondsOn(childId, DateTime.now());
+  final today = await ref
+      .watch(usageRepositoryProvider)
+      .secondsOn(childId, DateTime.now());
   final levels = await ref.watch(placementRepositoryProvider).levels(childId);
   final badges = await ref.watch(badgeRepositoryProvider).earned(childId);
   final due = (await ref.watch(reviewRepositoryProvider).due(childId)).length;
@@ -79,22 +82,23 @@ class _ParentDashboardScreenState extends ConsumerState<ParentDashboardScreen> {
     final titleStyle = Theme.of(context).textTheme.titleLarge;
 
     return Scaffold(
+      backgroundColor: const Color(0xFFF4EEE2),
       appBar: AppBar(title: const Text('لوحة ولي الأمر')),
       body: ListView(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         children: [
-          ListTile(
+          _Section(
+              child: ListTile(
             key: const Key('parents_corner_tile'),
             contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.menu_book_outlined),
             title: const Text('قسم الوالدين'),
-            subtitle: const Text('المنهج، المصادر وحالة المراجعة، الخصوصية، الرمز'),
+            subtitle:
+                const Text('المنهج، المصادر وحالة المراجعة، الخصوصية، الرمز'),
             trailing: const Icon(Icons.chevron_left),
             onTap: () => context.push('/parent/about'),
-          ),
-          const Divider(),
-          Text('الأطفال', style: titleStyle),
-          const SizedBox(height: 12),
+          )),
+          _Heading('👨‍👩‍👧', 'الأطفال', titleStyle),
           children.when(
             loading: () => const Center(child: CircularProgressIndicator()),
             error: (_, __) => const Text('تعذر تحميل البيانات'),
@@ -108,52 +112,98 @@ class _ParentDashboardScreenState extends ConsumerState<ParentDashboardScreen> {
             icon: const Icon(Icons.add),
             label: const Text('إضافة طفل'),
           ),
-          const SizedBox(height: 24),
-          Text('الحد اليومي للاستخدام', style: titleStyle),
-          const SizedBox(height: 4),
-          const Text(
-              'الموصى به للصغار نصف ساعة أو أقل، والأفضل المشاركة مع الطفل'),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 8,
+          _Heading('⏱️', 'الحد اليومي للاستخدام', titleStyle),
+          _Section(
+              child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              for (final m in SettingsRepository.dailyLimitChoices)
-                ChoiceChip(
-                  key: Key('limit_$m'),
-                  label: Text(limitLabel(m)),
-                  selected: limit == m,
-                  onSelected: (_) async {
-                    await ref
-                        .read(settingsRepositoryProvider)
-                        .setDailyLimitMinutes(m);
-                    ref.invalidate(dailyLimitProvider);
-                    ref.read(syncServiceProvider)?.pushSettingsInBackground();
-                  },
-                ),
+              const Text(
+                  'الموصى به للصغار نصف ساعة أو أقل، والأفضل المشاركة مع الطفل'),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                children: [
+                  for (final m in SettingsRepository.dailyLimitChoices)
+                    ChoiceChip(
+                      key: Key('limit_$m'),
+                      label: Text(limitLabel(m)),
+                      selected: limit == m,
+                      onSelected: (_) async {
+                        await ref
+                            .read(settingsRepositoryProvider)
+                            .setDailyLimitMinutes(m);
+                        ref.invalidate(dailyLimitProvider);
+                        ref
+                            .read(syncServiceProvider)
+                            ?.pushSettingsInBackground();
+                      },
+                    ),
+                ],
+              ),
             ],
-          ),
-          const SizedBox(height: 24),
-          const _RemindersSection(),
-          const _SfxSwitch(),
-          const SizedBox(height: 24),
-          Text('الأقسام الظاهرة للأطفال', style: titleStyle),
-          const SizedBox(height: 8),
-          for (final s in appSections)
-            SwitchListTile(
-              title: Text('${s.emoji}  ${s.title}'),
-              value: states[s.id] ?? true,
-              onChanged: (v) async {
-                await ref
-                    .read(settingsRepositoryProvider)
-                    .setSectionEnabled(s.id, v);
-                ref.invalidate(sectionStatesProvider);
-                ref.read(syncServiceProvider)?.pushSettingsInBackground();
-              },
-            ),
+          )),
+          _Heading('🔔', 'التذكيرات والأصوات', titleStyle),
+          const _Section(
+              child: Column(children: [_RemindersSection(), _SfxSwitch()])),
+          _Heading('🧩', 'الأقسام الظاهرة للأطفال', titleStyle),
+          _Section(
+              child: Column(children: [
+            for (final s in appSections)
+              SwitchListTile(
+                title: Text('${s.emoji}  ${s.title}'),
+                value: states[s.id] ?? true,
+                onChanged: (v) async {
+                  await ref
+                      .read(settingsRepositoryProvider)
+                      .setSectionEnabled(s.id, v);
+                  ref.invalidate(sectionStatesProvider);
+                  ref.read(syncServiceProvider)?.pushSettingsInBackground();
+                },
+              ),
+          ])),
         ],
       ),
     );
   }
+}
+
+/// عنوان قسم في اللوحة.
+class _Heading extends StatelessWidget {
+  const _Heading(this.icon, this.text, this.style);
+  final String icon, text;
+  final TextStyle? style;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.fromLTRB(4, 22, 4, 10),
+        child: Text('$icon  $text', style: style),
+      );
+}
+
+/// بطاقة بيضاء تجمع إعدادات متقاربة.
+class _Section extends StatelessWidget {
+  const _Section({required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(22),
+          boxShadow: [
+            BoxShadow(
+                color: AppColors.navy.withValues(alpha: 0.06),
+                blurRadius: 12,
+                offset: const Offset(0, 4)),
+          ],
+        ),
+        // Material لا Container ملوّن: حتى تظهر لمسات القوائم بداخله.
+        child: Material(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(22),
+          clipBehavior: Clip.antiAlias,
+          child: Padding(padding: const EdgeInsets.all(14), child: child),
+        ),
+      );
 }
 
 class _ChildCard extends ConsumerWidget {
@@ -161,7 +211,8 @@ class _ChildCard extends ConsumerWidget {
 
   final Child child;
 
-  Future<void> _changeBand(BuildContext context, WidgetRef ref, AgeBand? b) async {
+  Future<void> _changeBand(
+      BuildContext context, WidgetRef ref, AgeBand? b) async {
     await ref.read(childRepositoryProvider).setBand(child.id, b);
     ref.read(syncServiceProvider)?.pushChildInBackground(child.id);
     ref.invalidate(childrenProvider);
@@ -202,9 +253,19 @@ class _ChildCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final stats = ref.watch(_childStatsProvider(child.id));
     final auto = bandForAge(child.ageYears());
-    return Card(
+    return Container(
       margin: const EdgeInsets.only(bottom: 12),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(22),
+        border: Border(top: BorderSide(color: AppColors.gold, width: 5)),
+        boxShadow: [
+          BoxShadow(
+              color: AppColors.navy.withValues(alpha: 0.06),
+              blurRadius: 12,
+              offset: const Offset(0, 4)),
+        ],
+      ),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -245,7 +306,8 @@ class _ChildCard extends ConsumerWidget {
                       'الإجمالي: ${toArabicDigits(s.totalMinutes)} د'),
                   if (s.dueReviews > 0) ...[
                     const SizedBox(height: 6),
-                    Text('مراجعات مستحقة اليوم: ${toArabicDigits(s.dueReviews)}'),
+                    Text(
+                        'مراجعات مستحقة اليوم: ${toArabicDigits(s.dueReviews)}'),
                   ],
                   if (s.badges.isNotEmpty) ...[
                     const SizedBox(height: 6),
@@ -310,7 +372,8 @@ class _RemindersSection extends ConsumerWidget {
       if (!ok) {
         if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-              content: Text('اسمح لبراق بالإشعارات من إعدادات الهاتف لتصلك التذكيرات')));
+              content: Text(
+                  'اسمح لبراق بالإشعارات من إعدادات الهاتف لتصلك التذكيرات')));
         }
         return;
       }
