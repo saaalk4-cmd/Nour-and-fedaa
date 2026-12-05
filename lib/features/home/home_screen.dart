@@ -37,7 +37,8 @@ class HomeScreen extends ConsumerWidget {
           return const Scaffold(body: SizedBox.shrink());
         }
         if (ref.watch(limitReachedProvider)) return const TimeUpScreen();
-        final grad = ref.watch(graduationProvider((c.id, c.band()))).valueOrNull;
+        final grad =
+            ref.watch(graduationProvider((c.id, c.band()))).valueOrNull;
         if (grad != null && !ref.watch(graduationSeenProvider).contains(c.id)) {
           return GraduationScreen(child: c, band: grad);
         }

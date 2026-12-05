@@ -1,0 +1,364 @@
+import 'dart:math';
+
+import 'package:flutter/material.dart';
+
+import '../theme/app_theme.dart';
+
+/// يُغمّق اللون أو يفتّحه بنسبة (سالب = أغمق).
+Color shade(Color c, double amount) {
+  final h = HSLColor.fromColor(c);
+  return h
+      .withLightness((h.lightness + amount).clamp(0.0, 1.0).toDouble())
+      .toColor();
+}
+
+/// زر/بطاقة مجسّمة: سطح بتدرّج لوني فوق «حافة» أغمق تحته.
+/// عند اللمس ينزل السطح على حافته كزر حقيقي، ثم يرتد.
+class Tactile extends StatefulWidget {
+  const Tactile({
+    super.key,
+    required this.child,
+    required this.color,
+    this.onTap,
+    this.radius = 26,
+    this.depth = 6,
+    this.padding = const EdgeInsets.all(16),
+    this.border,
+    this.gradient = true,
+    this.tapKey,
+  });
+
+  final Widget child;
+  final Color color;
+  final VoidCallback? onTap;
+  final double radius;
+  final double depth;
+  final EdgeInsetsGeometry padding;
+  final Color? border;
+  final bool gradient;
+
+  /// مفتاح لعنصر اللمس نفسه (للاختبارات).
+  final Key? tapKey;
+
+  @override
+  State<Tactile> createState() => _TactileState();
+}
+
+class _TactileState extends State<Tactile> {
+  bool _down = false;
+
+  void _set(bool v) {
+    if (widget.onTap != null && _down != v) setState(() => _down = v);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = widget.color;
+    final lip = shade(c, -0.16);
+    final r = BorderRadius.circular(widget.radius);
+    final press = _down ? widget.depth - 1 : 0.0;
+    return Semantics(
+      button: widget.onTap != null,
+      child: GestureDetector(
+        key: widget.tapKey,
+        behavior: HitTestBehavior.opaque,
+        onTapDown: (_) => _set(true),
+        onTapUp: (_) => _set(false),
+        onTapCancel: () => _set(false),
+        onTap: widget.onTap,
+        child: Padding(
+          padding: EdgeInsets.only(bottom: widget.depth),
+          child: Stack(
+            clipBehavior: Clip.none,
+            children: [
+              // الحافة
+              Positioned.fill(
+                top: widget.depth,
+                bottom: -widget.depth,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: lip,
+                    borderRadius: r,
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.22),
+                        blurRadius: 14,
+                        offset: const Offset(0, 6),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              // السطح
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 90),
+                curve: Curves.easeOut,
+                transform: Matrix4.translationValues(0, press, 0),
+                padding: widget.padding,
+                decoration: BoxDecoration(
+                  borderRadius: r,
+                  color: widget.gradient ? null : c,
+                  gradient: widget.gradient
+                      ? LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [shade(c, 0.07), c],
+                        )
+                      : null,
+                  border: Border.all(
+                      color: widget.border ?? shade(c, 0.12), width: 1.5),
+                ),
+                child: widget.child,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// أيقونة داخل دائرة لامعة بتدرّج: بديل أنظف من الإيموجي العاري.
+class IconBubble extends StatelessWidget {
+  const IconBubble({
+    super.key,
+    required this.child,
+    required this.color,
+    this.size = 56,
+  });
+
+  final Widget child;
+  final Color color;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        width: size,
+        height: size,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: RadialGradient(
+            center: const Alignment(-0.35, -0.45),
+            radius: 0.9,
+            colors: [shade(color, 0.18), color, shade(color, -0.1)],
+            stops: const [0, 0.6, 1],
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: shade(color, -0.25).withValues(alpha: 0.45),
+              blurRadius: 10,
+              offset: const Offset(0, 4),
+            ),
+          ],
+        ),
+        child: FittedBox(
+          child: Padding(padding: EdgeInsets.all(size * 0.16), child: child),
+        ),
+      );
+}
+
+/// سماء الليل: تدرّج كحلي، نجوم ثابتة تتلألأ بهدوء، وزخرفة نجمة ثمانية خافتة.
+class NightSky extends StatefulWidget {
+  const NightSky({super.key, required this.child});
+
+  final Widget child;
+
+  /// يُطفأ في الاختبارات لأن التلألؤ لا ينتهي.
+  static bool animate = true;
+
+  @override
+  State<NightSky> createState() => _NightSkyState();
+}
+
+class _NightSkyState extends State<NightSky>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _c =
+      AnimationController(vsync: this, duration: const Duration(seconds: 4));
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    if (NightSky.animate && !reduce && !_c.isAnimating) {
+      _c.repeat(reverse: true);
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Stack(
+        children: [
+          Positioned.fill(
+            child: DecoratedBox(
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Color(0xFF1C2A5E),
+                    AppColors.navy,
+                    Color(0xFF0A1024)
+                  ],
+                  stops: [0, 0.45, 1],
+                ),
+              ),
+            ),
+          ),
+          Positioned.fill(
+            child: RepaintBoundary(
+              child: AnimatedBuilder(
+                animation: _c,
+                builder: (_, __) => CustomPaint(painter: _SkyPainter(_c.value)),
+              ),
+            ),
+          ),
+          widget.child,
+        ],
+      );
+}
+
+class _SkyPainter extends CustomPainter {
+  _SkyPainter(this.t);
+  final double t;
+
+  static final _stars = () {
+    final r = Random(11);
+    return [
+      for (var i = 0; i < 46; i++)
+        (
+          r.nextDouble(),
+          r.nextDouble() * 0.7,
+          0.6 + r.nextDouble() * 1.6,
+          r.nextDouble()
+        )
+    ];
+  }();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    // زخرفة: نجوم ثمانية خافتة في شبكة.
+    final pattern = Paint()
+      ..color = AppColors.gold.withValues(alpha: 0.05)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.2;
+    const cell = 92.0;
+    for (var y = -cell / 2; y < size.height + cell; y += cell) {
+      for (var x = -cell / 2; x < size.width + cell; x += cell) {
+        _octagram(canvas, Offset(x, y), cell * 0.32, pattern);
+      }
+    }
+    // النجوم
+    final p = Paint();
+    for (final (x, y, s, phase) in _stars) {
+      final tw = 0.35 + 0.65 * (0.5 + 0.5 * sin((t + phase) * pi * 2));
+      p.color = Colors.white.withValues(alpha: 0.25 + 0.55 * tw);
+      canvas.drawCircle(Offset(x * size.width, y * size.height), s, p);
+    }
+  }
+
+  void _octagram(Canvas c, Offset o, double r, Paint p) {
+    for (var k = 0; k < 2; k++) {
+      final path = Path();
+      for (var i = 0; i < 4; i++) {
+        final a = k * pi / 4 + i * pi / 2;
+        final pt = o + Offset(cos(a), sin(a)) * r;
+        i == 0 ? path.moveTo(pt.dx, pt.dy) : path.lineTo(pt.dx, pt.dy);
+      }
+      path.close();
+      c.drawPath(path, p);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_SkyPainter old) => old.t != t;
+}
+
+/// كبسولة زجاجية صغيرة (عدّاد النجوم، الأيام المتتالية…).
+class GlassPill extends StatelessWidget {
+  const GlassPill({super.key, required this.icon, required this.label});
+
+  final String icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        decoration: BoxDecoration(
+          color: Colors.white.withValues(alpha: 0.10),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: Colors.white.withValues(alpha: 0.18)),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(icon, style: const TextStyle(fontSize: 17)),
+            const SizedBox(width: 6),
+            Text(label,
+                style: const TextStyle(
+                    color: AppColors.cream,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w800)),
+          ],
+        ),
+      );
+}
+
+/// شريط تقدّم سميك بلمعة، يمتلئ بحركة.
+class GlossyBar extends StatelessWidget {
+  const GlossyBar({
+    super.key,
+    required this.value,
+    this.height = 14,
+    this.color = AppColors.gold,
+    this.track = const Color(0x33FFFFFF),
+  });
+
+  final double value;
+  final double height;
+  final Color color;
+  final Color track;
+
+  @override
+  Widget build(BuildContext context) => TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0, end: value.clamp(0, 1).toDouble()),
+        duration: const Duration(milliseconds: 900),
+        curve: Curves.easeOutCubic,
+        builder: (_, v, __) => Container(
+          height: height,
+          decoration: BoxDecoration(
+            color: track,
+            borderRadius: BorderRadius.circular(height),
+          ),
+          alignment: AlignmentDirectional.centerStart,
+          child: FractionallySizedBox(
+            widthFactor: v == 0 ? 0.0001 : v,
+            child: Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(height),
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [shade(color, 0.12), color],
+                ),
+              ),
+              alignment: Alignment.topCenter,
+              padding: EdgeInsets.fromLTRB(
+                  height * 0.5, height * 0.2, height * 0.5, 0),
+              child: Container(
+                height: height * 0.22,
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.45),
+                  borderRadius: BorderRadius.circular(height),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+}

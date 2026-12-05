@@ -57,7 +57,8 @@ final achievementsProvider =
     } catch (_) {/* درس لم يعد موجودًا */}
   }
   final ids = {for (final (id, _) in done) id};
-  final course = await ref.watch(sessionRepositoryProvider).forBand(child.band());
+  final course =
+      await ref.watch(sessionRepositoryProvider).forBand(child.band());
   final units = <String>[];
   final byUnit = <int, List<bool>>{};
   final titles = <int, String>{};
@@ -68,7 +69,10 @@ final achievementsProvider =
   for (final e in byUnit.entries) {
     if (e.value.every((d) => d)) units.add(titles[e.key]!);
   }
-  final dates = [for (final (_, at) in done) if (at != null) at];
+  final dates = [
+    for (final (_, at) in done)
+      if (at != null) at
+  ];
   return Achievements(
     stars: child.stars,
     streak: streakDays(dates, DateTime.now()),

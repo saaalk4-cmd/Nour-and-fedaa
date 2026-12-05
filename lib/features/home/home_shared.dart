@@ -3,54 +3,89 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
-import '../../core/widgets/celebration.dart';
+import '../../core/widgets/tactile.dart';
 import '../../data/providers.dart';
 import '../../domain/arabic_digits.dart';
 
-/// شريط التنقل السفلي لفئات الأطفال الأكبر.
+/// شريط التنقل السفلي: كبسولة عائمة، والتبويب الحالي ذهبي.
 class HomeTabs extends StatelessWidget {
   const HomeTabs({super.key, this.dark = true});
 
   final bool dark;
 
+  static const _tabs = [
+    (Icons.home_rounded, 'الرئيسية', null),
+    (Icons.map_rounded, 'دروسي', '/course'),
+    (Icons.emoji_events_rounded, 'إنجازاتي', '/achievements'),
+    (Icons.person_rounded, 'حسابي', '/parent'),
+  ];
+
   @override
   Widget build(BuildContext context) {
-    return NavigationBarTheme(
-      data: NavigationBarThemeData(
-        backgroundColor: dark ? const Color(0xFF16204A) : Colors.white,
-        indicatorColor: AppColors.gold.withValues(alpha: 0.25),
-        labelTextStyle: WidgetStatePropertyAll(
-          TextStyle(
-            color: dark ? AppColors.cream : AppColors.navy,
-            fontWeight: FontWeight.w700,
-          ),
+    final fg = dark ? AppColors.cream : AppColors.navy;
+    return SafeArea(
+      top: false,
+      child: Container(
+        margin: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+        decoration: BoxDecoration(
+          color: dark ? const Color(0xFF1A2550) : Colors.white,
+          borderRadius: BorderRadius.circular(30),
+          border: Border.all(
+              color: dark
+                  ? Colors.white.withValues(alpha: 0.08)
+                  : AppColors.navy.withValues(alpha: 0.06)),
+          boxShadow: [
+            BoxShadow(
+                color: Colors.black.withValues(alpha: 0.3),
+                blurRadius: 20,
+                offset: const Offset(0, 8)),
+          ],
         ),
-        iconTheme: WidgetStatePropertyAll(
-          IconThemeData(color: dark ? AppColors.cream : AppColors.navy),
+        child: Row(
+          children: [
+            for (var i = 0; i < _tabs.length; i++)
+              Expanded(
+                child: Semantics(
+                  button: true,
+                  selected: i == 0,
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(22),
+                    onTap: _tabs[i].$3 == null
+                        ? null
+                        : () => context.push(_tabs[i].$3!),
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 200),
+                      padding: const EdgeInsets.symmetric(vertical: 6),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(22),
+                        gradient: i == 0
+                            ? const LinearGradient(
+                                begin: Alignment.topCenter,
+                                end: Alignment.bottomCenter,
+                                colors: [Color(0xFFF0C987), AppColors.gold])
+                            : null,
+                      ),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(_tabs[i].$1,
+                              size: 26, color: i == 0 ? AppColors.navy : fg),
+                          Text(_tabs[i].$2,
+                              style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w800,
+                                  color: i == 0
+                                      ? AppColors.navy
+                                      : fg.withValues(alpha: 0.8))),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+          ],
         ),
-      ),
-      child: NavigationBar(
-        selectedIndex: 0,
-        onDestinationSelected: (i) {
-          switch (i) {
-            case 1:
-              context.push('/course');
-            case 2:
-              context.push('/achievements');
-            case 3:
-              context.push('/parent');
-          }
-        },
-        destinations: const [
-          NavigationDestination(
-              icon: Icon(Icons.home_outlined), label: 'الرئيسية'),
-          NavigationDestination(
-              icon: Icon(Icons.menu_book_outlined), label: 'دروسي'),
-          NavigationDestination(
-              icon: Icon(Icons.emoji_events_outlined), label: 'إنجازاتي'),
-          NavigationDestination(
-              icon: Icon(Icons.person_outline), label: 'حسابي'),
-        ],
       ),
     );
   }
@@ -72,7 +107,8 @@ class ParentLockButton extends StatelessWidget {
   }
 }
 
-/// بلاطة قسم بحالتين: مفتوح أو مقفول «قريبًا».
+/// بلاطة قسم مجسّمة بحالتين: مفتوح أو مقفول «قريبًا».
+/// [accent] لون دائرة الأيقونة (لون القسم).
 class SectionCard extends StatelessWidget {
   const SectionCard({
     super.key,
@@ -80,6 +116,7 @@ class SectionCard extends StatelessWidget {
     required this.title,
     required this.color,
     required this.onTap,
+    this.accent,
     this.soon = false,
     this.textColor = AppColors.navy,
     this.emojiSize = 40,
@@ -89,6 +126,7 @@ class SectionCard extends StatelessWidget {
   final String emoji;
   final String title;
   final Color color;
+  final Color? accent;
   final VoidCallback onTap;
   final bool soon;
   final Color textColor;
@@ -97,51 +135,53 @@ class SectionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final glyph = Text(soon ? '🔒' : emoji,
+        style: TextStyle(
+            fontSize: emojiSize,
+            color: accent == null ? textColor : Colors.white,
+            fontWeight: FontWeight.w800,
+            height: 1.1));
     return Opacity(
       opacity: soon ? 0.6 : 1,
-      child: Bouncy(
-          child: Material(
+      child: Tactile(
         color: color,
-        borderRadius: BorderRadius.circular(26),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(26),
-          onTap: soon
-              ? () => ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('قريبًا إن شاء الله')),
-                  )
-              : onTap,
-          child: Padding(
-            padding: const EdgeInsets.all(8),
-            child: Center(
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(soon ? '🔒' : emoji,
-                        style: TextStyle(fontSize: emojiSize)),
-                    const SizedBox(height: 6),
-                    Text(
-                      title,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: textColor,
-                        fontSize: titleSize,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                    if (soon)
-                      Text('قريبًا إن شاء الله',
-                          style: TextStyle(
-                              color: textColor.withValues(alpha: 0.8),
-                              fontSize: 12)),
-                  ],
+        padding: const EdgeInsets.all(8),
+        onTap: soon
+            ? () => ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('قريبًا إن شاء الله')),
+                )
+            : onTap,
+        child: Center(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (accent != null)
+                  IconBubble(
+                      color: accent!, size: emojiSize * 1.7, child: glyph)
+                else
+                  glyph,
+                const SizedBox(height: 6),
+                Text(
+                  title,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: textColor,
+                    fontSize: titleSize,
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
-              ),
+                if (soon)
+                  Text('قريبًا إن شاء الله',
+                      style: TextStyle(
+                          color: textColor.withValues(alpha: 0.8),
+                          fontSize: 12)),
+              ],
             ),
           ),
         ),
-      )),
+      ),
     );
   }
 }
@@ -158,20 +198,46 @@ class TodaySessionCard extends ConsumerWidget {
     final doneCount = s.lessons.where(today.done.contains).length;
     return Padding(
       padding: const EdgeInsets.only(bottom: 16),
-      child: Bouncy(
-          child: Material(
+      child: Tactile(
+        tapKey: const Key('today_session_card'),
         color: AppColors.terracotta,
-        borderRadius: BorderRadius.circular(26),
-        child: InkWell(
-          key: const Key('today_session_card'),
-          borderRadius: BorderRadius.circular(26),
-          onTap: () => context.push('/session/${s.n}'),
-          child: Padding(
-            padding: const EdgeInsets.all(18),
-            child: Row(
+        depth: 7,
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+        onTap: () => context.push('/session/${s.n}'),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
               children: [
-                const Text('🗓️', style: TextStyle(fontSize: 42)),
-                const SizedBox(width: 14),
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.2),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Text(
+                      'الحصة ${toArabicDigits(s.n)} من ${toArabicDigits(today.total)}',
+                      style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w800)),
+                ),
+                const Spacer(),
+                IconButton(
+                  key: const Key('course_map_button'),
+                  tooltip: 'خريطة المنهج',
+                  visualDensity: VisualDensity.compact,
+                  padding: EdgeInsets.zero,
+                  constraints:
+                      const BoxConstraints(minWidth: 40, minHeight: 40),
+                  onPressed: () => context.push('/course'),
+                  icon: const Icon(Icons.map_rounded, color: Colors.white),
+                ),
+              ],
+            ),
+            Row(
+              children: [
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -179,38 +245,56 @@ class TodaySessionCard extends ConsumerWidget {
                       const Text('حصة اليوم',
                           style: TextStyle(
                               color: Colors.white,
-                              fontSize: 24,
+                              fontSize: 28,
+                              height: 1.2,
                               fontWeight: FontWeight.w800)),
-                      Text(
-                          'الحصة ${toArabicDigits(s.n)} من ${toArabicDigits(today.total)} • ${s.unitTitle}',
-                          maxLines: 2,
+                      Text(s.unitTitle,
+                          maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                              color: Colors.white, fontSize: 16)),
+                          style: TextStyle(
+                              color: Colors.white.withValues(alpha: 0.9),
+                              fontSize: 16)),
                     ],
                   ),
                 ),
-                for (var i = 0; i < s.lessons.length; i++)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 3),
-                    child: Text(i < doneCount ? '🌸' : '⚪',
-                        style: const TextStyle(fontSize: 24)),
+                Container(
+                  width: 58,
+                  height: 58,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    shape: BoxShape.circle,
+                    boxShadow: [
+                      BoxShadow(
+                          color: Colors.black.withValues(alpha: 0.2),
+                          blurRadius: 8,
+                          offset: const Offset(0, 4)),
+                    ],
                   ),
-                IconButton(
-                  key: const Key('course_map_button'),
-                  tooltip: 'خريطة المنهج',
-                  visualDensity: VisualDensity.compact,
-                  padding: EdgeInsets.zero,
-                  constraints:
-                      const BoxConstraints(minWidth: 40, minHeight: 48),
-                  onPressed: () => context.push('/course'),
-                  icon: const Icon(Icons.map_rounded, color: Colors.white),
+                  child: const Icon(Icons.play_arrow_rounded,
+                      size: 40, color: AppColors.terracotta),
                 ),
               ],
             ),
-          ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: GlossyBar(
+                    value: s.lessons.isEmpty ? 0 : doneCount / s.lessons.length,
+                    color: AppColors.sun,
+                    track: Colors.black.withValues(alpha: 0.18),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Text(
+                    '${toArabicDigits(doneCount)}/${toArabicDigits(s.lessons.length)} دروس',
+                    style: const TextStyle(
+                        color: Colors.white, fontWeight: FontWeight.w800)),
+              ],
+            ),
+          ],
         ),
-      )),
+      ),
     );
   }
 }
@@ -235,9 +319,9 @@ class FamilyChallengeCard extends ConsumerWidget {
       margin: const EdgeInsets.only(bottom: 16),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: dark ? const Color(0xFF16204A) : Colors.white,
+        color: dark ? Colors.white.withValues(alpha: 0.07) : Colors.white,
         borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: AppColors.gold.withValues(alpha: 0.6)),
+        border: Border.all(color: AppColors.gold.withValues(alpha: 0.45)),
       ),
       child: Row(
         children: [
@@ -252,7 +336,12 @@ class FamilyChallengeCard extends ConsumerWidget {
                     style: TextStyle(
                         color: fg, fontSize: 18, fontWeight: FontWeight.w800)),
                 const SizedBox(height: 6),
-                AnimatedBar(value: c.fraction),
+                GlossyBar(
+                    value: c.fraction,
+                    height: 12,
+                    track: dark
+                        ? Colors.white.withValues(alpha: 0.12)
+                        : const Color(0xFFEBDDBE)),
                 const SizedBox(height: 6),
                 Text(status, style: TextStyle(color: fg)),
               ],

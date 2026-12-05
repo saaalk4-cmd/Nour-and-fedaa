@@ -57,9 +57,10 @@ class SectionScreen extends ConsumerWidget {
       );
 }
 
-final _doneProvider = FutureProvider.autoDispose
-    .family<bool, ({int childId, String lessonId})>(
-  (ref, k) => ref.watch(progressRepositoryProvider).isDone(k.childId, k.lessonId),
+final _doneProvider =
+    FutureProvider.autoDispose.family<bool, ({int childId, String lessonId})>(
+  (ref, k) =>
+      ref.watch(progressRepositoryProvider).isDone(k.childId, k.lessonId),
 );
 
 class _LessonList extends ConsumerWidget {
@@ -92,7 +93,8 @@ class _LessonList extends ConsumerWidget {
           Card(
             color: color,
             margin: const EdgeInsets.only(bottom: 12),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
             child: l.textFreeForChild
                 ? _IconTile(
                     lesson: l,
@@ -101,10 +103,12 @@ class _LessonList extends ConsumerWidget {
                   )
                 : ListTile(
                     key: Key('lesson_${l.id}'),
-                    contentPadding:
-                        const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+                    contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 20, vertical: 14),
                     title: Text(
-                      l.subtitle == null ? l.title : '${l.title} – ${l.subtitle}',
+                      l.subtitle == null
+                          ? l.title
+                          : '${l.title} – ${l.subtitle}',
                       style: const TextStyle(
                           fontSize: 24, fontWeight: FontWeight.w700),
                     ),
@@ -124,7 +128,8 @@ class _LessonList extends ConsumerWidget {
 
 /// بلاطة أيقونة كبيرة بلا نص مكتوب (للبراعم). الاسم متاح لقارئ الشاشة فقط.
 class _IconTile extends StatelessWidget {
-  const _IconTile({required this.lesson, required this.done, required this.onTap});
+  const _IconTile(
+      {required this.lesson, required this.done, required this.onTap});
 
   final Lesson lesson;
   final bool done;

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/brand_mark.dart';
 import '../../core/widgets/celebration.dart';
+import '../../core/widgets/tactile.dart';
 import '../../data/models/child.dart';
 import '../../domain/arabic_digits.dart';
 import 'home_shared.dart';
@@ -15,18 +16,23 @@ import '../../domain/badges.dart';
 import '../../domain/streak.dart';
 
 class ChildActivity {
-  const ChildActivity({this.today = 0, this.streak = 0, this.badges = const {}});
+  const ChildActivity(
+      {this.today = 0, this.streak = 0, this.badges = const {}});
   final int today;
   final int streak;
   final Set<String> badges;
 }
 
 /// نشاط الطفل المختار: دروس اليوم، الأيام المتتالية، والشارات المكتسبة.
-final childActivityProvider = FutureProvider.autoDispose<ChildActivity>((ref) async {
+final childActivityProvider =
+    FutureProvider.autoDispose<ChildActivity>((ref) async {
   final id = ref.watch(selectedChildIdProvider);
   if (id == null) return const ChildActivity();
   final done = await ref.watch(progressRepositoryProvider).completed(id);
-  final dates = [for (final (_, at) in done) if (at != null) at];
+  final dates = [
+    for (final (_, at) in done)
+      if (at != null) at
+  ];
   final now = DateTime.now();
   return ChildActivity(
     today: lessonsOn(dates, now),
@@ -50,123 +56,146 @@ class TweenHome extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.navy,
+      extendBody: true,
       bottomNavigationBar: const HomeTabs(),
-      body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
-          children: [
-            Row(
-              children: [
-                const BrandMark(width: 60),
-                Expanded(
-                  child: Text('السلام عليكم يا ${child.nickname}',
-                      textAlign: TextAlign.center,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                          color: AppColors.cream,
-                          fontSize: 20,
-                          fontWeight: FontWeight.w800)),
-                ),
-                const Mascot(size: 48),
-                const ParentLockButton(color: AppColors.cream),
-              ],
-            ),
-            const SizedBox(height: 14),
-            const TodaySessionCard(),
-            const FamilyChallengeCard(dark: true),
-            Consumer(builder: (context, ref, _) {
-              final a =
-                  ref.watch(childActivityProvider).valueOrNull ?? const ChildActivity();
-              final done = a.today > _dailyGoal ? _dailyGoal : a.today;
-              return Row(
+      body: NightSky(
+        child: SafeArea(
+          bottom: false,
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(20, 8, 20, 110),
+            children: [
+              Row(
+                children: [
+                  const BrandMark(width: 58),
+                  const Spacer(),
+                  const ParentLockButton(color: AppColors.cream),
+                ],
+              ),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   Expanded(
-                    child: _StatCard(
-                      title: 'هدف اليوم',
-                      value:
-                          '${toArabicDigits(done)} من ${toArabicDigits(_dailyGoal)}',
-                      leading: SizedBox(
-                        width: 56,
-                        height: 56,
-                        child: CircularProgressIndicator(
-                          value: done / _dailyGoal,
-                          strokeWidth: 7,
-                          backgroundColor: const Color(0x33DDAF68),
-                          color: AppColors.gold,
-                        ),
-                      ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('السلام عليكم',
+                            style: TextStyle(
+                                color: AppColors.gold.withValues(alpha: 0.95),
+                                fontSize: 17,
+                                fontWeight: FontWeight.w700)),
+                        Text('يا ${child.nickname}',
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                                color: AppColors.cream,
+                                fontSize: 30,
+                                height: 1.15,
+                                fontWeight: FontWeight.w800)),
+                      ],
                     ),
                   ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: _StatCard(
-                      title: 'أيام متتالية',
-                      value: toArabicDigits(a.streak),
-                      leading: const Text('🔥', style: TextStyle(fontSize: 40)),
-                    ),
-                  ),
+                  const Mascot(size: 84),
                 ],
-              );
-            }),
-            const SizedBox(height: 14),
-            Consumer(
-              builder: (context, ref, _) =>
-                  _ChallengeCard(onTap: () => openNextLesson(context, ref)),
-            ),
-            const SizedBox(height: 14),
-            Consumer(builder: (context, ref, _) {
-              final earned =
-                  ref.watch(childActivityProvider).valueOrNull?.badges ?? const {};
-              return SizedBox(
-                height: 64,
-                child: ListView(
-                  scrollDirection: Axis.horizontal,
+              ),
+              const SizedBox(height: 12),
+              const TodaySessionCard(),
+              const FamilyChallengeCard(dark: true),
+              Consumer(builder: (context, ref, _) {
+                final a = ref.watch(childActivityProvider).valueOrNull ??
+                    const ChildActivity();
+                final done = a.today > _dailyGoal ? _dailyGoal : a.today;
+                return Row(
                   children: [
-                    for (final b in badgeDefs)
-                      Tooltip(
-                        message: b.title,
-                        child: Container(
-                          key: Key('badge_${b.id}'),
+                    Expanded(
+                      child: _StatCard(
+                        title: 'هدف اليوم',
+                        value:
+                            '${toArabicDigits(done)} من ${toArabicDigits(_dailyGoal)}',
+                        leading: SizedBox(
                           width: 56,
-                          margin: const EdgeInsetsDirectional.only(end: 10),
-                          decoration: BoxDecoration(
-                            color: const Color(0xFF16204A),
-                            borderRadius: BorderRadius.circular(18),
-                            border: Border.all(
-                                color: AppColors.gold.withValues(
-                                    alpha: earned.contains(b.id) ? 1 : 0.4)),
+                          height: 56,
+                          child: CircularProgressIndicator(
+                            value: done / _dailyGoal,
+                            strokeWidth: 7,
+                            backgroundColor: const Color(0x33DDAF68),
+                            color: AppColors.gold,
                           ),
-                          alignment: Alignment.center,
-                          child: Text(earned.contains(b.id) ? b.emoji : '🔒',
-                              style: const TextStyle(fontSize: 22)),
                         ),
                       ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: _StatCard(
+                        title: 'أيام متتالية',
+                        value: toArabicDigits(a.streak),
+                        leading:
+                            const Text('🔥', style: TextStyle(fontSize: 40)),
+                      ),
+                    ),
                   ],
-                ),
-              );
-            }),
-            const SizedBox(height: 14),
-            GridView.count(
-              crossAxisCount: 2,
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              mainAxisSpacing: 12,
-              crossAxisSpacing: 12,
-              childAspectRatio: 1.6,
-              children: [
-                for (final s in visible)
-                  SectionCard(
-                    emoji: s.emoji,
-                    title: s.title,
-                    color: AppColors.cream,
-                    soon: s.soon,
-                    emojiSize: 26,
-                    titleSize: 16,
-                    onTap: () => context.push('/section/${s.id}'),
+                );
+              }),
+              const SizedBox(height: 14),
+              Consumer(
+                builder: (context, ref, _) =>
+                    _ChallengeCard(onTap: () => openNextLesson(context, ref)),
+              ),
+              const SizedBox(height: 14),
+              Consumer(builder: (context, ref, _) {
+                final earned =
+                    ref.watch(childActivityProvider).valueOrNull?.badges ??
+                        const {};
+                return SizedBox(
+                  height: 64,
+                  child: ListView(
+                    scrollDirection: Axis.horizontal,
+                    children: [
+                      for (final b in badgeDefs)
+                        Tooltip(
+                          message: b.title,
+                          child: Container(
+                            key: Key('badge_${b.id}'),
+                            width: 56,
+                            margin: const EdgeInsetsDirectional.only(end: 10),
+                            decoration: BoxDecoration(
+                              color: Colors.white.withValues(alpha: 0.07),
+                              borderRadius: BorderRadius.circular(18),
+                              border: Border.all(
+                                  color: AppColors.gold.withValues(
+                                      alpha: earned.contains(b.id) ? 1 : 0.4)),
+                            ),
+                            alignment: Alignment.center,
+                            child: Text(earned.contains(b.id) ? b.emoji : '🔒',
+                                style: const TextStyle(fontSize: 22)),
+                          ),
+                        ),
+                    ],
                   ),
-              ],
-            ),
-          ],
+                );
+              }),
+              const SizedBox(height: 14),
+              GridView.count(
+                crossAxisCount: 2,
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                mainAxisSpacing: 12,
+                crossAxisSpacing: 12,
+                childAspectRatio: 1.35,
+                children: [
+                  for (final s in visible)
+                    SectionCard(
+                      emoji: s.emoji,
+                      title: s.title,
+                      color: AppColors.cream,
+                      accent: s.color,
+                      soon: s.soon,
+                      emojiSize: 26,
+                      titleSize: 16,
+                      onTap: () => context.push('/section/${s.id}'),
+                    ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -188,8 +217,9 @@ class _StatCard extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: const Color(0xFF16204A),
+          color: Colors.white.withValues(alpha: 0.07),
           borderRadius: BorderRadius.circular(22),
+          border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
         ),
         child: Row(
           children: [
@@ -227,37 +257,33 @@ class _ChallengeCard extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) => Material(
+  Widget build(BuildContext context) => Tactile(
         color: AppColors.cream,
-        borderRadius: BorderRadius.circular(24),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(24),
-          onTap: onTap,
-          child: const Padding(
-            padding: EdgeInsets.all(18),
-            child: Row(
-              children: [
-                Text('🎯', style: TextStyle(fontSize: 44)),
-                SizedBox(width: 14),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text('تحدّي اليوم',
-                          style: TextStyle(
-                              color: AppColors.navy,
-                              fontSize: 24,
-                              fontWeight: FontWeight.w800)),
-                      SizedBox(height: 4),
-                      Text('أكمل درسًا واحدًا واكسب نجمة جديدة',
-                          style:
-                              TextStyle(color: AppColors.navy, fontSize: 16)),
-                    ],
-                  ),
-                ),
-              ],
+        onTap: onTap,
+        child: const Row(
+          children: [
+            IconBubble(
+                color: AppColors.terracotta,
+                size: 58,
+                child: Text('🎯', style: TextStyle(fontSize: 30))),
+            SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('تحدّي اليوم',
+                      style: TextStyle(
+                          color: AppColors.navy,
+                          fontSize: 22,
+                          fontWeight: FontWeight.w800)),
+                  SizedBox(height: 2),
+                  Text('أكمل درسًا واحدًا واكسب نجمة جديدة',
+                      style: TextStyle(color: AppColors.navy, fontSize: 15)),
+                ],
+              ),
             ),
-          ),
+            Icon(Icons.chevron_left_rounded, color: AppColors.navy, size: 32),
+          ],
         ),
       );
 }

@@ -34,7 +34,8 @@ final nextLessonProvider = FutureProvider.autoDispose<NextLesson>((ref) async {
   final enabled = await ref.watch(sectionStatesProvider.future);
   final lessons = ref.watch(lessonRepositoryProvider);
   final progress = ref.watch(progressRepositoryProvider);
-  final placement = await ref.watch(placementRepositoryProvider).levels(child.id);
+  final placement =
+      await ref.watch(placementRepositoryProvider).levels(child.id);
   Lesson? next;
   var done = 0, total = 0;
   for (final section in nextLessonSectionOrder) {
@@ -59,7 +60,8 @@ final nextLessonProvider = FutureProvider.autoDispose<NextLesson>((ref) async {
 Lesson pickByPlacement(List<Lesson> pending, Map<String, int> placement) {
   final track = pending.first.placementTrack;
   final start = track == null ? 1 : (placement[track] ?? 1);
-  return pending.firstWhere((l) => l.level >= start, orElse: () => pending.first);
+  return pending.firstWhere((l) => l.level >= start,
+      orElse: () => pending.first);
 }
 
 /// يفتح الدرس التالي، أو قسم العربية إن اكتمل كل شيء.
@@ -67,6 +69,7 @@ Future<void> openNextLesson(BuildContext context, WidgetRef ref) async {
   final next = await ref.read(nextLessonProvider.future);
   if (!context.mounted) return;
   final id = next.lesson?.id;
-  await context.push(id == null ? '/section/${SectionIds.arabic}' : '/lesson/$id');
+  await context
+      .push(id == null ? '/section/${SectionIds.arabic}' : '/lesson/$id');
   ref.invalidate(nextLessonProvider);
 }

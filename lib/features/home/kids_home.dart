@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/brand_mark.dart';
 import '../../core/widgets/celebration.dart';
+import '../../core/widgets/tactile.dart';
 import '../../data/models/child.dart';
 import '../../domain/arabic_digits.dart';
 import 'home_shared.dart';
@@ -26,102 +27,148 @@ class KidsHome extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.navy,
+      extendBody: true,
       bottomNavigationBar: const HomeTabs(),
-      body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
-          children: [
-            Row(
-              children: [
-                const BrandMark(width: 66),
-                const SizedBox(width: 10),
-                _StarChip(stars: child.stars),
-                const Spacer(),
-                const ParentLockButton(color: AppColors.cream),
-              ],
-            ),
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    'السلام عليكم يا ${child.nickname}',
-                    style: const TextStyle(
-                      color: AppColors.cream,
-                      fontSize: 26,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                ),
-                const Mascot(size: 64),
-              ],
-            ),
-            const SizedBox(height: 16),
-            const TodaySessionCard(),
-            const FamilyChallengeCard(dark: true),
-            Consumer(
-              builder: (context, ref, _) {
-                final next = ref.watch(nextLessonProvider).valueOrNull;
-                return _ContinueCard(
-                  title: next == null || next.done == 0
-                      ? 'ابدأ أول درس'
-                      : next.lesson == null
-                          ? 'أحسنت! أكملت كل الدروس'
-                          : 'أكمل: ${next.lesson!.title}',
-                  progress: next?.fraction ?? 0,
-                  onTap: () => openNextLesson(context, ref),
-                );
-              },
-            ),
-            const SizedBox(height: 16),
-            GridView.count(
-              crossAxisCount: 2,
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              mainAxisSpacing: 14,
-              crossAxisSpacing: 14,
-              childAspectRatio: 1.15,
-              children: [
-                for (final s in open)
-                  SectionCard(
-                    emoji: s.emoji,
-                    title: s.title,
-                    color: AppColors.cream,
-                    titleSize: 18,
-                    onTap: () => context.push('/section/${s.id}'),
-                  ),
-              ],
-            ),
-            if (soon.isNotEmpty) ...[
-              const SizedBox(height: 14),
+      body: NightSky(
+        child: SafeArea(
+          bottom: false,
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(20, 8, 20, 110),
+            children: [
               Row(
                 children: [
-                  for (final s in soon)
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsetsDirectional.only(end: 10),
-                        child: SizedBox(
-                          height: 110,
-                          child: SectionCard(
-                            emoji: s.emoji,
-                            title: s.title,
+                  const BrandMark(width: 62),
+                  const SizedBox(width: 10),
+                  _StarChip(stars: child.stars),
+                  const Spacer(),
+                  const ParentLockButton(color: AppColors.cream),
+                ],
+              ),
+              const SizedBox(height: 6),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('السلام عليكم',
+                            style: TextStyle(
+                                color: AppColors.gold.withValues(alpha: 0.95),
+                                fontSize: 18,
+                                fontWeight: FontWeight.w700)),
+                        Text(
+                          'يا ${child.nickname} 👋',
+                          style: const TextStyle(
                             color: AppColors.cream,
-                            soon: true,
-                            emojiSize: 28,
-                            titleSize: 17,
-                            onTap: () {},
+                            fontSize: 32,
+                            height: 1.15,
+                            fontWeight: FontWeight.w800,
                           ),
                         ),
-                      ),
+                      ],
+                    ),
+                  ),
+                  const Mascot(size: 104),
+                ],
+              ),
+              const SizedBox(height: 14),
+              const TodaySessionCard(),
+              Consumer(
+                builder: (context, ref, _) {
+                  final next = ref.watch(nextLessonProvider).valueOrNull;
+                  return _ContinueCard(
+                    title: next == null || next.done == 0
+                        ? 'ابدأ أول درس'
+                        : next.lesson == null
+                            ? 'أحسنت! أكملت كل الدروس'
+                            : 'أكمل: ${next.lesson!.title}',
+                    progress: next?.fraction ?? 0,
+                    onTap: () => openNextLesson(context, ref),
+                  );
+                },
+              ),
+              const SizedBox(height: 16),
+              const FamilyChallengeCard(dark: true),
+              const _SectionsTitle('عالمي'),
+              const SizedBox(height: 10),
+              GridView.count(
+                crossAxisCount: 2,
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                mainAxisSpacing: 14,
+                crossAxisSpacing: 14,
+                childAspectRatio: 1.25,
+                children: [
+                  for (final s in open)
+                    SectionCard(
+                      emoji: s.emoji,
+                      title: s.title,
+                      color: AppColors.cream,
+                      accent: s.color,
+                      emojiSize: 34,
+                      titleSize: 19,
+                      onTap: () => context.push('/section/${s.id}'),
                     ),
                 ],
               ),
+              if (soon.isNotEmpty) ...[
+                const SizedBox(height: 14),
+                Row(
+                  children: [
+                    for (final s in soon)
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsetsDirectional.only(end: 10),
+                          child: SizedBox(
+                            height: 116,
+                            child: SectionCard(
+                              emoji: s.emoji,
+                              title: s.title,
+                              color: AppColors.cream,
+                              soon: true,
+                              emojiSize: 28,
+                              titleSize: 17,
+                              onTap: () {},
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ],
             ],
-          ],
+          ),
         ),
       ),
     );
   }
+}
+
+class _SectionsTitle extends StatelessWidget {
+  const _SectionsTitle(this.text);
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Row(
+        children: [
+          Text(text,
+              style: const TextStyle(
+                  color: AppColors.cream,
+                  fontSize: 22,
+                  fontWeight: FontWeight.w800)),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Container(
+                height: 2,
+                decoration: BoxDecoration(
+                    gradient: LinearGradient(colors: [
+                  AppColors.gold.withValues(alpha: 0.6),
+                  AppColors.gold.withValues(alpha: 0),
+                ]))),
+          ),
+        ],
+      );
 }
 
 class _StarChip extends StatelessWidget {
@@ -129,23 +176,8 @@ class _StarChip extends StatelessWidget {
   final int stars;
 
   @override
-  Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-        decoration: BoxDecoration(
-          color: AppColors.cream,
-          borderRadius: BorderRadius.circular(20),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Text('⭐', style: TextStyle(fontSize: 18)),
-            const SizedBox(width: 6),
-            Text(toArabicDigits(stars),
-                style: const TextStyle(
-                    color: AppColors.navy, fontWeight: FontWeight.w800)),
-          ],
-        ),
-      );
+  Widget build(BuildContext context) =>
+      GlassPill(icon: '⭐', label: toArabicDigits(stars));
 }
 
 class _ContinueCard extends StatelessWidget {
@@ -160,45 +192,41 @@ class _ContinueCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
+    return Tactile(
       color: AppColors.cream,
-      borderRadius: BorderRadius.circular(26),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(26),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(18),
-          child: Row(
-            children: [
-              const Text('📖', style: TextStyle(fontSize: 46)),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(title,
-                        key: const Key('continue_title'),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                            color: AppColors.navy,
-                            fontSize: 24,
-                            fontWeight: FontWeight.w800)),
-                    const SizedBox(height: 8),
-                    LinearProgressIndicator(
-                      value: progress,
-                      minHeight: 10,
-                      backgroundColor: const Color(0xFFEBDDBE),
-                      color: AppColors.gold,
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 10),
-              const Icon(Icons.chevron_left, color: AppColors.navy, size: 32),
-            ],
+      onTap: onTap,
+      padding: const EdgeInsets.all(16),
+      child: Row(
+        children: [
+          const IconBubble(
+              color: Color(0xFF3F5F9E),
+              size: 58,
+              child: Text('📖', style: TextStyle(fontSize: 30))),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title,
+                    key: const Key('continue_title'),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                        color: AppColors.navy,
+                        fontSize: 22,
+                        fontWeight: FontWeight.w800)),
+                const SizedBox(height: 8),
+                GlossyBar(
+                    value: progress,
+                    height: 12,
+                    track: const Color(0xFFEBDDBE)),
+              ],
+            ),
           ),
-        ),
+          const SizedBox(width: 10),
+          const Icon(Icons.chevron_left_rounded,
+              color: AppColors.navy, size: 34),
+        ],
       ),
     );
   }

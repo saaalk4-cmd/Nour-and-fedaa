@@ -151,7 +151,8 @@ class _ReviewButton extends ConsumerWidget {
           style: FilledButton.styleFrom(
             backgroundColor: AppColors.gold,
             foregroundColor: AppColors.navy,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
           ),
           onPressed: () => context.push('/lesson/${due.first}?review=1'),
           child: Semantics(
@@ -186,7 +187,8 @@ class _TodaySessionButton extends ConsumerWidget {
           style: FilledButton.styleFrom(
             backgroundColor: AppColors.terracotta,
             foregroundColor: Colors.white,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
           ),
           onPressed: () => context.push('/session/${s.n}'),
           child: Semantics(
