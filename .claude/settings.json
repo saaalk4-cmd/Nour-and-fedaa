@@ -1,11 +1,20 @@
 {
   "permissions": {
     "allow": [
-      "mcp__ElevenLabs__creative_generate_speech",
-      "mcp__ElevenLabs__creative_get_flow_run_status",
-      "mcp__ElevenLabs__account_get_usage",
-      "mcp__ElevenLabs__creative_create_flow",
-      "mcp__ElevenLabs__creative_list_voices"
+      "Bash",
+      "Edit",
+      "Write",
+      "Read",
+      "Glob",
+      "Grep",
+      "WebFetch",
+      "WebSearch",
+      "mcp__ElevenLabs",
+      "mcp__Canva",
+      "mcp__Claude_Docs",
+      "mcp__claude-code-remote__read_documentation",
+      "mcp__claude-code-remote__get_environment",
+      "mcp__claude-code-remote__send_later"
     ]
   }
 }
