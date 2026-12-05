@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../features/boot/boot_screen.dart';
 import '../../features/home/garden_screen.dart';
 import '../../features/adhkar/adhkar_cards_screen.dart';
+import '../../features/stories/story_screens.dart';
 import '../../features/home/achievements_screen.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/home/section_screen.dart';
@@ -84,6 +85,14 @@ final routerProvider = Provider<GoRouter>((ref) {
           builder: (_, __) => const AchievementsScreen()),
       GoRoute(path: '/course', builder: (_, __) => const CourseMapScreen()),
       GoRoute(path: '/garden', builder: (_, __) => const GardenScreen()),
+      GoRoute(path: '/stories', builder: (_, __) => const StoriesScreen()),
+      GoRoute(
+          path: '/parent/stories',
+          builder: (_, __) => const StoriesScreen(drafts: true)),
+      GoRoute(
+          path: '/story/:id',
+          builder: (_, state) =>
+              StoryScreen(storyId: state.pathParameters['id']!)),
       GoRoute(
           path: '/adhkar-cards', builder: (_, __) => const AdhkarCardsScreen()),
       GoRoute(path: '/parent', builder: (_, __) => const ParentGateScreen()),

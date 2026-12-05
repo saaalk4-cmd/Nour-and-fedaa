@@ -26,6 +26,8 @@ import 'quran/quran_player.dart';
 import 'quran/quran_source.dart';
 import 'quran/sqlite_quran_cache.dart';
 import 'repositories/hadith_repository.dart';
+import 'repositories/story_repository.dart';
+import '../domain/story.dart';
 import 'sync/cloud_store.dart';
 import 'sync/sync_service.dart';
 
@@ -133,6 +135,26 @@ final surahProvider = FutureProvider.family<Surah, int>(
 );
 
 final hadithRepositoryProvider = Provider((_) => HadithRepository());
+
+final storyRepositoryProvider = Provider((_) => StoryRepository());
+
+/// القصص المعتمدة للفئة فقط: المسودات لا تصل للأطفال.
+final storiesProvider =
+    FutureProvider.autoDispose.family<List<Story>, AgeBand>(
+  (ref, band) async => [
+    for (final s in await ref.watch(storyRepositoryProvider).all())
+      if (s.visibleFor(band)) s,
+  ],
+);
+
+/// كل القصص مع المسودات، لمعاينة المراجع.
+final allStoriesProvider = FutureProvider.autoDispose<List<Story>>(
+  (ref) => ref.watch(storyRepositoryProvider).all(),
+);
+
+final storyProvider = FutureProvider.autoDispose.family<Story, String>(
+  (ref, id) => ref.watch(storyRepositoryProvider).byId(id),
+);
 
 final hadithProvider = FutureProvider.family<Hadith, String>(
   (ref, id) => ref.watch(hadithRepositoryProvider).byId(id),

@@ -1,0 +1,122 @@
+import 'dart:convert';
+
+import 'age_band.dart';
+
+/// آيات تُعرض في المشهد بالمرجع فقط؛ النص يُجلب من مصدر القرآن المرخّص.
+class AyahRef {
+  const AyahRef(this.surah, this.from, this.to);
+
+  final int surah;
+  final int from;
+  final int to;
+
+  factory AyahRef.fromJson(Map<String, dynamic> j) {
+    final surah = j['surah'] as int? ?? 0;
+    final from = j['from'] as int? ?? 0;
+    final to = j['to'] as int? ?? from;
+    if (surah < 1 || surah > 114 || from < 1 || to < from) {
+      throw const FormatException('مرجع آية غير صحيح');
+    }
+    return AyahRef(surah, from, to);
+  }
+}
+
+/// مشهد من القصة: رسمة، وجملة سرد قصيرة، وآيات اختيارية.
+class StoryScene {
+  const StoryScene({
+    required this.emoji,
+    this.image,
+    this.narration,
+    this.ayah,
+    this.audio,
+  });
+
+  final String emoji;
+  final String? image;
+  final String? narration;
+  final AyahRef? ayah;
+  final String? audio;
+
+  factory StoryScene.fromJson(Map<String, dynamic> j) {
+    final narration = (j['narration'] as String?)?.trim();
+    final ayah = j['ayah'] == null
+        ? null
+        : AyahRef.fromJson(j['ayah'] as Map<String, dynamic>);
+    if ((narration == null || narration.isEmpty) && ayah == null) {
+      throw const FormatException('مشهد بلا سرد ولا آيات');
+    }
+    return StoryScene(
+      emoji: j['emoji'] as String? ?? '📖',
+      image: j['image'] as String?,
+      narration: narration,
+      ayah: ayah,
+      audio: j['audio'] as String?,
+    );
+  }
+}
+
+/// قصة مصوّرة. لا تظهر للأطفال إلا بعد موافقة المراجع الشرعي.
+class Story {
+  const Story({
+    required this.id,
+    required this.title,
+    required this.icon,
+    required this.bands,
+    required this.sourceType,
+    required this.sourceNote,
+    required this.contentVerified,
+    required this.scenes,
+    this.lesson,
+  });
+
+  final String id;
+  final String title;
+  final String icon;
+  final Set<AgeBand> bands;
+  final String sourceType;
+  final String sourceNote;
+  final bool contentVerified;
+  final List<StoryScene> scenes;
+
+  /// العبرة في سطر واحد، تُعرض في آخر القصة.
+  final String? lesson;
+
+  bool visibleFor(AgeBand band) => contentVerified && bands.contains(band);
+
+  factory Story.fromJson(Map<String, dynamic> j) {
+    final scenes = [
+      for (final s in (j['scenes'] as List<dynamic>? ?? const []))
+        StoryScene.fromJson(s as Map<String, dynamic>),
+    ];
+    if (scenes.length < 3) {
+      throw const FormatException('القصة تحتاج ٣ مشاهد على الأقل');
+    }
+    final source = j['source_type'] as String?;
+    final note = j['source_note'] as String?;
+    if (source == null || note == null || note.trim().isEmpty) {
+      throw const FormatException('القصة بلا مصدر');
+    }
+    if (source == 'quran' && scenes.every((s) => s.ayah == null)) {
+      throw const FormatException('قصة قرآنية بلا آيات');
+    }
+    final bands = {
+      for (final b in (j['bands'] as List<dynamic>? ?? const []))
+        if (AgeBand.byName(b as String) case final band?) band,
+    };
+    if (bands.isEmpty) throw const FormatException('القصة بلا فئة');
+    return Story(
+      id: j['id'] as String,
+      title: j['title'] as String,
+      icon: j['icon'] as String? ?? '📖',
+      bands: bands,
+      sourceType: source,
+      sourceNote: note,
+      contentVerified: j['content_verified'] as bool? ?? false,
+      scenes: scenes,
+      lesson: j['lesson'] as String?,
+    );
+  }
+
+  factory Story.fromJsonString(String s) =>
+      Story.fromJson(jsonDecode(s) as Map<String, dynamic>);
+}

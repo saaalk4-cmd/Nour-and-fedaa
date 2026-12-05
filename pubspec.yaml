@@ -44,6 +44,7 @@ flutter:
     - assets/content/levelcheck/
     - assets/content/hadith/
     - assets/content/sessions/
+    - assets/content/stories/
     - assets/audio/
     - assets/sfx/
     - assets/audio/by/

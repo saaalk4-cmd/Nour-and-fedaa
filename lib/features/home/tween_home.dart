@@ -10,6 +10,7 @@ import '../../data/models/child.dart';
 import '../../domain/friday.dart';
 import '../../domain/arabic_digits.dart';
 import 'home_shared.dart';
+import '../stories/story_screens.dart';
 import 'next_lesson.dart';
 import 'sections.dart';
 import '../../data/providers.dart';
@@ -141,6 +142,7 @@ class TweenHome extends StatelessWidget {
                       builder: (context, ref, _) => _ChallengeCard(
                           onTap: () => openNextLesson(context, ref)),
                     ),
+              const StoriesShelf(),
               const SizedBox(height: 14),
               Consumer(builder: (context, ref, _) {
                 final earned =

@@ -122,6 +122,14 @@ class ParentsCornerScreen extends ConsumerWidget {
             trailing: const Icon(Icons.chevron_left),
             onTap: () => context.push('/parent/pin'),
           ),
+          ListTile(
+            key: const Key('story_drafts_tile'),
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.menu_book_outlined),
+            title: const Text('القصص ومسوداتها (للمراجع الشرعي)'),
+            trailing: const Icon(Icons.chevron_left),
+            onTap: () => context.push('/parent/stories'),
+          ),
         ],
       ),
     );
