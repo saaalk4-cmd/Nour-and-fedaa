@@ -153,4 +153,16 @@ void main() {
     expect(find.text('قرآني'), findsNothing);
     expect(find.text('صلاتي'), findsOneWidget);
   });
+
+  // قارئ الشاشة: كل زر له اسم، وكل هدف لمس ٤٨ بكسل على الأقل.
+  for (final age in [3, 6, 9, 13]) {
+    testWidgets('home for age $age meets tap-target and label guidelines',
+        (t) async {
+      final h = t.ensureSemantics();
+      await _show(t, homeForBand(_childBornYearsAgo(age), const {}));
+      await expectLater(t, meetsGuideline(labeledTapTargetGuideline));
+      await expectLater(t, meetsGuideline(androidTapTargetGuideline));
+      h.dispose();
+    });
+  }
 }
