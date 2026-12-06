@@ -5,8 +5,9 @@ import 'package:go_router/go_router.dart';
 import '../../data/providers.dart';
 import '../../data/repositories/settings_repository.dart';
 import '../../domain/lesson.dart';
+import '../../domain/skills.dart';
 
-/// ترتيب الأقسام عند اختيار «الدرس التالي».
+/// ترتيب الأقسام عند تساوي الإنجاز في اختيار «الدرس التالي».
 const nextLessonSectionOrder = [
   SectionIds.arabic,
   SectionIds.prayer,
@@ -28,6 +29,7 @@ class NextLesson {
 }
 
 /// الدرس التالي للطفل المختار في فئته، متجاوزًا الأقسام التي أوقفها ولي الأمر.
+/// يختار من المهارة الأضعف (أقل نسبة إنجاز) ليتوازن التعلّم بين المهارات.
 final nextLessonProvider = FutureProvider.autoDispose<NextLesson>((ref) async {
   final child = await ref.watch(selectedChildProvider.future);
   if (child == null) return const NextLesson(done: 0, total: 0);
@@ -36,22 +38,30 @@ final nextLessonProvider = FutureProvider.autoDispose<NextLesson>((ref) async {
   final progress = ref.watch(progressRepositoryProvider);
   final placement =
       await ref.watch(placementRepositoryProvider).levels(child.id);
-  Lesson? next;
+  final pendingBy = <String, List<Lesson>>{};
+  final stats = <SkillStat>[];
   var done = 0, total = 0;
   for (final section in nextLessonSectionOrder) {
     if (enabled[section] == false) continue;
     final pending = <Lesson>[];
+    var sDone = 0, sTotal = 0;
     for (final l in await lessons.bySection(section, child.band())) {
-      total++;
+      sTotal++;
       if (await progress.isDone(child.id, l.id)) {
-        done++;
+        sDone++;
       } else {
         pending.add(l);
       }
     }
-    if (next != null || pending.isEmpty) continue;
-    next = pickByPlacement(pending, placement);
+    done += sDone;
+    total += sTotal;
+    pendingBy[section] = pending;
+    stats.add(SkillStat(id: section, title: section, done: sDone, total: sTotal));
   }
+  final weakest = weakestSkill(stats);
+  final next = weakest == null
+      ? null
+      : pickByPlacement(pendingBy[weakest.id]!, placement);
   return NextLesson(lesson: next, done: done, total: total);
 });
 

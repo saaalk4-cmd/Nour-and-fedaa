@@ -10,6 +10,7 @@ import '../../domain/arabic_digits.dart';
 import '../../domain/badges.dart';
 import '../../domain/course_session.dart';
 import '../../domain/lesson.dart';
+import '../../domain/skills.dart';
 import '../home/sections.dart';
 import 'certificate.dart';
 import 'report_problem.dart';
@@ -35,6 +36,7 @@ class ChildReport {
     this.askAbout,
     this.unitsDone = const [],
     this.recentIds = const [],
+    this.skills = const [],
   });
 
   final Child child;
@@ -62,6 +64,9 @@ class ChildReport {
   /// معرّفات «آخر الدروس» بنفس ترتيبها، لزر «أبلغ عن خطأ».
   final List<String> recentIds;
 
+  /// خريطة المهارات: تقدّمه في كل قسم من أقسام فئته.
+  final List<SkillStat> skills;
+
   int get weekMinutes => days.fold(0, (s, d) => s + d.$2);
 }
 
@@ -75,11 +80,15 @@ final childReportProvider =
   final bySection = <String, int>{};
   final recent = <(String, DateTime?)>[];
   final recentIds = <String>[];
+  final doneBySectionId = <String, int>{};
   ({String question, String answer, String lesson})? askAbout;
   for (final (lessonId, at) in done) {
     try {
       final l = await lessons.byId(lessonId);
       askAbout ??= askAboutFrom(l);
+      if (l.section != null) {
+        doneBySectionId[l.section!] = (doneBySectionId[l.section!] ?? 0) + 1;
+      }
       final name = findSection(l.section ?? '')?.title ?? 'أخرى';
       bySection[name] = (bySection[name] ?? 0) + 1;
       if (recent.length < 5) {
@@ -97,8 +106,20 @@ final childReportProvider =
   final course = sessions.isEmpty
       ? null
       : courseProgress(sessions, {for (final (id, _) in done) id});
+  final band = child.band();
+  final skills = <SkillStat>[
+    for (final sec in band == AgeBand.buraem ? toddlerTiles : appSections)
+      if (!sec.soon)
+        SkillStat(
+          id: sec.id,
+          title: sec.title,
+          done: doneBySectionId[sec.id] ?? 0,
+          total: (await lessons.bySection(sec.id, band)).length,
+        ),
+  ];
   return ChildReport(
     child: child,
+    skills: skills,
     course: course,
     askAbout: askAbout,
     recentIds: recentIds,
@@ -227,18 +248,47 @@ class ChildReportScreen extends ConsumerWidget {
           ),
         ],
         const Divider(height: 32),
-        Text('ما تعلّمه حتى الآن', style: t.titleMedium),
-        const SizedBox(height: 8),
-        if (r.bySection.isEmpty)
-          const Text('لم يكمل دروسًا بعد')
-        else
+        Text('خريطة المهارات', style: t.titleMedium),
+        const SizedBox(height: 4),
+        Text('تقدّمه في كل قسم من أقسام سنّه. المهارة الأضعف يقترحها التطبيق أولًا.',
+            style: t.bodySmall),
+        const SizedBox(height: 10),
+        if (r.skills.isEmpty)
           for (final e in r.bySection.entries)
             ListTile(
               dense: true,
               contentPadding: EdgeInsets.zero,
               title: Text(e.key),
               trailing: Text('${toArabicDigits(e.value)} درس'),
-            ),
+            )
+        else
+          for (final sk in r.skills.where((x) => x.total > 0))
+            _SkillRow(
+                skill: sk,
+                weakest: weakestSkill(r.skills)?.id == sk.id &&
+                    r.skills.any((x) => x.done > 0)),
+        const Divider(height: 32),
+        Text('نصيحة الأسبوع', style: t.titleMedium),
+        const SizedBox(height: 8),
+        Container(
+          key: const Key('weekly_tip'),
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            color: const Color(0xFFEFF6EC),
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text('💡', style: TextStyle(fontSize: 24)),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(weeklyTip(r.child.band(), reportNow()),
+                    style: t.bodyMedium?.copyWith(height: 1.6)),
+              ),
+            ],
+          ),
+        ),
         if (r.recent.isNotEmpty) ...[
           const Divider(height: 32),
           Text('آخر الدروس', style: t.titleMedium),
@@ -305,6 +355,58 @@ class ChildReportScreen extends ConsumerWidget {
           ),
         ],
       ],
+    );
+  }
+}
+
+/// يتيح تثبيت التاريخ في الاختبارات (لنصيحة الأسبوع).
+DateTime Function() reportNow = DateTime.now;
+
+class _SkillRow extends StatelessWidget {
+  const _SkillRow({required this.skill, required this.weakest});
+
+  final SkillStat skill;
+  final bool weakest;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    return Padding(
+      key: Key('skill_${skill.id}'),
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(child: Text(skill.title, style: t.titleSmall)),
+              if (weakest)
+                Container(
+                  key: const Key('skill_focus'),
+                  margin: const EdgeInsetsDirectional.only(end: 8),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFFFE9C7),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Text('نركّز عليها', style: t.labelSmall),
+                ),
+              Text(
+                  '${skillLevelLabel(skill)} (${toArabicDigits(skill.done)} من ${toArabicDigits(skill.total)})',
+                  style: t.bodySmall),
+            ],
+          ),
+          const SizedBox(height: 6),
+          LinearProgressIndicator(
+            value: skill.ratio,
+            minHeight: 8,
+            borderRadius: BorderRadius.circular(4),
+            backgroundColor: const Color(0xFFEDE7DA),
+            color: skill.finished ? AppColors.leaf : AppColors.gold,
+          ),
+        ],
+      ),
     );
   }
 }

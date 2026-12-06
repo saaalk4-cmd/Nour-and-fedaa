@@ -39,7 +39,8 @@ void main() {
 
   placementTests();
 
-  test('5-7: starts with the first Arabic lesson, then moves on', () async {
+  test('5-7: starts with Arabic, then balances toward the weakest skill',
+      () async {
     final (c, id) = await kid(6);
     addTearDown(c.dispose);
     var next = await c.read(nextLessonProvider.future);
@@ -51,7 +52,8 @@ void main() {
         .complete(childId: id, lessonId: 'a_arabic_letters_1', stars: 3);
     c.invalidate(nextLessonProvider);
     next = await c.read(nextLessonProvider.future);
-    expect(next.lesson!.id, 'a_arabic_letters_2');
+    // العربية تقدّمت؛ الصلاة الآن أضعف مهارة (ثاني الأقسام في الترتيب).
+    expect(next.lesson!.section, SectionIds.prayer);
     expect(next.done, 1);
   });
 
