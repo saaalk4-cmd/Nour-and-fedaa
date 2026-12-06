@@ -7,6 +7,8 @@ import '../../features/adhkar/adhkar_cards_screen.dart';
 import '../../features/stories/story_screens.dart';
 import '../../features/recite/recite_screen.dart';
 import '../../features/ramadan/ramadan_screen.dart';
+import '../../features/qaida/qaida_screens.dart';
+import '../../domain/qaida.dart';
 import '../../features/review/review_today_screen.dart';
 import '../../features/teen/goal_journal_screens.dart';
 import '../../features/home/achievements_screen.dart';
@@ -100,6 +102,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/recite', builder: (_, __) => const ReciteSurahsScreen()),
       GoRoute(path: '/ramadan', builder: (_, __) => const RamadanScreen()),
       GoRoute(path: '/review', builder: (_, __) => const ReviewTodayScreen()),
+      GoRoute(path: '/qaida', builder: (_, __) => const QaidaScreen()),
+      GoRoute(
+          path: '/qaida/:stage',
+          builder: (_, state) => QaidaRoundScreen(
+              stage: QaidaStage.values.byName(state.pathParameters['stage']!))),
       GoRoute(path: '/goal', builder: (_, __) => const GoalScreen()),
       GoRoute(path: '/tadabbur', builder: (_, __) => const TadabburScreen()),
       GoRoute(

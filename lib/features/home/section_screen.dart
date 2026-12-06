@@ -10,6 +10,7 @@ import '../../data/repositories/settings_repository.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/age_band.dart';
 import '../../domain/lesson.dart';
+import '../qaida/qaida_screens.dart';
 import 'sections.dart';
 
 /// شاشة القسم: تعرض دروسه للفئة الحالية، أو «قريبًا» إن لم توجد دروس بعد.
@@ -53,6 +54,9 @@ class SectionScreen extends ConsumerWidget {
                       color: head,
                       cards: sectionId == SectionIds.adhkar && !textFree,
                       recite: sectionId == SectionIds.quran && !textFree,
+                      qaida: sectionId == SectionIds.arabic &&
+                          (child?.band() == AgeBand.atfal ||
+                              child?.band() == AgeBand.nashia),
                     ),
             ),
           ),
@@ -139,6 +143,7 @@ class _LessonList extends ConsumerWidget {
     this.color,
     this.cards = false,
     this.recite = false,
+    this.qaida = false,
   });
 
   final List<Lesson> lessons;
@@ -150,6 +155,9 @@ class _LessonList extends ConsumerWidget {
 
   /// قسم القرآن: مدخل «سمّعني» أعلى القائمة.
   final bool recite;
+
+  /// قسم العربية (٥–١١): مدخل مسار «القاعدة».
+  final bool qaida;
 
   bool _isDone(WidgetRef ref, Lesson l) =>
       childId != null &&
@@ -194,6 +202,7 @@ class _LessonList extends ConsumerWidget {
               ),
             ),
           ),
+        if (qaida) const QaidaEntryTile(),
         if (cards)
           Padding(
             padding: const EdgeInsets.only(bottom: 18),

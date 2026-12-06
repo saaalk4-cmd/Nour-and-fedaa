@@ -128,34 +128,37 @@ class _MiniCard extends StatelessWidget {
         gradient: false,
         padding: const EdgeInsets.all(14),
         onTap: onTap,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(emoji, style: const TextStyle(fontSize: 28)),
-            const SizedBox(height: 4),
-            Text(title,
-                style: const TextStyle(
-                    color: AppColors.navy,
-                    fontSize: 19,
-                    fontWeight: FontWeight.w800)),
-            const SizedBox(height: 4),
-            Text(line,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                    color: AppColors.navy.withValues(alpha: 0.7),
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600)),
-            if (progress != null) ...[
-              const SizedBox(height: 8),
-              LinearProgressIndicator(
-                value: progress!.clamp(0, 1).toDouble(),
-                minHeight: 6,
-                backgroundColor: const Color(0xFFEBDDBE),
-                color: AppColors.gold,
-              ),
+        child: SizedBox(
+          width: double.infinity,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(emoji, style: const TextStyle(fontSize: 28)),
+              const SizedBox(height: 4),
+              Text(title,
+                  style: const TextStyle(
+                      color: AppColors.navy,
+                      fontSize: 19,
+                      fontWeight: FontWeight.w800)),
+              const SizedBox(height: 4),
+              Text(line,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                      color: AppColors.navy.withValues(alpha: 0.7),
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600)),
+              if (progress != null) ...[
+                const SizedBox(height: 8),
+                LinearProgressIndicator(
+                  value: progress!.clamp(0, 1).toDouble(),
+                  minHeight: 6,
+                  backgroundColor: const Color(0xFFEBDDBE),
+                  color: AppColors.gold,
+                ),
+              ],
             ],
-          ],
+          ),
         ),
       );
 }

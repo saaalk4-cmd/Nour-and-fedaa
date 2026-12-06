@@ -327,13 +327,16 @@ class _QuizState extends ConsumerState<NextAyahQuizScreen> {
                       depth: 4,
                       border: _teal.withValues(alpha: 0.35),
                       onTap: () => _pick(j),
-                      child: Text(o,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                              fontFamily: 'AmiriQuran',
-                              fontSize: 21,
-                              height: 2,
-                              color: AppColors.navy)),
+                      child: SizedBox(
+                        width: double.infinity,
+                        child: Text(o,
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                                fontFamily: 'AmiriQuran',
+                                fontSize: 21,
+                                height: 2,
+                                color: AppColors.navy)),
+                      ),
                     ),
                   ),
               ],
