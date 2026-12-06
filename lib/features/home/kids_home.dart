@@ -11,6 +11,7 @@ import '../../domain/friday.dart';
 import '../../domain/arabic_digits.dart';
 import 'home_shared.dart';
 import '../stories/story_screens.dart';
+import '../ramadan/ramadan_screen.dart';
 import 'tween_home.dart';
 import 'next_lesson.dart';
 import 'sections.dart';
@@ -78,6 +79,7 @@ class KidsHome extends StatelessWidget {
               const SizedBox(height: 14),
               const TodaySessionCard(),
               if (FridayChallenge.isFriday()) const FridayChallengeCard(),
+              const RamadanCard(),
               const StoriesShelf(),
               Consumer(
                 builder: (context, ref, _) {

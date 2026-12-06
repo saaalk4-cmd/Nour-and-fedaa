@@ -5,6 +5,9 @@ import 'package:go_router/go_router.dart';
 import '../../data/account_deletion.dart';
 import '../../data/providers.dart';
 import '../../data/recitation/voice.dart';
+import '../../domain/arabic_digits.dart';
+import '../../domain/ramadan.dart';
+import '../ramadan/ramadan_screen.dart';
 import '../../data/repositories/account_repository.dart';
 import '../../data/repositories/content_catalog.dart';
 import '../../domain/age_band.dart';
@@ -124,6 +127,17 @@ class ParentsCornerScreen extends ConsumerWidget {
             onTap: () => context.push('/parent/pin'),
           ),
           ListTile(
+            key: const Key('ramadan_start_tile'),
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.nightlight_round),
+            title: const Text('أول أيام رمضان'),
+            subtitle: Text(_ramadanLabel(
+                ref.watch(ramadanStartProvider).valueOrNull ??
+                    Ramadan.expectedStart)),
+            trailing: const Icon(Icons.chevron_left),
+            onTap: () => _pickRamadanStart(context, ref),
+          ),
+          ListTile(
             key: const Key('story_drafts_tile'),
             contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.menu_book_outlined),
@@ -233,4 +247,36 @@ class _SourceTile extends StatelessWidget {
       ),
     );
   }
+}
+
+const _months = {2: 'فبراير', 3: 'مارس'};
+
+String _ramadanLabel(DateTime d) =>
+    '${toArabicDigits(d.day)} ${_months[d.month] ?? d.month} ${toArabicDigits(d.year)}';
+
+/// الموعد المتوقع حسابيًا، ويعدّله الأهل يومًا قبله أو بعده حسب رؤية الهلال في بلدهم.
+Future<void> _pickRamadanStart(BuildContext context, WidgetRef ref) async {
+  final e = Ramadan.expectedStart;
+  final options = [
+    for (final d in [-1, 0, 1]) DateTime(e.year, e.month, e.day + d),
+  ];
+  final picked = await showDialog<DateTime>(
+    context: context,
+    builder: (ctx) => SimpleDialog(
+      title: const Text('أول أيام رمضان في بلدكم'),
+      children: [
+        for (final d in options)
+          SimpleDialogOption(
+            key: Key('ramadan_start_${d.day}'),
+            onPressed: () => Navigator.pop(ctx, d),
+            child: Text(_ramadanLabel(d) + (d == e ? ' (المتوقع)' : '')),
+          ),
+      ],
+    ),
+  );
+  if (picked == null) return;
+  await ref
+      .read(settingsRepositoryProvider)
+      .write('ramadan_start', picked.toIso8601String().substring(0, 10));
+  ref.invalidate(ramadanStartProvider);
 }

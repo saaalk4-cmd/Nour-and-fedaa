@@ -1,0 +1,107 @@
+import 'package:buraq/data/models/child.dart';
+import 'package:buraq/data/providers.dart';
+import 'package:buraq/data/repositories/settings_repository.dart';
+import 'package:buraq/domain/ramadan.dart';
+import 'package:buraq/features/ramadan/ramadan_screen.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+class _MemSettings extends SettingsRepository {
+  final m = <String, String>{};
+  @override
+  Future<String?> read(String key) async => m[key];
+  @override
+  Future<void> write(String key, String value) async => m[key] = value;
+}
+
+Child _kid(int age) => Child(
+    id: 3,
+    nickname: 'قمر',
+    avatar: 'star',
+    birthYear: 2027 - age,
+    birthMonth: 1);
+
+void main() {
+  final start = DateTime(2027, 2, 8);
+  tearDown(() => Ramadan.now = DateTime.now);
+
+  test('days of Ramadan and the countdown', () {
+    expect(Ramadan.dayOf(start, DateTime(2027, 2, 7)), isNull);
+    expect(Ramadan.dayOf(start, DateTime(2027, 2, 8, 23)), 1);
+    expect(Ramadan.dayOf(start, DateTime(2027, 3, 9)), 30);
+    expect(Ramadan.dayOf(start, DateTime(2027, 3, 10)), isNull);
+    expect(Ramadan.daysUntil(start, DateTime(2027, 1, 29)), 10);
+    expect(Ramadan.showCard(start, DateTime(2026, 12, 6)), isFalse);
+    expect(Ramadan.showCard(start, DateTime(2027, 1, 20)), isTrue);
+    expect(Ramadan.showCard(start, DateTime(2027, 2, 20)), isTrue);
+    expect(Ramadan.showCard(start, DateTime(2027, 3, 12)), isFalse);
+  });
+
+  test('the log survives saving and counts deeds and fasts', () {
+    final log = RamadanLog()
+        .toggle(1, RamadanDeed.pray)
+        .toggle(1, RamadanDeed.help)
+        .toggle(2, RamadanDeed.pray)
+        .toggle(2, RamadanDeed.pray)
+        .setFast(1, RamadanFast.half)
+        .setFast(2, RamadanFast.none);
+    final back = RamadanLog.fromJson(log.toJson());
+    expect(back.on(1), {RamadanDeed.pray, RamadanDeed.help});
+    expect(back.on(2), isEmpty);
+    expect(back.totalDeeds, 2);
+    expect(back.fastDays, 1);
+    expect(RamadanLog.fromJson('not json').totalDeeds, 0);
+  });
+
+  Future<_MemSettings> show(WidgetTester t, DateTime now, int age) async {
+    Ramadan.now = () => now;
+    final settings = _MemSettings();
+    t.view.physicalSize = const Size(1080, 2400);
+    t.view.devicePixelRatio = 2.5;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(ProviderScope(
+      overrides: [
+        settingsRepositoryProvider.overrideWithValue(settings),
+        selectedChildProvider.overrideWith((_) async => _kid(age)),
+      ],
+      child: const MaterialApp(
+          home: Directionality(
+              textDirection: TextDirection.rtl, child: RamadanScreen())),
+    ));
+    for (var i = 0; i < 5; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    return settings;
+  }
+
+  testWidgets('before Ramadan the child sees a countdown', (t) async {
+    await show(t, DateTime(2027, 1, 29), 6);
+    expect(find.text('باقي ١٠ أيام على رمضان'), findsOneWidget);
+    expect(find.byKey(const Key('deed_pray')), findsNothing);
+  });
+
+  testWidgets('in Ramadan the child marks deeds; fasting only for 8+',
+      (t) async {
+    final settings = await show(t, DateTime(2027, 2, 12), 6);
+    expect(find.text('اليوم ٥ من رمضان'), findsOneWidget);
+    expect(find.byKey(const Key('fast_full')), findsNothing);
+    await t.tap(find.byKey(const Key('deed_pray')));
+    for (var i = 0; i < 5; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    expect(RamadanLog.fromJson(settings.m['ramadan_log_3_2027']).on(5),
+        {RamadanDeed.pray});
+    expect(find.text('ما شاء الله! ١ من الأعمال الطيبة'), findsOneWidget);
+  });
+
+  testWidgets('older children can record a training fast', (t) async {
+    final settings = await show(t, DateTime(2027, 2, 12), 10);
+    await t.tap(find.byKey(const Key('fast_half')));
+    for (var i = 0; i < 5; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    expect(RamadanLog.fromJson(settings.m['ramadan_log_3_2027']).fasts[5],
+        RamadanFast.half);
+  });
+}
