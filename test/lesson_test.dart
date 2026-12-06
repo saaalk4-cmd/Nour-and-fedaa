@@ -188,6 +188,10 @@ void main() {
 
     expect(find.byKey(const Key('finish_button')), findsOneWidget);
     expect(find.byIcon(Icons.star_rounded), findsNWidgets(3));
+    // البراعم: فكرة لعب للوالدين في النهاية.
+    expect(find.byKey(const Key('co_play_card')), findsOneWidget);
+    await tester.ensureVisible(find.byKey(const Key('finish_button')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('finish_button')));
     await tester.pumpAndSettle();
     expect(find.text('home'), findsOneWidget);

@@ -11,8 +11,10 @@ import '../../data/providers.dart';
 import '../../domain/course_session.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/badges.dart';
+import '../../domain/co_play.dart';
 import '../../domain/lesson.dart';
 import '../../domain/praise.dart';
+import 'co_play_card.dart';
 import 'game_steps.dart';
 import 'meanings_view.dart';
 import 'quran_hadith_steps.dart';
@@ -120,6 +122,7 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
       ref.read(syncServiceProvider)?.pushChildInBackground(childId);
       return;
     }
+    if (_textFree) ref.read(toddlerSittingProvider.notifier).state++;
     final added = await ref.read(progressRepositoryProvider).complete(
           childId: childId,
           lessonId: widget.lesson.id,
@@ -298,6 +301,13 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
                 : praiseFor(widget.lesson.id),
             for (final b in _newBadges) '${b.emoji} ${b.title}',
           ].join('\n'),
+          button: _textFree && !widget.review
+              ? CoPlayCard(
+                  section: widget.lesson.section,
+                  calm: ref.watch(toddlerSittingProvider) >=
+                      toddlerLessonsPerSitting,
+                )
+              : null,
           next: _wideButton(
             key: const Key('finish_button'),
             icon: Icons.check_rounded,
