@@ -1,0 +1,480 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/theme/app_theme.dart';
+import '../../core/widgets/celebration.dart';
+import '../../core/feedback/sfx.dart';
+import '../../core/widgets/tactile.dart';
+import '../../data/providers.dart';
+import '../../data/recitation/voice.dart';
+import '../../data/repositories/settings_repository.dart';
+import '../../domain/age_band.dart';
+import '../../domain/arabic_digits.dart';
+import '../../domain/lesson.dart';
+
+const _green = Color(0xFF2F6B55);
+
+/// السور التي في منهج الطفل (من دروس قسم القرآن لفئته)، بلا تكرار وبترتيب المنهج.
+final reciteSurahsProvider = FutureProvider.autoDispose
+    .family<List<({int surah, String title})>, AgeBand>((ref, band) async {
+  final lessons = await ref.watch(
+      sectionLessonsProvider((section: SectionIds.quran, band: band)).future);
+  final seen = <int>{};
+  return [
+    for (final l in lessons)
+      for (final s in l.steps)
+        if (s.type == StepType.surah && s.surah > 0 && seen.add(s.surah))
+          (surah: s.surah, title: l.title),
+  ];
+});
+
+/// عدد الآيات المسجّلة لكل سورة للطفل الحالي.
+final _recordedProvider = FutureProvider.autoDispose.family<Map<int, int>, int>(
+    (ref, childId) =>
+        ref.watch(recitationStoreProvider).recordedPerSurah(childId));
+
+/// «سمّعني»: يختار الطفل سورة من منهجه ليسمّعها.
+class ReciteSurahsScreen extends ConsumerWidget {
+  const ReciteSurahsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final child = ref.watch(selectedChildProvider).valueOrNull;
+    final band = child?.band() ?? AgeBand.atfal;
+    final surahs = ref.watch(reciteSurahsProvider(band));
+    final recorded = child == null
+        ? const <int, int>{}
+        : ref.watch(_recordedProvider(child.id)).valueOrNull ?? const {};
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: _green,
+        foregroundColor: Colors.white,
+        title: const Text('سمّعني'),
+      ),
+      body: surahs.when(
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (e, _) => Center(child: Text('تعذّر التحميل\n$e')),
+        data: (list) => ListView(
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
+          children: [
+            const Row(
+              children: [
+                Mascot(size: 90, pose: MascotPose.explain),
+                SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    'اسمع القارئ، ثم سجّل تلاوتك واسمع نفسك.\n'
+                    'تسجيلك يبقى على هذا الجهاز فقط.',
+                    style: TextStyle(
+                        color: AppColors.navy,
+                        fontSize: 17,
+                        height: 1.6,
+                        fontWeight: FontWeight.w700),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 14),
+            if (list.isEmpty)
+              const Padding(
+                padding: EdgeInsets.only(top: 30),
+                child: Text('لا توجد سور في منهجك بعد',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: AppColors.navy, fontSize: 18)),
+              ),
+            for (final s in list)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: Tactile(
+                  tapKey: Key('recite_surah_${s.surah}'),
+                  color: Colors.white,
+                  border: const Color(0xFFD5E6DD),
+                  gradient: false,
+                  onTap: () => context.push('/recite/${s.surah}'),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.mic_rounded, color: _green, size: 34),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Text(s.title,
+                            style: const TextStyle(
+                                color: AppColors.navy,
+                                fontSize: 20,
+                                fontWeight: FontWeight.w800)),
+                      ),
+                      if ((recorded[s.surah] ?? 0) > 0)
+                        Text('🎙️ ${toArabicDigits(recorded[s.surah]!)}',
+                            style: const TextStyle(
+                                color: _green,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w800)),
+                    ],
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// تسميع سورة آية آية: القارئ ← تسجيل ← استماع للنفس ← تقييم.
+class ReciteScreen extends ConsumerStatefulWidget {
+  const ReciteScreen({super.key, required this.surah});
+
+  final int surah;
+
+  @override
+  ConsumerState<ReciteScreen> createState() => _ReciteScreenState();
+}
+
+class _ReciteScreenState extends ConsumerState<ReciteScreen> {
+  final _pages = PageController();
+  int _page = 0;
+
+  @override
+  void dispose() {
+    _pages.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final surah = ref.watch(surahProvider(widget.surah));
+    final childId = ref.watch(selectedChildProvider).valueOrNull?.id ?? 0;
+    return Scaffold(
+      backgroundColor: const Color(0xFFF4FAF6),
+      appBar: AppBar(
+        backgroundColor: _green,
+        foregroundColor: Colors.white,
+        title: Text(surah.valueOrNull?.name ?? 'سمّعني'),
+      ),
+      body: surah.when(
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (_, __) => const Center(
+            child: Text('تعذّر تحميل السورة، تحقق من الاتصال',
+                style: TextStyle(fontSize: 18))),
+        data: (s) => Column(
+          children: [
+            Expanded(
+              child: PageView.builder(
+                key: const Key('recite_pages'),
+                controller: _pages,
+                itemCount: s.ayahs.length,
+                onPageChanged: (i) => setState(() => _page = i),
+                itemBuilder: (_, i) => _AyahRecite(
+                  key: ValueKey('recite_${s.number}_$i'),
+                  childId: childId,
+                  surah: s.number,
+                  ayah: s.ayahs[i].numberInSurah,
+                  text: s.ayahs[i].text,
+                  audioUrl: s.ayahs[i].audioUrl,
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(bottom: 18),
+              child: Text(
+                'الآية ${toArabicDigits(_page + 1)} من ${toArabicDigits(s.ayahs.length)}',
+                key: const Key('recite_counter'),
+                style: const TextStyle(
+                    color: AppColors.navy,
+                    fontSize: 17,
+                    fontWeight: FontWeight.w800),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+enum _Mode { idle, reciter, recording, playback }
+
+class _AyahRecite extends ConsumerStatefulWidget {
+  const _AyahRecite({
+    super.key,
+    required this.childId,
+    required this.surah,
+    required this.ayah,
+    required this.text,
+    required this.audioUrl,
+  });
+
+  final int childId;
+  final int surah;
+  final int ayah;
+  final String text;
+  final String audioUrl;
+
+  @override
+  ConsumerState<_AyahRecite> createState() => _AyahReciteState();
+}
+
+class _AyahReciteState extends ConsumerState<_AyahRecite> {
+  _Mode _mode = _Mode.idle;
+  bool _has = false;
+  int _stars = 0;
+  bool _denied = false;
+  Timer? _limit;
+  late final VoiceRecorder _rec = ref.read(voiceRecorderProvider);
+
+  /// حد أقصى للتسجيل الواحد: يكفي أطول آية ولا يملأ المساحة إن نُسي.
+  static const maxSeconds = 90;
+
+  @override
+  void initState() {
+    super.initState();
+    _rec;
+    _load();
+  }
+
+  Future<void> _load() async {
+    final store = ref.read(recitationStoreProvider);
+    final has = await store.has(widget.childId, widget.surah, widget.ayah);
+    final st = await store.stars(widget.childId, widget.surah, widget.ayah);
+    if (mounted) {
+      setState(() {
+        _has = has;
+        _stars = st;
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _limit?.cancel();
+    if (_mode == _Mode.recording) {
+      unawaited(_rec.stop());
+    }
+    super.dispose();
+  }
+
+  Future<void> _reciter() async {
+    if (_mode != _Mode.idle) return;
+    setState(() => _mode = _Mode.reciter);
+    await ref.read(quranPlayerProvider).playAll([widget.audioUrl]);
+    if (mounted) setState(() => _mode = _Mode.idle);
+  }
+
+  Future<void> _toggleRecord() async {
+    final rec = _rec;
+    final store = ref.read(recitationStoreProvider);
+    if (_mode == _Mode.recording) {
+      _limit?.cancel();
+      await rec.stop();
+      final has = await store.has(widget.childId, widget.surah, widget.ayah);
+      if (!mounted) return;
+      setState(() {
+        _mode = _Mode.idle;
+        _has = has;
+      });
+      if (has) Sfx.play(SfxSound.correct);
+      return;
+    }
+    if (_mode != _Mode.idle) return;
+    if (!await rec.hasPermission()) {
+      if (mounted) setState(() => _denied = true);
+      return;
+    }
+    await store.clearRating(widget.childId, widget.surah, widget.ayah);
+    await rec
+        .start(await store.pathFor(widget.childId, widget.surah, widget.ayah));
+    if (!mounted) return;
+    setState(() {
+      _mode = _Mode.recording;
+      _denied = false;
+      _stars = 0;
+    });
+    _limit = Timer(const Duration(seconds: maxSeconds), () {
+      if (mounted && _mode == _Mode.recording) _toggleRecord();
+    });
+  }
+
+  Future<void> _playback() async {
+    if (_mode != _Mode.idle || !_has) return;
+    setState(() => _mode = _Mode.playback);
+    final path = await ref
+        .read(recitationStoreProvider)
+        .pathFor(widget.childId, widget.surah, widget.ayah);
+    await ref.read(clipPlayerProvider).play(path);
+    if (mounted) setState(() => _mode = _Mode.idle);
+  }
+
+  Future<void> _rate(int n) async {
+    await ref
+        .read(recitationStoreProvider)
+        .rate(widget.childId, widget.surah, widget.ayah, n);
+    if (!mounted) return;
+    setState(() => _stars = n);
+    if (n == 3) Sfx.play(SfxSound.cheer);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final recording = _mode == _Mode.recording;
+    return SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(28),
+              border: Border.all(
+                  color: recording
+                      ? const Color(0xFFE0574F)
+                      : _green.withValues(alpha: 0.3),
+                  width: 3),
+            ),
+            child: Text(
+              '${widget.text} ﴿${toArabicDigits(widget.ayah)}﴾',
+              textAlign: TextAlign.center,
+              textDirection: TextDirection.rtl,
+              style: const TextStyle(
+                  fontFamily: 'AmiriQuran',
+                  fontSize: 28,
+                  height: 2.2,
+                  color: AppColors.navy),
+            ),
+          ),
+          const SizedBox(height: 24),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              _RoundButton(
+                key: const Key('recite_reciter'),
+                icon: _mode == _Mode.reciter
+                    ? Icons.graphic_eq
+                    : Icons.volume_up_rounded,
+                label: 'القارئ',
+                color: AppColors.gold,
+                onTap: _mode == _Mode.idle ? _reciter : null,
+              ),
+              _RoundButton(
+                key: const Key('recite_record'),
+                icon: recording ? Icons.stop_rounded : Icons.mic_rounded,
+                label: recording ? 'إيقاف' : 'سجّل',
+                color: const Color(0xFFE0574F),
+                big: true,
+                onTap: _mode == _Mode.idle || recording ? _toggleRecord : null,
+              ),
+              _RoundButton(
+                key: const Key('recite_playback'),
+                icon: _mode == _Mode.playback
+                    ? Icons.graphic_eq
+                    : Icons.play_arrow_rounded,
+                label: 'صوتي',
+                color: _green,
+                onTap: _mode == _Mode.idle && _has ? _playback : null,
+              ),
+            ],
+          ),
+          const SizedBox(height: 22),
+          if (_denied)
+            const Text(
+              'نحتاج إذن الميكروفون لتسجيل تلاوتك. اسمح به من إعدادات الهاتف.',
+              key: Key('recite_denied'),
+              textAlign: TextAlign.center,
+              style: TextStyle(color: Color(0xFFB4433C), fontSize: 16),
+            )
+          else if (recording)
+            const Text('أسمعك... اقرأ الآية ثم اضغط إيقاف',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                    color: Color(0xFFB4433C),
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800))
+          else if (_has) ...[
+            const Text('كيف كانت تلاوتك؟',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                    color: AppColors.navy,
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800)),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                for (var i = 1; i <= 3; i++)
+                  IconButton(
+                    key: Key('recite_star_$i'),
+                    iconSize: 46,
+                    onPressed: () => _rate(i),
+                    icon: Icon(
+                      i <= _stars
+                          ? Icons.star_rounded
+                          : Icons.star_border_rounded,
+                      color: AppColors.gold,
+                    ),
+                  ),
+              ],
+            ),
+            if (_stars > 0)
+              Text(
+                _stars == 3
+                    ? 'ما شاء الله! انتقل للآية التالية'
+                    : 'أحسنت المحاولة، اسمع القارئ وسجّل مرة أخرى',
+                key: const Key('recite_feedback'),
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                    color: _green, fontSize: 16, fontWeight: FontWeight.w700),
+              ),
+          ] else
+            Text('اسمع القارئ أولًا، ثم اضغط «سجّل» واقرأ',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                    color: AppColors.navy.withValues(alpha: 0.7),
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700)),
+        ],
+      ),
+    );
+  }
+}
+
+class _RoundButton extends StatelessWidget {
+  const _RoundButton({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.color,
+    this.onTap,
+    this.big = false,
+  });
+
+  final IconData icon;
+  final String label;
+  final Color color;
+  final VoidCallback? onTap;
+  final bool big;
+
+  @override
+  Widget build(BuildContext context) => AnimatedOpacity(
+        opacity: onTap == null ? 0.4 : 1,
+        duration: const Duration(milliseconds: 200),
+        child: Column(
+          children: [
+            Tactile(
+              color: color,
+              radius: 50,
+              padding: EdgeInsets.all(big ? 24 : 16),
+              onTap: onTap,
+              child: Icon(icon, color: Colors.white, size: big ? 48 : 36),
+            ),
+            const SizedBox(height: 6),
+            Text(label,
+                style: const TextStyle(
+                    color: AppColors.navy,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w800)),
+          ],
+        ),
+      );
+}

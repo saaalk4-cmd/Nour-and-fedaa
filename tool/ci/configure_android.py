@@ -23,6 +23,8 @@ RECEIVERS = '''        <receiver android:exported="false" android:name="com.dext
         </receiver>
 '''
 BOOT = '    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>\n'
+# «سمّعني»: تسجيل تلاوة الطفل على الجهاز فقط.
+MIC = '    <uses-permission android:name="android.permission.RECORD_AUDIO"/>\n'
 
 
 def patch_gradle(src: str) -> str:
@@ -51,6 +53,9 @@ def patch_manifest(src: str) -> str:
     if 'RECEIVE_BOOT_COMPLETED' not in src:
         i = src.index('>', src.index('<manifest')) + 1
         src = src[:i] + '\n' + BOOT + src[i:]
+    if 'RECORD_AUDIO' not in src:
+        i = src.index('>', src.index('<manifest')) + 1
+        src = src[:i] + '\n' + MIC + src[i:]
     return src
 
 

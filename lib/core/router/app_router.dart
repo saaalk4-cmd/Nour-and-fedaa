@@ -5,6 +5,7 @@ import '../../features/boot/boot_screen.dart';
 import '../../features/home/garden_screen.dart';
 import '../../features/adhkar/adhkar_cards_screen.dart';
 import '../../features/stories/story_screens.dart';
+import '../../features/recite/recite_screen.dart';
 import '../../features/home/achievements_screen.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/home/section_screen.dart';
@@ -93,6 +94,11 @@ final routerProvider = Provider<GoRouter>((ref) {
           path: '/story/:id',
           builder: (_, state) =>
               StoryScreen(storyId: state.pathParameters['id']!)),
+      GoRoute(path: '/recite', builder: (_, __) => const ReciteSurahsScreen()),
+      GoRoute(
+          path: '/recite/:surah',
+          builder: (_, state) =>
+              ReciteScreen(surah: int.parse(state.pathParameters['surah']!))),
       GoRoute(
           path: '/adhkar-cards', builder: (_, __) => const AdhkarCardsScreen()),
       GoRoute(path: '/parent', builder: (_, __) => const ParentGateScreen()),

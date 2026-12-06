@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../data/account_deletion.dart';
 import '../../data/providers.dart';
+import '../../data/recitation/voice.dart';
 import '../../data/repositories/account_repository.dart';
 import '../../data/repositories/content_catalog.dart';
 import '../../domain/age_band.dart';
@@ -178,6 +179,10 @@ Future<void> _deleteAccount(BuildContext context, WidgetRef ref) async {
       store: accounts.isReal ? ref.read(cloudStoreProvider) : null,
       password: pw,
     );
+    // تسجيلات «سمّعني» على الجهاز تُحذف مع الحساب.
+    try {
+      await ref.read(recitationStoreProvider).deleteAll();
+    } catch (_) {/* لا نوقف حذف الحساب بسبب ملفات محلية */}
     ref.read(selectedChildIdProvider.notifier).state = null;
     ref.invalidate(accountProvider);
     ref.invalidate(childrenProvider);

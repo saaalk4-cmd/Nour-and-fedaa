@@ -1,0 +1,163 @@
+import 'dart:io';
+
+import 'package:buraq/data/models/child.dart';
+import 'package:buraq/data/providers.dart';
+import 'package:buraq/data/quran/quran_player.dart';
+import 'package:buraq/data/quran/quran_source.dart';
+import 'package:buraq/data/recitation/recitation_store.dart';
+import 'package:buraq/data/recitation/voice.dart';
+import 'package:buraq/features/recite/recite_screen.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+/// مخزن في الذاكرة: بلا ملفات حقيقية داخل اختبار الواجهة.
+class _MemStore extends RecitationStore {
+  final files = <String>{};
+  final ratings = <String, int>{};
+
+  @override
+  Future<String> pathFor(int childId, int surah, int ayah) async =>
+      'c$childId/s${surah}_a$ayah.m4a';
+  @override
+  Future<bool> has(int childId, int surah, int ayah) async =>
+      files.contains(await pathFor(childId, surah, ayah));
+  @override
+  Future<int> stars(int childId, int surah, int ayah) async =>
+      ratings[await pathFor(childId, surah, ayah)] ?? 0;
+  @override
+  Future<void> rate(int childId, int surah, int ayah, int stars) async =>
+      ratings[await pathFor(childId, surah, ayah)] = stars;
+  @override
+  Future<void> clearRating(int childId, int surah, int ayah) async =>
+      ratings.remove(await pathFor(childId, surah, ayah));
+}
+
+class _FakeRecorder implements VoiceRecorder {
+  _FakeRecorder(this.store, {this.allowed = true});
+  final _MemStore store;
+  final bool allowed;
+  String? _path;
+  int recordings = 0;
+
+  @override
+  Future<bool> hasPermission() async => allowed;
+  @override
+  Future<void> start(String path) async => _path = path;
+  @override
+  Future<void> stop() async {
+    store.files.add(_path!);
+    recordings++;
+  }
+
+  @override
+  Future<void> dispose() async {}
+}
+
+class _FakeClips implements ClipPlayer {
+  final played = <String>[];
+  @override
+  Future<void> play(String path) async => played.add(path);
+  @override
+  Future<void> stop() async {}
+}
+
+class _FakeQuran implements QuranPlayer {
+  final played = <String>[];
+  @override
+  Future<void> playAll(List<String> urls,
+          {int repeatEach = 1, void Function(int index)? onAyah}) async =>
+      played.addAll(urls);
+  @override
+  Future<void> stop() async {}
+}
+
+const _kid = Child(
+    id: 7, nickname: 'نجمة', avatar: 'star', birthYear: 2019, birthMonth: 1);
+
+void main() {
+  late Directory tmp;
+  setUp(() => tmp = Directory.systemTemp.createTempSync('recite'));
+  tearDown(() => tmp.deleteSync(recursive: true));
+
+  test('ratings and recordings stay per child, and deletion clears them',
+      () async {
+    final store = RecitationStore(baseDir: () async => tmp);
+    expect(await store.has(1, 112, 1), isFalse);
+    await File(await store.pathFor(1, 112, 1)).writeAsBytes([1]);
+    await File(await store.pathFor(1, 112, 2)).writeAsBytes([1]);
+    await store.rate(1, 112, 1, 5);
+    expect(await store.stars(1, 112, 1), 3);
+    expect(await store.stars(2, 112, 1), 0);
+    expect(await store.recordedPerSurah(1), {112: 2});
+    await store.clearRating(1, 112, 1);
+    expect(await store.stars(1, 112, 1), 0);
+    await store.deleteAll();
+    expect(await store.has(1, 112, 1), isFalse);
+  });
+
+  Future<void> io(WidgetTester t, Future<void> Function() f) async {
+    await f();
+    for (var i = 0; i < 5; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+  }
+
+  late _MemStore mem;
+
+  Future<(_FakeRecorder, _FakeClips, _FakeQuran)> show(WidgetTester t,
+      {bool allowed = true}) async {
+    mem = _MemStore();
+    final rec = _FakeRecorder(mem, allowed: allowed);
+    final clips = _FakeClips();
+    final quran = _FakeQuran();
+    final surah = Surah(number: 112, name: 'سورة الإخلاص', ayahs: [
+      for (var i = 1; i <= 4; i++)
+        Ayah(number: i, numberInSurah: i, text: 'آية $i', audioUrl: 'u$i'),
+    ]);
+    await t.pumpWidget(ProviderScope(
+      overrides: [
+        selectedChildProvider.overrideWith((_) async => _kid),
+        surahProvider.overrideWith((_, __) async => surah),
+        recitationStoreProvider.overrideWithValue(mem),
+        voiceRecorderProvider.overrideWith((_) => rec),
+        clipPlayerProvider.overrideWith((_) => clips),
+        quranPlayerProvider.overrideWithValue(quran),
+      ],
+      child: const MaterialApp(
+        home: Directionality(
+            textDirection: TextDirection.rtl, child: ReciteScreen(surah: 112)),
+      ),
+    ));
+    await io(t, () async {});
+    return (rec, clips, quran);
+  }
+
+  testWidgets('listen, record, hear yourself, then rate', (t) async {
+    final (rec, clips, quran) = await show(t);
+    expect(find.textContaining('آية 1'), findsOneWidget);
+
+    await io(t, () => t.tap(find.byKey(const Key('recite_reciter'))));
+    expect(quran.played, ['u1']);
+
+    await io(t, () => t.tap(find.byKey(const Key('recite_record'))));
+    expect(find.text('إيقاف'), findsOneWidget);
+    await io(t, () => t.tap(find.byKey(const Key('recite_record'))));
+    expect(rec.recordings, 1);
+
+    await io(t, () => t.tap(find.byKey(const Key('recite_playback'))));
+    expect(clips.played.single, endsWith('c7/s112_a1.m4a'));
+
+    await io(t, () => t.tap(find.byKey(const Key('recite_star_3'))));
+    expect(find.byKey(const Key('recite_feedback')), findsOneWidget);
+    expect(mem.ratings['c7/s112_a1.m4a'], 3);
+  });
+
+  testWidgets('without the microphone it explains instead of failing',
+      (t) async {
+    final (rec, _, __) = await show(t, allowed: false);
+    await io(t, () => t.tap(find.byKey(const Key('recite_record'))));
+    expect(find.byKey(const Key('recite_denied')), findsOneWidget);
+    expect(rec.recordings, 0);
+  });
+}

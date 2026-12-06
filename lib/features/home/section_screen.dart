@@ -52,6 +52,7 @@ class SectionScreen extends ConsumerWidget {
                       childId: child?.id,
                       color: head,
                       cards: sectionId == SectionIds.adhkar && !textFree,
+                      recite: sectionId == SectionIds.quran && !textFree,
                     ),
             ),
           ),
@@ -137,6 +138,7 @@ class _LessonList extends ConsumerWidget {
     required this.childId,
     this.color,
     this.cards = false,
+    this.recite = false,
   });
 
   final List<Lesson> lessons;
@@ -145,6 +147,9 @@ class _LessonList extends ConsumerWidget {
 
   /// قسم الأذكار: مدخل «بطاقات أذكاري» أعلى القائمة.
   final bool cards;
+
+  /// قسم القرآن: مدخل «سمّعني» أعلى القائمة.
+  final bool recite;
 
   bool _isDone(WidgetRef ref, Lesson l) =>
       childId != null &&
@@ -165,6 +170,30 @@ class _LessonList extends ConsumerWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
       children: [
+        if (recite)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 18),
+            child: Tactile(
+              tapKey: const Key('open_recite'),
+              color: const Color(0xFF2F6B55),
+              onTap: () => context.push('/recite'),
+              child: const Row(
+                children: [
+                  Icon(Icons.mic_rounded, color: Colors.white, size: 44),
+                  SizedBox(width: 12),
+                  Expanded(
+                    child: Text('سمّعني',
+                        style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 22,
+                            fontWeight: FontWeight.w800)),
+                  ),
+                  Icon(Icons.chevron_left_rounded,
+                      color: Colors.white, size: 34),
+                ],
+              ),
+            ),
+          ),
         if (cards)
           Padding(
             padding: const EdgeInsets.only(bottom: 18),
