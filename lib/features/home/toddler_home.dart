@@ -8,6 +8,7 @@ import '../../core/widgets/brand_mark.dart';
 import '../../data/models/child.dart';
 import '../../data/providers.dart';
 import '../../domain/arabic_digits.dart';
+import 'daily_routine.dart';
 import 'home_shared.dart';
 import 'sections.dart';
 
@@ -74,6 +75,7 @@ class ToddlerHome extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 10),
+              const DailyRoutineStrip(),
               const _TodaySessionButton(),
               const _ReviewButton(),
               _Garden(stars: child.stars),

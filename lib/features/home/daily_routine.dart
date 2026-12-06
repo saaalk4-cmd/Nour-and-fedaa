@@ -1,0 +1,95 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/theme/app_theme.dart';
+import '../../data/providers.dart';
+import '../../domain/lesson.dart';
+
+/// «يومي» للبراعم: دروس الآداب المعتمدة مرتّبة على يوم الطفل من الصباح للمساء.
+const dailyRoutineIds = [
+  't_adab_greet', // الصباح: السلام على أهل البيت
+  't_adab_food', // قبل الأكل
+  't_adab_after_meal', // بعد الأكل
+  't_akhlaq_tidy', // بعد اللعب: ترتيب الألعاب
+  't_adab_sleep', // قبل النوم
+];
+
+/// الدروس المعتمدة فقط، بترتيب اليوم (ما لم يُعتمد بعد لا يظهر).
+final dailyRoutineProvider =
+    FutureProvider.autoDispose<List<Lesson>>((ref) async {
+  final out = <Lesson>[];
+  for (final id in dailyRoutineIds) {
+    try {
+      final l = await ref.watch(lessonProvider(id).future);
+      if (l.contentVerified) out.add(l);
+    } catch (_) {}
+  }
+  return out;
+});
+
+/// أقل ارتفاع شاشة يظهر فيه الشريط.
+const minRoutineHeight = 720.0;
+
+/// شريط صور يومي من الشمس إلى القمر؛ كل صورة تفتح درسها.
+class DailyRoutineStrip extends ConsumerWidget {
+  const DailyRoutineStrip({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final list = ref.watch(dailyRoutineProvider).valueOrNull ?? const [];
+    // على الشاشات القصيرة نترك المساحة لبلاطات الأقسام.
+    if (list.isEmpty || MediaQuery.sizeOf(context).height < minRoutineHeight) {
+      return const SizedBox.shrink();
+    }
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Container(
+        key: const Key('daily_routine'),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(
+            colors: [Color(0xFFFFE6A8), Color(0xFFCFC6F0)],
+          ),
+          borderRadius: BorderRadius.circular(22),
+        ),
+        child: Row(
+          children: [
+            const ExcludeSemantics(
+                child: Text('☀️', style: TextStyle(fontSize: 24))),
+            for (final (i, l) in list.indexed)
+              Expanded(
+                child: Semantics(
+                  button: true,
+                  label: l.title,
+                  child: InkResponse(
+                    key: Key('routine_$i'),
+                    radius: 30,
+                    onTap: () => context.push('/lesson/${l.id}'),
+                    child: Container(
+                      height: 52,
+                      margin: const EdgeInsets.symmetric(horizontal: 3),
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                            color: AppColors.navy.withValues(alpha: 0.15),
+                            width: 2),
+                      ),
+                      child: ExcludeSemantics(
+                        child: Text(l.icon ?? '⭐',
+                            style: const TextStyle(fontSize: 26)),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            const ExcludeSemantics(
+                child: Text('🌙', style: TextStyle(fontSize: 24))),
+          ],
+        ),
+      ),
+    );
+  }
+}
