@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../app.dart';
 import '../../core/feedback/sfx.dart';
 import '../../core/theme/app_theme.dart';
 import '../../data/models/child.dart';
@@ -144,7 +145,11 @@ class _ParentDashboardScreenState extends ConsumerState<ParentDashboardScreen> {
           )),
           _Heading('🔔', 'التذكيرات والأصوات', titleStyle),
           const _Section(
-              child: Column(children: [_RemindersSection(), _SfxSwitch()])),
+              child: Column(children: [
+                _RemindersSection(),
+                _SfxSwitch(),
+                ComfortSwitches(),
+              ])),
           _Heading('🧩', 'الأقسام الظاهرة للأطفال', titleStyle),
           _Section(
               child: Column(children: [
@@ -434,6 +439,39 @@ class _SfxSwitch extends ConsumerStatefulWidget {
   ConsumerState<_SfxSwitch> createState() => _SfxSwitchState();
 }
 
+/// الوضع الهادئ والخط الكبير: سهولة الوصول.
+class ComfortSwitches extends ConsumerWidget {
+  const ComfortSwitches({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => Column(
+        children: [
+          SwitchListTile(
+            key: const Key('calm_switch'),
+            title: const Text('🌿  الوضع الهادئ'),
+            subtitle: const Text('بلا حركة ولا أصوات تفاعل، لمن يتضايق من المؤثرات'),
+            value: ref.watch(calmModeProvider),
+            onChanged: (v) async {
+              ref.read(calmModeProvider.notifier).state = v;
+              final settings = ref.read(settingsRepositoryProvider);
+              Sfx.enabled = !v && await settings.sfxEnabled();
+              await settings.setCalmMode(v);
+            },
+          ),
+          SwitchListTile(
+            key: const Key('big_text_switch'),
+            title: const Text('🔠  خط أكبر'),
+            subtitle: const Text('يكبّر الكلام في كل التطبيق'),
+            value: ref.watch(bigTextProvider),
+            onChanged: (v) async {
+              ref.read(bigTextProvider.notifier).state = v;
+              await ref.read(settingsRepositoryProvider).setBigText(v);
+            },
+          ),
+        ],
+      );
+}
+
 class _SfxSwitchState extends ConsumerState<_SfxSwitch> {
   bool _on = Sfx.enabled;
 
@@ -445,7 +483,7 @@ class _SfxSwitchState extends ConsumerState<_SfxSwitch> {
         value: _on,
         onChanged: (v) async {
           setState(() => _on = v);
-          Sfx.enabled = v;
+          Sfx.enabled = v && !ref.read(calmModeProvider);
           await ref.read(settingsRepositoryProvider).setSfxEnabled(v);
         },
       );

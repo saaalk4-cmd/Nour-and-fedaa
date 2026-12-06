@@ -118,4 +118,12 @@ class SettingsRepository {
   Future<bool> sfxEnabled() async => await _get('sfx_on') != '0';
 
   Future<void> setSfxEnabled(bool on) => _set('sfx_on', on ? '1' : '0');
+
+  /// الوضع الهادئ: بلا حركة ولا أصوات تفاعل (للأطفال الحساسين للمؤثرات).
+  Future<bool> calmMode() async => await _get('calm_mode') == '1';
+  Future<void> setCalmMode(bool on) => _set('calm_mode', on ? '1' : '0');
+
+  /// خط أكبر في كل التطبيق.
+  Future<bool> bigText() async => await _get('big_text') == '1';
+  Future<void> setBigText(bool on) => _set('big_text', on ? '1' : '0');
 }

@@ -20,8 +20,13 @@ Future<void> main() async {
           [f], await rootBundle.loadString('assets/fonts/OFL-$f.txt'));
     }
   });
+  var calm = false;
+  var big = false;
   try {
-    Sfx.enabled = await SettingsRepository().sfxEnabled();
+    final settings = SettingsRepository();
+    calm = await settings.calmMode();
+    big = await settings.bigText();
+    Sfx.enabled = await settings.sfxEnabled() && !calm;
   } catch (_) {/* الافتراضي: مفعّلة */}
   var firebaseReady = false;
   final options = DefaultFirebaseOptions.currentPlatform;
@@ -35,7 +40,11 @@ Future<void> main() async {
     }
   }
   runApp(ProviderScope(
-    overrides: [firebaseReadyProvider.overrideWithValue(firebaseReady)],
+    overrides: [
+      firebaseReadyProvider.overrideWithValue(firebaseReady),
+      calmModeProvider.overrideWith((_) => calm),
+      bigTextProvider.overrideWith((_) => big),
+    ],
     child: const BuraqApp(),
   ));
 }

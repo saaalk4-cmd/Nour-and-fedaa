@@ -7,6 +7,10 @@ import 'core/theme/app_theme.dart';
 import 'core/widgets/phone_width.dart';
 import 'core/widgets/usage_tracker.dart';
 
+/// إعدادات الراحة من ركن الوالدين، تُقرأ عند التشغيل وتتغير فورًا.
+final calmModeProvider = StateProvider<bool>((_) => false);
+final bigTextProvider = StateProvider<bool>((_) => false);
+
 class BuraqApp extends ConsumerWidget {
   const BuraqApp({super.key});
 
@@ -23,8 +27,21 @@ class BuraqApp extends ConsumerWidget {
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
-      builder: (context, child) =>
-          UsageTracker(child: PhoneWidth(child: child ?? const SizedBox())),
+      builder: (context, child) {
+        final mq = MediaQuery.of(context);
+        final calm = ref.watch(calmModeProvider);
+        final big = ref.watch(bigTextProvider);
+        return MediaQuery(
+          data: mq.copyWith(
+            disableAnimations: mq.disableAnimations || calm,
+            textScaler: big
+                ? TextScaler.linear(mq.textScaler.scale(1) * 1.15)
+                : mq.textScaler,
+          ),
+          child:
+              UsageTracker(child: PhoneWidth(child: child ?? const SizedBox())),
+        );
+      },
       routerConfig: ref.watch(routerProvider),
     );
   }
