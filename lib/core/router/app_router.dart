@@ -7,6 +7,7 @@ import '../../features/adhkar/adhkar_cards_screen.dart';
 import '../../features/stories/story_screens.dart';
 import '../../features/recite/recite_screen.dart';
 import '../../features/ramadan/ramadan_screen.dart';
+import '../../features/review/review_today_screen.dart';
 import '../../features/home/achievements_screen.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/home/section_screen.dart';
@@ -97,6 +98,12 @@ final routerProvider = Provider<GoRouter>((ref) {
               StoryScreen(storyId: state.pathParameters['id']!)),
       GoRoute(path: '/recite', builder: (_, __) => const ReciteSurahsScreen()),
       GoRoute(path: '/ramadan', builder: (_, __) => const RamadanScreen()),
+      GoRoute(path: '/review', builder: (_, __) => const ReviewTodayScreen()),
+      GoRoute(
+          path: '/review/quiz/:surah',
+          builder: (_, state) => NextAyahQuizScreen(
+              surah: int.parse(state.pathParameters['surah']!),
+              lessonId: state.uri.queryParameters['lesson'])),
       GoRoute(
           path: '/recite/:surah',
           builder: (_, state) =>

@@ -12,6 +12,7 @@ import '../../domain/arabic_digits.dart';
 import 'home_shared.dart';
 import '../stories/story_screens.dart';
 import '../ramadan/ramadan_screen.dart';
+import '../review/review_today_screen.dart';
 import 'next_lesson.dart';
 import 'sections.dart';
 import '../../data/providers.dart';
@@ -144,6 +145,7 @@ class TweenHome extends StatelessWidget {
                           onTap: () => openNextLesson(context, ref)),
                     ),
               const RamadanCard(),
+              const ReviewTodayCard(),
               const StoriesShelf(),
               const SizedBox(height: 14),
               Consumer(builder: (context, ref, _) {
