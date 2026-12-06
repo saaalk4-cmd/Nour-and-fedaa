@@ -14,6 +14,7 @@ import '../../data/repositories/settings_repository.dart';
 import '../../domain/age_band.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/lesson.dart';
+import '../lesson/meanings_view.dart';
 
 const _green = Color(0xFF2F6B55);
 
@@ -145,7 +146,9 @@ class _ReciteScreenState extends ConsumerState<ReciteScreen> {
   @override
   Widget build(BuildContext context) {
     final surah = ref.watch(surahProvider(widget.surah));
-    final childId = ref.watch(selectedChildProvider).valueOrNull?.id ?? 0;
+    final kid = ref.watch(selectedChildProvider).valueOrNull;
+    final childId = kid?.id ?? 0;
+    final meanings = kid != null && showsMeanings(kid.band());
     return Scaffold(
       backgroundColor: const Color(0xFFF4FAF6),
       appBar: AppBar(
@@ -173,6 +176,7 @@ class _ReciteScreenState extends ConsumerState<ReciteScreen> {
                   ayah: s.ayahs[i].numberInSurah,
                   text: s.ayahs[i].text,
                   audioUrl: s.ayahs[i].audioUrl,
+                  meanings: meanings,
                 ),
               ),
             ),
@@ -204,6 +208,7 @@ class _AyahRecite extends ConsumerStatefulWidget {
     required this.ayah,
     required this.text,
     required this.audioUrl,
+    this.meanings = false,
   });
 
   final int childId;
@@ -211,6 +216,7 @@ class _AyahRecite extends ConsumerStatefulWidget {
   final int ayah;
   final String text;
   final String audioUrl;
+  final bool meanings;
 
   @override
   ConsumerState<_AyahRecite> createState() => _AyahReciteState();
@@ -345,6 +351,8 @@ class _AyahReciteState extends ConsumerState<_AyahRecite> {
                   color: AppColors.navy),
             ),
           ),
+          if (widget.meanings)
+            AyahMeaning(surah: widget.surah, ayah: widget.ayah),
           const SizedBox(height: 24),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,

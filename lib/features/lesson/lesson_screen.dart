@@ -14,6 +14,7 @@ import '../../domain/badges.dart';
 import '../../domain/lesson.dart';
 import '../../domain/praise.dart';
 import 'game_steps.dart';
+import 'meanings_view.dart';
 import 'quran_hadith_steps.dart';
 
 /// شاشة الدرس: استماع ← ترديد ← مكافأة. بلا قراءة، أزرار كبيرة.
@@ -236,6 +237,7 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
           key: ValueKey('surah_$_index'),
           step: _step,
           textFree: widget.lesson.textFreeForChild,
+          meanings: showsMeanings(widget.lesson.band),
           icon: widget.lesson.icon ?? '🎧',
           onDone: () => setState(() => _heard = true),
           next: _heard ? _nextButton() : null,

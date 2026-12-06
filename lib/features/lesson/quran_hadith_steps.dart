@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_theme.dart';
+import 'meanings_view.dart';
 import '../../core/widgets/parent_gate.dart';
 import '../../data/providers.dart';
 import '../../data/quran/quran_player.dart';
@@ -15,6 +16,7 @@ class SurahStepView extends ConsumerStatefulWidget {
     super.key,
     required this.step,
     required this.textFree,
+    this.meanings = false,
     required this.icon,
     required this.onDone,
     this.next,
@@ -22,6 +24,9 @@ class SurahStepView extends ConsumerStatefulWidget {
 
   final LessonStep step;
   final bool textFree;
+
+  /// إظهار «معاني الآيات» (للناشئة والمراهقين).
+  final bool meanings;
   final String icon;
   final VoidCallback onDone;
   final Widget? next;
@@ -173,6 +178,12 @@ class _SurahStepViewState extends ConsumerState<SurahStepView> {
                       ),
                   ]),
                 ),
+                if (widget.meanings) ...[
+                  const SizedBox(height: 12),
+                  MeaningsPanel(
+                      surah: s.number,
+                      highlight: (_current ?? -1) >= 0 ? _current! + 1 : null),
+                ],
                 const SizedBox(height: 16),
                 Text('$kQuranTextAttribution\n$kQuranAudioAttribution',
                     textAlign: TextAlign.center,

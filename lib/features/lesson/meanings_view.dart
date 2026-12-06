@@ -1,0 +1,102 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/theme/app_theme.dart';
+import '../../domain/age_band.dart';
+import '../../domain/arabic_digits.dart';
+import '../../domain/tafsir.dart';
+
+/// المعاني محفوظة في التطبيق لسور المنهج (tool/fetch_muyassar.py)، وnull لغيرها.
+final meaningsProvider =
+    FutureProvider.family<SurahMeanings?, int>((ref, surah) async {
+  try {
+    return SurahMeanings.fromJsonString(
+        await rootBundle.loadString('assets/content/tafsir/$surah.json'));
+  } catch (_) {
+    return null;
+  }
+});
+
+/// المعنى للناشئة والمراهقين: الفهم قبل الحفظ.
+bool showsMeanings(AgeBand band) =>
+    band == AgeBand.nashia || band == AgeBand.murahiqun;
+
+/// «معاني الآيات»: مطويّة، يفتحها الطفل متى أراد.
+class MeaningsPanel extends ConsumerWidget {
+  const MeaningsPanel({super.key, required this.surah, this.highlight});
+
+  final int surah;
+
+  /// الآية الجارية تلاوتها (١…) لتمييز معناها.
+  final int? highlight;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final m = ref.watch(meaningsProvider(surah)).valueOrNull;
+    if (m == null) return const SizedBox.shrink();
+    return Card(
+      key: const Key('meanings_panel'),
+      color: const Color(0xFFF5F0FF),
+      elevation: 0,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      child: ExpansionTile(
+        key: const Key('meanings_toggle'),
+        shape: const Border(),
+        leading: const Text('📘', style: TextStyle(fontSize: 26)),
+        title: const Text('معاني الآيات',
+            style: TextStyle(
+                color: AppColors.navy,
+                fontSize: 19,
+                fontWeight: FontWeight.w800)),
+        subtitle: const Text('من التفسير الميسّر'),
+        childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+        children: [
+          for (var i = 0; i < m.meanings.length; i++)
+            Container(
+              margin: const EdgeInsets.only(bottom: 8),
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: highlight == i + 1
+                    ? AppColors.gold.withValues(alpha: 0.3)
+                    : Colors.white,
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: Text('﴿${toArabicDigits(i + 1)}﴾ ${m.meanings[i]}',
+                  style: const TextStyle(
+                      color: AppColors.navy, fontSize: 17, height: 1.8)),
+            ),
+          Text(m.source,
+              style: TextStyle(
+                  color: AppColors.navy.withValues(alpha: 0.55), fontSize: 12)),
+        ],
+      ),
+    );
+  }
+}
+
+/// معنى آية واحدة (في «سمّعني»).
+class AyahMeaning extends ConsumerWidget {
+  const AyahMeaning({super.key, required this.surah, required this.ayah});
+
+  final int surah;
+  final int ayah;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final text = ref.watch(meaningsProvider(surah)).valueOrNull?.of(ayah);
+    if (text == null) return const SizedBox.shrink();
+    return Container(
+      key: const Key('ayah_meaning'),
+      margin: const EdgeInsets.only(top: 12),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF5F0FF),
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Text('📘 المعنى: $text',
+          style: const TextStyle(
+              color: AppColors.navy, fontSize: 16, height: 1.8)),
+    );
+  }
+}

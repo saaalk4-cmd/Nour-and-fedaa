@@ -56,6 +56,14 @@ class ParentsCornerScreen extends ConsumerWidget {
               children: [for (final e in list) _SourceTile(entry: e)],
             ),
           ),
+          const ListTile(
+            key: Key('tafsir_source'),
+            contentPadding: EdgeInsets.zero,
+            leading: Text('📘', style: TextStyle(fontSize: 24)),
+            title: Text('معاني الآيات (للناشئة والمراهقين)'),
+            subtitle: Text(
+                'التفسير الميسّر، مجمع الملك فهد لطباعة المصحف الشريف، منقول حرفيًا عبر AlQuran Cloud لسور المنهج.'),
+          ),
           const Divider(height: 32),
           Text('الخلاف الفقهي', style: t.titleLarge),
           const SizedBox(height: 8),
