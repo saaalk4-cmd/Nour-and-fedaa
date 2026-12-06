@@ -65,6 +65,10 @@ class ChildRepository {
       for (final t in ['progress', 'badges', 'usage_log', 'placement', 'review']) {
         await txn.delete(t, where: 'child_id = ?', whereArgs: [id]);
       }
+      // بيانات الطفل في الإعدادات: هدفه، دفتر تدبّره، سجل رمضان.
+      await txn.delete('settings',
+          where: 'key IN (?, ?) OR key LIKE ?',
+          whereArgs: ['goal_$id', 'tadabbur_$id', 'ramadan_log_${id}_%']);
       await txn.delete('children', where: 'id = ?', whereArgs: [id]);
     });
   }
