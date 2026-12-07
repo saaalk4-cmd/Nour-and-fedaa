@@ -8,6 +8,7 @@ import '../../data/providers.dart';
 import '../../domain/age_band.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/badges.dart';
+import '../../domain/course_level.dart';
 import '../../domain/course_session.dart';
 import '../../domain/lesson.dart';
 import '../../domain/skills.dart';
@@ -35,11 +36,15 @@ class ChildReport {
     this.course,
     this.askAbout,
     this.unitsDone = const [],
+    this.levelsDone = const [],
     this.recentIds = const [],
     this.skills = const [],
   });
 
   final Child child;
+
+  /// المستويات اللي خلّص كل حصصها (لشهادة إتمام المستوى).
+  final List<CourseLevel> levelsDone;
 
   /// (اليوم، الدقائق) لآخر 7 أيام.
   final List<(DateTime, int)> days;
@@ -123,6 +128,12 @@ final childReportProvider =
     askAbout: askAbout,
     recentIds: recentIds,
     unitsDone: _unitsDone(sessions, {for (final (id, _) in done) id}),
+    levelsDone: [
+      for (final l in CourseLevel.values)
+        if (await ref.watch(sessionRepositoryProvider).forLevel(l)
+            case final all when all.isNotEmpty)
+          if (all.every((x) => x.isDone({for (final (id, _) in done) id}))) l
+    ],
     days: [for (final (d, s) in usage) (d, s ~/ 60)],
     bySection: bySection,
     recent: recent,
@@ -316,11 +327,22 @@ class ChildReportScreen extends ConsumerWidget {
               ),
             ),
         ],
-        if (r.unitsDone.isNotEmpty) ...[
+        if (r.unitsDone.isNotEmpty || r.levelsDone.isNotEmpty) ...[
           const Divider(height: 32),
           Text('الشهادات', style: t.titleMedium),
           const SizedBox(height: 8),
           Wrap(spacing: 8, runSpacing: 8, children: [
+            for (final l in r.levelsDone)
+              ActionChip(
+                key: Key('level_certificate_${l.key}'),
+                avatar: const Text('🎓'),
+                label: Text('مستوى ${l.label}'),
+                onPressed: () => showCertificate(context,
+                    nickname: r.child.nickname,
+                    unitTitle: l.label,
+                    bandLabel: l.band.label,
+                    isLevel: true),
+              ),
             for (final u in r.unitsDone)
               ActionChip(
                 key: Key('certificate_$u'),

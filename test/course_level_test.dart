@@ -9,6 +9,7 @@ import 'package:buraq/data/repositories/session_repository.dart';
 import 'package:buraq/data/sync/cloud_store.dart';
 import 'package:buraq/data/sync/sync_service.dart';
 import 'package:buraq/domain/age_band.dart';
+import 'package:buraq/features/parent/child_report_screen.dart';
 import 'package:buraq/domain/course_level.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -158,6 +159,8 @@ void main() {
       }
     }
     box.invalidate(levelUpProvider);
+    final report = await box.read(childReportProvider(id).future);
+    expect(report.levelsDone, [CourseLevel.buraemSmall]);
     final up = await box.read(levelUpProvider.future);
     expect(up?.from, CourseLevel.buraemSmall);
     expect(up?.to, CourseLevel.buraem);

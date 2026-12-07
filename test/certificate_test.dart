@@ -35,4 +35,31 @@ void main() {
     expect(find.byKey(const Key('share_certificate')), findsOneWidget);
     expect(t.takeException(), isNull);
   });
+
+  testWidgets('a level certificate says the child finished a whole level',
+      (t) async {
+    await t.pumpWidget(MaterialApp(
+      theme: AppTheme.light(),
+      home: Directionality(
+        textDirection: TextDirection.rtl,
+        child: Scaffold(
+          body: Center(
+            child: SizedBox(
+              width: 320,
+              child: CertificateCard(
+                  nickname: 'مريم',
+                  unitTitle: 'أطفال 1',
+                  bandLabel: 'الأطفال',
+                  date: DateTime(2027, 1, 5),
+                  isLevel: true),
+            ),
+          ),
+        ),
+      ),
+    ));
+    expect(find.text('بإتمام مستوى'), findsOneWidget);
+    expect(find.text('«أطفال 1»'), findsOneWidget);
+    expect(find.text('🎓'), findsOneWidget);
+    expect(t.takeException(), isNull);
+  });
 }
