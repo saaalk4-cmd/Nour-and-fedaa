@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""يطبع ورقة مراجعة (Markdown) لمسودات مستوى: python3 tool/review_sheet.py atfal2
+
+لكل مسودة: العنوان، والمصدر، ونص الحديث كاملًا من assets/content/hadith، والأسئلة
+بخياراتها والإجابة الصحيحة مُعلَّمة، ومكان لقرار المراجع.
+"""
+import importlib.util, json, os, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def main(key):
+    folder = os.path.join(ROOT, 'content/drafts', key)
+    out = []
+    # بنفس ترتيب المنهج (ترتيب DRAFT_LIST في المولّد).
+    sys.path.insert(0, os.path.join(ROOT, 'tool'))
+    spec = importlib.util.spec_from_file_location('gen', os.path.join(ROOT, 'tool', f'gen_{key}_year.py'))
+    gen = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(gen)
+    for i, g in enumerate(gen.DRAFT_LIST, 1):
+        d = json.load(open(os.path.join(folder, g['id'] + '.json')))
+        out.append(f'### {i}. {d["title"]}')
+        note = d['source_note'].replace(' مسودة بانتظار المراجع الشرعي.', '').split('؛')[0]
+        out.append(f'`{d["id"]}` · المصدر: {note}')
+        out.append('')
+        for st in d['steps']:
+            t = st['type']
+            if t == 'hadith':
+                h = json.load(open(os.path.join(ROOT, 'assets/content/hadith', st['hadith'] + '.json')))
+                out.append(f'> **{h["collection"]} {h["number"]}** عن {h["narrator"]}: {h["matn"]}')
+                out.append('')
+            elif t == 'choose':
+                opts = ' · '.join(('**✔ ' + o + '**') if j == st['answer'] else o
+                                  for j, o in enumerate(st['options']))
+                out.append(f'- سؤال: {st["question"]} — {opts}')
+            elif t == 'order':
+                out.append('- رتّب: ' + ' ← '.join(st['items']))
+        out.append('')
+        out.append('القرار: ☐ موافق ☐ موافق بتعديل ☐ مرفوض — الملاحظة: ……')
+        out.append('')
+    print('\n'.join(out))
+
+
+if __name__ == '__main__':
+    main(sys.argv[1])
