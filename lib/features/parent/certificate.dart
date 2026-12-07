@@ -29,7 +29,7 @@ class CertificateCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final d =
-        '${toArabicDigits(date.day)}/${toArabicDigits(date.month)}/${toArabicDigits(date.year)}';
+        '${displayDigits(date.day)}/${displayDigits(date.month)}/${displayDigits(date.year)}';
     return AspectRatio(
       aspectRatio: 4 / 5,
       child: Container(
@@ -124,7 +124,8 @@ Future<void> showCertificate(
               final ro = boundary.currentContext!.findRenderObject()
                   as RenderRepaintBoundary;
               final image = await ro.toImage(pixelRatio: 3);
-              final png = await image.toByteData(format: ui.ImageByteFormat.png);
+              final png =
+                  await image.toByteData(format: ui.ImageByteFormat.png);
               final dir = await getTemporaryDirectory();
               final f = File('${dir.path}/buraq_certificate.png');
               await f.writeAsBytes(png!.buffer.asUint8List());

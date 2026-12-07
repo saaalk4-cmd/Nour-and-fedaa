@@ -58,7 +58,7 @@ class RamadanCard extends ConsumerWidget {
                 children: [
                   Text(
                     day != null
-                        ? 'اليوم ${toArabicDigits(day)} من رمضان'
+                        ? 'اليوم ${displayDigits(day)} من رمضان'
                         : _untilText(until),
                     style: const TextStyle(
                         color: Colors.white,
@@ -89,8 +89,8 @@ class RamadanCard extends ConsumerWidget {
 String _untilText(int n) => switch (n) {
       1 => 'رمضان غدًا إن شاء الله',
       2 => 'باقي يومان على رمضان',
-      <= 10 => 'باقي ${toArabicDigits(n)} أيام على رمضان',
-      _ => 'باقي ${toArabicDigits(n)} يومًا على رمضان',
+      <= 10 => 'باقي ${displayDigits(n)} أيام على رمضان',
+      _ => 'باقي ${displayDigits(n)} يومًا على رمضان',
     };
 
 /// شاشة رمضان: أعمال اليوم، والصيام للكبار، وتقويم الشهر يمتلئ أقمارًا.
@@ -230,8 +230,8 @@ class _DayHeader extends StatelessWidget {
             children: [
               Text(
                 isToday
-                    ? 'اليوم ${toArabicDigits(day)} من رمضان'
-                    : 'يوم ${toArabicDigits(day)} من رمضان',
+                    ? 'اليوم ${displayDigits(day)} من رمضان'
+                    : 'يوم ${displayDigits(day)} من رمضان',
                 key: const Key('ramadan_day'),
                 style: const TextStyle(
                     color: _moon, fontSize: 24, fontWeight: FontWeight.w800),
@@ -239,7 +239,7 @@ class _DayHeader extends StatelessWidget {
               Text(
                 n == 0
                     ? 'ماذا فعلت من خير؟'
-                    : 'ما شاء الله! ${toArabicDigits(n)} من الأعمال الطيبة',
+                    : 'ما شاء الله! ${displayDigits(n)} من الأعمال الطيبة',
                 style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.85),
                     fontSize: 16,
@@ -382,7 +382,7 @@ class _MoonCell extends StatelessWidget {
           ),
           alignment: Alignment.center,
           child: Text(
-            deeds >= 3 ? '🌕' : toArabicDigits(day),
+            deeds >= 3 ? '🌕' : displayDigits(day),
             style: TextStyle(
                 color: Colors.white.withValues(alpha: onTap == null ? 0.35 : 1),
                 fontSize: deeds >= 3 ? 22 : 15,
@@ -401,8 +401,8 @@ class _Totals extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Text(
         [
-          'أعمالك الطيبة: ${toArabicDigits(log.totalDeeds)}',
-          if (canFast) 'أيام صيامك: ${toArabicDigits(log.fastDays)}',
+          'أعمالك الطيبة: ${displayDigits(log.totalDeeds)}',
+          if (canFast) 'أيام صيامك: ${displayDigits(log.fastDays)}',
         ].join('   •   '),
         key: const Key('ramadan_totals'),
         textAlign: TextAlign.center,

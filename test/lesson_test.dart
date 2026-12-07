@@ -121,8 +121,8 @@ void main() {
     });
 
     setUp(() async {
-      await databaseFactory
-        .setDatabasesPath(Directory.systemTemp.createTempSync('buraq_test').path);
+      await databaseFactory.setDatabasesPath(
+          Directory.systemTemp.createTempSync('buraq_test').path);
       await AppDatabase.instance.close();
     });
 
@@ -165,7 +165,8 @@ void main() {
       ],
       child: MaterialApp.router(
         routerConfig: router,
-        builder: (c, w) => Directionality(textDirection: TextDirection.rtl, child: w!),
+        builder: (c, w) =>
+            Directionality(textDirection: TextDirection.rtl, child: w!),
       ),
     ));
     await tester.pumpAndSettle();
@@ -266,7 +267,8 @@ void chooseTests() {
     });
     final audio = _FastAudio();
     final router = GoRouter(routes: [
-      GoRoute(path: '/', builder: (_, __) => const LessonScreen(lessonId: 'qa')),
+      GoRoute(
+          path: '/', builder: (_, __) => const LessonScreen(lessonId: 'qa')),
     ]);
     await tester.pumpWidget(ProviderScope(
       overrides: [
@@ -281,7 +283,8 @@ void chooseTests() {
     expect(audio.played, ['assets/audio/atfal/qa_0.mp3']);
   });
 
-  testWidgets('toddler game: no text, question plays by itself, step audio for listen',
+  testWidgets(
+      'toddler game: no text, question plays by itself, step audio for listen',
       (tester) async {
     final lesson = Lesson.fromJson({
       'id': 'tg',
@@ -304,7 +307,8 @@ void chooseTests() {
     });
     final audio = _FastAudio();
     final router = GoRouter(routes: [
-      GoRoute(path: '/', builder: (_, __) => const LessonScreen(lessonId: 'tg')),
+      GoRoute(
+          path: '/', builder: (_, __) => const LessonScreen(lessonId: 'tg')),
     ]);
     await tester.pumpWidget(ProviderScope(
       overrides: [
@@ -327,7 +331,8 @@ void chooseTests() {
     expect(find.byKey(const Key('question_audio')), findsOneWidget);
   });
 
-  testWidgets('toddler game without audio yet: the parent sees the question small',
+  testWidgets(
+      'toddler game without audio yet: the parent sees the question small',
       (tester) async {
     final lesson = Lesson.fromJson({
       'id': 'tn',
@@ -345,7 +350,8 @@ void chooseTests() {
       ],
     });
     final router = GoRouter(routes: [
-      GoRoute(path: '/', builder: (_, __) => const LessonScreen(lessonId: 'tn')),
+      GoRoute(
+          path: '/', builder: (_, __) => const LessonScreen(lessonId: 'tn')),
     ]);
     await tester.pumpWidget(ProviderScope(
       overrides: [
@@ -359,7 +365,8 @@ void chooseTests() {
     expect(find.byKey(const Key('question_audio')), findsNothing);
   });
 
-  testWidgets('choose step: wrong answer allows retry, right answer unlocks next',
+  testWidgets(
+      'choose step: wrong answer allows retry, right answer unlocks next',
       (tester) async {
     final lesson = Lesson.fromJson({
       'id': 'c',
@@ -415,8 +422,16 @@ void chooseTests() {
             {'type': 'choose', 'question': 'q', ...extra}
           ],
         };
-    expect(() => Lesson.fromJson(step({'options': ['a']})), throwsFormatException);
-    expect(() => Lesson.fromJson(step({'options': ['a', 'b'], 'answer': 2})),
+    expect(
+        () => Lesson.fromJson(step({
+              'options': ['a']
+            })),
+        throwsFormatException);
+    expect(
+        () => Lesson.fromJson(step({
+              'options': ['a', 'b'],
+              'answer': 2
+            })),
         throwsFormatException);
     expect(
         () => Lesson.fromJson(step({

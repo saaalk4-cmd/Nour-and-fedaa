@@ -135,7 +135,7 @@ void main() {
 
   testWidgets('listen, record, hear yourself, then rate', (t) async {
     final (rec, clips, quran) = await show(t);
-    expect(find.textContaining('آية 1'), findsOneWidget);
+    expect(find.textContaining('آية 1 ﴿1﴾'), findsOneWidget);
 
     await io(t, () => t.tap(find.byKey(const Key('recite_reciter'))));
     expect(quran.played, ['u1']);

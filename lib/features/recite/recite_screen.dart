@@ -107,7 +107,7 @@ class ReciteSurahsScreen extends ConsumerWidget {
                                 fontWeight: FontWeight.w800)),
                       ),
                       if ((recorded[s.surah] ?? 0) > 0)
-                        Text('🎙️ ${toArabicDigits(recorded[s.surah]!)}',
+                        Text('🎙️ ${displayDigits(recorded[s.surah]!)}',
                             style: const TextStyle(
                                 color: _green,
                                 fontSize: 16,
@@ -183,7 +183,7 @@ class _ReciteScreenState extends ConsumerState<ReciteScreen> {
             Padding(
               padding: const EdgeInsets.only(bottom: 18),
               child: Text(
-                'الآية ${toArabicDigits(_page + 1)} من ${toArabicDigits(s.ayahs.length)}',
+                'الآية ${displayDigits(_page + 1)} من ${displayDigits(s.ayahs.length)}',
                 key: const Key('recite_counter'),
                 style: const TextStyle(
                     color: AppColors.navy,
@@ -341,7 +341,7 @@ class _AyahReciteState extends ConsumerState<_AyahRecite> {
                   width: 3),
             ),
             child: Text(
-              '${widget.text} ﴿${toArabicDigits(widget.ayah)}﴾',
+              '${widget.text} ﴿${displayDigits(widget.ayah)}﴾',
               textAlign: TextAlign.center,
               textDirection: TextDirection.rtl,
               style: const TextStyle(

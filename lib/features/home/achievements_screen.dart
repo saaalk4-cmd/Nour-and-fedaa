@@ -13,7 +13,7 @@ import '../../domain/lesson.dart';
 import '../../domain/streak.dart';
 
 /// ما يفخر به الطفل بالكلمات لا بالأرقام فقط: السور والأحاديث والوحدات.
-/// الهوية («أنا أعرف ١٢ سورة») أقوى من أي دافع لحظي على الاستمرار.
+/// الهوية («أنا أعرف 12 سورة») أقوى من أي دافع لحظي على الاستمرار.
 class Achievements {
   const Achievements({
     this.stars = 0,
@@ -60,8 +60,7 @@ final achievementsProvider =
     } catch (_) {/* درس لم يعد موجودًا */}
   }
   final ids = {for (final (id, _) in done) id};
-  final course =
-      await ref.watch(sessionRepositoryProvider).forChild(child);
+  final course = await ref.watch(sessionRepositoryProvider).forChild(child);
   final units = <String>[];
   final byUnit = <int, List<bool>>{};
   final titles = <int, String>{};
@@ -126,11 +125,11 @@ class AchievementsScreen extends ConsumerWidget {
               Row(
                 children: [
                   Expanded(
-                      child: _Stat('star', toArabicDigits(a.stars), 'نجمة')),
+                      child: _Stat('star', displayDigits(a.stars), 'نجمة')),
                   const SizedBox(width: 12),
                   Expanded(
                       child: _Stat(
-                          'flame', toArabicDigits(a.streak), 'أيام متتالية')),
+                          'flame', displayDigits(a.streak), 'أيام متتالية')),
                 ],
               ),
               const SizedBox(height: 14),
@@ -169,14 +168,14 @@ class AchievementsScreen extends ConsumerWidget {
               if (a.surahs.isNotEmpty)
                 _Card(
                   key: const Key('achievements_quran'),
-                  title: '📖 من القرآن (${toArabicDigits(a.surahs.length)})',
+                  title: '📖 من القرآن (${displayDigits(a.surahs.length)})',
                   child: _Chips(a.surahs),
                 ),
               if (a.hadiths.isNotEmpty)
                 _Card(
                   key: const Key('achievements_hadith'),
                   title:
-                      '📜 أحاديث تعلّمتها (${toArabicDigits(a.hadiths.length)})',
+                      '📜 أحاديث تعلّمتها (${displayDigits(a.hadiths.length)})',
                   child: _Chips(a.hadiths),
                 ),
               if (a.units.isNotEmpty)
@@ -189,7 +188,7 @@ class AchievementsScreen extends ConsumerWidget {
                 _Card(
                   title: '✏️ دروس أخرى',
                   child: Text(
-                      '${toArabicDigits(a.otherLessons)} درسًا في العربية والصلاة والأخلاق',
+                      '${displayDigits(a.otherLessons)} درسًا في العربية والصلاة والأخلاق',
                       style: const TextStyle(color: AppColors.cream)),
                 ),
               _Card(

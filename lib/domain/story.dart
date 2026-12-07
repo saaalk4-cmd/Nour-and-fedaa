@@ -89,7 +89,7 @@ class Story {
         StoryScene.fromJson(s as Map<String, dynamic>),
     ];
     if (scenes.length < 3) {
-      throw const FormatException('القصة تحتاج ٣ مشاهد على الأقل');
+      throw const FormatException('القصة تحتاج 3 مشاهد على الأقل');
     }
     final source = j['source_type'] as String?;
     final note = j['source_note'] as String?;

@@ -169,13 +169,13 @@ void main() {
   testWidgets('a perfect quiz moves the surah up the review schedule',
       (t) async {
     final repo = await playQuiz(t, allRight: true);
-    expect(find.text('٥ من ٥'), findsOneWidget);
+    expect(find.text('5 من 5'), findsOneWidget);
     expect(repo.recorded, {'q_ikhlas': true});
   });
 
   testWidgets('a weak quiz sends the surah back for tomorrow', (t) async {
     final repo = await playQuiz(t, allRight: false);
-    expect(find.text('٠ من ٥'), findsOneWidget);
+    expect(find.text('0 من 5'), findsOneWidget);
     expect(repo.recorded, {'q_ikhlas': false});
   });
 }

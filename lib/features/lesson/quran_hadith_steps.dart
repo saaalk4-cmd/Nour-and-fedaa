@@ -158,7 +158,7 @@ class _SurahStepViewState extends ConsumerState<SurahStepView> {
                     style: Theme.of(context).textTheme.headlineSmall),
                 if (widget.step.repeatEach > 1)
                   Text(
-                      'نردّد خلف الشيخ: كل آية ${toArabicDigits(widget.step.repeatEach)} مرات',
+                      'نردّد خلف الشيخ: كل آية ${displayDigits(widget.step.repeatEach)} مرات',
                       textAlign: TextAlign.center),
                 const SizedBox(height: 12),
                 if (s.basmala != null)
@@ -173,7 +173,7 @@ class _SurahStepViewState extends ConsumerState<SurahStepView> {
                     for (var i = 0; i < s.ayahs.length; i++)
                       TextSpan(
                         text:
-                            '${s.ayahs[i].text} ﴿${toArabicDigits(s.ayahs[i].numberInSurah)}﴾ ',
+                            '${s.ayahs[i].text} ﴿${displayDigits(s.ayahs[i].numberInSurah)}﴾ ',
                         style: ayahStyle(_current == i),
                       ),
                   ]),

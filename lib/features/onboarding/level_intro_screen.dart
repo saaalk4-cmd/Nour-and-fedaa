@@ -6,7 +6,7 @@ import '../../data/providers.dart';
 import '../../domain/age_band.dart';
 import 'onboarding_scaffold.dart';
 
-/// مقدمة اختبار المستوى. البراعم (٢–٤) بلا اختبار: يبدؤون من البداية.
+/// مقدمة اختبار المستوى. البراعم (2–4) بلا اختبار: يبدؤون من البداية.
 class LevelIntroScreen extends ConsumerWidget {
   const LevelIntroScreen({super.key});
 
@@ -16,7 +16,7 @@ class LevelIntroScreen extends ConsumerWidget {
     final noCheck = child?.band() == AgeBand.buraem;
 
     return OnboardingScaffold(
-      step: 'الخطوة ٣ من ٣',
+      step: 'الخطوة 3 من 3',
       canGoBack: false,
       title: noCheck ? 'سنبدأ من البداية' : 'لنتعرّف على مستوى طفلك',
       subtitle: noCheck

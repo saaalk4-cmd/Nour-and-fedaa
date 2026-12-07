@@ -13,7 +13,7 @@
    ],
    "answer": 1,
    "source_type": "scholars",
-   "source": "أركان الإسلام: صحيح البخاري ٨"
+   "source": "أركان الإسلام: صحيح البخاري 8"
   },
   {
    "track": "salah",
@@ -78,16 +78,16 @@
    ],
    "answer": 1,
    "source_type": "sahih_sunnah",
-   "source": "صحيح البخاري ٨"
+   "source": "صحيح البخاري 8"
   },
   {
    "track": "arabic",
    "level": 1,
    "text": "كم حرفًا في الأبجدية العربية؟",
    "options": [
-    "٢٦",
-    "٢٨",
-    "٣٠"
+    "26",
+    "28",
+    "30"
    ],
    "answer": 1,
    "source_type": "educational",
@@ -150,9 +150,9 @@
    "level": 3,
    "text": "كم عدد سور القرآن الكريم؟",
    "options": [
-    "١١٤",
-    "١٠٠",
-    "٩٩"
+    "114",
+    "100",
+    "99"
    ],
    "answer": 0,
    "source_type": "quran",

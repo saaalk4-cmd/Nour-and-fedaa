@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../domain/arabic_digits.dart';
 import '../theme/app_theme.dart';
 
-/// أربع نقاط ولوحة أرقام ١-٢-٣ من اليسار لليمين.
+/// أربع نقاط ولوحة أرقام 1-2-3 من اليسار لليمين.
 /// يستدعي [onCompleted] عند اكتمال 4 أرقام ثم يفرّغ الحقل.
 class PinEntry extends StatefulWidget {
   const PinEntry({super.key, required this.onCompleted, this.error});
@@ -70,26 +70,23 @@ class _PinEntryState extends State<PinEntry> {
                   ),
                 ),
         ),
-        // لوحة الأرقام لا تُعكس في الاتجاه العربي.
-        Directionality(
-          textDirection: TextDirection.ltr,
-          child: Column(
-            children: [
-              for (final row in const [
-                ['1', '2', '3'],
-                ['4', '5', '6'],
-                ['7', '8', '9'],
-              ])
-                _KeyRow(children: [
-                  for (final d in row) _DigitKey(d, onTap: () => _tap(d)),
-                ]),
+        // لوحة الأرقام من اليمين للشمال: 1 على اليمين، والمسح تحت على الشمال.
+        Column(
+          children: [
+            for (final row in const [
+              ['1', '2', '3'],
+              ['4', '5', '6'],
+              ['7', '8', '9'],
+            ])
               _KeyRow(children: [
-                const SizedBox(width: 84, height: 72),
-                _DigitKey('0', onTap: () => _tap('0')),
-                _BackKey(onTap: _back),
+                for (final d in row) _DigitKey(d, onTap: () => _tap(d)),
               ]),
-            ],
-          ),
+            _KeyRow(children: [
+              const SizedBox(width: 84, height: 72),
+              _DigitKey('0', onTap: () => _tap('0')),
+              _BackKey(onTap: _back),
+            ]),
+          ],
         ),
       ],
     );
@@ -130,7 +127,7 @@ class _DigitKey extends StatelessWidget {
             height: 72,
             child: Center(
               child: Text(
-                toArabicDigits(digit),
+                displayDigits(digit),
                 style: const TextStyle(
                   fontSize: 30,
                   fontWeight: FontWeight.w700,

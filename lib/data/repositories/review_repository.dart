@@ -29,7 +29,8 @@ class ReviewRepository {
     final db = await AppDatabase.instance.database;
     final today = now ?? DateTime.now();
     final rows = await db.query('review',
-        where: 'child_id = ? AND lesson_id = ?', whereArgs: [childId, lessonId]);
+        where: 'child_id = ? AND lesson_id = ?',
+        whereArgs: [childId, lessonId]);
     if (rows.isEmpty) return;
     final box = nextBox(rows.first['box']! as int, remembered: remembered);
     await db.update(

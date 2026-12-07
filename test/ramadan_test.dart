@@ -77,14 +77,14 @@ void main() {
 
   testWidgets('before Ramadan the child sees a countdown', (t) async {
     await show(t, DateTime(2027, 1, 29), 6);
-    expect(find.text('باقي ١٠ أيام على رمضان'), findsOneWidget);
+    expect(find.text('باقي 10 أيام على رمضان'), findsOneWidget);
     expect(find.byKey(const Key('deed_pray')), findsNothing);
   });
 
   testWidgets('in Ramadan the child marks deeds; fasting only for 8+',
       (t) async {
     final settings = await show(t, DateTime(2027, 2, 12), 6);
-    expect(find.text('اليوم ٥ من رمضان'), findsOneWidget);
+    expect(find.text('اليوم 5 من رمضان'), findsOneWidget);
     expect(find.byKey(const Key('fast_full')), findsNothing);
     await t.tap(find.byKey(const Key('deed_pray')));
     for (var i = 0; i < 5; i++) {
@@ -92,7 +92,7 @@ void main() {
     }
     expect(RamadanLog.fromJson(settings.m['ramadan_log_3_2027']).on(5),
         {RamadanDeed.pray});
-    expect(find.text('ما شاء الله! ١ من الأعمال الطيبة'), findsOneWidget);
+    expect(find.text('ما شاء الله! 1 من الأعمال الطيبة'), findsOneWidget);
   });
 
   testWidgets('older children can record a training fast', (t) async {

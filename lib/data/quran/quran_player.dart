@@ -37,9 +37,8 @@ class AudioQuranPlayer implements QuranPlayer {
         try {
           final done = _p.onPlayerComplete.first;
           final src = await cache?.resolve(urls[i]) ?? urls[i];
-          await _p.play(src.startsWith('http')
-              ? UrlSource(src)
-              : DeviceFileSource(src));
+          await _p.play(
+              src.startsWith('http') ? UrlSource(src) : DeviceFileSource(src));
           await done;
         } catch (e) {
           debugPrint('ayah audio failed: $e');

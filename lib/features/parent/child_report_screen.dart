@@ -42,13 +42,13 @@ class ChildReport {
 
   final Child child;
 
-  /// (اليوم، الدقائق) لآخر ٧ أيام.
+  /// (اليوم، الدقائق) لآخر 7 أيام.
   final List<(DateTime, int)> days;
 
   /// اسم القسم ← عدد الدروس المكتملة فيه.
   final Map<String, int> bySection;
 
-  /// (عنوان الدرس، وقت الإتمام) الأحدث أولًا، بحد أقصى ٥.
+  /// (عنوان الدرس، وقت الإتمام) الأحدث أولًا، بحد أقصى 5.
   final List<(String, DateTime?)> recent;
   final List<BadgeDef> badges;
 
@@ -102,8 +102,7 @@ final childReportProvider =
     for (final b in await ref.watch(badgeRepositoryProvider).earned(id))
       if (badgeById(b) != null) badgeById(b)!
   ];
-  final sessions =
-      await ref.watch(sessionRepositoryProvider).forChild(child);
+  final sessions = await ref.watch(sessionRepositoryProvider).forChild(child);
   final course = sessions.isEmpty
       ? null
       : courseProgress(sessions, {for (final (id, _) in done) id});
@@ -161,8 +160,7 @@ class ChildReportScreen extends ConsumerWidget {
         Text('${r.child.avatarEmoji} ${r.child.nickname}',
             style: t.headlineSmall),
         const SizedBox(height: 16),
-        Text(
-            'وقت الاستخدام: ${toArabicDigits(r.weekMinutes)} دقيقة هذا الأسبوع',
+        Text('وقت الاستخدام: ${displayDigits(r.weekMinutes)} دقيقة هذا الأسبوع',
             style: t.titleMedium),
         const SizedBox(height: 12),
         SizedBox(
@@ -175,7 +173,7 @@ class ChildReportScreen extends ConsumerWidget {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
-                      Text(toArabicDigits(m), style: t.labelSmall),
+                      Text(displayDigits(m), style: t.labelSmall),
                       const SizedBox(height: 2),
                       Container(
                         height: 90 * m / maxMin + 2,
@@ -204,7 +202,7 @@ class ChildReportScreen extends ConsumerWidget {
             Text('المستوى: $level', key: const Key('report_course_level')),
           const SizedBox(height: 8),
           Text(
-            'أنهى ${toArabicDigits(r.course!.completed)} من ${toArabicDigits(r.course!.total)} حصة',
+            'أنهى ${displayDigits(r.course!.completed)} من ${displayDigits(r.course!.total)} حصة',
             key: const Key('report_course_progress'),
           ),
           const SizedBox(height: 8),
@@ -223,7 +221,7 @@ class ChildReportScreen extends ConsumerWidget {
               r.course!.completed < r.course!.total) ...[
             const SizedBox(height: 8),
             Text(
-              'الحصة الحالية: ${toArabicDigits(r.course!.current!.n)} • ${r.course!.current!.unitTitle}',
+              'الحصة الحالية: ${displayDigits(r.course!.current!.n)} • ${r.course!.current!.unitTitle}',
               style: t.bodySmall,
             ),
           ],
@@ -254,7 +252,8 @@ class ChildReportScreen extends ConsumerWidget {
         const Divider(height: 32),
         Text('خريطة المهارات', style: t.titleMedium),
         const SizedBox(height: 4),
-        Text('تقدّمه في كل قسم من أقسام سنّه. المهارة الأضعف يقترحها التطبيق أولًا.',
+        Text(
+            'تقدّمه في كل قسم من أقسام سنّه. المهارة الأضعف يقترحها التطبيق أولًا.',
             style: t.bodySmall),
         const SizedBox(height: 10),
         if (r.skills.isEmpty)
@@ -263,7 +262,7 @@ class ChildReportScreen extends ConsumerWidget {
               dense: true,
               contentPadding: EdgeInsets.zero,
               title: Text(e.key),
-              trailing: Text('${toArabicDigits(e.value)} درس'),
+              trailing: Text('${displayDigits(e.value)} درس'),
             )
         else
           for (final sk in r.skills.where((x) => x.total > 0))
@@ -298,7 +297,6 @@ class ChildReportScreen extends ConsumerWidget {
           Text('آخر الدروس', style: t.titleMedium),
           for (final (i, (title, at)) in r.recent.indexed)
             ListTile(
-
               dense: true,
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.star_rounded, color: AppColors.gold),
@@ -307,7 +305,7 @@ class ChildReportScreen extends ConsumerWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   if (at != null)
-                    Text('${toArabicDigits(at.day)}/${toArabicDigits(at.month)}'),
+                    Text('${displayDigits(at.day)}/${displayDigits(at.month)}'),
                   if (i < r.recentIds.length)
                     IconButton(
                       key: Key('report_problem_$i'),
@@ -397,7 +395,7 @@ class _SkillRow extends StatelessWidget {
                   child: Text('نركّز عليها', style: t.labelSmall),
                 ),
               Text(
-                  '${skillLevelLabel(skill)} (${toArabicDigits(skill.done)} من ${toArabicDigits(skill.total)})',
+                  '${skillLevelLabel(skill)} (${displayDigits(skill.done)} من ${displayDigits(skill.total)})',
                   style: t.bodySmall),
             ],
           ),
@@ -437,5 +435,8 @@ List<String> _unitsDone(List<CourseSession> all, Set<String> done) {
     ok[s.unit] = (ok[s.unit] ?? true) && s.isDone(done);
     names[s.unit] = s.unitTitle;
   }
-  return [for (final e in ok.entries) if (e.value) names[e.key]!];
+  return [
+    for (final e in ok.entries)
+      if (e.value) names[e.key]!
+  ];
 }

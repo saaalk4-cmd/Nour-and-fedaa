@@ -7,7 +7,10 @@ void main() {
       {String? error}) async {
     await t.pumpWidget(MaterialApp(
       locale: const Locale('ar'),
-      home: Scaffold(body: PinEntry(onCompleted: onDone, error: error)),
+      home: Directionality(
+        textDirection: TextDirection.rtl,
+        child: Scaffold(body: PinEntry(onCompleted: onDone, error: error)),
+      ),
     ));
   }
 
@@ -35,10 +38,13 @@ void main() {
     expect(got, '1234');
   });
 
-  testWidgets('keypad shows Arabic-Indic digits', (t) async {
+  testWidgets('keypad shows English digits and runs right to left', (t) async {
     await pump(t, (_) {});
-    expect(find.text('٥'), findsOneWidget);
-    expect(find.text('5'), findsNothing);
+    expect(find.text('5'), findsOneWidget);
+    expect(find.text('٥'), findsNothing);
+    // ١ على اليمين و٣ على الشمال.
+    expect(t.getCenter(find.text('1')).dx,
+        greaterThan(t.getCenter(find.text('3')).dx));
   });
 
   testWidgets('shows an error message when given', (t) async {

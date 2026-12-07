@@ -49,7 +49,8 @@ class ContentCatalog {
       if (a.startsWith('assets/content/lessons/') && a.endsWith('.json')) {
         final l = Lesson.fromJsonString(await _bundle.loadString(a));
         out.add(SourceEntry(
-          title: 'درس: ${l.title}${l.subtitle == null ? '' : ' – ${l.subtitle}'}',
+          title:
+              'درس: ${l.title}${l.subtitle == null ? '' : ' – ${l.subtitle}'}',
           sourceTypes: {l.sourceType},
           sources: {if (l.sourceNote != null) l.sourceNote!},
           verified: l.contentVerified,
@@ -64,7 +65,8 @@ class ContentCatalog {
         final raw = await _bundle.loadString(a);
         final c = LevelCheck.fromJsonString(raw);
         final verified =
-            (jsonDecode(raw) as Map<String, dynamic>)['content_verified'] == true;
+            (jsonDecode(raw) as Map<String, dynamic>)['content_verified'] ==
+                true;
         out.add(SourceEntry(
           title: 'اختبار المستوى – ${c.band.label}',
           sourceTypes: {for (final q in c.questions) q.sourceType},

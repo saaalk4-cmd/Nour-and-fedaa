@@ -24,7 +24,8 @@ void main() {
         Directory.systemTemp.createTempSync('buraq_test').path);
   });
 
-  test('last 7 days: oldest first, today last, missing days are zero', () async {
+  test('last 7 days: oldest first, today last, missing days are zero',
+      () async {
     final u = UsageRepository();
     final today = DateTime(2026, 11, 27, 15);
     await u.add(1, 120, now: today);
@@ -37,7 +38,8 @@ void main() {
     expect(days.first.$2, 0);
   });
 
-  test('report groups finished lessons by section and lists recent ones', () async {
+  test('report groups finished lessons by section and lists recent ones',
+      () async {
     final id = await ChildRepository().add(ChildDraft(
         nickname: 'نجمة',
         avatar: 'star',
@@ -86,7 +88,7 @@ void main() {
         for (var i = 6; i >= 0; i--) (today.subtract(Duration(days: i)), i)
       ],
       bySection: const {'عربيتي': 2},
-      recent: const [('حروفي ١', null)],
+      recent: const [('حروفي 1', null)],
       badges: const [],
     );
     t.view.physicalSize = const Size(1080, 2400);
@@ -101,9 +103,9 @@ void main() {
       ),
     ));
     await t.pumpAndSettle();
-    expect(find.textContaining('٢١ دقيقة'), findsOneWidget);
+    expect(find.textContaining('21 دقيقة'), findsOneWidget);
     expect(find.text('عربيتي'), findsOneWidget);
-    expect(find.text('حروفي ١'), findsOneWidget);
+    expect(find.text('حروفي 1'), findsOneWidget);
     expect(find.byKey(const Key('retake_check')), findsOneWidget);
   });
 }

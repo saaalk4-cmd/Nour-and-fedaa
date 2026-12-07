@@ -145,7 +145,7 @@ class TeenHome extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(width: 12),
-                          Text('${toArabicDigits(0)}٪',
+                          Text('${displayDigits(0)}%',
                               style: const TextStyle(
                                   color: AppColors.gold,
                                   fontWeight: FontWeight.w800)),

@@ -52,7 +52,7 @@
    ],
    "answer": 1,
    "source_type": "sahih_sunnah",
-   "source": "صحيح البخاري ٨"
+   "source": "صحيح البخاري 8"
   },
   {
    "track": "maa_la_yasa",
@@ -65,7 +65,7 @@
    ],
    "answer": 1,
    "source_type": "sahih_sunnah",
-   "source": "صحيح مسلم ٨ (حديث جبريل)"
+   "source": "صحيح مسلم 8 (حديث جبريل)"
   },
   {
    "track": "maa_la_yasa",
@@ -78,7 +78,7 @@
    ],
    "answer": 2,
    "source_type": "sahih_sunnah",
-   "source": "صحيح مسلم ٨ (حديث جبريل)"
+   "source": "صحيح مسلم 8 (حديث جبريل)"
   },
   {
    "track": "arabic",
@@ -124,9 +124,9 @@
    "level": 1,
    "text": "كم عدد سور القرآن الكريم؟",
    "options": [
-    "١٠٠",
-    "١١٤",
-    "١٢٠"
+    "100",
+    "114",
+    "120"
    ],
    "answer": 1,
    "source_type": "quran",

@@ -108,7 +108,7 @@ void main() {
     s.data['qaida_4'] = const QaidaProgress({QaidaStage.forms: 0.875}).encode();
     await t.pumpWidget(app(const QaidaScreen(), s));
     await settle(t);
-    expect(find.text('أفضل نتيجة: ٨٨٪'), findsOneWidget);
+    expect(find.text('أفضل نتيجة: 88%'), findsOneWidget);
     expect(find.text('أتقن المرحلة السابقة أولًا'), findsOneWidget);
   });
 
@@ -129,7 +129,7 @@ void main() {
         app(const QaidaRoundScreen(stage: QaidaStage.forms, seed: 3), s));
     await settle(t);
     await play(t, right: true);
-    expect(find.text('٨ من ٨'), findsOneWidget);
+    expect(find.text('8 من 8'), findsOneWidget);
     expect(
         find.text('أتقنت هذه المرحلة! فُتحت المرحلة التالية'), findsOneWidget);
     expect(QaidaProgress.decode(s.data['qaida_4']).unlocked(QaidaStage.harakat),
@@ -143,7 +143,7 @@ void main() {
         app(const QaidaRoundScreen(stage: QaidaStage.forms, seed: 3), s));
     await settle(t);
     await play(t, right: false);
-    expect(find.text('٠ من ٨'), findsOneWidget);
+    expect(find.text('0 من 8'), findsOneWidget);
     expect(find.byKey(const Key('qaida_verdict')), findsOneWidget);
     expect(QaidaProgress.decode(s.data['qaida_4']).unlocked(QaidaStage.harakat),
         isFalse);

@@ -43,9 +43,8 @@ Future<void> typePin(WidgetTester t, String pin) async {
   // على أجهزة CI البطيئة قد تتأخر شاشة الرمز بعد إنشاء الحساب.
   await waitFor(t, find.byType(PinEntry));
   for (final d in pin.split('')) {
-    await t.tap(find.descendant(
-        of: find.byType(PinEntry),
-        matching: find.text(String.fromCharCode(0x0660 + int.parse(d)))));
+    await t.tap(
+        find.descendant(of: find.byType(PinEntry), matching: find.text(d)));
     await t.pump();
   }
   await settle(t);
@@ -82,8 +81,8 @@ void main() {
       child: Consumer(
         builder: (context, ref, _) => MaterialApp.router(
           theme: AppTheme.light(),
-          locale: const Locale('ar', 'EG'),
-          supportedLocales: const [Locale('ar', 'EG')],
+          locale: const Locale('ar'),
+          supportedLocales: const [Locale('ar')],
           localizationsDelegates: const [
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,

@@ -19,7 +19,7 @@ class OnboardingScaffold extends StatelessWidget {
   final String title;
   final String? subtitle;
 
-  /// مثال: «الخطوة ١ من ٣».
+  /// مثال: «الخطوة 1 من 3».
   final String? step;
   final Widget child;
   final bool canGoBack;

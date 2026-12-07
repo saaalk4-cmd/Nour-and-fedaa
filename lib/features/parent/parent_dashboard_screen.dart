@@ -46,7 +46,7 @@ const _trackNames = {
   'arabic': 'عربيتي',
 };
 
-String limitLabel(int m) => m == 0 ? 'بلا حد' : '${toArabicDigits(m)} دقيقة';
+String limitLabel(int m) => m == 0 ? 'بلا حد' : '${displayDigits(m)} دقيقة';
 
 class ParentDashboardScreen extends ConsumerStatefulWidget {
   const ParentDashboardScreen({super.key});
@@ -146,10 +146,10 @@ class _ParentDashboardScreenState extends ConsumerState<ParentDashboardScreen> {
           _Heading('🔔', 'التذكيرات والأصوات', titleStyle),
           const _Section(
               child: Column(children: [
-                _RemindersSection(),
-                _SfxSwitch(),
-                ComfortSwitches(),
-              ])),
+            _RemindersSection(),
+            _SfxSwitch(),
+            ComfortSwitches(),
+          ])),
           _Heading('🧩', 'الأقسام الظاهرة للأطفال', titleStyle),
           _Section(
               child: Column(children: [
@@ -296,9 +296,9 @@ class _ChildCard extends ConsumerWidget {
                 ),
               ],
             ),
-            Text('العمر ${toArabicDigits(child.ageYears())} سنة   •   '
-                'المستوى ${toArabicDigits(child.level)}   •   '
-                '⭐ ${toArabicDigits(child.stars)}'),
+            Text('العمر ${displayDigits(child.ageYears())} سنة   •   '
+                'المستوى ${displayDigits(child.level)}   •   '
+                '⭐ ${displayDigits(child.stars)}'),
             const SizedBox(height: 8),
             stats.when(
               loading: () => const Text('...'),
@@ -306,13 +306,13 @@ class _ChildCard extends ConsumerWidget {
               data: (s) => Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('دروس مكتملة: ${toArabicDigits(s.lessons)}   •   '
-                      'اليوم: ${toArabicDigits(s.todayMinutes)} د   •   '
-                      'الإجمالي: ${toArabicDigits(s.totalMinutes)} د'),
+                  Text('دروس مكتملة: ${displayDigits(s.lessons)}   •   '
+                      'اليوم: ${displayDigits(s.todayMinutes)} د   •   '
+                      'الإجمالي: ${displayDigits(s.totalMinutes)} د'),
                   if (s.dueReviews > 0) ...[
                     const SizedBox(height: 6),
                     Text(
-                        'مراجعات مستحقة اليوم: ${toArabicDigits(s.dueReviews)}'),
+                        'مراجعات مستحقة اليوم: ${displayDigits(s.dueReviews)}'),
                   ],
                   if (s.badges.isNotEmpty) ...[
                     const SizedBox(height: 6),
@@ -327,7 +327,7 @@ class _ChildCard extends ConsumerWidget {
                     Text(
                       'مستوى البداية: ${[
                         for (final e in s.levels.entries)
-                          '${_trackNames[e.key] ?? e.key} ${toArabicDigits(e.value)}'
+                          '${_trackNames[e.key] ?? e.key} ${displayDigits(e.value)}'
                       ].join(' • ')}',
                     ),
                   ],
@@ -366,8 +366,8 @@ class _RemindersSection extends ConsumerWidget {
   const _RemindersSection();
 
   static String hourLabel(int h) => h < 12
-      ? '${toArabicDigits(h)} صباحًا'
-      : '${toArabicDigits(h == 12 ? 12 : h - 12)} مساءً';
+      ? '${displayDigits(h)} صباحًا'
+      : '${displayDigits(h == 12 ? 12 : h - 12)} مساءً';
 
   Future<void> _save(
       BuildContext context, WidgetRef ref, ReminderSettings next) async {
@@ -449,7 +449,8 @@ class ComfortSwitches extends ConsumerWidget {
           SwitchListTile(
             key: const Key('calm_switch'),
             title: const Text('🌿  الوضع الهادئ'),
-            subtitle: const Text('بلا حركة ولا أصوات تفاعل، لمن يتضايق من المؤثرات'),
+            subtitle:
+                const Text('بلا حركة ولا أصوات تفاعل، لمن يتضايق من المؤثرات'),
             value: ref.watch(calmModeProvider),
             onChanged: (v) async {
               ref.read(calmModeProvider.notifier).state = v;

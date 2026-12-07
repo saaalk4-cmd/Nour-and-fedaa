@@ -19,8 +19,13 @@ class AppDatabase {
     final db = await database;
     await db.transaction((txn) async {
       for (final t in [
-        'review', 'placement', 'usage_log', 'badges', 'progress',
-        'children', 'settings',
+        'review',
+        'placement',
+        'usage_log',
+        'badges',
+        'progress',
+        'children',
+        'settings',
       ]) {
         await txn.delete(t);
       }

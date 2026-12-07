@@ -1,4 +1,4 @@
-/// حديقة الطفل: كل ٥ نجوم تنمو نبتة من بذرة إلى زهرة، وتزورها
+/// حديقة الطفل: كل 5 نجوم تنمو نبتة من بذرة إلى زهرة، وتزورها
 /// مخلوقات عند محطات معيّنة. منطق خالص بلا واجهة.
 class GardenPlant {
   const GardenPlant(this.kind, this.growth);
@@ -6,7 +6,7 @@ class GardenPlant {
   /// رمز النبتة حين تكتمل.
   final String kind;
 
-  /// النجوم التي جمعتها هذه النبتة (٠–[GardenState.starsPerPlant]).
+  /// النجوم التي جمعتها هذه النبتة (0–[GardenState.starsPerPlant]).
   final int growth;
 
   bool get bloomed => growth >= GardenState.starsPerPlant;
@@ -48,7 +48,7 @@ class GardenState {
 
   int get bloomed => plants.where((p) => p.bloomed).length;
 
-  /// النجوم الباقية حتى تتفتح النبتة التالية (٠ إن اكتملت الحديقة).
+  /// النجوم الباقية حتى تتفتح النبتة التالية (0 إن اكتملت الحديقة).
   int get toNextBloom {
     final growing = plants.where((p) => !p.bloomed);
     return growing.isEmpty ? 0 : starsPerPlant - growing.first.growth;

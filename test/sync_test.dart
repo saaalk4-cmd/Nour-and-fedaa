@@ -16,12 +16,12 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 /// جهاز جديد = قاعدة محلية فارغة جديدة.
 Future<void> _freshDevice() async {
   await AppDatabase.instance.close();
-  await databaseFactory.setDatabasesPath(
-      Directory.systemTemp.createTempSync('buraq_test').path);
+  await databaseFactory
+      .setDatabasesPath(Directory.systemTemp.createTempSync('buraq_test').path);
 }
 
-Future<int> _addChild(String name) => ChildRepository().add(ChildDraft(
-    nickname: name, avatar: 'star', birthYear: 2019, birthMonth: 3));
+Future<int> _addChild(String name) => ChildRepository().add(
+    ChildDraft(nickname: name, avatar: 'star', birthYear: 2019, birthMonth: 3));
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -38,7 +38,8 @@ void main() {
     expect(a.cloudId, isNot(b!.cloudId));
   });
 
-  test('a family moves to a new device with progress, levels, badges, reviews and settings',
+  test(
+      'a family moves to a new device with progress, levels, badges, reviews and settings',
       () async {
     final store = MemoryCloudStore();
     final id = await _addChild('نجمة');
@@ -64,7 +65,8 @@ void main() {
     expect(await PlacementRepository().levels(restored.id),
         {'quran': 2, 'arabic': 3});
     expect(await BadgeRepository().earned(restored.id), ['first_lesson']);
-    expect(await ReviewRepository().due(restored.id, now: DateTime(2100)), ['l1']);
+    expect(
+        await ReviewRepository().due(restored.id, now: DateTime(2100)), ['l1']);
     expect(await SettingsRepository().dailyLimitMinutes(), 45);
     expect(await SettingsRepository().isSectionEnabled('arabic'), isFalse);
   });
@@ -83,8 +85,9 @@ void main() {
     final store = MemoryCloudStore();
     final id = await _addChild('أ');
     final sync = SyncService(uid: 'u1', store: store);
-    await ProgressRepository().complete(childId: id, lessonId: 'cloud', stars: 5);
-    await sync.pushChild(id); // السحابة: ٥ نجوم ودرس cloud
+    await ProgressRepository()
+        .complete(childId: id, lessonId: 'cloud', stars: 5);
+    await sync.pushChild(id); // السحابة: 5 نجوم ودرس cloud
 
     // محليًا بعد ذلك على جهاز آخر لنفس الطفل: درس آخر بنجمتين فقط
     final cloudDoc = store.children['u1']!.values.single;
@@ -94,7 +97,8 @@ void main() {
     final db = await AppDatabase.instance.database;
     await db.update('children', {'cloud_id': cloudDoc['cloud_id']},
         where: 'id = ?', whereArgs: [localId]);
-    await ProgressRepository().complete(childId: localId, lessonId: 'local', stars: 2);
+    await ProgressRepository()
+        .complete(childId: localId, lessonId: 'local', stars: 2);
 
     await sync.pull();
     final c = (await ChildRepository().all()).single;

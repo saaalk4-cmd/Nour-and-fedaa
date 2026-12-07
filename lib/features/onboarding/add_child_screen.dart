@@ -63,11 +63,11 @@ class _AddChildScreenState extends ConsumerState<AddChildScreen> {
     if (age != null && age < kMinSupportedAge) {
       ageMessage = 'براق مناسب من سنتين فما فوق، نراك قريبًا إن شاء الله.';
     } else if (age != null && age > kMaxSupportedAge) {
-      ageMessage = 'براق مخصص حتى ١٤ سنة.';
+      ageMessage = 'براق مخصص حتى 14 سنة.';
     }
 
     return OnboardingScaffold(
-      step: 'الخطوة ٢ من ٣',
+      step: 'الخطوة 2 من 3',
       title: 'أضف طفلك',
       child: ListView(
         children: [
@@ -108,8 +108,7 @@ class _AddChildScreenState extends ConsumerState<AddChildScreen> {
                   decoration: _fieldDecoration('السنة'),
                   items: [
                     for (var y = thisYear; y >= thisYear - 17; y--)
-                      DropdownMenuItem(
-                          value: y, child: Text(toArabicDigits(y))),
+                      DropdownMenuItem(value: y, child: Text(displayDigits(y))),
                   ],
                   onChanged: (v) => _update((d) => d.copyWith(birthYear: v)),
                 ),

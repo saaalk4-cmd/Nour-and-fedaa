@@ -15,7 +15,7 @@ import 'package:http/testing.dart';
 
 List<Map<String, dynamic>> _fixture(int n) =>
     ((jsonDecode(File('test/fixtures/alquran_surah_$n.json').readAsStringSync())
-                as Map<String, dynamic>)['data'] as List)
+            as Map<String, dynamic>)['data'] as List)
         .cast<Map<String, dynamic>>();
 
 class _FakeSource implements QuranSource {
@@ -93,7 +93,7 @@ void main() {
     final s = await src.surah(112);
     await src.surah(112);
     expect(s.ayahs.length, 4);
-    expect(calls.length, 2); // ١١٢ + الفاتحة للبسملة
+    expect(calls.length, 2); // 112 + الفاتحة للبسملة
   });
 
   Future<_FakePlayer> showLesson(WidgetTester t, String band) async {
@@ -124,7 +124,8 @@ void main() {
     return player;
   }
 
-  testWidgets('5-7: shows basmala and ayahs, plays basmala then each ayah, then Next',
+  testWidgets(
+      '5-7: shows basmala and ayahs, plays basmala then each ayah, then Next',
       (t) async {
     final player = await showLesson(t, 'atfal');
     expect(find.byKey(const Key('basmala')), findsOneWidget);
@@ -132,7 +133,7 @@ void main() {
     expect(find.byKey(const Key('next_button')), findsNothing);
     await t.tap(find.byKey(const Key('surah_play')));
     await t.pumpAndSettle();
-    expect(player.played.length, 5); // البسملة + ٤ آيات
+    expect(player.played.length, 5); // البسملة + 4 آيات
     expect(find.byKey(const Key('next_button')), findsOneWidget);
   });
 
@@ -200,8 +201,9 @@ void cacheTests() {
     (bad.first['ayahs'] as List).removeLast();
     cache.data[112] = jsonEncode(bad);
     final calls = <String>[];
-    final s = await CachingQuranSource(remote: remoteCounting(calls), cache: cache)
-        .surah(112);
+    final s =
+        await CachingQuranSource(remote: remoteCounting(calls), cache: cache)
+            .surah(112);
     expect(s.ayahs.length, 4);
     expect(calls, isNotEmpty);
   });

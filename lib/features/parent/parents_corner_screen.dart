@@ -35,7 +35,7 @@ class ParentsCornerScreen extends ConsumerWidget {
           Text('منهج براق', style: t.titleLarge),
           const SizedBox(height: 8),
           const Text(
-              'مسار واحد من سنتين إلى ١٤ سنة. العمر يحدد شكل التطبيق، واختبار قصير يحدد نقطة البداية، ويمكنك تغيير الفئة من لوحتك في أي وقت.'),
+              'مسار واحد من سنتين إلى 14 سنة. العمر يحدد شكل التطبيق، واختبار قصير يحدد نقطة البداية، ويمكنك تغيير الفئة من لوحتك في أي وقت.'),
           const SizedBox(height: 8),
           for (final b in AgeBand.values)
             ListTile(
@@ -279,7 +279,7 @@ class _SourceTile extends StatelessWidget {
 const _months = {2: 'فبراير', 3: 'مارس'};
 
 String _ramadanLabel(DateTime d) =>
-    '${toArabicDigits(d.day)} ${_months[d.month] ?? d.month} ${toArabicDigits(d.year)}';
+    '${displayDigits(d.day)} ${_months[d.month] ?? d.month} ${displayDigits(d.year)}';
 
 /// الموعد المتوقع حسابيًا، ويعدّله الأهل يومًا قبله أو بعده حسب رؤية الهلال في بلدهم.
 Future<void> _pickRamadanStart(BuildContext context, WidgetRef ref) async {
@@ -340,8 +340,8 @@ Future<void> _downloadQuran(BuildContext context, WidgetRef ref) async {
   }
   messenger.showSnackBar(SnackBar(
       content: Text(failed
-          ? 'انقطع الاتصال. حُمّلت ${toArabicDigits(got)} آية، وسيكمل التحميل لاحقًا.'
+          ? 'انقطع الاتصال. حُمّلت ${displayDigits(got)} آية، وسيكمل التحميل لاحقًا.'
           : got == 0
               ? 'كل التلاوات محمّلة بالفعل'
-              : 'تم تحميل ${toArabicDigits(got)} آية')));
+              : 'تم تحميل ${displayDigits(got)} آية')));
 }

@@ -47,8 +47,8 @@ void main() {
 
   test('band labels and ranges', () {
     expect(AgeBand.buraem.label, 'البراعم');
-    expect(AgeBand.buraem.rangeLabel, '٢ إلى ٤ سنوات');
-    expect(AgeBand.murahiqun.rangeLabel, '١٢ إلى ١٤ سنوات');
+    expect(AgeBand.buraem.rangeLabel, '2 إلى 4 سنوات');
+    expect(AgeBand.murahiqun.rangeLabel, '12 إلى 14 سنوات');
   });
 
   test('byName resolves stored names', () {
@@ -57,9 +57,9 @@ void main() {
     expect(AgeBand.byName('x'), isNull);
   });
 
-  test('toArabicDigits converts only digits', () {
-    expect(toArabicDigits(2026), '٢٠٢٦');
-    expect(toArabicDigits('12 من 20'), '١٢ من ٢٠');
-    expect(toArabicDigits('abc'), 'abc');
+  test('displayDigits converts only digits', () {
+    expect(displayDigits(2026), '2026');
+    expect(displayDigits('12 من 20'), '12 من 20');
+    expect(displayDigits('abc'), 'abc');
   });
 }

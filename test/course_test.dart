@@ -24,7 +24,8 @@ void main() {
     for (final s in all) {
       final q = await repo.byId(s.lessons[0]);
       expect(q.sourceType, 'quran', reason: q.id);
-      surahs.addAll(q.steps.where((x) => x.type == StepType.surah).map((x) => x.surah));
+      surahs.addAll(
+          q.steps.where((x) => x.type == StepType.surah).map((x) => x.surah));
     }
     expect(surahs, {1, 112, 113, 114, 108, 103, 110});
   });
@@ -44,7 +45,8 @@ void main() {
         expect(l.steps.last.type, StepType.reward);
         for (final st in l.steps) {
           if (st.audio != null) {
-            expect(assets.contains(st.audio), isTrue, reason: '$id ${st.audio}');
+            expect(assets.contains(st.audio), isTrue,
+                reason: '$id ${st.audio}');
             expect(l.audioLicense, isNotNull, reason: id);
           }
           if (st.type == StepType.choose) {
@@ -54,7 +56,7 @@ void main() {
         if (l.title.startsWith('صوت ')) letters.add(l.title.substring(4));
       }
     }
-    // مستوى ٣–٤: عشرة حروف مركّزة بدل ثمانية وعشرين.
+    // مستوى 3–4: عشرة حروف مركّزة بدل ثمانية وعشرين.
     expect(letters.length, 10);
   });
 
@@ -76,9 +78,11 @@ void main() {
       () async {
     final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
     final assets = manifest.listAssets().toSet();
-    final c = Child(id: 1, nickname: 'a', avatar: 'a', birthYear: 2024, birthMonth: 6);
+    final c = Child(
+        id: 1, nickname: 'a', avatar: 'a', birthYear: 2024, birthMonth: 6);
     final now = DateTime(2026, 12, 7);
-    expect(courseKeyFor(c.band(now: now), c.ageYears(now: now)), 'buraem_small');
+    expect(
+        courseKeyFor(c.band(now: now), c.ageYears(now: now)), 'buraem_small');
     final all = await SessionRepository().forChild(c, now: now);
     expect(all.length, 70);
     final repo = LessonRepository();
@@ -90,7 +94,8 @@ void main() {
         expect(l.title.startsWith('صوت '), isFalse, reason: id);
         for (final st in l.steps) {
           if (st.audio != null) {
-            expect(assets.contains(st.audio), isTrue, reason: '$id ${st.audio}');
+            expect(assets.contains(st.audio), isTrue,
+                reason: '$id ${st.audio}');
           }
         }
       }
@@ -133,7 +138,8 @@ void main() {
       expect(s.lessons.length, 2);
       final q = await repo.byId(s.lessons[0]);
       expect(q.sourceType, 'quran', reason: q.id);
-      surahs.addAll(q.steps.where((x) => x.type == StepType.surah).map((x) => x.surah));
+      surahs.addAll(
+          q.steps.where((x) => x.type == StepType.surah).map((x) => x.surah));
       final b = await repo.byId(s.lessons[1]);
       expect(b.band, AgeBand.atfal, reason: b.id);
       for (final st in [...q.steps, ...b.steps]) {
@@ -143,15 +149,23 @@ void main() {
       }
     }
     expect(surahs.containsAll({109, 111, 106, 107, 105, 104, 102}), isTrue);
-    // العربية: ٢٨ درسًا في الحصص ١، ٣، ٥، ٧ من كل وحدة؛ تبدأ بالحروف الـ١٨
+    // العربية: 28 درسًا في الحصص 1، 3، 5، 7 من كل وحدة؛ تبدأ بالحروف الـ18
     // التي لم تُدرَّس في البراعم، ثم أشكال الحرف، ثم الحركات.
     final arabic = [
       for (final s in all)
         if (s.lessons[1].startsWith('ay_ar_')) s.lessons[1]
     ];
     expect(arabic.length, 28);
-    expect(arabic.take(8),
-        ['ay_ar_l1', 'ay_ar_l2', 'ay_ar_l3', 'ay_ar_l4', 'ay_ar_l5', 'ay_ar_l6', 'ay_ar_f1', 'ay_ar_f2']);
+    expect(arabic.take(8), [
+      'ay_ar_l1',
+      'ay_ar_l2',
+      'ay_ar_l3',
+      'ay_ar_l4',
+      'ay_ar_l5',
+      'ay_ar_l6',
+      'ay_ar_f1',
+      'ay_ar_f2'
+    ]);
     expect(arabic.skip(8), [...arabic.skip(8)]..sort());
     final taught = <String>{};
     for (final id in arabic.take(6)) {
@@ -171,7 +185,8 @@ void main() {
       }
     }
     expect(order.first, 106);
-    expect(order.contains(104) && order.indexOf(104) > order.indexOf(102), isTrue);
+    expect(
+        order.contains(104) && order.indexOf(104) > order.indexOf(102), isTrue);
   });
 
   test('atfal units: no topic lesson repeats before the review unit', () async {
@@ -179,7 +194,8 @@ void main() {
     final seen = <String>{};
     for (final s in all.where((s) => s.unit < 7)) {
       final id = s.lessons[1];
-      if (id.startsWith('ay_ar_') || RegExp(r'^ay_s\d+_t$').hasMatch(id)) continue;
+      if (id.startsWith('ay_ar_') || RegExp(r'^ay_s\d+_t$').hasMatch(id))
+        continue;
       expect(seen.add(id), isTrue, reason: id);
     }
     expect(seen.length, 24);
@@ -195,13 +211,15 @@ void main() {
       expect(s.lessons.length, 2);
       final q = await repo.byId(s.lessons[0]);
       expect(q.sourceType, 'quran', reason: q.id);
-      surahs.addAll(q.steps.where((x) => x.type == StepType.surah).map((x) => x.surah));
+      surahs.addAll(
+          q.steps.where((x) => x.type == StepType.surah).map((x) => x.surah));
       final b = await repo.byId(s.lessons[1]);
       expect(b.band, AgeBand.nashia, reason: b.id);
       for (final st in [...q.steps, ...b.steps]) {
         if (st.type == StepType.choose) {
           expect(st.options.toSet().length, st.options.length, reason: b.id);
-          expect(st.answer, inInclusiveRange(0, st.options.length - 1), reason: b.id);
+          expect(st.answer, inInclusiveRange(0, st.options.length - 1),
+              reason: b.id);
         }
       }
     }
@@ -214,7 +232,8 @@ void main() {
     expect(arabic, [...arabic]..sort());
   });
 
-  test('murahiqun year: 70 sessions, Quran first, all lessons valid and reachable',
+  test(
+      'murahiqun year: 70 sessions, Quran first, all lessons valid and reachable',
       () async {
     final all = await SessionRepository().forBand(AgeBand.murahiqun);
     expect(all.length, 70);
@@ -225,13 +244,15 @@ void main() {
       expect(s.lessons.length, 2);
       final q = await repo.byId(s.lessons[0]);
       expect(q.sourceType, 'quran', reason: q.id);
-      surahs.addAll(q.steps.where((x) => x.type == StepType.surah).map((x) => x.surah));
+      surahs.addAll(
+          q.steps.where((x) => x.type == StepType.surah).map((x) => x.surah));
       final b = await repo.byId(s.lessons[1]);
       expect(b.band, AgeBand.murahiqun, reason: b.id);
       for (final st in [...q.steps, ...b.steps]) {
         if (st.type == StepType.choose) {
           expect(st.options.toSet().length, st.options.length, reason: b.id);
-          expect(st.answer, inInclusiveRange(0, st.options.length - 1), reason: b.id);
+          expect(st.answer, inInclusiveRange(0, st.options.length - 1),
+              reason: b.id);
         }
         if (st.type == StepType.hadith) await hadith.byId(st.hadith!);
       }
@@ -249,8 +270,14 @@ void main() {
       () async {
     final repo = LessonRepository();
     const names = {
-      'فتحة': '\u064e', 'ضمة': '\u064f', 'كسرة': '\u0650', 'سكون': '\u0652',
-      'شدّة': '\u0651', 'تنوين فتح': '\u064b', 'تنوين ضم': '\u064c', 'تنوين كسر': '\u064d',
+      'فتحة': '\u064e',
+      'ضمة': '\u064f',
+      'كسرة': '\u0650',
+      'سكون': '\u0652',
+      'شدّة': '\u0651',
+      'تنوين فتح': '\u064b',
+      'تنوين ضم': '\u064c',
+      'تنوين كسر': '\u064d',
     };
     for (var i = 1; i <= 28; i++) {
       final l = await repo.byId('ay_ar_${i.toString().padLeft(2, '0')}');
@@ -258,7 +285,8 @@ void main() {
         final q = s.question!;
         if (q.startsWith('أيّ حرف عليه ')) {
           final mark = names[q.substring(13, q.length - 1)]!;
-          expect(s.options[s.answer].endsWith(mark), isTrue, reason: '${l.id} $q');
+          expect(s.options[s.answer].endsWith(mark), isTrue,
+              reason: '${l.id} $q');
           for (var j = 0; j < s.options.length; j++) {
             if (j != s.answer) expect(s.options[j].endsWith(mark), isFalse);
           }

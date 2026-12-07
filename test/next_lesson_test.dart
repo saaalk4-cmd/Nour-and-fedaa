@@ -74,7 +74,8 @@ void main() {
 }
 
 void placementTests() {
-  test('the level test result skips to the child level in that track', () async {
+  test('the level test result skips to the child level in that track',
+      () async {
     final id = await ChildRepository().add(ChildDraft(
         nickname: 'ن',
         avatar: 'star',

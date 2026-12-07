@@ -18,7 +18,7 @@ class MicRecorder implements VoiceRecorder {
   @override
   Future<bool> hasPermission() => _r.hasPermission();
 
-  /// صوت أحادي بجودة كافية للكلام وحجم صغير (حوالي ٦ كيلوبايت للثانية).
+  /// صوت أحادي بجودة كافية للكلام وحجم صغير (حوالي 6 كيلوبايت للثانية).
   @override
   Future<void> start(String path) => _r.start(
         const RecordConfig(

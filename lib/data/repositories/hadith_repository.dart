@@ -8,7 +8,6 @@ class HadithRepository {
   final AssetBundle _bundle;
   final Map<String, Hadith> _cache = {};
 
-  Future<Hadith> byId(String id) async =>
-      _cache[id] ??= Hadith.fromJsonString(
-          await _bundle.loadString('assets/content/hadith/$id.json'));
+  Future<Hadith> byId(String id) async => _cache[id] ??= Hadith.fromJsonString(
+      await _bundle.loadString('assets/content/hadith/$id.json'));
 }

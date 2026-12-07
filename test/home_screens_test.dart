@@ -78,7 +78,7 @@ void main() {
     expect(find.text('حصة اليوم'), findsOneWidget);
     expect(find.byKey(const Key('course_map_button')), findsOneWidget);
     expect(find.text('تحدّي الأسرة هذا الأسبوع'), findsOneWidget);
-    expect(find.text('٣ من ٤ حصص'), findsOneWidget);
+    expect(find.text('3 من 4 حصص'), findsOneWidget);
     expect(t.takeException(), isNull);
   });
 
@@ -136,7 +136,7 @@ void main() {
     await t.pumpAndSettle();
     expect(find.text('تحدّي الجمعة'), findsOneWidget);
     expect(find.text('تحدّي اليوم'), findsNothing);
-    expect(find.text('٢/٣'), findsOneWidget);
+    expect(find.text('2/3'), findsOneWidget);
   });
 
   testWidgets('age 13 gets the teen home', (t) async {
@@ -154,7 +154,7 @@ void main() {
     expect(find.text('صلاتي'), findsOneWidget);
   });
 
-  // قارئ الشاشة: كل زر له اسم، وكل هدف لمس ٤٨ بكسل على الأقل.
+  // قارئ الشاشة: كل زر له اسم، وكل هدف لمس 48 بكسل على الأقل.
   for (final age in [3, 6, 9, 13]) {
     testWidgets('home for age $age meets tap-target and label guidelines',
         (t) async {

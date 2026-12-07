@@ -52,8 +52,8 @@ class MonthlyGoal {
   bool isFor(DateTime now) => month == monthKey(now);
 
   String get title => switch (kind) {
-        GoalKind.lessons => 'أكمل ${toArabicDigits(target)} درسًا هذا الشهر',
-        GoalKind.days => 'أتعلّم ${toArabicDigits(target)} يومًا هذا الشهر',
+        GoalKind.lessons => 'أكمل ${displayDigits(target)} درسًا هذا الشهر',
+        GoalKind.days => 'أتعلّم ${displayDigits(target)} يومًا هذا الشهر',
         GoalKind.custom => text ?? '',
       };
 

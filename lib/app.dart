@@ -20,8 +20,9 @@ class BuraqApp extends ConsumerWidget {
       title: 'براق',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
-      locale: const Locale('ar', 'EG'),
-      supportedLocales: const [Locale('ar', 'EG'), Locale('ar')],
+      // 'ar' من غير مصر عشان أي أرقام تطلعها مكتبة فلاتر تبقى إنجليزي (0123).
+      locale: const Locale('ar'),
+      supportedLocales: const [Locale('ar')],
       localizationsDelegates: const [
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,

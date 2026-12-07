@@ -32,7 +32,8 @@ class FirestoreCloudStore implements CloudStore {
   }
 
   @override
-  Future<void> saveChild(String uid, String cloudId, Map<String, dynamic> data) =>
+  Future<void> saveChild(
+          String uid, String cloudId, Map<String, dynamic> data) =>
       _parent(uid).collection('children').doc(cloudId).set({
         ...data,
         'updated_at': FieldValue.serverTimestamp(),
@@ -85,7 +86,8 @@ class MemoryCloudStore implements CloudStore {
       (children[uid] ?? const {}).values.toList();
 
   @override
-  Future<void> saveChild(String uid, String cloudId, Map<String, dynamic> data) async =>
+  Future<void> saveChild(
+          String uid, String cloudId, Map<String, dynamic> data) async =>
       (children[uid] ??= {})[cloudId] = Map.of(data);
 
   @override

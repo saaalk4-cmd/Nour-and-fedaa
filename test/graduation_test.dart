@@ -36,7 +36,7 @@ void main() {
       ),
     ));
     expect(find.text('كبرت يا يوسف!'), findsOneWidget);
-    expect(find.text('أصبحت من الناشئة (٨ إلى ١١ سنوات)'), findsOneWidget);
+    expect(find.text('أصبحت من الناشئة (8 إلى 11 سنوات)'), findsOneWidget);
     await t.tap(find.byKey(const Key('graduation_continue')));
     expect(container.read(graduationSeenProvider), {7});
   });

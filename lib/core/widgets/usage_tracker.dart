@@ -66,7 +66,8 @@ class _UsageTrackerState extends ConsumerState<UsageTracker>
       ref.read(todaySecondsProvider.notifier).state = 0;
       return;
     }
-    final today = await ref.read(usageRepositoryProvider).secondsOn(id, DateTime.now());
+    final today =
+        await ref.read(usageRepositoryProvider).secondsOn(id, DateTime.now());
     if (mounted && _loadedFor == id) {
       ref.read(todaySecondsProvider.notifier).state = today;
     }

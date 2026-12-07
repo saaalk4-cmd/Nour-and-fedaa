@@ -185,7 +185,7 @@ class _StarChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) =>
-      GlassPill(icon: '⭐', label: toArabicDigits(stars));
+      GlassPill(icon: '⭐', label: displayDigits(stars));
 }
 
 class _ContinueCard extends StatelessWidget {

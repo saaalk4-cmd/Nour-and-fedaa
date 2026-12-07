@@ -56,7 +56,7 @@ class LessonStep {
   final List<String> optionLabels;
   final int answer;
 
-  /// خطوة surah: رقم السورة، وعدد مرات تكرار كل آية (١ استماع، ٣ حفظ).
+  /// خطوة surah: رقم السورة، وعدد مرات تكرار كل آية (1 استماع، 3 حفظ).
   final int surah;
   final int repeatEach;
 
@@ -186,7 +186,7 @@ class Lesson {
 
   bool get hasAudio => audio != null;
 
-  /// مستوى الدرس داخل مساره (١–٣)، يُقارن بنتيجة اختبار المستوى.
+  /// مستوى الدرس داخل مساره (1–3)، يُقارن بنتيجة اختبار المستوى.
   final int level;
 
   /// مسار اختبار المستوى الذي يتبعه قسم الدرس (null = قسم بلا اختبار).
@@ -261,6 +261,6 @@ class Lesson {
 
 int _level(Object? v) {
   final l = (v as int?) ?? 1;
-  if (l < 1 || l > 3) throw FormatException('مستوى الدرس خارج ١–٣: $l');
+  if (l < 1 || l > 3) throw FormatException('مستوى الدرس خارج 1–3: $l');
   return l;
 }

@@ -20,8 +20,25 @@ void main() {
   });
 
   test('another grace day is allowed after seven counted days', () {
-    final days = [27, 26, 25, 24, 23, 22, 21, 19, 18, 17, 16, 15, 14, 13, 11, 10];
-    // ٢٠ و١٢ غياب: الأول بعد ٧ أيام، والثاني بعد ٧ أخرى.
+    final days = [
+      27,
+      26,
+      25,
+      24,
+      23,
+      22,
+      21,
+      19,
+      18,
+      17,
+      16,
+      15,
+      14,
+      13,
+      11,
+      10
+    ];
+    // 20 و12 غياب: الأول بعد 7 أيام، والثاني بعد 7 أخرى.
     expect(streakDays([for (final x in days) d(x)], now), 16);
   });
 

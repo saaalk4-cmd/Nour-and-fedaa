@@ -11,7 +11,7 @@ class SurahMeanings {
   final int surah;
   final String source;
 
-  /// معنى كل آية بترتيبها (الأولى = الآية ١).
+  /// معنى كل آية بترتيبها (الأولى = الآية 1).
   final List<String> meanings;
 
   String? of(int ayah) =>

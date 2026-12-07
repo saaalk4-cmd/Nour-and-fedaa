@@ -267,7 +267,7 @@ class _Dots extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 6),
-          Text('${toArabicDigits(page + 1)} من ${toArabicDigits(count)}',
+          Text('${displayDigits(page + 1)} من ${displayDigits(count)}',
               key: const Key('adhkar_counter'),
               style: const TextStyle(
                   color: AppColors.navy,

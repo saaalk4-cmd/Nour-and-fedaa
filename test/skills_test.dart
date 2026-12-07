@@ -76,7 +76,7 @@ void main() {
             of: find.byKey(const Key('skill_prayer')),
             matching: find.byKey(const Key('skill_focus'))),
         findsOneWidget);
-    expect(find.text('يتقدّم جيدًا (٣ من ٦)'), findsOneWidget);
+    expect(find.text('يتقدّم جيدًا (3 من 6)'), findsOneWidget);
     expect(find.text(weeklyTip(AgeBand.nashia, DateTime(2026, 12, 6))),
         findsOneWidget);
   });

@@ -31,7 +31,7 @@ class BadgeStats {
   final int unitsDone;
   final int courseTotal;
 
-  /// دروس أُتمّت اليوم إن كان اليوم جمعة (وإلا ٠).
+  /// دروس أُتمّت اليوم إن كان اليوم جمعة (وإلا 0).
   final int fridayLessons;
 }
 

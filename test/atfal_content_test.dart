@@ -12,7 +12,8 @@ void main() {
   moreContentTests();
   olderAkhlaqTests();
 
-  test('arabic letters: all 28 letters once, each answer word starts with its letter',
+  test(
+      'arabic letters: all 28 letters once, each answer word starts with its letter',
       () async {
     final lessons = await repo.bySection('arabic', AgeBand.atfal);
     final letterLessons =
@@ -45,12 +46,12 @@ void main() {
     String correct(LessonStep s) => s.options[s.answer];
 
     final five = _chooses(lessons[0]).toList();
-    expect(correct(five[0]), '٥');
+    expect(correct(five[0]), '5');
     expect(five.skip(1).map(correct), ['الفجر', 'العصر', 'المغرب', 'العشاء']);
 
     final rakat = _chooses(lessons[2]).map(correct).toList();
     // الفجر، الظهر، العصر، المغرب، العشاء
-    expect(rakat, ['٢', '٤', '٤', '٣', '٤']);
+    expect(rakat, ['2', '4', '4', '3', '4']);
   });
 
   test('answer positions vary so the child cannot always tap the same spot',
@@ -59,8 +60,7 @@ void main() {
       ...await repo.bySection('arabic', AgeBand.atfal),
       ...await repo.bySection('prayer', AgeBand.atfal),
     ];
-    final positions =
-        lessons.expand(_chooses).map((s) => s.answer).toSet();
+    final positions = lessons.expand(_chooses).map((s) => s.answer).toSet();
     expect(positions.length, greaterThan(1));
   });
 }
@@ -68,7 +68,8 @@ void main() {
 void moreContentTests() {
   final repo = LessonRepository();
 
-  test('first/last letter questions: the right option is really the first/last letter',
+  test(
+      'first/last letter questions: the right option is really the first/last letter',
       () async {
     final lessons = (await repo.bySection('arabic', AgeBand.atfal))
         .where((l) => l.id.startsWith('a_arabic_words_'));
@@ -105,7 +106,8 @@ void moreContentTests() {
     }
   });
 
-  test('atfal Arabic level 3: harakat and word building, correct answers', () async {
+  test('atfal Arabic level 3: harakat and word building, correct answers',
+      () async {
     final ls = (await repo.bySection('arabic', AgeBand.atfal))
         .where((l) => l.level == 3)
         .toList();

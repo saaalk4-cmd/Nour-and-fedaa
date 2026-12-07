@@ -37,7 +37,7 @@ class WelcomeScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 10),
                 Text(
-                  'رحلة تعلّم من سنتين إلى ١٤ سنة',
+                  'رحلة تعلّم من سنتين إلى 14 سنة',
                   style: TextStyle(
                     color: AppColors.cream.withValues(alpha: 0.8),
                     fontSize: 19,

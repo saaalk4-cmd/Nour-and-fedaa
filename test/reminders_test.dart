@@ -13,7 +13,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 void main() {
-  // الأربعاء ٢ ديسمبر ٢٠٢٦، الثالثة عصرًا
+  // الأربعاء 2 ديسمبر 2026، الثالثة عصرًا
   final now = DateTime(2026, 12, 2, 15);
   const kid = ChildReminderInfo(
       nickname: 'يوسف', sessionNumber: 14, unitTitle: 'صلاتي نوري');
@@ -30,7 +30,8 @@ void main() {
       expect(p.first.at, DateTime(2026, 12, 2, 17));
       expect(p.last.at, DateTime(2026, 12, 8, 17));
       expect(p.map((r) => r.id).toSet().length, 7);
-      expect(p.first.body, 'يوسف: الحصة ١٤ • صلاتي نوري. حصة اليوم دقائق قليلة.');
+      expect(
+          p.first.body, 'يوسف: الحصة 14 • صلاتي نوري. حصة اليوم دقائق قليلة.');
     });
 
     test('no reminder today once every child has done a lesson', () {
@@ -63,11 +64,12 @@ void main() {
             ChildReminderInfo(nickname: 'مريم', sessionsThisWeek: 1),
             ChildReminderInfo(nickname: 'علي'),
           ]),
-          'يوسف أتمّ ٣ حصص، مريم أتمّ حصة هذا الأسبوع. افتح التقرير لترى ما تعلّمه.');
+          'يوسف أتمّ 3 حصص، مريم أتمّ حصة هذا الأسبوع. افتح التقرير لترى ما تعلّمه.');
     });
 
     test('no children: nothing to remind about', () {
-      expect(planReminders(const ReminderSettings(daily: true), [], now), isEmpty);
+      expect(
+          planReminders(const ReminderSettings(daily: true), [], now), isEmpty);
     });
   });
 
@@ -98,8 +100,8 @@ void main() {
         sessions: SessionRepository(),
       );
       var plan = await service.refresh(now: now);
-      expect(plan.length, 8); // ٧ أيام + الجمعة
-      expect(sched.scheduled.first.body, contains('يوسف: الحصة ١ •'));
+      expect(plan.length, 8); // 7 أيام + الجمعة
+      expect(sched.scheduled.first.body, contains('يوسف: الحصة 1 •'));
 
       // أتمّ درسًا اليوم: يسقط تذكير اليوم
       await ProgressRepository()

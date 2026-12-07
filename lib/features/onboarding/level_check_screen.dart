@@ -8,7 +8,8 @@ import '../../domain/arabic_digits.dart';
 import '../../domain/level_check.dart';
 import 'onboarding_scaffold.dart';
 
-final _levelCheckProvider = FutureProvider.autoDispose<LevelCheck?>((ref) async {
+final _levelCheckProvider =
+    FutureProvider.autoDispose<LevelCheck?>((ref) async {
   final child = await ref.watch(selectedChildProvider.future);
   if (child == null) return null;
   return ref.watch(placementRepositoryProvider).checkFor(child.band());
@@ -55,7 +56,8 @@ class _LevelCheckScreenState extends ConsumerState<LevelCheckScreen> {
   Widget build(BuildContext context) {
     final async = ref.watch(_levelCheckProvider);
     return async.when(
-      loading: () => const Scaffold(body: Center(child: CircularProgressIndicator())),
+      loading: () =>
+          const Scaffold(body: Center(child: CircularProgressIndicator())),
       error: (_, __) => _fallback(),
       data: (check) => check == null ? _fallback() : _question(check),
     );
@@ -67,7 +69,8 @@ class _LevelCheckScreenState extends ConsumerState<LevelCheckScreen> {
           const Spacer(),
           GoldButton(
               label: 'متابعة',
-              onPressed: () => context.go(widget.returnTo ?? '/onboarding/ready')),
+              onPressed: () =>
+                  context.go(widget.returnTo ?? '/onboarding/ready')),
         ]),
       );
 
@@ -75,7 +78,7 @@ class _LevelCheckScreenState extends ConsumerState<LevelCheckScreen> {
     final q = check.questions[_i];
     final total = check.questions.length;
     return OnboardingScaffold(
-      step: '${toArabicDigits(_i + 1)} / ${toArabicDigits(total)}',
+      step: '${displayDigits(_i + 1)} / ${displayDigits(total)}',
       canGoBack: false,
       title: q.text,
       child: Column(
@@ -100,7 +103,8 @@ class _LevelCheckScreenState extends ConsumerState<LevelCheckScreen> {
                           _answers[_i] = o;
                           _advance(check);
                         },
-                  child: Text(q.options[o], style: const TextStyle(fontSize: 22)),
+                  child:
+                      Text(q.options[o], style: const TextStyle(fontSize: 22)),
                 ),
               ),
             ),

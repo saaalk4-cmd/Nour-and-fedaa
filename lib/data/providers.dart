@@ -94,8 +94,8 @@ final limitReachedProvider = Provider<bool>((ref) {
 });
 
 /// دروس قسم معيّن للفئة المحددة.
-final sectionLessonsProvider =
-    FutureProvider.autoDispose.family<List<Lesson>, ({String section, AgeBand band})>(
+final sectionLessonsProvider = FutureProvider.autoDispose
+    .family<List<Lesson>, ({String section, AgeBand band})>(
   (ref, k) => ref.watch(lessonRepositoryProvider).bySection(k.section, k.band),
 );
 
@@ -118,9 +118,8 @@ final syncServiceProvider = Provider<SyncService?>((ref) {
   return SyncService(uid: acc.uid!, store: ref.watch(cloudStoreProvider));
 });
 
-
-final quranSourceProvider = Provider<QuranSource>((_) =>
-    CachingQuranSource(remote: AlQuranCloudSource(), cache: SqliteQuranCache()));
+final quranSourceProvider = Provider<QuranSource>((_) => CachingQuranSource(
+    remote: AlQuranCloudSource(), cache: SqliteQuranCache()));
 
 final ayahAudioCacheProvider = Provider((_) => AyahAudioCache());
 
@@ -139,8 +138,7 @@ final hadithRepositoryProvider = Provider((_) => HadithRepository());
 final storyRepositoryProvider = Provider((_) => StoryRepository());
 
 /// القصص المعتمدة للفئة فقط: المسودات لا تصل للأطفال.
-final storiesProvider =
-    FutureProvider.autoDispose.family<List<Story>, AgeBand>(
+final storiesProvider = FutureProvider.autoDispose.family<List<Story>, AgeBand>(
   (ref, band) async => [
     for (final s in await ref.watch(storyRepositoryProvider).all())
       if (s.visibleFor(band)) s,
@@ -169,7 +167,9 @@ final todaySessionProvider = FutureProvider.autoDispose<
   if (child == null) return null;
   final all = await ref.watch(sessionRepositoryProvider).forChild(child);
   final done = {
-    for (final (id, _) in await ref.watch(progressRepositoryProvider).completed(child.id)) id
+    for (final (id, _)
+        in await ref.watch(progressRepositoryProvider).completed(child.id))
+      id
   };
   final today = pickTodaySession(all, done);
   if (today == null) return null;
@@ -177,22 +177,23 @@ final todaySessionProvider = FutureProvider.autoDispose<
 });
 
 /// حصة بعينها برقمها.
-final sessionByNumberProvider = FutureProvider.autoDispose
-    .family<
-        ({
-          CourseSession session,
-          Set<String> done,
-          int total,
-          bool textFree,
-          bool unitDone,
-        })?,
-        int>((ref, n) async {
+final sessionByNumberProvider = FutureProvider.autoDispose.family<
+    ({
+      CourseSession session,
+      Set<String> done,
+      int total,
+      bool textFree,
+      bool unitDone,
+    })?,
+    int>((ref, n) async {
   final child = await ref.watch(selectedChildProvider.future);
   if (child == null) return null;
   final all = await ref.watch(sessionRepositoryProvider).forChild(child);
   if (n < 1 || n > all.length) return null;
   final done = {
-    for (final (id, _) in await ref.watch(progressRepositoryProvider).completed(child.id)) id
+    for (final (id, _)
+        in await ref.watch(progressRepositoryProvider).completed(child.id))
+      id
   };
   return (
     session: all[n - 1],
@@ -208,14 +209,17 @@ final sessionByNumberProvider = FutureProvider.autoDispose
 });
 
 /// منهج الفئة كاملًا للطفل المختار مع ما أتمّه (لخريطة المنهج).
-final courseMapProvider = FutureProvider.autoDispose<
-    ({List<CourseSession> all, Set<String> done})?>((ref) async {
+final courseMapProvider =
+    FutureProvider.autoDispose<({List<CourseSession> all, Set<String> done})?>(
+        (ref) async {
   final child = await ref.watch(selectedChildProvider.future);
   if (child == null) return null;
   final all = await ref.watch(sessionRepositoryProvider).forChild(child);
   if (all.isEmpty) return null;
   final done = {
-    for (final (id, _) in await ref.watch(progressRepositoryProvider).completed(child.id)) id
+    for (final (id, _)
+        in await ref.watch(progressRepositoryProvider).completed(child.id))
+      id
   };
   return (all: all, done: done);
 });
@@ -248,13 +252,16 @@ final familyChallengeProvider =
   for (final c in kids) {
     final course = await ref.watch(sessionRepositoryProvider).forChild(c);
     final at = <String, DateTime>{
-      for (final (id, t) in await ref.watch(progressRepositoryProvider).completed(c.id))
+      for (final (id, t)
+          in await ref.watch(progressRepositoryProvider).completed(c.id))
         if (t != null) id: t,
     };
     done += sessionsFinishedSince(course, at, since);
   }
   return FamilyChallenge(
-      done: done, goal: kids.length * sessionsPerChildPerWeek, kids: kids.length);
+      done: done,
+      goal: kids.length * sessionsPerChildPerWeek,
+      kids: kids.length);
 });
 
 final reportRepositoryProvider = Provider((_) => ReportRepository());
@@ -278,7 +285,9 @@ final offlinePrefetchProvider = FutureProvider<int>((ref) async {
     if (child == null) return 0;
     final all = await ref.read(sessionRepositoryProvider).forChild(child);
     final done = {
-      for (final (id, _) in await ref.read(progressRepositoryProvider).completed(child.id)) id
+      for (final (id, _)
+          in await ref.read(progressRepositoryProvider).completed(child.id))
+        id
     };
     final today = pickTodaySession(all, done);
     if (today == null) return 0;

@@ -22,23 +22,27 @@ class _Accounts implements AccountRepository {
   @override
   Future<ParentAccount?> current() async => deleted
       ? null
-      : const ParentAccount(method: SignInMethod.email, email: 'a@b.co', uid: 'u1');
+      : const ParentAccount(
+          method: SignInMethod.email, email: 'a@b.co', uid: 'u1');
   @override
   bool get supportsGoogle => false;
   @override
-  Future<ParentAccount> signInWithGoogle() async =>
-      const ParentAccount(method: SignInMethod.google, email: 'g@b.co', uid: 'u1');
+  Future<ParentAccount> signInWithGoogle() async => const ParentAccount(
+      method: SignInMethod.google, email: 'g@b.co', uid: 'u1');
   @override
   Future<void> confirmIdentity(String p) async {
-    if (!passwordOk) throw const AccountException('البريد أو كلمة المرور غير صحيحة');
+    if (!passwordOk)
+      throw const AccountException('البريد أو كلمة المرور غير صحيحة');
   }
 
   @override
   Future<void> deleteAccount() async => deleted = true;
   @override
-  Future<ParentAccount> signInWithEmail(String e, String p) => throw UnimplementedError();
+  Future<ParentAccount> signInWithEmail(String e, String p) =>
+      throw UnimplementedError();
   @override
-  Future<ParentAccount> signUpWithEmail(String e, String p) => throw UnimplementedError();
+  Future<ParentAccount> signUpWithEmail(String e, String p) =>
+      throw UnimplementedError();
   @override
   Future<void> sendPasswordReset(String e) async {}
   @override
@@ -65,7 +69,8 @@ void main() {
     return store;
   }
 
-  test('deleting the account removes cloud data, the login and local data', () async {
+  test('deleting the account removes cloud data, the login and local data',
+      () async {
     final store = await seeded();
     final accounts = _Accounts();
     await deleteFamilyAccount(accounts: accounts, store: store, password: 'x');

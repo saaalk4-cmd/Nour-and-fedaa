@@ -24,8 +24,8 @@ class Hadith {
   final String? isnad;
   final String? grade;
 
-  /// مثل: «صحيح البخاري ٦٢٢٤».
-  String get reference => '$collection ${toArabicDigits(number)}';
+  /// مثل: «صحيح البخاري 6224».
+  String get reference => '$collection ${displayDigits(number)}';
 
   factory Hadith.fromJson(Map<String, dynamic> j) {
     final url = j['url'] as String?;

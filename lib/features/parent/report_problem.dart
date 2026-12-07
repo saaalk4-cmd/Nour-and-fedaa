@@ -96,7 +96,8 @@ class _ReportDialogState extends ConsumerState<_ReportDialog> {
       ),
       actions: [
         TextButton(
-            onPressed: () => Navigator.pop(context), child: const Text('إلغاء')),
+            onPressed: () => Navigator.pop(context),
+            child: const Text('إلغاء')),
         FilledButton(
           key: const Key('report_send'),
           onPressed: _sending ? null : _send,

@@ -88,7 +88,7 @@ void main() {
     await t.enterText(find.byKey(const Key('password_field')), '123');
     await t.tap(find.text('إنشاء الحساب'));
     await t.pump();
-    expect(find.text('كلمة المرور ٦ أحرف على الأقل'), findsOneWidget);
+    expect(find.text('كلمة المرور 6 أحرف على الأقل'), findsOneWidget);
     expect(repo.calls, isEmpty);
   });
 

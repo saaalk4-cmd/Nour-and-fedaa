@@ -44,8 +44,7 @@ class ChildSnapshot {
           }
       },
       'placement': {
-        for (final r in await q('placement'))
-          r['track']! as String: r['level']
+        for (final r in await q('placement')) r['track']! as String: r['level']
       },
       'badges': {
         for (final r in await q('badges'))
@@ -109,8 +108,8 @@ class ChildSnapshot {
             conflictAlgorithm: keep);
       }
       for (final e in m('badges').entries) {
-        await txn.insert('badges',
-            {'child_id': id, 'badge_id': e.key, 'earned_at': e.value},
+        await txn.insert(
+            'badges', {'child_id': id, 'badge_id': e.key, 'earned_at': e.value},
             conflictAlgorithm: keep);
       }
       for (final e in m('review').entries) {

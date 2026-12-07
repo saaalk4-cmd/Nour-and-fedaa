@@ -67,10 +67,10 @@ void main() {
     expect(find.textContaining('صحيح البخاري'), findsWidgets);
     expect(find.byKey(const Key('adhkar_play_0')), findsNothing);
     final counter = t.widget<Text>(find.byKey(const Key('adhkar_counter')));
-    expect(counter.data, startsWith('١ من '));
+    expect(counter.data, startsWith('1 من '));
     await t.drag(find.byKey(const Key('adhkar_pages')), const Offset(500, 0));
     await t.pumpAndSettle();
     expect(t.widget<Text>(find.byKey(const Key('adhkar_counter'))).data,
-        startsWith('٢ من '));
+        startsWith('2 من '));
   });
 }

@@ -40,8 +40,8 @@ void main() {
           otherLessons: 7,
           earned: {'first_lesson', 'first_unit'},
         ));
-    expect(find.text('٢٤'), findsOneWidget);
-    expect(find.text('📖 من القرآن (٢)'), findsOneWidget);
+    expect(find.text('24'), findsOneWidget);
+    expect(find.text('📖 من القرآن (2)'), findsOneWidget);
     expect(find.text('سورة الكوثر'), findsOneWidget);
     expect(find.text('أدب العطاس'), findsOneWidget);
     expect(find.text('أنا مسلم'), findsOneWidget);

@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:path_provider/path_provider.dart';
 
 /// تسجيلات «سمّعني»: تبقى على هذا الجهاز فقط ولا تُرفع لأي مكان.
-/// آخر تسجيل لكل آية فقط، مع تقييم الطفل لنفسه (١–٣ نجوم).
+/// آخر تسجيل لكل آية فقط، مع تقييم الطفل لنفسه (1–3 نجوم).
 class RecitationStore {
   RecitationStore({Future<Directory> Function()? baseDir})
       : _baseDir = baseDir ?? getApplicationSupportDirectory;
@@ -44,7 +44,7 @@ class RecitationStore {
     }
   }
 
-  /// تقييم الطفل لآخر تسجيل (٠ = لم يقيّم).
+  /// تقييم الطفل لآخر تسجيل (0 = لم يقيّم).
   Future<int> stars(int childId, int surah, int ayah) async =>
       ((await _read(childId))[_key(surah, ayah)] as int?) ?? 0;
 

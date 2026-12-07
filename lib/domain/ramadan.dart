@@ -27,7 +27,7 @@ enum RamadanFast {
 class Ramadan {
   Ramadan._();
 
-  /// موعد متوقّع حسابيًا لرمضان ١٤٤٨ (قد يتغيّر يومًا برؤية الهلال، ويعدّله الأهل).
+  /// موعد متوقّع حسابيًا لرمضان 1448 (قد يتغيّر يومًا برؤية الهلال، ويعدّله الأهل).
   static final expectedStart = DateTime(2027, 2, 8);
 
   static const days = 30;
@@ -37,17 +37,17 @@ class Ramadan {
 
   static DateTime _date(DateTime d) => DateTime(d.year, d.month, d.day);
 
-  /// رقم يوم رمضان (١–٣٠) أو null خارجه.
+  /// رقم يوم رمضان (1–30) أو null خارجه.
   static int? dayOf(DateTime start, [DateTime? d]) {
     final diff = _date(d ?? now()).difference(_date(start)).inDays;
     return diff >= 0 && diff < days ? diff + 1 : null;
   }
 
-  /// الأيام الباقية حتى أول رمضان (٠ أو أقل = بدأ).
+  /// الأيام الباقية حتى أول رمضان (0 أو أقل = بدأ).
   static int daysUntil(DateTime start, [DateTime? d]) =>
       _date(start).difference(_date(d ?? now())).inDays;
 
-  /// تظهر بطاقة رمضان قبله بـ٣٠ يومًا وطوال الشهر.
+  /// تظهر بطاقة رمضان قبله بـ30 يومًا وطوال الشهر.
   static bool showCard(DateTime start, [DateTime? d]) {
     final until = daysUntil(start, d);
     return dayOf(start, d) != null || (until > 0 && until <= 30);

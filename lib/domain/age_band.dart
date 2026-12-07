@@ -13,9 +13,9 @@ enum AgeBand {
   final int minAge;
   final int maxAge;
 
-  /// مثال: «٢ إلى ٤ سنوات».
+  /// مثال: «2 إلى 4 سنوات».
   String get rangeLabel =>
-      '${toArabicDigits(minAge)} إلى ${toArabicDigits(maxAge)} سنوات';
+      '${displayDigits(minAge)} إلى ${displayDigits(maxAge)} سنوات';
 
   static AgeBand? byName(String? name) {
     for (final b in AgeBand.values) {

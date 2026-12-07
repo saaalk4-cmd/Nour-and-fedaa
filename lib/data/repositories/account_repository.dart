@@ -165,7 +165,7 @@ class FirebaseAccountRepository implements AccountRepository {
 String authErrorMessage(String code) => switch (code) {
       'invalid-email' => 'البريد الإلكتروني غير صحيح',
       'email-already-in-use' => 'هذا البريد مسجّل بالفعل، اختر «لدي حساب»',
-      'weak-password' => 'كلمة المرور ضعيفة، استخدم ٦ أحرف على الأقل',
+      'weak-password' => 'كلمة المرور ضعيفة، استخدم 6 أحرف على الأقل',
       'invalid-credential' ||
       'wrong-password' ||
       'user-not-found' =>

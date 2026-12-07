@@ -45,8 +45,9 @@ class _GateDialogState extends State<_GateDialog> {
             PinEntry(
               error: _error,
               onCompleted: (pin) async {
-                final ok =
-                    await widget.ref.read(settingsRepositoryProvider).verifyPin(pin);
+                final ok = await widget.ref
+                    .read(settingsRepositoryProvider)
+                    .verifyPin(pin);
                 if (!context.mounted) return;
                 if (ok) {
                   Navigator.pop(context, true);

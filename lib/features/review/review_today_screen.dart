@@ -39,7 +39,7 @@ final reviewTodayProvider =
   return out;
 });
 
-/// بطاقة الرئيسية (٨ سنوات فأكثر): تظهر فقط حين توجد مراجعة مستحقة.
+/// بطاقة الرئيسية (8 سنوات فأكثر): تظهر فقط حين توجد مراجعة مستحقة.
 class ReviewTodayCard extends ConsumerWidget {
   const ReviewTodayCard({super.key});
 
@@ -69,7 +69,7 @@ class ReviewTodayCard extends ConsumerWidget {
                   Text(
                     due.length == 1
                         ? 'درس واحد ينتظرك حتى لا تنساه'
-                        : '${toArabicDigits(due.length)} دروس تنتظرك حتى لا تنساها',
+                        : '${displayDigits(due.length)} دروس تنتظرك حتى لا تنساها',
                     key: const Key('review_today_count'),
                     style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.85),
@@ -110,7 +110,7 @@ class ReviewTodayScreen extends ConsumerWidget {
                 padding: const EdgeInsets.all(18),
                 children: [
                   Text(
-                    'نراجع ما تعلّمناه في أيام متباعدة: بعد يوم، ثم ٣ أيام، ثم أسبوع، ثم أسبوعين، ثم شهر. هكذا يبقى في الذاكرة.',
+                    'نراجع ما تعلّمناه في أيام متباعدة: بعد يوم، ثم 3 أيام، ثم أسبوع، ثم أسبوعين، ثم شهر. هكذا يبقى في الذاكرة.',
                     style: TextStyle(
                         color: AppColors.navy.withValues(alpha: 0.75),
                         fontSize: 16,
@@ -191,7 +191,7 @@ class _AllDone extends StatelessWidget {
 }
 
 /// لعبة «أكمل الآية»: تُعرض آية من السورة، ويختار الطفل الآية التالية.
-/// النجاح بنسبة ٨٠٪ يرفع السورة صندوقًا في جدول المراجعة، وغيره يعيدها للبداية.
+/// النجاح بنسبة 80% يرفع السورة صندوقًا في جدول المراجعة، وغيره يعيدها للبداية.
 class NextAyahQuizScreen extends ConsumerStatefulWidget {
   const NextAyahQuizScreen({super.key, required this.surah, this.lessonId});
 
@@ -284,7 +284,7 @@ class _QuizState extends ConsumerState<NextAyahQuizScreen> {
               padding: const EdgeInsets.fromLTRB(18, 14, 18, 24),
               children: [
                 Text(
-                    'السؤال ${toArabicDigits(_i + 1)} من ${toArabicDigits(total)}',
+                    'السؤال ${displayDigits(_i + 1)} من ${displayDigits(total)}',
                     key: const Key('quiz_counter'),
                     textAlign: TextAlign.center,
                     style: const TextStyle(
@@ -298,7 +298,7 @@ class _QuizState extends ConsumerState<NextAyahQuizScreen> {
                     color: const Color(0xFFE3F2F0),
                     borderRadius: BorderRadius.circular(22),
                   ),
-                  child: Text('${q.prompt} ﴿${toArabicDigits(q.promptNumber)}﴾',
+                  child: Text('${q.prompt} ﴿${displayDigits(q.promptNumber)}﴾',
                       key: const Key('quiz_prompt'),
                       textAlign: TextAlign.center,
                       style: const TextStyle(
@@ -394,7 +394,7 @@ class _QuizState extends ConsumerState<NextAyahQuizScreen> {
             Mascot(
                 size: 140, pose: passed ? MascotPose.cheer : MascotPose.think),
             const SizedBox(height: 14),
-            Text('${toArabicDigits(_correct)} من ${toArabicDigits(total)}',
+            Text('${displayDigits(_correct)} من ${displayDigits(total)}',
                 key: const Key('quiz_score'),
                 style: const TextStyle(
                     color: AppColors.navy,

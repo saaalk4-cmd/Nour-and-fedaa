@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('the week starts on Saturday', () {
-    // الأربعاء ٢ ديسمبر ٢٠٢٦ ← السبت ٢٨ نوفمبر
+    // الأربعاء 2 ديسمبر 2026 ← السبت 28 نوفمبر
     expect(weekStart(DateTime(2026, 12, 2, 15)), DateTime(2026, 11, 28));
     expect(weekStart(DateTime(2026, 11, 28, 9)), DateTime(2026, 11, 28));
     expect(weekStart(DateTime(2026, 11, 27, 23)), DateTime(2026, 11, 21));
@@ -19,7 +19,8 @@ void main() {
     final since = DateTime(2026, 11, 28);
     final at = {
       'a': DateTime(2026, 11, 26), 'b': DateTime(2026, 11, 29), // يُعدّ
-      'c': DateTime(2026, 11, 20), 'd': DateTime(2026, 11, 21), // الأسبوع الماضي
+      'c': DateTime(2026, 11, 20),
+      'd': DateTime(2026, 11, 21), // الأسبوع الماضي
       'e': DateTime(2026, 11, 30), // ناقص درس
     };
     expect(sessionsFinishedSince(course, at, since), 1);

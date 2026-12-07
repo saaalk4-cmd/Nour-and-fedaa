@@ -35,7 +35,8 @@ int sessionsFinishedSince(
 }
 
 class FamilyChallenge {
-  const FamilyChallenge({required this.done, required this.goal, required this.kids});
+  const FamilyChallenge(
+      {required this.done, required this.goal, required this.kids});
 
   final int done;
   final int goal;

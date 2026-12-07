@@ -56,7 +56,8 @@ final nextLessonProvider = FutureProvider.autoDispose<NextLesson>((ref) async {
     done += sDone;
     total += sTotal;
     pendingBy[section] = pending;
-    stats.add(SkillStat(id: section, title: section, done: sDone, total: sTotal));
+    stats.add(
+        SkillStat(id: section, title: section, done: sDone, total: sTotal));
   }
   final weakest = weakestSkill(stats);
   final next = weakest == null

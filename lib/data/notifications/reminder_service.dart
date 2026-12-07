@@ -59,8 +59,8 @@ class ReminderService {
 
   Future<List<PlannedReminder>> refresh({DateTime? now}) async {
     final t = now ?? DateTime.now();
-    final plan =
-        planReminders(await settings.reminderSettings(), await childInfos(t), t);
+    final plan = planReminders(
+        await settings.reminderSettings(), await childInfos(t), t);
     try {
       await scheduler.replaceAll(plan);
     } catch (_) {

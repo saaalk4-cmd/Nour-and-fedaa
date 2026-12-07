@@ -87,10 +87,10 @@ void main() {
                   child: MeaningsPanel(surah: 112, highlight: 2)))),
     ));
     await t.pumpAndSettle();
-    expect(find.text('﴿١﴾ أ'), findsNothing);
+    expect(find.text('﴿1﴾ أ'), findsNothing);
     await t.tap(find.byKey(const Key('meanings_toggle')));
     await t.pumpAndSettle();
-    expect(find.text('﴿١﴾ أ'), findsOneWidget);
-    expect(find.text('﴿٢﴾ ب'), findsOneWidget);
+    expect(find.text('﴿1﴾ أ'), findsOneWidget);
+    expect(find.text('﴿2﴾ ب'), findsOneWidget);
   });
 }

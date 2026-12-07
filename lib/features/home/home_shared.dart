@@ -227,7 +227,7 @@ class TodaySessionCard extends ConsumerWidget {
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Text(
-                      'الحصة ${toArabicDigits(s.n)} من ${toArabicDigits(today.total)}',
+                      'الحصة ${displayDigits(s.n)} من ${displayDigits(today.total)}',
                       style: const TextStyle(
                           color: Colors.white,
                           fontSize: 13,
@@ -297,7 +297,7 @@ class TodaySessionCard extends ConsumerWidget {
                 ),
                 const SizedBox(width: 10),
                 Text(
-                    '${toArabicDigits(doneCount)}/${toArabicDigits(s.lessons.length)} دروس',
+                    '${displayDigits(doneCount)}/${displayDigits(s.lessons.length)} دروس',
                     style: const TextStyle(
                         color: Colors.white, fontWeight: FontWeight.w800)),
               ],
@@ -323,7 +323,7 @@ class FamilyChallengeCard extends ConsumerWidget {
     final title = c.kids > 1 ? 'تحدّي الأسرة هذا الأسبوع' : 'تحدّي الأسبوع';
     final status = c.reached
         ? 'ما شاء الله! حقّقتم هدف الأسبوع'
-        : '${toArabicDigits(c.done)} من ${toArabicDigits(c.goal)} حصص';
+        : '${displayDigits(c.done)} من ${displayDigits(c.goal)} حصص';
     return Container(
       key: const Key('family_challenge'),
       margin: const EdgeInsets.only(bottom: 16),

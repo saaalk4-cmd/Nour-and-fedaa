@@ -14,8 +14,8 @@ class PlacementRepository {
   /// اختبار الفئة، أو null إن لم يوجد (مثل البراعم: يبدؤون من البداية).
   Future<LevelCheck?> checkFor(AgeBand band) async {
     try {
-      final raw =
-          await _bundle.loadString('assets/content/levelcheck/${band.name}.json');
+      final raw = await _bundle
+          .loadString('assets/content/levelcheck/${band.name}.json');
       return LevelCheck.fromJsonString(raw);
     } on FlutterError {
       return null;
@@ -33,7 +33,7 @@ class PlacementRepository {
     await batch.commit(noResult: true);
   }
 
-  /// مستوى البداية لكل مسار؛ المسار غير المحدد يبدأ من ١.
+  /// مستوى البداية لكل مسار؛ المسار غير المحدد يبدأ من 1.
   Future<Map<String, int>> levels(int childId) async {
     final db = await AppDatabase.instance.database;
     final rows = await db

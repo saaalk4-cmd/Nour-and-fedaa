@@ -56,11 +56,11 @@ class GardenScreen extends ConsumerWidget {
   }
 }
 
-/// «باقي نجمة واحدة / نجمتان / ٣ نجوم».
+/// «باقي نجمة واحدة / نجمتان / 3 نجوم».
 String _left(int n) => switch (n) {
       1 => 'باقي نجمة واحدة',
       2 => 'باقي نجمتان',
-      _ => 'باقي ${toArabicDigits(n)} نجوم',
+      _ => 'باقي ${displayDigits(n)} نجوم',
     };
 
 class _Header extends StatelessWidget {
@@ -84,14 +84,14 @@ class _Header extends StatelessWidget {
               Row(children: [
                 const Icon3D('star', size: 34),
                 const SizedBox(width: 6),
-                Text(toArabicDigits(stars),
+                Text(displayDigits(stars),
                     key: const Key('garden_stars'),
                     style: const TextStyle(
                         color: AppColors.navy,
                         fontSize: 30,
                         fontWeight: FontWeight.w800)),
                 const SizedBox(width: 14),
-                Text('${toArabicDigits(g.bloomed)} ',
+                Text('${displayDigits(g.bloomed)} ',
                     style: const TextStyle(
                         color: AppColors.navy,
                         fontSize: 22,

@@ -38,7 +38,7 @@ void main() {
     for (final l in list) {
       expect(l.sourceType, 'sahih_sunnah');
       expect(l.sourceNote, contains('صحيح البخاري'));
-      expect(l.contentVerified, isTrue); // روجعت شرعيًا ٢٨ نوفمبر ٢٠٢٦
+      expect(l.contentVerified, isTrue); // روجعت شرعيًا 28 نوفمبر 2026
     }
     expect(await repo.bySection('t_adab', AgeBand.atfal), isEmpty);
     expect((await repo.bySection('t_listen', AgeBand.buraem)).length, 4);
@@ -56,7 +56,7 @@ void main() {
     for (final l in list) {
       expect(l.sourceType, 'educational');
       expect(l.icon, isNotNull);
-      expect(l.contentVerified, isTrue); // روجعت شرعيًا ٢٨ نوفمبر ٢٠٢٦
+      expect(l.contentVerified, isTrue); // روجعت شرعيًا 28 نوفمبر 2026
     }
   });
 
@@ -75,7 +75,7 @@ void main() {
       await ProgressRepository().complete(childId: id, lessonId: l, stars: 3);
     }
     await ProgressRepository().complete(childId: id, lessonId: 'd', stars: 3);
-    // ١٢ نجمة الآن
+    // 12 نجمة الآن
     expect((await badges.evaluate(id)).map((b) => b.id), ['ten_stars']);
     expect(await badges.earned(id), ['first_lesson', 'ten_stars']);
   });

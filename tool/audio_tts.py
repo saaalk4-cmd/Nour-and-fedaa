@@ -20,6 +20,8 @@ READING = ('ay_ar_', 'ny_ar_', 'mr_ar_', 'm_arabic_')
 NO_AUDIO = {'ay_ar_24', 'ay_ar_25'}  # «اقرأ: …» — النطق يكشف الإجابة
 EMOJI_FREE = lambda s: all(ord(c) < 0x2190 or 0x0600 <= ord(c) <= 0x06FF or c in '«»…—،؟' for c in s)
 
+_TO_INDIC = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
+
 def spoken(lesson_id, step):
     # دروس المراجعة تنسخ خطوات دروس أخرى بصوتها، فلا تُنطق من جديد.
     if step.get('type') != 'choose' or lesson_id in NO_AUDIO or re.match(r'^(ay|ny|mr)_s\d+_t$', lesson_id):
@@ -33,7 +35,10 @@ def spoken(lesson_id, step):
     return q + ' ' + '، أو '.join(o.strip() for o in opts) + '.'
 
 def rel(band, text):
-    return f'assets/audio/{band}/t_{hashlib.sha1(text.encode()).hexdigest()[:12]}.mp3'
+    # أسماء الملفات اتعملت والأرقام هندية (١٢٣)؛ الأرقام دلوقتي إنجليزي فنرجّعها
+    # للهندية قبل الحساب عشان نفس الجملة تفضل بنفس الملف.
+    key = text.translate(_TO_INDIC)
+    return f'assets/audio/{band}/t_{hashlib.sha1(key.encode()).hexdigest()[:12]}.mp3'
 
 def attach(d, band):
     n = 0

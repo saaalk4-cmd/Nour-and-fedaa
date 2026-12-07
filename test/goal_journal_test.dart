@@ -40,7 +40,7 @@ void main() {
             null,
           ], activeDays: const []),
           2);
-      expect(g.title, 'أكمل ٨ درسًا هذا الشهر');
+      expect(g.title, 'أكمل 8 درسًا هذا الشهر');
     });
 
     test('days goal counts distinct active days in the month', () {
@@ -131,11 +131,11 @@ void main() {
     await t.tap(find.byKey(const Key('goal_save')));
     await settle(t);
     expect(find.text('أقرأ وردي'), findsOneWidget);
-    expect(find.text('٠ من ١٥'), findsOneWidget);
+    expect(find.text('0 من 15'), findsOneWidget);
 
     await t.tap(find.byKey(const Key('goal_check_in')));
     await settle(t);
-    expect(find.text('١ من ١٥'), findsOneWidget);
+    expect(find.text('1 من 15'), findsOneWidget);
     expect(find.text('سجّلت إنجاز اليوم'), findsOneWidget);
     expect(MonthlyGoal.decode(s.data['goal_5'])!.checks, {'2026-12-06'});
   });
@@ -201,8 +201,8 @@ void main() {
           .encode();
     await t.pumpWidget(app(const Material(child: TeenGrowthCards()), s));
     await settle(t);
-    expect(find.text('٢ من ١٠'), findsOneWidget);
-    expect(find.text('١ خاطرة'), findsOneWidget);
+    expect(find.text('2 من 10'), findsOneWidget);
+    expect(find.text('1 خاطرة'), findsOneWidget);
     expect(AgeBand.murahiqun.minAge, 12);
   });
 }

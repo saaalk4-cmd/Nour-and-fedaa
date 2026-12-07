@@ -20,9 +20,9 @@
    "level": 2,
    "text": "كم مجموع ركعات الصلوات الخمس المفروضة في اليوم والليلة؟",
    "options": [
-    "١٥",
-    "١٧",
-    "١٩"
+    "15",
+    "17",
+    "19"
    ],
    "answer": 1,
    "source_type": "scholars",
@@ -52,7 +52,7 @@
    ],
    "answer": 1,
    "source_type": "sahih_sunnah",
-   "source": "صحيح البخاري ٨"
+   "source": "صحيح البخاري 8"
   },
   {
    "track": "maa_la_yasa",
@@ -65,7 +65,7 @@
    ],
    "answer": 1,
    "source_type": "sahih_sunnah",
-   "source": "صحيح البخاري ٨"
+   "source": "صحيح البخاري 8"
   },
   {
    "track": "maa_la_yasa",
@@ -78,7 +78,7 @@
    ],
    "answer": 0,
    "source_type": "sahih_sunnah",
-   "source": "صحيح مسلم ٨ (حديث جبريل)"
+   "source": "صحيح مسلم 8 (حديث جبريل)"
   },
   {
    "track": "arabic",
@@ -124,9 +124,9 @@
    "level": 1,
    "text": "كم جزءًا في المصحف؟",
    "options": [
-    "٢٠",
-    "٣٠",
-    "٤٠"
+    "20",
+    "30",
+    "40"
    ],
    "answer": 1,
    "source_type": "quran",

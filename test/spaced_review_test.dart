@@ -36,7 +36,8 @@ void main() {
       await AppDatabase.instance.close();
     });
 
-    test('completing a lesson schedules review for tomorrow, not today', () async {
+    test('completing a lesson schedules review for tomorrow, not today',
+        () async {
       final day = DateTime(2026, 5, 10, 9);
       await ProgressRepository()
           .complete(childId: 1, lessonId: 'a', stars: 2, now: day);
@@ -54,7 +55,8 @@ void main() {
       await r.recordReview(1, 'a', remembered: true, now: d1); // box 1 -> +3
       expect(await r.due(1, now: DateTime(2026, 5, 13)), isEmpty);
       expect(await r.due(1, now: DateTime(2026, 5, 14)), ['a']);
-      await r.recordReview(1, 'a', remembered: false, now: DateTime(2026, 5, 14));
+      await r.recordReview(1, 'a',
+          remembered: false, now: DateTime(2026, 5, 14));
       expect(await r.due(1, now: DateTime(2026, 5, 15)), ['a']); // box 0 -> +1
     });
 
@@ -63,7 +65,8 @@ void main() {
       final d0 = DateTime(2026, 5, 10);
       await ProgressRepository()
           .complete(childId: 1, lessonId: 'a', stars: 2, now: d0);
-      await r.recordReview(1, 'a', remembered: true, now: DateTime(2026, 5, 11));
+      await r.recordReview(1, 'a',
+          remembered: true, now: DateTime(2026, 5, 11));
       await ProgressRepository().complete(
           childId: 1, lessonId: 'a', stars: 2, now: DateTime(2026, 5, 12));
       expect(await r.due(1, now: DateTime(2026, 5, 13)), isEmpty);
@@ -72,9 +75,12 @@ void main() {
     test('due lists are per child and oldest first', () async {
       final r = ReviewRepository();
       final p = ProgressRepository();
-      await p.complete(childId: 1, lessonId: 'b', stars: 1, now: DateTime(2026, 5, 2));
-      await p.complete(childId: 1, lessonId: 'a', stars: 1, now: DateTime(2026, 5, 1));
-      await p.complete(childId: 2, lessonId: 'c', stars: 1, now: DateTime(2026, 5, 1));
+      await p.complete(
+          childId: 1, lessonId: 'b', stars: 1, now: DateTime(2026, 5, 2));
+      await p.complete(
+          childId: 1, lessonId: 'a', stars: 1, now: DateTime(2026, 5, 1));
+      await p.complete(
+          childId: 2, lessonId: 'c', stars: 1, now: DateTime(2026, 5, 1));
       final now = DateTime(2026, 5, 20);
       expect(await r.due(1, now: now), ['a', 'b']);
       expect(await r.due(2, now: now), ['c']);

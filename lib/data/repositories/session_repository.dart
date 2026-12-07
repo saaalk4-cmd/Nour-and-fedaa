@@ -39,6 +39,5 @@ String courseKeyFor(AgeBand band, int ageYears) =>
 String? courseLevelLabel(AgeBand band, int ageYears) => band != AgeBand.buraem
     ? null
     : ageYears < 3
-        ? 'براعم صغار (٢–٣)'
-        : 'براعم (٣–٤)';
-
+        ? 'براعم صغار (2–3)'
+        : 'براعم (3–4)';

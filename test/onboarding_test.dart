@@ -33,7 +33,7 @@ void main() {
   testWidgets('welcome screen greets and offers to start', (t) async {
     await _pump(t, const WelcomeScreen());
     expect(find.text('أهلًا بك في براق'), findsOneWidget);
-    expect(find.text('رحلة تعلّم من سنتين إلى ١٤ سنة'), findsOneWidget);
+    expect(find.text('رحلة تعلّم من سنتين إلى 14 سنة'), findsOneWidget);
     expect(find.text('ابدأ'), findsOneWidget);
   });
 
@@ -74,7 +74,7 @@ void main() {
         draft: ChildDraft(nickname: 'س', birthYear: y, birthMonth: 1),
       );
       expect(_next(t).onPressed, isNull);
-      expect(find.textContaining('حتى ١٤'), findsOneWidget);
+      expect(find.textContaining('حتى 14'), findsOneWidget);
     });
   });
 
@@ -87,8 +87,8 @@ void main() {
         draft: ChildDraft(nickname: 'ن', birthYear: y, birthMonth: 1),
       );
       expect(find.text('نقترح لطفلك مسار الناشئة'), findsOneWidget);
-      expect(find.text('٢ إلى ٤ سنوات — البراعم'), findsOneWidget);
-      expect(find.text('١٢ إلى ١٤ سنوات — المراهقون'), findsOneWidget);
+      expect(find.text('2 إلى 4 سنوات — البراعم'), findsOneWidget);
+      expect(find.text('12 إلى 14 سنوات — المراهقون'), findsOneWidget);
     });
   });
 }

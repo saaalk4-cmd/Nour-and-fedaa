@@ -11,7 +11,7 @@ class Ayah {
     required this.audioUrl,
   });
 
-  /// رقم الآية في المصحف كله (١–٦٢٣٦).
+  /// رقم الآية في المصحف كله (1–6236).
   final int number;
   final int numberInSurah;
   final String text;
@@ -89,7 +89,8 @@ const kKnownAyahCounts = {
   114: 6,
 };
 
-const kQuranTextAttribution = 'نص المصحف: مشروع تنزيل (Tanzil) عبر AlQuran Cloud';
+const kQuranTextAttribution =
+    'نص المصحف: مشروع تنزيل (Tanzil) عبر AlQuran Cloud';
 const kQuranAudioAttribution =
     'التلاوة: الشيخ محمد أيوب (تسجيل مجمع الملك فهد لطباعة المصحف الشريف)';
 
@@ -225,8 +226,8 @@ class CachingQuranSource implements QuranSource {
       try {
         final eds = (jsonDecode(hit) as List).cast<Map<String, dynamic>>();
         // المحفوظ بتلاوة قارئ آخر (قبل تبديل القارئ) يُعاد تحميله.
-        final sameReciter = eds.any(
-            (e) => (e['edition'] as Map)['identifier'] == remote.reciter);
+        final sameReciter = eds
+            .any((e) => (e['edition'] as Map)['identifier'] == remote.reciter);
         if (sameReciter) return eds;
       } catch (_) {/* تالف: نعيد التحميل */}
     }

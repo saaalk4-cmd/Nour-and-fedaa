@@ -286,7 +286,7 @@ class OrderStepView extends ConsumerWidget {
       data: (surah) => _OrderGame(
         items: [
           for (final a in surah.ayahs.take(step.count))
-            '${a.text} ﴿${toArabicDigits(a.numberInSurah)}﴾',
+            '${a.text} ﴿${displayDigits(a.numberInSurah)}﴾',
         ],
         title: step.question ?? 'رتّب آيات ${surah.name}',
         textFree: textFree,
@@ -375,7 +375,7 @@ class _OrderGameState extends State<_OrderGame> {
                 IconBubble(
                   color: i < _placed ? AppColors.leaf : AppColors.navy,
                   size: 34,
-                  child: Text(toArabicDigits(i + 1),
+                  child: Text(displayDigits(i + 1),
                       style: const TextStyle(
                           color: Colors.white, fontWeight: FontWeight.w800)),
                 ),

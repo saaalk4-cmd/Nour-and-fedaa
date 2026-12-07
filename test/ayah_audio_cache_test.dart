@@ -36,7 +36,8 @@ void main() {
     final dir = Directory.systemTemp.createTempSync('buraq_audio2');
     final cache = AyahAudioCache(
         baseDir: () async => dir,
-        client: MockClient((_) async => throw const SocketException('offline')));
+        client:
+            MockClient((_) async => throw const SocketException('offline')));
     expect(await cache.prefetch(['https://cdn.example/x.mp3']), 0);
     expect(dir.listSync(recursive: true).whereType<File>(), isEmpty);
   });

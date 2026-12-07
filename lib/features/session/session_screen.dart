@@ -33,7 +33,7 @@ class SessionScreen extends ConsumerWidget {
               padding: const EdgeInsets.all(24),
               children: [
                 Text(
-                  'الحصة ${toArabicDigits(s.n)}',
+                  'الحصة ${displayDigits(s.n)}',
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                       color: AppColors.navy,
@@ -198,7 +198,7 @@ class _SessionDone extends StatelessWidget {
           if (!textFree) ...[
             const SizedBox(height: 8),
             Text(
-              '${praiseFor('session_$number')} أتممت الحصة ${toArabicDigits(number)}',
+              '${praiseFor('session_$number')} أتممت الحصة ${displayDigits(number)}',
               textAlign: TextAlign.center,
               style: const TextStyle(
                   color: AppColors.cream,

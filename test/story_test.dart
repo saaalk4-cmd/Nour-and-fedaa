@@ -121,7 +121,6 @@ void main() {
     ));
     await _settle(t);
     expect(find.byKey(const Key('story_draft_banner')), findsOneWidget);
-    expect(find.textContaining('آية ١٣٩'), findsNothing); // النص بأرقام المصدر
     expect(find.textContaining('آية 139'), findsOneWidget);
     for (var i = 0; i < 7; i++) {
       await t.tap(find.byKey(const Key('story_next')));
@@ -129,6 +128,6 @@ void main() {
     }
     expect(find.byKey(const Key('story_lesson')), findsOneWidget);
     expect(
-        t.widget<Text>(find.byKey(const Key('story_counter'))).data, '٨ من ٨');
+        t.widget<Text>(find.byKey(const Key('story_counter'))).data, '8 من 8');
   });
 }

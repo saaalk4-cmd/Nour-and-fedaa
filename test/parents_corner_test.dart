@@ -14,14 +14,12 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 Future<void> _type(WidgetTester t, String pin) async {
   for (final d in pin.split('')) {
-    await t.tap(find.descendant(
-        of: find.byType(PinEntry), matching: find.text(_ar(d))));
+    await t.tap(
+        find.descendant(of: find.byType(PinEntry), matching: find.text(d)));
     await t.pump();
   }
   await t.pump();
 }
-
-String _ar(String d) => String.fromCharCode(0x0660 + int.parse(d));
 
 class _MemSettings extends SettingsRepository {
   _MemSettings(this.pin);
@@ -39,8 +37,8 @@ void main() {
     databaseFactory = databaseFactoryFfi;
   });
   setUp(() async {
-    await databaseFactory
-        .setDatabasesPath(Directory.systemTemp.createTempSync('buraq_test').path);
+    await databaseFactory.setDatabasesPath(
+        Directory.systemTemp.createTempSync('buraq_test').path);
     await AppDatabase.instance.close();
   });
 
@@ -60,9 +58,10 @@ void main() {
             e.audioStatus!.startsWith('موجود • الترخيص:')),
         isTrue);
     // ترخيص الصوت يظهر لولي الأمر: مجاني غير تجاري مع نسبته لـElevenLabs.
+    expect(lessons.any((e) => e.audioStatus!.contains('استخدام غير تجاري')),
+        isTrue);
     expect(
-        lessons.any((e) => e.audioStatus!.contains('استخدام غير تجاري')), isTrue);
-    expect(lessons.any((e) => e.audioStatus!.startsWith('تلاوة أونلاين')), isTrue);
+        lessons.any((e) => e.audioStatus!.startsWith('تلاوة أونلاين')), isTrue);
   });
 
   testWidgets('parents corner shows sources with review status', (t) async {
@@ -76,7 +75,8 @@ void main() {
     ));
     await t.pumpAndSettle();
     expect(find.text('قسم الوالدين'), findsOneWidget);
-    await t.scrollUntilVisible(find.textContaining('اختبار المستوى – الأطفال'), 300,
+    await t.scrollUntilVisible(
+        find.textContaining('اختبار المستوى – الأطفال'), 300,
         scrollable: find.byType(Scrollable).first);
     expect(find.text('قيد المراجعة'), findsWidgets);
   });

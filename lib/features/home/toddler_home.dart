@@ -124,7 +124,7 @@ class _Garden extends StatelessWidget {
                           style: const TextStyle(fontSize: 26)),
                     ),
                   const SizedBox(width: 8),
-                  Text(toArabicDigits(stars),
+                  Text(displayDigits(stars),
                       style: const TextStyle(
                           color: AppColors.navy,
                           fontSize: 20,

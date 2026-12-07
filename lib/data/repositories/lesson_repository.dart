@@ -23,7 +23,8 @@ class LessonRepository {
     final manifest = await AssetManifest.loadFromAssetBundle(_bundle);
     final paths = manifest
         .listAssets()
-        .where((a) => a.startsWith('assets/content/lessons/') && a.endsWith('.json'))
+        .where((a) =>
+            a.startsWith('assets/content/lessons/') && a.endsWith('.json'))
         .toList()
       ..sort();
     final out = <Lesson>[];

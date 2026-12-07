@@ -70,7 +70,7 @@ class QaidaScreen extends ConsumerWidget {
         padding: const EdgeInsets.all(20),
         children: [
           Text(
-            'نتعلّم القراءة خطوة بخطوة. أتقن المرحلة (٨٠٪ أو أكثر) لتفتح التي بعدها.',
+            'نتعلّم القراءة خطوة بخطوة. أتقن المرحلة (80% أو أكثر) لتفتح التي بعدها.',
             style: TextStyle(
                 color: AppColors.navy.withValues(alpha: 0.75),
                 fontSize: 16,
@@ -126,7 +126,7 @@ class _StageTile extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                        'المرحلة ${toArabicDigits(stage.index + 1)}: ${stage.title}',
+                        'المرحلة ${displayDigits(stage.index + 1)}: ${stage.title}',
                         style: const TextStyle(
                             color: AppColors.navy,
                             fontSize: 19,
@@ -137,7 +137,7 @@ class _StageTile extends StatelessWidget {
                           ? 'أتقن المرحلة السابقة أولًا'
                           : best == 0
                               ? 'ابدأ الآن'
-                              : 'أفضل نتيجة: ${toArabicDigits(best)}٪',
+                              : 'أفضل نتيجة: ${displayDigits(best)}%',
                       key: Key('qaida_status_${stage.name}'),
                       style: TextStyle(
                           color: AppColors.navy.withValues(alpha: 0.65),
@@ -341,7 +341,7 @@ class _RoundState extends ConsumerState<QaidaRoundScreen> {
           children: [
             Mascot(size: 140, pose: ok ? MascotPose.cheer : MascotPose.think),
             const SizedBox(height: 12),
-            Text('${toArabicDigits(_correct)} من ${toArabicDigits(_qs.length)}',
+            Text('${displayDigits(_correct)} من ${displayDigits(_qs.length)}',
                 key: const Key('qaida_score'),
                 style: const TextStyle(
                     color: AppColors.navy,
@@ -353,7 +353,7 @@ class _RoundState extends ConsumerState<QaidaRoundScreen> {
                   ? last
                       ? 'رائع! أتقنت القاعدة كلها، أصبحت تقرأ الكلمات بنفسك'
                       : 'أتقنت هذه المرحلة! فُتحت المرحلة التالية'
-                  : 'قربت! حاول مرة أخرى لتصل إلى ٨٠٪',
+                  : 'قربت! حاول مرة أخرى لتصل إلى 80%',
               key: const Key('qaida_verdict'),
               textAlign: TextAlign.center,
               style: const TextStyle(

@@ -66,7 +66,7 @@ class PlannedReminder {
   final String body;
 }
 
-/// معرّفات الإشعارات: ١٠٠–١٠٦ التذكير اليومي لسبعة أيام، ٢٠٠ ملخص الجمعة.
+/// معرّفات الإشعارات: 100–106 التذكير اليومي لسبعة أيام، 200 ملخص الجمعة.
 const dailyReminderIds = [100, 101, 102, 103, 104, 105, 106];
 const weeklyReminderId = 200;
 const allReminderIds = [...dailyReminderIds, weeklyReminderId];
@@ -77,7 +77,7 @@ const allReminderIds = [...dailyReminderIds, weeklyReminderId];
 ///   التطبيق أو اكتمل درس. فإن لم يُفتح التطبيق أسبوعًا تتوقف التذكيرات
 ///   وحدها، ولا نلاحق أسرة توقفت.
 /// - لا تذكير اليوم إن أتمّ كل الأطفال درسًا اليوم.
-/// - الملخص الأسبوعي يوم الجمعة الساعة ١٠ صباحًا.
+/// - الملخص الأسبوعي يوم الجمعة الساعة 10 صباحًا.
 List<PlannedReminder> planReminders(
   ReminderSettings s,
   List<ChildReminderInfo> kids,
@@ -119,7 +119,7 @@ String dailyBody(List<ChildReminderInfo> kids) {
     for (final k in kids)
       k.sessionNumber == null
           ? '${k.nickname}: درس قصير ينتظره'
-          : '${k.nickname}: الحصة ${toArabicDigits(k.sessionNumber!)}'
+          : '${k.nickname}: الحصة ${displayDigits(k.sessionNumber!)}'
               '${k.unitTitle == null ? '' : ' • ${k.unitTitle}'}',
   ];
   return '${parts.join('، ')}. حصة اليوم دقائق قليلة.';
@@ -141,6 +141,6 @@ String weeklyBody(List<ChildReminderInfo> kids) {
 String _sessions(int n) => switch (n) {
       1 => 'حصة',
       2 => 'حصتين',
-      _ when n <= 10 => '${toArabicDigits(n)} حصص',
-      _ => '${toArabicDigits(n)} حصة',
+      _ when n <= 10 => '${displayDigits(n)} حصص',
+      _ => '${displayDigits(n)} حصة',
     };

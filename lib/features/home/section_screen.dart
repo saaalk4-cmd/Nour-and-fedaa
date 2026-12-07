@@ -156,7 +156,7 @@ class _LessonList extends ConsumerWidget {
   /// قسم القرآن: مدخل «سمّعني» أعلى القائمة.
   final bool recite;
 
-  /// قسم العربية (٥–١١): مدخل مسار «القاعدة».
+  /// قسم العربية (5–11): مدخل مسار «القاعدة».
   final bool qaida;
 
   bool _isDone(WidgetRef ref, Lesson l) =>
@@ -280,7 +280,7 @@ class _TitleTile extends StatelessWidget {
             IconBubble(
               color: color,
               size: 48,
-              child: Text(toArabicDigits(number),
+              child: Text(displayDigits(number),
                   style: const TextStyle(
                       color: Colors.white, fontWeight: FontWeight.w800)),
             ),

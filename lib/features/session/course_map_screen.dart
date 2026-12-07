@@ -56,7 +56,7 @@ class _MapBody extends ConsumerWidget {
         padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
         children: [
           Text(
-            'أنهيت ${toArabicDigits(p.completed)} من ${toArabicDigits(p.total)} حصة',
+            'أنهيت ${displayDigits(p.completed)} من ${displayDigits(p.total)} حصة',
             key: const Key('course_map_summary'),
             style: const TextStyle(
                 color: AppColors.navy,
@@ -125,7 +125,7 @@ class _UnitBlock extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('الوحدة ${toArabicDigits(unit)}',
+                    Text('الوحدة ${displayDigits(unit)}',
                         style: TextStyle(
                             color: Colors.white.withValues(alpha: 0.8),
                             fontSize: 14,
@@ -141,7 +141,7 @@ class _UnitBlock extends ConsumerWidget {
               Text(
                 all
                     ? '🏅'
-                    : '${toArabicDigits(finished)}/${toArabicDigits(sessions.length)}',
+                    : '${displayDigits(finished)}/${displayDigits(sessions.length)}',
                 style: const TextStyle(
                     color: Colors.white,
                     fontSize: 20,
@@ -325,7 +325,7 @@ class _SessionDot extends ConsumerWidget {
                       ? Icon(Icons.lock_rounded, size: 24, color: fg)
                       : state == SessionState.done
                           ? Icon(Icons.check_rounded, size: 34, color: fg)
-                          : Text(toArabicDigits(session.n),
+                          : Text(displayDigits(session.n),
                               style: TextStyle(
                                   color: fg,
                                   fontSize: 26,

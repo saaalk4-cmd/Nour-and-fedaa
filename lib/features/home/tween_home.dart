@@ -113,7 +113,7 @@ class TweenHome extends StatelessWidget {
                       child: _StatCard(
                         title: 'هدف اليوم',
                         value:
-                            '${toArabicDigits(done)} من ${toArabicDigits(_dailyGoal)}',
+                            '${displayDigits(done)} من ${displayDigits(_dailyGoal)}',
                         leading: SizedBox(
                           width: 56,
                           height: 56,
@@ -130,7 +130,7 @@ class TweenHome extends StatelessWidget {
                     Expanded(
                       child: _StatCard(
                         title: 'أيام متتالية',
-                        value: toArabicDigits(a.streak),
+                        value: displayDigits(a.streak),
                         leading: const Icon3D('flame', size: 48),
                       ),
                     ),
@@ -295,7 +295,7 @@ class FridayChallengeCard extends ConsumerWidget {
                   Text(
                       won
                           ? 'أحسنت! نلت شارة نجم الجمعة 🕌'
-                          : 'أكمل ${toArabicDigits(FridayChallenge.goal)} دروس اليوم واربح شارة «نجم الجمعة»',
+                          : 'أكمل ${displayDigits(FridayChallenge.goal)} دروس اليوم واربح شارة «نجم الجمعة»',
                       style: const TextStyle(
                           color: AppColors.cream, fontSize: 15)),
                   const SizedBox(height: 8),
@@ -308,7 +308,7 @@ class FridayChallengeCard extends ConsumerWidget {
                     ),
                     const SizedBox(width: 8),
                     Text(
-                        '${toArabicDigits(done)}/${toArabicDigits(FridayChallenge.goal)}',
+                        '${displayDigits(done)}/${displayDigits(FridayChallenge.goal)}',
                         style: const TextStyle(
                             color: AppColors.gold,
                             fontWeight: FontWeight.w800)),

@@ -33,7 +33,7 @@ class StoriesShelf extends ConsumerWidget {
             const Text('📚', style: TextStyle(fontSize: 40)),
             const SizedBox(width: 12),
             Expanded(
-              child: Text('قصص الأنبياء (${toArabicDigits(list.length)})',
+              child: Text('قصص الأنبياء (${displayDigits(list.length)})',
                   style: const TextStyle(
                       color: Colors.white,
                       fontSize: 22,
@@ -101,7 +101,7 @@ class StoriesScreen extends ConsumerWidget {
                                     color: AppColors.navy,
                                     fontSize: 20,
                                     fontWeight: FontWeight.w800)),
-                            Text('${toArabicDigits(s.scenes.length)} مشاهد',
+                            Text('${displayDigits(s.scenes.length)} مشاهد',
                                 style: TextStyle(
                                     color:
                                         AppColors.navy.withValues(alpha: 0.6),
@@ -213,7 +213,7 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
                     ),
                     Expanded(
                       child: Text(
-                        '${toArabicDigits(_page + 1)} من ${toArabicDigits(total)}',
+                        '${displayDigits(_page + 1)} من ${displayDigits(total)}',
                         key: const Key('story_counter'),
                         textAlign: TextAlign.center,
                         style: const TextStyle(
@@ -342,8 +342,7 @@ class _AyahBox extends ConsumerWidget {
             children: [
               Text(
                 ayahs
-                    .map(
-                        (a) => '${a.text} ﴿${toArabicDigits(a.numberInSurah)}﴾')
+                    .map((a) => '${a.text} ﴿${displayDigits(a.numberInSurah)}﴾')
                     .join(' '),
                 textAlign: TextAlign.center,
                 textDirection: TextDirection.rtl,
@@ -356,7 +355,7 @@ class _AyahBox extends ConsumerWidget {
               const SizedBox(height: 6),
               Text(
                 '${s.name} '
-                '${toArabicDigits(ref.from)}${ref.to > ref.from ? '–${toArabicDigits(ref.to)}' : ''}',
+                '${displayDigits(ref.from)}${ref.to > ref.from ? '–${displayDigits(ref.to)}' : ''}',
                 style: TextStyle(
                     color: _ink.withValues(alpha: 0.6),
                     fontSize: 14,

@@ -38,7 +38,8 @@ void main() {
     await t.pumpAndSettle();
     expect(find.text('home'), findsOneWidget);
   });
-  test('course progress counts finished sessions and finds the current one', () {
+  test('course progress counts finished sessions and finds the current one',
+      () {
     final all = _course();
     final done = {'l1a', 'l1b', 'l2a', 'l2b', 'l3a'};
     final p = courseProgress(all, done);
@@ -76,7 +77,7 @@ void main() {
       ),
     ));
     await t.pumpAndSettle();
-    expect(find.text('أنهيت ٢ من ٢٠ حصة'), findsOneWidget);
+    expect(find.text('أنهيت 2 من 20 حصة'), findsOneWidget);
     expect(find.byKey(const Key('course_unit_1')), findsOneWidget);
     expect(find.byKey(const Key('course_unit_2'), skipOffstage: false),
         findsOneWidget);
@@ -100,13 +101,13 @@ Future<void> _showSession(WidgetTester t,
   const s = CourseSession(n: 5, unit: 1, unitTitle: 'u', lessons: ['a', 'b']);
   await t.pumpWidget(ProviderScope(
     overrides: [
-      sessionByNumberProvider(5).overrideWith((_) async =>
-          (
-          session: s,
-          done: done,
-          total: total,
-          textFree: textFree,
-          unitDone: unitDone)),
+      sessionByNumberProvider(5).overrideWith((_) async => (
+            session: s,
+            done: done,
+            total: total,
+            textFree: textFree,
+            unitDone: unitDone
+          )),
     ],
     child: MaterialApp(
       theme: AppTheme.light(),
@@ -126,7 +127,7 @@ void sessionDoneTests() {
   testWidgets('finished session celebrates and offers the next one', (t) async {
     await _showSession(t, done: {'a', 'b'}, total: 70);
     expect(find.byKey(const Key('session_done')), findsOneWidget);
-    expect(find.textContaining('أتممت الحصة ٥'), findsOneWidget);
+    expect(find.textContaining('أتممت الحصة 5'), findsOneWidget);
     expect(find.byKey(const Key('unit_done')), findsNothing);
     expect(find.byKey(const Key('next_session_button')), findsOneWidget);
   });

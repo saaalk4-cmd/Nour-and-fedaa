@@ -62,7 +62,13 @@ class ChildRepository {
   Future<void> delete(int id) async {
     final db = await AppDatabase.instance.database;
     await db.transaction((txn) async {
-      for (final t in ['progress', 'badges', 'usage_log', 'placement', 'review']) {
+      for (final t in [
+        'progress',
+        'badges',
+        'usage_log',
+        'placement',
+        'review'
+      ]) {
         await txn.delete(t, where: 'child_id = ?', whereArgs: [id]);
       }
       // بيانات الطفل في الإعدادات: هدفه، دفتر تدبّره، سجل رمضان.

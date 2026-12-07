@@ -28,7 +28,7 @@ class MeaningsPanel extends ConsumerWidget {
 
   final int surah;
 
-  /// الآية الجارية تلاوتها (١…) لتمييز معناها.
+  /// الآية الجارية تلاوتها (1…) لتمييز معناها.
   final int? highlight;
 
   @override
@@ -62,7 +62,7 @@ class MeaningsPanel extends ConsumerWidget {
                     : Colors.white,
                 borderRadius: BorderRadius.circular(14),
               ),
-              child: Text('﴿${toArabicDigits(i + 1)}﴾ ${m.meanings[i]}',
+              child: Text('﴿${displayDigits(i + 1)}﴾ ${m.meanings[i]}',
                   style: const TextStyle(
                       color: AppColors.navy, fontSize: 17, height: 1.8)),
             ),

@@ -25,7 +25,7 @@ class ReadyScreen extends StatelessWidget {
             child: GoldButton(
               key: const Key('start_first_session'),
               label: 'ابدأ الحصة الأولى',
-              // أول نجاح في أول دقيقتين: الحصة ١ مباشرة، والرئيسية خلفها.
+              // أول نجاح في أول دقيقتين: الحصة 1 مباشرة، والرئيسية خلفها.
               onPressed: () {
                 context.go('/home');
                 context.push('/session/1');

@@ -81,7 +81,7 @@ class TeenGrowthCards extends ConsumerWidget {
               title: 'هدفي',
               line: goal == null
                   ? 'اختر هدف الشهر'
-                  : '${toArabicDigits(progress.clamp(0, goal.target))} من ${toArabicDigits(goal.target)}',
+                  : '${displayDigits(progress.clamp(0, goal.target))} من ${displayDigits(goal.target)}',
               progress: goal == null ? null : progress / goal.target,
               onTap: () => context.push('/goal'),
             ),
@@ -94,7 +94,7 @@ class TeenGrowthCards extends ConsumerWidget {
               title: 'دفتر تدبّر',
               line: notes == 0
                   ? 'اكتب أول خاطرة'
-                  : '${toArabicDigits(notes)} خاطرة',
+                  : '${displayDigits(notes)} خاطرة',
               onTap: () => context.push('/tadabbur'),
             ),
           ),
@@ -250,7 +250,7 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
         ),
         const SizedBox(height: 10),
         Text(
-          '${toArabicDigits(progress.clamp(0, g.target))} من ${toArabicDigits(g.target)}',
+          '${displayDigits(progress.clamp(0, g.target))} من ${displayDigits(g.target)}',
           key: const Key('goal_progress'),
           style: const TextStyle(
               color: AppColors.cream,
@@ -392,7 +392,7 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
             for (final t in targets)
               ChoiceChip(
                 key: Key('goal_target_$t'),
-                label: Text(toArabicDigits(t),
+                label: Text(displayDigits(t),
                     style: const TextStyle(
                         fontSize: 18, fontWeight: FontWeight.w800)),
                 selected: _target == t,
@@ -508,7 +508,7 @@ class TadabburScreen extends ConsumerWidget {
                       Row(children: [
                         Expanded(
                           child: Text(
-                              '${e.surahTitle} • ${toArabicDigits(e.date.day)}/${toArabicDigits(e.date.month)}',
+                              '${e.surahTitle} • ${displayDigits(e.date.day)}/${displayDigits(e.date.month)}',
                               style: const TextStyle(
                                   color: _ink,
                                   fontSize: 17,

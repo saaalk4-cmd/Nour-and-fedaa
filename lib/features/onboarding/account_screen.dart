@@ -40,7 +40,7 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
     final e = _email.text.trim();
     if (!e.contains('@') || !e.contains('.'))
       return 'البريد الإلكتروني غير صحيح';
-    if (_password.text.length < 6) return 'كلمة المرور ٦ أحرف على الأقل';
+    if (_password.text.length < 6) return 'كلمة المرور 6 أحرف على الأقل';
     return null;
   }
 
@@ -192,7 +192,7 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
               autofillHints: [
                 _newAccount ? AutofillHints.newPassword : AutofillHints.password
               ],
-              decoration: deco('كلمة المرور (٦ أحرف على الأقل)'),
+              decoration: deco('كلمة المرور (6 أحرف على الأقل)'),
             ),
             if (_error != null) ...[
               const SizedBox(height: 10),

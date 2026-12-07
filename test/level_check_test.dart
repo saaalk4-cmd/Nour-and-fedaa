@@ -92,8 +92,8 @@ void main() {
       databaseFactory = databaseFactoryFfi;
     });
     setUp(() async {
-      await databaseFactory
-          .setDatabasesPath(Directory.systemTemp.createTempSync('buraq_test').path);
+      await databaseFactory.setDatabasesPath(
+          Directory.systemTemp.createTempSync('buraq_test').path);
       await AppDatabase.instance.close();
     });
 

@@ -18,7 +18,7 @@ void main() {
       () async {
     final repo = HadithRepository();
     final sneeze = await repo.byId('bukhari_6224');
-    expect(sneeze.reference, 'صحيح البخاري ٦٢٢٤');
+    expect(sneeze.reference, 'صحيح البخاري 6224');
     expect(sneeze.url, 'https://sunnah.com/bukhari:6224');
     expect(sneeze.matn, contains('يَهْدِيكُمُ اللَّهُ وَيُصْلِحُ بَالَكُمْ'));
     final greet = await repo.byId('bukhari_6236');
@@ -30,14 +30,14 @@ void main() {
   test('hadith texts from the open hadith-api set, with references', () async {
     final repo = HadithRepository();
     final pillars = await repo.byId('bukhari_8');
-    expect(pillars.reference, 'صحيح البخاري ٨');
+    expect(pillars.reference, 'صحيح البخاري 8');
     expect(pillars.matn, contains('بُنِيَ الإِسْلاَمُ عَلَى خَمْسٍ'));
     final food = await repo.byId('bukhari_5376');
     expect(food.matn, contains('وَكُلْ بِيَمِينِكَ'));
     final sleep = await repo.byId('bukhari_6324');
     expect(sleep.matn, contains('أَمُوتُ وَأَحْيَا'));
     final jibril = await repo.byId('muslim_8');
-    expect(jibril.reference, 'صحيح مسلم ٨');
+    expect(jibril.reference, 'صحيح مسلم 8');
     expect(jibril.url, 'https://sunnah.com/muslim:8a');
     expect(jibril.matn, contains('جِبْرِيلُ أَتَاكُمْ'));
     // لا علامات اتجاه خفية ولا علامات تنصيص غير مغلقة.
@@ -82,7 +82,7 @@ void main() {
       expect(h.matn, contains(e.value), reason: e.key);
       extra.add(h);
     }
-    // الحدث في ١٣٥ يُعرض قول النبي ﷺ وحده، وبقية الرواية محفوظة.
+    // الحدث في 135 يُعرض قول النبي ﷺ وحده، وبقية الرواية محفوظة.
     expect((await repo.byId('bukhari_135')).matn.contains('فُسَاءٌ'), isFalse);
     for (final h in [
       ...extra,
@@ -134,14 +134,27 @@ void main() {
     // كل دروس البراعم (عدا السور) لها ملف صوت موجود.
     final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
     final assets = manifest.listAssets().toSet();
-    for (final sec in ['t_adab', 't_akhlaq', 't_letters', 't_salah', 't_know']) {
+    for (final sec in [
+      't_adab',
+      't_akhlaq',
+      't_letters',
+      't_salah',
+      't_know'
+    ]) {
       for (final l in await repo.bySection(sec, AgeBand.buraem)) {
         expect(l.audio, isNotNull, reason: l.id);
         expect(assets.contains(l.audio), isTrue, reason: l.audio);
       }
     }
-    // البراعم كلها روجعت شرعيًا (٢٨ نوفمبر ٢٠٢٦).
-    for (final sec in ['t_listen', 't_adab', 't_akhlaq', 't_letters', 't_salah', 't_know']) {
+    // البراعم كلها روجعت شرعيًا (28 نوفمبر 2026).
+    for (final sec in [
+      't_listen',
+      't_adab',
+      't_akhlaq',
+      't_letters',
+      't_salah',
+      't_know'
+    ]) {
       for (final l in await repo.bySection(sec, AgeBand.buraem)) {
         expect(l.contentVerified, isTrue, reason: l.id);
       }
@@ -194,7 +207,7 @@ void main() {
     ));
     await t.pumpAndSettle();
     expect(find.byKey(const Key('hadith_matn')), findsOneWidget);
-    expect(find.textContaining('صحيح البخاري ٦٢٢٤'), findsOneWidget);
+    expect(find.textContaining('صحيح البخاري 6224'), findsOneWidget);
     expect(find.text('عن أبو هريرة رضي الله عنه'), findsOneWidget);
     expect(find.byKey(const Key('hadith_source')), findsOneWidget);
     expect(find.byKey(const Key('next_button')), findsOneWidget);

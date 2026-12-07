@@ -20,12 +20,13 @@ void main() {
     databaseFactory = databaseFactoryFfi;
   });
   setUp(() async {
-    await databaseFactory
-        .setDatabasesPath(Directory.systemTemp.createTempSync('buraq_test').path);
+    await databaseFactory.setDatabasesPath(
+        Directory.systemTemp.createTempSync('buraq_test').path);
     await AppDatabase.instance.close();
   });
 
-  test('daily limit defaults to 30 and can be changed, 0 = unlimited', () async {
+  test('daily limit defaults to 30 and can be changed, 0 = unlimited',
+      () async {
     final s = SettingsRepository();
     expect(await s.dailyLimitMinutes(), 30);
     await s.setDailyLimitMinutes(0);
@@ -107,7 +108,8 @@ void main() {
     ));
     Future<void> settle() async {
       for (var i = 0; i < 10; i++) {
-        await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+        await t.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 50)));
         await t.pump(const Duration(milliseconds: 50));
       }
     }
@@ -119,7 +121,8 @@ void main() {
     expect(find.byKey(const Key('reminder_hour_18')), findsOneWidget);
     await t.tap(find.byKey(const Key('reminder_hour_18')));
     await settle();
-    final saved = await t.runAsync(() => SettingsRepository().reminderSettings());
+    final saved =
+        await t.runAsync(() => SettingsRepository().reminderSettings());
     expect(saved!.daily, isTrue);
     expect(saved.hour, 18);
     expect(saved.weekly, isFalse);

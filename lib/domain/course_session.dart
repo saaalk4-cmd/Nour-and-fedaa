@@ -27,7 +27,7 @@ class CourseSession {
     );
   }
 
-  /// يقرأ ملف منهج الفئة ويتحقق أن الحصص مرقّمة ١، ٢، ٣… بلا فجوات.
+  /// يقرأ ملف منهج الفئة ويتحقق أن الحصص مرقّمة 1، 2، 3… بلا فجوات.
   static List<CourseSession> listFromJsonString(String s) {
     final j = jsonDecode(s) as Map<String, dynamic>;
     final list = [

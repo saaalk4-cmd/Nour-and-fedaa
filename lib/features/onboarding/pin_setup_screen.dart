@@ -7,7 +7,7 @@ import '../../core/widgets/pin_entry.dart';
 import '../../data/providers.dart';
 import 'onboarding_scaffold.dart';
 
-/// اختيار رمز ولي الأمر (٤ أرقام) مع تأكيده.
+/// اختيار رمز ولي الأمر (4 أرقام) مع تأكيده.
 class PinSetupScreen extends ConsumerStatefulWidget {
   const PinSetupScreen({super.key});
 
@@ -43,7 +43,7 @@ class _PinSetupScreenState extends ConsumerState<PinSetupScreen> {
   Widget build(BuildContext context) {
     final confirming = _first != null;
     return OnboardingScaffold(
-      step: 'الخطوة ١ من ٣',
+      step: 'الخطوة 1 من 3',
       title: confirming ? 'أعد إدخال الرمز' : 'اختر رمزًا سريًا',
       subtitle: 'يحمي إعدادات ولي الأمر من الأطفال',
       canGoBack: false,

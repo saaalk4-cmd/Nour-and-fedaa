@@ -12,11 +12,12 @@ void main() {
     databaseFactory = databaseFactoryFfi;
   });
 
-  test('v4 database upgrades to v5 and existing children get cloud ids', () async {
+  test('v4 database upgrades to v5 and existing children get cloud ids',
+      () async {
     final dir = Directory.systemTemp.createTempSync('buraq_mig').path;
     await databaseFactory.setDatabasesPath(dir);
     await AppDatabase.instance.close();
-    // قاعدة بإصدار ٤ (قبل cloud_id) فيها طفل
+    // قاعدة بإصدار 4 (قبل cloud_id) فيها طفل
     final old = await databaseFactory.openDatabase(p.join(dir, 'buraq.db'),
         options: OpenDatabaseOptions(
           version: 4,

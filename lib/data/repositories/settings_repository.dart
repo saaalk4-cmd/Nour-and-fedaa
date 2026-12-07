@@ -90,7 +90,7 @@ class SettingsRepository {
   static const defaultDailyLimitMinutes = 30;
   static const dailyLimitChoices = [15, 30, 45, 60, 0]; // 0 = بلا حد
 
-  /// الحد اليومي بالدقائق (٠ = بلا حد).
+  /// الحد اليومي بالدقائق (0 = بلا حد).
   Future<int> dailyLimitMinutes() async {
     final v = int.tryParse(await _get('daily_limit_min') ?? '');
     return v ?? defaultDailyLimitMinutes;
