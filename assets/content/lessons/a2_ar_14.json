@@ -1,0 +1,54 @@
+{
+  "id": "a2_ar_14",
+  "title": "أرتّب الجملة 2",
+  "icon": "🧩",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_atfal2_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "order",
+      "question": "رتّب الكلمات لتكوّن جملة",
+      "items": [
+        "أَنَا",
+        "أُحِبُّ",
+        "المَدْرَسَةَ"
+      ]
+    },
+    {
+      "type": "order",
+      "question": "رتّب الكلمات لتكوّن جملة",
+      "items": [
+        "الطِّفْلُ",
+        "يَشْرَبُ",
+        "الحَلِيبَ"
+      ]
+    },
+    {
+      "type": "order",
+      "question": "رتّب الكلمات لتكوّن جملة",
+      "items": [
+        "العُصْفُورُ",
+        "فَوْقَ",
+        "الشَّجَرَةِ"
+      ]
+    },
+    {
+      "type": "choose",
+      "question": "ماذا يشرب الطفل؟",
+      "options": [
+        "الحليب",
+        "العصير",
+        "الشاي"
+      ],
+      "answer": 0,
+      "prompt": "🥛"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

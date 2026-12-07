@@ -1,0 +1,49 @@
+{
+  "id": "d_a2_fatiha_salah",
+  "title": "الفاتحة في كل ركعة",
+  "icon": "📖",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "sahih_sunnah",
+  "source_note": "حكم قراءة الفاتحة في كل ركعة: صحيح البخاري 756 (بالمرجع، بلا اقتباس نصه). مسودة بانتظار المراجع الشرعي.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أيّ سورة نقرؤها في كل ركعة؟",
+      "options": [
+        "الفاتحة",
+        "الناس",
+        "الكوثر"
+      ],
+      "answer": 0,
+      "prompt": "📖"
+    },
+    {
+      "type": "choose",
+      "question": "نقرأ الفاتحة ونحن…",
+      "options": [
+        "ساجدون",
+        "قائمون",
+        "جالسون"
+      ],
+      "answer": 1,
+      "prompt": "🧍"
+    },
+    {
+      "type": "choose",
+      "question": "آخر كلمة نقولها بعد الفاتحة:",
+      "options": [
+        "السلام",
+        "سبحان",
+        "آمين"
+      ],
+      "answer": 2,
+      "prompt": "🤲"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

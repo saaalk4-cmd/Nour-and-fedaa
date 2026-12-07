@@ -614,6 +614,12 @@ class _TraceStepViewState extends State<TraceStepView> {
 
   String get _letter => widget.step.prompt ?? 'ب';
 
+  /// حرف واحد بحجم كبير، والكلمة تصغر على قد عدد حروفها عشان تدخل في اللوحة.
+  double get _scale {
+    final n = _letter.runes.where((r) => r < 0x064B || r > 0x0652).length;
+    return n <= 1 ? 0.6 : (1.1 / n).clamp(0.25, 0.6);
+  }
+
   Future<void> _buildMask(double side) async {
     if (TraceStepView.maskOverride != null) {
       setState(() => _ink = TraceStepView.maskOverride);
@@ -652,7 +658,7 @@ class _TraceStepViewState extends State<TraceStepView> {
           text: _letter,
           style: TextStyle(
               fontFamily: 'Baloo',
-              fontSize: side * 0.6,
+              fontSize: side * _scale,
               height: 1,
               color: color,
               fontWeight: FontWeight.w800)),

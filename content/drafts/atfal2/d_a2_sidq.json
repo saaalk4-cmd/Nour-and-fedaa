@@ -1,0 +1,42 @@
+{
+  "id": "d_a2_sidq",
+  "title": "الصدق يهدي إلى الجنة",
+  "icon": "✅",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 6094؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. مسودة بانتظار المراجع الشرعي.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_6094"
+    },
+    {
+      "type": "choose",
+      "question": "إلى أين يهدي الصدق؟",
+      "options": [
+        "إلى البرّ",
+        "إلى الخوف",
+        "إلى الكسل"
+      ],
+      "answer": 0,
+      "prompt": "✅"
+    },
+    {
+      "type": "choose",
+      "question": "كسرتَ كوبًا بالخطأ. ماذا تقول لأمك؟",
+      "options": [
+        "لم أكسره",
+        "أنا كسرته بالخطأ، آسف",
+        "كسره أخي"
+      ],
+      "answer": 1,
+      "prompt": "🥛"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

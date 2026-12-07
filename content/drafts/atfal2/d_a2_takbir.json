@@ -1,0 +1,42 @@
+{
+  "id": "d_a2_takbir",
+  "title": "الله أكبر",
+  "icon": "🙌",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 789؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. مسودة بانتظار المراجع الشرعي.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_789"
+    },
+    {
+      "type": "choose",
+      "question": "بماذا نبدأ الصلاة؟",
+      "options": [
+        "السلام عليكم",
+        "بسم الله",
+        "الله أكبر"
+      ],
+      "answer": 2,
+      "prompt": "🕌"
+    },
+    {
+      "type": "choose",
+      "question": "متى كان النبي ﷺ يكبّر أيضًا؟",
+      "options": [
+        "حين يركع",
+        "حين يأكل",
+        "حين ينام"
+      ],
+      "answer": 0,
+      "prompt": "🙇"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

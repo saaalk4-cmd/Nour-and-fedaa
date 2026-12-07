@@ -1,0 +1,42 @@
+{
+  "id": "d_a2_ruku",
+  "title": "الركوع",
+  "icon": "🙇",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "sahih_sunnah",
+  "source_note": "ذكر الركوع «سبحان ربي العظيم»: صحيح مسلم 772 (بالمرجع). والتكبير للركوع والتسميع عند الرفع من البخاري 789. مسودة بانتظار المراجع الشرعي.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_789"
+    },
+    {
+      "type": "choose",
+      "question": "ماذا نقول في الركوع؟",
+      "options": [
+        "سبحان ربي العظيم",
+        "سبحان ربي الأعلى",
+        "الله أكبر"
+      ],
+      "answer": 0,
+      "prompt": "🙇"
+    },
+    {
+      "type": "choose",
+      "question": "ماذا نقول ونحن نرفع من الركوع؟",
+      "options": [
+        "الحمد لله",
+        "سمع الله لمن حمده",
+        "آمين"
+      ],
+      "answer": 1,
+      "prompt": "🧍"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

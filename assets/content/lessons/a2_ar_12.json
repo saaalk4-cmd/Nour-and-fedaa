@@ -1,0 +1,60 @@
+{
+  "id": "a2_ar_12",
+  "title": "واحد واثنان",
+  "icon": "🔤",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_atfal2_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "اثنان من «قَلَمٌ»:",
+      "options": [
+        "أَقْلَامٌ",
+        "قَلَمَانِ",
+        "قَلَمَةٌ"
+      ],
+      "answer": 1,
+      "prompt": "✏️✏️"
+    },
+    {
+      "type": "choose",
+      "question": "اثنان من «كِتَابٌ»:",
+      "options": [
+        "كُتُبٌ",
+        "كِتَابَةٌ",
+        "كِتَابَانِ"
+      ],
+      "answer": 2,
+      "prompt": "📖📖"
+    },
+    {
+      "type": "choose",
+      "question": "اثنان من «وَرْدَةٌ»:",
+      "options": [
+        "وَرْدَتَانِ",
+        "وُرُودٌ",
+        "وَرْدَانِ"
+      ],
+      "answer": 0,
+      "prompt": "🌹🌹"
+    },
+    {
+      "type": "choose",
+      "question": "«بَابَانِ» يعني…",
+      "options": [
+        "باب واحد",
+        "بابان اثنان",
+        "أبواب كثيرة"
+      ],
+      "answer": 1,
+      "prompt": "🚪"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

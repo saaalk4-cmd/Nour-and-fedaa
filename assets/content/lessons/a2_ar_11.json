@@ -1,0 +1,57 @@
+{
+  "id": "a2_ar_11",
+  "title": "هو وهي",
+  "icon": "🔤",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_atfal2_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "المؤنّث من «مُعَلِّمٌ»:",
+      "options": [
+        "مُعَلِّمَةٌ",
+        "مُعَلِّمَانِ",
+        "مُعَلِّمُونَ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "المؤنّث من «طَالِبٌ»:",
+      "options": [
+        "طُلَّابٌ",
+        "طَالِبَةٌ",
+        "طَالِبَانِ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "المؤنّث من «صَغِيرٌ»:",
+      "options": [
+        "صِغَارٌ",
+        "أَصْغَرُ",
+        "صَغِيرَةٌ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كلمة لبنت؟",
+      "options": [
+        "نَشِيطَةٌ",
+        "نَشِيطٌ",
+        "نَشِيطَانِ"
+      ],
+      "answer": 0,
+      "prompt": "👧"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

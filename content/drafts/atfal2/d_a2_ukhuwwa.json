@@ -1,0 +1,42 @@
+{
+  "id": "d_a2_ukhuwwa",
+  "title": "أحب لأخي",
+  "icon": "🤝",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 13؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. مسودة بانتظار المراجع الشرعي.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_13"
+    },
+    {
+      "type": "choose",
+      "question": "لا يؤمن أحدكم حتى يحب لأخيه ما يحب…",
+      "options": [
+        "لنفسه",
+        "لجاره",
+        "لأبيه"
+      ],
+      "answer": 0,
+      "prompt": "🤝"
+    },
+    {
+      "type": "choose",
+      "question": "عندك حلوى وصديقك ليس معه. ماذا تفعل؟",
+      "options": [
+        "آكلها وحدي",
+        "أشاركه فيها",
+        "أخفيها"
+      ],
+      "answer": 1,
+      "prompt": "🍬"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

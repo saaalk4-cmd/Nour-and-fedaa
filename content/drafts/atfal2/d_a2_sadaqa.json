@@ -1,0 +1,42 @@
+{
+  "id": "d_a2_sadaqa",
+  "title": "الكلمة الطيبة صدقة",
+  "icon": "🌷",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 2989؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. مسودة بانتظار المراجع الشرعي.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_2989"
+    },
+    {
+      "type": "choose",
+      "question": "في الحديث: الكلمة الطيبة…",
+      "options": [
+        "صدقة",
+        "لعب",
+        "كلام فارغ"
+      ],
+      "answer": 0,
+      "prompt": "🌷"
+    },
+    {
+      "type": "choose",
+      "question": "أيّها صدقة أيضًا كما في الحديث؟",
+      "options": [
+        "رمي الأذى في الطريق",
+        "إماطة الأذى عن الطريق",
+        "إغلاق الطريق"
+      ],
+      "answer": 1,
+      "prompt": "🛣️"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

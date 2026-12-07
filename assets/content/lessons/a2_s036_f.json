@@ -1,0 +1,53 @@
+{
+  "id": "a2_s036_f",
+  "title": "أتذكّر ما تعلّمت",
+  "icon": "🔁",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: a_aqeedah_ihsan، a_aqeedah_tawhid، a_aqeedah_iman.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أنت وحدك في الغرفة. هل يراك الله؟",
+      "options": [
+        "لا",
+        "أحيانًا",
+        "نعم، الله يراني دائمًا"
+      ],
+      "answer": 2,
+      "prompt": "🏠",
+      "audio": "assets/audio/atfal/t_c150c0708bcd.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "من خلقني وخلق كل شيء؟",
+      "options": [
+        "الله",
+        "الشمس",
+        "البحر"
+      ],
+      "answer": 0,
+      "prompt": "🌍",
+      "audio": "assets/audio/atfal/a_aqeedah_tawhid_0.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "من الذي جاء يسأل النبي ﷺ؟",
+      "options": [
+        "جبريل",
+        "تاجر",
+        "طفل"
+      ],
+      "answer": 0,
+      "prompt": "❓",
+      "audio": "assets/audio/atfal/a_aqeedah_iman_1.mp3"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

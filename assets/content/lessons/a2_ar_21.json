@@ -1,0 +1,57 @@
+{
+  "id": "a2_ar_21",
+  "title": "مَن؟ ماذا؟ أين؟",
+  "icon": "❓",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_atfal2_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "«… يَطْبُخُ الطَّعَامَ؟» نسأل عن شخص بـ…",
+      "options": [
+        "أَيْنَ",
+        "مَنْ",
+        "مَتَى"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "«… تَأْكُلُ؟» نسأل عن شيء بـ…",
+      "options": [
+        "مَنْ",
+        "كَمْ",
+        "مَاذَا"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "«… الكِتَابُ؟» نسأل عن مكان بـ…",
+      "options": [
+        "أَيْنَ",
+        "مَاذَا",
+        "مَنْ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "«أَيْنَ السَّمَكَةُ؟» الجواب:",
+      "options": [
+        "سَمَكَةٌ صَغِيرَةٌ",
+        "فِي المَاءِ",
+        "فِي الصَّبَاحِ"
+      ],
+      "answer": 1,
+      "prompt": "🐟"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

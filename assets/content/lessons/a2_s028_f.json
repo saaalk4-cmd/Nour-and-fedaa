@@ -1,0 +1,53 @@
+{
+  "id": "a2_s028_f",
+  "title": "أتذكّر ما تعلّمت",
+  "icon": "🔁",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: a_aqeedah_iman، a_aqeedah_pillars، ay_aqeedah_rahman.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أيّ هذه من أركان الإيمان أيضًا؟",
+      "options": [
+        "الإيمان بالألعاب",
+        "الإيمان باليوم الآخر",
+        "الإيمان بالأحلام"
+      ],
+      "answer": 1,
+      "prompt": "🌅",
+      "audio": "assets/audio/atfal/a_aqeedah_iman_4.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "على كم بُني الإسلام؟",
+      "options": [
+        "ثلاث",
+        "خمس",
+        "سبع"
+      ],
+      "answer": 1,
+      "prompt": "🖐️",
+      "audio": "assets/audio/atfal/a_aqeedah_pillars_1.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "في أيّ سورة نقرأ «الرحمن الرحيم» في كل صلاة؟",
+      "options": [
+        "الفاتحة",
+        "الكوثر",
+        "الفيل"
+      ],
+      "answer": 0,
+      "prompt": "🕌",
+      "audio": "assets/audio/atfal/t_ac19208f58c8.mp3"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

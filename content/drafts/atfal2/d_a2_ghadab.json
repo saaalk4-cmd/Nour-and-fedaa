@@ -1,0 +1,46 @@
+{
+  "id": "d_a2_ghadab",
+  "title": "لا تغضب",
+  "icon": "😌",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 6116 و6114؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. مسودة بانتظار المراجع الشرعي.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_6116"
+    },
+    {
+      "type": "choose",
+      "question": "بماذا أوصى النبي ﷺ الرجل؟",
+      "options": [
+        "لا تغضب",
+        "لا تنم",
+        "لا تأكل"
+      ],
+      "answer": 0,
+      "prompt": "😌"
+    },
+    {
+      "type": "hadith",
+      "hadith": "bukhari_6114"
+    },
+    {
+      "type": "choose",
+      "question": "القوي هو الذي…",
+      "options": [
+        "يغلب الناس في المصارعة",
+        "يملك نفسه عند الغضب",
+        "يصرخ بصوت عالٍ"
+      ],
+      "answer": 1,
+      "prompt": "💪"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

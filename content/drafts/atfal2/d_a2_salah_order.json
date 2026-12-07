@@ -1,0 +1,44 @@
+{
+  "id": "d_a2_salah_order",
+  "title": "صلاتي كاملة",
+  "icon": "🕌",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "sahih_sunnah",
+  "source_note": "ترتيب أفعال الصلاة من صحيح البخاري 789 (التكبير والركوع والرفع والسجود)؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. مسودة بانتظار المراجع الشرعي.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_789"
+    },
+    {
+      "type": "order",
+      "question": "رتّب الصلاة من أولها",
+      "items": [
+        "تكبيرة الإحرام",
+        "قراءة الفاتحة",
+        "الركوع",
+        "الرفع من الركوع",
+        "السجود",
+        "التشهد",
+        "التسليم"
+      ]
+    },
+    {
+      "type": "choose",
+      "question": "كم صلاة فرضها الله في اليوم والليلة؟",
+      "options": [
+        "ثلاث",
+        "خمس",
+        "عشر"
+      ],
+      "answer": 1,
+      "prompt": "🖐️"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

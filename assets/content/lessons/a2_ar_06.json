@@ -1,0 +1,55 @@
+{
+  "id": "a2_ar_06",
+  "title": "أرتّب الحروف 2",
+  "icon": "🧩",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_atfal2_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "order",
+      "question": "رتّب الحروف لتكتب اسم الصورة 🌹",
+      "items": [
+        "و",
+        "ر",
+        "د",
+        "ة"
+      ]
+    },
+    {
+      "type": "order",
+      "question": "رتّب الحروف لتكتب اسم الصورة ☀️",
+      "items": [
+        "ش",
+        "م",
+        "س"
+      ]
+    },
+    {
+      "type": "order",
+      "question": "رتّب الحروف لتكتب اسم الصورة 📖",
+      "items": [
+        "ك",
+        "ت",
+        "ا",
+        "ب"
+      ]
+    },
+    {
+      "type": "choose",
+      "question": "ما أول حرف في كلمة «كِتَاب»؟",
+      "options": [
+        "ت",
+        "ب",
+        "ك"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

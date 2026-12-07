@@ -1,0 +1,57 @@
+{
+  "id": "a2_ar_10",
+  "title": "التاء المفتوحة",
+  "icon": "🔤",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_atfal2_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أيّ كلمة آخرها تاء مفتوحة (ت)؟",
+      "options": [
+        "وَرْدَةٌ",
+        "قِطَّةٌ",
+        "بَيْتٌ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كلمة آخرها تاء مفتوحة (ت)؟",
+      "options": [
+        "حُوتٌ",
+        "سَمَكَةٌ",
+        "بَطَّةٌ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كلمة آخرها تاء مفتوحة (ت)؟",
+      "options": [
+        "زَهْرَةٌ",
+        "زَيْتٌ",
+        "نَحْلَةٌ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "كيف نكتب آخر كلمة «شَجَرَ…»؟",
+      "options": [
+        "ت",
+        "ه",
+        "ة"
+      ],
+      "answer": 2,
+      "prompt": "🌳"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

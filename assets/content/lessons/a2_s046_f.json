@@ -1,0 +1,53 @@
+{
+  "id": "a2_s046_f",
+  "title": "أتذكّر ما تعلّمت",
+  "icon": "🔁",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "educational",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: a_akhlaq_truth، a_akhlaq_respect، a_akhlaq_help.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "كسرتَ كوبًا بالخطأ. ماذا تفعل؟",
+      "options": [
+        "أقول الحقيقة",
+        "أخفي الكوب",
+        "ألوم أخي"
+      ],
+      "answer": 0,
+      "prompt": "🥛",
+      "audio": "assets/audio/atfal/a_akhlaq_truth_1.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "يتكلّم والدك معك. ماذا تفعل؟",
+      "options": [
+        "أنصت إليه",
+        "أقاطعه",
+        "ألعب بالهاتف"
+      ],
+      "answer": 0,
+      "prompt": "👂",
+      "audio": "assets/audio/atfal/a_akhlaq_respect_2.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "أمي تحمل أكياسًا كثيرة. ماذا أفعل؟",
+      "options": [
+        "أساعدها",
+        "أكمل اللعب",
+        "أختبئ"
+      ],
+      "answer": 0,
+      "prompt": "🛍️",
+      "audio": "assets/audio/atfal/a_akhlaq_help_0.mp3"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

@@ -1,0 +1,56 @@
+{
+  "id": "a2_ar_09",
+  "title": "التاء المربوطة",
+  "icon": "🔤",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_atfal2_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أيّ كلمة آخرها تاء مربوطة (ة)؟",
+      "options": [
+        "بَيْتٌ",
+        "شَجَرَةٌ",
+        "بِنْتٌ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كلمة آخرها تاء مربوطة (ة)؟",
+      "options": [
+        "صَوْتٌ",
+        "زَيْتٌ",
+        "مَدْرَسَةٌ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كلمة آخرها تاء مربوطة (ة)؟",
+      "options": [
+        "تُفَّاحَةٌ",
+        "تُوتٌ",
+        "حُوتٌ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كلمة آخرها تاء مربوطة (ة)؟",
+      "options": [
+        "وَقْتٌ",
+        "سَيَّارَةٌ",
+        "سَبْتٌ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

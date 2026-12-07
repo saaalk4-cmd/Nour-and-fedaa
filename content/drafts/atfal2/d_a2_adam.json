@@ -1,0 +1,49 @@
+{
+  "id": "d_a2_adam",
+  "title": "آدم أبو البشر",
+  "icon": "🌍",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "quran",
+  "source_note": "البقرة 30–37، وص 71؛ القصة بالمرجع القرآني، والنص القرآني يُعرض من المصحف لا من هنا. بلا تصوير لأي نبي. مسودة بانتظار المراجع الشرعي.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "من أول إنسان خلقه الله؟",
+      "options": [
+        "آدم",
+        "نوح",
+        "إبراهيم"
+      ],
+      "answer": 0,
+      "prompt": "🌍"
+    },
+    {
+      "type": "choose",
+      "question": "خلق الله آدم من…",
+      "options": [
+        "ماء",
+        "طين",
+        "نار"
+      ],
+      "answer": 1,
+      "prompt": "🏺"
+    },
+    {
+      "type": "choose",
+      "question": "أخطأ آدم ثم…",
+      "options": [
+        "استمر في الخطأ",
+        "غضب",
+        "تاب إلى الله فتاب عليه"
+      ],
+      "answer": 2,
+      "prompt": "🤲"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

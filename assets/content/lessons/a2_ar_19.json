@@ -1,0 +1,50 @@
+{
+  "id": "a2_ar_19",
+  "title": "يوم المطر",
+  "icon": "📖",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_atfal2_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "read",
+      "prompt": "نَزَلَ المَطَرُ فِي الشِّتَاءِ. لَبِسَتْ مَرْيَمُ المِعْطَفَ وَأَخَذَتِ المِظَلَّةَ. رَأَتْ قَوْسَ قُزَحَ فِي السَّمَاءِ بَعْدَ المَطَرِ."
+    },
+    {
+      "type": "choose",
+      "question": "في أيّ فصل نزل المطر؟",
+      "options": [
+        "الصيف",
+        "الربيع",
+        "الشتاء"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "ماذا أخذت مريم؟",
+      "options": [
+        "المظلة",
+        "الكرة",
+        "الحقيبة"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "ماذا رأت بعد المطر؟",
+      "options": [
+        "الشمس تغيب",
+        "قوس قزح",
+        "النجوم"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

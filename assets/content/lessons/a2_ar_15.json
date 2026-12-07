@@ -1,0 +1,60 @@
+{
+  "id": "a2_ar_15",
+  "title": "أكمل الجملة",
+  "icon": "📝",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_atfal2_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "نَغْسِلُ أَيْدِيَنَا بِالمَاءِ وَ…",
+      "options": [
+        "التُّرَابِ",
+        "الصَّابُونِ",
+        "الحِبْرِ"
+      ],
+      "answer": 1,
+      "prompt": "🧼"
+    },
+    {
+      "type": "choose",
+      "question": "نَلْبَسُ المِعْطَفَ فِي يَوْمٍ…",
+      "options": [
+        "حَارٍّ",
+        "مُشْمِسٍ",
+        "بَارِدٍ"
+      ],
+      "answer": 2,
+      "prompt": "🧥"
+    },
+    {
+      "type": "choose",
+      "question": "البَقَرَةُ تُعْطِينَا…",
+      "options": [
+        "الحَلِيبَ",
+        "العَسَلَ",
+        "البَيْضَ"
+      ],
+      "answer": 0,
+      "prompt": "🐄"
+    },
+    {
+      "type": "choose",
+      "question": "النَّحْلَةُ تَصْنَعُ…",
+      "options": [
+        "الحَلِيبَ",
+        "العَسَلَ",
+        "الخُبْزَ"
+      ],
+      "answer": 1,
+      "prompt": "🐝"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "id": "a2_ar_24",
+  "title": "هذا وهذه",
+  "icon": "👉",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_atfal2_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "«… قَلَمٌ.»",
+      "options": [
+        "هَذِهِ",
+        "هَذَا",
+        "هَؤُلَاءِ"
+      ],
+      "answer": 1,
+      "prompt": "✏️"
+    },
+    {
+      "type": "choose",
+      "question": "«… وَرْدَةٌ.»",
+      "options": [
+        "هَذَا",
+        "هَذَانِ",
+        "هَذِهِ"
+      ],
+      "answer": 2,
+      "prompt": "🌹"
+    },
+    {
+      "type": "choose",
+      "question": "«… بَيْتٌ.»",
+      "options": [
+        "هَذَا",
+        "هَذِهِ",
+        "هَاتَانِ"
+      ],
+      "answer": 0,
+      "prompt": "🏠"
+    },
+    {
+      "type": "choose",
+      "question": "«… شَجَرَةٌ.»",
+      "options": [
+        "هَذَا",
+        "هَذِهِ",
+        "هَذَانِ"
+      ],
+      "answer": 1,
+      "prompt": "🌳"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

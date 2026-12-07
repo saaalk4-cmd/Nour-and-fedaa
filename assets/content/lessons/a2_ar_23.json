@@ -1,0 +1,57 @@
+{
+  "id": "a2_ar_23",
+  "title": "أنا وأنتَ وهو",
+  "icon": "🧒",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_atfal2_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "نتكلم عن أنفسنا بكلمة…",
+      "options": [
+        "أَنَا",
+        "هُوَ",
+        "هِيَ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "نتكلم مع ولد أمامنا بكلمة…",
+      "options": [
+        "أَنَا",
+        "أَنْتَ",
+        "هِيَ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "نتكلم عن بنت غائبة بكلمة…",
+      "options": [
+        "هُوَ",
+        "أَنْتَ",
+        "هِيَ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "«… أُحِبُّ أُمِّي.»",
+      "options": [
+        "أَنَا",
+        "هُوَ",
+        "هِيَ"
+      ],
+      "answer": 0,
+      "prompt": "💗"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

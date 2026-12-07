@@ -1,0 +1,42 @@
+{
+  "id": "d_a2_salah_time",
+  "title": "الصلاة على وقتها",
+  "icon": "⏰",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 527؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. مسودة بانتظار المراجع الشرعي.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_527"
+    },
+    {
+      "type": "choose",
+      "question": "ما أحبّ العمل إلى الله في الحديث؟",
+      "options": [
+        "الصلاة على وقتها",
+        "كثرة النوم",
+        "اللعب"
+      ],
+      "answer": 0,
+      "prompt": "🕌"
+    },
+    {
+      "type": "choose",
+      "question": "وماذا بعد الصلاة على وقتها؟",
+      "options": [
+        "الأكل",
+        "برّ الوالدين",
+        "السفر"
+      ],
+      "answer": 1,
+      "prompt": "💗"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

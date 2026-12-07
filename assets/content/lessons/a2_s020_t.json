@@ -1,0 +1,62 @@
+{
+  "id": "a2_s020_t",
+  "title": "احتفال وحدة «أكمل صلاتي»",
+  "icon": "🎉",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: a2_ar_07، a2_ar_08، a2_s012_f، a2_s014_f.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أيّ حرف ينقص؟ بَـ…ـتٌ",
+      "options": [
+        "و",
+        "ي",
+        "ا"
+      ],
+      "answer": 1,
+      "prompt": "🏠"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كلمة كتبتَ أولًا؟",
+      "options": [
+        "نور",
+        "ورد",
+        "قلم"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "الكعبة في المسجد…",
+      "options": [
+        "الأقصى",
+        "الحرام",
+        "القريب"
+      ],
+      "answer": 1,
+      "prompt": "🕌",
+      "audio": "assets/audio/atfal/t_0f76f38f9a6b.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "ما الصلاة التي نصليها عند الفجر قبل طلوع الشمس؟",
+      "options": [
+        "الفجر",
+        "الظهر",
+        "العصر"
+      ],
+      "answer": 0,
+      "prompt": "🌅",
+      "audio": "assets/audio/atfal/a_salah_five_2.mp3"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

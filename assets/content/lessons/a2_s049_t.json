@@ -1,0 +1,85 @@
+{
+  "id": "a2_s049_t",
+  "title": "مراجعة الوحدة",
+  "icon": "🔁",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "educational",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: a2_s042_f، a2_s044_f، a2_s046_f، a2_s048_f، a2_ar_17، a2_ar_18.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "استعرتَ لعبة من صديقك. ماذا تفعل؟",
+      "options": [
+        "أكسرها",
+        "لا أعيدها",
+        "أحافظ عليها وأعيدها"
+      ],
+      "answer": 2,
+      "prompt": "🧸",
+      "audio": "assets/audio/atfal/t_07027a50f8ed.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "يتكلّم والدك معك. ماذا تفعل؟",
+      "options": [
+        "أنصت إليه",
+        "أقاطعه",
+        "ألعب بالهاتف"
+      ],
+      "answer": 0,
+      "prompt": "👂",
+      "audio": "assets/audio/atfal/a_akhlaq_respect_2.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "كسرتَ كوبًا بالخطأ. ماذا تفعل؟",
+      "options": [
+        "أقول الحقيقة",
+        "أخفي الكوب",
+        "ألوم أخي"
+      ],
+      "answer": 0,
+      "prompt": "🥛",
+      "audio": "assets/audio/atfal/a_akhlaq_truth_1.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "أمي تحمل أكياسًا كثيرة. ماذا أفعل؟",
+      "options": [
+        "أساعدها",
+        "أكمل اللعب",
+        "أختبئ"
+      ],
+      "answer": 0,
+      "prompt": "🛍️",
+      "audio": "assets/audio/atfal/a_akhlaq_help_0.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "ماذا أكل سامي؟",
+      "options": [
+        "موزة",
+        "برتقالة",
+        "تفاحة"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "أين وقف العصفور؟",
+      "options": [
+        "على الباب",
+        "على النافذة",
+        "على الشجرة"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

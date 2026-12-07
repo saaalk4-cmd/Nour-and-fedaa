@@ -1,0 +1,53 @@
+{
+  "id": "a2_s022_f",
+  "title": "أتذكّر ما تعلّمت",
+  "icon": "🔁",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: ay_aqeedah_rahman، a_aqeedah_ihsan، a_aqeedah_tawhid.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "«الرحمن» و«الرحيم» من أسماء…",
+      "options": [
+        "الملائكة",
+        "الأنبياء",
+        "الله"
+      ],
+      "answer": 2,
+      "prompt": "✨",
+      "audio": "assets/audio/atfal/t_1ae0b391c567.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "الإحسان أن تعبد الله كأنك...",
+      "options": [
+        "تراه",
+        "تنام",
+        "تلعب"
+      ],
+      "answer": 0,
+      "prompt": "💡",
+      "audio": "assets/audio/atfal/a_aqeedah_ihsan_1.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "الله واحدٌ أم كثير؟",
+      "options": [
+        "كثير",
+        "واحدٌ أحد",
+        "اثنان"
+      ],
+      "answer": 1,
+      "prompt": "☝️",
+      "audio": "assets/audio/atfal/a_aqeedah_tawhid_1.mp3"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

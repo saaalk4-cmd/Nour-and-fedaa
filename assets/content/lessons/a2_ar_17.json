@@ -1,0 +1,50 @@
+{
+  "id": "a2_ar_17",
+  "title": "في الحديقة",
+  "icon": "📖",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_atfal2_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "read",
+      "prompt": "ذَهَبَ سَامِي إِلَى الحَدِيقَةِ مَعَ أَبِيهِ. رَأَى وُرُودًا حَمْرَاءَ وَشَجَرَةً كَبِيرَةً. جَلَسَ تَحْتَ الشَّجَرَةِ وَأَكَلَ تُفَّاحَةً."
+    },
+    {
+      "type": "choose",
+      "question": "مع من ذهب سامي؟",
+      "options": [
+        "مع أبيه",
+        "مع أخيه",
+        "مع جدّه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "ما لون الورود؟",
+      "options": [
+        "صفراء",
+        "حمراء",
+        "بيضاء"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "ماذا أكل سامي؟",
+      "options": [
+        "موزة",
+        "برتقالة",
+        "تفاحة"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

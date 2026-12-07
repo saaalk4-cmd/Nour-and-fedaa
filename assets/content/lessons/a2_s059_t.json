@@ -1,0 +1,86 @@
+{
+  "id": "a2_s059_t",
+  "title": "مراجعة الوحدة",
+  "icon": "🔁",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "educational",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: a2_s052_f، a2_s054_f، a2_s056_f، a2_s058_f، a2_ar_21، a2_ar_22.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "رأيتَ قطة جائعة. ماذا تفعل؟",
+      "options": [
+        "أطعمها",
+        "أخيفها",
+        "أتركها تجوع"
+      ],
+      "answer": 0,
+      "prompt": "🐱",
+      "audio": "assets/audio/atfal/a_akhlaq_mercy_1.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "استعرتَ لعبة من صديقك. ماذا تفعل؟",
+      "options": [
+        "أكسرها",
+        "لا أعيدها",
+        "أحافظ عليها وأعيدها"
+      ],
+      "answer": 2,
+      "prompt": "🧸",
+      "audio": "assets/audio/atfal/t_07027a50f8ed.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "أعطتك جدّتك هدية. ماذا تقول؟",
+      "options": [
+        "لا أريدها",
+        "شكرًا يا جدّتي",
+        "أعطني غيرها"
+      ],
+      "answer": 1,
+      "prompt": "🎁",
+      "audio": "assets/audio/atfal/t_ef5c91133bfe.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "كسرتَ كوبًا بالخطأ. ماذا تفعل؟",
+      "options": [
+        "أقول الحقيقة",
+        "أخفي الكوب",
+        "ألوم أخي"
+      ],
+      "answer": 0,
+      "prompt": "🥛",
+      "audio": "assets/audio/atfal/a_akhlaq_truth_1.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "«… تَأْكُلُ؟» نسأل عن شيء بـ…",
+      "options": [
+        "مَنْ",
+        "كَمْ",
+        "مَاذَا"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "«مَتَى نَأْكُلُ الفُطُورَ؟» الجواب:",
+      "options": [
+        "فِي المَطْبَخِ",
+        "فِي الصَّبَاحِ",
+        "خُبْزًا وَجُبْنًا"
+      ],
+      "answer": 1,
+      "prompt": "🍳"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

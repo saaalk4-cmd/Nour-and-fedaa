@@ -1,0 +1,85 @@
+{
+  "id": "a2_s009_t",
+  "title": "مراجعة الوحدة",
+  "icon": "🔁",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: a2_s002_f، a2_s004_f، a2_s006_f، a2_s008_f، a2_ar_01، a2_ar_02.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "كم مرة غسل عثمان رضي الله عنه وجهه؟",
+      "options": [
+        "مرة",
+        "ثلاث مرات",
+        "عشر مرات"
+      ],
+      "answer": 1,
+      "prompt": "🙂",
+      "audio": "assets/audio/atfal/a_salah_wudu_2.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "كم ركعة في صلاة المغرب؟",
+      "options": [
+        "3",
+        "4",
+        "2"
+      ],
+      "answer": 0,
+      "prompt": "🌇",
+      "audio": "assets/audio/atfal/a_salah_rakat_4.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "ماذا يقول حين يرفع من الركوع؟",
+      "options": [
+        "الله أكبر",
+        "آمين",
+        "سمع الله لمن حمده"
+      ],
+      "answer": 2,
+      "prompt": "⬆️",
+      "audio": "assets/audio/atfal/a_salah_takbir_3.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "الكعبة في المسجد…",
+      "options": [
+        "الأقصى",
+        "الحرام",
+        "القريب"
+      ],
+      "answer": 1,
+      "prompt": "🕌",
+      "audio": "assets/audio/atfal/t_0f76f38f9a6b.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "اقرأ: سَرِيرٌ",
+      "options": [
+        "🚪",
+        "🛏️",
+        "🔑"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "اقرأ: سَحَابَةٌ",
+      "options": [
+        "☁️",
+        "🌊",
+        "⛰️"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

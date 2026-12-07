@@ -170,7 +170,7 @@ void main() {
     expect(await box.read(levelUpProvider.future), isNull);
   });
 
-  test('no move is offered while the next level is not written yet', () async {
+  test('finishing kids 1 offers kids 2', () async {
     final repo = ChildRepository();
     final id = await repo.add(const ChildDraft(
         nickname: 'ط', avatar: 'star', birthYear: 2020, birthMonth: 1));
@@ -183,7 +183,25 @@ void main() {
     final box = ProviderContainer();
     addTearDown(box.dispose);
     box.read(selectedChildIdProvider.notifier).state = id;
-    final next = await SessionRepository().forLevel(CourseLevel.atfal2);
+    final up = await box.read(levelUpProvider.future);
+    expect(up?.from, CourseLevel.atfal);
+    expect(up?.to, CourseLevel.atfal2);
+  });
+
+  test('no move is offered while the next level is not written yet', () async {
+    final repo = ChildRepository();
+    final id = await repo.add(const ChildDraft(
+        nickname: 'ن', avatar: 'star', birthYear: 2017, birthMonth: 1));
+    final all = await SessionRepository().forLevel(CourseLevel.nashia);
+    for (final s in all) {
+      for (final l in s.lessons) {
+        await ProgressRepository().complete(childId: id, lessonId: l, stars: 3);
+      }
+    }
+    final box = ProviderContainer();
+    addTearDown(box.dispose);
+    box.read(selectedChildIdProvider.notifier).state = id;
+    final next = await SessionRepository().forLevel(CourseLevel.nashia2);
     expect(await box.read(levelUpProvider.future),
         next.isEmpty ? isNull : isNotNull);
   });

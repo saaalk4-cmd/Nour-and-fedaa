@@ -1,0 +1,62 @@
+{
+  "id": "a2_s060_t",
+  "title": "احتفال وحدة «أخلاق المسلم»",
+  "icon": "🎉",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "educational",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: a2_ar_23، a2_ar_24، a2_s052_f، a2_s054_f.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "نتكلم مع ولد أمامنا بكلمة…",
+      "options": [
+        "أَنَا",
+        "أَنْتَ",
+        "هِيَ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "«… بَيْتٌ.»",
+      "options": [
+        "هَذَا",
+        "هَذِهِ",
+        "هَاتَانِ"
+      ],
+      "answer": 0,
+      "prompt": "🏠"
+    },
+    {
+      "type": "choose",
+      "question": "أمي تحمل أكياسًا كثيرة. ماذا أفعل؟",
+      "options": [
+        "أساعدها",
+        "أكمل اللعب",
+        "أختبئ"
+      ],
+      "answer": 0,
+      "prompt": "🛍️",
+      "audio": "assets/audio/atfal/a_akhlaq_help_0.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "أعطتك جدّتك هدية. ماذا تقول؟",
+      "options": [
+        "لا أريدها",
+        "شكرًا يا جدّتي",
+        "أعطني غيرها"
+      ],
+      "answer": 1,
+      "prompt": "🎁",
+      "audio": "assets/audio/atfal/t_ef5c91133bfe.mp3"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

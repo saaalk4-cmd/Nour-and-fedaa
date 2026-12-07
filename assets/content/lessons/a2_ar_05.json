@@ -1,0 +1,53 @@
+{
+  "id": "a2_ar_05",
+  "title": "أرتّب الحروف 1",
+  "icon": "🧩",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_atfal2_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "order",
+      "question": "رتّب الحروف لتكتب اسم الصورة 🌙",
+      "items": [
+        "ق",
+        "م",
+        "ر"
+      ]
+    },
+    {
+      "type": "order",
+      "question": "رتّب الحروف لتكتب اسم الصورة 🏠",
+      "items": [
+        "ب",
+        "ي",
+        "ت"
+      ]
+    },
+    {
+      "type": "order",
+      "question": "رتّب الحروف لتكتب اسم الصورة 🐟",
+      "items": [
+        "س",
+        "م",
+        "ك"
+      ]
+    },
+    {
+      "type": "choose",
+      "question": "كم حرفًا في كلمة «قَمَر»؟",
+      "options": [
+        "اثنان",
+        "ثلاثة",
+        "خمسة"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

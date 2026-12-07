@@ -1,0 +1,60 @@
+{
+  "id": "a2_ar_07",
+  "title": "الحرف الناقص",
+  "icon": "🧩",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_atfal2_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أيّ حرف ينقص؟ قَـ…ـرٌ",
+      "options": [
+        "م",
+        "ن",
+        "ب"
+      ],
+      "answer": 0,
+      "prompt": "🌙"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ حرف ينقص؟ بَـ…ـتٌ",
+      "options": [
+        "و",
+        "ي",
+        "ا"
+      ],
+      "answer": 1,
+      "prompt": "🏠"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ حرف ينقص؟ سَـ…ـكٌ",
+      "options": [
+        "ن",
+        "ل",
+        "م"
+      ],
+      "answer": 2,
+      "prompt": "🐟"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ حرف ينقص؟ قَلَـ…ـٌ",
+      "options": [
+        "م",
+        "ب",
+        "ن"
+      ],
+      "answer": 0,
+      "prompt": "✏️"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

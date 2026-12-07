@@ -1,0 +1,61 @@
+{
+  "id": "a2_s070_t",
+  "title": "احتفال وحدة «مراجعة المستوى»",
+  "icon": "🎉",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: a2_ar_27، a2_ar_28، a2_s062_f، a2_s064_f.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "ماذا بنى عمر؟",
+      "options": [
+        "بيتًا من الخشب",
+        "سفينة",
+        "قصرًا من الرمل"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "كيف أكملا السباق؟",
+      "options": [
+        "كل واحد وحده",
+        "معًا",
+        "لم يكملاه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "من الذي جاء يسأل النبي ﷺ؟",
+      "options": [
+        "جبريل",
+        "تاجر",
+        "طفل"
+      ],
+      "answer": 0,
+      "prompt": "❓",
+      "audio": "assets/audio/atfal/a_aqeedah_iman_1.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "«الرحمن» و«الرحيم» من أسماء…",
+      "options": [
+        "الملائكة",
+        "الأنبياء",
+        "الله"
+      ],
+      "answer": 2,
+      "prompt": "✨",
+      "audio": "assets/audio/atfal/t_1ae0b391c567.mp3"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

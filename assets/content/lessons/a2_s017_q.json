@@ -1,0 +1,27 @@
+{
+  "id": "a2_s017_q",
+  "title": "سورة الشمس",
+  "icon": "📖",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "quran",
+  "source_note": "تلاوة بالمرجع فقط: النص من مشروع تنزيل عبر AlQuran Cloud، والتلاوة للشيخ محمد أيوب (مجمع الملك فهد) أونلاين، بترخيص مؤكَّد بقرار صاحب المشروع (27 نوفمبر 2026). لعبة الترتيب تأخذ الآيات من المصحف نفسه. بلا نص مؤلَّف.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "surah",
+      "surah": 91,
+      "repeat_each": 2
+    },
+    {
+      "type": "order",
+      "surah": 91,
+      "count": 5,
+      "question": "رتّب الآيات كما حفظتها"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

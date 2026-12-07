@@ -1,0 +1,43 @@
+{
+  "id": "d_a2_wudu_steps",
+  "title": "الوضوء خطوة بخطوة",
+  "icon": "💧",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 159؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. مسودة بانتظار المراجع الشرعي.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_159"
+    },
+    {
+      "type": "order",
+      "question": "رتّب خطوات الوضوء",
+      "items": [
+        "غسل الكفين",
+        "المضمضة والاستنشاق",
+        "غسل الوجه",
+        "غسل اليدين إلى المرفقين",
+        "مسح الرأس",
+        "غسل الرجلين"
+      ]
+    },
+    {
+      "type": "choose",
+      "question": "كم مرة غسل اليدين إلى المرفقين في الحديث؟",
+      "options": [
+        "مرة",
+        "ثلاث مرات",
+        "عشر مرات"
+      ],
+      "answer": 1,
+      "prompt": "🔢"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}
