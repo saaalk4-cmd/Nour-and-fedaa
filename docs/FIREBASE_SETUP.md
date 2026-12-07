@@ -10,7 +10,7 @@
   3. Storage: فعّله، ثم الصق `storage.rules` وانشر.
   4. Google Cloud Console > APIs & Services > Credentials: قيّد مفتاح Android على الحزمة `com.buraq.buraq` (وأضف SHA-1 عند توفر مفتاح التوقيع).
 - ✅ الدخول بحساب جوجل في الكود (زر «الدخول بحساب جوجل» في شاشة الحساب). الزر مخفي لحد ما تتعمل الخطوات دي:
-  1. Firebase Console ← Authentication ← Sign-in method ← فعّل **Google**، وانسخ **Web client ID** من «Web SDK configuration» وحطّه في `kGoogleWebClientId` في `lib/firebase_options.dart`.
+  1. ✅ (٧ ديسمبر ٢٠٢٦) Firebase Console ← Authentication ← Sign-in method ← فعّل **Google**، وانسخ **Web client ID** من «Web SDK configuration» وحطّه في `kGoogleWebClientId` في `lib/firebase_options.dart`.
   2. مفتاح توقيع ثابت: اعمل مفتاح الرفع وضيف الأسرار الأربعة في GitHub (docs/RELEASE.md). من غيره كل بناء بيتوقّع بمفتاح جديد والدخول بجوجل بيفشل.
   3. بعد أول بناء موقّع، انسخ بصمة **SHA-1** من ملخص البناء على GitHub (خطوة «Signing fingerprints») وضيفها في Firebase ← Project settings ← تطبيق Android ← Add fingerprint.
   4. بعد النشر على Google Play: ضيف كمان SHA-1 بتاع **App signing key** من Play Console ← App integrity.
