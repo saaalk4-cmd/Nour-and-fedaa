@@ -54,7 +54,8 @@
         "ينام",
         "يلعب بالكرة"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_91d412346f26.mp3"
     },
     {
       "type": "reward",
