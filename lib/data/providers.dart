@@ -18,6 +18,7 @@ import 'repositories/progress_repository.dart';
 import 'repositories/review_repository.dart';
 import 'repositories/session_repository.dart';
 import 'repositories/settings_repository.dart';
+import '../domain/course_level.dart';
 import '../domain/course_session.dart';
 import 'repositories/usage_repository.dart';
 import '../domain/hadith.dart';
@@ -174,6 +175,27 @@ final todaySessionProvider = FutureProvider.autoDispose<
   final today = pickTodaySession(all, done);
   if (today == null) return null;
   return (session: today, done: done, total: all.length);
+});
+
+/// الطفل خلّص كل حصص مستواه، والمستوى اللي بعده جاهز (null = لسه).
+final levelUpProvider = FutureProvider.autoDispose<
+    ({Child child, CourseLevel from, CourseLevel to})?>((ref) async {
+  final child = await ref.watch(selectedChildProvider.future);
+  if (child == null) return null;
+  final repo = ref.watch(sessionRepositoryProvider);
+  final from = child.course();
+  final to = from.next;
+  if (to == null) return null;
+  final all = await repo.forLevel(from);
+  if (all.isEmpty) return null;
+  final done = {
+    for (final (id, _)
+        in await ref.watch(progressRepositoryProvider).completed(child.id))
+      id
+  };
+  if (!all.every((s) => s.isDone(done))) return null;
+  if ((await repo.forLevel(to)).isEmpty) return null;
+  return (child: child, from: from, to: to);
 });
 
 /// حصة بعينها برقمها.

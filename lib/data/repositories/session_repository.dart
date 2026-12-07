@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 
 import '../../domain/age_band.dart';
+import '../../domain/course_level.dart';
 import '../../domain/course_session.dart';
 import '../models/child.dart';
 
@@ -14,9 +15,12 @@ class SessionRepository {
   /// منهج الفئة (المستوى الأكبر فيها).
   Future<List<CourseSession>> forBand(AgeBand band) => _load(band.name);
 
-  /// منهج الطفل نفسه: البراعم دون الثالثة لهم مستوى «براعم صغار».
+  /// منهج الطفل نفسه: منهج المستوى اللي هو فيه دلوقتي.
   Future<List<CourseSession>> forChild(Child c, {DateTime? now}) =>
-      _load(courseKeyFor(c.band(now: now), c.ageYears(now: now)));
+      forLevel(c.course(now: now));
+
+  /// منهج مستوى بعينه (فاضي لو المستوى لسه ما اتكتبش).
+  Future<List<CourseSession>> forLevel(CourseLevel level) => _load(level.key);
 
   Future<List<CourseSession>> _load(String key) async {
     final cached = _cache[key];
@@ -31,13 +35,6 @@ class SessionRepository {
   }
 }
 
-/// اسم ملف المنهج: البراعم من سنتين لأقل من ثلاث سنوات يأخذون المستوى الأول.
+/// اسم ملف المنهج لأول مستوى في الفئة على قد السن.
 String courseKeyFor(AgeBand band, int ageYears) =>
-    band == AgeBand.buraem && ageYears < 3 ? 'buraem_small' : band.name;
-
-/// اسم المستوى للعرض (null = الفئة مستوى واحد).
-String? courseLevelLabel(AgeBand band, int ageYears) => band != AgeBand.buraem
-    ? null
-    : ageYears < 3
-        ? 'براعم صغار (2–3)'
-        : 'براعم (3–4)';
+    CourseLevel.startFor(band, ageYears).key;

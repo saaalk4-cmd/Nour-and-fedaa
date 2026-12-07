@@ -106,9 +106,6 @@ void main() {
     expect(courseKeyFor(AgeBand.buraem, 2), 'buraem_small');
     expect(courseKeyFor(AgeBand.buraem, 3), 'buraem');
     expect(courseKeyFor(AgeBand.atfal, 6), 'atfal');
-    expect(courseLevelLabel(AgeBand.buraem, 2), isNotNull);
-    expect(courseLevelLabel(AgeBand.buraem, 4), isNotNull);
-    expect(courseLevelLabel(AgeBand.nashia, 9), isNull);
   });
 
   test('today session: first unfinished, then the last when all done', () {
@@ -232,7 +229,8 @@ void main() {
     expect(arabic, [...arabic]..sort());
   });
 
-  test('nashia: shortest surahs first, themed units without repeats, a reading per unit',
+  test(
+      'nashia: shortest surahs first, themed units without repeats, a reading per unit',
       () async {
     final all = await SessionRepository().forBand(AgeBand.nashia);
     final repo = LessonRepository();
@@ -258,7 +256,8 @@ void main() {
     }
   });
 
-  test('murahiqun: shortest surahs first, themed units without repeats, a reading per unit',
+  test(
+      'murahiqun: shortest surahs first, themed units without repeats, a reading per unit',
       () async {
     final all = await SessionRepository().forBand(AgeBand.murahiqun);
     final repo = LessonRepository();

@@ -7,6 +7,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/brand_mark.dart';
 import '../../data/models/child.dart';
 import '../../data/providers.dart';
+import 'level_up_card.dart';
 import '../../domain/arabic_digits.dart';
 import 'daily_routine.dart';
 import 'home_shared.dart';
@@ -179,6 +180,9 @@ class _TodaySessionButton extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    if (ref.watch(levelUpProvider).valueOrNull != null) {
+      return const LevelUpCard();
+    }
     final today = ref.watch(todaySessionProvider).valueOrNull;
     if (today == null) return const SizedBox.shrink();
     final s = today.session;

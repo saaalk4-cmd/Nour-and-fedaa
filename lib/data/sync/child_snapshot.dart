@@ -1,5 +1,6 @@
 import 'package:sqflite/sqflite.dart';
 
+import '../../domain/course_level.dart';
 import '../db/app_database.dart';
 import 'cloud_id.dart';
 
@@ -33,6 +34,7 @@ class ChildSnapshot {
       'birth_year': c['birth_year'],
       'birth_month': c['birth_month'],
       'band_override': c['band_override'],
+      'course_level': c['course_level'],
       'stars': c['stars'],
       'points': c['points'],
       'progress': {
@@ -73,6 +75,7 @@ class ChildSnapshot {
           'birth_year': d['birth_year'],
           'birth_month': d['birth_month'],
           'band_override': d['band_override'],
+          'course_level': d['course_level'],
           'stars': cloudStars,
           'points': (d['points'] as num?)?.toInt() ?? 0,
           'cloud_id': cloudId,
@@ -82,6 +85,15 @@ class ChildSnapshot {
         final localStars = existing.first['stars']! as int;
         if (cloudStars > localStars) {
           await txn.update('children', {'stars': cloudStars},
+              where: 'id = ?', whereArgs: [id]);
+        }
+        // المستوى ما بيرجعش لورا: ناخد الأعلى من الجهازين.
+        final cloudLevel = CourseLevel.byKey(d['course_level'] as String?);
+        final localLevel =
+            CourseLevel.byKey(existing.first['course_level'] as String?);
+        if (cloudLevel != null &&
+            (localLevel == null || cloudLevel.index > localLevel.index)) {
+          await txn.update('children', {'course_level': cloudLevel.key},
               where: 'id = ?', whereArgs: [id]);
         }
       }

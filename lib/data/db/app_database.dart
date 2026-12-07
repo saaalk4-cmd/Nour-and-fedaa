@@ -42,7 +42,7 @@ class AppDatabase {
     final dir = await getDatabasesPath();
     return openDatabase(
       p.join(dir, 'buraq.db'),
-      version: 6,
+      version: 7,
       onCreate: _onCreate,
       onUpgrade: _onUpgrade,
     );
@@ -129,6 +129,7 @@ class AppDatabase {
         birth_year INTEGER NOT NULL,
         birth_month INTEGER NOT NULL,
         band_override TEXT,
+        course_level TEXT,
         cloud_id TEXT,
         stars INTEGER NOT NULL DEFAULT 0,
         points INTEGER NOT NULL DEFAULT 0
@@ -164,6 +165,10 @@ class AppDatabase {
     }
     if (oldVersion < 6) {
       await _createQuranCache(db);
+    }
+    if (oldVersion < 7 && oldVersion >= 2) {
+      // v7: المستوى اللي وصله الطفل في المنهج.
+      await db.execute('ALTER TABLE children ADD COLUMN course_level TEXT');
     }
   }
 }

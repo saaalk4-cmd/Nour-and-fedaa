@@ -1,4 +1,5 @@
 import '../../domain/age_band.dart';
+import '../../domain/course_level.dart';
 
 /// أفاتارات تجريدية (بلا وجوه أو تجسيد).
 class Avatars {
@@ -22,6 +23,7 @@ class Child {
     required this.birthYear,
     required this.birthMonth,
     this.bandOverride,
+    this.courseLevel,
     this.stars = 0,
     this.points = 0,
     this.cloudId,
@@ -37,6 +39,9 @@ class Child {
 
   /// إن غيّر ولي الأمر المسار عن المقترح من العمر.
   final AgeBand? bandOverride;
+
+  /// المستوى اللي وصله الطفل بعد ما خلّص مستوى قبله (null = أول مستوى لفئته).
+  final CourseLevel? courseLevel;
   final int stars;
   final int points;
 
@@ -45,9 +50,17 @@ class Child {
 
   int ageYears({DateTime? now}) => ageInYears(birthYear, birthMonth, now: now);
 
-  /// المسار المعروض: المختار يدويًا، وإلا المقترح من العمر.
-  AgeBand band({DateTime? now}) =>
-      bandOverride ?? bandForAge(ageYears(now: now));
+  /// المسار المعروض: فئة المستوى الحالي.
+  AgeBand band({DateTime? now}) => course(now: now).band;
+
+  /// مستوى المنهج الحالي: المستوى اللي وصله بعد ما خلّص اللي قبله،
+  /// إلا لو سنّه (أو الفئة اللي اختارها ولي الأمر) بيبدأ من مستوى أعلى.
+  CourseLevel course({DateTime? now}) {
+    final age = ageYears(now: now);
+    final start = CourseLevel.startFor(bandOverride ?? bandForAge(age), age);
+    final reached = courseLevel;
+    return reached == null || start.index > reached.index ? start : reached;
+  }
 
   /// المستوى يرتفع كل 10 نجوم.
   int get level => stars ~/ 10 + 1;
@@ -61,6 +74,7 @@ class Child {
         birthYear: m['birth_year']! as int,
         birthMonth: m['birth_month']! as int,
         bandOverride: AgeBand.byName(m['band_override'] as String?),
+        courseLevel: CourseLevel.byKey(m['course_level'] as String?),
         stars: (m['stars'] as int?) ?? 0,
         points: (m['points'] as int?) ?? 0,
         cloudId: m['cloud_id'] as String?,

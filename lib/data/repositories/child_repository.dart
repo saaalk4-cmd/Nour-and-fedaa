@@ -2,6 +2,7 @@ import '../db/app_database.dart';
 import '../sync/cloud_id.dart';
 import '../models/child.dart';
 import '../../domain/age_band.dart';
+import '../../domain/course_level.dart';
 
 class ChildRepository {
   Future<List<Child>> all() async {
@@ -34,10 +35,18 @@ class ChildRepository {
     final db = await AppDatabase.instance.database;
     await db.update(
       'children',
-      {'band_override': band?.name},
+      // تغيير الفئة يدويًا يرجّع الطفل لأول مستوى فيها.
+      {'band_override': band?.name, 'course_level': null},
       where: 'id = ?',
       whereArgs: [id],
     );
+  }
+
+  /// ينقل الطفل لمستوى منهج (بعد ما يخلّص اللي قبله).
+  Future<void> setCourseLevel(int id, CourseLevel level) async {
+    final db = await AppDatabase.instance.database;
+    await db.update('children', {'course_level': level.key},
+        where: 'id = ?', whereArgs: [id]);
   }
 
   Future<int> completedLessons(int childId) async {

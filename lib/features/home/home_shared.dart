@@ -6,6 +6,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/tactile.dart';
 import '../../data/providers.dart';
 import '../../domain/arabic_digits.dart';
+import 'level_up_card.dart';
 
 /// شريط التنقل السفلي: كبسولة عائمة، والتبويب الحالي ذهبي.
 class HomeTabs extends StatelessWidget {
@@ -202,6 +203,9 @@ class TodaySessionCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    if (ref.watch(levelUpProvider).valueOrNull != null) {
+      return const LevelUpCard();
+    }
     final today = ref.watch(todaySessionProvider).valueOrNull;
     if (today == null) return const SizedBox.shrink();
     final s = today.session;
