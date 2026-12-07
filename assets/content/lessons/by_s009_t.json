@@ -5,7 +5,7 @@
   "section": "course",
   "band": "buraem",
   "source_type": "educational",
-  "source_note": "مراجعة حروف الوحدة.",
+  "source_note": "مراجعة أصوات سبق تعلّمها.",
   "content_verified": true,
   "steps": [
     {
@@ -29,28 +29,6 @@
       ],
       "answer": 2,
       "audio": "assets/audio/by/letterq_01.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "أيّ صورة تبدأ بصوت دَ؟",
-      "options": [
-        "🐪",
-        "🐻",
-        "✉️"
-      ],
-      "answer": 1,
-      "audio": "assets/audio/by/letterq_02.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "أيّ صورة تبدأ بصوت تَ؟",
-      "options": [
-        "🍎",
-        "🦒",
-        "🌙"
-      ],
-      "answer": 0,
-      "audio": "assets/audio/by/letterq_03.mp3"
     },
     {
       "type": "reward",

@@ -1,0 +1,27 @@
+{
+  "id": "bs_s052_t",
+  "title": "أسمع: جمل",
+  "icon": "🐪",
+  "section": "course",
+  "band": "buraem",
+  "source_type": "educational",
+  "source_note": "لعب بالأصوات: كلمة مألوفة وصوتها الأول، بلا تعليم حروف.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "listen",
+      "prompt": "🐪",
+      "audio": "assets/audio/by/letter_13.mp3"
+    },
+    {
+      "type": "repeat",
+      "times": 2,
+      "prompt": "🐪"
+    },
+    {
+      "type": "reward",
+      "stars": 2
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

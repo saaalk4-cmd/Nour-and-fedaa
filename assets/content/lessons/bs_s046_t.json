@@ -1,0 +1,37 @@
+{
+  "id": "bs_s046_t",
+  "title": "مشاركة اللعب",
+  "icon": "🧸",
+  "section": "course",
+  "band": "buraem",
+  "source_type": "educational",
+  "source_note": "محتوى تربوي عام. مبني على نصوص البراعم التي روجعت شرعيًا (٢٨ نوفمبر ٢٠٢٦)؛ أسئلة اللعبة وجمل الربط جديدة وتحتاج مراجعة.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "listen",
+      "prompt": "🧸",
+      "audio": "assets/audio/t_akhlaq_share.mp3"
+    },
+    {
+      "type": "repeat",
+      "times": 2,
+      "prompt": "🧸"
+    },
+    {
+      "type": "choose",
+      "question": "نَلْعَبُ مَعَ أَصْحَابِنَا وَنَتَشَارَكُ الأَلْعَابَ؟",
+      "options": [
+        "👍",
+        "👎"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/by/q_share_0.mp3"
+    },
+    {
+      "type": "reward",
+      "stars": 2
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

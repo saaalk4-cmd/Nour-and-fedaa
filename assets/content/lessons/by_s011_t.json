@@ -1,7 +1,7 @@
 {
   "id": "by_s011_t",
-  "title": "صوت ن",
-  "icon": "🐝",
+  "title": "صوت د",
+  "icon": "🐻",
   "section": "course",
   "band": "buraem",
   "source_type": "educational",
@@ -10,46 +10,46 @@
   "steps": [
     {
       "type": "listen",
-      "prompt": "🐝",
-      "audio": "assets/audio/t_letters_05.mp3"
+      "prompt": "🐻",
+      "audio": "assets/audio/t_letters_03.mp3"
     },
     {
       "type": "repeat",
       "times": 3,
-      "prompt": "🐝"
+      "prompt": "🐻"
     },
     {
       "type": "choose",
-      "question": "أيّ صورة تبدأ بصوت نَ؟",
+      "question": "أيّ صورة تبدأ بصوت دَ؟",
+      "options": [
+        "🌹",
+        "🌽",
+        "🐻"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/by/letterq_02.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ صورة تبدأ بصوت بَ؟",
+      "options": [
+        "🌹",
+        "🚀",
+        "🦆"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/by/letterq_01.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ صورة تبدأ بصوت دَ؟",
       "options": [
         "🐪",
-        "🐝",
-        "🐸"
+        "🐻",
+        "✉️"
       ],
       "answer": 1,
-      "audio": "assets/audio/by/letterq_04.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "أيّ صورة تبدأ بصوت تَ؟",
-      "options": [
-        "🐪",
-        "🍎",
-        "✈️"
-      ],
-      "answer": 1,
-      "audio": "assets/audio/by/letterq_03.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "أيّ صورة تبدأ بصوت نَ؟",
-      "options": [
-        "🐝",
-        "🦒",
-        "☁️"
-      ],
-      "answer": 0,
-      "audio": "assets/audio/by/letterq_04.mp3"
+      "audio": "assets/audio/by/letterq_02.mp3"
     },
     {
       "type": "reward",

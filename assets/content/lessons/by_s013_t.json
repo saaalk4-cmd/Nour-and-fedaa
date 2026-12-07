@@ -1,7 +1,7 @@
 {
   "id": "by_s013_t",
-  "title": "صوت ف",
-  "icon": "🦋",
+  "title": "صوت ت",
+  "icon": "🍎",
   "section": "course",
   "band": "buraem",
   "source_type": "educational",
@@ -10,46 +10,46 @@
   "steps": [
     {
       "type": "listen",
-      "prompt": "🦋",
-      "audio": "assets/audio/t_letters_06.mp3"
+      "prompt": "🍎",
+      "audio": "assets/audio/t_letters_04.mp3"
     },
     {
       "type": "repeat",
       "times": 3,
-      "prompt": "🦋"
+      "prompt": "🍎"
     },
     {
       "type": "choose",
-      "question": "أيّ صورة تبدأ بصوت فَ؟",
+      "question": "أيّ صورة تبدأ بصوت تَ؟",
+      "options": [
+        "🍎",
+        "✋",
+        "🚀"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/by/letterq_03.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ صورة تبدأ بصوت دَ؟",
+      "options": [
+        "🐻",
+        "✋",
+        "🐸"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/by/letterq_02.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ صورة تبدأ بصوت تَ؟",
       "options": [
         "☀️",
-        "✈️",
-        "🦋"
+        "🍇",
+        "🍎"
       ],
       "answer": 2,
-      "audio": "assets/audio/by/letterq_05.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "أيّ صورة تبدأ بصوت نَ؟",
-      "options": [
-        "☀️",
-        "✉️",
-        "🐝"
-      ],
-      "answer": 2,
-      "audio": "assets/audio/by/letterq_04.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "أيّ صورة تبدأ بصوت فَ؟",
-      "options": [
-        "🐇",
-        "🦋",
-        "🌙"
-      ],
-      "answer": 1,
-      "audio": "assets/audio/by/letterq_05.mp3"
+      "audio": "assets/audio/by/letterq_03.mp3"
     },
     {
       "type": "reward",

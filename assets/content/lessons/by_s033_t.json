@@ -1,7 +1,7 @@
 {
   "id": "by_s033_t",
-  "title": "صوت ج",
-  "icon": "🐪",
+  "title": "صوت ل",
+  "icon": "🍋",
   "section": "course",
   "band": "buraem",
   "source_type": "educational",
@@ -10,46 +10,46 @@
   "steps": [
     {
       "type": "listen",
-      "prompt": "🐪",
-      "audio": "assets/audio/by/letter_13.mp3"
+      "prompt": "🍋",
+      "audio": "assets/audio/t_letters_08.mp3"
     },
     {
       "type": "repeat",
       "times": 3,
-      "prompt": "🐪"
+      "prompt": "🍋"
     },
     {
       "type": "choose",
-      "question": "أيّ صورة تبدأ بصوت جَ؟",
+      "question": "أيّ صورة تبدأ بصوت لَ؟",
       "options": [
-        "✈️",
-        "🐪",
-        "🐻"
+        "🐇",
+        "🍋",
+        "🍇"
       ],
       "answer": 1,
-      "audio": "assets/audio/by/letterq_13.mp3"
+      "audio": "assets/audio/by/letterq_07.mp3"
     },
     {
       "type": "choose",
-      "question": "أيّ صورة تبدأ بصوت يَ؟",
+      "question": "أيّ صورة تبدأ بصوت سَ؟",
       "options": [
-        "✈️",
-        "✋",
-        "🍎"
+        "🐇",
+        "🐟",
+        "☁️"
       ],
       "answer": 1,
-      "audio": "assets/audio/by/letterq_12.mp3"
+      "audio": "assets/audio/by/letterq_06.mp3"
     },
     {
       "type": "choose",
-      "question": "أيّ صورة تبدأ بصوت جَ؟",
+      "question": "أيّ صورة تبدأ بصوت لَ؟",
       "options": [
-        "🐪",
-        "🍇",
-        "🐟"
+        "🍋",
+        "🐑",
+        "🍌"
       ],
       "answer": 0,
-      "audio": "assets/audio/by/letterq_13.mp3"
+      "audio": "assets/audio/by/letterq_07.mp3"
     },
     {
       "type": "reward",

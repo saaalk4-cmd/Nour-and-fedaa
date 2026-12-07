@@ -171,24 +171,40 @@ def listen(key, prompt=None):
     return s
 
 # ---------- القرآن ----------
-SURAHS = [(1, 'الفاتحة', 'الفَاتِحَةِ'), (112, 'الإخلاص', 'الإِخْلَاصِ'), (113, 'الفلق', 'الفَلَقِ'),
-          (114, 'الناس', 'النَّاسِ'), (108, 'الكوثر', 'الكَوْثَرِ'), (103, 'العصر', 'العَصْرِ'),
-          (110, 'النصر', 'النَّصْرِ')]
+# الأقصر أولًا (الكوثر والعصر والنصر ثلاث آيات)، والفاتحة (سبع آيات) آخرًا وقد سمعها الطفل في الصلاة طوال السنة.
+SURAHS = [(112, 'الإخلاص', 'الإِخْلَاصِ'), (108, 'الكوثر', 'الكَوْثَرِ'), (103, 'العصر', 'العَصْرِ'),
+          (110, 'النصر', 'النَّصْرِ'), (113, 'الفلق', 'الفَلَقِ'), (114, 'الناس', 'النَّاسِ'),
+          (1, 'الفاتحة', 'الفَاتِحَةِ')]
 for n, _, voc in SURAHS:
     clip(f'surah_listen_{n}', f'هَيَّا نَسْمَعُ سُورَةَ {voc}.')
     clip(f'surah_repeat_{n}', f'هَيَّا نُرَدِّدُ سُورَةَ {voc}.')
 
+UNIT_TITLES = ['أنا وربي', 'طعامي', 'يومي ونومي', 'صلاتي', 'أخلاقي', 'نبيي', 'مراجعة السنة']
+
+# المستوى الثاني (٣–٤ سنوات): عشرة أصوات فقط، كل صوت يُقدَّم ثم يُراجَع، ثم مراجعة تراكمية.
 UNITS = [
- ('أنا وربي', ['م', 'ب', 'د', 'ت'], ['greet', 'thanks', 'khalaq', ('mix', ['greet', 'thanks', 'khalaq'])]),
- ('طعامي', ['ن', 'ف', 'س', 'ل'], ['food', 'after_meal', 'wahid', 'share']),
- ('يومي ونومي', ['ر', 'ك', 'هـ', 'و'], ['sleep', 'wake', ('mix', ['khalaq', 'wahid']), 'tidy']),
- ('صلاتي', ['ي', 'ج', 'ش', 'ز'], ['takbir', 'ruku', 'sujud', 'salah_all']),
- ('أخلاقي', ['أ', 'ح', 'خ', 'ذ'], ['kind_word', 'sneeze', ('mix', ['wahid', 'nabi']), 'mercy']),
- ('نبيي', ['ص', 'ض', 'ط', 'ظ'], ['respect', ('mix', ['greet', 'thanks']), 'nabi', ('mix', ['food', 'sleep', 'sneeze'])]),
- ('مراجعة السنة', ['ع', 'غ', 'ق', 'ث'], [('mix', ['food', 'after_meal', 'sleep', 'sneeze']),
-                                       ('mix', ['khalaq', 'wahid', 'nabi']),
-                                       ('mix', POSTURES),
-                                       ('mix', ['thanks', 'share', 'tidy', 'kind_word'])]),
+ (['م', 'ب'], ['greet', 'thanks', 'khalaq', ('mix', ['greet', 'thanks', 'khalaq'])]),
+ (['د', 'ت'], ['food', 'after_meal', 'wahid', 'share']),
+ (['ن', 'ف'], ['sleep', 'wake', ('mix', ['khalaq', 'wahid']), 'tidy']),
+ (['س', 'ل'], ['takbir', 'ruku', 'sujud', 'salah_all']),
+ (['ر', 'ك'], ['kind_word', 'sneeze', ('mix', ['wahid', 'nabi']), 'mercy']),
+ (['م', 'ب', 'د', 'ت', 'ن'], ['respect', ('mix', ['greet', 'thanks']), 'nabi', ('mix', ['food', 'sleep', 'sneeze'])]),
+ (['ف', 'س', 'ل', 'ر', 'ك'], [('mix', ['food', 'after_meal', 'sleep', 'sneeze']),
+                             ('mix', ['khalaq', 'wahid', 'nabi']),
+                             ('mix', POSTURES),
+                             ('mix', ['thanks', 'share', 'tidy', 'kind_word'])]),
+]
+
+# المستوى الأول (٢–٣ سنوات): بلا تعليم حروف. سماع وتقليد: كلمة مألوفة وصوتها الأول،
+# ومحور اليوم بسؤال واحد فقط، مع تكرار المحاور (التكرار أنفع لهذا السن).
+SMALL_UNITS = [
+ (['م', 'ب', 'د'], ['greet', 'thanks', 'khalaq', 'wahid']),
+ (['ت', 'س', 'ع'], ['food', 'after_meal', 'share', 'thanks']),
+ (['ق', 'ش', 'ي'], ['sleep', 'wake', 'tidy', 'khalaq']),
+ (['ك', 'ن', 'ف'], ['takbir', 'ruku', 'sujud', 'salah_all']),
+ (['أ', 'ح', 'خ'], ['kind_word', 'sneeze', 'mercy', 'share']),
+ (['ج', 'ز', 'ض'], ['nabi', 'respect', 'greet', 'kind_word']),
+ (['م', 'ب', 'ت'], ['food', 'sleep', 'salah_all', 'mercy']),
 ]
 
 def lesson(id_, title, icon, source, note, steps):
@@ -199,74 +215,134 @@ def lesson(id_, title, icon, source, note, steps):
         d['audio_license'] = LIC
     return d
 
-def quran_lesson(sid, unit_i, k):
+QURAN_NOTE = ('النص من مشروع تنزيل عبر AlQuran Cloud، والتلاوة للشيخ محمد أيوب (مجمع الملك فهد) أونلاين. '
+              'ترخيص التلاوة مؤكَّد بقرار صاحب المشروع (٢٧ نوفمبر ٢٠٢٦). جملة التحية جديدة وتحتاج مراجعة.')
+
+def quran_lesson(sid, unit_i, k, small=False):
     n, name, _ = SURAHS[unit_i]
-    full = k >= 8
-    first = k == 1 or full
-    steps = [listen(f'surah_listen_{n}' if first else f'surah_repeat_{n}', '📖'),
-             {'type': 'surah', 'surah': n, 'repeat_each': 1 if first else 3}]
-    if k == 9:
-        steps.append({'type': 'surah', 'surah': n, 'repeat_each': 3})
+    if small:
+        # سماع بلا ضغط حفظ: مرة، ثم مرتان في الحصص الزوجية.
+        steps = [listen(f'surah_listen_{n}', '📖'),
+                 {'type': 'surah', 'surah': n, 'repeat_each': 1 if k % 2 else 2}]
+    else:
+        full = k >= 8
+        first = k == 1 or full
+        steps = [listen(f'surah_listen_{n}' if first else f'surah_repeat_{n}', '📖'),
+                 {'type': 'surah', 'surah': n, 'repeat_each': 1 if first else 3}]
+        if k == 9:
+            steps.append({'type': 'surah', 'surah': n, 'repeat_each': 3})
     if k == 10 and unit_i > 0:
         pn = SURAHS[unit_i - 1][0]
         steps += [listen(f'surah_listen_{pn}', '📖'), {'type': 'surah', 'surah': pn, 'repeat_each': 1}]
-    note = ('النص من مشروع تنزيل عبر AlQuran Cloud، والتلاوة للشيخ محمد أيوب (مجمع الملك فهد) أونلاين. '
-            'ترخيص التلاوة مؤكَّد بقرار صاحب المشروع (٢٧ نوفمبر ٢٠٢٦). جملة التحية جديدة وتحتاج مراجعة.')
-    return lesson(f'{sid}_q', f'سورة {name}', '📖', 'quran', note, steps)
+    return lesson(f'{sid}_q', f'سورة {name}', '📖', 'quran', QURAN_NOTE, steps)
 
-def topic_lesson(sid, unit_i, k, letters, topics):
-    if k in (1, 3, 5, 7):
-        li = (k - 1) // 2
-        l = letters[li]
-        idx = LETTER_KEYS.index(l)
-        emo = LETTERS[l][2]
-        prev = letters[li - 1] if li > 0 else (UNITS[unit_i - 1][1][-1] if unit_i > 0 else l)
-        steps = [listen(f'letter_{idx:02d}', emo), {'type': 'repeat', 'times': 3, 'prompt': emo},
-                 letter_question(l, 0), letter_question(prev, 1), letter_question(l, 2)]
-        return lesson(f'{sid}_t', f'صوت {l}', emo, 'educational', 'محتوى لغوي: صوت الحرف وكلمة تبدأ به.', steps)
-    if k == 9:
-        steps = [letter_question(l, j) for j, l in enumerate(letters)]
-        return lesson(f'{sid}_t', 'مراجعة الحروف', '🔤', 'educational', 'مراجعة حروف الوحدة.', steps)
-    if k == 10:
-        t0 = topics[0] if isinstance(topics[0], str) else topics[0][1][0]
-        steps = [letter_question(letters[0], 1), letter_question(letters[2], 2)] + topic_questions(t0)[:1]
-        t2 = topics[2] if isinstance(topics[2], str) else topics[2][1][0]
-        steps += topic_questions(t2)[:1]
-        return lesson(f'{sid}_t', f'احتفال وحدة «{UNITS[unit_i][0]}»', '🎉', 'educational',
-                      REVIEWED, steps)
-    t = topics[(k - 2) // 2]
-    if isinstance(t, tuple):
-        keys = t[1]
-        steps = []
-        for key in keys:
-            steps += (topic_questions(key)[:1] if key not in POSTURES else topic_questions(key))
-        if keys == POSTURES:
-            steps = [listen('salah_all', '🕌')] + steps
-        srcs = {TOPICS[x]['source'] for x in keys}
-        src = 'sahih_sunnah' if 'sahih_sunnah' in srcs else ('quran' if 'quran' in srcs else 'educational')
-        return lesson(f'{sid}_t', 'مراجعة', '🔁', src, REVIEWED, steps)
-    T = TOPICS[t]
-    qs = topic_questions(t)
-    if t == 'salah_all':
+def _plain(word):
+    return ''.join(ch for ch in word if not ('\u064b' <= ch <= '\u0652'))
+
+def sound_play(sid, l):
+    """المستوى الأول: يسمع الكلمة وصوتها الأول ويردّدها، بلا سؤال."""
+    idx = LETTER_KEYS.index(l)
+    snd, word, emo, _ = LETTERS[l]
+    steps = [listen(f'letter_{idx:02d}', emo), {'type': 'repeat', 'times': 2, 'prompt': emo}]
+    return lesson(f'{sid}_t', f'أسمع: {_plain(word)}', emo, 'educational',
+                  'لعب بالأصوات: كلمة مألوفة وصوتها الأول، بلا تعليم حروف.', steps)
+
+def letter_lesson(sid, l, prev):
+    idx = LETTER_KEYS.index(l)
+    emo = LETTERS[l][2]
+    steps = [listen(f'letter_{idx:02d}', emo), {'type': 'repeat', 'times': 3, 'prompt': emo},
+             letter_question(l, 0), letter_question(prev, 1), letter_question(l, 2)]
+    return lesson(f'{sid}_t', f'صوت {l}', emo, 'educational', 'محتوى لغوي: صوت الحرف وكلمة تبدأ به.', steps)
+
+def letter_review(sid, title, letters):
+    steps = [letter_question(l, j % 3) for j, l in enumerate(letters)]
+    return lesson(f'{sid}_t', title, '🔤', 'educational', 'مراجعة أصوات سبق تعلّمها.', steps)
+
+def topic_only(sid, key, max_q=None):
+    T = TOPICS[key]
+    qs = topic_questions(key)
+    if key == 'salah_all':
         qs = [q for p in POSTURES for q in topic_questions(p)]
-    steps = [listen(T['listen'], T['icon']), {'type': 'repeat', 'times': 3, 'prompt': T['icon']}] + qs
+    if max_q is not None:
+        qs = qs[:max_q]
+    steps = [listen(T['listen'], T['icon']), {'type': 'repeat', 'times': 3 if max_q is None else 2, 'prompt': T['icon']}] + qs
     return lesson(f'{sid}_t', T['title'], T['icon'], T['source'], f"{T['note']} {REVIEWED}", steps)
 
-def main():
+def mix_lesson(sid, keys):
+    steps = []
+    for key in keys:
+        steps += (topic_questions(key)[:1] if key not in POSTURES else topic_questions(key))
+    if keys == POSTURES:
+        steps = [listen('salah_all', '🕌')] + steps
+    srcs = {TOPICS[x]['source'] for x in keys}
+    src = 'sahih_sunnah' if 'sahih_sunnah' in srcs else ('quran' if 'quran' in srcs else 'educational')
+    return lesson(f'{sid}_t', 'مراجعة', '🔁', src, REVIEWED, steps)
+
+def celebrate(sid, unit_i, keys, letters=None):
+    steps = []
+    if letters:
+        steps += [letter_question(letters[0], 1), letter_question(letters[-1], 2)]
+    for key in keys:
+        steps += topic_questions(key)[:1]
+    return lesson(f'{sid}_t', f'احتفال وحدة «{UNIT_TITLES[unit_i]}»', '🎉', 'educational', REVIEWED, steps)
+
+def _key(t):
+    return t if isinstance(t, str) else t[1][0]
+
+def topic_lesson(sid, unit_i, k, letters, topics):
+    """المستوى الثاني (٣–٤)."""
+    if unit_i < 5:
+        a, b = letters
+        before = UNITS[unit_i - 1][0][-1] if unit_i > 0 else a
+        if k == 1: return letter_lesson(sid, a, before)
+        if k == 3: return letter_lesson(sid, b, a)
+        if k == 5: return letter_review(sid, f'مراجعة صوت {a}', [a, before, a])
+        if k == 7: return letter_review(sid, f'مراجعة صوت {b}', [b, a, b])
+        if k == 9:
+            seen = [l for u in UNITS[:unit_i + 1] for l in u[0]]
+            return letter_review(sid, 'مراجعة الحروف', list(dict.fromkeys(seen[-4:])))
+    else:
+        if k in (1, 3, 5, 7):
+            j = (k - 1) // 2
+            pick = [letters[(j + x) % len(letters)] for x in range(3)]
+            return letter_review(sid, 'مراجعة الحروف', pick)
+        if k == 9:
+            return letter_review(sid, 'مراجعة الحروف', letters)
+    if k == 10:
+        return celebrate(sid, unit_i, [_key(topics[0]), _key(topics[2])], letters)
+    t = topics[(k - 2) // 2]
+    return mix_lesson(sid, t[1]) if isinstance(t, tuple) else topic_only(sid, t)
+
+SMALL_PATTERN = {1: ('t', 0), 2: ('s', 0), 3: ('t', 1), 4: ('t', 2), 5: ('s', 1),
+                 6: ('t', 3), 7: ('t', 0), 8: ('s', 2), 9: ('t', 2)}
+
+def small_topic_lesson(sid, unit_i, k, words, topics):
+    """المستوى الأول (٢–٣)."""
+    if k == 10:
+        return celebrate(sid, unit_i, [topics[0], topics[1]])
+    kind, j = SMALL_PATTERN[k]
+    return sound_play(sid, words[j]) if kind == 's' else topic_only(sid, topics[j], max_q=1)
+
+def build(prefix, units, small, out_name):
     sessions = []
     n = 0
-    for ui, (utitle, letters, topics) in enumerate(UNITS):
+    for ui, (letters, topics) in enumerate(units):
         for k in range(1, 11):
             n += 1
-            sid = f'by_s{n:03d}'
-            a = quran_lesson(sid, ui, k)
-            b = topic_lesson(sid, ui, k, letters, topics)
+            sid = f'{prefix}_s{n:03d}'
+            a = quran_lesson(sid, ui, k, small=small)
+            b = (small_topic_lesson if small else topic_lesson)(sid, ui, k, letters, topics)
             for d in (a, b):
                 with open(os.path.join(LESSONS, d['id'] + '.json'), 'w') as f:
                     f.write(json.dumps(d, ensure_ascii=False, indent=2) + '\n')
-            sessions.append({'n': n, 'unit': ui + 1, 'unit_title': utitle, 'lessons': [a['id'], b['id']]})
-    with open(os.path.join(ROOT, 'assets/content/sessions/buraem.json'), 'w') as f:
+            sessions.append({'n': n, 'unit': ui + 1, 'unit_title': UNIT_TITLES[ui], 'lessons': [a['id'], b['id']]})
+    with open(os.path.join(ROOT, f'assets/content/sessions/{out_name}.json'), 'w') as f:
         f.write(json.dumps({'band': 'buraem', 'sessions': sessions}, ensure_ascii=False, indent=1) + '\n')
+    return sessions
+
+def main():
+    sessions = build('by', UNITS, False, 'buraem')
+    small = build('bs', SMALL_UNITS, True, 'buraem_small')
     cat = {k: {'path': p, 'text': t, 'exists': os.path.exists(os.path.join(ROOT, p))} for k, (p, t) in clips.items()}
     with open(os.path.join(ROOT, 'tool/buraem_year_clips.json'), 'w') as f:
         f.write(json.dumps(cat, ensure_ascii=False, indent=1) + '\n')
@@ -278,7 +354,7 @@ def main():
         md.append(f"| `{k}` | `{v['path']}` | {v['text']} | {'✅' if v['exists'] else '—'} |")
     with open(os.path.join(ROOT, 'docs/audio/buraem-year-scripts.md'), 'w') as f:
         f.write('\n'.join(md) + '\n')
-    print(f'{len(sessions)} sessions, {2*len(sessions)} lessons, clips {len(cat)}, missing {len(missing)} '
+    print(f'{len(sessions)}+{len(small)} sessions, {2*(len(sessions)+len(small))} lessons, clips {len(cat)}, missing {len(missing)} '
           f'({sum(len(v["text"]) for _, v in missing)} chars)')
 
 if __name__ == '__main__':

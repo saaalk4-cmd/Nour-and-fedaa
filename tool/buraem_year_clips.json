@@ -524,16 +524,6 @@
   "text": "نُحِبُّ نَبِيَّنَا مُحَمَّدًا، صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ؟",
   "exists": true
  },
- "surah_listen_1": {
-  "path": "assets/audio/by/surah_listen_1.mp3",
-  "text": "هَيَّا نَسْمَعُ سُورَةَ الفَاتِحَةِ.",
-  "exists": true
- },
- "surah_repeat_1": {
-  "path": "assets/audio/by/surah_repeat_1.mp3",
-  "text": "هَيَّا نُرَدِّدُ سُورَةَ الفَاتِحَةِ.",
-  "exists": true
- },
  "surah_listen_112": {
   "path": "assets/audio/by/surah_listen_112.mp3",
   "text": "هَيَّا نَسْمَعُ سُورَةَ الإِخْلَاصِ.",
@@ -542,26 +532,6 @@
  "surah_repeat_112": {
   "path": "assets/audio/by/surah_repeat_112.mp3",
   "text": "هَيَّا نُرَدِّدُ سُورَةَ الإِخْلَاصِ.",
-  "exists": true
- },
- "surah_listen_113": {
-  "path": "assets/audio/by/surah_listen_113.mp3",
-  "text": "هَيَّا نَسْمَعُ سُورَةَ الفَلَقِ.",
-  "exists": true
- },
- "surah_repeat_113": {
-  "path": "assets/audio/by/surah_repeat_113.mp3",
-  "text": "هَيَّا نُرَدِّدُ سُورَةَ الفَلَقِ.",
-  "exists": true
- },
- "surah_listen_114": {
-  "path": "assets/audio/by/surah_listen_114.mp3",
-  "text": "هَيَّا نَسْمَعُ سُورَةَ النَّاسِ.",
-  "exists": true
- },
- "surah_repeat_114": {
-  "path": "assets/audio/by/surah_repeat_114.mp3",
-  "text": "هَيَّا نُرَدِّدُ سُورَةَ النَّاسِ.",
   "exists": true
  },
  "surah_listen_108": {
@@ -592,6 +562,36 @@
  "surah_repeat_110": {
   "path": "assets/audio/by/surah_repeat_110.mp3",
   "text": "هَيَّا نُرَدِّدُ سُورَةَ النَّصْرِ.",
+  "exists": true
+ },
+ "surah_listen_113": {
+  "path": "assets/audio/by/surah_listen_113.mp3",
+  "text": "هَيَّا نَسْمَعُ سُورَةَ الفَلَقِ.",
+  "exists": true
+ },
+ "surah_repeat_113": {
+  "path": "assets/audio/by/surah_repeat_113.mp3",
+  "text": "هَيَّا نُرَدِّدُ سُورَةَ الفَلَقِ.",
+  "exists": true
+ },
+ "surah_listen_114": {
+  "path": "assets/audio/by/surah_listen_114.mp3",
+  "text": "هَيَّا نَسْمَعُ سُورَةَ النَّاسِ.",
+  "exists": true
+ },
+ "surah_repeat_114": {
+  "path": "assets/audio/by/surah_repeat_114.mp3",
+  "text": "هَيَّا نُرَدِّدُ سُورَةَ النَّاسِ.",
+  "exists": true
+ },
+ "surah_listen_1": {
+  "path": "assets/audio/by/surah_listen_1.mp3",
+  "text": "هَيَّا نَسْمَعُ سُورَةَ الفَاتِحَةِ.",
+  "exists": true
+ },
+ "surah_repeat_1": {
+  "path": "assets/audio/by/surah_repeat_1.mp3",
+  "text": "هَيَّا نُرَدِّدُ سُورَةَ الفَاتِحَةِ.",
   "exists": true
  }
 }

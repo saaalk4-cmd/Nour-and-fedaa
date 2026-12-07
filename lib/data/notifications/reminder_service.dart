@@ -33,7 +33,7 @@ class ReminderService {
           if (t != null) id: t,
       };
       final doneIds = {for (final (id, _) in done) id};
-      final course = await sessions.forBand(c.band());
+      final course = await sessions.forChild(c);
       final today = pickTodaySession(course, doneIds);
       final weekAgo = now.subtract(const Duration(days: 7));
       final thisWeek = course.where((s) {

@@ -167,7 +167,7 @@ final todaySessionProvider = FutureProvider.autoDispose<
     ({CourseSession session, Set<String> done, int total})?>((ref) async {
   final child = await ref.watch(selectedChildProvider.future);
   if (child == null) return null;
-  final all = await ref.watch(sessionRepositoryProvider).forBand(child.band());
+  final all = await ref.watch(sessionRepositoryProvider).forChild(child);
   final done = {
     for (final (id, _) in await ref.watch(progressRepositoryProvider).completed(child.id)) id
   };
@@ -189,7 +189,7 @@ final sessionByNumberProvider = FutureProvider.autoDispose
         int>((ref, n) async {
   final child = await ref.watch(selectedChildProvider.future);
   if (child == null) return null;
-  final all = await ref.watch(sessionRepositoryProvider).forBand(child.band());
+  final all = await ref.watch(sessionRepositoryProvider).forChild(child);
   if (n < 1 || n > all.length) return null;
   final done = {
     for (final (id, _) in await ref.watch(progressRepositoryProvider).completed(child.id)) id
@@ -212,7 +212,7 @@ final courseMapProvider = FutureProvider.autoDispose<
     ({List<CourseSession> all, Set<String> done})?>((ref) async {
   final child = await ref.watch(selectedChildProvider.future);
   if (child == null) return null;
-  final all = await ref.watch(sessionRepositoryProvider).forBand(child.band());
+  final all = await ref.watch(sessionRepositoryProvider).forChild(child);
   if (all.isEmpty) return null;
   final done = {
     for (final (id, _) in await ref.watch(progressRepositoryProvider).completed(child.id)) id
@@ -246,7 +246,7 @@ final familyChallengeProvider =
   final since = weekStart(DateTime.now());
   var done = 0;
   for (final c in kids) {
-    final course = await ref.watch(sessionRepositoryProvider).forBand(c.band());
+    final course = await ref.watch(sessionRepositoryProvider).forChild(c);
     final at = <String, DateTime>{
       for (final (id, t) in await ref.watch(progressRepositoryProvider).completed(c.id))
         if (t != null) id: t,
@@ -276,7 +276,7 @@ final offlinePrefetchProvider = FutureProvider<int>((ref) async {
   try {
     final child = await ref.read(selectedChildProvider.future);
     if (child == null) return 0;
-    final all = await ref.read(sessionRepositoryProvider).forBand(child.band());
+    final all = await ref.read(sessionRepositoryProvider).forChild(child);
     final done = {
       for (final (id, _) in await ref.read(progressRepositoryProvider).completed(child.id)) id
     };

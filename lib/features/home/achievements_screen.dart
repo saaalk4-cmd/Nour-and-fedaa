@@ -61,7 +61,7 @@ final achievementsProvider =
   }
   final ids = {for (final (id, _) in done) id};
   final course =
-      await ref.watch(sessionRepositoryProvider).forBand(child.band());
+      await ref.watch(sessionRepositoryProvider).forChild(child);
   final units = <String>[];
   final byUnit = <int, List<bool>>{};
   final titles = <int, String>{};

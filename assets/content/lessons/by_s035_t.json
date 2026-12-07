@@ -1,55 +1,45 @@
 {
   "id": "by_s035_t",
-  "title": "صوت ش",
-  "icon": "☀️",
+  "title": "مراجعة صوت س",
+  "icon": "🔤",
   "section": "course",
   "band": "buraem",
   "source_type": "educational",
-  "source_note": "محتوى لغوي: صوت الحرف وكلمة تبدأ به.",
+  "source_note": "مراجعة أصوات سبق تعلّمها.",
   "content_verified": true,
   "steps": [
     {
-      "type": "listen",
-      "prompt": "☀️",
-      "audio": "assets/audio/by/letter_14.mp3"
-    },
-    {
-      "type": "repeat",
-      "times": 3,
-      "prompt": "☀️"
+      "type": "choose",
+      "question": "أيّ صورة تبدأ بصوت سَ؟",
+      "options": [
+        "🐟",
+        "🦒",
+        "✉️"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/by/letterq_06.mp3"
     },
     {
       "type": "choose",
-      "question": "أيّ صورة تبدأ بصوت شَ؟",
+      "question": "أيّ صورة تبدأ بصوت فَ؟",
       "options": [
-        "✉️",
-        "🍎",
-        "☀️"
+        "🦋",
+        "🦒",
+        "🍇"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/by/letterq_05.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ صورة تبدأ بصوت سَ؟",
+      "options": [
+        "🐎",
+        "🦊",
+        "🐟"
       ],
       "answer": 2,
-      "audio": "assets/audio/by/letterq_14.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "أيّ صورة تبدأ بصوت جَ؟",
-      "options": [
-        "✉️",
-        "🐝",
-        "🐪"
-      ],
-      "answer": 2,
-      "audio": "assets/audio/by/letterq_13.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "أيّ صورة تبدأ بصوت شَ؟",
-      "options": [
-        "☁️",
-        "☀️",
-        "🍋"
-      ],
-      "answer": 1,
-      "audio": "assets/audio/by/letterq_14.mp3"
+      "audio": "assets/audio/by/letterq_06.mp3"
     },
     {
       "type": "reward",

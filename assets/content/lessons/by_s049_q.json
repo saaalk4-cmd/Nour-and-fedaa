@@ -1,6 +1,6 @@
 {
   "id": "by_s049_q",
-  "title": "سورة الكوثر",
+  "title": "سورة الفلق",
   "icon": "📖",
   "section": "course",
   "band": "buraem",
@@ -11,16 +11,16 @@
     {
       "type": "listen",
       "prompt": "📖",
-      "audio": "assets/audio/by/surah_listen_108.mp3"
+      "audio": "assets/audio/by/surah_listen_113.mp3"
     },
     {
       "type": "surah",
-      "surah": 108,
+      "surah": 113,
       "repeat_each": 1
     },
     {
       "type": "surah",
-      "surah": 108,
+      "surah": 113,
       "repeat_each": 3
     },
     {

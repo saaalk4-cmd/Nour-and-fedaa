@@ -1,0 +1,37 @@
+{
+  "id": "bs_s054_t",
+  "title": "إلقاء السلام",
+  "icon": "👋",
+  "section": "course",
+  "band": "buraem",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري ٦٢٣٦. مبني على نصوص البراعم التي روجعت شرعيًا (٢٨ نوفمبر ٢٠٢٦)؛ أسئلة اللعبة وجمل الربط جديدة وتحتاج مراجعة.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "listen",
+      "prompt": "👋",
+      "audio": "assets/audio/t_adab_greet.mp3"
+    },
+    {
+      "type": "repeat",
+      "times": 2,
+      "prompt": "👋"
+    },
+    {
+      "type": "choose",
+      "question": "نَقُولُ لِأَصْحَابِنَا: السَّلَامُ عَلَيْكُمْ؟",
+      "options": [
+        "👍",
+        "👎"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/by/q_greet_0.mp3"
+    },
+    {
+      "type": "reward",
+      "stars": 2
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

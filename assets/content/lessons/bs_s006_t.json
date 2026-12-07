@@ -1,0 +1,38 @@
+{
+  "id": "bs_s006_t",
+  "title": "الله واحد",
+  "icon": "☝️",
+  "section": "course",
+  "band": "buraem",
+  "source_type": "quran",
+  "source_note": "مبني على سورة الإخلاص ١ «قل هو الله أحد». مبني على نصوص البراعم التي روجعت شرعيًا (٢٨ نوفمبر ٢٠٢٦)؛ أسئلة اللعبة وجمل الربط جديدة وتحتاج مراجعة.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "listen",
+      "prompt": "☝️",
+      "audio": "assets/audio/t_know_2.mp3"
+    },
+    {
+      "type": "repeat",
+      "times": 2,
+      "prompt": "☝️"
+    },
+    {
+      "type": "choose",
+      "question": "اللَّهُ وَاحِدٌ. المِسْ إِصْبَعًا وَاحِدًا.",
+      "options": [
+        "✌️",
+        "☝️",
+        "🖐️"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/by/q_wahid_0.mp3"
+    },
+    {
+      "type": "reward",
+      "stars": 2
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

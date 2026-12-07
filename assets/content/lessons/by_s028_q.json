@@ -1,6 +1,6 @@
 {
   "id": "by_s028_q",
-  "title": "سورة الفلق",
+  "title": "سورة العصر",
   "icon": "📖",
   "section": "course",
   "band": "buraem",
@@ -11,11 +11,11 @@
     {
       "type": "listen",
       "prompt": "📖",
-      "audio": "assets/audio/by/surah_listen_113.mp3"
+      "audio": "assets/audio/by/surah_listen_103.mp3"
     },
     {
       "type": "surah",
-      "surah": 113,
+      "surah": 103,
       "repeat_each": 1
     },
     {

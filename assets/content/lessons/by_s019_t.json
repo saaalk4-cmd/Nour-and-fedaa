@@ -5,52 +5,52 @@
   "section": "course",
   "band": "buraem",
   "source_type": "educational",
-  "source_note": "مراجعة حروف الوحدة.",
+  "source_note": "مراجعة أصوات سبق تعلّمها.",
   "content_verified": true,
   "steps": [
     {
       "type": "choose",
-      "question": "أيّ صورة تبدأ بصوت نَ؟",
+      "question": "أيّ صورة تبدأ بصوت مَ؟",
       "options": [
-        "🐪",
-        "🐝",
-        "🐸"
-      ],
-      "answer": 1,
-      "audio": "assets/audio/by/letterq_04.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "أيّ صورة تبدأ بصوت فَ؟",
-      "options": [
-        "🦋",
-        "🦒",
-        "🍇"
+        "🍌",
+        "⚽",
+        "🐎"
       ],
       "answer": 0,
-      "audio": "assets/audio/by/letterq_05.mp3"
+      "audio": "assets/audio/by/letterq_00.mp3"
     },
     {
       "type": "choose",
-      "question": "أيّ صورة تبدأ بصوت سَ؟",
+      "question": "أيّ صورة تبدأ بصوت بَ؟",
       "options": [
-        "🐎",
-        "🦊",
-        "🐟"
+        "🌹",
+        "🚀",
+        "🦆"
       ],
       "answer": 2,
-      "audio": "assets/audio/by/letterq_06.mp3"
+      "audio": "assets/audio/by/letterq_01.mp3"
     },
     {
       "type": "choose",
-      "question": "أيّ صورة تبدأ بصوت لَ؟",
+      "question": "أيّ صورة تبدأ بصوت دَ؟",
       "options": [
-        "🌽",
-        "🍋",
-        "🐻"
+        "🐪",
+        "🐻",
+        "✉️"
       ],
       "answer": 1,
-      "audio": "assets/audio/by/letterq_07.mp3"
+      "audio": "assets/audio/by/letterq_02.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ صورة تبدأ بصوت تَ؟",
+      "options": [
+        "🍎",
+        "✋",
+        "🚀"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/by/letterq_03.mp3"
     },
     {
       "type": "reward",

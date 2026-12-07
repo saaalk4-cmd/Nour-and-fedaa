@@ -1,7 +1,7 @@
 {
   "id": "by_s043_t",
-  "title": "صوت ح",
-  "icon": "🐎",
+  "title": "صوت ك",
+  "icon": "⚽",
   "section": "course",
   "band": "buraem",
   "source_type": "educational",
@@ -10,46 +10,46 @@
   "steps": [
     {
       "type": "listen",
-      "prompt": "🐎",
-      "audio": "assets/audio/by/letter_17.mp3"
+      "prompt": "⚽",
+      "audio": "assets/audio/by/letter_09.mp3"
     },
     {
       "type": "repeat",
       "times": 3,
-      "prompt": "🐎"
+      "prompt": "⚽"
     },
     {
       "type": "choose",
-      "question": "أيّ صورة تبدأ بصوت حَ؟",
+      "question": "أيّ صورة تبدأ بصوت كَ؟",
       "options": [
-        "🌙",
-        "🐟",
-        "🐎"
+        "⚽",
+        "🐑",
+        "🌙"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/by/letterq_09.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ صورة تبدأ بصوت رَ؟",
+      "options": [
+        "🪶",
+        "🐑",
+        "🦊"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/by/letterq_08.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ صورة تبدأ بصوت كَ؟",
+      "options": [
+        "🚀",
+        "🐻",
+        "⚽"
       ],
       "answer": 2,
-      "audio": "assets/audio/by/letterq_17.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "أيّ صورة تبدأ بصوت أَ؟",
-      "options": [
-        "🌙",
-        "🍋",
-        "🐇"
-      ],
-      "answer": 2,
-      "audio": "assets/audio/by/letterq_16.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "أيّ صورة تبدأ بصوت حَ؟",
-      "options": [
-        "🍌",
-        "🐎",
-        "🎁"
-      ],
-      "answer": 1,
-      "audio": "assets/audio/by/letterq_17.mp3"
+      "audio": "assets/audio/by/letterq_09.mp3"
     },
     {
       "type": "reward",

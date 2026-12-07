@@ -1,55 +1,45 @@
 {
   "id": "by_s045_t",
-  "title": "صوت خ",
-  "icon": "🐑",
+  "title": "مراجعة صوت ر",
+  "icon": "🔤",
   "section": "course",
   "band": "buraem",
   "source_type": "educational",
-  "source_note": "محتوى لغوي: صوت الحرف وكلمة تبدأ به.",
+  "source_note": "مراجعة أصوات سبق تعلّمها.",
   "content_verified": true,
   "steps": [
     {
-      "type": "listen",
-      "prompt": "🐑",
-      "audio": "assets/audio/by/letter_18.mp3"
-    },
-    {
-      "type": "repeat",
-      "times": 3,
-      "prompt": "🐑"
-    },
-    {
       "type": "choose",
-      "question": "أيّ صورة تبدأ بصوت خَ؟",
-      "options": [
-        "🐑",
-        "🦊",
-        "🍋"
-      ],
-      "answer": 0,
-      "audio": "assets/audio/by/letterq_18.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "أيّ صورة تبدأ بصوت حَ؟",
+      "question": "أيّ صورة تبدأ بصوت رَ؟",
       "options": [
         "🐎",
-        "🦊",
+        "☁️",
         "🪶"
       ],
-      "answer": 0,
-      "audio": "assets/audio/by/letterq_17.mp3"
+      "answer": 2,
+      "audio": "assets/audio/by/letterq_08.mp3"
     },
     {
       "type": "choose",
-      "question": "أيّ صورة تبدأ بصوت خَ؟",
+      "question": "أيّ صورة تبدأ بصوت لَ؟",
       "options": [
-        "🦆",
-        "🌹",
-        "🐑"
+        "🐎",
+        "🌙",
+        "🍋"
       ],
       "answer": 2,
-      "audio": "assets/audio/by/letterq_18.mp3"
+      "audio": "assets/audio/by/letterq_07.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ صورة تبدأ بصوت رَ؟",
+      "options": [
+        "🌽",
+        "🪶",
+        "🦆"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/by/letterq_08.mp3"
     },
     {
       "type": "reward",

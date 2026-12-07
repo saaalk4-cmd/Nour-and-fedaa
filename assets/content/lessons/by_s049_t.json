@@ -5,52 +5,52 @@
   "section": "course",
   "band": "buraem",
   "source_type": "educational",
-  "source_note": "مراجعة حروف الوحدة.",
+  "source_note": "مراجعة أصوات سبق تعلّمها.",
   "content_verified": true,
   "steps": [
     {
       "type": "choose",
-      "question": "أيّ صورة تبدأ بصوت أَ؟",
+      "question": "أيّ صورة تبدأ بصوت سَ؟",
       "options": [
-        "☁️",
-        "🐇",
-        "🦋"
-      ],
-      "answer": 1,
-      "audio": "assets/audio/by/letterq_16.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "أيّ صورة تبدأ بصوت حَ؟",
-      "options": [
-        "🐎",
-        "🦊",
-        "🪶"
+        "🐟",
+        "🦒",
+        "✉️"
       ],
       "answer": 0,
-      "audio": "assets/audio/by/letterq_17.mp3"
+      "audio": "assets/audio/by/letterq_06.mp3"
     },
     {
       "type": "choose",
-      "question": "أيّ صورة تبدأ بصوت خَ؟",
+      "question": "أيّ صورة تبدأ بصوت لَ؟",
       "options": [
-        "🦆",
-        "🌹",
-        "🐑"
+        "🐎",
+        "🌙",
+        "🍋"
       ],
       "answer": 2,
-      "audio": "assets/audio/by/letterq_18.mp3"
+      "audio": "assets/audio/by/letterq_07.mp3"
     },
     {
       "type": "choose",
-      "question": "أيّ صورة تبدأ بصوت ذَ؟",
+      "question": "أيّ صورة تبدأ بصوت رَ؟",
       "options": [
-        "🍎",
         "🌽",
-        "☀️"
+        "🪶",
+        "🦆"
       ],
       "answer": 1,
-      "audio": "assets/audio/by/letterq_19.mp3"
+      "audio": "assets/audio/by/letterq_08.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ صورة تبدأ بصوت كَ؟",
+      "options": [
+        "⚽",
+        "🐑",
+        "🌙"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/by/letterq_09.mp3"
     },
     {
       "type": "reward",

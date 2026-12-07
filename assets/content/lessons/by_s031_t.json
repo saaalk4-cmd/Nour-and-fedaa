@@ -1,7 +1,7 @@
 {
   "id": "by_s031_t",
-  "title": "صوت ي",
-  "icon": "✋",
+  "title": "صوت س",
+  "icon": "🐟",
   "section": "course",
   "band": "buraem",
   "source_type": "educational",
@@ -10,46 +10,46 @@
   "steps": [
     {
       "type": "listen",
-      "prompt": "✋",
-      "audio": "assets/audio/by/letter_12.mp3"
+      "prompt": "🐟",
+      "audio": "assets/audio/t_letters_07.mp3"
     },
     {
       "type": "repeat",
       "times": 3,
-      "prompt": "✋"
+      "prompt": "🐟"
     },
     {
       "type": "choose",
-      "question": "أيّ صورة تبدأ بصوت يَ؟",
+      "question": "أيّ صورة تبدأ بصوت سَ؟",
       "options": [
-        "✋",
-        "🐸",
-        "🦆"
+        "🐟",
+        "🦒",
+        "✉️"
       ],
       "answer": 0,
-      "audio": "assets/audio/by/letterq_12.mp3"
+      "audio": "assets/audio/by/letterq_06.mp3"
     },
     {
       "type": "choose",
-      "question": "أيّ صورة تبدأ بصوت وَ؟",
+      "question": "أيّ صورة تبدأ بصوت فَ؟",
       "options": [
-        "🌹",
-        "🐸",
-        "🐻"
-      ],
-      "answer": 0,
-      "audio": "assets/audio/by/letterq_11.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "أيّ صورة تبدأ بصوت يَ؟",
-      "options": [
-        "✉️",
         "🦋",
-        "✋"
+        "🦒",
+        "🍇"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/by/letterq_05.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ صورة تبدأ بصوت سَ؟",
+      "options": [
+        "🐎",
+        "🦊",
+        "🐟"
       ],
       "answer": 2,
-      "audio": "assets/audio/by/letterq_12.mp3"
+      "audio": "assets/audio/by/letterq_06.mp3"
     },
     {
       "type": "reward",

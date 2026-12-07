@@ -1,6 +1,6 @@
 {
   "id": "by_s036_q",
-  "title": "سورة الناس",
+  "title": "سورة النصر",
   "icon": "📖",
   "section": "course",
   "band": "buraem",
@@ -11,11 +11,11 @@
     {
       "type": "listen",
       "prompt": "📖",
-      "audio": "assets/audio/by/surah_repeat_114.mp3"
+      "audio": "assets/audio/by/surah_repeat_110.mp3"
     },
     {
       "type": "surah",
-      "surah": 114,
+      "surah": 110,
       "repeat_each": 3
     },
     {

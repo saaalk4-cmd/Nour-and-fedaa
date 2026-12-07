@@ -1,7 +1,7 @@
 {
   "id": "by_s041_t",
-  "title": "صوت أ",
-  "icon": "🐇",
+  "title": "صوت ر",
+  "icon": "🪶",
   "section": "course",
   "band": "buraem",
   "source_type": "educational",
@@ -10,46 +10,46 @@
   "steps": [
     {
       "type": "listen",
-      "prompt": "🐇",
-      "audio": "assets/audio/by/letter_16.mp3"
+      "prompt": "🪶",
+      "audio": "assets/audio/by/letter_08.mp3"
     },
     {
       "type": "repeat",
       "times": 3,
-      "prompt": "🐇"
+      "prompt": "🪶"
     },
     {
       "type": "choose",
-      "question": "أيّ صورة تبدأ بصوت أَ؟",
+      "question": "أيّ صورة تبدأ بصوت رَ؟",
       "options": [
+        "🐎",
         "☁️",
-        "🐇",
-        "🦋"
+        "🪶"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/by/letterq_08.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ صورة تبدأ بصوت لَ؟",
+      "options": [
+        "🐎",
+        "🌙",
+        "🍋"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/by/letterq_07.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ صورة تبدأ بصوت رَ؟",
+      "options": [
+        "🌽",
+        "🪶",
+        "🦆"
       ],
       "answer": 1,
-      "audio": "assets/audio/by/letterq_16.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "أيّ صورة تبدأ بصوت زَ؟",
-      "options": [
-        "☁️",
-        "🦒",
-        "🐟"
-      ],
-      "answer": 1,
-      "audio": "assets/audio/by/letterq_15.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "أيّ صورة تبدأ بصوت أَ؟",
-      "options": [
-        "🐇",
-        "🦊",
-        "⚽"
-      ],
-      "answer": 0,
-      "audio": "assets/audio/by/letterq_16.mp3"
+      "audio": "assets/audio/by/letterq_08.mp3"
     },
     {
       "type": "reward",

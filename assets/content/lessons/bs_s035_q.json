@@ -1,0 +1,27 @@
+{
+  "id": "bs_s035_q",
+  "title": "سورة النصر",
+  "icon": "📖",
+  "section": "course",
+  "band": "buraem",
+  "source_type": "quran",
+  "source_note": "النص من مشروع تنزيل عبر AlQuran Cloud، والتلاوة للشيخ محمد أيوب (مجمع الملك فهد) أونلاين. ترخيص التلاوة مؤكَّد بقرار صاحب المشروع (٢٧ نوفمبر ٢٠٢٦). جملة التحية جديدة وتحتاج مراجعة.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "listen",
+      "prompt": "📖",
+      "audio": "assets/audio/by/surah_listen_110.mp3"
+    },
+    {
+      "type": "surah",
+      "surah": 110,
+      "repeat_each": 1
+    },
+    {
+      "type": "reward",
+      "stars": 2
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

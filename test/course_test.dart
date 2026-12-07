@@ -2,6 +2,7 @@ import 'package:buraq/data/repositories/hadith_repository.dart';
 import 'package:buraq/data/repositories/lesson_repository.dart';
 import 'package:buraq/data/repositories/session_repository.dart';
 import 'package:buraq/domain/age_band.dart';
+import 'package:buraq/data/models/child.dart';
 import 'package:buraq/domain/course_session.dart';
 import 'package:buraq/domain/lesson.dart';
 import 'package:flutter/services.dart';
@@ -53,7 +54,56 @@ void main() {
         if (l.title.startsWith('صوت ')) letters.add(l.title.substring(4));
       }
     }
-    expect(letters.length, 28);
+    // مستوى ٣–٤: عشرة حروف مركّزة بدل ثمانية وعشرين.
+    expect(letters.length, 10);
+  });
+
+  test('buraem: surahs come shortest first, Fatiha last', () async {
+    final all = await SessionRepository().forBand(AgeBand.buraem);
+    final repo = LessonRepository();
+    final order = <int>[];
+    for (final s in all) {
+      final q = await repo.byId(s.lessons[0]);
+      for (final x in q.steps.where((x) => x.type == StepType.surah)) {
+        if (!order.contains(x.surah)) order.add(x.surah);
+      }
+    }
+    expect(order.first, 112);
+    expect(order.last, 1);
+  });
+
+  test('buraem small (2–3): 70 sessions, sound play only, no letter lessons',
+      () async {
+    final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
+    final assets = manifest.listAssets().toSet();
+    final c = Child(id: 1, nickname: 'a', avatar: 'a', birthYear: 2024, birthMonth: 6);
+    final now = DateTime(2026, 12, 7);
+    expect(courseKeyFor(c.band(now: now), c.ageYears(now: now)), 'buraem_small');
+    final all = await SessionRepository().forChild(c, now: now);
+    expect(all.length, 70);
+    final repo = LessonRepository();
+    for (final s in all) {
+      for (final id in s.lessons) {
+        expect(id.startsWith('bs_'), isTrue, reason: id);
+        final l = await repo.byId(id);
+        expect(l.textFreeForChild, isTrue);
+        expect(l.title.startsWith('صوت '), isFalse, reason: id);
+        for (final st in l.steps) {
+          if (st.audio != null) {
+            expect(assets.contains(st.audio), isTrue, reason: '$id ${st.audio}');
+          }
+        }
+      }
+    }
+  });
+
+  test('course key and level label by age', () {
+    expect(courseKeyFor(AgeBand.buraem, 2), 'buraem_small');
+    expect(courseKeyFor(AgeBand.buraem, 3), 'buraem');
+    expect(courseKeyFor(AgeBand.atfal, 6), 'atfal');
+    expect(courseLevelLabel(AgeBand.buraem, 2), isNotNull);
+    expect(courseLevelLabel(AgeBand.buraem, 4), isNotNull);
+    expect(courseLevelLabel(AgeBand.nashia, 9), isNull);
   });
 
   test('today session: first unfinished, then the last when all done', () {

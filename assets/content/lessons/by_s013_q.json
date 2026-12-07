@@ -1,6 +1,6 @@
 {
   "id": "by_s013_q",
-  "title": "سورة الإخلاص",
+  "title": "سورة الكوثر",
   "icon": "📖",
   "section": "course",
   "band": "buraem",
@@ -11,11 +11,11 @@
     {
       "type": "listen",
       "prompt": "📖",
-      "audio": "assets/audio/by/surah_repeat_112.mp3"
+      "audio": "assets/audio/by/surah_repeat_108.mp3"
     },
     {
       "type": "surah",
-      "surah": 112,
+      "surah": 108,
       "repeat_each": 3
     },
     {

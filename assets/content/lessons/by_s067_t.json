@@ -1,55 +1,45 @@
 {
   "id": "by_s067_t",
-  "title": "صوت ث",
-  "icon": "🦊",
+  "title": "مراجعة الحروف",
+  "icon": "🔤",
   "section": "course",
   "band": "buraem",
   "source_type": "educational",
-  "source_note": "محتوى لغوي: صوت الحرف وكلمة تبدأ به.",
+  "source_note": "مراجعة أصوات سبق تعلّمها.",
   "content_verified": true,
   "steps": [
     {
-      "type": "listen",
-      "prompt": "🦊",
-      "audio": "assets/audio/by/letter_27.mp3"
-    },
-    {
-      "type": "repeat",
-      "times": 3,
-      "prompt": "🦊"
-    },
-    {
       "type": "choose",
-      "question": "أيّ صورة تبدأ بصوت ثَ؟",
+      "question": "أيّ صورة تبدأ بصوت رَ؟",
       "options": [
-        "🦊",
-        "🪶",
-        "🐇"
-      ],
-      "answer": 0,
-      "audio": "assets/audio/by/letterq_27.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "أيّ صورة تبدأ بصوت قَ؟",
-      "options": [
-        "🌙",
-        "🪶",
-        "🐎"
-      ],
-      "answer": 0,
-      "audio": "assets/audio/by/letterq_26.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "أيّ صورة تبدأ بصوت ثَ؟",
-      "options": [
-        "🎁",
-        "🚀",
-        "🦊"
+        "🐎",
+        "☁️",
+        "🪶"
       ],
       "answer": 2,
-      "audio": "assets/audio/by/letterq_27.mp3"
+      "audio": "assets/audio/by/letterq_08.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ صورة تبدأ بصوت كَ؟",
+      "options": [
+        "🌽",
+        "⚽",
+        "🍌"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/by/letterq_09.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ صورة تبدأ بصوت فَ؟",
+      "options": [
+        "🐇",
+        "🦋",
+        "🌙"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/by/letterq_05.mp3"
     },
     {
       "type": "reward",

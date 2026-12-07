@@ -131,7 +131,7 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
     final child = await ref.read(selectedChildProvider.future);
     final course = child == null
         ? const <CourseSession>[]
-        : await ref.read(sessionRepositoryProvider).forBand(child.band());
+        : await ref.read(sessionRepositoryProvider).forChild(child);
     final fresh = await ref
         .read(badgeRepositoryProvider)
         .evaluate(childId, course: course);

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/theme/app_theme.dart';
 import '../../data/models/child.dart';
 import '../../data/providers.dart';
+import '../../data/repositories/session_repository.dart';
 import '../../domain/age_band.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/badges.dart';
@@ -102,7 +103,7 @@ final childReportProvider =
       if (badgeById(b) != null) badgeById(b)!
   ];
   final sessions =
-      await ref.watch(sessionRepositoryProvider).forBand(child.band());
+      await ref.watch(sessionRepositoryProvider).forChild(child);
   final course = sessions.isEmpty
       ? null
       : courseProgress(sessions, {for (final (id, _) in done) id});
@@ -198,6 +199,9 @@ class ChildReportScreen extends ConsumerWidget {
         if (r.course != null) ...[
           const Divider(height: 32),
           Text('منهج السنة', style: t.titleMedium),
+          if (courseLevelLabel(r.child.band(), r.child.ageYears())
+              case final level?)
+            Text('المستوى: $level', key: const Key('report_course_level')),
           const SizedBox(height: 8),
           Text(
             'أنهى ${toArabicDigits(r.course!.completed)} من ${toArabicDigits(r.course!.total)} حصة',

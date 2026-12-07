@@ -1,6 +1,6 @@
 {
   "id": "by_s005_q",
-  "title": "سورة الفاتحة",
+  "title": "سورة الإخلاص",
   "icon": "📖",
   "section": "course",
   "band": "buraem",
@@ -11,11 +11,11 @@
     {
       "type": "listen",
       "prompt": "📖",
-      "audio": "assets/audio/by/surah_repeat_1.mp3"
+      "audio": "assets/audio/by/surah_repeat_112.mp3"
     },
     {
       "type": "surah",
-      "surah": 1,
+      "surah": 112,
       "repeat_each": 3
     },
     {

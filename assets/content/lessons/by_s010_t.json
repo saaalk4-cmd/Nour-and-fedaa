@@ -21,14 +21,14 @@
     },
     {
       "type": "choose",
-      "question": "أيّ صورة تبدأ بصوت دَ؟",
+      "question": "أيّ صورة تبدأ بصوت بَ؟",
       "options": [
-        "🐪",
-        "🐻",
-        "✉️"
+        "🦆",
+        "✋",
+        "✈️"
       ],
-      "answer": 1,
-      "audio": "assets/audio/by/letterq_02.mp3"
+      "answer": 0,
+      "audio": "assets/audio/by/letterq_01.mp3"
     },
     {
       "type": "choose",

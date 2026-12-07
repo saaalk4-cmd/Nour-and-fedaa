@@ -10,25 +10,25 @@
   "steps": [
     {
       "type": "choose",
-      "question": "أيّ صورة تبدأ بصوت يَ؟",
+      "question": "أيّ صورة تبدأ بصوت سَ؟",
       "options": [
-        "✈️",
-        "✋",
-        "🍎"
+        "🐇",
+        "🐟",
+        "☁️"
       ],
       "answer": 1,
-      "audio": "assets/audio/by/letterq_12.mp3"
+      "audio": "assets/audio/by/letterq_06.mp3"
     },
     {
       "type": "choose",
-      "question": "أيّ صورة تبدأ بصوت شَ؟",
+      "question": "أيّ صورة تبدأ بصوت لَ؟",
       "options": [
-        "☁️",
-        "☀️",
-        "🍋"
+        "🍋",
+        "🐑",
+        "🍌"
       ],
-      "answer": 1,
-      "audio": "assets/audio/by/letterq_14.mp3"
+      "answer": 0,
+      "audio": "assets/audio/by/letterq_07.mp3"
     },
     {
       "type": "choose",

@@ -109,17 +109,17 @@
 | `q_respect_0` | `assets/audio/by/q_respect_0.mp3` | جَدَّتِي تَحْمِلُ حَقِيبَةً ثَقِيلَةً، أُسَاعِدُهَا؟ | ✅ |
 | `q_respect_1` | `assets/audio/by/q_respect_1.mp3` | أُقَاطِعُ جَدِّي وَهُوَ يَتَكَلَّمُ؟ | ✅ |
 | `q_nabi_0` | `assets/audio/by/q_nabi_0.mp3` | نُحِبُّ نَبِيَّنَا مُحَمَّدًا، صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ؟ | ✅ |
-| `surah_listen_1` | `assets/audio/by/surah_listen_1.mp3` | هَيَّا نَسْمَعُ سُورَةَ الفَاتِحَةِ. | ✅ |
-| `surah_repeat_1` | `assets/audio/by/surah_repeat_1.mp3` | هَيَّا نُرَدِّدُ سُورَةَ الفَاتِحَةِ. | ✅ |
 | `surah_listen_112` | `assets/audio/by/surah_listen_112.mp3` | هَيَّا نَسْمَعُ سُورَةَ الإِخْلَاصِ. | ✅ |
 | `surah_repeat_112` | `assets/audio/by/surah_repeat_112.mp3` | هَيَّا نُرَدِّدُ سُورَةَ الإِخْلَاصِ. | ✅ |
-| `surah_listen_113` | `assets/audio/by/surah_listen_113.mp3` | هَيَّا نَسْمَعُ سُورَةَ الفَلَقِ. | ✅ |
-| `surah_repeat_113` | `assets/audio/by/surah_repeat_113.mp3` | هَيَّا نُرَدِّدُ سُورَةَ الفَلَقِ. | ✅ |
-| `surah_listen_114` | `assets/audio/by/surah_listen_114.mp3` | هَيَّا نَسْمَعُ سُورَةَ النَّاسِ. | ✅ |
-| `surah_repeat_114` | `assets/audio/by/surah_repeat_114.mp3` | هَيَّا نُرَدِّدُ سُورَةَ النَّاسِ. | ✅ |
 | `surah_listen_108` | `assets/audio/by/surah_listen_108.mp3` | هَيَّا نَسْمَعُ سُورَةَ الكَوْثَرِ. | ✅ |
 | `surah_repeat_108` | `assets/audio/by/surah_repeat_108.mp3` | هَيَّا نُرَدِّدُ سُورَةَ الكَوْثَرِ. | ✅ |
 | `surah_listen_103` | `assets/audio/by/surah_listen_103.mp3` | هَيَّا نَسْمَعُ سُورَةَ العَصْرِ. | ✅ |
 | `surah_repeat_103` | `assets/audio/by/surah_repeat_103.mp3` | هَيَّا نُرَدِّدُ سُورَةَ العَصْرِ. | ✅ |
 | `surah_listen_110` | `assets/audio/by/surah_listen_110.mp3` | هَيَّا نَسْمَعُ سُورَةَ النَّصْرِ. | ✅ |
 | `surah_repeat_110` | `assets/audio/by/surah_repeat_110.mp3` | هَيَّا نُرَدِّدُ سُورَةَ النَّصْرِ. | ✅ |
+| `surah_listen_113` | `assets/audio/by/surah_listen_113.mp3` | هَيَّا نَسْمَعُ سُورَةَ الفَلَقِ. | ✅ |
+| `surah_repeat_113` | `assets/audio/by/surah_repeat_113.mp3` | هَيَّا نُرَدِّدُ سُورَةَ الفَلَقِ. | ✅ |
+| `surah_listen_114` | `assets/audio/by/surah_listen_114.mp3` | هَيَّا نَسْمَعُ سُورَةَ النَّاسِ. | ✅ |
+| `surah_repeat_114` | `assets/audio/by/surah_repeat_114.mp3` | هَيَّا نُرَدِّدُ سُورَةَ النَّاسِ. | ✅ |
+| `surah_listen_1` | `assets/audio/by/surah_listen_1.mp3` | هَيَّا نَسْمَعُ سُورَةَ الفَاتِحَةِ. | ✅ |
+| `surah_repeat_1` | `assets/audio/by/surah_repeat_1.mp3` | هَيَّا نُرَدِّدُ سُورَةَ الفَاتِحَةِ. | ✅ |
