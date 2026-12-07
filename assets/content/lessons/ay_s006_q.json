@@ -1,6 +1,6 @@
 {
   "id": "ay_s006_q",
-  "title": "سورة الكافرون",
+  "title": "سورة قريش",
   "icon": "📖",
   "section": "course",
   "band": "atfal",
@@ -10,7 +10,7 @@
   "steps": [
     {
       "type": "surah",
-      "surah": 109,
+      "surah": 106,
       "repeat_each": 3
     },
     {

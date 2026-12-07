@@ -169,6 +169,71 @@ ARABIC = [
    ('أيّ جملة تناسب الصورة؟', 'العُصْفُورُ يَطِيرُ', ['السَّمَكَةُ تَسْبَحُ', 'القَمَرُ جَمِيلٌ'], '🐦')], 1),
 ]
 
+
+# ---------- حروفي: الحروف الثمانية عشر التي لم تُدرَّس في البراعم ----------
+# البراعم (٣–٤) تعلّموا عشرة: م ب د ت ن ف س ل ر ك. هنا الباقي، كل ثلاثة متشابهة معًا
+# حتى يميّز الطفل بالنقاط، وكل حرف بصوته مع الفتحة كما في القاعدة النورانية.
+from gen_buraem_year import LETTERS as BL, LETTER_KEYS as BL_KEYS, audio_of as b_audio  # noqa: E402
+LETTER_GROUPS = [['أ', 'و', 'ي'], ['ج', 'ح', 'خ'], ['ث', 'ذ', 'ز'],
+                 ['ش', 'ص', 'ض'], ['ط', 'ظ', 'ع'], ['غ', 'ق', 'هـ']]
+LT_NOTE = 'محتوى تعليمي لغوي: صوت الحرف مع الفتحة وكلمة تبدأ به. بلا محتوى ديني. يولّده tool/gen_atfal_year.py.'
+
+def _glyph(l):
+    return 'ه' if l == 'هـ' else l
+
+def letters_lesson(id_, title, group, k0):
+    steps = []
+    for j, l in enumerate(group):
+        i = BL_KEYS.index(l)
+        snd, word, emo, _ = BL[l]
+        lst = {'type': 'listen', 'prompt': f'{_glyph(l)}  {emo}'}
+        a = b_audio(f'letter_{i:02d}')
+        if a: lst['audio'] = a
+        steps.append(lst)
+        others = [_glyph(x) for x in group if x != l]
+        opts, pos = place(_glyph(l), others, k0 + j)
+        steps.append(ch(f'أيّ حرف صوته {snd}؟', opts, pos))
+    steps.append({'type': 'trace', 'prompt': _glyph(group[0])})
+    l = group[(k0 + 1) % 3]
+    word, emo = BL[l][1], BL[l][2]
+    opts, pos = place(_glyph(l), [_glyph(x) for x in group if x != l], k0 + 2)
+    steps.append(ch(f'بأيّ حرف تبدأ «{word}»؟', opts, pos, prompt=emo))
+    return lesson(id_, title, '🔤', COURSE, 'educational', LT_NOTE, steps)
+
+LETTERS_TRACK = [letters_lesson(f'ay_ar_l{n + 1}', 'حروفي: ' + ' '.join(g), g, n)
+                 for n, g in enumerate(LETTER_GROUPS)]
+
+# أشكال الحرف في أول الكلمة ووسطها وآخرها (مثل مرحلة «أشكال الحرف» في القاعدة).
+TAT = 'ـ'
+POS = [('في أول الكلمة', lambda x: x + TAT), ('في وسط الكلمة', lambda x: TAT + x + TAT),
+       ('في آخر الكلمة', lambda x: TAT + x)]
+FORM_ITEMS = [
+ [('ج', 0, ['ح', 'خ']), ('ع', 1, ['غ', 'ف']), ('ه', 0, ['ع', 'م']), ('ي', 2, ['ب', 'ن']), ('ك', 1, ['ل', 'ق'])],
+ [('ه', 1, ['ع', 'ف']), ('ع', 2, ['غ', 'ه']), ('ي', 0, ['ت', 'ن']), ('ق', 2, ['ف', 'ن']), ('ص', 1, ['ض', 'ط'])],
+]
+
+def forms_lesson(id_, title, items, k0):
+    steps = []
+    for j, (l, p, wrong) in enumerate(items):
+        label, f = POS[p]
+        opts, pos = place(f(l), [f(w) for w in wrong], k0 + j)
+        steps.append(ch(f'كيف يُكتب «{l}» {label}؟', opts, pos, prompt=l))
+    return lesson(id_, title, '✍️', COURSE, 'educational', AR_NOTE, steps)
+
+FORMS_TRACK = [forms_lesson('ay_ar_f1', 'أشكال الحرف ١', FORM_ITEMS[0], 0),
+               forms_lesson('ay_ar_f2', 'أشكال الحرف ٢', FORM_ITEMS[1], 1)]
+
+# مسار العربية في المنهج: ٤ دروس لكل وحدة.
+ARABIC_TRACK = [
+ ['ay_ar_l1', 'ay_ar_l2', 'ay_ar_l3', 'ay_ar_l4'],       # حروفي ١
+ ['ay_ar_l5', 'ay_ar_l6', 'ay_ar_f1', 'ay_ar_f2'],       # حروفي ٢ وأشكالها
+ ['ay_ar_01', 'ay_ar_05', 'ay_ar_06', 'ay_ar_07'],       # الحركات
+ ['ay_ar_09', 'ay_ar_11', 'ay_ar_13', 'ay_ar_16'],       # السكون والشدة والتنوين
+ ['ay_ar_17', 'ay_ar_18', 'ay_ar_19', 'ay_ar_20'],       # المدود
+ ['ay_ar_21', 'ay_ar_22', 'ay_ar_23', 'ay_ar_24'],       # أل
+ ['ay_ar_25', 'ay_ar_26', 'ay_ar_27', 'ay_ar_28'],       # أقرأ
+]
+
 # ---------- دروس دينية وأخلاقية جديدة ----------
 HNOTE = '؛ النص من مجموعة hadith-api المفتوحة ومطابق لـ sunnah.com، وأسئلة الفهم مأخوذة من نص الحديث نفسه.'
 NEW = [
@@ -202,8 +267,10 @@ NEW = [
 ]
 
 # ---------- القرآن ----------
-SURAHS = [(109, 'الكافرون', 1), (111, 'المسد', 112), (106, 'قريش', 113), (107, 'الماعون', 114),
-          (105, 'الفيل', 108), (104, 'الهمزة', 103), (102, 'التكاثر', 110)]
+# الأقصر أولًا: قريش ٤ آيات، الفيل ٥، المسد ٥، الكافرون ٦، الماعون ٧، التكاثر ٨، الهمزة ٩.
+# ومع كل سورة مراجعة سورة من البراعم بنفس ترتيبها هناك.
+SURAHS = [(106, 'قريش', 112), (105, 'الفيل', 108), (111, 'المسد', 103), (109, 'الكافرون', 110),
+          (107, 'الماعون', 113), (102, 'التكاثر', 114), (104, 'الهمزة', 1)]
 # سؤال فهم من ألفاظ السورة نفسها
 COMPREHEND = {
  109: ('ماذا تقول آخر آية في سورة الكافرون؟', 'لكم دينكم ولي دين', ['لكم بيتكم ولي بيتي', 'لكم مالكم ولي مالي']),
@@ -235,21 +302,21 @@ def quran_lesson(sid, ui, k):
     return lesson(f'{sid}_q', f'سورة {name}', '📖', COURSE, 'quran', QNOTE, steps)
 
 UNITS = [
- # (عنوان، صلاة، عقيدة، أذكار، أخلاق)
- ('ديني الإسلام', 'a_salah_five', 'a_aqeedah_pillars', 'a_adhkar_food', 'a_akhlaq_truth'),
- ('ربي ونبيي', 'a_salah_rakat', 'a_aqeedah_tawhid', 'a_adhkar_sleep', 'a_akhlaq_mercy'),
- ('صلاتي', 'a_salah_wudu', 'a_aqeedah_iman', 'a_adhkar_sneeze', 'a_akhlaq_respect'),
- ('يومي مع الله', 'a_salah_takbir', 'a_aqeedah_ihsan', 'a_adhkar_greet', 'a_akhlaq_clean'),
- ('أخلاقي', 'ay_salah_qibla', 'ay_aqeedah_rahman', 'a_adhkar_after_meal', 'a_akhlaq_help'),
- ('إيماني', 'ay_salah_jamaa', 'a_aqeedah_pillars', 'ay_adhkar_two_words', 'ay_akhlaq_trust'),
- ('مراجعة السنة', 'a_salah_rakat', 'a_aqeedah_iman', 'a_adhkar_sleep', 'ay_akhlaq_thanks'),
+ # (العنوان، أربعة دروس على قدّ العنوان: الحصص ٢ و٤ و٦ و٨ من الوحدة)
+ ('ديني الإسلام', 'a_aqeedah_pillars', 'a_aqeedah_iman', 'a_aqeedah_ihsan', 'a_salah_five'),
+ ('ربي ونبيي', 'a_aqeedah_tawhid', 'ay_aqeedah_rahman', 'ay_adhkar_two_words', 'a_akhlaq_mercy'),
+ ('طهارتي وصلاتي', 'a_salah_wudu', 'a_akhlaq_clean', 'a_salah_takbir', 'a_salah_rakat'),
+ ('أذكار يومي', 'a_adhkar_greet', 'a_adhkar_food', 'a_adhkar_after_meal', 'a_adhkar_sleep'),
+ ('أخلاقي', 'a_akhlaq_truth', 'a_akhlaq_respect', 'a_akhlaq_help', 'ay_akhlaq_thanks'),
+ ('في المسجد ومع الناس', 'ay_salah_qibla', 'ay_salah_jamaa', 'a_adhkar_sneeze', 'ay_akhlaq_trust'),
+ ('مراجعة السنة', 'a_aqeedah_pillars', 'a_salah_wudu', 'a_adhkar_sleep', 'a_akhlaq_truth'),
 ]
 
 def load(id_):
     p = os.path.join(LESSONS, id_ + '.json')
     if os.path.exists(p):
         return json.load(open(p))
-    for d in ARABIC + NEW:
+    for d in ARABIC + LETTERS_TRACK + FORMS_TRACK + NEW:
         if d['id'] == id_: return d
     raise KeyError(id_)
 
@@ -270,13 +337,13 @@ def review_lesson(id_, title, icon, source_ids):
     return d
 
 def main():
-    for d in ARABIC + NEW:
+    for d in ARABIC + LETTERS_TRACK + FORMS_TRACK + NEW:
         attach(d, 'atfal')
         with open(os.path.join(LESSONS, d['id'] + '.json'), 'w') as f:
             f.write(json.dumps(d, ensure_ascii=False, indent=2) + '\n')
     sessions, n = [], 0
     for ui, (utitle, salah, aq, dh, ak) in enumerate(UNITS):
-        ar = [d['id'] for d in ARABIC[ui * 4:(ui + 1) * 4]]
+        ar = ARABIC_TRACK[ui]
         for k in range(1, 11):
             n += 1
             sid = f'ay_s{n:03d}'

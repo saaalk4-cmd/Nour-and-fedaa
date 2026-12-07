@@ -1,6 +1,6 @@
 {
   "id": "ay_s044_q",
-  "title": "سورة الفيل",
+  "title": "سورة الماعون",
   "icon": "📖",
   "section": "course",
   "band": "atfal",
@@ -10,7 +10,7 @@
   "steps": [
     {
       "type": "surah",
-      "surah": 105,
+      "surah": 107,
       "repeat_each": 3
     },
     {

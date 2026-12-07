@@ -7,7 +7,7 @@
    "unit_title": "ديني الإسلام",
    "lessons": [
     "ay_s001_q",
-    "ay_ar_01"
+    "ay_ar_l1"
    ]
   },
   {
@@ -16,7 +16,7 @@
    "unit_title": "ديني الإسلام",
    "lessons": [
     "ay_s002_q",
-    "a_salah_five"
+    "a_aqeedah_pillars"
    ]
   },
   {
@@ -25,7 +25,7 @@
    "unit_title": "ديني الإسلام",
    "lessons": [
     "ay_s003_q",
-    "ay_ar_02"
+    "ay_ar_l2"
    ]
   },
   {
@@ -34,7 +34,7 @@
    "unit_title": "ديني الإسلام",
    "lessons": [
     "ay_s004_q",
-    "a_aqeedah_pillars"
+    "a_aqeedah_iman"
    ]
   },
   {
@@ -43,7 +43,7 @@
    "unit_title": "ديني الإسلام",
    "lessons": [
     "ay_s005_q",
-    "ay_ar_03"
+    "ay_ar_l3"
    ]
   },
   {
@@ -52,7 +52,7 @@
    "unit_title": "ديني الإسلام",
    "lessons": [
     "ay_s006_q",
-    "a_adhkar_food"
+    "a_aqeedah_ihsan"
    ]
   },
   {
@@ -61,7 +61,7 @@
    "unit_title": "ديني الإسلام",
    "lessons": [
     "ay_s007_q",
-    "ay_ar_04"
+    "ay_ar_l4"
    ]
   },
   {
@@ -70,7 +70,7 @@
    "unit_title": "ديني الإسلام",
    "lessons": [
     "ay_s008_q",
-    "a_akhlaq_truth"
+    "a_salah_five"
    ]
   },
   {
@@ -97,7 +97,7 @@
    "unit_title": "ربي ونبيي",
    "lessons": [
     "ay_s011_q",
-    "ay_ar_05"
+    "ay_ar_l5"
    ]
   },
   {
@@ -106,7 +106,7 @@
    "unit_title": "ربي ونبيي",
    "lessons": [
     "ay_s012_q",
-    "a_salah_rakat"
+    "a_aqeedah_tawhid"
    ]
   },
   {
@@ -115,7 +115,7 @@
    "unit_title": "ربي ونبيي",
    "lessons": [
     "ay_s013_q",
-    "ay_ar_06"
+    "ay_ar_l6"
    ]
   },
   {
@@ -124,7 +124,7 @@
    "unit_title": "ربي ونبيي",
    "lessons": [
     "ay_s014_q",
-    "a_aqeedah_tawhid"
+    "ay_aqeedah_rahman"
    ]
   },
   {
@@ -133,7 +133,7 @@
    "unit_title": "ربي ونبيي",
    "lessons": [
     "ay_s015_q",
-    "ay_ar_07"
+    "ay_ar_f1"
    ]
   },
   {
@@ -142,7 +142,7 @@
    "unit_title": "ربي ونبيي",
    "lessons": [
     "ay_s016_q",
-    "a_adhkar_sleep"
+    "ay_adhkar_two_words"
    ]
   },
   {
@@ -151,7 +151,7 @@
    "unit_title": "ربي ونبيي",
    "lessons": [
     "ay_s017_q",
-    "ay_ar_08"
+    "ay_ar_f2"
    ]
   },
   {
@@ -184,16 +184,16 @@
   {
    "n": 21,
    "unit": 3,
-   "unit_title": "صلاتي",
+   "unit_title": "طهارتي وصلاتي",
    "lessons": [
     "ay_s021_q",
-    "ay_ar_09"
+    "ay_ar_01"
    ]
   },
   {
    "n": 22,
    "unit": 3,
-   "unit_title": "صلاتي",
+   "unit_title": "طهارتي وصلاتي",
    "lessons": [
     "ay_s022_q",
     "a_salah_wudu"
@@ -202,61 +202,61 @@
   {
    "n": 23,
    "unit": 3,
-   "unit_title": "صلاتي",
+   "unit_title": "طهارتي وصلاتي",
    "lessons": [
     "ay_s023_q",
-    "ay_ar_10"
+    "ay_ar_05"
    ]
   },
   {
    "n": 24,
    "unit": 3,
-   "unit_title": "صلاتي",
+   "unit_title": "طهارتي وصلاتي",
    "lessons": [
     "ay_s024_q",
-    "a_aqeedah_iman"
+    "a_akhlaq_clean"
    ]
   },
   {
    "n": 25,
    "unit": 3,
-   "unit_title": "صلاتي",
+   "unit_title": "طهارتي وصلاتي",
    "lessons": [
     "ay_s025_q",
-    "ay_ar_11"
+    "ay_ar_06"
    ]
   },
   {
    "n": 26,
    "unit": 3,
-   "unit_title": "صلاتي",
+   "unit_title": "طهارتي وصلاتي",
    "lessons": [
     "ay_s026_q",
-    "a_adhkar_sneeze"
+    "a_salah_takbir"
    ]
   },
   {
    "n": 27,
    "unit": 3,
-   "unit_title": "صلاتي",
+   "unit_title": "طهارتي وصلاتي",
    "lessons": [
     "ay_s027_q",
-    "ay_ar_12"
+    "ay_ar_07"
    ]
   },
   {
    "n": 28,
    "unit": 3,
-   "unit_title": "صلاتي",
+   "unit_title": "طهارتي وصلاتي",
    "lessons": [
     "ay_s028_q",
-    "a_akhlaq_respect"
+    "a_salah_rakat"
    ]
   },
   {
    "n": 29,
    "unit": 3,
-   "unit_title": "صلاتي",
+   "unit_title": "طهارتي وصلاتي",
    "lessons": [
     "ay_s029_q",
     "ay_s029_t"
@@ -265,7 +265,7 @@
   {
    "n": 30,
    "unit": 3,
-   "unit_title": "صلاتي",
+   "unit_title": "طهارتي وصلاتي",
    "lessons": [
     "ay_s030_q",
     "ay_s030_t"
@@ -274,61 +274,61 @@
   {
    "n": 31,
    "unit": 4,
-   "unit_title": "يومي مع الله",
+   "unit_title": "أذكار يومي",
    "lessons": [
     "ay_s031_q",
-    "ay_ar_13"
+    "ay_ar_09"
    ]
   },
   {
    "n": 32,
    "unit": 4,
-   "unit_title": "يومي مع الله",
+   "unit_title": "أذكار يومي",
    "lessons": [
     "ay_s032_q",
-    "a_salah_takbir"
+    "a_adhkar_greet"
    ]
   },
   {
    "n": 33,
    "unit": 4,
-   "unit_title": "يومي مع الله",
+   "unit_title": "أذكار يومي",
    "lessons": [
     "ay_s033_q",
-    "ay_ar_14"
+    "ay_ar_11"
    ]
   },
   {
    "n": 34,
    "unit": 4,
-   "unit_title": "يومي مع الله",
+   "unit_title": "أذكار يومي",
    "lessons": [
     "ay_s034_q",
-    "a_aqeedah_ihsan"
+    "a_adhkar_food"
    ]
   },
   {
    "n": 35,
    "unit": 4,
-   "unit_title": "يومي مع الله",
+   "unit_title": "أذكار يومي",
    "lessons": [
     "ay_s035_q",
-    "ay_ar_15"
+    "ay_ar_13"
    ]
   },
   {
    "n": 36,
    "unit": 4,
-   "unit_title": "يومي مع الله",
+   "unit_title": "أذكار يومي",
    "lessons": [
     "ay_s036_q",
-    "a_adhkar_greet"
+    "a_adhkar_after_meal"
    ]
   },
   {
    "n": 37,
    "unit": 4,
-   "unit_title": "يومي مع الله",
+   "unit_title": "أذكار يومي",
    "lessons": [
     "ay_s037_q",
     "ay_ar_16"
@@ -337,16 +337,16 @@
   {
    "n": 38,
    "unit": 4,
-   "unit_title": "يومي مع الله",
+   "unit_title": "أذكار يومي",
    "lessons": [
     "ay_s038_q",
-    "a_akhlaq_clean"
+    "a_adhkar_sleep"
    ]
   },
   {
    "n": 39,
    "unit": 4,
-   "unit_title": "يومي مع الله",
+   "unit_title": "أذكار يومي",
    "lessons": [
     "ay_s039_q",
     "ay_s039_t"
@@ -355,7 +355,7 @@
   {
    "n": 40,
    "unit": 4,
-   "unit_title": "يومي مع الله",
+   "unit_title": "أذكار يومي",
    "lessons": [
     "ay_s040_q",
     "ay_s040_t"
@@ -376,7 +376,7 @@
    "unit_title": "أخلاقي",
    "lessons": [
     "ay_s042_q",
-    "ay_salah_qibla"
+    "a_akhlaq_truth"
    ]
   },
   {
@@ -394,7 +394,7 @@
    "unit_title": "أخلاقي",
    "lessons": [
     "ay_s044_q",
-    "ay_aqeedah_rahman"
+    "a_akhlaq_respect"
    ]
   },
   {
@@ -412,7 +412,7 @@
    "unit_title": "أخلاقي",
    "lessons": [
     "ay_s046_q",
-    "a_adhkar_after_meal"
+    "a_akhlaq_help"
    ]
   },
   {
@@ -430,7 +430,7 @@
    "unit_title": "أخلاقي",
    "lessons": [
     "ay_s048_q",
-    "a_akhlaq_help"
+    "ay_akhlaq_thanks"
    ]
   },
   {
@@ -454,7 +454,7 @@
   {
    "n": 51,
    "unit": 6,
-   "unit_title": "إيماني",
+   "unit_title": "في المسجد ومع الناس",
    "lessons": [
     "ay_s051_q",
     "ay_ar_21"
@@ -463,16 +463,16 @@
   {
    "n": 52,
    "unit": 6,
-   "unit_title": "إيماني",
+   "unit_title": "في المسجد ومع الناس",
    "lessons": [
     "ay_s052_q",
-    "ay_salah_jamaa"
+    "ay_salah_qibla"
    ]
   },
   {
    "n": 53,
    "unit": 6,
-   "unit_title": "إيماني",
+   "unit_title": "في المسجد ومع الناس",
    "lessons": [
     "ay_s053_q",
     "ay_ar_22"
@@ -481,16 +481,16 @@
   {
    "n": 54,
    "unit": 6,
-   "unit_title": "إيماني",
+   "unit_title": "في المسجد ومع الناس",
    "lessons": [
     "ay_s054_q",
-    "a_aqeedah_pillars"
+    "ay_salah_jamaa"
    ]
   },
   {
    "n": 55,
    "unit": 6,
-   "unit_title": "إيماني",
+   "unit_title": "في المسجد ومع الناس",
    "lessons": [
     "ay_s055_q",
     "ay_ar_23"
@@ -499,16 +499,16 @@
   {
    "n": 56,
    "unit": 6,
-   "unit_title": "إيماني",
+   "unit_title": "في المسجد ومع الناس",
    "lessons": [
     "ay_s056_q",
-    "ay_adhkar_two_words"
+    "a_adhkar_sneeze"
    ]
   },
   {
    "n": 57,
    "unit": 6,
-   "unit_title": "إيماني",
+   "unit_title": "في المسجد ومع الناس",
    "lessons": [
     "ay_s057_q",
     "ay_ar_24"
@@ -517,7 +517,7 @@
   {
    "n": 58,
    "unit": 6,
-   "unit_title": "إيماني",
+   "unit_title": "في المسجد ومع الناس",
    "lessons": [
     "ay_s058_q",
     "ay_akhlaq_trust"
@@ -526,7 +526,7 @@
   {
    "n": 59,
    "unit": 6,
-   "unit_title": "إيماني",
+   "unit_title": "في المسجد ومع الناس",
    "lessons": [
     "ay_s059_q",
     "ay_s059_t"
@@ -535,7 +535,7 @@
   {
    "n": 60,
    "unit": 6,
-   "unit_title": "إيماني",
+   "unit_title": "في المسجد ومع الناس",
    "lessons": [
     "ay_s060_q",
     "ay_s060_t"
@@ -556,7 +556,7 @@
    "unit_title": "مراجعة السنة",
    "lessons": [
     "ay_s062_q",
-    "a_salah_rakat"
+    "a_aqeedah_pillars"
    ]
   },
   {
@@ -574,7 +574,7 @@
    "unit_title": "مراجعة السنة",
    "lessons": [
     "ay_s064_q",
-    "a_aqeedah_iman"
+    "a_salah_wudu"
    ]
   },
   {
@@ -610,7 +610,7 @@
    "unit_title": "مراجعة السنة",
    "lessons": [
     "ay_s068_q",
-    "ay_akhlaq_thanks"
+    "a_akhlaq_truth"
    ]
   },
   {

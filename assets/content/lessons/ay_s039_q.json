@@ -1,6 +1,6 @@
 {
   "id": "ay_s039_q",
-  "title": "سورة الماعون",
+  "title": "سورة الكافرون",
   "icon": "📖",
   "section": "course",
   "band": "atfal",
@@ -10,20 +10,20 @@
   "steps": [
     {
       "type": "surah",
-      "surah": 107,
+      "surah": 109,
       "repeat_each": 1
     },
     {
       "type": "choose",
-      "question": "سورة الماعون تذكر اليتيم و…",
+      "question": "ماذا تقول آخر آية في سورة الكافرون؟",
       "options": [
-        "المسكين",
-        "التاجر",
-        "الملك"
+        "لكم دينكم ولي دين",
+        "لكم بيتكم ولي بيتي",
+        "لكم مالكم ولي مالي"
       ],
       "answer": 0,
       "prompt": "📖",
-      "audio": "assets/audio/atfal/t_7089c17fab84.mp3"
+      "audio": "assets/audio/atfal/t_620598d72cc9.mp3"
     },
     {
       "type": "reward",

@@ -1,6 +1,6 @@
 {
   "id": "ay_s025_q",
-  "title": "سورة قريش",
+  "title": "سورة المسد",
   "icon": "📖",
   "section": "course",
   "band": "atfal",
@@ -10,7 +10,7 @@
   "steps": [
     {
       "type": "surah",
-      "surah": 106,
+      "surah": 111,
       "repeat_each": 3
     },
     {

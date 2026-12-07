@@ -1,6 +1,6 @@
 {
   "id": "ay_s019_q",
-  "title": "سورة المسد",
+  "title": "سورة الفيل",
   "icon": "📖",
   "section": "course",
   "band": "atfal",
@@ -10,20 +10,20 @@
   "steps": [
     {
       "type": "surah",
-      "surah": 111,
+      "surah": 105,
       "repeat_each": 1
     },
     {
       "type": "choose",
-      "question": "من الذي ذُكر اسمه في أول سورة المسد؟",
+      "question": "عن أصحاب أيّ حيوان تتحدث السورة؟",
       "options": [
-        "فرعون",
-        "أبو لهب",
-        "قارون"
+        "الجمل",
+        "الفيل",
+        "الحصان"
       ],
       "answer": 1,
       "prompt": "📖",
-      "audio": "assets/audio/atfal/t_47d7a2537f24.mp3"
+      "audio": "assets/audio/atfal/t_cbe273faf8d0.mp3"
     },
     {
       "type": "reward",

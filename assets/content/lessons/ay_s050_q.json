@@ -1,6 +1,6 @@
 {
   "id": "ay_s050_q",
-  "title": "سورة الفيل",
+  "title": "سورة الماعون",
   "icon": "📖",
   "section": "course",
   "band": "atfal",
@@ -10,20 +10,20 @@
   "steps": [
     {
       "type": "surah",
-      "surah": 105,
+      "surah": 107,
       "repeat_each": 1
     },
     {
       "type": "choose",
-      "question": "عن أصحاب أيّ حيوان تتحدث السورة؟",
+      "question": "سورة الماعون تذكر اليتيم و…",
       "options": [
-        "الجمل",
-        "الفيل",
-        "الحصان"
+        "التاجر",
+        "المسكين",
+        "الملك"
       ],
       "answer": 1,
       "prompt": "📖",
-      "audio": "assets/audio/atfal/t_cbe273faf8d0.mp3"
+      "audio": "assets/audio/atfal/t_357e241d4189.mp3"
     },
     {
       "type": "reward",

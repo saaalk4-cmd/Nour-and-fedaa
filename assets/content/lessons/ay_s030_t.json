@@ -1,34 +1,34 @@
 {
   "id": "ay_s030_t",
-  "title": "احتفال وحدة «صلاتي»",
+  "title": "احتفال وحدة «طهارتي وصلاتي»",
   "icon": "🎉",
   "section": "course",
   "band": "atfal",
   "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: ay_ar_11، ay_ar_12، a_salah_wudu، a_aqeedah_iman.",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: ay_ar_06، ay_ar_07، a_salah_wudu، a_akhlaq_clean.",
   "content_verified": true,
   "steps": [
     {
       "type": "choose",
-      "question": "أيّ حرف عليه شدّة؟",
+      "question": "أيّ حرف عليه كسرة؟",
       "options": [
-        "خَ",
-        "خّ",
-        "خُ"
+        "غِ",
+        "غَ",
+        "غُ"
       ],
-      "answer": 1,
-      "audio": "assets/audio/atfal/t_7d51bf598ce9.mp3"
+      "answer": 0,
+      "audio": "assets/audio/atfal/t_be8c27b85417.mp3"
     },
     {
       "type": "choose",
-      "question": "في أيّ كلمة شدّة؟",
+      "question": "أيّ حرف عليه كسرة؟",
       "options": [
-        "مَلِكٌ",
-        "مُعَلِّمٌ",
-        "مَطَرٌ"
+        "مَ",
+        "مُ",
+        "مِ"
       ],
-      "answer": 1,
-      "audio": "assets/audio/atfal/t_ba633d49e74b.mp3"
+      "answer": 2,
+      "audio": "assets/audio/atfal/t_be8c27b85417.mp3"
     },
     {
       "type": "choose",
@@ -44,15 +44,15 @@
     },
     {
       "type": "choose",
-      "question": "من الذي جاء يسأل النبي ﷺ؟",
+      "question": "أنهيت شرب العصير. أين تضع العلبة؟",
       "options": [
-        "جبريل",
-        "تاجر",
-        "طفل"
+        "على الأرض",
+        "في سلة المهملات",
+        "تحت المقعد"
       ],
-      "answer": 0,
-      "prompt": "❓",
-      "audio": "assets/audio/atfal/a_aqeedah_iman_1.mp3"
+      "answer": 1,
+      "prompt": "🧃",
+      "audio": "assets/audio/atfal/a_akhlaq_clean_2.mp3"
     },
     {
       "type": "reward",

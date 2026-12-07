@@ -1,0 +1,81 @@
+{
+  "id": "ay_ar_l5",
+  "title": "حروفي: ط ظ ع",
+  "icon": "🔤",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي: صوت الحرف مع الفتحة وكلمة تبدأ به. بلا محتوى ديني. يولّده tool/gen_atfal_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "listen",
+      "prompt": "ط  ✈️",
+      "audio": "assets/audio/by/letter_22.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ حرف صوته طَ؟",
+      "options": [
+        "ظ",
+        "ط",
+        "ع"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/atfal/t_cc9e4978fbda.mp3"
+    },
+    {
+      "type": "listen",
+      "prompt": "ظ  ✉️",
+      "audio": "assets/audio/by/letter_23.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ حرف صوته ظَ؟",
+      "options": [
+        "ط",
+        "ع",
+        "ظ"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/atfal/t_9ad98dda3296.mp3"
+    },
+    {
+      "type": "listen",
+      "prompt": "ع  🍇",
+      "audio": "assets/audio/by/letter_24.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ حرف صوته عَ؟",
+      "options": [
+        "ع",
+        "ط",
+        "ظ"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/atfal/t_c22345f46b88.mp3"
+    },
+    {
+      "type": "trace",
+      "prompt": "ط"
+    },
+    {
+      "type": "choose",
+      "question": "بأيّ حرف تبدأ «عِنَبٌ»؟",
+      "options": [
+        "ع",
+        "ط",
+        "ظ"
+      ],
+      "answer": 0,
+      "prompt": "🍇",
+      "audio": "assets/audio/atfal/t_3123c4540338.mp3"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

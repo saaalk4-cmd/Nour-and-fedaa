@@ -5,32 +5,32 @@
   "section": "course",
   "band": "atfal",
   "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: a_salah_rakat، a_aqeedah_iman، a_adhkar_sleep، ay_akhlaq_thanks، ay_ar_25، ay_ar_26.",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: a_aqeedah_pillars، a_salah_wudu، a_adhkar_sleep، a_akhlaq_truth، ay_ar_25، ay_ar_26.",
   "content_verified": true,
   "steps": [
     {
       "type": "choose",
-      "question": "كم ركعة في صلاة الظهر؟",
+      "question": "أيّ هذه من أركان الإسلام؟",
       "options": [
-        "٢",
-        "٤",
-        "٣"
+        "إقام الصلاة",
+        "اللعب",
+        "النوم"
       ],
-      "answer": 1,
-      "prompt": "☀️",
-      "audio": "assets/audio/atfal/a_salah_rakat_2.mp3"
+      "answer": 0,
+      "prompt": "🕌",
+      "audio": "assets/audio/atfal/a_aqeedah_pillars_2.mp3"
     },
     {
       "type": "choose",
-      "question": "أيّ هذه من أركان الإيمان؟",
+      "question": "ماذا نفعل بالرأس؟",
       "options": [
-        "الإيمان بالملائكة",
-        "الإيمان بالحظ",
-        "الإيمان بالنجوم"
+        "نغسله ثلاثًا",
+        "نتركه",
+        "نمسح به"
       ],
-      "answer": 0,
-      "prompt": "✨",
-      "audio": "assets/audio/atfal/a_aqeedah_iman_3.mp3"
+      "answer": 2,
+      "prompt": "💦",
+      "audio": "assets/audio/atfal/a_salah_wudu_3.mp3"
     },
     {
       "type": "choose",
@@ -46,15 +46,15 @@
     },
     {
       "type": "choose",
-      "question": "أعطتك جدّتك هدية. ماذا تقول؟",
+      "question": "سألتك أمك: هل رتّبت سريرك؟ ولم تفعل. ماذا تقول؟",
       "options": [
-        "لا أريدها",
-        "شكرًا يا جدّتي",
-        "أعطني غيرها"
+        "نعم رتّبته",
+        "لا، سأرتّبه الآن",
+        "لا أجيب"
       ],
       "answer": 1,
-      "prompt": "🎁",
-      "audio": "assets/audio/atfal/t_ef5c91133bfe.mp3"
+      "prompt": "🛏️",
+      "audio": "assets/audio/atfal/a_akhlaq_truth_2.mp3"
     },
     {
       "type": "choose",

@@ -1,6 +1,6 @@
 {
   "id": "ay_s059_q",
-  "title": "سورة الهمزة",
+  "title": "سورة التكاثر",
   "icon": "📖",
   "section": "course",
   "band": "atfal",
@@ -10,20 +10,20 @@
   "steps": [
     {
       "type": "surah",
-      "surah": 104,
+      "surah": 102,
       "repeat_each": 1
     },
     {
       "type": "choose",
-      "question": "ماذا جمع الهمزة اللمزة في السورة؟",
+      "question": "ماذا ألهاكم في أول سورة التكاثر؟",
       "options": [
-        "أصحابًا",
-        "كتبًا",
-        "مالًا"
+        "اللعب",
+        "النوم",
+        "التكاثر"
       ],
       "answer": 2,
       "prompt": "📖",
-      "audio": "assets/audio/atfal/t_93d3732b6277.mp3"
+      "audio": "assets/audio/atfal/t_b74b8091e9f3.mp3"
     },
     {
       "type": "reward",

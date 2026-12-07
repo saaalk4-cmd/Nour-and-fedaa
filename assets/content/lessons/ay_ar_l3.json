@@ -1,0 +1,81 @@
+{
+  "id": "ay_ar_l3",
+  "title": "حروفي: ث ذ ز",
+  "icon": "🔤",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي: صوت الحرف مع الفتحة وكلمة تبدأ به. بلا محتوى ديني. يولّده tool/gen_atfal_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "listen",
+      "prompt": "ث  🦊",
+      "audio": "assets/audio/by/letter_27.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ حرف صوته ثَ؟",
+      "options": [
+        "ذ",
+        "ز",
+        "ث"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/atfal/t_bbace605ed0e.mp3"
+    },
+    {
+      "type": "listen",
+      "prompt": "ذ  🌽",
+      "audio": "assets/audio/by/letter_19.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ حرف صوته ذَ؟",
+      "options": [
+        "ذ",
+        "ث",
+        "ز"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/atfal/t_2217c4c53c79.mp3"
+    },
+    {
+      "type": "listen",
+      "prompt": "ز  🦒",
+      "audio": "assets/audio/by/letter_15.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ حرف صوته زَ؟",
+      "options": [
+        "ث",
+        "ز",
+        "ذ"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/atfal/t_1a960b4466c7.mp3"
+    },
+    {
+      "type": "trace",
+      "prompt": "ث"
+    },
+    {
+      "type": "choose",
+      "question": "بأيّ حرف تبدأ «ثَعْلَبٌ»؟",
+      "options": [
+        "ذ",
+        "ث",
+        "ز"
+      ],
+      "answer": 1,
+      "prompt": "🦊",
+      "audio": "assets/audio/atfal/t_a827ad860872.mp3"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

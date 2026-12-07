@@ -1,0 +1,77 @@
+{
+  "id": "ay_ar_f2",
+  "title": "أشكال الحرف ٢",
+  "icon": "✍️",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_atfal_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "كيف يُكتب «ه» في وسط الكلمة؟",
+      "options": [
+        "ـعـ",
+        "ـهـ",
+        "ـفـ"
+      ],
+      "answer": 1,
+      "prompt": "ه",
+      "audio": "assets/audio/atfal/t_7587005553e0.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "كيف يُكتب «ع» في آخر الكلمة؟",
+      "options": [
+        "ـغ",
+        "ـه",
+        "ـع"
+      ],
+      "answer": 2,
+      "prompt": "ع",
+      "audio": "assets/audio/atfal/t_ab0f640416cc.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "كيف يُكتب «ي» في أول الكلمة؟",
+      "options": [
+        "يـ",
+        "تـ",
+        "نـ"
+      ],
+      "answer": 0,
+      "prompt": "ي",
+      "audio": "assets/audio/atfal/t_589944e82ef6.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "كيف يُكتب «ق» في آخر الكلمة؟",
+      "options": [
+        "ـف",
+        "ـق",
+        "ـن"
+      ],
+      "answer": 1,
+      "prompt": "ق",
+      "audio": "assets/audio/atfal/t_491a11224979.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "كيف يُكتب «ص» في وسط الكلمة؟",
+      "options": [
+        "ـضـ",
+        "ـطـ",
+        "ـصـ"
+      ],
+      "answer": 2,
+      "prompt": "ص",
+      "audio": "assets/audio/atfal/t_ed9bed22df43.mp3"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

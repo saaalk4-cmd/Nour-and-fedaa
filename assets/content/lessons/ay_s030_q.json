@@ -1,6 +1,6 @@
 {
   "id": "ay_s030_q",
-  "title": "سورة قريش",
+  "title": "سورة المسد",
   "icon": "📖",
   "section": "course",
   "band": "atfal",
@@ -10,20 +10,20 @@
   "steps": [
     {
       "type": "surah",
-      "surah": 106,
+      "surah": 111,
       "repeat_each": 1
     },
     {
       "type": "choose",
-      "question": "ما الرحلتان المذكورتان في سورة قريش؟",
+      "question": "من الذي ذُكر اسمه في أول سورة المسد؟",
       "options": [
-        "رحلة البحر والبر",
-        "رحلة الليل والنهار",
-        "رحلة الشتاء والصيف"
+        "فرعون",
+        "قارون",
+        "أبو لهب"
       ],
       "answer": 2,
       "prompt": "📖",
-      "audio": "assets/audio/atfal/t_be3ec9638ec4.mp3"
+      "audio": "assets/audio/atfal/t_a8b51e03a2e0.mp3"
     },
     {
       "type": "reward",

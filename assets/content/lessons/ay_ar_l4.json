@@ -1,0 +1,81 @@
+{
+  "id": "ay_ar_l4",
+  "title": "حروفي: ش ص ض",
+  "icon": "🔤",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي: صوت الحرف مع الفتحة وكلمة تبدأ به. بلا محتوى ديني. يولّده tool/gen_atfal_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "listen",
+      "prompt": "ش  ☀️",
+      "audio": "assets/audio/by/letter_14.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ حرف صوته شَ؟",
+      "options": [
+        "ش",
+        "ص",
+        "ض"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/atfal/t_b7ce400c3d79.mp3"
+    },
+    {
+      "type": "listen",
+      "prompt": "ص  🚀",
+      "audio": "assets/audio/by/letter_20.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ حرف صوته صَ؟",
+      "options": [
+        "ش",
+        "ص",
+        "ض"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/atfal/t_443288f61606.mp3"
+    },
+    {
+      "type": "listen",
+      "prompt": "ض  🐸",
+      "audio": "assets/audio/by/letter_21.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ حرف صوته ضَ؟",
+      "options": [
+        "ش",
+        "ص",
+        "ض"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/atfal/t_4fc5f2f9e1c7.mp3"
+    },
+    {
+      "type": "trace",
+      "prompt": "ش"
+    },
+    {
+      "type": "choose",
+      "question": "بأيّ حرف تبدأ «صَارُوخٌ»؟",
+      "options": [
+        "ش",
+        "ض",
+        "ص"
+      ],
+      "answer": 2,
+      "prompt": "🚀",
+      "audio": "assets/audio/atfal/t_2a565c1b9062.mp3"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

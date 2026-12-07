@@ -5,44 +5,44 @@
   "section": "course",
   "band": "atfal",
   "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: ay_salah_jamaa، a_aqeedah_pillars، ay_adhkar_two_words، ay_akhlaq_trust، ay_ar_21، ay_ar_22.",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: ay_salah_qibla، ay_salah_jamaa، a_adhkar_sneeze، ay_akhlaq_trust، ay_ar_21، ay_ar_22.",
   "content_verified": true,
   "steps": [
     {
       "type": "choose",
-      "question": "صلاة الجماعة أفضل بكم درجة؟",
+      "question": "الكعبة في المسجد…",
       "options": [
-        "بعشر",
-        "بسبع وعشرين",
-        "بثلاث"
+        "الأقصى",
+        "الحرام",
+        "القريب"
       ],
       "answer": 1,
-      "prompt": "🔢",
-      "audio": "assets/audio/atfal/t_243ed853715a.mp3"
+      "prompt": "🕌",
+      "audio": "assets/audio/atfal/t_0f76f38f9a6b.mp3"
     },
     {
       "type": "choose",
-      "question": "في أيّ شهر نصوم؟",
+      "question": "أيّهما أفضل: صلاة الجماعة أم صلاة الواحد وحده؟",
       "options": [
-        "شعبان",
-        "شوال",
-        "رمضان"
-      ],
-      "answer": 2,
-      "prompt": "🌙",
-      "audio": "assets/audio/atfal/a_aqeedah_pillars_3.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "الكلمتان خفيفتان على…",
-      "options": [
-        "اللسان",
-        "اليد",
-        "الرجل"
+        "صلاة الجماعة",
+        "صلاة الواحد",
+        "لا فرق"
       ],
       "answer": 0,
-      "prompt": "👅",
-      "audio": "assets/audio/atfal/t_50c90854de36.mp3"
+      "prompt": "👥",
+      "audio": "assets/audio/atfal/t_1a942af64a9f.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "ماذا يقول من عطس؟",
+      "options": [
+        "يرحمك الله",
+        "الحمد لله",
+        "يهديكم الله"
+      ],
+      "answer": 1,
+      "prompt": "🤧",
+      "audio": "assets/audio/atfal/a_adhkar_sneeze_1.mp3"
     },
     {
       "type": "choose",

@@ -5,54 +5,54 @@
   "section": "course",
   "band": "atfal",
   "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: ay_ar_03، ay_ar_04، a_salah_five، a_aqeedah_pillars.",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: ay_ar_l3، ay_ar_l4، a_aqeedah_pillars، a_aqeedah_iman.",
   "content_verified": true,
   "steps": [
     {
       "type": "choose",
-      "question": "أيّ حرف عليه فتحة؟",
+      "question": "أيّ حرف صوته ذَ؟",
       "options": [
-        "زَ",
-        "زُ",
-        "زِ"
+        "ذ",
+        "ث",
+        "ز"
       ],
       "answer": 0,
-      "audio": "assets/audio/atfal/t_6e054f7f4543.mp3"
+      "audio": "assets/audio/atfal/t_2217c4c53c79.mp3"
     },
     {
       "type": "choose",
-      "question": "أيّ كلمة كل حروفها مفتوحة؟",
+      "question": "أيّ حرف صوته ضَ؟",
       "options": [
-        "جُلُوسٌ",
-        "جِلْدٌ",
-        "جَلَسَ"
+        "ش",
+        "ص",
+        "ض"
       ],
       "answer": 2,
-      "audio": "assets/audio/atfal/t_fb0fa74a09e1.mp3"
+      "audio": "assets/audio/atfal/t_4fc5f2f9e1c7.mp3"
     },
     {
       "type": "choose",
-      "question": "ما الصلاة التي نصليها بعد غروب الشمس؟",
+      "question": "ما أول أركان الإسلام في الحديث؟",
       "options": [
-        "العصر",
-        "الفجر",
-        "المغرب"
-      ],
-      "answer": 2,
-      "prompt": "🌇",
-      "audio": "assets/audio/atfal/a_salah_five_4.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "على كم بُني الإسلام؟",
-      "options": [
-        "ثلاث",
-        "خمس",
-        "سبع"
+        "الحج",
+        "شهادة أن لا إله إلا الله وأن محمدًا رسول الله",
+        "الزكاة"
       ],
       "answer": 1,
-      "prompt": "🖐️",
-      "audio": "assets/audio/atfal/a_aqeedah_pillars_1.mp3"
+      "prompt": "☝️",
+      "audio": "assets/audio/atfal/a_aqeedah_pillars_4.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "من الذي جاء يسأل النبي ﷺ؟",
+      "options": [
+        "جبريل",
+        "تاجر",
+        "طفل"
+      ],
+      "answer": 0,
+      "prompt": "❓",
+      "audio": "assets/audio/atfal/a_aqeedah_iman_1.mp3"
     },
     {
       "type": "reward",

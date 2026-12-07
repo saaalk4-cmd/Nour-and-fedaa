@@ -1,6 +1,6 @@
 {
   "id": "ay_s062_q",
-  "title": "سورة التكاثر",
+  "title": "سورة الهمزة",
   "icon": "📖",
   "section": "course",
   "band": "atfal",
@@ -10,7 +10,7 @@
   "steps": [
     {
       "type": "surah",
-      "surah": 102,
+      "surah": 104,
       "repeat_each": 3
     },
     {

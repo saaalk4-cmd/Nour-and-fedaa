@@ -143,13 +143,46 @@ void main() {
       }
     }
     expect(surahs.containsAll({109, 111, 106, 107, 105, 104, 102}), isTrue);
-    // كل دروس العربية الـ٢٨ موجودة بالترتيب في الحصص ١، ٣، ٥، ٧ من كل وحدة.
+    // العربية: ٢٨ درسًا في الحصص ١، ٣، ٥، ٧ من كل وحدة؛ تبدأ بالحروف الـ١٨
+    // التي لم تُدرَّس في البراعم، ثم أشكال الحرف، ثم الحركات.
     final arabic = [
       for (final s in all)
         if (s.lessons[1].startsWith('ay_ar_')) s.lessons[1]
     ];
     expect(arabic.length, 28);
-    expect(arabic, [...arabic]..sort());
+    expect(arabic.take(8),
+        ['ay_ar_l1', 'ay_ar_l2', 'ay_ar_l3', 'ay_ar_l4', 'ay_ar_l5', 'ay_ar_l6', 'ay_ar_f1', 'ay_ar_f2']);
+    expect(arabic.skip(8), [...arabic.skip(8)]..sort());
+    final taught = <String>{};
+    for (final id in arabic.take(6)) {
+      final l = await repo.byId(id);
+      for (final st in l.steps.where((x) => x.type == StepType.choose)) {
+        taught.add(st.options[st.answer]);
+        expect(st.audio, isNotNull, reason: id);
+      }
+    }
+    expect(taught.length, 18);
+    // السور: الأقصر أولًا.
+    final order = <int>[];
+    for (final s in all) {
+      final q = await repo.byId(s.lessons[0]);
+      for (final x in q.steps.where((x) => x.type == StepType.surah)) {
+        if (!order.contains(x.surah)) order.add(x.surah);
+      }
+    }
+    expect(order.first, 106);
+    expect(order.contains(104) && order.indexOf(104) > order.indexOf(102), isTrue);
+  });
+
+  test('atfal units: no topic lesson repeats before the review unit', () async {
+    final all = await SessionRepository().forBand(AgeBand.atfal);
+    final seen = <String>{};
+    for (final s in all.where((s) => s.unit < 7)) {
+      final id = s.lessons[1];
+      if (id.startsWith('ay_ar_') || RegExp(r'^ay_s\d+_t$').hasMatch(id)) continue;
+      expect(seen.add(id), isTrue, reason: id);
+    }
+    expect(seen.length, 24);
   });
 
   test('nashia year: 70 sessions, Quran first, all lessons valid and reachable',

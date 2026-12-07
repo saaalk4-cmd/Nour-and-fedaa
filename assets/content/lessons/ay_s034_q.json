@@ -1,6 +1,6 @@
 {
   "id": "ay_s034_q",
-  "title": "سورة الماعون",
+  "title": "سورة الكافرون",
   "icon": "📖",
   "section": "course",
   "band": "atfal",
@@ -10,7 +10,7 @@
   "steps": [
     {
       "type": "surah",
-      "surah": 107,
+      "surah": 109,
       "repeat_each": 3
     },
     {

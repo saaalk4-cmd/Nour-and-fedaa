@@ -5,44 +5,44 @@
   "section": "course",
   "band": "atfal",
   "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: a_salah_rakat، a_aqeedah_tawhid، a_adhkar_sleep، a_akhlaq_mercy، ay_ar_05، ay_ar_06.",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: a_aqeedah_tawhid، ay_aqeedah_rahman، ay_adhkar_two_words، a_akhlaq_mercy، ay_ar_l5، ay_ar_l6.",
   "content_verified": true,
   "steps": [
     {
       "type": "choose",
-      "question": "كم ركعة في صلاة الظهر؟",
+      "question": "الله واحدٌ أم كثير؟",
       "options": [
-        "٢",
-        "٤",
-        "٣"
+        "كثير",
+        "واحدٌ أحد",
+        "اثنان"
       ],
       "answer": 1,
-      "prompt": "☀️",
-      "audio": "assets/audio/atfal/a_salah_rakat_2.mp3"
+      "prompt": "☝️",
+      "audio": "assets/audio/atfal/a_aqeedah_tawhid_1.mp3"
     },
     {
       "type": "choose",
-      "question": "من نبيّنا؟",
+      "question": "«الرحمن» و«الرحيم» من أسماء…",
       "options": [
-        "المعلّم",
-        "جدّي",
-        "محمد ﷺ"
+        "الملائكة",
+        "الأنبياء",
+        "الله"
       ],
       "answer": 2,
-      "prompt": "🌙",
-      "audio": "assets/audio/atfal/a_aqeedah_tawhid_2.mp3"
+      "prompt": "✨",
+      "audio": "assets/audio/atfal/t_1ae0b391c567.mp3"
     },
     {
       "type": "choose",
-      "question": "ماذا نقول إذا استيقظنا؟",
+      "question": "الكلمتان خفيفتان على…",
       "options": [
-        "تصبح على خير",
-        "الحمد لله الذي أحيانا بعد ما أماتنا وإليه النشور",
-        "يهديكم الله"
+        "اللسان",
+        "اليد",
+        "الرجل"
       ],
-      "answer": 1,
-      "prompt": "☀️",
-      "audio": "assets/audio/atfal/a_adhkar_sleep_2.mp3"
+      "answer": 0,
+      "prompt": "👅",
+      "audio": "assets/audio/atfal/t_50c90854de36.mp3"
     },
     {
       "type": "choose",
@@ -58,25 +58,25 @@
     },
     {
       "type": "choose",
-      "question": "أيّ حرف عليه ضمة؟",
+      "question": "أيّ حرف صوته ظَ؟",
       "options": [
-        "صَ",
-        "صُ",
-        "صِ"
+        "ط",
+        "ع",
+        "ظ"
       ],
-      "answer": 1,
-      "audio": "assets/audio/atfal/t_922bc6cb0c3d.mp3"
+      "answer": 2,
+      "audio": "assets/audio/atfal/t_9ad98dda3296.mp3"
     },
     {
       "type": "choose",
-      "question": "أيّ حرف عليه كسرة؟",
+      "question": "أيّ حرف صوته هَ؟",
       "options": [
-        "غِ",
-        "غَ",
-        "غُ"
+        "غ",
+        "ه",
+        "ق"
       ],
-      "answer": 0,
-      "audio": "assets/audio/atfal/t_be8c27b85417.mp3"
+      "answer": 1,
+      "audio": "assets/audio/atfal/t_eea37e05e816.mp3"
     },
     {
       "type": "reward",

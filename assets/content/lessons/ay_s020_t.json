@@ -5,54 +5,56 @@
   "section": "course",
   "band": "atfal",
   "source_type": "quran",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: ay_ar_07، ay_ar_08، a_salah_rakat، a_aqeedah_tawhid.",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: ay_ar_f1، ay_ar_f2، a_aqeedah_tawhid، ay_aqeedah_rahman.",
   "content_verified": true,
   "steps": [
     {
       "type": "choose",
-      "question": "أيّ حرف عليه ضمة؟",
+      "question": "كيف يُكتب «ع» في وسط الكلمة؟",
       "options": [
-        "لَ",
-        "لُ",
-        "لِ"
+        "ـغـ",
+        "ـعـ",
+        "ـفـ"
       ],
       "answer": 1,
-      "audio": "assets/audio/atfal/t_922bc6cb0c3d.mp3"
+      "prompt": "ع",
+      "audio": "assets/audio/atfal/t_1ddcdf9803d8.mp3"
     },
     {
       "type": "choose",
-      "question": "أيّ حرف عليه ضمة؟",
+      "question": "كيف يُكتب «ي» في أول الكلمة؟",
       "options": [
-        "يُ",
-        "يِ",
-        "يَ"
+        "يـ",
+        "تـ",
+        "نـ"
       ],
       "answer": 0,
-      "audio": "assets/audio/atfal/t_922bc6cb0c3d.mp3"
+      "prompt": "ي",
+      "audio": "assets/audio/atfal/t_589944e82ef6.mp3"
     },
     {
       "type": "choose",
-      "question": "كم ركعة في صلاة المغرب؟",
+      "question": "من خلقني وخلق كل شيء؟",
       "options": [
-        "٣",
-        "٤",
-        "٢"
+        "الله",
+        "الشمس",
+        "البحر"
       ],
       "answer": 0,
-      "prompt": "🌇",
-      "audio": "assets/audio/atfal/a_salah_rakat_4.mp3"
+      "prompt": "🌍",
+      "audio": "assets/audio/atfal/a_aqeedah_tawhid_0.mp3"
     },
     {
       "type": "choose",
-      "question": "الله واحدٌ أم كثير؟",
+      "question": "في أيّ سورة نقرأ «الرحمن الرحيم» في كل صلاة؟",
       "options": [
-        "كثير",
-        "واحدٌ أحد",
-        "اثنان"
+        "الفاتحة",
+        "الكوثر",
+        "الفيل"
       ],
-      "answer": 1,
-      "prompt": "☝️",
-      "audio": "assets/audio/atfal/a_aqeedah_tawhid_1.mp3"
+      "answer": 0,
+      "prompt": "🕌",
+      "audio": "assets/audio/atfal/t_ac19208f58c8.mp3"
     },
     {
       "type": "reward",

@@ -1,0 +1,81 @@
+{
+  "id": "ay_ar_l1",
+  "title": "حروفي: أ و ي",
+  "icon": "🔤",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي: صوت الحرف مع الفتحة وكلمة تبدأ به. بلا محتوى ديني. يولّده tool/gen_atfal_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "listen",
+      "prompt": "أ  🐇",
+      "audio": "assets/audio/by/letter_16.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ حرف صوته أَ؟",
+      "options": [
+        "أ",
+        "و",
+        "ي"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/atfal/t_2d69cd30ab35.mp3"
+    },
+    {
+      "type": "listen",
+      "prompt": "و  🌹",
+      "audio": "assets/audio/by/letter_11.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ حرف صوته وَ؟",
+      "options": [
+        "أ",
+        "و",
+        "ي"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/atfal/t_fb32b074c5a2.mp3"
+    },
+    {
+      "type": "listen",
+      "prompt": "ي  ✋",
+      "audio": "assets/audio/by/letter_12.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ حرف صوته يَ؟",
+      "options": [
+        "أ",
+        "و",
+        "ي"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/atfal/t_9190f92e0297.mp3"
+    },
+    {
+      "type": "trace",
+      "prompt": "أ"
+    },
+    {
+      "type": "choose",
+      "question": "بأيّ حرف تبدأ «وَرْدَةٌ»؟",
+      "options": [
+        "أ",
+        "ي",
+        "و"
+      ],
+      "answer": 2,
+      "prompt": "🌹",
+      "audio": "assets/audio/atfal/t_4c3b7810f36d.mp3"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

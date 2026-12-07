@@ -5,33 +5,9 @@
   "section": "course",
   "band": "atfal",
   "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: a_salah_takbir، a_aqeedah_ihsan، a_adhkar_greet، a_akhlaq_clean، ay_ar_13، ay_ar_14.",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: a_adhkar_greet، a_adhkar_food، a_adhkar_after_meal، a_adhkar_sleep، ay_ar_09، ay_ar_11.",
   "content_verified": true,
   "steps": [
-    {
-      "type": "choose",
-      "question": "وماذا يقول حين يركع؟",
-      "options": [
-        "سبحان الله",
-        "الله أكبر",
-        "الحمد لله"
-      ],
-      "answer": 1,
-      "prompt": "🙇",
-      "audio": "assets/audio/atfal/a_salah_takbir_2.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "أنت وحدك في الغرفة. هل يراك الله؟",
-      "options": [
-        "لا",
-        "أحيانًا",
-        "نعم، الله يراني دائمًا"
-      ],
-      "answer": 2,
-      "prompt": "🏠",
-      "audio": "assets/audio/atfal/t_c150c0708bcd.mp3"
-    },
     {
       "type": "choose",
       "question": "ما الخصلتان المذكورتان في الحديث؟",
@@ -46,37 +22,61 @@
     },
     {
       "type": "choose",
-      "question": "أنهيت شرب العصير. أين تضع العلبة؟",
+      "question": "من أين نأكل في الطبق؟",
       "options": [
-        "على الأرض",
-        "في سلة المهملات",
-        "تحت المقعد"
-      ],
-      "answer": 1,
-      "prompt": "🧃",
-      "audio": "assets/audio/atfal/a_akhlaq_clean_2.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "أيّ حرف عليه تنوين فتح؟",
-      "options": [
-        "رٌ",
-        "رٍ",
-        "رً"
+        "من أمام غيري",
+        "من وسط الطبق",
+        "مما يليني"
       ],
       "answer": 2,
-      "audio": "assets/audio/atfal/t_6c8ebf18507e.mp3"
+      "prompt": "🥣",
+      "audio": "assets/audio/atfal/a_adhkar_food_3.mp3"
     },
     {
       "type": "choose",
-      "question": "أيّ حرف عليه تنوين كسر؟",
+      "question": "بماذا يبدأ الدعاء؟",
       "options": [
-        "صً",
-        "صٍ",
-        "صٌ"
+        "الحمد لله",
+        "بسم الله",
+        "السلام عليكم"
+      ],
+      "answer": 0,
+      "prompt": "🤲",
+      "audio": "assets/audio/atfal/t_dfc137c2eb84.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "ماذا نقول قبل النوم؟",
+      "options": [
+        "باسمك اللهم أموت وأحيا",
+        "يرحمك الله",
+        "بسم الله"
+      ],
+      "answer": 0,
+      "prompt": "🌙",
+      "audio": "assets/audio/atfal/a_adhkar_sleep_1.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ حرف عليه سكون؟",
+      "options": [
+        "بَ",
+        "بُ",
+        "بْ"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/atfal/t_d31916f1aa0b.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ حرف عليه شدّة؟",
+      "options": [
+        "خَ",
+        "خّ",
+        "خُ"
       ],
       "answer": 1,
-      "audio": "assets/audio/atfal/t_ac683a39c48d.mp3"
+      "audio": "assets/audio/atfal/t_7d51bf598ce9.mp3"
     },
     {
       "type": "reward",

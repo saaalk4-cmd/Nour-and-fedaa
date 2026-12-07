@@ -1,0 +1,77 @@
+{
+  "id": "ay_ar_f1",
+  "title": "أشكال الحرف ١",
+  "icon": "✍️",
+  "section": "course",
+  "band": "atfal",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_atfal_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "كيف يُكتب «ج» في أول الكلمة؟",
+      "options": [
+        "جـ",
+        "حـ",
+        "خـ"
+      ],
+      "answer": 0,
+      "prompt": "ج",
+      "audio": "assets/audio/atfal/t_731f7e85abd4.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "كيف يُكتب «ع» في وسط الكلمة؟",
+      "options": [
+        "ـغـ",
+        "ـعـ",
+        "ـفـ"
+      ],
+      "answer": 1,
+      "prompt": "ع",
+      "audio": "assets/audio/atfal/t_1ddcdf9803d8.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "كيف يُكتب «ه» في أول الكلمة؟",
+      "options": [
+        "عـ",
+        "مـ",
+        "هـ"
+      ],
+      "answer": 2,
+      "prompt": "ه",
+      "audio": "assets/audio/atfal/t_3e3dd26aba9d.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "كيف يُكتب «ي» في آخر الكلمة؟",
+      "options": [
+        "ـي",
+        "ـب",
+        "ـن"
+      ],
+      "answer": 0,
+      "prompt": "ي",
+      "audio": "assets/audio/atfal/t_013c04a15ecc.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "كيف يُكتب «ك» في وسط الكلمة؟",
+      "options": [
+        "ـلـ",
+        "ـكـ",
+        "ـقـ"
+      ],
+      "answer": 1,
+      "prompt": "ك",
+      "audio": "assets/audio/atfal/t_b5b9475fd75e.mp3"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

@@ -5,78 +5,78 @@
   "section": "course",
   "band": "atfal",
   "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: a_salah_five، a_aqeedah_pillars، a_adhkar_food، a_akhlaq_truth، ay_ar_01، ay_ar_02.",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: a_aqeedah_pillars، a_aqeedah_iman، a_aqeedah_ihsan، a_salah_five، ay_ar_l1، ay_ar_l2.",
   "content_verified": true,
   "steps": [
     {
       "type": "choose",
-      "question": "ما الصلاة التي نصليها عند الفجر قبل طلوع الشمس؟",
+      "question": "أيّ هذه من أركان الإسلام؟",
       "options": [
-        "الفجر",
+        "إقام الصلاة",
+        "اللعب",
+        "النوم"
+      ],
+      "answer": 0,
+      "prompt": "🕌",
+      "audio": "assets/audio/atfal/a_aqeedah_pillars_2.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ هذه من أركان الإيمان؟",
+      "options": [
+        "الإيمان بالملائكة",
+        "الإيمان بالحظ",
+        "الإيمان بالنجوم"
+      ],
+      "answer": 0,
+      "prompt": "✨",
+      "audio": "assets/audio/atfal/a_aqeedah_iman_3.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "الإحسان أن تعبد الله كأنك...",
+      "options": [
+        "تراه",
+        "تنام",
+        "تلعب"
+      ],
+      "answer": 0,
+      "prompt": "💡",
+      "audio": "assets/audio/atfal/a_aqeedah_ihsan_1.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "ما الصلاة التي نصليها في الليل بعد المغرب؟",
+      "options": [
+        "العشاء",
         "الظهر",
-        "العصر"
+        "الفجر"
       ],
       "answer": 0,
-      "prompt": "🌅",
-      "audio": "assets/audio/atfal/a_salah_five_2.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "في أيّ شهر نصوم؟",
-      "options": [
-        "شعبان",
-        "شوال",
-        "رمضان"
-      ],
-      "answer": 2,
       "prompt": "🌙",
-      "audio": "assets/audio/atfal/a_aqeedah_pillars_3.mp3"
+      "audio": "assets/audio/atfal/a_salah_five_5.mp3"
     },
     {
       "type": "choose",
-      "question": "ماذا نقول قبل أن نأكل؟",
+      "question": "أيّ حرف صوته وَ؟",
       "options": [
-        "بسم الله",
-        "الحمد لله",
-        "صباح الخير"
-      ],
-      "answer": 0,
-      "prompt": "🍽️",
-      "audio": "assets/audio/atfal/a_adhkar_food_1.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "سألتك أمك: هل رتّبت سريرك؟ ولم تفعل. ماذا تقول؟",
-      "options": [
-        "نعم رتّبته",
-        "لا، سأرتّبه الآن",
-        "لا أجيب"
+        "أ",
+        "و",
+        "ي"
       ],
       "answer": 1,
-      "prompt": "🛏️",
-      "audio": "assets/audio/atfal/a_akhlaq_truth_2.mp3"
+      "audio": "assets/audio/atfal/t_fb32b074c5a2.mp3"
     },
     {
       "type": "choose",
-      "question": "أيّ حرف عليه فتحة؟",
+      "question": "أيّ حرف صوته خَ؟",
       "options": [
-        "بَ",
-        "بُ",
-        "بِ"
+        "خ",
+        "ج",
+        "ح"
       ],
       "answer": 0,
-      "audio": "assets/audio/atfal/t_6e054f7f4543.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "أيّ حرف عليه فتحة؟",
-      "options": [
-        "خُ",
-        "خِ",
-        "خَ"
-      ],
-      "answer": 2,
-      "audio": "assets/audio/atfal/t_6e054f7f4543.mp3"
+      "audio": "assets/audio/atfal/t_f69c8323ebb7.mp3"
     },
     {
       "type": "reward",

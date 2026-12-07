@@ -1,6 +1,6 @@
 {
   "id": "ay_s008_q",
-  "title": "سورة الكافرون",
+  "title": "سورة قريش",
   "icon": "📖",
   "section": "course",
   "band": "atfal",
@@ -10,25 +10,25 @@
   "steps": [
     {
       "type": "surah",
-      "surah": 109,
+      "surah": 106,
       "repeat_each": 1
     },
     {
       "type": "surah",
-      "surah": 1,
+      "surah": 112,
       "repeat_each": 1
     },
     {
       "type": "choose",
-      "question": "ماذا تقول آخر آية في سورة الكافرون؟",
+      "question": "ما الرحلتان المذكورتان في سورة قريش؟",
       "options": [
-        "لكم دينكم ولي دين",
-        "لكم بيتكم ولي بيتي",
-        "لكم مالكم ولي مالي"
+        "رحلة الشتاء والصيف",
+        "رحلة البحر والبر",
+        "رحلة الليل والنهار"
       ],
       "answer": 0,
       "prompt": "📖",
-      "audio": "assets/audio/atfal/t_620598d72cc9.mp3"
+      "audio": "assets/audio/atfal/t_233658776ebf.mp3"
     },
     {
       "type": "reward",

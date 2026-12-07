@@ -1,6 +1,6 @@
 {
   "id": "ay_s014_q",
-  "title": "سورة المسد",
+  "title": "سورة الفيل",
   "icon": "📖",
   "section": "course",
   "band": "atfal",
@@ -10,7 +10,7 @@
   "steps": [
     {
       "type": "surah",
-      "surah": 111,
+      "surah": 105,
       "repeat_each": 3
     },
     {
