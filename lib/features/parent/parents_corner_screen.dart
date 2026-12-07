@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../data/account_deletion.dart';
+import '../../data/models/parent_account.dart';
 import '../../data/providers.dart';
 import '../../data/recitation/voice.dart';
 import '../../domain/arabic_digits.dart';
@@ -78,8 +79,7 @@ class ParentsCornerScreen extends ConsumerWidget {
           const Divider(height: 32),
           Text('الخصوصية', style: t.titleLarge),
           const SizedBox(height: 8),
-          const Text(
-              '• لا إعلانات ولا تتبّع.\n'
+          const Text('• لا إعلانات ولا تتبّع.\n'
               '• نحفظ لقب الطفل (لا اسمه الحقيقي) وشهر وسنة الميلاد فقط.\n'
               '• لا موقع دقيق ولا معرّفات جهاز.\n'
               '• حساب ولي الأمر هو الأساس، وإعدادات الطفل خلف رمزك السري.'),
@@ -101,8 +101,8 @@ class ParentsCornerScreen extends ConsumerWidget {
                 context: context,
                 builder: (ctx) => AlertDialog(
                   title: const Text('تسجيل الخروج؟'),
-                  content: const Text(
-                      'ملفات الأطفال وتقدّمهم تبقى على هذا الجهاز.'),
+                  content:
+                      const Text('ملفات الأطفال وتقدّمهم تبقى على هذا الجهاز.'),
                   actions: [
                     TextButton(
                         onPressed: () => Navigator.pop(ctx, false),
@@ -141,7 +141,8 @@ class ParentsCornerScreen extends ConsumerWidget {
             contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.download_for_offline_outlined),
             title: const Text('تحميل تلاوات المنهج'),
-            subtitle: const Text('لتعمل سور الحفظ بلا إنترنت (مرة واحدة على الواي فاي)'),
+            subtitle: const Text(
+                'لتعمل سور الحفظ بلا إنترنت (مرة واحدة على الواي فاي)'),
             trailing: const Icon(Icons.chevron_left),
             onTap: () => _downloadQuran(context, ref),
           ),
@@ -172,6 +173,9 @@ class ParentsCornerScreen extends ConsumerWidget {
 
 Future<void> _deleteAccount(BuildContext context, WidgetRef ref) async {
   final password = TextEditingController();
+  // حساب جوجل يتأكد باختيار حساب جوجل من جديد بدل كلمة المرور.
+  final isGoogle =
+      ref.read(accountProvider).valueOrNull?.method == SignInMethod.google;
   final ok = await showDialog<bool>(
     context: context,
     builder: (ctx) => AlertDialog(
@@ -182,13 +186,17 @@ Future<void> _deleteAccount(BuildContext context, WidgetRef ref) async {
           const Text(
               'سيُحذف حساب ولي الأمر، وملفات كل الأطفال وتقدّمهم من السحابة ومن هذا الجهاز. لا يمكن التراجع.'),
           const SizedBox(height: 12),
-          TextField(
-            key: const Key('delete_password'),
-            controller: password,
-            obscureText: true,
-            textDirection: TextDirection.ltr,
-            decoration: const InputDecoration(labelText: 'كلمة المرور للتأكيد'),
-          ),
+          if (isGoogle)
+            const Text('هنطلب منك تختار حساب جوجل بتاعك للتأكيد.')
+          else
+            TextField(
+              key: const Key('delete_password'),
+              controller: password,
+              obscureText: true,
+              textDirection: TextDirection.ltr,
+              decoration:
+                  const InputDecoration(labelText: 'كلمة المرور للتأكيد'),
+            ),
         ],
       ),
       actions: [
@@ -235,9 +243,8 @@ class _SourceTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final types = entry.sourceTypes
-        .map((s) => sourceTypeLabels[s] ?? s)
-        .join('، ');
+    final types =
+        entry.sourceTypes.map((s) => sourceTypeLabels[s] ?? s).join('، ');
     return Card(
       margin: const EdgeInsets.only(bottom: 8),
       child: Padding(
@@ -257,7 +264,8 @@ class _SourceTile extends StatelessWidget {
                 ),
               ],
             ),
-            Text('النوع: $types${entry.note == null ? '' : ' • ${entry.note}'}'),
+            Text(
+                'النوع: $types${entry.note == null ? '' : ' • ${entry.note}'}'),
             if (entry.sources.isNotEmpty)
               Text('المصدر: ${entry.sources.join('، ')}'),
             if (entry.audioStatus != null) Text('الصوت: ${entry.audioStatus}'),
@@ -303,8 +311,8 @@ Future<void> _pickRamadanStart(BuildContext context, WidgetRef ref) async {
 /// يحمّل تلاوة كل سور منهج أطفال الأسرة، لتعمل الدروس بلا إنترنت.
 Future<void> _downloadQuran(BuildContext context, WidgetRef ref) async {
   final messenger = ScaffoldMessenger.of(context);
-  messenger.showSnackBar(
-      const SnackBar(content: Text('جارٍ تحميل التلاوات... يمكنك متابعة الاستخدام')));
+  messenger.showSnackBar(const SnackBar(
+      content: Text('جارٍ تحميل التلاوات... يمكنك متابعة الاستخدام')));
   var got = 0;
   var failed = false;
   try {

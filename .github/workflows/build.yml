@@ -40,23 +40,9 @@ jobs:
         run: dart run flutter_launcher_icons
       - run: flutter analyze --no-fatal-infos
       - run: flutter test
-      - run: flutter build apk --release
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: buraq-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
-
-      # نسخة أصغر لأغلب الهواتف الحديثة (arm64 فقط) للتحميل المباشر.
-      # Google Play يوزّع من الـAAB لكل جهاز ما يناسبه فلا يحتاجها.
-      - run: flutter build apk --release --split-per-abi --target-platform android-arm64
-      - uses: actions/upload-artifact@v4
-        with:
-          name: buraq-apk-arm64
-          path: build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
-
-      # ملف AAB لـGoogle Play. يُوقَّع بمفتاح الرفع إن وُجدت الأسرار الأربعة
-      # (docs/RELEASE.md)، وإلا يُبنى بمفتاح التصحيح للتجربة فقط ولا يُرفع إلى Play.
+      # التوقيع بمفتاح الرفع إن وُجدت الأسرار الأربعة (docs/RELEASE.md) لملفات APK
+      # والـAAB معًا، فتثبت بصمة SHA-1 اللي محتاجها الدخول بجوجل.
+      # من غير الأسرار يُبنى بمفتاح تصحيح جديد كل مرة: للتجربة فقط، والدخول بجوجل ما يشتغلش فيه.
       - name: Configure upload-key signing
         id: signing
         env:
@@ -79,6 +65,32 @@ jobs:
           } > android/key.properties
           python3 tool/ci/enable_release_signing.py android/app/build.gradle.kts
           echo "signed=true" >> "$GITHUB_OUTPUT"
+
+      - run: flutter build apk --release
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: buraq-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+
+      # بصمة مفتاح التوقيع (مش سر) — تتضاف في Firebase عشان الدخول بجوجل يشتغل.
+      - name: Signing fingerprints
+        run: |
+          {
+            echo "### بصمة مفتاح التوقيع (signed=${{ steps.signing.outputs.signed }})"
+            echo '```'
+            "$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner" verify --print-certs \
+              build/app/outputs/flutter-apk/app-release.apk | grep -E "SHA-1|SHA-256" || true
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+      # نسخة أصغر لأغلب الهواتف الحديثة (arm64 فقط) للتحميل المباشر.
+      # Google Play يوزّع من الـAAB لكل جهاز ما يناسبه فلا يحتاجها.
+      - run: flutter build apk --release --split-per-abi --target-platform android-arm64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: buraq-apk-arm64
+          path: build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
 
       - name: Build app bundle
         run: flutter build appbundle --release --build-number=${{ github.run_number }}

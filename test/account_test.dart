@@ -6,10 +6,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 
 class _FakeAccounts implements AccountRepository {
-  _FakeAccounts({this.failWith});
+  _FakeAccounts({this.failWith, this.google = false});
   final String? failWith;
+  final bool google;
   final calls = <String>[];
 
   @override
@@ -31,11 +33,21 @@ class _FakeAccounts implements AccountRepository {
   }
 
   @override
+  bool get supportsGoogle => google;
+  @override
+  Future<ParentAccount> signInWithGoogle() async {
+    calls.add('google');
+    if (failWith != null) throw AccountException(failWith!);
+    return const ParentAccount(
+        method: SignInMethod.google, email: 'g@b.co', uid: 'u1');
+  }
+
+  @override
   Future<void> sendPasswordReset(String e) async => calls.add('reset:$e');
   @override
   Future<void> signOut() async {}
   @override
-  Future<void> confirmPassword(String p) async {}
+  Future<void> confirmIdentity(String p) async {}
   @override
   Future<void> deleteAccount() async {}
 }
@@ -58,8 +70,10 @@ Future<void> _show(WidgetTester t, _FakeAccounts repo) async {
 void main() {
   test('auth error codes map to Arabic messages', () {
     expect(authErrorMessage('email-already-in-use'), contains('مسجّل'));
-    expect(authErrorMessage('invalid-credential'), 'البريد أو كلمة المرور غير صحيحة');
-    expect(authErrorMessage('something-new'), 'تعذّر إتمام العملية، حاول مرة أخرى');
+    expect(authErrorMessage('invalid-credential'),
+        'البريد أو كلمة المرور غير صحيحة');
+    expect(authErrorMessage('something-new'),
+        'تعذّر إتمام العملية، حاول مرة أخرى');
   });
 
   testWidgets('validates input before calling the server', (t) async {
@@ -78,7 +92,8 @@ void main() {
     expect(repo.calls, isEmpty);
   });
 
-  testWidgets('sign up success moves to PIN setup; no local-mode notice', (t) async {
+  testWidgets('sign up success moves to PIN setup; no local-mode notice',
+      (t) async {
     final repo = _FakeAccounts();
     await _show(t, repo);
     expect(find.text(kLocalAccountNotice), findsNothing);
@@ -90,7 +105,8 @@ void main() {
     expect(find.text('PIN'), findsOneWidget);
   });
 
-  testWidgets('server error is shown in Arabic and stays on the screen', (t) async {
+  testWidgets('server error is shown in Arabic and stays on the screen',
+      (t) async {
     final repo = _FakeAccounts(failWith: 'invalid-credential');
     await _show(t, repo);
     await t.tap(find.text('لدي حساب'));
@@ -113,5 +129,39 @@ void main() {
     await t.tap(find.text('نسيت كلمة المرور'));
     await t.pumpAndSettle();
     expect(repo.calls, ['reset:a@b.co']);
+  });
+
+  test('Google account without a password counts as a Google sign-in', () {
+    expect(methodFromProviders(['google.com']), SignInMethod.google);
+    expect(methodFromProviders(['password']), SignInMethod.email);
+    expect(methodFromProviders(['google.com', 'password']), SignInMethod.email);
+    expect(googleErrorMessage(GoogleSignInExceptionCode.canceled),
+        'لم يتم اختيار حساب جوجل');
+  });
+
+  testWidgets('Google button is hidden until Google sign-in is set up',
+      (t) async {
+    await _show(t, _FakeAccounts());
+    expect(find.byKey(const Key('google_sign_in')), findsNothing);
+  });
+
+  testWidgets('Google sign-in moves to PIN setup', (t) async {
+    final repo = _FakeAccounts(google: true);
+    await _show(t, repo);
+    await t.tap(find.byKey(const Key('google_sign_in')));
+    await t.pumpAndSettle();
+    expect(repo.calls, ['google']);
+    expect(find.text('PIN'), findsOneWidget);
+  });
+
+  testWidgets('Google sign-in error is shown and stays on the screen',
+      (t) async {
+    final repo =
+        _FakeAccounts(google: true, failWith: 'لم يتم اختيار حساب جوجل');
+    await _show(t, repo);
+    await t.tap(find.byKey(const Key('google_sign_in')));
+    await t.pumpAndSettle();
+    expect(find.text('لم يتم اختيار حساب جوجل'), findsOneWidget);
+    expect(find.text('PIN'), findsNothing);
   });
 }

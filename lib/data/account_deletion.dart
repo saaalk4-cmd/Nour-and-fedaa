@@ -3,7 +3,7 @@ import 'repositories/account_repository.dart';
 import 'sync/cloud_store.dart';
 
 /// حذف الحساب كاملًا (شرط Google Play للتطبيقات التي تنشئ حسابات):
-/// ١) التحقق من كلمة المرور، ٢) حذف بيانات الأسرة من السحابة،
+/// ١) التحقق من هوية ولي الأمر (كلمة المرور أو حساب جوجل)، ٢) حذف بيانات الأسرة من السحابة،
 /// ٣) حذف حساب الدخول، ٤) مسح بيانات هذا الجهاز.
 /// يتوقف عند أول خطأ دون أن يمسح ما بعده.
 Future<void> deleteFamilyAccount({
@@ -12,7 +12,7 @@ Future<void> deleteFamilyAccount({
   required String password,
   AppDatabase? db,
 }) async {
-  await accounts.confirmPassword(password);
+  await accounts.confirmIdentity(password);
   final acc = await accounts.current();
   final uid = acc?.uid;
   if (store != null && uid != null) {

@@ -1,4 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:google_sign_in/google_sign_in.dart';
+
+import '../../firebase_options.dart';
 
 import '../models/parent_account.dart';
 import 'settings_repository.dart';
@@ -22,24 +25,69 @@ abstract class AccountRepository {
   Future<void> sendPasswordReset(String email);
   Future<void> signOut();
 
-  /// يتحقق من كلمة المرور الحالية (مطلوب قبل حذف الحساب).
-  Future<void> confirmPassword(String password);
+  /// هل زر «الدخول بحساب جوجل» متاح؟ (Firebase شغّال ومعرّف العميل مضبوط)
+  bool get supportsGoogle;
+
+  /// دخول أو إنشاء حساب بحساب جوجل. الحساب الجديد يُنشأ تلقائيًا أول مرة.
+  Future<ParentAccount> signInWithGoogle();
+
+  /// يتأكد إن ولي الأمر هو اللي ماسك الجهاز قبل حذف الحساب:
+  /// حساب البريد بكلمة المرور، وحساب جوجل باختيار حساب جوجل من جديد.
+  Future<void> confirmIdentity(String password);
 
   /// يحذف حساب الدخول نفسه (بعد حذف البيانات).
   Future<void> deleteAccount();
 }
 
-/// حساب حقيقي عبر Firebase Auth (بريد وكلمة مرور).
+/// طريقة الدخول من مزوّدي الحساب في Firebase: جوجل لو الحساب مربوط بجوجل
+/// ومن غير كلمة مرور، وإلا البريد.
+SignInMethod methodFromProviders(Iterable<String> providerIds) {
+  final ids = providerIds.toSet();
+  return ids.contains('google.com') && !ids.contains('password')
+      ? SignInMethod.google
+      : SignInMethod.email;
+}
+
+/// حساب حقيقي عبر Firebase Auth (بريد وكلمة مرور، أو حساب جوجل).
 class FirebaseAccountRepository implements AccountRepository {
-  FirebaseAccountRepository({FirebaseAuth? auth}) : _auth = auth ?? FirebaseAuth.instance;
+  FirebaseAccountRepository({FirebaseAuth? auth, String? googleClientId})
+      : _auth = auth ?? FirebaseAuth.instance,
+        _googleClientId = googleClientId ?? kGoogleWebClientId;
 
   final FirebaseAuth _auth;
+  final String _googleClientId;
+  static Future<void>? _googleInit;
 
   @override
   bool get isReal => true;
 
-  ParentAccount _map(User u) =>
-      ParentAccount(method: SignInMethod.email, email: u.email, uid: u.uid);
+  @override
+  bool get supportsGoogle => _googleClientId.isNotEmpty;
+
+  ParentAccount _map(User u) => ParentAccount(
+      method: methodFromProviders(u.providerData.map((p) => p.providerId)),
+      email: u.email,
+      uid: u.uid);
+
+  /// يفتح نافذة اختيار حساب جوجل ويرجّع بيانات الدخول لـFirebase.
+  Future<AuthCredential> _googleCredential() async {
+    if (!supportsGoogle) {
+      throw const AccountException('الدخول بجوجل غير مفعّل في التطبيق بعد');
+    }
+    final g = GoogleSignIn.instance;
+    _googleInit ??= g.initialize(serverClientId: _googleClientId);
+    try {
+      await _googleInit;
+      final acc = await g.authenticate();
+      final idToken = acc.authentication.idToken;
+      if (idToken == null) {
+        throw const AccountException('تعذّر الدخول بجوجل، حاول مرة أخرى');
+      }
+      return GoogleAuthProvider.credential(idToken: idToken);
+    } on GoogleSignInException catch (e) {
+      throw AccountException(googleErrorMessage(e.code));
+    }
+  }
 
   @override
   Future<ParentAccount?> current() async {
@@ -68,14 +116,33 @@ class FirebaseAccountRepository implements AccountRepository {
       _guard(() => _auth.sendPasswordResetEmail(email: email));
 
   @override
-  Future<void> signOut() => _auth.signOut();
+  Future<ParentAccount> signInWithGoogle() => _guard(() async {
+        final c = await _auth.signInWithCredential(await _googleCredential());
+        return _map(c.user!);
+      });
 
   @override
-  Future<void> confirmPassword(String password) => _guard(() async {
+  Future<void> signOut() async {
+    final wasGoogle = _auth.currentUser != null &&
+        _map(_auth.currentUser!).method == SignInMethod.google;
+    await _auth.signOut();
+    // عشان المرة الجاية تظهر قائمة الحسابات من جديد بدل الدخول بنفس الحساب.
+    if (wasGoogle && supportsGoogle) {
+      try {
+        await GoogleSignIn.instance.signOut();
+      } catch (_) {/* الخروج من Firebase هو المهم */}
+    }
+  }
+
+  @override
+  Future<void> confirmIdentity(String password) => _guard(() async {
         final u = _auth.currentUser;
-        if (u == null || u.email == null) {
-          throw const AccountException('لا يوجد حساب مسجّل');
+        if (u == null) throw const AccountException('لا يوجد حساب مسجّل');
+        if (_map(u).method == SignInMethod.google) {
+          await u.reauthenticateWithCredential(await _googleCredential());
+          return;
         }
+        if (u.email == null) throw const AccountException('لا يوجد حساب مسجّل');
         await u.reauthenticateWithCredential(
             EmailAuthProvider.credential(email: u.email!, password: password));
       });
@@ -109,7 +176,23 @@ String authErrorMessage(String code) => switch (code) {
       'operation-not-allowed' => 'الدخول بالبريد غير مفعّل في المشروع بعد',
       'requires-recent-login' =>
         'لأمان حسابك سجّل الخروج ثم ادخل من جديد وأعد المحاولة',
+      'account-exists-with-different-credential' =>
+        'البريد ده مسجّل بكلمة مرور، ادخل بالبريد وكلمة المرور',
+      'user-mismatch' => 'اختار نفس حساب جوجل اللي دخلت بيه',
       _ => 'تعذّر إتمام العملية، حاول مرة أخرى',
+    };
+
+/// رسائل عربية لأخطاء نافذة حساب جوجل.
+String googleErrorMessage(GoogleSignInExceptionCode code) => switch (code) {
+      GoogleSignInExceptionCode.canceled => 'لم يتم اختيار حساب جوجل',
+      GoogleSignInExceptionCode.interrupted =>
+        'انقطع الدخول بجوجل، حاول مرة أخرى',
+      GoogleSignInExceptionCode.clientConfigurationError ||
+      GoogleSignInExceptionCode.providerConfigurationError =>
+        'الدخول بجوجل غير مضبوط في المشروع بعد',
+      GoogleSignInExceptionCode.uiUnavailable =>
+        'لا يمكن فتح نافذة جوجل على هذا الجهاز',
+      _ => 'تعذّر الدخول بجوجل، حاول مرة أخرى',
     };
 
 /// وضع تجريبي محلي (حين لا يتوفر Firebase، مثل الاختبارات). لا يتحقق من أحد.
@@ -150,7 +233,14 @@ class LocalAccountRepository implements AccountRepository {
   Future<void> sendPasswordReset(String email) async {}
 
   @override
-  Future<void> confirmPassword(String password) async {}
+  bool get supportsGoogle => false;
+
+  @override
+  Future<ParentAccount> signInWithGoogle() async =>
+      throw const AccountException('الدخول بجوجل يحتاج اتصال Firebase');
+
+  @override
+  Future<void> confirmIdentity(String password) async {}
 
   @override
   Future<void> deleteAccount() => signOut();

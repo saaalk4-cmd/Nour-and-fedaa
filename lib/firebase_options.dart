@@ -4,6 +4,12 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 
+/// معرّف عميل الويب (Web client ID) لمشروع Firebase، يلزم للدخول بحساب جوجل.
+/// ليس سرًا. تجده في Firebase Console ← Authentication ← Sign-in method ← Google
+/// ← Web SDK configuration. فارغ = زر جوجل مخفي.
+/// يمكن تمريره وقت البناء: --dart-define=GOOGLE_WEB_CLIENT_ID=...
+const kGoogleWebClientId = String.fromEnvironment('GOOGLE_WEB_CLIENT_ID');
+
 class DefaultFirebaseOptions {
   static FirebaseOptions? get currentPlatform {
     if (kIsWeb) return null;

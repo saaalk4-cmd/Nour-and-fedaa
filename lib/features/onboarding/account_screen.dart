@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../data/models/parent_account.dart';
 import '../../data/providers.dart';
 import '../../data/repositories/account_repository.dart';
 import '../../data/sync/sync_service.dart';
@@ -37,7 +38,8 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
 
   String? _validate() {
     final e = _email.text.trim();
-    if (!e.contains('@') || !e.contains('.')) return 'البريد الإلكتروني غير صحيح';
+    if (!e.contains('@') || !e.contains('.'))
+      return 'البريد الإلكتروني غير صحيح';
     if (_password.text.length < 6) return 'كلمة المرور ٦ أحرف على الأقل';
     return null;
   }
@@ -54,11 +56,25 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
       _info = null;
     });
     final repo = ref.read(accountRepositoryProvider);
+    final email = _email.text.trim();
+    await _run(() => _newAccount
+        ? repo.signUpWithEmail(email, _password.text)
+        : repo.signInWithEmail(email, _password.text));
+  }
+
+  Future<void> _google() async {
+    setState(() {
+      _busy = true;
+      _error = null;
+      _info = null;
+    });
+    await _run(() => ref.read(accountRepositoryProvider).signInWithGoogle());
+  }
+
+  /// يكمّل بعد أي طريقة دخول: يحدّث الحساب، ويستعيد بيانات الأسرة، ويروح لرمز ولي الأمر.
+  Future<void> _run(Future<ParentAccount> Function() signIn) async {
     try {
-      final email = _email.text.trim();
-      final acc = _newAccount
-          ? await repo.signUpWithEmail(email, _password.text)
-          : await repo.signInWithEmail(email, _password.text);
+      final acc = await signIn();
       ref.invalidate(accountProvider);
       await ref.read(accountProvider.future);
       // جهاز جديد لحساب قديم: نستعيد ملفات الأطفال وتقدّمهم من السحابة.
@@ -101,7 +117,8 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final isReal = ref.watch(accountRepositoryProvider).isReal;
+    final repo = ref.watch(accountRepositoryProvider);
+    final isReal = repo.isReal;
     InputDecoration deco(String label) => InputDecoration(
           labelText: label,
           filled: true,
@@ -116,6 +133,35 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            if (repo.supportsGoogle) ...[
+              OutlinedButton.icon(
+                key: const Key('google_sign_in'),
+                onPressed: _busy ? null : _google,
+                icon: const Text('G',
+                    style: TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.w800,
+                        color: Color(0xFF4285F4))),
+                label: const Text('الدخول بحساب جوجل',
+                    style: TextStyle(fontSize: 18)),
+                style: OutlinedButton.styleFrom(
+                  backgroundColor: Colors.white,
+                  minimumSize: const Size.fromHeight(56),
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(18)),
+                ),
+              ),
+              const SizedBox(height: 16),
+              const Row(children: [
+                Expanded(child: Divider()),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 12),
+                  child: Text('أو بالبريد الإلكتروني'),
+                ),
+                Expanded(child: Divider()),
+              ]),
+              const SizedBox(height: 16),
+            ],
             SegmentedButton<bool>(
               segments: const [
                 ButtonSegment(value: true, label: Text('حساب جديد')),
@@ -153,7 +199,8 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
               Text(_error!,
                   key: const Key('account_error'),
                   textAlign: TextAlign.center,
-                  style: const TextStyle(color: AppColors.terracotta, fontSize: 16)),
+                  style: const TextStyle(
+                      color: AppColors.terracotta, fontSize: 16)),
             ],
             if (_info != null) ...[
               const SizedBox(height: 10),
@@ -161,9 +208,7 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
             ],
             const SizedBox(height: 16),
             GoldButton(
-              label: _busy
-                  ? '...'
-                  : (_newAccount ? 'إنشاء الحساب' : 'الدخول'),
+              label: _busy ? '...' : (_newAccount ? 'إنشاء الحساب' : 'الدخول'),
               onPressed: _busy ? null : _submit,
             ),
             if (!_newAccount)
@@ -171,11 +216,6 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
                 onPressed: _busy ? null : _forgot,
                 child: const Text('نسيت كلمة المرور'),
               ),
-            const SizedBox(height: 12),
-            const Text(
-              'الدخول بحساب جوجل قريبًا إن شاء الله',
-              textAlign: TextAlign.center,
-            ),
             if (!isReal) ...[
               const SizedBox(height: 16),
               Text(

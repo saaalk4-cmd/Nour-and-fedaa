@@ -24,7 +24,12 @@ class _Accounts implements AccountRepository {
       ? null
       : const ParentAccount(method: SignInMethod.email, email: 'a@b.co', uid: 'u1');
   @override
-  Future<void> confirmPassword(String p) async {
+  bool get supportsGoogle => false;
+  @override
+  Future<ParentAccount> signInWithGoogle() async =>
+      const ParentAccount(method: SignInMethod.google, email: 'g@b.co', uid: 'u1');
+  @override
+  Future<void> confirmIdentity(String p) async {
     if (!passwordOk) throw const AccountException('البريد أو كلمة المرور غير صحيحة');
   }
 

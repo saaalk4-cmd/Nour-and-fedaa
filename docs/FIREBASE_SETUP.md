@@ -9,7 +9,11 @@
   2. Firestore Database: أنشئ قاعدة (Production mode، أقرب منطقة مثل `europe-west`)، ثم الصق محتوى `firestore.rules` في تبويب Rules وانشر.
   3. Storage: فعّله، ثم الصق `storage.rules` وانشر.
   4. Google Cloud Console > APIs & Services > Credentials: قيّد مفتاح Android على الحزمة `com.buraq.buraq` (وأضف SHA-1 عند توفر مفتاح التوقيع).
-- ⏳ الدخول بجوجل: يحتاج مفتاح توقيع ثابتًا (البناء الحالي على GitHub يولّد مفتاحًا جديدًا كل مرة) ثم إضافة SHA-1 في إعدادات التطبيق.
+- ✅ الدخول بحساب جوجل في الكود (زر «الدخول بحساب جوجل» في شاشة الحساب). الزر مخفي لحد ما تتعمل الخطوات دي:
+  1. Firebase Console ← Authentication ← Sign-in method ← فعّل **Google**، وانسخ **Web client ID** من «Web SDK configuration» وحطّه في `kGoogleWebClientId` في `lib/firebase_options.dart`.
+  2. مفتاح توقيع ثابت: اعمل مفتاح الرفع وضيف الأسرار الأربعة في GitHub (docs/RELEASE.md). من غيره كل بناء بيتوقّع بمفتاح جديد والدخول بجوجل بيفشل.
+  3. بعد أول بناء موقّع، انسخ بصمة **SHA-1** من ملخص البناء على GitHub (خطوة «Signing fingerprints») وضيفها في Firebase ← Project settings ← تطبيق Android ← Add fingerprint.
+  4. بعد النشر على Google Play: ضيف كمان SHA-1 بتاع **App signing key** من Play Console ← App integrity.
 - ✅ Firestore منشأ وقواعده منشورة، والمزامنة مفعّلة في الكود.
   - البنية: `parents/{uid}` (الحد اليومي والأقسام الموقوفة) و`parents/{uid}/children/{cloudId}` (ملف الطفل وتقدّمه ومستواه وشاراته ومراجعاته).
   - رمز PIN ووقت الاستخدام اليومي يبقيان على الجهاز فقط.
