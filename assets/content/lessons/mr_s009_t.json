@@ -1,55 +1,56 @@
 {
   "id": "mr_s009_t",
-  "title": "مراجعة الوحدة",
-  "icon": "🔁",
+  "title": "مراجعة وحدة «إيماني ونيّتي»",
+  "icon": "🎉",
   "section": "course",
   "band": "murahiqun",
   "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: m_salah_best، mr_iman_niyyah، m_adhkar_istighfar، mr_akhlaq_mother، m_arabic_nominal، m_arabic_fail.",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: mr_iman_niyyah، mr_iman_bayyina، m_aqeedah_jibril، mr_iman_sweetness، m_arabic_nominal، m_arabic_fail، mr_ar_01، mr_ar_02.",
   "content_verified": true,
   "steps": [
     {
       "type": "choose",
-      "question": "ماذا جاء بعد الصلاة على وقتها؟",
+      "question": "«ولكل امرئ ما …»",
       "options": [
-        "الصدقة",
-        "برّ الوالدين",
-        "الصيام"
-      ],
-      "answer": 1,
-      "prompt": "👨‍👩‍👦",
-      "audio": "assets/audio/murahiqun/t_f3c19601b1ed.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "من روى الحديث؟",
-      "options": [
-        "أبو هريرة",
-        "عمر بن الخطاب",
-        "أنس بن مالك"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "choose",
-      "question": "كم كان النبي ﷺ يستغفر في اليوم؟",
-      "options": [
-        "أكثر من سبعين مرة",
-        "مرة واحدة",
-        "ثلاث مرات"
+        "نوى",
+        "عمل",
+        "قال"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_7bc5923c56e1.mp3"
+      "audio": "assets/audio/murahiqun/t_ccebf82b2fee.mp3"
     },
     {
       "type": "choose",
-      "question": "كم مرة قال النبي ﷺ «أمّك»؟",
+      "question": "«فيها كتب …»",
       "options": [
-        "مرة واحدة",
-        "مرتين",
-        "ثلاث مرات"
+        "كثيرة",
+        "قديمة",
+        "قيمة"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_ad141e823cc5.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "ما الذي فعله الصحابة لما سأل جبريل وصدّق؟",
+      "options": [
+        "عجبوا له",
+        "ضحكوا",
+        "خرجوا"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_e97358403cd6.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "«وأن يحبّ المرء لا يحبّه إلا …»",
+      "options": [
+        "لماله",
+        "لله",
+        "لجماله"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_86354c336d53.mp3"
     },
     {
       "type": "choose",
@@ -72,6 +73,28 @@
       ],
       "answer": 2,
       "audio": "assets/audio/murahiqun/t_25ac7684abfc.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "علامة الجزم الأصلية:",
+      "options": [
+        "السكون",
+        "الكسرة",
+        "الفتحة"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_4fe1490a1451.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "يُرفع المثنى بـ…",
+      "options": [
+        "الواو",
+        "الألف",
+        "الضمة"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_c3356b24a01b.mp3"
     },
     {
       "type": "reward",

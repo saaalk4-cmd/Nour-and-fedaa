@@ -1,6 +1,6 @@
 {
   "id": "mr_s058_q",
-  "title": "سورة البينة",
+  "title": "سورة الانشقاق",
   "icon": "📖",
   "section": "course",
   "band": "murahiqun",
@@ -10,21 +10,21 @@
   "steps": [
     {
       "type": "surah",
-      "surah": 98,
+      "surah": 84,
       "repeat_each": 1
     },
     {
       "type": "surah",
-      "surah": 85,
+      "surah": 81,
       "repeat_each": 1
     },
     {
       "type": "choose",
-      "question": "«وما أمروا إلا ليعبدوا الله مخلصين له …»",
+      "question": "«فأما من أوتي كتابه … فسوف يحاسب حسابًا يسيرًا»",
       "options": [
-        "المال",
-        "العمل",
-        "الدين"
+        "وراء ظهره",
+        "بين يديه",
+        "بيمينه"
       ],
       "answer": 2,
       "prompt": "📖"

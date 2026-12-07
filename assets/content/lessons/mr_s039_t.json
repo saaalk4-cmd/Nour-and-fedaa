@@ -1,53 +1,56 @@
 {
   "id": "mr_s039_t",
-  "title": "مراجعة الوحدة",
-  "icon": "🔁",
+  "title": "مراجعة وحدة «قلبي سليم»",
+  "icon": "🎉",
   "section": "course",
   "band": "murahiqun",
   "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: mr_sawm_ramadan، m_aqeedah_jibril، mr_adhkar_two_words، mr_sawm_zur، mr_ar_10، mr_ar_11.",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: mr_akhlaq_noanger، mr_akhlaq_strong، m_akhlaq_anger، m_adhkar_istighfar، mr_ar_10، mr_ar_11، mr_ar_12، mr_ar_13.",
   "content_verified": true,
   "steps": [
     {
       "type": "choose",
-      "question": "ما جزاؤه في الحديث؟",
+      "question": "بماذا أوصاه؟",
       "options": [
-        "زاد ماله",
-        "طال عمره",
-        "غُفر له ما تقدّم من ذنبه"
+        "لا تنم",
+        "لا تغضب",
+        "لا تأكل"
       ],
-      "answer": 2
+      "answer": 1
     },
     {
       "type": "choose",
-      "question": "«فإن لم تكن تراه فإنه...»",
+      "question": "أغضبك أخوك. ما الذي يوافق الحديث؟",
       "options": [
-        "يغفر لك",
-        "يحبك",
-        "يراك"
+        "أضربه",
+        "أملك نفسي وأهدأ",
+        "أصرخ في وجهه"
       ],
-      "answer": 2,
-      "audio": "assets/audio/murahiqun/t_713176a5e9f0.mp3"
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_a890cb579b29.mp3"
     },
     {
       "type": "choose",
-      "question": "الكلمتان في الحديث: خفيفتان على…",
+      "question": "بعد أن هدأت وجدت أنك أخطأت. ماذا تفعل؟",
       "options": [
-        "اللسان",
-        "القلب",
-        "اليد"
+        "أعتذر",
+        "أنكر",
+        "أتجاهل الأمر"
       ],
-      "answer": 0
+      "answer": 0,
+      "prompt": "🙏",
+      "audio": "assets/audio/murahiqun/t_5a969361eb1b.mp3"
     },
     {
       "type": "choose",
-      "question": "«فليس لله حاجة في أن يدع …»",
+      "question": "ماذا كان يقول مع الاستغفار؟",
       "options": [
-        "نومه",
-        "عمله",
-        "طعامه وشرابه"
+        "وأتوب إليه",
+        "وأنام",
+        "وأسافر"
       ],
-      "answer": 2
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_44b98c3500db.mp3"
     },
     {
       "type": "choose",
@@ -70,6 +73,28 @@
       ],
       "answer": 0,
       "audio": "assets/audio/murahiqun/t_b4014d490948.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "الظرف يجيب عن سؤال…",
+      "options": [
+        "كيف؟",
+        "لماذا؟",
+        "متى؟ أو أين؟"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_5f27b4109115.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "في «اشْتَرَيْتُ عِشْرِينَ كِتَابًا» التمييز:",
+      "options": [
+        "كِتَابًا",
+        "عِشْرِينَ",
+        "اشْتَرَيْتُ"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_09ba08ef948f.mp3"
     },
     {
       "type": "reward",

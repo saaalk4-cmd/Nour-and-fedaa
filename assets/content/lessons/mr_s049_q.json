@@ -1,6 +1,6 @@
 {
   "id": "mr_s049_q",
-  "title": "سورة الغاشية",
+  "title": "سورة البينة",
   "icon": "📖",
   "section": "course",
   "band": "murahiqun",
@@ -10,25 +10,23 @@
   "steps": [
     {
       "type": "surah",
-      "surah": 88,
+      "surah": 98,
       "repeat_each": 1
     },
     {
       "type": "choose",
-      "question": "«أفلا ينظرون إلى … كيف خلقت»",
+      "question": "«وما أمروا إلا ليعبدوا الله مخلصين له …»",
       "options": [
-        "الخيل",
-        "الإبل",
-        "الطير"
+        "المال",
+        "الدين",
+        "العمل"
       ],
       "answer": 1,
-      "prompt": "📖",
-      "audio": "assets/audio/murahiqun/t_7081328af472.mp3"
+      "prompt": "📖"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

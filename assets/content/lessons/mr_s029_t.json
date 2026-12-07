@@ -1,52 +1,56 @@
 {
   "id": "mr_s029_t",
-  "title": "مراجعة الوحدة",
-  "icon": "🔁",
+  "title": "مراجعة وحدة «صيامي وذكري»",
+  "icon": "🎉",
   "section": "course",
   "band": "murahiqun",
   "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: mr_salah_rivers، mr_iman_yusr، mr_adhkar_sleep، mr_akhlaq_strong، m_arabic_jar، mr_ar_07.",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: mr_sawm_ramadan، mr_sawm_zur، m_adhkar_tasbih، mr_adhkar_two_words، m_arabic_jar، mr_ar_07، mr_ar_08، mr_ar_09.",
   "content_verified": true,
   "steps": [
     {
       "type": "choose",
-      "question": "كم مرة يغتسل في النهر كل يوم؟",
+      "question": "ما جزاؤه في الحديث؟",
       "options": [
-        "خمسًا",
-        "مرة",
-        "عشرًا"
+        "زاد ماله",
+        "طال عمره",
+        "غُفر له ما تقدّم من ذنبه"
       ],
-      "answer": 0
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_35b4ae802db1.mp3"
     },
     {
       "type": "choose",
-      "question": "«فسدّدوا وقاربوا و…»",
+      "question": "من روى الحديث؟",
       "options": [
-        "أبشروا",
-        "اسكتوا",
-        "ارجعوا"
+        "أبو هريرة",
+        "أنس بن مالك",
+        "عبد الله بن عمر"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_52a1b9fcbdcc.mp3"
     },
     {
       "type": "choose",
-      "question": "ماذا كان النبي ﷺ يقول إذا أراد أن ينام؟",
+      "question": "ما الذكر المذكور في الحديث؟",
       "options": [
-        "الحمد لله",
-        "سبحان الله",
-        "باسمك اللهم أموت وأحيا"
+        "سبحان الله وبحمده",
+        "الله أكبر",
+        "لا حول ولا قوة إلا بالله"
       ],
-      "answer": 2
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_dd3b50a465e6.mp3"
     },
     {
       "type": "choose",
-      "question": "«إنما الشديد الذي يملك نفسه عند …»",
+      "question": "وثقيلتان في…",
       "options": [
-        "الغضب",
-        "الطعام",
-        "النوم"
+        "الحقيبة",
+        "الميزان",
+        "الطريق"
       ],
-      "answer": 0
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_106383dc6fb0.mp3"
     },
     {
       "type": "choose",
@@ -69,6 +73,28 @@
       ],
       "answer": 2,
       "audio": "assets/audio/murahiqun/t_f2a95125c640.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "الضمائر كلها…",
+      "options": [
+        "معربة",
+        "مبنية",
+        "ممنوعة من الصرف"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_842a52427af9.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "في «كُتِبَ الدَّرْسُ» نائب الفاعل:",
+      "options": [
+        "كُتِبَ",
+        "لا يوجد",
+        "الدَّرْسُ"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_91f207206d3a.mp3"
     },
     {
       "type": "reward",

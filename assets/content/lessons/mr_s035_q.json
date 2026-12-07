@@ -1,6 +1,6 @@
 {
   "id": "mr_s035_q",
-  "title": "سورة الانشقاق",
+  "title": "سورة الغاشية",
   "icon": "📖",
   "section": "course",
   "band": "murahiqun",
@@ -10,7 +10,7 @@
   "steps": [
     {
       "type": "surah",
-      "surah": 84,
+      "surah": 88,
       "repeat_each": 3
     },
     {

@@ -1,6 +1,6 @@
 {
   "id": "mr_s029_q",
-  "title": "سورة الليل",
+  "title": "سورة العلق",
   "icon": "📖",
   "section": "course",
   "band": "murahiqun",
@@ -10,25 +10,23 @@
   "steps": [
     {
       "type": "surah",
-      "surah": 92,
+      "surah": 96,
       "repeat_each": 1
     },
     {
       "type": "choose",
-      "question": "«فأما من أعطى و…»",
+      "question": "«الذي علّم بـ…»",
       "options": [
-        "بخل",
-        "نام",
-        "اتقى"
+        "الكتاب",
+        "الصوت",
+        "القلم"
       ],
       "answer": 2,
-      "prompt": "📖",
-      "audio": "assets/audio/murahiqun/t_85045474425e.mp3"
+      "prompt": "📖"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

@@ -1,6 +1,6 @@
 {
   "id": "mr_s027_q",
-  "title": "سورة الليل",
+  "title": "سورة العلق",
   "icon": "📖",
   "section": "course",
   "band": "murahiqun",
@@ -10,7 +10,7 @@
   "steps": [
     {
       "type": "surah",
-      "surah": 92,
+      "surah": 96,
       "repeat_each": 3
     },
     {

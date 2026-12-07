@@ -1,58 +1,57 @@
 {
   "id": "mr_s069_t",
-  "title": "مراجعة الوحدة",
-  "icon": "🔁",
+  "title": "مراجعة وحدة «مراجعة السنة»",
+  "icon": "🎉",
   "section": "course",
   "band": "murahiqun",
   "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: m_salah_best، mr_iman_time، m_akhlaq_digital، m_akhlaq_time، mr_ar_17، mr_ar_18.",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: mr_iman_niyyah، m_salah_best، mr_sawm_ramadan، mr_akhlaq_brother، mr_ar_17، mr_ar_18، mr_ar_19، mr_ar_20.",
   "content_verified": true,
   "steps": [
     {
       "type": "choose",
-      "question": "ماذا جاء بعد الصلاة على وقتها؟",
+      "question": "«ولكل امرئ ما …»",
       "options": [
-        "الصدقة",
-        "برّ الوالدين",
-        "الصيام"
+        "نوى",
+        "عمل",
+        "قال"
       ],
-      "answer": 1,
-      "prompt": "👨‍👩‍👦",
-      "audio": "assets/audio/murahiqun/t_f3c19601b1ed.mp3"
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_ccebf82b2fee.mp3"
     },
     {
       "type": "choose",
-      "question": "عندك وقت فراغ بعد المذاكرة. ما الذي يوافق الحديث؟",
+      "question": "من الذي سأل النبي ﷺ في الحديث؟",
       "options": [
-        "أستثمره في شيء نافع",
-        "أضيّعه كله بلا فائدة",
-        "أنام طوال اليوم"
+        "أبو هريرة",
+        "أنس",
+        "عبد الله (صاحب الدار)"
       ],
-      "answer": 0
+      "answer": 2,
+      "prompt": "❓",
+      "audio": "assets/audio/murahiqun/t_34043dc4f9c8.mp3"
     },
     {
       "type": "choose",
-      "question": "كلمة مرور حسابك:",
+      "question": "«من صام رمضان إيمانًا و…»",
       "options": [
-        "أشاركها مع أصدقائي",
-        "أحفظها لنفسي",
-        "أكتبها في منشور"
+        "رياءً",
+        "احتسابًا",
+        "تعبًا"
       ],
       "answer": 1,
-      "prompt": "🔑",
-      "audio": "assets/audio/murahiqun/t_06ecd3fdc11c.mp3"
+      "audio": "assets/audio/murahiqun/t_9fc75f495849.mp3"
     },
     {
       "type": "choose",
-      "question": "تقضي ساعات طويلة على الهاتف دون فائدة. ماذا تفعل؟",
+      "question": "زميلك يحتاج مساعدة في درس صعب. ما الذي يوافق الحديث؟",
       "options": [
-        "أزيد المدة",
-        "أضع لنفسي وقتًا محددًا",
-        "أخفي ذلك عن أهلي"
+        "أتركه",
+        "أساعده",
+        "أسخر منه"
       ],
       "answer": 1,
-      "prompt": "📱",
-      "audio": "assets/audio/murahiqun/t_fc4e13c4b6e0.mp3"
+      "audio": "assets/audio/murahiqun/t_d65e8e54aaf6.mp3"
     },
     {
       "type": "choose",
@@ -75,6 +74,28 @@
       ],
       "answer": 1,
       "audio": "assets/audio/murahiqun/t_4bfbb0885bdc.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ جملة فيها تشبيه؟",
+      "options": [
+        "الجُنْدِيُّ كَالأَسَدِ",
+        "الجُنْدِيُّ شُجَاعٌ",
+        "جَاءَ الجُنْدِيُّ"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_14b92d6dc88a.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "«اسْتَيْقَظَ عُمَرُ قَبْلَ الفَجْرِ، فَتَوَضَّأَ وَصَلَّى، ثُمَّ رَاجَعَ دُرُوسَهُ حَتَّى طَلَعَتِ الشَّمْسُ.» متى استيقظ عمر؟",
+      "options": [
+        "بعد الظهر",
+        "قبل الفجر",
+        "عند الغروب"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_40edd2511eab.mp3"
     },
     {
       "type": "reward",

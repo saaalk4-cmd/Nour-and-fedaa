@@ -1,6 +1,6 @@
 {
   "id": "mr_s039_q",
-  "title": "سورة الانشقاق",
+  "title": "سورة الغاشية",
   "icon": "📖",
   "section": "course",
   "band": "murahiqun",
@@ -10,25 +10,23 @@
   "steps": [
     {
       "type": "surah",
-      "surah": 84,
+      "surah": 88,
       "repeat_each": 1
     },
     {
       "type": "choose",
-      "question": "«فأما من أوتي كتابه … فسوف يحاسب حسابًا يسيرًا»",
+      "question": "«أفلا ينظرون إلى … كيف خلقت»",
       "options": [
-        "بيمينه",
-        "وراء ظهره",
-        "بين يديه"
+        "الإبل",
+        "الخيل",
+        "الطير"
       ],
       "answer": 0,
-      "prompt": "📖",
-      "audio": "assets/audio/murahiqun/t_257728c43d35.mp3"
+      "prompt": "📖"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

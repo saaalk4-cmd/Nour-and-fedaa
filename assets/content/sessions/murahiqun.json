@@ -4,7 +4,7 @@
   {
    "n": 1,
    "unit": 1,
-   "unit_title": "النية والإخلاص",
+   "unit_title": "إيماني ونيّتي",
    "lessons": [
     "mr_s001_q",
     "m_arabic_nominal"
@@ -13,16 +13,16 @@
   {
    "n": 2,
    "unit": 1,
-   "unit_title": "النية والإخلاص",
+   "unit_title": "إيماني ونيّتي",
    "lessons": [
     "mr_s002_q",
-    "m_salah_best"
+    "mr_iman_niyyah"
    ]
   },
   {
    "n": 3,
    "unit": 1,
-   "unit_title": "النية والإخلاص",
+   "unit_title": "إيماني ونيّتي",
    "lessons": [
     "mr_s003_q",
     "m_arabic_fail"
@@ -31,16 +31,16 @@
   {
    "n": 4,
    "unit": 1,
-   "unit_title": "النية والإخلاص",
+   "unit_title": "إيماني ونيّتي",
    "lessons": [
     "mr_s004_q",
-    "mr_iman_niyyah"
+    "mr_iman_bayyina"
    ]
   },
   {
    "n": 5,
    "unit": 1,
-   "unit_title": "النية والإخلاص",
+   "unit_title": "إيماني ونيّتي",
    "lessons": [
     "mr_s005_q",
     "mr_ar_01"
@@ -49,16 +49,16 @@
   {
    "n": 6,
    "unit": 1,
-   "unit_title": "النية والإخلاص",
+   "unit_title": "إيماني ونيّتي",
    "lessons": [
     "mr_s006_q",
-    "m_adhkar_istighfar"
+    "m_aqeedah_jibril"
    ]
   },
   {
    "n": 7,
    "unit": 1,
-   "unit_title": "النية والإخلاص",
+   "unit_title": "إيماني ونيّتي",
    "lessons": [
     "mr_s007_q",
     "mr_ar_02"
@@ -67,16 +67,16 @@
   {
    "n": 8,
    "unit": 1,
-   "unit_title": "النية والإخلاص",
+   "unit_title": "إيماني ونيّتي",
    "lessons": [
     "mr_s008_q",
-    "mr_akhlaq_mother"
+    "mr_iman_sweetness"
    ]
   },
   {
    "n": 9,
    "unit": 1,
-   "unit_title": "النية والإخلاص",
+   "unit_title": "إيماني ونيّتي",
    "lessons": [
     "mr_s009_q",
     "mr_s009_t"
@@ -85,16 +85,16 @@
   {
    "n": 10,
    "unit": 1,
-   "unit_title": "النية والإخلاص",
+   "unit_title": "إيماني ونيّتي",
    "lessons": [
     "mr_s010_q",
-    "mr_s010_t"
+    "mr_read_01"
    ]
   },
   {
    "n": 11,
    "unit": 2,
-   "unit_title": "حلاوة الإيمان",
+   "unit_title": "صلاتي وطهارتي",
    "lessons": [
     "mr_s011_q",
     "mr_ar_03"
@@ -103,16 +103,16 @@
   {
    "n": 12,
    "unit": 2,
-   "unit_title": "حلاوة الإيمان",
+   "unit_title": "صلاتي وطهارتي",
    "lessons": [
     "mr_s012_q",
-    "mr_salah_jamaa"
+    "mr_salah_tahara"
    ]
   },
   {
    "n": 13,
    "unit": 2,
-   "unit_title": "حلاوة الإيمان",
+   "unit_title": "صلاتي وطهارتي",
    "lessons": [
     "mr_s013_q",
     "mr_ar_04"
@@ -121,16 +121,16 @@
   {
    "n": 14,
    "unit": 2,
-   "unit_title": "حلاوة الإيمان",
+   "unit_title": "صلاتي وطهارتي",
    "lessons": [
     "mr_s014_q",
-    "mr_iman_sweetness"
+    "m_salah_best"
    ]
   },
   {
    "n": 15,
    "unit": 2,
-   "unit_title": "حلاوة الإيمان",
+   "unit_title": "صلاتي وطهارتي",
    "lessons": [
     "mr_s015_q",
     "mr_ar_05"
@@ -139,16 +139,16 @@
   {
    "n": 16,
    "unit": 2,
-   "unit_title": "حلاوة الإيمان",
+   "unit_title": "صلاتي وطهارتي",
    "lessons": [
     "mr_s016_q",
-    "m_adhkar_tasbih"
+    "mr_salah_jamaa"
    ]
   },
   {
    "n": 17,
    "unit": 2,
-   "unit_title": "حلاوة الإيمان",
+   "unit_title": "صلاتي وطهارتي",
    "lessons": [
     "mr_s017_q",
     "mr_ar_06"
@@ -157,16 +157,16 @@
   {
    "n": 18,
    "unit": 2,
-   "unit_title": "حلاوة الإيمان",
+   "unit_title": "صلاتي وطهارتي",
    "lessons": [
     "mr_s018_q",
-    "m_akhlaq_parents"
+    "mr_salah_rivers"
    ]
   },
   {
    "n": 19,
    "unit": 2,
-   "unit_title": "حلاوة الإيمان",
+   "unit_title": "صلاتي وطهارتي",
    "lessons": [
     "mr_s019_q",
     "mr_s019_t"
@@ -175,16 +175,16 @@
   {
    "n": 20,
    "unit": 2,
-   "unit_title": "حلاوة الإيمان",
+   "unit_title": "صلاتي وطهارتي",
    "lessons": [
     "mr_s020_q",
-    "mr_s020_t"
+    "mr_read_02"
    ]
   },
   {
    "n": 21,
    "unit": 3,
-   "unit_title": "ديني يسر",
+   "unit_title": "صيامي وذكري",
    "lessons": [
     "mr_s021_q",
     "m_arabic_jar"
@@ -193,16 +193,16 @@
   {
    "n": 22,
    "unit": 3,
-   "unit_title": "ديني يسر",
+   "unit_title": "صيامي وذكري",
    "lessons": [
     "mr_s022_q",
-    "mr_salah_rivers"
+    "mr_sawm_ramadan"
    ]
   },
   {
    "n": 23,
    "unit": 3,
-   "unit_title": "ديني يسر",
+   "unit_title": "صيامي وذكري",
    "lessons": [
     "mr_s023_q",
     "mr_ar_07"
@@ -211,16 +211,16 @@
   {
    "n": 24,
    "unit": 3,
-   "unit_title": "ديني يسر",
+   "unit_title": "صيامي وذكري",
    "lessons": [
     "mr_s024_q",
-    "mr_iman_yusr"
+    "mr_sawm_zur"
    ]
   },
   {
    "n": 25,
    "unit": 3,
-   "unit_title": "ديني يسر",
+   "unit_title": "صيامي وذكري",
    "lessons": [
     "mr_s025_q",
     "mr_ar_08"
@@ -229,16 +229,16 @@
   {
    "n": 26,
    "unit": 3,
-   "unit_title": "ديني يسر",
+   "unit_title": "صيامي وذكري",
    "lessons": [
     "mr_s026_q",
-    "mr_adhkar_sleep"
+    "m_adhkar_tasbih"
    ]
   },
   {
    "n": 27,
    "unit": 3,
-   "unit_title": "ديني يسر",
+   "unit_title": "صيامي وذكري",
    "lessons": [
     "mr_s027_q",
     "mr_ar_09"
@@ -247,16 +247,16 @@
   {
    "n": 28,
    "unit": 3,
-   "unit_title": "ديني يسر",
+   "unit_title": "صيامي وذكري",
    "lessons": [
     "mr_s028_q",
-    "mr_akhlaq_strong"
+    "mr_adhkar_two_words"
    ]
   },
   {
    "n": 29,
    "unit": 3,
-   "unit_title": "ديني يسر",
+   "unit_title": "صيامي وذكري",
    "lessons": [
     "mr_s029_q",
     "mr_s029_t"
@@ -265,16 +265,16 @@
   {
    "n": 30,
    "unit": 3,
-   "unit_title": "ديني يسر",
+   "unit_title": "صيامي وذكري",
    "lessons": [
     "mr_s030_q",
-    "mr_s030_t"
+    "mr_read_03"
    ]
   },
   {
    "n": 31,
    "unit": 4,
-   "unit_title": "صيامي",
+   "unit_title": "قلبي سليم",
    "lessons": [
     "mr_s031_q",
     "mr_ar_10"
@@ -283,16 +283,16 @@
   {
    "n": 32,
    "unit": 4,
-   "unit_title": "صيامي",
+   "unit_title": "قلبي سليم",
    "lessons": [
     "mr_s032_q",
-    "mr_sawm_ramadan"
+    "mr_akhlaq_noanger"
    ]
   },
   {
    "n": 33,
    "unit": 4,
-   "unit_title": "صيامي",
+   "unit_title": "قلبي سليم",
    "lessons": [
     "mr_s033_q",
     "mr_ar_11"
@@ -301,16 +301,16 @@
   {
    "n": 34,
    "unit": 4,
-   "unit_title": "صيامي",
+   "unit_title": "قلبي سليم",
    "lessons": [
     "mr_s034_q",
-    "m_aqeedah_jibril"
+    "mr_akhlaq_strong"
    ]
   },
   {
    "n": 35,
    "unit": 4,
-   "unit_title": "صيامي",
+   "unit_title": "قلبي سليم",
    "lessons": [
     "mr_s035_q",
     "mr_ar_12"
@@ -319,16 +319,16 @@
   {
    "n": 36,
    "unit": 4,
-   "unit_title": "صيامي",
+   "unit_title": "قلبي سليم",
    "lessons": [
     "mr_s036_q",
-    "mr_adhkar_two_words"
+    "m_akhlaq_anger"
    ]
   },
   {
    "n": 37,
    "unit": 4,
-   "unit_title": "صيامي",
+   "unit_title": "قلبي سليم",
    "lessons": [
     "mr_s037_q",
     "mr_ar_13"
@@ -337,16 +337,16 @@
   {
    "n": 38,
    "unit": 4,
-   "unit_title": "صيامي",
+   "unit_title": "قلبي سليم",
    "lessons": [
     "mr_s038_q",
-    "mr_sawm_zur"
+    "m_adhkar_istighfar"
    ]
   },
   {
    "n": 39,
    "unit": 4,
-   "unit_title": "صيامي",
+   "unit_title": "قلبي سليم",
    "lessons": [
     "mr_s039_q",
     "mr_s039_t"
@@ -355,10 +355,10 @@
   {
    "n": 40,
    "unit": 4,
-   "unit_title": "صيامي",
+   "unit_title": "قلبي سليم",
    "lessons": [
     "mr_s040_q",
-    "mr_s040_t"
+    "mr_read_04"
    ]
   },
   {
@@ -376,7 +376,7 @@
    "unit_title": "أخي المسلم",
    "lessons": [
     "mr_s042_q",
-    "mr_salah_tahara"
+    "mr_akhlaq_brother"
    ]
   },
   {
@@ -430,7 +430,7 @@
    "unit_title": "أخي المسلم",
    "lessons": [
     "mr_s048_q",
-    "mr_akhlaq_brother"
+    "mr_akhlaq_zann"
    ]
   },
   {
@@ -448,13 +448,13 @@
    "unit_title": "أخي المسلم",
    "lessons": [
     "mr_s050_q",
-    "mr_s050_t"
+    "mr_read_05"
    ]
   },
   {
    "n": 51,
    "unit": 6,
-   "unit_title": "قلبي سليم",
+   "unit_title": "برّي ووقتي",
    "lessons": [
     "mr_s051_q",
     "m_arabic_l2_kana"
@@ -463,16 +463,16 @@
   {
    "n": 52,
    "unit": 6,
-   "unit_title": "قلبي سليم",
+   "unit_title": "برّي ووقتي",
    "lessons": [
     "mr_s052_q",
-    "mr_salah_jamaa"
+    "mr_akhlaq_mother"
    ]
   },
   {
    "n": 53,
    "unit": 6,
-   "unit_title": "قلبي سليم",
+   "unit_title": "برّي ووقتي",
    "lessons": [
     "mr_s053_q",
     "m_arabic_l2_inna"
@@ -481,16 +481,16 @@
   {
    "n": 54,
    "unit": 6,
-   "unit_title": "قلبي سليم",
+   "unit_title": "برّي ووقتي",
    "lessons": [
     "mr_s054_q",
-    "mr_iman_bayyina"
+    "m_akhlaq_parents"
    ]
   },
   {
    "n": 55,
    "unit": 6,
-   "unit_title": "قلبي سليم",
+   "unit_title": "برّي ووقتي",
    "lessons": [
     "mr_s055_q",
     "m_arabic_l3_hal"
@@ -499,16 +499,16 @@
   {
    "n": 56,
    "unit": 6,
-   "unit_title": "قلبي سليم",
+   "unit_title": "برّي ووقتي",
    "lessons": [
     "mr_s056_q",
-    "mr_akhlaq_noanger"
+    "mr_iman_time"
    ]
   },
   {
    "n": 57,
    "unit": 6,
-   "unit_title": "قلبي سليم",
+   "unit_title": "برّي ووقتي",
    "lessons": [
     "mr_s057_q",
     "m_arabic_l3_naat"
@@ -517,16 +517,16 @@
   {
    "n": 58,
    "unit": 6,
-   "unit_title": "قلبي سليم",
+   "unit_title": "برّي ووقتي",
    "lessons": [
     "mr_s058_q",
-    "mr_akhlaq_zann"
+    "m_akhlaq_digital"
    ]
   },
   {
    "n": 59,
    "unit": 6,
-   "unit_title": "قلبي سليم",
+   "unit_title": "برّي ووقتي",
    "lessons": [
     "mr_s059_q",
     "mr_s059_t"
@@ -535,16 +535,16 @@
   {
    "n": 60,
    "unit": 6,
-   "unit_title": "قلبي سليم",
+   "unit_title": "برّي ووقتي",
    "lessons": [
     "mr_s060_q",
-    "mr_s060_t"
+    "mr_read_06"
    ]
   },
   {
    "n": 61,
    "unit": 7,
-   "unit_title": "وقتي وحياتي",
+   "unit_title": "مراجعة السنة",
    "lessons": [
     "mr_s061_q",
     "mr_ar_17"
@@ -553,16 +553,16 @@
   {
    "n": 62,
    "unit": 7,
-   "unit_title": "وقتي وحياتي",
+   "unit_title": "مراجعة السنة",
    "lessons": [
     "mr_s062_q",
-    "m_salah_best"
+    "mr_iman_niyyah"
    ]
   },
   {
    "n": 63,
    "unit": 7,
-   "unit_title": "وقتي وحياتي",
+   "unit_title": "مراجعة السنة",
    "lessons": [
     "mr_s063_q",
     "mr_ar_18"
@@ -571,16 +571,16 @@
   {
    "n": 64,
    "unit": 7,
-   "unit_title": "وقتي وحياتي",
+   "unit_title": "مراجعة السنة",
    "lessons": [
     "mr_s064_q",
-    "mr_iman_time"
+    "m_salah_best"
    ]
   },
   {
    "n": 65,
    "unit": 7,
-   "unit_title": "وقتي وحياتي",
+   "unit_title": "مراجعة السنة",
    "lessons": [
     "mr_s065_q",
     "mr_ar_19"
@@ -589,16 +589,16 @@
   {
    "n": 66,
    "unit": 7,
-   "unit_title": "وقتي وحياتي",
+   "unit_title": "مراجعة السنة",
    "lessons": [
     "mr_s066_q",
-    "m_akhlaq_digital"
+    "mr_sawm_ramadan"
    ]
   },
   {
    "n": 67,
    "unit": 7,
-   "unit_title": "وقتي وحياتي",
+   "unit_title": "مراجعة السنة",
    "lessons": [
     "mr_s067_q",
     "mr_ar_20"
@@ -607,16 +607,16 @@
   {
    "n": 68,
    "unit": 7,
-   "unit_title": "وقتي وحياتي",
+   "unit_title": "مراجعة السنة",
    "lessons": [
     "mr_s068_q",
-    "m_akhlaq_time"
+    "mr_akhlaq_brother"
    ]
   },
   {
    "n": 69,
    "unit": 7,
-   "unit_title": "وقتي وحياتي",
+   "unit_title": "مراجعة السنة",
    "lessons": [
     "mr_s069_q",
     "mr_s069_t"
@@ -625,10 +625,10 @@
   {
    "n": 70,
    "unit": 7,
-   "unit_title": "وقتي وحياتي",
+   "unit_title": "مراجعة السنة",
    "lessons": [
     "mr_s070_q",
-    "mr_s070_t"
+    "mr_read_07"
    ]
   }
  ]

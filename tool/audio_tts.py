@@ -16,7 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LESSONS = os.path.join(ROOT, 'assets/content/lessons')
 LIC = ("مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — "
        "التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة.")
-READING = ('ay_ar_', 'ny_ar_', 'ny_read_', 'mr_ar_', 'm_arabic_')
+READING = ('ay_ar_', 'ny_ar_', 'ny_read_', 'mr_ar_', 'mr_read_', 'm_arabic_')
 NO_AUDIO = {'ay_ar_24', 'ay_ar_25'}  # «اقرأ: …» — النطق يكشف الإجابة
 EMOJI_FREE = lambda s: all(ord(c) < 0x2190 or 0x0600 <= ord(c) <= 0x06FF or c in '«»…—،؟' for c in s)
 

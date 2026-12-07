@@ -1,55 +1,57 @@
 {
   "id": "mr_s019_t",
-  "title": "مراجعة الوحدة",
-  "icon": "🔁",
+  "title": "مراجعة وحدة «صلاتي وطهارتي»",
+  "icon": "🎉",
   "section": "course",
   "band": "murahiqun",
   "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: mr_salah_jamaa، mr_iman_sweetness، m_adhkar_tasbih، m_akhlaq_parents، mr_ar_03، mr_ar_04.",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: mr_salah_tahara، m_salah_best، mr_salah_jamaa، mr_salah_rivers، mr_ar_03، mr_ar_04، mr_ar_05، mr_ar_06.",
   "content_verified": true,
   "steps": [
     {
       "type": "choose",
-      "question": "«الفذّ» هو الذي يصلّي…",
+      "question": "من روى الحديث؟",
       "options": [
-        "مع الجماعة",
-        "في المسجد",
-        "وحده"
+        "عبد الله بن عمر",
+        "أبو هريرة",
+        "عمر بن الخطاب"
       ],
-      "answer": 2
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_cab6d14ad8f0.mp3"
     },
     {
       "type": "choose",
-      "question": "كم خصلة ذُكرت في الحديث؟",
+      "question": "من الذي سأل النبي ﷺ في الحديث؟",
       "options": [
-        "خمس",
-        "اثنتان",
-        "ثلاث"
+        "أبو هريرة",
+        "أنس",
+        "عبد الله (صاحب الدار)"
       ],
-      "answer": 2
+      "answer": 2,
+      "prompt": "❓",
+      "audio": "assets/audio/murahiqun/t_34043dc4f9c8.mp3"
     },
     {
       "type": "choose",
-      "question": "ما الذكر المذكور في الحديث؟",
+      "question": "صلاة الجماعة تفضل صلاة الفذّ بكم درجة؟",
       "options": [
-        "سبحان الله وبحمده",
-        "الله أكبر",
-        "لا حول ولا قوة إلا بالله"
+        "بعشر",
+        "بسبع وعشرين",
+        "بخمس"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_6516e45b38d7.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "كم مرة يغتسل في النهر كل يوم؟",
+      "options": [
+        "خمسًا",
+        "مرة",
+        "عشرًا"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_dd3b50a465e6.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "اختلفت مع والدك في رأي. كيف تعبّر؟",
-      "options": [
-        "بأدب وهدوء",
-        "بالصراخ",
-        "بالانسحاب غاضبًا"
-      ],
-      "answer": 0,
-      "prompt": "🗨️",
-      "audio": "assets/audio/murahiqun/t_63e69fef3de5.mp3"
+      "audio": "assets/audio/murahiqun/t_a57b74714a0b.mp3"
     },
     {
       "type": "choose",
@@ -72,6 +74,28 @@
       ],
       "answer": 2,
       "audio": "assets/audio/murahiqun/t_3e348db18fa4.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "أكمل بالمفعول به: رَأَيْتُ …",
+      "options": [
+        "أَخُوكَ",
+        "أَخَاكَ",
+        "أَخِيكَ"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_4c88fbe2eec4.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "الممنوع من الصرف لا يُنوَّن، ويُجرّ بـ…",
+      "options": [
+        "الكسرة",
+        "السكون",
+        "الفتحة نيابةً عن الكسرة"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_8b1adaba8b89.mp3"
     },
     {
       "type": "reward",

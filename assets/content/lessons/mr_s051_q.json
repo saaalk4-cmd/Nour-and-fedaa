@@ -1,6 +1,6 @@
 {
   "id": "mr_s051_q",
-  "title": "سورة البينة",
+  "title": "سورة الانشقاق",
   "icon": "📖",
   "section": "course",
   "band": "murahiqun",
@@ -10,7 +10,7 @@
   "steps": [
     {
       "type": "surah",
-      "surah": 98,
+      "surah": 84,
       "repeat_each": 1
     },
     {

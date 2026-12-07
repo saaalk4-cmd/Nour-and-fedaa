@@ -1,22 +1,23 @@
 {
   "id": "mr_s049_t",
-  "title": "مراجعة الوحدة",
-  "icon": "🔁",
+  "title": "مراجعة وحدة «أخي المسلم»",
+  "icon": "🎉",
   "section": "course",
   "band": "murahiqun",
   "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: mr_salah_tahara، mr_iman_body، mr_akhlaq_sadaqa، mr_akhlaq_brother، mr_ar_14، mr_ar_15.",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: mr_akhlaq_brother، mr_iman_body، mr_akhlaq_sadaqa، mr_akhlaq_zann، mr_ar_14، mr_ar_15، m_arabic_l3_five، mr_ar_16.",
   "content_verified": true,
   "steps": [
     {
       "type": "choose",
-      "question": "من روى الحديث؟",
+      "question": "زميلك يحتاج مساعدة في درس صعب. ما الذي يوافق الحديث؟",
       "options": [
-        "عبد الله بن عمر",
-        "أبو هريرة",
-        "عمر بن الخطاب"
+        "أتركه",
+        "أساعده",
+        "أسخر منه"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_d65e8e54aaf6.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "النعمان بن بشير",
         "عبد الله بن عمر"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_c3b847021913.mp3"
     },
     {
       "type": "choose",
@@ -36,17 +38,19 @@
         "عادة",
         "صدقة"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_1253176fd31e.mp3"
     },
     {
       "type": "choose",
-      "question": "زميلك يحتاج مساعدة في درس صعب. ما الذي يوافق الحديث؟",
+      "question": "«فإن الظن أكذب …»",
       "options": [
-        "أتركه",
-        "أساعده",
-        "أسخر منه"
+        "الناس",
+        "الأيام",
+        "الحديث"
       ],
-      "answer": 1
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_33f6499815a3.mp3"
     },
     {
       "type": "choose",
@@ -69,6 +73,28 @@
       ],
       "answer": 1,
       "audio": "assets/audio/murahiqun/t_8cf179db623b.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "علامة نصبها وجزمها:",
+      "options": [
+        "الفتحة",
+        "السكون",
+        "حذف النون"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_9bc2c3827a25.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "في «حَضَرَ الطُّلَّابُ إِلَّا خَالِدًا» المستثنى:",
+      "options": [
+        "خَالِدًا",
+        "الطُّلَّابُ",
+        "حَضَرَ"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_13a1ca24534c.mp3"
     },
     {
       "type": "reward",

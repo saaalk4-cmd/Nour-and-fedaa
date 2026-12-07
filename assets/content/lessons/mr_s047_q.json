@@ -1,6 +1,6 @@
 {
   "id": "mr_s047_q",
-  "title": "سورة الغاشية",
+  "title": "سورة البينة",
   "icon": "📖",
   "section": "course",
   "band": "murahiqun",
@@ -10,7 +10,7 @@
   "steps": [
     {
       "type": "surah",
-      "surah": 88,
+      "surah": 98,
       "repeat_each": 3
     },
     {

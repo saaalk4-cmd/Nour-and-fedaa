@@ -1,52 +1,57 @@
 {
   "id": "mr_s059_t",
-  "title": "مراجعة الوحدة",
-  "icon": "🔁",
+  "title": "مراجعة وحدة «برّي ووقتي»",
+  "icon": "🎉",
   "section": "course",
   "band": "murahiqun",
   "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: mr_salah_jamaa، mr_iman_bayyina، mr_akhlaq_noanger، mr_akhlaq_zann، m_arabic_l2_kana، m_arabic_l2_inna.",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: mr_akhlaq_mother، m_akhlaq_parents، mr_iman_time، m_akhlaq_digital، m_arabic_l2_kana، m_arabic_l2_inna، m_arabic_l3_hal، m_arabic_l3_naat.",
   "content_verified": true,
   "steps": [
     {
       "type": "choose",
-      "question": "«الفذّ» هو الذي يصلّي…",
+      "question": "كم مرة قال النبي ﷺ «أمّك»؟",
       "options": [
-        "مع الجماعة",
-        "في المسجد",
-        "وحده"
+        "مرة واحدة",
+        "مرتين",
+        "ثلاث مرات"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_8f6c1c78aaa4.mp3"
     },
     {
       "type": "choose",
-      "question": "«فيها كتب …»",
+      "question": "والداك متعبان بعد يوم طويل. ماذا تفعل؟",
       "options": [
-        "كثيرة",
-        "قديمة",
-        "قيمة"
+        "أطلب طلبات كثيرة",
+        "أُحدث فوضى",
+        "أساعد في البيت"
       ],
-      "answer": 2
+      "answer": 2,
+      "prompt": "🧹",
+      "audio": "assets/audio/murahiqun/t_3aa9b7035aaa.mp3"
     },
     {
       "type": "choose",
-      "question": "ماذا طلب الرجل من النبي ﷺ؟",
+      "question": "«نعمتان مغبون فيهما كثير من الناس: الصحة و…»",
       "options": [
-        "أوصني",
-        "أعطني",
-        "علّمني الكتابة"
+        "المال",
+        "الفراغ",
+        "النوم"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "type": "choose",
-      "question": "«فإن الظن أكذب …»",
+      "question": "وصلتك رسالة فيها خبر مثير لم تتأكد منه. ماذا تفعل؟",
       "options": [
-        "الناس",
-        "الأيام",
-        "الحديث"
+        "أنشره فورًا",
+        "أتحقق من مصدره أولًا",
+        "أضيف عليه"
       ],
-      "answer": 2
+      "answer": 1,
+      "prompt": "📰",
+      "audio": "assets/audio/murahiqun/t_87a59b82723c.mp3"
     },
     {
       "type": "choose",
@@ -69,6 +74,28 @@
       ],
       "answer": 1,
       "audio": "assets/audio/murahiqun/t_c3c4ece2d9f4.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "عاد الجنديُّ ___",
+      "options": [
+        "منتصرٌ",
+        "منتصرٍ",
+        "منتصرًا"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_10eadd04687c.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "في «جاء الطالبُ المجتهدُ» النعت هو:",
+      "options": [
+        "جاء",
+        "الطالبُ",
+        "المجتهدُ"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_8ed671bc1517.mp3"
     },
     {
       "type": "reward",
