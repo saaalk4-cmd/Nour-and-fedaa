@@ -20,7 +20,8 @@
         "أعطني",
         "علّمني الكتابة"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_7ce78a39e7c8.mp3"
     },
     {
       "type": "choose",
@@ -30,7 +31,8 @@
         "لا تغضب",
         "لا تأكل"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_bf6919f480a9.mp3"
     },
     {
       "type": "choose",
@@ -40,11 +42,13 @@
         "لم يردّد",
         "مرارًا"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_d3ce9863d156.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

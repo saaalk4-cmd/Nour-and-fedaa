@@ -39,7 +39,8 @@
         "الفراغ",
         "النوم"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_5d0e75a43308.mp3"
     },
     {
       "type": "choose",

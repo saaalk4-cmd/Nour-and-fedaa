@@ -16,7 +16,8 @@
         "لا تغضب",
         "لا تأكل"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_bf6919f480a9.mp3"
     },
     {
       "type": "choose",

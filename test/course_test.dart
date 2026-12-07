@@ -280,6 +280,7 @@ void main() {
       final read = await repo.byId(all[u * 10 + 9].lessons[1]);
       expect(read.id, 'mr_read_0${u + 1}');
       expect(read.steps.first.type, StepType.read);
+      expect(read.steps.first.audio, isNotNull, reason: read.id);
       expect(read.steps.where((x) => x.type == StepType.choose).length, 4);
     }
   });

@@ -20,7 +20,8 @@
         "الفراغ",
         "النوم"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_5d0e75a43308.mp3"
     },
     {
       "type": "choose",
@@ -30,7 +31,8 @@
         "خمس",
         "اثنتان"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_c42aa51c4fa0.mp3"
     },
     {
       "type": "choose",
@@ -40,11 +42,13 @@
         "أضيّعه كله بلا فائدة",
         "أنام طوال اليوم"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_ce1cc8193a5f.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }
