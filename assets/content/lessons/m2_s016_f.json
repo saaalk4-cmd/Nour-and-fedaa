@@ -1,0 +1,50 @@
+{
+  "id": "m2_s016_f",
+  "title": "أتذكّر ما تعلّمت",
+  "icon": "🔁",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: m_aqeedah_jibril، mr_iman_bayyina، mr_iman_body.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "«فإن لم تكن تراه فإنه...»",
+      "options": [
+        "يغفر لك",
+        "يحبك",
+        "يراك"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_713176a5e9f0.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "«إن الذين آمنوا وعملوا الصالحات أولئك هم خير …»",
+      "options": [
+        "الأيام",
+        "البرية",
+        "البلاد"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_0e5898bee945.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "من روى الحديث؟",
+      "options": [
+        "أنس بن مالك",
+        "النعمان بن بشير",
+        "عبد الله بن عمر"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_c3b847021913.mp3"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

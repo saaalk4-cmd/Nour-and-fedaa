@@ -1,0 +1,81 @@
+{
+  "id": "n2_s039_t",
+  "title": "مراجعة الوحدة",
+  "icon": "🔁",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: n2_s032_f، n2_s034_f، n2_s036_f، n2_s038_f، n2_ar_13، n2_ar_14.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "كم مرة يغتسل في النهر كل يوم؟",
+      "options": [
+        "مرة",
+        "خمسًا",
+        "عشرًا"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_d4581d31e5d5.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "ما الذكر في الحديث؟",
+      "options": [
+        "صباح الخير",
+        "شكرًا لك",
+        "سبحان الله وبحمده"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_ed4cf54fa364.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "من روى الحديث؟",
+      "options": [
+        "أبو هريرة",
+        "أنس بن مالك",
+        "عبد الله بن عمر"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_52a1b9fcbdcc.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "«إني لأستغفر الله و…»",
+      "options": [
+        "أحمده",
+        "أتوب إليه",
+        "أذكره"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_c2c86e95568f.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "«كان الرجلُ كريمًا يُطعم الضيوف». معنى «كريم»:",
+      "options": [
+        "بخيل",
+        "غاضب",
+        "يعطي بسخاء"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "المضارع من «جلس»:",
+      "options": [
+        "اجلس",
+        "يجلس",
+        "جالس"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

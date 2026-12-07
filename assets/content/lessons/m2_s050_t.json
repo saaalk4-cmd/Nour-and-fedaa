@@ -1,0 +1,60 @@
+{
+  "id": "m2_s050_t",
+  "title": "احتفال وحدة «أنا مسؤول»",
+  "icon": "🎉",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: m2_ar_19، m2_ar_20، m2_s042_f، m2_s044_f.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "بماذا استدل المؤيدون للمنع؟",
+      "options": [
+        "بتجارب مدارس تحسّنت نتائجها",
+        "بآرائهم الشخصية فقط",
+        "بسعر الهواتف"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "عبارة تفتح الحوار:",
+      "options": [
+        "أنت دائمًا مخطئ.",
+        "لا أريد سماعك.",
+        "ما رأيك لو…؟"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "«الفذّ» هو الذي يصلّي…",
+      "options": [
+        "مع الجماعة",
+        "في المسجد",
+        "وحده"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_585d81b3d8ec.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "طلبت منك أمك المساعدة وأنت مشغول بلعبة. ماذا تفعل؟",
+      "options": [
+        "أتجاهلها",
+        "أوقف اللعبة وأساعدها",
+        "أتذمّر بصوت عالٍ"
+      ],
+      "answer": 1,
+      "prompt": "🎮",
+      "audio": "assets/audio/murahiqun/t_b0f8e7b4e81e.mp3"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

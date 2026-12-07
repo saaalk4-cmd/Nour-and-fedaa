@@ -1,0 +1,26 @@
+{
+  "id": "m2_s012_q",
+  "title": "سورة عبس",
+  "icon": "📖",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "quran",
+  "source_note": "تلاوة بالمرجع فقط: النص من مشروع تنزيل عبر AlQuran Cloud، والتلاوة للشيخ محمد أيوب (مجمع الملك فهد) أونلاين، بترخيص مؤكَّد بقرار صاحب المشروع (27 نوفمبر 2026). لعبة الترتيب تأخذ الآيات من المصحف نفسه. بلا نص مؤلَّف.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "surah",
+      "surah": 80,
+      "repeat_each": 2
+    },
+    {
+      "type": "surah",
+      "surah": 84,
+      "repeat_each": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

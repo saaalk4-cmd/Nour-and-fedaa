@@ -1,0 +1,42 @@
+{
+  "id": "d_m2_jasad_mas",
+  "title": "مسؤوليتي نحو أمتي",
+  "icon": "🌍",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 6011؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. مسودة بانتظار المراجع الشرعي.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_6011"
+    },
+    {
+      "type": "choose",
+      "question": "المؤمنون في تراحمهم كالجسد إذا اشتكى منه عضو…",
+      "options": [
+        "تداعى له سائر الجسد",
+        "تركه وحده",
+        "نسيه"
+      ],
+      "answer": 0,
+      "prompt": "🫀"
+    },
+    {
+      "type": "choose",
+      "question": "كيف تعيش هذا المعنى وأنت في سنّك؟",
+      "options": [
+        "لا أهتم بأحد",
+        "أدعو وأتطوّع وأتبرّع بما أستطيع",
+        "أنتظر أن أكبر"
+      ],
+      "answer": 1,
+      "prompt": "🤲"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

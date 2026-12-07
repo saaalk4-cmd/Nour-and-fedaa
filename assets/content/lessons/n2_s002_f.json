@@ -1,0 +1,51 @@
+{
+  "id": "n2_s002_f",
+  "title": "أتذكّر ما تعلّمت",
+  "icon": "🔁",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: ny_aqeedah_pillars، n_aqeedah_jibril، ny_aqeedah_ikhlas.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "بُني الإسلام على…",
+      "options": [
+        "ثلاث",
+        "خمس",
+        "سبع"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_d23961ecece6.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "لماذا جاء؟ كما في آخر الحديث:",
+      "options": [
+        "ليعلّمنا ديننا",
+        "ليسأل عن الطريق",
+        "ليبيع شيئًا"
+      ],
+      "answer": 0,
+      "prompt": "📚",
+      "audio": "assets/audio/nashia/t_e301d3cb7c79.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "«لم يلد ولم …»",
+      "options": [
+        "ينم",
+        "يولد",
+        "يأكل"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_2091ebb1e0d4.mp3"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

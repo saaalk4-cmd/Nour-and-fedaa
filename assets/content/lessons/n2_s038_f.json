@@ -1,0 +1,51 @@
+{
+  "id": "n2_s038_f",
+  "title": "أتذكّر ما تعلّمت",
+  "icon": "🔁",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: ny_adhkar_tasbih، ny_adhkar_istighfar، n_salah_wudu.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "ما الذكر في الحديث؟",
+      "options": [
+        "صباح الخير",
+        "شكرًا لك",
+        "سبحان الله وبحمده"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_ed4cf54fa364.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "«إني لأستغفر الله و…»",
+      "options": [
+        "أحمده",
+        "أتوب إليه",
+        "أذكره"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_c2c86e95568f.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "إلى أين غسل يديه؟",
+      "options": [
+        "إلى الرسغين",
+        "إلى المرفقين",
+        "إلى الكتفين"
+      ],
+      "answer": 1,
+      "prompt": "💪",
+      "audio": "assets/audio/nashia/t_29b2bf48da58.mp3"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

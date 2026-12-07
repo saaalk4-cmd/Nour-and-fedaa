@@ -1,0 +1,50 @@
+{
+  "id": "n2_s018_f",
+  "title": "أتذكّر ما تعلّمت",
+  "icon": "🔁",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "quran",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: ny_aqeedah_ikhlas، ny_aqeedah_angels، ny_aqeedah_amal.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "«ولم يكن له كفوًا …»",
+      "options": [
+        "شيء",
+        "أبدًا",
+        "أحد"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_472a7eca5660.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "«سلام هي حتى مطلع …»",
+      "options": [
+        "الشمس",
+        "القمر",
+        "الفجر"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_1b37a05e4834.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "«فمن يعمل مثقال ذرة خيرًا …»",
+      "options": [
+        "ينسه",
+        "يره",
+        "يتركه"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_df342249e4ca.mp3"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

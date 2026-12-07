@@ -1,0 +1,42 @@
+{
+  "id": "d_n2_yusr",
+  "title": "الدين يسر",
+  "icon": "🌈",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 39؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. مسودة بانتظار المراجع الشرعي.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_39"
+    },
+    {
+      "type": "choose",
+      "question": "في الحديث: إن الدين…",
+      "options": [
+        "يسر",
+        "عسر",
+        "ثقيل"
+      ],
+      "answer": 0,
+      "prompt": "🌈"
+    },
+    {
+      "type": "choose",
+      "question": "ماذا يعني «سدّدوا وقاربوا»؟",
+      "options": [
+        "اتركوا العمل",
+        "اجتهدوا في الصواب على قدر طاقتكم",
+        "شدّدوا على أنفسكم"
+      ],
+      "answer": 1,
+      "prompt": "🎯"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

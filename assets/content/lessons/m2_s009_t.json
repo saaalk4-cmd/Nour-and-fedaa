@@ -1,0 +1,81 @@
+{
+  "id": "m2_s009_t",
+  "title": "مراجعة الوحدة",
+  "icon": "🔁",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: m2_s002_f، m2_s004_f، m2_s006_f، m2_s008_f، m2_ar_01، m2_ar_02.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "«إذا اشتكى عضوًا تداعى له سائر جسده بالسهر و…»",
+      "options": [
+        "الحمى",
+        "النوم",
+        "الراحة"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_cb824f4f5c8e.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "«ثلاث من كنّ فيه وجد حلاوة …»",
+      "options": [
+        "الإيمان",
+        "الطعام",
+        "الدنيا"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_324c0456939c.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "من روى الحديث؟",
+      "options": [
+        "أبو هريرة",
+        "عمر بن الخطاب",
+        "أنس بن مالك"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_b3661303934a.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "كم نعمة ذُكرت في الحديث؟",
+      "options": [
+        "ثلاث",
+        "خمس",
+        "اثنتان"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_c42aa51c4fa0.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ جملة تصلح مفتاحًا لفقرة عن الرياضة؟",
+      "options": [
+        "لعبنا أمس.",
+        "للرياضة فوائد كثيرة للجسم والعقل.",
+        "الكرة مستديرة."
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كلمة استُعملت للإضافة في الفقرة؟",
+      "options": [
+        "كما",
+        "لكن",
+        "إذا"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

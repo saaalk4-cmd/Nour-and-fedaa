@@ -1,0 +1,59 @@
+{
+  "id": "n2_s040_t",
+  "title": "احتفال وحدة «رمضان والعيد»",
+  "icon": "🎉",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: n2_ar_15، n2_ar_16، n2_s032_f، n2_s034_f.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "ماذا تقرأ كل مساء؟",
+      "options": [
+        "قصص المغامرات",
+        "كتابًا عن جسم الإنسان",
+        "كتب الطبخ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "بماذا نختم الرسالة عادة؟",
+      "options": [
+        "باسم الكاتب",
+        "بعنوان الدرس",
+        "بسؤال"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "أيّ العمل أحبّ إلى الله؟",
+      "options": [
+        "النوم مبكرًا",
+        "كثرة الكلام",
+        "الصلاة على وقتها"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_0e49a85ec14d.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "من روى الحديث؟",
+      "options": [
+        "أبو هريرة",
+        "أنس بن مالك",
+        "عبد الله بن عمر"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_52a1b9fcbdcc.mp3"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

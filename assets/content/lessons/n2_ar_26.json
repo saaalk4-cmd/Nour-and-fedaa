@@ -1,0 +1,56 @@
+{
+  "id": "n2_ar_26",
+  "title": "مراجعة التعبير",
+  "icon": "✍️",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_nashia2_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "ذاكرتُ جيدًا … نجحتُ.",
+      "options": [
+        "لذلك",
+        "لكن",
+        "أم"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "أيّ جملة فيها حقيقة؟",
+      "options": [
+        "الشتاء أجمل فصل.",
+        "الماء يتجمّد إذا برد كثيرًا.",
+        "التفاح ألذّ فاكهة."
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "بماذا نختم الرسالة؟",
+      "options": [
+        "بالعنوان",
+        "بسؤال",
+        "باسم الكاتب"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "أيّ جملة مهذّبة؟",
+      "options": [
+        "من فضلك، افتح النافذة.",
+        "افتح النافذة الآن!",
+        "النافذة!"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

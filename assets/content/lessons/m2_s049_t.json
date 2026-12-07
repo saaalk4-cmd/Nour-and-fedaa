@@ -1,0 +1,83 @@
+{
+  "id": "m2_s049_t",
+  "title": "مراجعة الوحدة",
+  "icon": "🔁",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: m2_s042_f، m2_s044_f، m2_s046_f، m2_s048_f، m2_ar_17، m2_ar_18.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "من الذي سأل النبي ﷺ في الحديث؟",
+      "options": [
+        "أبو هريرة",
+        "أنس",
+        "عبد الله (صاحب الدار)"
+      ],
+      "answer": 2,
+      "prompt": "❓",
+      "audio": "assets/audio/murahiqun/t_34043dc4f9c8.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "كم مرة قال النبي ﷺ «أمّك»؟",
+      "options": [
+        "مرة واحدة",
+        "مرتين",
+        "ثلاث مرات"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_8f6c1c78aaa4.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "طلبت منك أمك المساعدة وأنت مشغول بلعبة. ماذا تفعل؟",
+      "options": [
+        "أتجاهلها",
+        "أوقف اللعبة وأساعدها",
+        "أتذمّر بصوت عالٍ"
+      ],
+      "answer": 1,
+      "prompt": "🎮",
+      "audio": "assets/audio/murahiqun/t_b0f8e7b4e81e.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "من روى الحديث؟",
+      "options": [
+        "أنس بن مالك",
+        "عمر بن الخطاب",
+        "عبد الله بن عمر"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_b5f936650c72.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "الحجة الجيدة تقوم على…",
+      "options": [
+        "الصوت العالي",
+        "السخرية من الآخر",
+        "دليل ومنطق"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "أين نضع رأينا بوضوح أول مرة؟",
+      "options": [
+        "في المقدمة",
+        "في آخر سطر فقط",
+        "لا نضعه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

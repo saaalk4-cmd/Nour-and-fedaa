@@ -1,0 +1,50 @@
+{
+  "id": "m2_s006_f",
+  "title": "أتذكّر ما تعلّمت",
+  "icon": "🔁",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: mr_iman_niyyah، mr_iman_sweetness، mr_iman_time.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "من روى الحديث؟",
+      "options": [
+        "أبو هريرة",
+        "عمر بن الخطاب",
+        "أنس بن مالك"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_b3661303934a.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "«ثلاث من كنّ فيه وجد حلاوة …»",
+      "options": [
+        "الإيمان",
+        "الطعام",
+        "الدنيا"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_324c0456939c.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "كم نعمة ذُكرت في الحديث؟",
+      "options": [
+        "ثلاث",
+        "خمس",
+        "اثنتان"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_c42aa51c4fa0.mp3"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

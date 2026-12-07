@@ -1,0 +1,56 @@
+{
+  "id": "m2_ar_28",
+  "title": "مراجعة التعبير",
+  "icon": "✍️",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_murahiqun2_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "الجملة المفتاحية…",
+      "options": [
+        "تأتي بلا فكرة",
+        "هي العنوان دائمًا",
+        "تلخّص فكرة الفقرة"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "درستُ كثيرًا، … لم أنجح بالدرجة التي أردت.",
+      "options": [
+        "ومع ذلك",
+        "لذلك",
+        "لأنّ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "في الخاتمة…",
+      "options": [
+        "نبدأ فكرة جديدة",
+        "نلخّص ونترك أثرًا",
+        "نكتب التحية"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "في النقاش نناقش…",
+      "options": [
+        "الشخص لا الفكرة",
+        "الصوت الأعلى",
+        "الفكرة لا الشخص"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

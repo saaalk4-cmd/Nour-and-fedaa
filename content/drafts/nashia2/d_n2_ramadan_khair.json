@@ -1,0 +1,42 @@
+{
+  "id": "d_n2_ramadan_khair",
+  "title": "رمضان شهر الخير",
+  "icon": "🎁",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 6236 (إطعام الطعام)؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. مسودة بانتظار المراجع الشرعي.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_6236"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ الإسلام خير كما في الحديث؟",
+      "options": [
+        "تطعم الطعام وتقرأ السلام",
+        "تجمع المال",
+        "تنام كثيرًا"
+      ],
+      "answer": 0,
+      "prompt": "🍲"
+    },
+    {
+      "type": "choose",
+      "question": "نقرأ السلام على…",
+      "options": [
+        "من نعرف فقط",
+        "من عرفنا ومن لم نعرف",
+        "الكبار فقط"
+      ],
+      "answer": 1,
+      "prompt": "👋"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

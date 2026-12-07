@@ -1,0 +1,51 @@
+{
+  "id": "n2_s028_f",
+  "title": "أتذكّر ما تعلّمت",
+  "icon": "🔁",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: n_salah_wudu، ny_salah_ontime، ny_salah_rivers.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "ماذا فعل بعد غسل الكفّين؟",
+      "options": [
+        "مضمض واستنشق",
+        "غسل رجليه",
+        "صلّى"
+      ],
+      "answer": 0,
+      "prompt": "💧",
+      "audio": "assets/audio/nashia/t_fe9bf2d8b203.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ العمل أحبّ إلى الله؟",
+      "options": [
+        "النوم مبكرًا",
+        "كثرة الكلام",
+        "الصلاة على وقتها"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_0e49a85ec14d.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "كم مرة يغتسل في النهر كل يوم؟",
+      "options": [
+        "مرة",
+        "خمسًا",
+        "عشرًا"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_d4581d31e5d5.mp3"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

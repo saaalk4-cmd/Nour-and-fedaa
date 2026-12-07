@@ -1,0 +1,56 @@
+{
+  "id": "m2_ar_25",
+  "title": "مراجعة الإملاء",
+  "icon": "✍️",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_murahiqun2_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أيّ كتابة صحيحة؟",
+      "options": [
+        "مسئؤل",
+        "مسءول",
+        "مسؤول"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كتابة صحيحة؟",
+      "options": [
+        "إيمان",
+        "ايمان",
+        "أيمان"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كتابة صحيحة؟",
+      "options": [
+        "سعا",
+        "سعى",
+        "سعي"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كتابة صحيحة؟",
+      "options": [
+        "حديقه",
+        "حديقت",
+        "حديقة"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

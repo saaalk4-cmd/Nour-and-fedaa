@@ -12,46 +12,15 @@
   APPROVED ونشغّل المولّد تاني: الخانة نفسها تاخد الدرس الجديد بنفس المعرّف، فالطفل اللي
   خلّص الحصة ما بيرجعش لها.
 """
-import json, os, sys
+import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from audio_tts import attach  # noqa: E402
+from level2 import Level, ch, place, qs, hadith, read  # noqa: E402
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LESSONS = os.path.join(ROOT, 'assets/content/lessons')
-DRAFTS = os.path.join(ROOT, 'content/drafts/atfal2')
-KEY = 'atfal2'
-COURSE = 'course'
+L = Level('atfal2', 'atfal', 'a2', 'gen_atfal2_year.py')
+ar, draft = L.ar, L.draft
 
 # المسودات اللي وافق عليها المراجع الشرعي (فاضية لحد أول دفعة).
 APPROVED: set[str] = set()
-
-
-def ch(q, opts, ans, prompt=None):
-    assert len(set(opts)) == len(opts), opts
-    assert 0 <= ans < len(opts), (q, ans)
-    s = {'type': 'choose', 'question': q, 'options': opts, 'answer': ans}
-    if prompt: s['prompt'] = prompt
-    return s
-
-
-def place(correct, others, k):
-    opts = list(others[:2])
-    pos = k % (len(opts) + 1)
-    opts.insert(pos, correct)
-    return opts, pos
-
-
-def lesson(id_, title, icon, source, note, steps, verified=True):
-    return {'id': id_, 'title': title, 'icon': icon, 'section': COURSE, 'band': 'atfal',
-            'source_type': source, 'source_note': note, 'content_verified': verified,
-            'steps': steps + [{'type': 'reward', 'stars': 3}]}
-
-
-AR_NOTE = 'محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_atfal2_year.py.'
-
-
-def ar(id_, title, steps, icon='📖'):
-    return lesson(id_, title, icon, 'educational', AR_NOTE, steps)
 
 
 def pics(items, k0):
@@ -60,15 +29,6 @@ def pics(items, k0):
     for j, (w, right, wrong) in enumerate(items):
         opts, pos = place(right, wrong, k0 + j)
         out.append(ch(f'اقرأ: {w}', opts, pos))
-    return out
-
-
-def qs(items, k0):
-    """items: (سؤال، صح، [غلط، غلط], prompt?)"""
-    out = []
-    for j, it in enumerate(items):
-        opts, pos = place(it[1], it[2], k0 + j)
-        out.append(ch(it[0], opts, pos, it[3] if len(it) > 3 else None))
     return out
 
 
@@ -84,11 +44,6 @@ def sentence(words):
     return {'type': 'order', 'question': 'رتّب الكلمات لتكوّن جملة', 'items': words}
 
 
-def read(text):
-    return {'type': 'read', 'prompt': text}
-
-
-# ---------- العربية: 28 درسًا ----------
 ARABIC = [
  # الوحدة 1: أقرأ الكلمة بطلاقة
  ar('a2_ar_01', 'كلمات من بيتي', pics([
@@ -233,14 +188,6 @@ HN = '؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.co
 QN = '؛ القصة بالمرجع القرآني، والنص القرآني يُعرض من المصحف لا من هنا. بلا تصوير لأي نبي.'
 
 
-def draft(id_, title, icon, source, note, steps):
-    return lesson(id_, title, icon, source, note + ' مسودة بانتظار المراجع الشرعي.', steps, verified=False)
-
-
-def hadith(h):
-    return {'type': 'hadith', 'hadith': h}
-
-
 DRAFT_LIST = [
  # صلاتي 1
  draft('d_a2_wudu_steps', 'الوضوء خطوة بخطوة', '💧', 'sahih_sunnah', 'صحيح البخاري 159' + HN, [
@@ -371,121 +318,6 @@ UNITS = [
 NEW_NAMES = {91: 'الشمس', 87: 'الأعلى', 82: 'الانفطار'}
 # كل اللي اتحفظ قبل كده (البراعم ثم أطفال 1)، يتراجع بالدور مع السور الجديدة.
 EARLIER = [112, 113, 114, 108, 103, 110, 1, 106, 105, 111, 109, 107, 102, 104]
-QNOTE = ('تلاوة بالمرجع فقط: النص من مشروع تنزيل عبر AlQuran Cloud، والتلاوة للشيخ محمد أيوب (مجمع الملك فهد) '
-         'أونلاين، بترخيص مؤكَّد بقرار صاحب المشروع (27 نوفمبر 2026). لعبة الترتيب تأخذ الآيات من المصحف نفسه. بلا نص مؤلَّف.')
-
-
-_reviews = [0]
-
-
-def next_review():
-    r = EARLIER[_reviews[0] % len(EARLIER)]
-    _reviews[0] += 1
-    return r
-
-
-def quran_lesson(sid, ui, k):
-    _, surah, _, _ = UNITS[ui]
-    if surah == 0:  # وحدة المراجعة: السور الجديدة الثلاث بالدور، ومعها سورة قديمة.
-        cur = [91, 87, 82][(k - 1) % 3]
-        steps = [{'type': 'surah', 'surah': cur, 'repeat_each': 1},
-                 {'type': 'surah', 'surah': next_review(), 'repeat_each': 1}]
-        title = f'مراجعة: {NEW_NAMES[cur]}'
-    else:
-        steps = [{'type': 'surah', 'surah': surah, 'repeat_each': 1 if k in (1, 9, 10) else 2}]
-        if k % 2 == 0:
-            steps.append({'type': 'surah', 'surah': next_review(), 'repeat_each': 1})
-        if k >= 7:
-            steps.append({'type': 'order', 'surah': surah, 'count': 5, 'question': 'رتّب الآيات كما حفظتها'})
-        title = f'سورة {NEW_NAMES[surah]}'
-    return lesson(f'{sid}_q', title, '📖', 'quran', QNOTE, steps)
-
-
-def load(id_):
-    if id_ in DRAFTS_BY_ID: return DRAFTS_BY_ID[id_]
-    for d in ARABIC:
-        if d['id'] == id_: return d
-    return json.load(open(os.path.join(LESSONS, id_ + '.json')))
-
-
-def chooses(id_):
-    return [s for s in load(id_)['steps'] if s['type'] == 'choose']
-
-
-def review_lesson(id_, title, icon, source_ids, offset=1):
-    """مراجعة: سؤال من كل درس، منسوخ كما هو من درس متوافق عليه."""
-    steps = []
-    for j, sid in enumerate(source_ids):
-        assert load(sid)['content_verified'], sid
-        cs = chooses(sid)
-        steps.append(cs[(j + offset) % len(cs)])
-    srcs = {load(s)['source_type'] for s in source_ids}
-    src = 'sahih_sunnah' if 'sahih_sunnah' in srcs else ('quran' if 'quran' in srcs else 'educational')
-    note = 'مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: ' + '، '.join(source_ids) + '.'
-    d = lesson(id_, title, icon, src, note, steps)
-    lic = next((load(s).get('audio_license') for s in source_ids if load(s).get('audio_license')), None)
-    if lic and any('audio' in st for st in steps): d['audio_license'] = lic
-    return d
-
-
-def faith_slot(sid, draft_id, pool, i):
-    """خانة الإيمان: الدرس الجديد لو اتوافق عليه، وإلا مراجعة من دروس «أطفال 1»."""
-    rid = f'{sid}_f'
-    if draft_id in APPROVED:
-        d = dict(DRAFTS_BY_ID[draft_id], id=rid, content_verified=True)
-        d['source_note'] = d['source_note'].replace(' مسودة بانتظار المراجع الشرعي.', '')
-        return d
-    srcs = [pool[(i + j) % len(pool)] for j in range(3)]
-    return review_lesson(rid, 'أتذكّر ما تعلّمت', '🔁', srcs, offset=i)
-
-
-def write(d, folder=LESSONS):
-    with open(os.path.join(folder, d['id'] + '.json'), 'w') as f:
-        f.write(json.dumps(d, ensure_ascii=False, indent=2) + '\n')
-
-
-def main():
-    os.makedirs(DRAFTS, exist_ok=True)
-    for d in DRAFT_LIST:
-        write(d, DRAFTS)
-    for d in ARABIC:
-        attach(d, KEY)
-        write(d)
-    sessions, n, slot = [], 0, 0
-    for ui, (utitle, _, drafts, pool) in enumerate(UNITS):
-        arr = ARABIC_TRACK[ui]
-        unit_faith = []
-        for k in range(1, 11):
-            n += 1
-            sid = f'a2_s{n:03d}'
-            q = quran_lesson(sid, ui, k)
-            write(q)
-            if k in (1, 3, 5, 7):
-                b = arr[(k - 1) // 2]
-            elif k in (2, 4, 6, 8):
-                draft_id = drafts[k // 2 - 1]
-                if draft_id is None:  # وحدة المراجعة: مراجعة مسودات الوحدات اللي اتوافق عليها.
-                    ok = [x for u in UNITS[:6] for x in u[2] if x in APPROVED]
-                    draft_id = ok[slot % len(ok)] if ok else None
-                f = faith_slot(sid, draft_id, pool, slot)
-                slot += 1
-                attach(f, KEY)
-                write(f)
-                unit_faith.append(f['id'])
-                b = f['id']
-            else:
-                rid = f'{sid}_t'
-                src = unit_faith + arr[:2] if k == 9 else [arr[2], arr[3]] + unit_faith[:2]
-                d = review_lesson(rid, 'مراجعة الوحدة' if k == 9 else f'احتفال وحدة «{utitle}»',
-                                  '🔁' if k == 9 else '🎉', src)
-                write(d)
-                b = rid
-            sessions.append({'n': n, 'unit': ui + 1, 'unit_title': utitle, 'lessons': [q['id'], b]})
-    with open(os.path.join(ROOT, f'assets/content/sessions/{KEY}.json'), 'w') as f:
-        f.write(json.dumps({'band': 'atfal', 'level': KEY, 'sessions': sessions},
-                           ensure_ascii=False, indent=1) + '\n')
-    print(len(sessions), 'sessions;', len(DRAFT_LIST), 'drafts;', len(APPROVED), 'approved')
-
 
 if __name__ == '__main__':
-    main()
+    L.build(UNITS, NEW_NAMES, EARLIER, ARABIC, DRAFT_LIST, APPROVED)

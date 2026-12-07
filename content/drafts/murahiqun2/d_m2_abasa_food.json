@@ -1,0 +1,49 @@
+{
+  "id": "d_m2_abasa_food",
+  "title": "فلينظر الإنسان إلى طعامه",
+  "icon": "🍇",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "quran",
+  "source_note": "عبس 24–32؛ بالمرجع القرآني، والنص القرآني يُعرض من المصحف لا من هنا. المعاني من التفسير الميسر. مسودة بانتظار المراجع الشرعي.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "فلينظر الإنسان إلى…",
+      "options": [
+        "طعامه",
+        "ماله",
+        "هاتفه"
+      ],
+      "answer": 0,
+      "prompt": "🍇"
+    },
+    {
+      "type": "choose",
+      "question": "أنا صببنا الماء…",
+      "options": [
+        "قليلًا",
+        "صبًّا",
+        "نارًا"
+      ],
+      "answer": 1,
+      "prompt": "💧"
+    },
+    {
+      "type": "choose",
+      "question": "كيف نشكر نعمة الطعام عمليًا؟",
+      "options": [
+        "نرمي الباقي",
+        "نأكل بلا تسمية",
+        "لا نسرف ونحمد الله"
+      ],
+      "answer": 2,
+      "prompt": "🍽️"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

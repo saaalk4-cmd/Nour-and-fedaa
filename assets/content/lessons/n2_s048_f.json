@@ -1,0 +1,52 @@
+{
+  "id": "n2_s048_f",
+  "title": "أتذكّر ما تعلّمت",
+  "icon": "🔁",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: ny_akhlaq_truth، n_akhlaq_neighbors، n_akhlaq_bullying.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "«وإنّ البر يهدي إلى …»",
+      "options": [
+        "النار",
+        "السوق",
+        "الجنة"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_d0d27e8a747c.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "سقطت أكياس جارك المسنّ. ماذا تفعل؟",
+      "options": [
+        "أمشي",
+        "أصوّره",
+        "أساعده في حملها"
+      ],
+      "answer": 2,
+      "prompt": "🛍️",
+      "audio": "assets/audio/nashia/t_d45b0045d2f9.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "أرسل لك أحدهم صورة محرجة لزميل. ماذا تفعل؟",
+      "options": [
+        "أنشرها",
+        "أعلّق عليها",
+        "لا أنشرها وأخبر شخصًا كبيرًا"
+      ],
+      "answer": 2,
+      "prompt": "📱",
+      "audio": "assets/audio/nashia/t_e192dc0184d5.mp3"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

@@ -1,0 +1,56 @@
+{
+  "id": "m2_ar_05",
+  "title": "الهمزة في أول الكلمة",
+  "icon": "✍️",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_murahiqun2_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أيّ كتابة صحيحة؟",
+      "options": [
+        "إسلام",
+        "أسلام",
+        "اسلام"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كتابة صحيحة؟",
+      "options": [
+        "إستغفار",
+        "استغفار",
+        "أستغفار"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كتابة صحيحة؟",
+      "options": [
+        "إخلاق",
+        "اخلاق",
+        "أخلاق"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "همزة «استماع» همزة…",
+      "options": [
+        "وصل",
+        "قطع",
+        "متوسطة"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

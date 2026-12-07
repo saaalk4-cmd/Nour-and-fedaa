@@ -1,0 +1,57 @@
+{
+  "id": "n2_ar_10",
+  "title": "الكلمة الغريبة",
+  "icon": "🔤",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_nashia2_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أيّ كلمة لا تنتمي للمجموعة؟",
+      "options": [
+        "تفاح",
+        "قلم",
+        "موز"
+      ],
+      "answer": 1,
+      "prompt": "🍎🍌✏️"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كلمة لا تنتمي للمجموعة؟",
+      "options": [
+        "أسد",
+        "نمر",
+        "كرسي"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كلمة لا تنتمي للمجموعة؟",
+      "options": [
+        "الخميس",
+        "الصيف",
+        "الشتاء"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كلمة لا تنتمي للمجموعة؟",
+      "options": [
+        "أحمر",
+        "بحر",
+        "أزرق"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

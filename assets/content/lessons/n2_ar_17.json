@@ -1,0 +1,56 @@
+{
+  "id": "n2_ar_17",
+  "title": "كلمات من عالم الصيام والطعام",
+  "icon": "🔤",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_nashia2_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "«السَّحور» هو طعام…",
+      "options": [
+        "آخر الليل قبل الفجر",
+        "الظهر",
+        "بعد العصر"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "«الإفطار» يكون عند…",
+      "options": [
+        "شروق الشمس",
+        "غروب الشمس",
+        "منتصف الليل"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "«المائدة» هي…",
+      "options": [
+        "نوع من الفاكهة",
+        "غرفة النوم",
+        "ما يوضع عليه الطعام"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "«جائع» ضدّها:",
+      "options": [
+        "شبعان",
+        "عطشان",
+        "تعبان"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

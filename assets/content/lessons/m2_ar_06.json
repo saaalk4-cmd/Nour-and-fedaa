@@ -1,0 +1,56 @@
+{
+  "id": "m2_ar_06",
+  "title": "الهمزة المتوسطة",
+  "icon": "✍️",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_murahiqun2_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أيّ كتابة صحيحة؟",
+      "options": [
+        "سُأِل",
+        "سُئِل",
+        "سُءِل"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كتابة صحيحة؟",
+      "options": [
+        "مئمن",
+        "مأمن",
+        "مؤمن"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كتابة صحيحة؟",
+      "options": [
+        "رأس",
+        "رئس",
+        "رؤس"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "نكتب الهمزة على نبرة (ئ) إذا كانت الحركة الأقوى…",
+      "options": [
+        "الضمة",
+        "الكسرة",
+        "الفتحة"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

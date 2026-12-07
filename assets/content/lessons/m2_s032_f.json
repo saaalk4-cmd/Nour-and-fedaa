@@ -1,0 +1,53 @@
+{
+  "id": "m2_s032_f",
+  "title": "أتذكّر ما تعلّمت",
+  "icon": "🔁",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "educational",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: m_akhlaq_digital، m_akhlaq_time، m_akhlaq_anger.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "وصلتك رسالة فيها خبر مثير لم تتأكد منه. ماذا تفعل؟",
+      "options": [
+        "أنشره فورًا",
+        "أتحقق من مصدره أولًا",
+        "أضيف عليه"
+      ],
+      "answer": 1,
+      "prompt": "📰",
+      "audio": "assets/audio/murahiqun/t_87a59b82723c.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "تقضي ساعات طويلة على الهاتف دون فائدة. ماذا تفعل؟",
+      "options": [
+        "أزيد المدة",
+        "أضع لنفسي وقتًا محددًا",
+        "أخفي ذلك عن أهلي"
+      ],
+      "answer": 1,
+      "prompt": "📱",
+      "audio": "assets/audio/murahiqun/t_fc4e13c4b6e0.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "اختلفت مع أخيك على شيء. ما الأفضل؟",
+      "options": [
+        "أصرخ حتى يسكت",
+        "أقاطعه أسبوعًا",
+        "أهدأ ثم نتحاور"
+      ],
+      "answer": 2,
+      "prompt": "🗣️",
+      "audio": "assets/audio/murahiqun/t_38a1fec60e06.mp3"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

@@ -1,0 +1,56 @@
+{
+  "id": "n2_ar_25",
+  "title": "مراجعة المفردات",
+  "icon": "🔤",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_nashia2_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "معنى «أصغى»:",
+      "options": [
+        "ركض",
+        "نام",
+        "استمع"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "ضدّ «يبني»:",
+      "options": [
+        "يهدم",
+        "يصنع",
+        "يرفع"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "مرادف «العون»:",
+      "options": [
+        "التعب",
+        "المساعدة",
+        "الخوف"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "من يصنع الخبز:",
+      "options": [
+        "نجّار",
+        "رسّام",
+        "خبّاز"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

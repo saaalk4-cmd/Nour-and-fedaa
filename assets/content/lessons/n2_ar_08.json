@@ -1,0 +1,56 @@
+{
+  "id": "n2_ar_08",
+  "title": "أدوات الربط",
+  "icon": "✍️",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_nashia2_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "ذاكرتُ جيدًا … نجحتُ.",
+      "options": [
+        "لكن",
+        "أو",
+        "لذلك"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "الجوّ بارد … الشمس مشرقة.",
+      "options": [
+        "لكنّ",
+        "لذلك",
+        "ثم"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "بقيتُ في البيت … كنتُ مريضًا.",
+      "options": [
+        "ثم",
+        "لأنني",
+        "أو"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "هل تشرب الحليب … العصير؟",
+      "options": [
+        "لأن",
+        "لكن",
+        "أم"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

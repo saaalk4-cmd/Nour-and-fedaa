@@ -1,0 +1,49 @@
+{
+  "id": "d_m2_rahina",
+  "title": "كل نفس بما كسبت رهينة",
+  "icon": "⚖️",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "quran",
+  "source_note": "المدثر 38، والأنعام 164؛ بالمرجع القرآني، والنص القرآني يُعرض من المصحف لا من هنا. المعاني من التفسير الميسر. مسودة بانتظار المراجع الشرعي.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "كل نفس بما كسبت…",
+      "options": [
+        "رهينة",
+        "غنية",
+        "سعيدة"
+      ],
+      "answer": 0,
+      "prompt": "⚖️"
+    },
+    {
+      "type": "choose",
+      "question": "ولا تزر وازرة…",
+      "options": [
+        "عملًا",
+        "وزر أخرى",
+        "مالًا"
+      ],
+      "answer": 1,
+      "prompt": "🎒"
+    },
+    {
+      "type": "choose",
+      "question": "أخطأتَ في مشروع جماعي. ماذا تفعل؟",
+      "options": [
+        "ألوم غيري",
+        "أختفي",
+        "أعترف وأصلح خطئي"
+      ],
+      "answer": 2,
+      "prompt": "🛠️"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

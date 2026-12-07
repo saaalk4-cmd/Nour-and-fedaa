@@ -1,0 +1,56 @@
+{
+  "id": "m2_ar_03",
+  "title": "أدوات الربط المنطقي",
+  "icon": "✍️",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_murahiqun2_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "درستُ كثيرًا، … لم أحصل على الدرجة التي أردتها.",
+      "options": [
+        "لذلك",
+        "ومع ذلك",
+        "لأنّ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "الماء ضروري للحياة؛ … يجب ألا نهدره.",
+      "options": [
+        "رغم أنّ",
+        "أو",
+        "لذا"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "… كان الطريق طويلًا، وصلنا في الموعد.",
+      "options": [
+        "رغم أنّ",
+        "لذلك",
+        "ثمّ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "أولًا نخطّط، … ننفّذ، وأخيرًا نراجع.",
+      "options": [
+        "لكنّ",
+        "ثمّ",
+        "لأنّ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

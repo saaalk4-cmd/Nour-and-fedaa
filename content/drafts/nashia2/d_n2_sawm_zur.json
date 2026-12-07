@@ -1,0 +1,42 @@
+{
+  "id": "d_n2_sawm_zur",
+  "title": "الصيام يهذّب اللسان",
+  "icon": "🤐",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 1903؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. مسودة بانتظار المراجع الشرعي.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_1903"
+    },
+    {
+      "type": "choose",
+      "question": "الصائم يترك الطعام والشراب و…",
+      "options": [
+        "قول الزور والعمل به",
+        "النوم",
+        "الكلام الطيب"
+      ],
+      "answer": 0,
+      "prompt": "🤐"
+    },
+    {
+      "type": "choose",
+      "question": "صائم سبّه أحد. ماذا يفعل؟",
+      "options": [
+        "يسبّه أكثر",
+        "يصبر ولا يردّ بالسوء",
+        "يضربه"
+      ],
+      "answer": 1,
+      "prompt": "😌"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

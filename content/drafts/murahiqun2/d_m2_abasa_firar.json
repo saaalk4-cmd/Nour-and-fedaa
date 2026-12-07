@@ -1,0 +1,49 @@
+{
+  "id": "d_m2_abasa_firar",
+  "title": "يوم يفرّ المرء من أخيه",
+  "icon": "🏃",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "quran",
+  "source_note": "عبس 34–37؛ بالمرجع القرآني، والنص القرآني يُعرض من المصحف لا من هنا. المعاني من التفسير الميسر. مسودة بانتظار المراجع الشرعي.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "يوم يفرّ المرء من…",
+      "options": [
+        "أخيه",
+        "عدوه",
+        "بيته"
+      ],
+      "answer": 0,
+      "prompt": "🏃"
+    },
+    {
+      "type": "choose",
+      "question": "لكل امرئ منهم يومئذ…",
+      "options": [
+        "مال يكفيه",
+        "شأن يغنيه",
+        "صديق ينجيه"
+      ],
+      "answer": 1,
+      "prompt": "⚖️"
+    },
+    {
+      "type": "choose",
+      "question": "ماذا تعلّمنا الآيات عن المسؤولية؟",
+      "options": [
+        "غيري سيحمل عني",
+        "لا حساب",
+        "كل إنسان مسؤول عن نفسه"
+      ],
+      "answer": 2,
+      "prompt": "🧭"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "d_n2_ghadab",
+  "title": "القوي من يملك نفسه",
+  "icon": "💪",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 6114؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. مسودة بانتظار المراجع الشرعي.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_6114"
+    },
+    {
+      "type": "choose",
+      "question": "من الشديد القوي في الحديث؟",
+      "options": [
+        "من يملك نفسه عند الغضب",
+        "من يغلب الناس",
+        "من يصرخ"
+      ],
+      "answer": 0,
+      "prompt": "💪"
+    },
+    {
+      "type": "choose",
+      "question": "غضبتَ من أخيك. ماذا تفعل أولًا؟",
+      "options": [
+        "أضربه",
+        "أهدأ وأبتعد قليلًا",
+        "أكسر لعبته"
+      ],
+      "answer": 1,
+      "prompt": "😌"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

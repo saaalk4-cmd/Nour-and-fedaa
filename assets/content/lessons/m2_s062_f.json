@@ -1,0 +1,51 @@
+{
+  "id": "m2_s062_f",
+  "title": "أتذكّر ما تعلّمت",
+  "icon": "🔁",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: mr_iman_yusr، m_aqeedah_jibril، m_akhlaq_digital.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "«إن الدين …»",
+      "options": [
+        "عسر",
+        "يسر",
+        "صعب"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_76f74b1b115f.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "بماذا أجاب النبي ﷺ عن موعد الساعة؟",
+      "options": [
+        "بعد ألف سنة",
+        "ما المسؤول عنها بأعلم من السائل",
+        "لم يجب"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_f32657c03030.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "اختلفت مع أحدهم في التعليقات. ما الأسلوب الأفضل؟",
+      "options": [
+        "أهينه",
+        "أنشر صورته",
+        "أحاوره بأدب أو أتوقف"
+      ],
+      "answer": 2,
+      "prompt": "💬",
+      "audio": "assets/audio/murahiqun/t_66cd099a9a49.mp3"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

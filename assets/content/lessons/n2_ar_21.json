@@ -1,0 +1,56 @@
+{
+  "id": "n2_ar_21",
+  "title": "كلمات التعامل الطيب",
+  "icon": "🔤",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_nashia2_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "«الاعتذار» يعني:",
+      "options": [
+        "أن تغضب",
+        "أن تقول آسف حين تخطئ",
+        "أن تسكت دائمًا"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "«التعاون» يعني:",
+      "options": [
+        "العمل وحدك",
+        "ترك العمل",
+        "العمل معًا"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "«التسامح» يعني:",
+      "options": [
+        "العفو عمّن أخطأ",
+        "الانتقام",
+        "الشكوى"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "«الإنصات» يعني:",
+      "options": [
+        "الكلام بصوت عالٍ",
+        "الاستماع باهتمام",
+        "المقاطعة"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

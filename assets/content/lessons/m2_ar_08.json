@@ -1,0 +1,56 @@
+{
+  "id": "m2_ar_08",
+  "title": "التاء المربوطة والهاء",
+  "icon": "✍️",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_murahiqun2_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أيّ كتابة صحيحة؟",
+      "options": [
+        "مدرسة",
+        "مدرسه",
+        "مدرست"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كتابة صحيحة؟",
+      "options": [
+        "كتابة (أي: كتاب الولد)",
+        "كتابه (أي: كتاب الولد)",
+        "كتابت (أي: كتاب الولد)"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "كيف نعرف التاء المربوطة؟",
+      "options": [
+        "لا تُنطق أبدًا",
+        "تأتي أول الكلمة",
+        "تُنطق تاء عند الوصل"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "«قضاة» آخرها…",
+      "options": [
+        "تاء مربوطة",
+        "هاء",
+        "تاء مفتوحة"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

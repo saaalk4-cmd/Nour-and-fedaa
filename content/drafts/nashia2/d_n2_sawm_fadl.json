@@ -1,0 +1,42 @@
+{
+  "id": "d_n2_sawm_fadl",
+  "title": "من صام رمضان إيمانًا",
+  "icon": "✨",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 38؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. مسودة بانتظار المراجع الشرعي.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_38"
+    },
+    {
+      "type": "choose",
+      "question": "ماذا ينال من صام رمضان إيمانًا واحتسابًا؟",
+      "options": [
+        "يُغفر له ما تقدّم من ذنبه",
+        "يصير غنيًّا",
+        "يصير مشهورًا"
+      ],
+      "answer": 0,
+      "prompt": "✨"
+    },
+    {
+      "type": "choose",
+      "question": "معنى «احتسابًا»:",
+      "options": [
+        "ليراه الناس",
+        "يرجو الأجر من الله",
+        "بلا نية"
+      ],
+      "answer": 1,
+      "prompt": "🤲"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

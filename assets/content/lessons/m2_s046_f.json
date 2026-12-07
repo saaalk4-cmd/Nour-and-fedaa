@@ -1,0 +1,51 @@
+{
+  "id": "m2_s046_f",
+  "title": "أتذكّر ما تعلّمت",
+  "icon": "🔁",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: m_akhlaq_parents، mr_akhlaq_mother، mr_akhlaq_brother.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "طلبت منك أمك المساعدة وأنت مشغول بلعبة. ماذا تفعل؟",
+      "options": [
+        "أتجاهلها",
+        "أوقف اللعبة وأساعدها",
+        "أتذمّر بصوت عالٍ"
+      ],
+      "answer": 1,
+      "prompt": "🎮",
+      "audio": "assets/audio/murahiqun/t_b0f8e7b4e81e.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "كم مرة قال النبي ﷺ «أمّك»؟",
+      "options": [
+        "مرة واحدة",
+        "مرتين",
+        "ثلاث مرات"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_8f6c1c78aaa4.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "من روى الحديث؟",
+      "options": [
+        "أنس بن مالك",
+        "عمر بن الخطاب",
+        "عبد الله بن عمر"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_b5f936650c72.mp3"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

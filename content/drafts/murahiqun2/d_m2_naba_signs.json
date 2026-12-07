@@ -1,0 +1,49 @@
+{
+  "id": "d_m2_naba_signs",
+  "title": "آيات في الكون",
+  "icon": "🌍",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "quran",
+  "source_note": "النبأ 6–16؛ بالمرجع القرآني، والنص القرآني يُعرض من المصحف لا من هنا. المعاني من التفسير الميسر. مسودة بانتظار المراجع الشرعي.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "في سورة النبأ: ألم نجعل الأرض…",
+      "options": [
+        "مهادًا",
+        "جبالًا",
+        "بحارًا"
+      ],
+      "answer": 0,
+      "prompt": "🌍"
+    },
+    {
+      "type": "choose",
+      "question": "والجبال…",
+      "options": [
+        "أنهارًا",
+        "أوتادًا",
+        "سرابًا"
+      ],
+      "answer": 1,
+      "prompt": "⛰️"
+    },
+    {
+      "type": "choose",
+      "question": "لماذا تعدّد السورة هذه النعم؟",
+      "options": [
+        "للتسلية",
+        "لنعرف الأرقام",
+        "لنتفكّر في قدرة الخالق ونشكره"
+      ],
+      "answer": 2,
+      "prompt": "💭"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

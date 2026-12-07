@@ -1,0 +1,50 @@
+{
+  "id": "m2_s052_f",
+  "title": "أتذكّر ما تعلّمت",
+  "icon": "🔁",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: mr_akhlaq_brother، mr_akhlaq_sadaqa، mr_salah_jamaa.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "من روى الحديث؟",
+      "options": [
+        "أنس بن مالك",
+        "عمر بن الخطاب",
+        "عبد الله بن عمر"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_b5f936650c72.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "«والكلمة الطيبة …»",
+      "options": [
+        "زينة",
+        "عادة",
+        "صدقة"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_1253176fd31e.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "«الفذّ» هو الذي يصلّي…",
+      "options": [
+        "مع الجماعة",
+        "في المسجد",
+        "وحده"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_585d81b3d8ec.mp3"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

@@ -1,0 +1,56 @@
+{
+  "id": "n2_ar_09",
+  "title": "الجمع وأنواعه",
+  "icon": "🔤",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_nashia2_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "جمع «كتاب»:",
+      "options": [
+        "كُتُب",
+        "كتابات",
+        "كتّاب"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "جمع «معلّمة»:",
+      "options": [
+        "معلّمون",
+        "معلّمات",
+        "معالم"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "جمع «مهندس»:",
+      "options": [
+        "مهندسات",
+        "هندسة",
+        "مهندسون"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "مفرد «أشجار»:",
+      "options": [
+        "شجرة",
+        "شجر",
+        "مشجّر"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

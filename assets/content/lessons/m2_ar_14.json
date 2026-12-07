@@ -1,0 +1,56 @@
+{
+  "id": "m2_ar_14",
+  "title": "علامات الترقيم 2",
+  "icon": "✍️",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_murahiqun2_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "نضع النقطتين (:) قبل…",
+      "options": [
+        "آخر الفقرة",
+        "القول أو التعداد",
+        "السؤال"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "علامتا التنصيص « » نضع بينهما…",
+      "options": [
+        "الأرقام",
+        "العناوين الجانبية",
+        "الكلام المنقول بنصه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "الفاصلة المنقوطة (؛) تأتي غالبًا قبل…",
+      "options": [
+        "السبب أو النتيجة",
+        "أول الكلام",
+        "التعجب"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "علامة الاعتراض – … – نضع بينها…",
+      "options": [
+        "السؤال",
+        "جملة توضيحية",
+        "النتيجة"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

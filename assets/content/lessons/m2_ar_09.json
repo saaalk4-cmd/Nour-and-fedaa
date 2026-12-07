@@ -1,0 +1,52 @@
+{
+  "id": "m2_ar_09",
+  "title": "حقيقة أم رأي؟",
+  "icon": "🔎",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_murahiqun2_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "«تغلي المياه عند مئة درجة مئوية عند سطح البحر»:",
+      "options": [
+        "حقيقة",
+        "رأي"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "«الشتاء أجمل فصول السنة»:",
+      "options": [
+        "حقيقة",
+        "رأي"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "«القاهرة عاصمة مصر»:",
+      "options": [
+        "حقيقة",
+        "رأي"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "«هذا أفضل هاتف في العالم»:",
+      "options": [
+        "حقيقة",
+        "رأي"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

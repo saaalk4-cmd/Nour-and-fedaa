@@ -1,0 +1,51 @@
+{
+  "id": "n2_s058_f",
+  "title": "أتذكّر ما تعلّمت",
+  "icon": "🔁",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: n_akhlaq_trust، ny_akhlaq_love، ny_akhlaq_speech.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "وجدت محفظة في الشارع. ماذا تفعل؟",
+      "options": [
+        "أسلّمها لمن يوصلها لصاحبها",
+        "آخذ ما فيها",
+        "أتركها"
+      ],
+      "answer": 0,
+      "prompt": "👛",
+      "audio": "assets/audio/nashia/t_5adf1371f31c.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "«لا يؤمن أحدكم حتى يحبّ لأخيه …»",
+      "options": [
+        "ما يكره",
+        "نصف ما يحب",
+        "ما يحبّ لنفسه"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_7f5faf597346.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "«فلا يؤذِ …»",
+      "options": [
+        "صديقه فقط",
+        "جاره",
+        "نفسه"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_f34f376ca1d6.mp3"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

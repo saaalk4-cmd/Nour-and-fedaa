@@ -1,0 +1,42 @@
+{
+  "id": "d_n2_zann",
+  "title": "لا تظنّوا ولا تحاسدوا",
+  "icon": "🕵️",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 6064؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. مسودة بانتظار المراجع الشرعي.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_6064"
+    },
+    {
+      "type": "choose",
+      "question": "في الحديث: الظن أكذب…",
+      "options": [
+        "الحديث",
+        "الناس",
+        "الأيام"
+      ],
+      "answer": 0,
+      "prompt": "🗣️"
+    },
+    {
+      "type": "choose",
+      "question": "ماذا يطلب منا الحديث في آخره؟",
+      "options": [
+        "أن نتجسّس",
+        "أن نكون عباد الله إخوانًا",
+        "أن نتحاسد"
+      ],
+      "answer": 1,
+      "prompt": "🤝"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

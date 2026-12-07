@@ -1,0 +1,52 @@
+{
+  "id": "m2_s068_f",
+  "title": "أتذكّر ما تعلّمت",
+  "icon": "🔁",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: m_akhlaq_time، m_akhlaq_anger، mr_akhlaq_zann.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "عندك اختبار غدًا وأصدقاؤك يدعونك للعب الليلة. ما الأفضل؟",
+      "options": [
+        "أذاكر أولًا ثم أرتاح",
+        "ألعب طوال الليل",
+        "لا أذاكر"
+      ],
+      "answer": 0,
+      "prompt": "📚",
+      "audio": "assets/audio/murahiqun/t_dc69a403473b.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "شعرت بغضب شديد من زميل. ما أول خطوة؟",
+      "options": [
+        "أتوقف وأتنفس بهدوء",
+        "أردّ فورًا",
+        "أنشر عنه على الإنترنت"
+      ],
+      "answer": 0,
+      "prompt": "😤",
+      "audio": "assets/audio/murahiqun/t_5046e198062b.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "«وكونوا عباد الله …»",
+      "options": [
+        "إخوانًا",
+        "أعداءً",
+        "غرباء"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_5b9efd69688d.mp3"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

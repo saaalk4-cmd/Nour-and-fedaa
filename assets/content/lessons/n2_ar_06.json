@@ -1,0 +1,56 @@
+{
+  "id": "n2_ar_06",
+  "title": "كلمات متقاربة المعنى",
+  "icon": "🔤",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_nashia2_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "مرادف «سعيد»:",
+      "options": [
+        "فرحان",
+        "حزين",
+        "غاضب"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "مرادف «الجميل»:",
+      "options": [
+        "القبيح",
+        "الحسن",
+        "الضعيف"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "مرادف «أسرع»:",
+      "options": [
+        "تأخّر",
+        "وقف",
+        "عجّل"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "مرادف «العون»:",
+      "options": [
+        "المساعدة",
+        "التعب",
+        "الخوف"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

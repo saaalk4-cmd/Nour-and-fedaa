@@ -1,0 +1,55 @@
+{
+  "id": "m2_ar_26",
+  "title": "مراجعة التفكير الناقد",
+  "icon": "🔎",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_murahiqun2_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "«هذا أفضل كتاب كُتب»:",
+      "options": [
+        "رأي",
+        "حقيقة"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "خبر بلا مصدر ولا تاريخ…",
+      "options": [
+        "ننشره فورًا",
+        "نتحقق منه قبل نشره",
+        "نصدّقه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "«كل الناس يفعلون ذلك» مغالطة…",
+      "options": [
+        "الدليل",
+        "الاستنتاج",
+        "اتباع الكثرة"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "الاستنتاج الجيد يعتمد على…",
+      "options": [
+        "أدلة من النص",
+        "التخمين",
+        "الشهرة"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

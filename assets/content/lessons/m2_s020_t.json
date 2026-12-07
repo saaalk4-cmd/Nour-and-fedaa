@@ -1,0 +1,59 @@
+{
+  "id": "m2_s020_t",
+  "title": "احتفال وحدة «أتدبّر سورة عبس»",
+  "icon": "🎉",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: m2_ar_07، m2_ar_08، m2_s012_f، m2_s014_f.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أيّ كتابة صحيحة؟",
+      "options": [
+        "دعا",
+        "دعى",
+        "دعي"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "كيف نعرف التاء المربوطة؟",
+      "options": [
+        "لا تُنطق أبدًا",
+        "تأتي أول الكلمة",
+        "تُنطق تاء عند الوصل"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "كم نعمة ذُكرت في الحديث؟",
+      "options": [
+        "ثلاث",
+        "خمس",
+        "اثنتان"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_c42aa51c4fa0.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "«فإن لم تكن تراه فإنه...»",
+      "options": [
+        "يغفر لك",
+        "يحبك",
+        "يراك"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_713176a5e9f0.mp3"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

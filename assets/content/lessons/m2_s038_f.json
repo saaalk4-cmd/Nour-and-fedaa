@@ -1,0 +1,50 @@
+{
+  "id": "m2_s038_f",
+  "title": "أتذكّر ما تعلّمت",
+  "icon": "🔁",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: mr_akhlaq_zann، mr_akhlaq_noanger، mr_akhlaq_strong.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "«إياكم و…»",
+      "options": [
+        "الصدق",
+        "الظن",
+        "العمل"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_c0daa7529ef4.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "بماذا أوصاه؟",
+      "options": [
+        "لا تنم",
+        "لا تغضب",
+        "لا تأكل"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_bf6919f480a9.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "أغضبك أخوك. ما الذي يوافق الحديث؟",
+      "options": [
+        "أضربه",
+        "أملك نفسي وأهدأ",
+        "أصرخ في وجهه"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_a890cb579b29.mp3"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

@@ -1,0 +1,56 @@
+{
+  "id": "n2_ar_01",
+  "title": "معنى الكلمة من الجملة 1",
+  "icon": "🔤",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_nashia2_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "«كان الطريقُ وَعْرًا فتعبنا». معنى «وَعْرًا»:",
+      "options": [
+        "صعبًا",
+        "قصيرًا",
+        "جميلًا"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "«أقبلَ الضيفُ فرحّبنا به». معنى «أقبلَ»:",
+      "options": [
+        "ذهب",
+        "جاء",
+        "نام"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "«الماءُ عَذْبٌ نشربه بسرور». معنى «عَذْب»:",
+      "options": [
+        "مالح",
+        "ساخن",
+        "حلو الطعم"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "«سار الرجلُ مُسرِعًا». ضدّ «مُسرِعًا»:",
+      "options": [
+        "متمهّلًا",
+        "راكضًا",
+        "قافزًا"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

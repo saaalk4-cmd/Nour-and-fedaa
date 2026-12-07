@@ -1,0 +1,42 @@
+{
+  "id": "d_m2_niyyah_post",
+  "title": "لماذا أنشر؟",
+  "icon": "🎯",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 54؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. مسودة بانتظار المراجع الشرعي.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_54"
+    },
+    {
+      "type": "choose",
+      "question": "الأعمال بـ…",
+      "options": [
+        "النية",
+        "الكثرة",
+        "الشهرة"
+      ],
+      "answer": 0,
+      "prompt": "🎯"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ نية أفضل قبل نشر منشور؟",
+      "options": [
+        "جمع الإعجابات بأي ثمن",
+        "نفع الناس وقول الحق",
+        "إغاظة الآخرين"
+      ],
+      "answer": 1,
+      "prompt": "💡"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

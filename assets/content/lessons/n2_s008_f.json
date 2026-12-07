@@ -1,0 +1,50 @@
+{
+  "id": "n2_s008_f",
+  "title": "أتذكّر ما تعلّمت",
+  "icon": "🔁",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: ny_aqeedah_angels، ny_aqeedah_amal، ny_aqeedah_pillars.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "في سورة القدر: «تنزّل … والروح فيها بإذن ربهم»",
+      "options": [
+        "الملائكة",
+        "الأنبياء",
+        "الناس"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_f3d933d9a744.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "«يومئذ تحدّث …» (الأرض)",
+      "options": [
+        "أسرارها",
+        "أشجارها",
+        "أخبارها"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_cc17d55ccd71.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "أول ما ذُكر في الحديث:",
+      "options": [
+        "الحج",
+        "صوم رمضان",
+        "شهادة أن لا إله إلا الله وأن محمدًا رسول الله"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_92176f733e02.mp3"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

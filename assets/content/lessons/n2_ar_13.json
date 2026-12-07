@@ -1,0 +1,56 @@
+{
+  "id": "n2_ar_13",
+  "title": "المعنى في السياق 3",
+  "icon": "🔤",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_nashia2_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "«ثابرَ الطالب حتى نجح». معنى «ثابر»:",
+      "options": [
+        "توقّف",
+        "استمرّ واجتهد",
+        "كسل"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "«كان الرجلُ كريمًا يُطعم الضيوف». معنى «كريم»:",
+      "options": [
+        "بخيل",
+        "غاضب",
+        "يعطي بسخاء"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "«حافظ على وعدك». معنى «حافظ»:",
+      "options": [
+        "التزم به ولا تضيّعه",
+        "انسه",
+        "غيّره"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "«الجوّ لطيف في الربيع». ضدّ «لطيف»:",
+      "options": [
+        "معتدل",
+        "قاسٍ",
+        "جميل"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

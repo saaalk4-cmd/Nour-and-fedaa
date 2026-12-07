@@ -1,0 +1,59 @@
+{
+  "id": "m2_s010_t",
+  "title": "احتفال وحدة «أتدبّر سورة النبأ»",
+  "icon": "🎉",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: m2_ar_03، m2_ar_04، m2_s002_f، m2_s004_f.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "الماء ضروري للحياة؛ … يجب ألا نهدره.",
+      "options": [
+        "رغم أنّ",
+        "أو",
+        "لذا"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "أيّ معلومة مهمة أخفاها الإعلان؟",
+      "options": [
+        "اسم العصير",
+        "كمية السكر في العصير",
+        "لونه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "«وما أمروا إلا ليعبدوا الله مخلصين له …»",
+      "options": [
+        "الدين",
+        "المال",
+        "العمل"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_69eedffb720d.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "من روى الحديث؟",
+      "options": [
+        "أبو هريرة",
+        "عمر بن الخطاب",
+        "أنس بن مالك"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_b3661303934a.mp3"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

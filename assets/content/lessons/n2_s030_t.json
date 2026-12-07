@@ -1,0 +1,60 @@
+{
+  "id": "n2_s030_t",
+  "title": "احتفال وحدة «صيامي»",
+  "icon": "🎉",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: n2_ar_11، n2_ar_12، n2_s022_f، n2_s024_f.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "ممّ تتكوّن السحابة في القصة؟",
+      "options": [
+        "من قطرات كثيرة",
+        "من الدخان",
+        "من الرمل"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كلمة تصف صوت الأسد؟",
+      "options": [
+        "تغريد",
+        "مواء",
+        "زئير"
+      ],
+      "answer": 2,
+      "prompt": "🦁"
+    },
+    {
+      "type": "choose",
+      "question": "من روى الحديث؟",
+      "options": [
+        "أبو هريرة",
+        "أنس بن مالك",
+        "عبد الله بن عمر"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_52a1b9fcbdcc.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "«إني لأستغفر الله و…»",
+      "options": [
+        "أحمده",
+        "أتوب إليه",
+        "أذكره"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_c2c86e95568f.mp3"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

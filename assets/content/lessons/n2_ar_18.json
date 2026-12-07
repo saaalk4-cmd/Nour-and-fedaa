@@ -1,0 +1,56 @@
+{
+  "id": "n2_ar_18",
+  "title": "التعبير بكلمة واحدة",
+  "icon": "🔤",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_nashia2_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "من يكتب القصص:",
+      "options": [
+        "نجّار",
+        "قاصّ",
+        "خبّاز"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "من يصنع الخبز:",
+      "options": [
+        "حدّاد",
+        "رسّام",
+        "خبّاز"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "مكان بيع الكتب:",
+      "options": [
+        "مكتبة",
+        "مخبز",
+        "ملعب"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "مكان علاج المرضى:",
+      "options": [
+        "مصنع",
+        "مستشفى",
+        "مطعم"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

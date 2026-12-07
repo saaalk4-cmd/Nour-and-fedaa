@@ -1,0 +1,56 @@
+{
+  "id": "n2_ar_02",
+  "title": "الكلمة وضدّها",
+  "icon": "🔤",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_nashia2_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "ضدّ «الشجاعة»:",
+      "options": [
+        "القوة",
+        "الجُبن",
+        "الكرم"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "ضدّ «الصدق»:",
+      "options": [
+        "الأمانة",
+        "الوفاء",
+        "الكذب"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "ضدّ «يبني»:",
+      "options": [
+        "يهدم",
+        "يرفع",
+        "يصنع"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "ضدّ «قريب»:",
+      "options": [
+        "جار",
+        "بعيد",
+        "صديق"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

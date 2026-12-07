@@ -1,0 +1,56 @@
+{
+  "id": "m2_ar_17",
+  "title": "الحجة والدليل",
+  "icon": "⚖️",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_murahiqun2_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أقوى دليل على أن الرياضة مفيدة:",
+      "options": [
+        "صديقي يحبها",
+        "دراسات تبيّن أثرها في صحة القلب",
+        "لأنها مشهورة"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "الحجة الجيدة تقوم على…",
+      "options": [
+        "الصوت العالي",
+        "السخرية من الآخر",
+        "دليل ومنطق"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "«كل الناس يفعلون ذلك، إذن هو صحيح». هذه مغالطة…",
+      "options": [
+        "اتباع الكثرة",
+        "الدليل العلمي",
+        "المقارنة العادلة"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "عندما نردّ على رأي مخالف نناقش…",
+      "options": [
+        "الشخص لا الفكرة",
+        "الفكرة لا الشخص",
+        "لا شيء"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

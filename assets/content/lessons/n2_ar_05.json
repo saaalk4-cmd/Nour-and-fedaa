@@ -1,0 +1,56 @@
+{
+  "id": "n2_ar_05",
+  "title": "معنى الكلمة من الجملة 2",
+  "icon": "🔤",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_nashia2_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "«أصغى التلميذ إلى المعلم باهتمام». معنى «أصغى»:",
+      "options": [
+        "تكلم",
+        "نظر بعيدًا",
+        "استمع"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "«هطل المطر بغزارة». معنى «هطل»:",
+      "options": [
+        "نزل",
+        "توقف",
+        "جفّ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "«كانت الغرفة فسيحة تسع الجميع». معنى «فسيحة»:",
+      "options": [
+        "مظلمة",
+        "واسعة",
+        "ضيقة"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "«تأمّل الطفل النجوم طويلًا». معنى «تأمّل»:",
+      "options": [
+        "نام",
+        "ركض",
+        "نظر وفكّر"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

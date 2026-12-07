@@ -1,0 +1,56 @@
+{
+  "id": "n2_ar_22",
+  "title": "علامات الترقيم",
+  "icon": "🔤",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_nashia2_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "نضع في آخر السؤال:",
+      "options": [
+        ".",
+        "!",
+        "؟"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "نضع في آخر الجملة التامة:",
+      "options": [
+        ".",
+        "؟",
+        "،"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "نضع بين الكلمات المعدودة:",
+      "options": [
+        "؟",
+        "،",
+        "!"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "«ما أجمل السماء…» نختمها بـ:",
+      "options": [
+        "؟",
+        "،",
+        "!"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

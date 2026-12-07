@@ -1,0 +1,56 @@
+{
+  "id": "n2_ar_14",
+  "title": "الأفعال: ماضٍ ومضارع وأمر",
+  "icon": "🔤",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_nashia2_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "الماضي من «يكتب»:",
+      "options": [
+        "اكتب",
+        "كاتب",
+        "كتب"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "الأمر من «يقرأ»:",
+      "options": [
+        "اقرأ",
+        "قرأ",
+        "قارئ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "المضارع من «جلس»:",
+      "options": [
+        "اجلس",
+        "يجلس",
+        "جالس"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "«سافرنا أمس». الفعل في زمن…",
+      "options": [
+        "المضارع",
+        "الأمر",
+        "الماضي"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

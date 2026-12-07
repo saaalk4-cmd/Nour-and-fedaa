@@ -1,0 +1,42 @@
+{
+  "id": "d_n2_akh",
+  "title": "المسلم أخو المسلم",
+  "icon": "🤝",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 2442؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. مسودة بانتظار المراجع الشرعي.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_2442"
+    },
+    {
+      "type": "choose",
+      "question": "المسلم أخو المسلم لا يظلمه و…",
+      "options": [
+        "لا يُسلمه",
+        "لا يكلّمه",
+        "لا يزوره"
+      ],
+      "answer": 0,
+      "prompt": "🤝"
+    },
+    {
+      "type": "choose",
+      "question": "من كان في حاجة أخيه…",
+      "options": [
+        "ضاع وقته",
+        "كان الله في حاجته",
+        "تعب بلا فائدة"
+      ],
+      "answer": 1,
+      "prompt": "✨"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

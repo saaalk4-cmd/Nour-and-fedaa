@@ -1,0 +1,46 @@
+{
+  "id": "m2_ar_02",
+  "title": "أرتّب الفقرة",
+  "icon": "🧩",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_murahiqun2_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "order",
+      "question": "رتّب الجمل لتصنع فقرة متماسكة",
+      "items": [
+        "القراءة نافذة على العالم.",
+        "فهي تعرّفنا بثقافات وأفكار جديدة.",
+        "كما تنمّي مفرداتنا وأسلوبنا في الكتابة.",
+        "لذلك علينا أن نجعل لها وقتًا كل يوم."
+      ]
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كلمة استُعملت للإضافة في الفقرة؟",
+      "options": [
+        "كما",
+        "لكن",
+        "إذا"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كلمة استُعملت للنتيجة؟",
+      "options": [
+        "فهي",
+        "لذلك",
+        "كما"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

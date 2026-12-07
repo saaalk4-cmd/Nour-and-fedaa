@@ -1,0 +1,50 @@
+{
+  "id": "m2_s012_f",
+  "title": "أتذكّر ما تعلّمت",
+  "icon": "🔁",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: mr_iman_time، mr_iman_yusr، m_aqeedah_jibril.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "كم نعمة ذُكرت في الحديث؟",
+      "options": [
+        "ثلاث",
+        "خمس",
+        "اثنتان"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_c42aa51c4fa0.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "«فسدّدوا وقاربوا و…»",
+      "options": [
+        "أبشروا",
+        "اسكتوا",
+        "ارجعوا"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_e2e9dd785bb4.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "«فإن لم تكن تراه فإنه...»",
+      "options": [
+        "يغفر لك",
+        "يحبك",
+        "يراك"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_713176a5e9f0.mp3"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

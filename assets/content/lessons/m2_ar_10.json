@@ -1,0 +1,56 @@
+{
+  "id": "m2_ar_10",
+  "title": "كلمات تكشف الرأي",
+  "icon": "🔎",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_murahiqun2_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أيّ كلمة تدل غالبًا على رأي؟",
+      "options": [
+        "عدد",
+        "أفضل",
+        "تاريخ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "أيّ جملة فيها مبالغة؟",
+      "options": [
+        "زار المطعمَ ثلاثون شخصًا أمس.",
+        "يفتح المطعم الساعة التاسعة.",
+        "الجميع يحب هذا المطعم."
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "أيّ جملة أدق؟",
+      "options": [
+        "أظهرت دراسة على ألف طالب أن…",
+        "يقول الناس إن…",
+        "من المعروف أن…"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "كلمة «ربما» تدل على…",
+      "options": [
+        "يقين",
+        "احتمال",
+        "أمر"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

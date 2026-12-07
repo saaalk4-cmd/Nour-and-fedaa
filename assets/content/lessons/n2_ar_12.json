@@ -1,0 +1,60 @@
+{
+  "id": "n2_ar_12",
+  "title": "أصف ما أرى",
+  "icon": "✍️",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_nashia2_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أيّ جملة تصف الحديقة وصفًا أجمل؟",
+      "options": [
+        "الحديقة واسعة، أزهارها ملوّنة وعطرها فوّاح.",
+        "الحديقة فيها أشياء.",
+        "ذهبتُ."
+      ],
+      "answer": 0,
+      "prompt": "🌷"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كلمة تصف صوت العصافير؟",
+      "options": [
+        "نباح",
+        "تغريد",
+        "زئير"
+      ],
+      "answer": 1,
+      "prompt": "🐦"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كلمة تصف صوت الأسد؟",
+      "options": [
+        "تغريد",
+        "مواء",
+        "زئير"
+      ],
+      "answer": 2,
+      "prompt": "🦁"
+    },
+    {
+      "type": "choose",
+      "question": "أكمل الوصف: البحر … وأمواجه عالية.",
+      "options": [
+        "واسع",
+        "صغير",
+        "جافّ"
+      ],
+      "answer": 0,
+      "prompt": "🌊"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

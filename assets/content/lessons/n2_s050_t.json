@@ -1,0 +1,59 @@
+{
+  "id": "n2_s050_t",
+  "title": "احتفال وحدة «أنا وإخوتي المسلمون»",
+  "icon": "🎉",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: n2_ar_19، n2_ar_20، n2_s042_f، n2_s044_f.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "ماذا وزّع الأطفال؟",
+      "options": [
+        "الماء والتمر",
+        "الحلوى",
+        "الكتب"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "أيّ جملة فيها رأي الكاتب؟",
+      "options": [
+        "في الأسبوع سبعة أيام.",
+        "الماء يغلي على النار.",
+        "أرى أن القراءة أجمل هواية."
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "فاز زميلك بجائزة. ما الذي يوافق الحديث؟",
+      "options": [
+        "أفرح له وأهنّئه",
+        "أحزن",
+        "أتجاهله"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_82c549347244.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "«المسلم من سلم المسلمون من …»",
+      "options": [
+        "ماله وبيته",
+        "لسانه ويده",
+        "طعامه"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_8981c787c8b2.mp3"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

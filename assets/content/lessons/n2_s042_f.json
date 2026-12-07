@@ -1,0 +1,50 @@
+{
+  "id": "n2_s042_f",
+  "title": "أتذكّر ما تعلّمت",
+  "icon": "🔁",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: ny_akhlaq_love، ny_akhlaq_speech، ny_akhlaq_tongue.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "فاز زميلك بجائزة. ما الذي يوافق الحديث؟",
+      "options": [
+        "أفرح له وأهنّئه",
+        "أحزن",
+        "أتجاهله"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_82c549347244.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "«فليكرم …»",
+      "options": [
+        "نفسه",
+        "ماله",
+        "ضيفه"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_ec99b6e7367a.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "«المسلم من سلم المسلمون من …»",
+      "options": [
+        "ماله وبيته",
+        "لسانه ويده",
+        "طعامه"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_8981c787c8b2.mp3"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

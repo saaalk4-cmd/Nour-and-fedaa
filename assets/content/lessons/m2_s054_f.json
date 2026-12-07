@@ -1,0 +1,51 @@
+{
+  "id": "m2_s054_f",
+  "title": "أتذكّر ما تعلّمت",
+  "icon": "🔁",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: mr_akhlaq_sadaqa، mr_salah_jamaa، m_salah_best.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "«والكلمة الطيبة …»",
+      "options": [
+        "زينة",
+        "عادة",
+        "صدقة"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_1253176fd31e.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "«الفذّ» هو الذي يصلّي…",
+      "options": [
+        "مع الجماعة",
+        "في المسجد",
+        "وحده"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_585d81b3d8ec.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "من الذي سأل النبي ﷺ في الحديث؟",
+      "options": [
+        "أبو هريرة",
+        "أنس",
+        "عبد الله (صاحب الدار)"
+      ],
+      "answer": 2,
+      "prompt": "❓",
+      "audio": "assets/audio/murahiqun/t_34043dc4f9c8.mp3"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

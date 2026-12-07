@@ -1,0 +1,42 @@
+{
+  "id": "d_n2_jasad",
+  "title": "كالجسد الواحد",
+  "icon": "🫀",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 6011؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. مسودة بانتظار المراجع الشرعي.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_6011"
+    },
+    {
+      "type": "choose",
+      "question": "بماذا شبّه النبي ﷺ المؤمنين في تراحمهم؟",
+      "options": [
+        "بالجسد الواحد",
+        "بالبيت",
+        "بالشجرة"
+      ],
+      "answer": 0,
+      "prompt": "🫀"
+    },
+    {
+      "type": "choose",
+      "question": "زميلك مريض. ماذا تفعل؟",
+      "options": [
+        "لا أهتم",
+        "أسأل عنه وأدعو له",
+        "أفرح"
+      ],
+      "answer": 1,
+      "prompt": "💌"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

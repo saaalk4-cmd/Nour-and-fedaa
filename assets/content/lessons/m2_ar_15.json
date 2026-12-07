@@ -1,0 +1,56 @@
+{
+  "id": "m2_ar_15",
+  "title": "أختصر ولا أخلّ",
+  "icon": "✍️",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_murahiqun2_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أقصر صياغة لـ«قام الطالب بعملية القراءة للكتاب»:",
+      "options": [
+        "قام الطالب بالقراءة.",
+        "الطالب قام بقراءة.",
+        "قرأ الطالب الكتاب."
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "أيّ جملة أوضح؟",
+      "options": [
+        "تأخرتُ لأن الحافلة تعطلت.",
+        "حصل ما حصل بسبب الأمور.",
+        "تأخرتُ لأسباب لها أسباب."
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "في الكتابة الجيدة نتجنب…",
+      "options": [
+        "الأمثلة",
+        "التكرار بلا فائدة",
+        "الترقيم"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "«عاد مرة أخرى» فيها تكرار، والأدق:",
+      "options": [
+        "عاد عودة",
+        "رجع عائدًا",
+        "عاد"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

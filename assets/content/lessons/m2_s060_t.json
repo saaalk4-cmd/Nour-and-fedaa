@@ -1,0 +1,59 @@
+{
+  "id": "m2_s060_t",
+  "title": "احتفال وحدة «مسؤوليتي نحو غيري»",
+  "icon": "🎉",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: m2_ar_23، m2_ar_24، m2_s052_f، m2_s054_f.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "«أغلقت سارة الكتاب مبتسمة وأسرعت لتحكي لأمها». نستنتج أن:",
+      "options": [
+        "القصة مملة",
+        "القصة أعجبتها",
+        "الكتاب ضاع"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "كلمات مثل «فاشل» و«عظيم» في خبر تدل على…",
+      "options": [
+        "تحيّز",
+        "حياد",
+        "دقة"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "من روى الحديث؟",
+      "options": [
+        "أنس بن مالك",
+        "عمر بن الخطاب",
+        "عبد الله بن عمر"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_b5f936650c72.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "«الفذّ» هو الذي يصلّي…",
+      "options": [
+        "مع الجماعة",
+        "في المسجد",
+        "وحده"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_585d81b3d8ec.mp3"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

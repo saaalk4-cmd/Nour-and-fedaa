@@ -1,0 +1,56 @@
+{
+  "id": "m2_ar_07",
+  "title": "الألف اللينة",
+  "icon": "✍️",
+  "section": "course",
+  "band": "murahiqun",
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني. يولّده tool/gen_murahiqun2_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أيّ كتابة صحيحة؟",
+      "options": [
+        "هدا",
+        "هدي",
+        "هدى"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كتابة صحيحة؟",
+      "options": [
+        "دعا",
+        "دعى",
+        "دعي"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كتابة صحيحة؟",
+      "options": [
+        "مستشفا",
+        "مستشفى",
+        "مستشفي"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "أصل الألف في «سما» واو (يسمو)، فتُكتب…",
+      "options": [
+        "مقصورة",
+        "تاء",
+        "قائمة"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

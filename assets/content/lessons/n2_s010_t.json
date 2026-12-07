@@ -1,0 +1,59 @@
+{
+  "id": "n2_s010_t",
+  "title": "احتفال وحدة «السيرة: من المولد إلى البعثة»",
+  "icon": "🎉",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: n2_ar_03، n2_ar_04، n2_s002_f، n2_s004_f.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "ماذا كان الجندب يفعل؟",
+      "options": [
+        "يجمع الطعام",
+        "يغنّي تحت الشجرة",
+        "يبني بيتًا"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كلمة تدلّ على أن الحدث جاء بعد حدث آخر؟",
+      "options": [
+        "ثم",
+        "لكن",
+        "لأن"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choose",
+      "question": "بُني الإسلام على…",
+      "options": [
+        "ثلاث",
+        "خمس",
+        "سبع"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_d23961ecece6.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "«لم يلد ولم …»",
+      "options": [
+        "ينم",
+        "يولد",
+        "يأكل"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_2091ebb1e0d4.mp3"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}
