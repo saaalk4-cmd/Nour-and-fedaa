@@ -1,0 +1,65 @@
+{
+  "id": "ny_read_04",
+  "title": "أقرأ وأفهم: الشجرة الصغيرة",
+  "icon": "📖",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "educational",
+  "source_note": "قطعة قراءة وأسئلة فهم من نص القطعة نفسها. محتوى تعليمي لغوي بلا نصوص دينية. يولّده tool/gen_nashia_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "read",
+      "prompt": "زرع أحمد بذرة صغيرة في حديقة البيت. كان يسقيها كل يوم، ولم يرَ شيئًا في الأيام الأولى، لكنه لم ييأس. وبعد أسبوعين ظهرت ورقة خضراء صغيرة، ففرح أحمد كثيرًا. مرّت الشهور وكبرت الشجرة، وصار أحمد يجلس في ظلّها ويقرأ كتبه.",
+      "audio": "assets/audio/nashia/t_137149713356.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "أين زرع أحمد البذرة؟",
+      "options": [
+        "في حديقة البيت",
+        "في المدرسة",
+        "في الشرفة"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_df37318576aa.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "متى ظهرت الورقة الخضراء؟",
+      "options": [
+        "بعد يوم",
+        "بعد أسبوعين",
+        "بعد سنة"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_ee3ff9c63ade.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "ما معنى «لم ييأس»؟",
+      "options": [
+        "ترك البذرة",
+        "حزن ونام",
+        "ظلّ يحاول ويصبر"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_33a5ecfa7687.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "ماذا يفعل أحمد في ظلّ الشجرة الآن؟",
+      "options": [
+        "يقرأ كتبه",
+        "ينام",
+        "يلعب بالكرة"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

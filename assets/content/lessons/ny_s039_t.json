@@ -1,34 +1,34 @@
 {
   "id": "ny_s039_t",
-  "title": "مراجعة الوحدة",
-  "icon": "🔁",
+  "title": "مراجعة وحدة «عملي عند الله»",
+  "icon": "🎉",
   "section": "course",
   "band": "nashia",
   "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: ny_salah_ontime، ny_aqeedah_angels، ny_adhkar_tasbih، n_akhlaq_neighbors، ny_ar_13، ny_ar_14.",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: ny_aqeedah_amal، ny_salah_jamaa، ny_adhkar_tasbih، ny_adhkar_istighfar، ny_ar_13، ny_ar_14، ny_ar_15، ny_ar_16.",
   "content_verified": true,
   "steps": [
     {
       "type": "choose",
-      "question": "ثم أيّ؟",
+      "question": "«يومئذ تحدّث …» (الأرض)",
       "options": [
-        "برّ الوالدين",
-        "السفر",
-        "التجارة"
+        "أسرارها",
+        "أشجارها",
+        "أخبارها"
       ],
-      "answer": 0,
-      "audio": "assets/audio/nashia/t_0b1008c19b2d.mp3"
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_cc17d55ccd71.mp3"
     },
     {
       "type": "choose",
-      "question": "«سلام هي حتى مطلع …»",
+      "question": "من روى الحديث؟",
       "options": [
-        "الشمس",
-        "القمر",
-        "الفجر"
+        "أبو هريرة",
+        "أنس بن مالك",
+        "عبد الله بن عمر"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_1b37a05e4834.mp3"
+      "audio": "assets/audio/nashia/t_52a1b9fcbdcc.mp3"
     },
     {
       "type": "choose",
@@ -43,15 +43,14 @@
     },
     {
       "type": "choose",
-      "question": "الوقت متأخر والجيران نائمون. ماذا تفعل؟",
+      "question": "«إني لأستغفر الله و…»",
       "options": [
-        "ألعب بصوت عالٍ",
-        "أخفض صوتي",
-        "أطرق بابهم"
+        "أحمده",
+        "أتوب إليه",
+        "أذكره"
       ],
       "answer": 1,
-      "prompt": "🌙",
-      "audio": "assets/audio/nashia/t_bd4ba306ea59.mp3"
+      "audio": "assets/audio/nashia/t_c2c86e95568f.mp3"
     },
     {
       "type": "choose",
@@ -74,6 +73,26 @@
       ],
       "answer": 0,
       "audio": "assets/audio/nashia/t_712aeb27b5a3.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "«سَافَرَ أَبِي» جملة…",
+      "options": [
+        "اسمية",
+        "فعلية"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_0d359935e428.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "ما الفاعل في «فَازَ الفَرِيقُ»؟",
+      "options": [
+        "الفَرِيقُ",
+        "فَازَ"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_23bfdb18c7f5.mp3"
     },
     {
       "type": "reward",

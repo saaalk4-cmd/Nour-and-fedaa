@@ -1,6 +1,6 @@
 {
   "id": "ny_s048_q",
-  "title": "سورة الزلزلة",
+  "title": "سورة الضحى",
   "icon": "📖",
   "section": "course",
   "band": "nashia",
@@ -10,30 +10,28 @@
   "steps": [
     {
       "type": "surah",
-      "surah": 99,
+      "surah": 93,
       "repeat_each": 1
     },
     {
       "type": "surah",
-      "surah": 105,
+      "surah": 109,
       "repeat_each": 1
     },
     {
       "type": "choose",
-      "question": "«فمن يعمل مثقال ذرة خيرًا …»",
+      "question": "ماذا تقول السورة عن اليتيم؟",
       "options": [
-        "ينسه",
-        "يره",
-        "يتركه"
+        "فلا تنهر",
+        "فلا تقهر",
+        "فحدّث"
       ],
       "answer": 1,
-      "prompt": "📖",
-      "audio": "assets/audio/nashia/t_df342249e4ca.mp3"
+      "prompt": "📖"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

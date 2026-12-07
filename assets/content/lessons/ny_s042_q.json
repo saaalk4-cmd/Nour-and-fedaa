@@ -1,6 +1,6 @@
 {
   "id": "ny_s042_q",
-  "title": "سورة الزلزلة",
+  "title": "سورة الضحى",
   "icon": "📖",
   "section": "course",
   "band": "nashia",
@@ -10,7 +10,7 @@
   "steps": [
     {
       "type": "surah",
-      "surah": 99,
+      "surah": 93,
       "repeat_each": 3
     },
     {

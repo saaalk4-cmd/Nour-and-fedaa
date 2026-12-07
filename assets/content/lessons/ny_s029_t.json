@@ -1,34 +1,34 @@
 {
   "id": "ny_s029_t",
-  "title": "مراجعة الوحدة",
-  "icon": "🔁",
+  "title": "مراجعة وحدة «ذكر الله في يومي»",
+  "icon": "🎉",
   "section": "course",
   "band": "nashia",
   "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: ny_salah_tahara، ny_aqeedah_ikhlas، ny_adhkar_sneeze، ny_akhlaq_love، ny_ar_09، ny_ar_10.",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: ny_adhkar_food، ny_adhkar_sleep، ny_adhkar_sneeze، n_adhkar_two_words، ny_ar_09، ny_ar_10، ny_ar_11، ny_ar_12.",
   "content_verified": true,
   "steps": [
     {
       "type": "choose",
-      "question": "من روى هذا الحديث؟",
+      "question": "بأيّ يد نأكل؟",
       "options": [
-        "أنس بن مالك",
-        "عمر بن الخطاب",
-        "أبو هريرة"
+        "باليمين",
+        "بالشمال",
+        "بأيّ يد"
       ],
-      "answer": 2,
-      "audio": "assets/audio/nashia/t_60d6069e41da.mp3"
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_23f4ccd2c5f4.mp3"
     },
     {
       "type": "choose",
-      "question": "«لم يلد ولم …»",
+      "question": "«… وإليه …»",
       "options": [
-        "ينم",
-        "يولد",
-        "يأكل"
+        "المصير",
+        "الرجوع",
+        "النشور"
       ],
-      "answer": 1,
-      "audio": "assets/audio/nashia/t_2091ebb1e0d4.mp3"
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_c9cfbfe6de72.mp3"
     },
     {
       "type": "choose",
@@ -43,14 +43,15 @@
     },
     {
       "type": "choose",
-      "question": "فاز زميلك بجائزة. ما الذي يوافق الحديث؟",
+      "question": "وثقيلتان في...",
       "options": [
-        "أفرح له وأهنّئه",
-        "أحزن",
-        "أتجاهله"
+        "الحقيبة",
+        "الميزان",
+        "الطريق"
       ],
-      "answer": 0,
-      "audio": "assets/audio/nashia/t_82c549347244.mp3"
+      "answer": 1,
+      "prompt": "⚖️",
+      "audio": "assets/audio/nashia/t_28fcd0e45e77.mp3"
     },
     {
       "type": "choose",
@@ -73,6 +74,28 @@
       ],
       "answer": 2,
       "audio": "assets/audio/nashia/t_8767dfaa5194.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "نستعمل فعل الأمر لـ…",
+      "options": [
+        "حدث انتهى",
+        "طلب حدوث شيء",
+        "وصف شيء"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_d708bef8941c.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "«ذَهَبَ» فعل…",
+      "options": [
+        "مضارع",
+        "أمر",
+        "ماضٍ"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_bd886e455d83.mp3"
     },
     {
       "type": "reward",

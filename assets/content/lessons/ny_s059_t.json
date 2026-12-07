@@ -1,59 +1,58 @@
 {
   "id": "ny_s059_t",
-  "title": "مراجعة الوحدة",
-  "icon": "🔁",
+  "title": "مراجعة وحدة «أنا والناس»",
+  "icon": "🎉",
   "section": "course",
   "band": "nashia",
   "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: n_salah_wudu، n_aqeedah_jibril، n_adhkar_two_words، ny_akhlaq_truth، ny_ar_21، ny_ar_22.",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: ny_akhlaq_love، n_akhlaq_neighbors، n_akhlaq_bullying، n_akhlaq_sport، ny_ar_21، ny_ar_22، ny_ar_23، ny_ar_24.",
   "content_verified": true,
   "steps": [
     {
       "type": "choose",
-      "question": "ماذا فعل بعد غسل الكفّين؟",
+      "question": "فاز زميلك بجائزة. ما الذي يوافق الحديث؟",
       "options": [
-        "مضمض واستنشق",
-        "غسل رجليه",
-        "صلّى"
+        "أفرح له وأهنّئه",
+        "أحزن",
+        "أتجاهله"
       ],
       "answer": 0,
-      "prompt": "💧",
-      "audio": "assets/audio/nashia/t_fe9bf2d8b203.mp3"
+      "audio": "assets/audio/nashia/t_82c549347244.mp3"
     },
     {
       "type": "choose",
-      "question": "كم شيئًا ذُكر في جواب «الإيمان»؟",
+      "question": "سقطت أكياس جارك المسنّ. ماذا تفعل؟",
       "options": [
-        "أربعة",
-        "خمسة",
-        "ستة"
+        "أمشي",
+        "أصوّره",
+        "أساعده في حملها"
       ],
       "answer": 2,
-      "prompt": "🔢",
-      "audio": "assets/audio/nashia/t_152dbac0c356.mp3"
+      "prompt": "🛍️",
+      "audio": "assets/audio/nashia/t_d45b0045d2f9.mp3"
     },
     {
       "type": "choose",
-      "question": "الكلمتان في الحديث: خفيفتان على...",
+      "question": "إن تعرّضتَ للتنمّر، ماذا تفعل؟",
       "options": [
-        "اللسان",
-        "القلب",
-        "اليد"
+        "أسكت دائمًا",
+        "أخبر والديّ أو معلّمي",
+        "أتنمّر على غيري"
+      ],
+      "answer": 1,
+      "prompt": "🗣️",
+      "audio": "assets/audio/nashia/t_d21043a7847d.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "خسر فريقك المباراة. ماذا تفعل؟",
+      "options": [
+        "أصافح الفريق الآخر",
+        "أغضب وأصرخ",
+        "أكسر الكرة"
       ],
       "answer": 0,
-      "prompt": "👅",
-      "audio": "assets/audio/nashia/t_a78f76d5f184.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "«وإنّ البر يهدي إلى …»",
-      "options": [
-        "النار",
-        "السوق",
-        "الجنة"
-      ],
-      "answer": 2,
-      "audio": "assets/audio/nashia/t_d0d27e8a747c.mp3"
+      "prompt": "🤝"
     },
     {
       "type": "choose",
@@ -76,6 +75,28 @@
       ],
       "answer": 2,
       "audio": "assets/audio/nashia/t_117e584de410.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "مرادف «جَمِيلٌ»:",
+      "options": [
+        "قَبِيحٌ",
+        "حَسَنٌ",
+        "صَغِيرٌ"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_a751fd4b372a.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "ضد «طَوِيلٌ»:",
+      "options": [
+        "عَالٍ",
+        "كَبِيرٌ",
+        "قَصِيرٌ"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_22377d5bac88.mp3"
     },
     {
       "type": "reward",

@@ -16,13 +16,16 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LESSONS = os.path.join(ROOT, 'assets/content/lessons')
 LIC = ("مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — "
        "التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة.")
-READING = ('ay_ar_', 'ny_ar_', 'mr_ar_', 'm_arabic_')
+READING = ('ay_ar_', 'ny_ar_', 'ny_read_', 'mr_ar_', 'm_arabic_')
 NO_AUDIO = {'ay_ar_24', 'ay_ar_25'}  # «اقرأ: …» — النطق يكشف الإجابة
 EMOJI_FREE = lambda s: all(ord(c) < 0x2190 or 0x0600 <= ord(c) <= 0x06FF or c in '«»…—،؟' for c in s)
 
 _TO_INDIC = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
 
 def spoken(lesson_id, step):
+    # قطعة القراءة تُنطق كلها.
+    if step.get('type') == 'read':
+        return step['prompt'].strip()
     # دروس المراجعة تنسخ خطوات دروس أخرى بصوتها، فلا تُنطق من جديد.
     if step.get('type') != 'choose' or lesson_id in NO_AUDIO or re.match(r'^(ay|ny|mr)_s\d+_t$', lesson_id):
         return None
@@ -43,7 +46,7 @@ def rel(band, text):
 def attach(d, band):
     n = 0
     for st in d['steps']:
-        if st.get('type') != 'choose' or 'audio' in st:
+        if st.get('type') not in ('choose', 'read') or 'audio' in st:
             continue
         t = spoken(d['id'], st)
         if t and os.path.exists(os.path.join(ROOT, rel(band, t))):

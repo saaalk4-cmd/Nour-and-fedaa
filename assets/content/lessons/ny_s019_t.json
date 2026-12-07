@@ -1,13 +1,47 @@
 {
   "id": "ny_s019_t",
-  "title": "مراجعة الوحدة",
-  "icon": "🔁",
+  "title": "مراجعة وحدة «طهارتي وصلاتي»",
+  "icon": "🎉",
   "section": "course",
   "band": "nashia",
   "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: ny_salah_rivers، n_aqeedah_jibril، ny_adhkar_sleep، n_akhlaq_trust، ny_ar_05، ny_ar_06.",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: ny_salah_tahara، n_salah_wudu، ny_salah_ontime، ny_salah_rivers، ny_ar_05، ny_ar_06، ny_ar_07، ny_ar_08.",
   "content_verified": true,
   "steps": [
+    {
+      "type": "choose",
+      "question": "من روى هذا الحديث؟",
+      "options": [
+        "أنس بن مالك",
+        "عمر بن الخطاب",
+        "أبو هريرة"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_60d6069e41da.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "إلى أين غسل يديه؟",
+      "options": [
+        "إلى الرسغين",
+        "إلى المرفقين",
+        "إلى الكتفين"
+      ],
+      "answer": 1,
+      "prompt": "💪",
+      "audio": "assets/audio/nashia/t_29b2bf48da58.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ العمل أحبّ إلى الله؟",
+      "options": [
+        "النوم مبكرًا",
+        "كثرة الكلام",
+        "الصلاة على وقتها"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_0e49a85ec14d.mp3"
+    },
     {
       "type": "choose",
       "question": "كم مرة يغتسل في النهر كل يوم؟",
@@ -18,41 +52,6 @@
       ],
       "answer": 1,
       "audio": "assets/audio/nashia/t_d4581d31e5d5.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "كم شيئًا ذُكر في جواب «الإيمان»؟",
-      "options": [
-        "أربعة",
-        "خمسة",
-        "ستة"
-      ],
-      "answer": 2,
-      "prompt": "🔢",
-      "audio": "assets/audio/nashia/t_152dbac0c356.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "ماذا كان النبي ﷺ يقول إذا أراد أن ينام؟",
-      "options": [
-        "باسمك اللهم أموت وأحيا",
-        "الحمد لله",
-        "سبحان الله"
-      ],
-      "answer": 0,
-      "audio": "assets/audio/nashia/t_0223e606dd1f.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "أعطاك البائع باقيًا أكثر من حقك. ماذا تفعل؟",
-      "options": [
-        "أعيد الزيادة",
-        "أحتفظ بها",
-        "أشتري بها حلوى"
-      ],
-      "answer": 0,
-      "prompt": "🪙",
-      "audio": "assets/audio/nashia/t_bfae71959a0a.mp3"
     },
     {
       "type": "choose",
@@ -75,6 +74,28 @@
       ],
       "answer": 1,
       "audio": "assets/audio/nashia/t_9b0999169062.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "الضمير المناسب لـ«البِنْتَانِ»:",
+      "options": [
+        "هُمَا",
+        "هِيَ",
+        "هُنَّ"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_6766a6cd1eca.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "أكمل: … كِتَابٌ مُفِيدٌ.",
+      "options": [
+        "هَذِهِ",
+        "هَذَا",
+        "هَؤُلَاءِ"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_6b9369b33d01.mp3"
     },
     {
       "type": "reward",

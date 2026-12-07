@@ -1,0 +1,66 @@
+{
+  "id": "ny_read_03",
+  "title": "أقرأ وأفهم: مائدة العائلة",
+  "icon": "📖",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "educational",
+  "source_note": "قطعة قراءة وأسئلة فهم من نص القطعة نفسها. محتوى تعليمي لغوي بلا نصوص دينية. يولّده tool/gen_nashia_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "read",
+      "prompt": "في المساء اجتمعت العائلة حول المائدة. وضعت الأم الطعام، وصبّ يوسف الماء للجميع، وقرّب الأب الخبز من الجدّ. أكل كل واحد مما أمامه، ولم يترك أحد طعامًا في صحنه. وبعد العشاء حكى الجدّ قصة جميلة عن أيام طفولته في القرية، فضحك الجميع.",
+      "audio": "assets/audio/nashia/t_6c63c8dfbe53.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "متى اجتمعت العائلة حول المائدة؟",
+      "options": [
+        "في الصباح",
+        "في الظهر",
+        "في المساء"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_399c14ef0b2c.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "ماذا فعل يوسف؟",
+      "options": [
+        "صبّ الماء للجميع",
+        "وضع الطعام",
+        "غسل الأطباق"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_44a550a5bc20.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "ماذا بقي في الصحون بعد الأكل؟",
+      "options": [
+        "بقي فيها خبز",
+        "لم يبقَ فيها طعام",
+        "بقي فيها أرز"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_83b8b2674441.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "عن أي شيء كانت قصة الجدّ؟",
+      "options": [
+        "رحلة إلى البحر",
+        "يوم في السوق",
+        "طفولته في القرية"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_182b6e71f2dc.mp3"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

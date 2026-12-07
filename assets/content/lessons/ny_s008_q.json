@@ -1,6 +1,6 @@
 {
   "id": "ny_s008_q",
-  "title": "سورة الضحى",
+  "title": "سورة القدر",
   "icon": "📖",
   "section": "course",
   "band": "nashia",
@@ -10,25 +10,25 @@
   "steps": [
     {
       "type": "surah",
-      "surah": 93,
+      "surah": 97,
       "repeat_each": 1
     },
     {
       "type": "surah",
-      "surah": 109,
+      "surah": 107,
       "repeat_each": 1
     },
     {
       "type": "choose",
-      "question": "ماذا تقول السورة عن اليتيم؟",
+      "question": "«ليلة القدر خير من …»",
       "options": [
-        "فلا تقهر",
-        "فلا تنهر",
-        "فحدّث"
+        "ألف شهر",
+        "ألف يوم",
+        "مئة شهر"
       ],
       "answer": 0,
       "prompt": "📖",
-      "audio": "assets/audio/nashia/t_1552db1b24b8.mp3"
+      "audio": "assets/audio/nashia/t_a3f3160e71a5.mp3"
     },
     {
       "type": "reward",

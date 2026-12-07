@@ -1,56 +1,57 @@
 {
   "id": "ny_s049_t",
-  "title": "مراجعة الوحدة",
-  "icon": "🔁",
+  "title": "مراجعة وحدة «لساني وصدقي»",
+  "icon": "🎉",
   "section": "course",
   "band": "nashia",
   "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: ny_salah_jamaa، ny_aqeedah_amal، ny_adhkar_istighfar، ny_akhlaq_speech، ny_ar_17، ny_ar_18.",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: ny_akhlaq_tongue، ny_akhlaq_speech، ny_akhlaq_truth، n_akhlaq_trust، ny_ar_17، ny_ar_18، ny_ar_19، ny_ar_20.",
   "content_verified": true,
   "steps": [
     {
       "type": "choose",
-      "question": "«الفذّ» هو الذي يصلّي…",
+      "question": "«والمهاجر من هجر …»",
       "options": [
-        "مع الجماعة",
-        "وحده",
-        "في المسجد"
+        "بيته",
+        "أصحابه",
+        "ما نهى الله عنه"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_21d53527d49c.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "«فليكرم …»",
+      "options": [
+        "نفسه",
+        "ماله",
+        "ضيفه"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_ec99b6e7367a.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "«إنّ الصدق يهدي إلى …»",
+      "options": [
+        "الفجور",
+        "البر",
+        "التعب"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_68919b6c1ab1.mp3"
+      "audio": "assets/audio/nashia/t_6dafea97a2b0.mp3"
     },
     {
       "type": "choose",
-      "question": "«يومئذ يصدر الناس أشتاتًا ليُروا …»",
+      "question": "أعطاك البائع باقيًا أكثر من حقك. ماذا تفعل؟",
       "options": [
-        "أعمالهم",
-        "أموالهم",
-        "بيوتهم"
+        "أعيد الزيادة",
+        "أحتفظ بها",
+        "أشتري بها حلوى"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_9c9ec668645b.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "كم مرة كان النبي ﷺ يستغفر في اليوم؟",
-      "options": [
-        "أكثر من سبعين مرة",
-        "مرة واحدة",
-        "عشر مرات"
-      ],
-      "answer": 0,
-      "audio": "assets/audio/nashia/t_32eaa776f69a.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "«فلا يؤذِ …»",
-      "options": [
-        "صديقه فقط",
-        "جاره",
-        "نفسه"
-      ],
-      "answer": 1,
-      "audio": "assets/audio/nashia/t_f34f376ca1d6.mp3"
+      "prompt": "🪙",
+      "audio": "assets/audio/nashia/t_bfae71959a0a.mp3"
     },
     {
       "type": "choose",
@@ -73,6 +74,28 @@
       ],
       "answer": 1,
       "audio": "assets/audio/nashia/t_abfb14b3c99d.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "أكمل: عُدْتُ … المَدْرَسَةِ ظُهْرًا.",
+      "options": [
+        "مِنَ",
+        "فِي",
+        "عَلَى"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_456aa228e270.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "الاسم بعد حرف الجر يكون…",
+      "options": [
+        "مرفوعًا",
+        "مجرورًا",
+        "منصوبًا"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_093f5177bf06.mp3"
     },
     {
       "type": "reward",

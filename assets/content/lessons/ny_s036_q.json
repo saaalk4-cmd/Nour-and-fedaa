@@ -1,6 +1,6 @@
 {
   "id": "ny_s036_q",
-  "title": "سورة القدر",
+  "title": "سورة الزلزلة",
   "icon": "📖",
   "section": "course",
   "band": "nashia",
@@ -10,7 +10,7 @@
   "steps": [
     {
       "type": "surah",
-      "surah": 97,
+      "surah": 99,
       "repeat_each": 3
     },
     {

@@ -204,6 +204,35 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
           ),
           next: _heard ? _nextButton() : null,
         );
+      case StepType.read:
+        return _page(
+          emoji: '📖',
+          hero: Container(
+            key: const Key('read_passage'),
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(24),
+              border: Border.all(color: AppColors.gold, width: 2),
+            ),
+            child: Text(
+              _step.prompt ?? '',
+              textAlign: TextAlign.start,
+              style: const TextStyle(
+                  fontSize: 24, height: 1.9, color: AppColors.navy),
+            ),
+          ),
+          caption: 'اقرأ القطعة جيدًا، ثم أجب عن الأسئلة',
+          button: _step.audio == null
+              ? null
+              : _bigButton(
+                  key: const Key('listen_button'),
+                  icon: _playing ? Icons.graphic_eq : Icons.play_arrow_rounded,
+                  onTap: _play,
+                ),
+          // الطفل يقدر يقرأ من غير ما يسمع، فـ«التالي» ظاهر من الأول.
+          next: _nextButton(),
+        );
       case StepType.repeat:
         final times = _step.times;
         return _page(

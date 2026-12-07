@@ -232,6 +232,32 @@ void main() {
     expect(arabic, [...arabic]..sort());
   });
 
+  test('nashia: shortest surahs first, themed units without repeats, a reading per unit',
+      () async {
+    final all = await SessionRepository().forBand(AgeBand.nashia);
+    final repo = LessonRepository();
+    final first = await repo.byId(all.first.lessons[0]);
+    expect(first.steps.first.surah, 97); // القدر أقصر سورة
+    final topics = <String>[];
+    for (final s in all.take(60)) {
+      final id = s.lessons[1];
+      if (!id.startsWith('ny_ar_') &&
+          !id.startsWith('ny_read_') &&
+          !id.endsWith('_t')) {
+        topics.add(id);
+      }
+    }
+    expect(topics.length, 24);
+    expect(topics.toSet().length, 24, reason: 'no topic repeats before review');
+    for (var u = 0; u < 7; u++) {
+      final read = await repo.byId(all[u * 10 + 9].lessons[1]);
+      expect(read.id, 'ny_read_0${u + 1}');
+      expect(read.steps.first.type, StepType.read);
+      expect(read.steps.first.audio, isNotNull, reason: read.id);
+      expect(read.steps.where((x) => x.type == StepType.choose).length, 4);
+    }
+  });
+
   test(
       'murahiqun year: 70 sessions, Quran first, all lessons valid and reachable',
       () async {

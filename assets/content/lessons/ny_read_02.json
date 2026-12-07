@@ -1,0 +1,66 @@
+{
+  "id": "ny_read_02",
+  "title": "أقرأ وأفهم: لينا تحب النظافة",
+  "icon": "📖",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "educational",
+  "source_note": "قطعة قراءة وأسئلة فهم من نص القطعة نفسها. محتوى تعليمي لغوي بلا نصوص دينية. يولّده tool/gen_nashia_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "read",
+      "prompt": "تحب لينا النظافة كثيرًا. كل صباح ترتّب سريرها وتفتح نافذة غرفتها ليدخل الهواء. قبل الأكل تغسل يديها بالماء والصابون، وبعد الأكل تنظّف أسنانها بالفرشاة. وفي يوم الجمعة تساعد أمها في تنظيف البيت، ثم تلبس ملابس نظيفة وتضع كتبها في مكانها.",
+      "audio": "assets/audio/nashia/t_f26e71bc89f0.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "لماذا تفتح لينا نافذة غرفتها؟",
+      "options": [
+        "لترى المطر",
+        "ليدخل الهواء",
+        "لتنادي صديقتها"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_42f7a1baab16.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "بماذا تغسل لينا يديها؟",
+      "options": [
+        "بالماء وحده",
+        "بالمنديل",
+        "بالماء والصابون"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_c2599b0d83ba.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "متى تنظّف لينا أسنانها؟",
+      "options": [
+        "بعد الأكل",
+        "قبل الأكل",
+        "في المدرسة"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_eca170f3b385.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "في أي يوم تساعد لينا أمها في تنظيف البيت؟",
+      "options": [
+        "السبت",
+        "الجمعة",
+        "الاثنين"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_98fe401eb533.mp3"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

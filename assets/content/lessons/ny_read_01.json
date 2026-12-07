@@ -1,0 +1,66 @@
+{
+  "id": "ny_read_01",
+  "title": "أقرأ وأفهم: يوم جديد",
+  "icon": "📖",
+  "section": "course",
+  "band": "nashia",
+  "source_type": "educational",
+  "source_note": "قطعة قراءة وأسئلة فهم من نص القطعة نفسها. محتوى تعليمي لغوي بلا نصوص دينية. يولّده tool/gen_nashia_year.py.",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "read",
+      "prompt": "استيقظ عمر مبكرًا مع صوت الأذان. غسل وجهه ويديه، ثم ساعد أمه في تحضير الفطور. وضع الأطباق على المائدة، وجلس مع أسرته يأكلون معًا. وبعد الفطور حمل حقيبته وذهب إلى المدرسة مع أخته الصغيرة سلمى، وكان يمسك يدها وهما يعبران الشارع.",
+      "audio": "assets/audio/nashia/t_3424dff0ce2d.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "متى استيقظ عمر؟",
+      "options": [
+        "مبكرًا",
+        "ظهرًا",
+        "ليلًا"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_cdbe1aa77f03.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "بماذا ساعد عمر أمه؟",
+      "options": [
+        "غسل الملابس",
+        "تحضير الفطور",
+        "ترتيب المكتبة"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_1a8c23ba76dd.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "مع من ذهب عمر إلى المدرسة؟",
+      "options": [
+        "أبيه",
+        "صديقه",
+        "أخته سلمى"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_e87b3d822a14.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "لماذا كان عمر يمسك يد أخته؟",
+      "options": [
+        "ليعبرا الشارع بأمان",
+        "ليجري بسرعة",
+        "ليشتري حلوى"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_4106b621263a.mp3"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

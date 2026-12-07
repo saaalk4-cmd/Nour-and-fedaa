@@ -1,57 +1,57 @@
 {
   "id": "ny_s069_t",
-  "title": "مراجعة الوحدة",
-  "icon": "🔁",
+  "title": "مراجعة وحدة «مراجعة السنة»",
+  "icon": "🎉",
   "section": "course",
   "band": "nashia",
   "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: ny_salah_rivers، ny_aqeedah_pillars، ny_adhkar_tasbih، n_akhlaq_bullying، ny_ar_25، ny_ar_26.",
+  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس الوحدة: ny_aqeedah_pillars، n_salah_wudu، ny_adhkar_sleep، ny_akhlaq_truth، ny_ar_25، ny_ar_26، ny_ar_27، ny_ar_28.",
   "content_verified": true,
   "steps": [
     {
       "type": "choose",
-      "question": "كم مرة يغتسل في النهر كل يوم؟",
+      "question": "أول ما ذُكر في الحديث:",
       "options": [
-        "مرة",
-        "خمسًا",
-        "عشرًا"
-      ],
-      "answer": 1,
-      "audio": "assets/audio/nashia/t_d4581d31e5d5.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "أيّ هذه من أركان الإسلام في الحديث؟",
-      "options": [
-        "إيتاء الزكاة",
-        "السفر",
-        "التجارة"
-      ],
-      "answer": 0,
-      "audio": "assets/audio/nashia/t_6c429cae6fa6.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "ما الذكر في الحديث؟",
-      "options": [
-        "صباح الخير",
-        "شكرًا لك",
-        "سبحان الله وبحمده"
+        "الحج",
+        "صوم رمضان",
+        "شهادة أن لا إله إلا الله وأن محمدًا رسول الله"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_ed4cf54fa364.mp3"
+      "audio": "assets/audio/nashia/t_92176f733e02.mp3"
     },
     {
       "type": "choose",
-      "question": "زملاؤك يسخرون من طالب جديد. ماذا تفعل؟",
+      "question": "إلى أين غسل يديه؟",
       "options": [
-        "أضحك معهم",
-        "أقف معه وأخبر المعلّم",
-        "أصوّره"
+        "إلى الرسغين",
+        "إلى المرفقين",
+        "إلى الكتفين"
       ],
       "answer": 1,
-      "prompt": "🏫",
-      "audio": "assets/audio/nashia/t_01afbec64eda.mp3"
+      "prompt": "💪",
+      "audio": "assets/audio/nashia/t_29b2bf48da58.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "ماذا كان النبي ﷺ يقول إذا أراد أن ينام؟",
+      "options": [
+        "باسمك اللهم أموت وأحيا",
+        "الحمد لله",
+        "سبحان الله"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_0223e606dd1f.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "«وإنّ البر يهدي إلى …»",
+      "options": [
+        "النار",
+        "السوق",
+        "الجنة"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_d0d27e8a747c.mp3"
     },
     {
       "type": "choose",
@@ -74,6 +74,28 @@
       ],
       "answer": 0,
       "audio": "assets/audio/nashia/t_35ff9f89f750.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "«تَسْقِي فَاطِمَةُ الزُّهُورَ كُلَّ صَبَاحٍ.» ماذا تسقي؟",
+      "options": [
+        "الشجر",
+        "القطة",
+        "الزهور"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_cece09426d89.mp3"
+    },
+    {
+      "type": "choose",
+      "question": "«سَاعَدَ يُوسُفُ جَارَهُ الكَبِيرَ فِي حَمْلِ الأَكْيَاسِ.» من ساعد يوسف؟",
+      "options": [
+        "جاره الكبير",
+        "أخاه",
+        "معلّمه"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_a8ffbe884a87.mp3"
     },
     {
       "type": "reward",

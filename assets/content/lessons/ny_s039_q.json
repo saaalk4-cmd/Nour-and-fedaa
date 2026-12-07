@@ -1,6 +1,6 @@
 {
   "id": "ny_s039_q",
-  "title": "سورة القدر",
+  "title": "سورة الزلزلة",
   "icon": "📖",
   "section": "course",
   "band": "nashia",
@@ -10,20 +10,20 @@
   "steps": [
     {
       "type": "surah",
-      "surah": 97,
+      "surah": 99,
       "repeat_each": 1
     },
     {
       "type": "choose",
-      "question": "«ليلة القدر خير من …»",
+      "question": "«فمن يعمل مثقال ذرة خيرًا …»",
       "options": [
-        "ألف شهر",
-        "ألف يوم",
-        "مئة شهر"
+        "يره",
+        "ينسه",
+        "يتركه"
       ],
       "answer": 0,
       "prompt": "📖",
-      "audio": "assets/audio/nashia/t_a3f3160e71a5.mp3"
+      "audio": "assets/audio/nashia/t_6bb9e0c554f0.mp3"
     },
     {
       "type": "reward",

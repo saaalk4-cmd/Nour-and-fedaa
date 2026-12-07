@@ -1,6 +1,6 @@
 {
   "id": "ny_s002_q",
-  "title": "سورة الضحى",
+  "title": "سورة القدر",
   "icon": "📖",
   "section": "course",
   "band": "nashia",
@@ -10,7 +10,7 @@
   "steps": [
     {
       "type": "surah",
-      "surah": 93,
+      "surah": 97,
       "repeat_each": 3
     },
     {
