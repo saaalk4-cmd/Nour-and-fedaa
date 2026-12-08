@@ -33,8 +33,9 @@ class LessonScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final lesson = ref.watch(lessonProvider(lessonId));
-    final String? section =
-        lesson.maybeWhen(data: (l) => l.section, orElse: () => null);
+    final String? section = lesson.maybeWhen(
+        data: (l) => lessonArt(section: l.section, sourceType: l.sourceType),
+        orElse: () => null);
     return LessonBackdrop(
         section: section,
         child: Scaffold(
@@ -208,7 +209,9 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
                     key: const Key('lesson_progress'),
                     value: steps <= 1 ? 1 : _index / (steps - 1),
                     height: 16,
-                    color: sectionAccent(widget.lesson.section),
+                    color: sectionAccent(lessonArt(
+                        section: widget.lesson.section,
+                        sourceType: widget.lesson.sourceType)),
                     track: const Color(0xFFF1E7D3),
                   ),
                 ),
@@ -342,8 +345,9 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
           next: _solved ? _nextButton() : null,
         );
       case StepType.reward:
-        return ConfettiBurst(
-            child: _page(
+        return RewardBackdrop(
+            child: ConfettiBurst(
+                child: _page(
           emoji: '🌟',
           hero: const Mascot(size: 160, pose: MascotPose.cheer),
           progress: Row(
@@ -376,7 +380,7 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
             color: AppColors.leaf,
             onTap: () => context.canPop() ? context.pop() : context.go('/home'),
           ),
-        ));
+        )));
     }
   }
 

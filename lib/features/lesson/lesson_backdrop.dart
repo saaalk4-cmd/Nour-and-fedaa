@@ -8,6 +8,7 @@ import '../../core/theme/app_theme.dart';
 Color sectionAccent(String? section) {
   final s = (section ?? '').replaceFirst('t_', '');
   return switch (s) {
+    'reward' => AppColors.gold,
     'quran' || 'listen' => AppColors.teal,
     'arabic' || 'letters' => const Color(0xFFF29E38),
     'akhlaq' || 'adab' => AppColors.rose,
@@ -19,17 +20,44 @@ Color sectionAccent(String? section) {
   };
 }
 
-/// خلفية الدرس: تدرّج هادي من لون القسم للكريمي، وفقاعات ونجوم خفيفة ثابتة.
+/// اسم رسمة الخلفية (assets/brand/bg) المناسبة للدرس حسب قسمه ونوع مصدره.
+String lessonArt({String? section, String? sourceType}) {
+  final s = (section ?? '').replaceFirst('t_', '');
+  switch (s) {
+    case 'quran' || 'listen':
+      return 'quran';
+    case 'arabic' || 'letters':
+      return 'arabic';
+    case 'akhlaq' || 'adab':
+      return 'akhlaq';
+    case 'prayer' || 'salah':
+      return 'prayer';
+    case 'adhkar' || 'ramadan':
+      return 'adhkar';
+    case 'aqeedah' || 'know':
+      return 'aqeedah';
+  }
+  // دروس المنهج: حسب نوع المصدر.
+  return switch (sourceType) {
+    'quran' => 'quran',
+    'sahih_sunnah' => 'akhlaq',
+    _ => 'aqeedah',
+  };
+}
+
+/// خلفية الدرس: رسمة القسم (من Canva) وعليها طبقة فاتحة عشان الكلام يبان،
+/// ولو الرسمة مش موجودة تدرّج هادي بلون القسم مع فقاعات ونجوم.
 class LessonBackdrop extends StatelessWidget {
   const LessonBackdrop({super.key, this.section, required this.child});
 
+  /// اسم الرسمة من [lessonArt].
   final String? section;
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
     final c = sectionAccent(section);
-    return DecoratedBox(
+    final fallback = DecoratedBox(
       decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topCenter,
@@ -44,10 +72,61 @@ class LessonBackdrop extends StatelessWidget {
       ),
       child: CustomPaint(
         painter: _BubblesPainter(c, section.hashCode),
-        child: child,
+        child: const SizedBox.expand(),
       ),
     );
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        if (section == null)
+          fallback
+        else ...[
+          Image.asset(
+            'assets/brand/bg/$section.webp',
+            fit: BoxFit.cover,
+            alignment: Alignment.bottomCenter,
+            excludeFromSemantics: true,
+            errorBuilder: (_, __, ___) => fallback,
+          ),
+          // طبقة فاتحة فوق: الرسمة تفضل واضحة تحت، والأسئلة مقروءة فوق.
+          DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  AppColors.cream.withValues(alpha: 0.55),
+                  AppColors.cream.withValues(alpha: 0.35),
+                  AppColors.cream.withValues(alpha: 0.0),
+                ],
+                stops: const [0, 0.6, 1],
+              ),
+            ),
+          ),
+        ],
+        child,
+      ],
+    );
   }
+}
+
+/// خلفية الاحتفال في آخر الدرس.
+class RewardBackdrop extends StatelessWidget {
+  const RewardBackdrop({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Stack(
+        fit: StackFit.expand,
+        children: [
+          Image.asset('assets/brand/bg/reward.webp',
+              fit: BoxFit.cover,
+              excludeFromSemantics: true,
+              errorBuilder: (_, __, ___) => const SizedBox.shrink()),
+          child,
+        ],
+      );
 }
 
 class _BubblesPainter extends CustomPainter {

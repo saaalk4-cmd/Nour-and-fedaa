@@ -56,6 +56,7 @@ flutter:
     - assets/audio/murahiqun/
     - assets/brand/
     - assets/brand/icons/
+    - assets/brand/bg/
     - assets/emoji/
     - assets/fonts/
   fonts:
