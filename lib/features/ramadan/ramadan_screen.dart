@@ -428,12 +428,17 @@ class _Lanterns extends StatelessWidget {
                     child: Column(
                       key: Key('lantern_$t'),
                       children: [
+                        // فانوس براق نفسه: نايم لحد ما ينوّر، وبيفرح لما ينوّر.
                         Opacity(
                           opacity: log.lanternLit(t)
                               ? 1
-                              : (today > t * 10 ? 0.45 : 0.2),
-                          child:
-                              const Text('🏮', style: TextStyle(fontSize: 40)),
+                              : (today > t * 10 ? 0.6 : 0.3),
+                          child: Image.asset(
+                            log.lanternLit(t)
+                                ? 'assets/brand/mascot_cheer.png'
+                                : 'assets/brand/mascot_sleep.png',
+                            height: 64,
+                          ),
                         ),
                         Text(_names[t],
                             style: const TextStyle(
