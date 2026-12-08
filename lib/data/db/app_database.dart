@@ -42,7 +42,7 @@ class AppDatabase {
     final dir = await getDatabasesPath();
     return openDatabase(
       p.join(dir, 'buraq.db'),
-      version: 7,
+      version: 8,
       onCreate: _onCreate,
       onUpgrade: _onUpgrade,
     );
@@ -57,6 +57,7 @@ class AppDatabase {
         status TEXT NOT NULL,
         score INTEGER NOT NULL DEFAULT 0,
         completed_at TEXT,
+        mistakes INTEGER,
         PRIMARY KEY(child_id, lesson_id)
       )
     ''');
@@ -169,6 +170,13 @@ class AppDatabase {
     if (oldVersion < 7 && oldVersion >= 2) {
       // v7: المستوى اللي وصله الطفل في المنهج.
       await db.execute('ALTER TABLE children ADD COLUMN course_level TEXT');
+    }
+    if (oldVersion < 8) {
+      // v8: عدد الأخطاء في أول مرة يخلّص فيها الطفل الدرس (لمقياس «من أول مرة»).
+      final cols = await db.rawQuery('PRAGMA table_info(progress)');
+      if (cols.isNotEmpty && !cols.any((c) => c['name'] == 'mistakes')) {
+        await db.execute('ALTER TABLE progress ADD COLUMN mistakes INTEGER');
+      }
     }
   }
 }

@@ -21,6 +21,18 @@ class ProgressRepository {
     ];
   }
 
+  /// أخطاء أول مرة لكل درس مكتمل (null للدروس اللي اتسجلت قبل الإصدار 8).
+  Future<Map<String, int?>> mistakes(int childId) async {
+    final db = await AppDatabase.instance.database;
+    final rows = await db.query('progress',
+        columns: ['lesson_id', 'mistakes'],
+        where: "child_id = ? AND status = 'done'",
+        whereArgs: [childId]);
+    return {
+      for (final r in rows) r['lesson_id']! as String: r['mistakes'] as int?
+    };
+  }
+
   Future<bool> isDone(int childId, String lessonId) async {
     final db = await AppDatabase.instance.database;
     final rows = await db.query(
@@ -37,6 +49,7 @@ class ProgressRepository {
     required int childId,
     required String lessonId,
     required int stars,
+    int? mistakes,
     DateTime? now,
   }) async {
     final db = await AppDatabase.instance.database;
@@ -55,6 +68,7 @@ class ProgressRepository {
           'status': 'done',
           'score': stars,
           'completed_at': (now ?? DateTime.now()).toIso8601String(),
+          'mistakes': mistakes,
         },
         conflictAlgorithm: ConflictAlgorithm.replace,
       );

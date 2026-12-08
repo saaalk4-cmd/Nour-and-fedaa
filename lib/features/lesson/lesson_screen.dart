@@ -74,6 +74,9 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
   final Set<int> _wrong = {};
   bool _solved = false;
 
+  /// أخطاء الطفل في أسئلة الاختيار طول الدرس (بتتسجّل أول مرة يخلّصه بس).
+  int _mistakes = 0;
+
   LessonStep get _step => widget.lesson.steps[_index];
 
   bool get _textFree => widget.lesson.textFreeForChild;
@@ -127,6 +130,7 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
           childId: childId,
           lessonId: widget.lesson.id,
           stars: _step.stars,
+          mistakes: _mistakes,
         );
     final child = await ref.read(selectedChildProvider.future);
     final course = child == null
@@ -553,6 +557,7 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
                     Sfx.play(SfxSound.correct);
                   } else {
                     _wrong.add(i);
+                    _mistakes++;
                     Sfx.play(SfxSound.wrong);
                   }
                 }),

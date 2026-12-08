@@ -15,6 +15,7 @@ import '../../domain/skills.dart';
 import '../home/sections.dart';
 import 'certificate.dart';
 import 'report_problem.dart';
+import 'trial_summary_button.dart';
 
 const _weekdays = [
   'الإثنين',
@@ -376,6 +377,15 @@ class ChildReportScreen extends ConsumerWidget {
             label: const Text('إعادة اختبار المستوى'),
           ),
         ],
+        const Divider(height: 32),
+        Text('التجربة المقفولة', style: t.titleMedium),
+        const SizedBox(height: 4),
+        Text(
+            'لو أنتم من أسر التجربة: ابعتوا الملخص ده لفريق براق كل أسبوع. '
+            'مفيهوش اسم الطفل ولا أي بيانات شخصية.',
+            style: t.bodySmall),
+        const SizedBox(height: 8),
+        TrialSummaryButton(childId: r.child.id),
       ],
     );
   }

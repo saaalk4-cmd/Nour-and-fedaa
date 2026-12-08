@@ -43,6 +43,7 @@ class ChildSnapshot {
             'status': r['status'],
             'score': r['score'],
             'completed_at': r['completed_at'],
+            if (r['mistakes'] != null) 'mistakes': r['mistakes'],
           }
       },
       'placement': {
@@ -111,6 +112,7 @@ class ChildSnapshot {
               'status': v['status'] ?? 'done',
               'score': (v['score'] as num?)?.toInt() ?? 0,
               'completed_at': v['completed_at'],
+              'mistakes': (v['mistakes'] as num?)?.toInt(),
             },
             conflictAlgorithm: keep);
       }

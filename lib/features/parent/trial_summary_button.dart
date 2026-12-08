@@ -1,0 +1,57 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:share_plus/share_plus.dart';
+
+import '../../data/providers.dart';
+import '../../domain/course_level.dart';
+import '../../domain/course_session.dart';
+import '../../domain/trial_summary.dart';
+
+final trialSummaryProvider =
+    FutureProvider.autoDispose.family<TrialSummary, int>((ref, id) async {
+  final child = await ref.watch(childRepositoryProvider).byId(id);
+  if (child == null) throw StateError('الطفل غير موجود');
+  final progress = ref.watch(progressRepositoryProvider);
+  final sessions = ref.watch(sessionRepositoryProvider);
+  final level = child.course();
+  final courses = <CourseSession>[
+    for (final l in CourseLevel.values)
+      if (l.index <= level.index) ...await sessions.forLevel(l),
+  ];
+  return computeTrialSummary(
+    level: level,
+    done: {for (final (lesson, at) in await progress.completed(id)) lesson: at},
+    mistakes: await progress.mistakes(id),
+    usage: await ref.watch(usageRepositoryProvider).lastDays(id, 30),
+    courses: courses,
+    now: DateTime.now(),
+  );
+});
+
+/// زرار «ملخص التجربة» في تقرير الأهل: ولي الأمر هو اللي يشارك الأرقام بنفسه،
+/// ومفيش أي حاجة بتطلع من الجهاز لوحدها.
+class TrialSummaryButton extends ConsumerWidget {
+  const TrialSummaryButton({super.key, required this.childId});
+
+  final int childId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return OutlinedButton.icon(
+      key: const Key('trial_summary_share'),
+      icon: const Icon(Icons.ios_share),
+      label: const Text('مشاركة ملخص التجربة'),
+      onPressed: () async {
+        try {
+          final s = await ref.read(trialSummaryProvider(childId).future);
+          await SharePlus.instance.share(ShareParams(text: s.toText()));
+        } catch (_) {
+          if (context.mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+                content: Text('تعذّرت المشاركة، حاول مرة أخرى')));
+          }
+        }
+      },
+    );
+  }
+}
