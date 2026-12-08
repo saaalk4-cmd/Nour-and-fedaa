@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:buraq/core/widgets/emoji3d.dart';
 import 'package:buraq/data/lesson_audio.dart';
 import 'package:buraq/data/providers.dart';
 import 'package:buraq/domain/lesson.dart';
@@ -318,7 +319,8 @@ void chooseTests() {
       child: MaterialApp.router(routerConfig: router),
     ));
     await tester.pumpAndSettle();
-    expect(find.text('🦆'), findsOneWidget);
+    expect(find.byWidgetPredicate((w) => w is EmojiOrText && w.text == '🦆'),
+        findsOneWidget);
     await tester.tap(find.byKey(const Key('listen_button')));
     await tester.pumpAndSettle();
     expect(audio.played, ['assets/audio/b/tg_1.mp3']);
@@ -407,6 +409,7 @@ void chooseTests() {
     await tester.tap(find.byKey(const Key('option_1')));
     await tester.pump();
     expect(find.text('حاول مرة أخرى'), findsNothing);
+    await tester.ensureVisible(find.byKey(const Key('next_button')));
     await tester.tap(find.byKey(const Key('next_button')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('finish_button')), findsOneWidget);

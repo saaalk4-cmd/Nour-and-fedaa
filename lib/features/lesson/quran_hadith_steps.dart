@@ -1,3 +1,4 @@
+import '../../core/widgets/emoji3d.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -127,7 +128,7 @@ class _SurahStepViewState extends ConsumerState<SurahStepView> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(widget.icon, style: const TextStyle(fontSize: 96)),
+              EmojiOrText(widget.icon, size: 96),
               const SizedBox(height: 24),
               _playButton(s),
               const SizedBox(height: 32),

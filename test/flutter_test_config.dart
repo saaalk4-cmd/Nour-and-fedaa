@@ -5,10 +5,12 @@ import 'package:buraq/core/widgets/celebration.dart';
 import 'package:buraq/core/widgets/tactile.dart';
 import 'package:buraq/domain/friday.dart';
 import 'package:buraq/features/lesson/game_steps.dart';
+import 'package:buraq/features/lesson/lesson_backdrop.dart';
 
 /// إعداد مشترك لكل الاختبارات: حركة الفانوس المتكررة لا تنتهي فتعطّل pumpAndSettle.
 Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   Mascot.animate = false;
+  StepTransition.animate = false;
   NightSky.animate = false;
   Sfx.silent = true;
   GameShuffle.enabled = false;

@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:buraq/core/widgets/emoji3d.dart';
 import 'package:buraq/data/providers.dart';
 import 'package:buraq/data/quran/quran_player.dart';
 import 'package:buraq/data/quran/quran_source.dart';
@@ -141,7 +142,8 @@ void main() {
     await showLesson(t, 'buraem');
     expect(find.byKey(const Key('basmala')), findsNothing);
     expect(find.byKey(const Key('ayahs')), findsNothing);
-    expect(find.text('⭐'), findsOneWidget);
+    expect(find.byWidgetPredicate((w) => w is EmojiOrText && w.text == '⭐'),
+        findsOneWidget);
   });
 }
 

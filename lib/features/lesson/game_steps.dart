@@ -1,3 +1,4 @@
+import '../../core/widgets/emoji3d.dart';
 import 'dart:async';
 import 'dart:math';
 import 'dart:ui' as ui;
@@ -122,10 +123,9 @@ Widget _tile(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
       onTap: onTap,
       child: Center(
-        child: Text(text,
-            textAlign: TextAlign.center,
+        child: EmojiOrText(text,
+            size: size,
             style: TextStyle(
-                fontSize: size,
                 fontFamily: font,
                 height: font == null ? 1.2 : 1.9,
                 color: AppColors.navy,

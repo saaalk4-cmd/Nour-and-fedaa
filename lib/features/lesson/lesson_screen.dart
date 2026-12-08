@@ -1,3 +1,4 @@
+import '../../core/widgets/emoji3d.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -16,6 +17,7 @@ import '../../domain/lesson.dart';
 import '../../domain/praise.dart';
 import 'co_play_card.dart';
 import 'game_steps.dart';
+import 'lesson_backdrop.dart';
 import 'meanings_view.dart';
 import 'quran_hadith_steps.dart';
 
@@ -31,25 +33,31 @@ class LessonScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final lesson = ref.watch(lessonProvider(lessonId));
-    return Scaffold(
-      backgroundColor: AppColors.cream,
-      appBar: AppBar(
-        backgroundColor: AppColors.cream,
-        title: lesson.maybeWhen(
-          data: (l) => l.textFreeForChild
-              ? const SizedBox.shrink()
-              : Text(
-                  l.subtitle == null ? l.title : '${l.title} – ${l.subtitle}'),
-          orElse: () => const SizedBox.shrink(),
-        ),
-      ),
-      body: lesson.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, __) =>
-            const Center(child: Text('تعذّر تحميل الدرس، حاول لاحقًا')),
-        data: (l) => _LessonRunner(lesson: l, review: review),
-      ),
-    );
+    final String? section =
+        lesson.maybeWhen(data: (l) => l.section, orElse: () => null);
+    return LessonBackdrop(
+        section: section,
+        child: Scaffold(
+          backgroundColor: Colors.transparent,
+          appBar: AppBar(
+            backgroundColor: Colors.transparent,
+            surfaceTintColor: Colors.transparent,
+            title: lesson.maybeWhen(
+              data: (l) => l.textFreeForChild
+                  ? const SizedBox.shrink()
+                  : Text(l.subtitle == null
+                      ? l.title
+                      : '${l.title} – ${l.subtitle}'),
+              orElse: () => const SizedBox.shrink(),
+            ),
+          ),
+          body: lesson.when(
+            loading: () => const Center(child: CircularProgressIndicator()),
+            error: (_, __) =>
+                const Center(child: Text('تعذّر تحميل الدرس، حاول لاحقًا')),
+            data: (l) => _LessonRunner(lesson: l, review: review),
+          ),
+        ));
   }
 }
 
@@ -180,16 +188,37 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(24, 4, 24, 0),
-          child: GlossyBar(
-            key: const Key('lesson_progress'),
-            value: steps <= 1 ? 1 : _index / (steps - 1),
-            height: 14,
-            color: AppColors.leaf,
-            track: const Color(0xFFEBDDBE),
+          padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
+          child: Row(
+            children: [
+              Expanded(
+                child: Container(
+                  padding: const EdgeInsets.all(4),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.85),
+                    borderRadius: BorderRadius.circular(20),
+                    boxShadow: [
+                      BoxShadow(
+                          color: AppColors.navy.withValues(alpha: 0.08),
+                          blurRadius: 8,
+                          offset: const Offset(0, 3)),
+                    ],
+                  ),
+                  child: GlossyBar(
+                    key: const Key('lesson_progress'),
+                    value: steps <= 1 ? 1 : _index / (steps - 1),
+                    height: 16,
+                    color: sectionAccent(widget.lesson.section),
+                    track: const Color(0xFFF1E7D3),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              const Icon3D('star', size: 34),
+            ],
           ),
         ),
-        Expanded(child: _stepView()),
+        Expanded(child: StepTransition(index: _index, child: _stepView())),
       ],
     );
   }
@@ -401,10 +430,7 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
           if (emoji == '🎧')
             const Icon3D('listen', size: 110)
           else
-            Flexible(
-                child: Text(emoji,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(fontSize: 88))),
+            Flexible(child: EmojiOrText(emoji, size: 88)),
         ],
       );
 
@@ -423,7 +449,7 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                hero ?? Text(emoji, style: const TextStyle(fontSize: 96)),
+                hero ?? EmojiOrText(emoji, size: 96),
                 const SizedBox(height: 24),
                 if (progress != null) ...[progress, const SizedBox(height: 24)],
                 if (caption != null) ...[
@@ -449,15 +475,16 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
         child: Column(
           children: [
             if (step.prompt != null)
-              Text(step.prompt!,
-                  key: const Key('choose_prompt'),
-                  style: const TextStyle(
-                      fontSize: 110,
-                      fontWeight: FontWeight.w800,
-                      color: AppColors.navy)),
+              PopIn(
+                child: EmojiOrText(step.prompt!,
+                    key: const Key('choose_prompt'),
+                    size: 110,
+                    style: const TextStyle(
+                        fontWeight: FontWeight.w800, color: AppColors.navy)),
+              ),
             if (!_textFree)
-              Text(step.question!,
-                  textAlign: TextAlign.center, style: t.headlineSmall)
+              _questionBubble(step.question!, t,
+                  mascot: !_solved && _wrong.isEmpty)
             else if (step.audio == null)
               // لا صوت بعد: السؤال بخط صغير ليقرأه ولي الأمر للطفل.
               Padding(
@@ -540,52 +567,93 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
             : Colors.white;
     return Shake(
       trigger: isWrong ? 1 : 0,
-      child: Tactile(
-        tapKey: Key('option_$i'),
-        sound: false,
-        color: bg,
-        radius: 24,
-        depth: 5,
-        padding: EdgeInsets.zero,
-        border: isRight ? AppColors.leaf : null,
-        gradient: false,
-        onTap: _solved || isWrong
-            ? null
-            : () => setState(() {
-                  if (i == step.answer) {
-                    _solved = true;
-                    Sfx.play(SfxSound.correct);
-                  } else {
-                    _wrong.add(i);
-                    _mistakes++;
-                    Sfx.play(SfxSound.wrong);
-                  }
-                }),
-        child: Container(
-          width: _isLong(step) ? 300 : 130,
-          height: _isLong(step) ? null : 136,
-          constraints:
-              _isLong(step) ? const BoxConstraints(minHeight: 92) : null,
-          padding: _isLong(step)
-              ? const EdgeInsets.symmetric(vertical: 12)
-              : EdgeInsets.zero,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 10),
-                child: _optionText(step.options[i], long: _isLong(step)),
-              ),
-              if (step.optionLabels.isNotEmpty && !_textFree)
-                Text(step.optionLabels[i],
-                    style: const TextStyle(
-                        fontSize: 22, fontWeight: FontWeight.w700)),
-            ],
+      child: SparkleBurst(
+        active: isRight,
+        child: Tactile(
+          tapKey: Key('option_$i'),
+          sound: false,
+          color: bg,
+          radius: 24,
+          depth: 5,
+          padding: EdgeInsets.zero,
+          border: isRight ? AppColors.leaf : null,
+          gradient: false,
+          onTap: _solved || isWrong
+              ? null
+              : () => setState(() {
+                    if (i == step.answer) {
+                      _solved = true;
+                      Sfx.play(SfxSound.correct);
+                    } else {
+                      _wrong.add(i);
+                      _mistakes++;
+                      Sfx.play(SfxSound.wrong);
+                    }
+                  }),
+          child: Container(
+            width: _isLong(step) ? 300 : 130,
+            height: _isLong(step) ? null : 136,
+            constraints:
+                _isLong(step) ? const BoxConstraints(minHeight: 92) : null,
+            padding: _isLong(step)
+                ? const EdgeInsets.symmetric(vertical: 12)
+                : EdgeInsets.zero,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                  child: _optionText(step.options[i], long: _isLong(step)),
+                ),
+                if (step.optionLabels.isNotEmpty && !_textFree)
+                  Text(step.optionLabels[i],
+                      style: const TextStyle(
+                          fontSize: 22, fontWeight: FontWeight.w700)),
+              ],
+            ),
           ),
         ),
       ),
     );
   }
+
+  /// السؤال جوه فقاعة بيضا جنب الفانوس، كأنه هو اللي بيسأل.
+  Widget _questionBubble(String q, TextTheme t, {required bool mascot}) => Row(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          // الفانوس بينزل تحت مع التشجيع لما الطفل يجاوب.
+          SizedBox(
+            width: 64,
+            height: 64,
+            child: mascot
+                ? const Mascot(size: 64, pose: MascotPose.explain)
+                : null,
+          ),
+          const SizedBox(width: 6),
+          Expanded(
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: const BorderRadiusDirectional.only(
+                  topStart: Radius.circular(22),
+                  topEnd: Radius.circular(22),
+                  bottomEnd: Radius.circular(22),
+                  bottomStart: Radius.circular(6),
+                ).resolve(Directionality.of(context)),
+                boxShadow: [
+                  BoxShadow(
+                      color: AppColors.navy.withValues(alpha: 0.08),
+                      blurRadius: 10,
+                      offset: const Offset(0, 4)),
+                ],
+              ),
+              child:
+                  Text(q, textAlign: TextAlign.center, style: t.headlineSmall),
+            ),
+          ),
+        ],
+      );
 
   /// خيارات الجُمل الطويلة (مواقف الأخلاق) تُعرض صفًّا عريضًا يلتفّ نصّه.
   static bool _isLong(LessonStep step) =>
@@ -594,8 +662,8 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
   static Widget _optionText(String o, {required bool long}) {
     final n = o.runes.length;
     if (!long && n <= 2) {
-      return Text(o,
-          style: const TextStyle(fontSize: 52, fontWeight: FontWeight.w700));
+      return EmojiOrText(o,
+          size: 52, style: const TextStyle(fontWeight: FontWeight.w700));
     }
     if (!long) {
       return FittedBox(
