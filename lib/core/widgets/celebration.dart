@@ -1,3 +1,5 @@
+import '../feedback/sfx.dart';
+import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -227,24 +229,37 @@ class AnimatedBar extends StatelessWidget {
 
 /// أوضاع الفانوس: يلوّح (الافتراضي)، يحتفل، ينام، يفكّر.
 enum MascotPose {
-  wave('assets/brand/mascot.png'),
+  wave('assets/brand/mascot.png', 'assets/brand/mascot_blink.png'),
   cheer('assets/brand/mascot_cheer.png'),
   sleep('assets/brand/mascot_sleep.png'),
   think('assets/brand/mascot_think.png'),
-  explain('assets/brand/mascot_explain.png'),
-  point('assets/brand/mascot_point.png'),
+  explain('assets/brand/mascot_explain.png',
+      'assets/brand/mascot_explain_blink.png'),
+  point('assets/brand/mascot_point.png', 'assets/brand/mascot_point_blink.png'),
   clap('assets/brand/mascot_clap.png');
 
-  const MascotPose(this.asset);
+  const MascotPose(this.asset, [this.blink]);
   final String asset;
+
+  /// نفس الوضع بعينين مقفولين (لو موجود) عشان الرمشة.
+  final String? blink;
 }
 
-/// الفانوس: الشخصية المرافقة في براق. يطفو بهدوء صعودًا وهبوطًا.
+/// الفانوس: الشخصية المرافقة في براق. يطفو بهدوء، ويرمش كل كام ثانية،
+/// وينطّ نطّة فرحانة لما وضعه يتغيّر أو لما الطفل يلمسه.
 class Mascot extends StatefulWidget {
-  const Mascot({super.key, this.size = 160, this.pose = MascotPose.wave});
+  const Mascot({
+    super.key,
+    this.size = 160,
+    this.pose = MascotPose.wave,
+    this.interactive = false,
+  });
 
   final double size;
   final MascotPose pose;
+
+  /// لو true: لمسة الطفل بتخليه ينطّ ويضحك.
+  final bool interactive;
 
   /// يُطفأ في الاختبارات (test/flutter_test_config.dart) لأن الحركة لا تنتهي.
   static bool animate = true;
@@ -253,39 +268,110 @@ class Mascot extends StatefulWidget {
   State<Mascot> createState() => _MascotState();
 }
 
-class _MascotState extends State<Mascot> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(
+class _MascotState extends State<Mascot> with TickerProviderStateMixin {
+  late final AnimationController _float = AnimationController(
       vsync: this, duration: const Duration(milliseconds: 1800));
+  late final AnimationController _hop = AnimationController(
+      vsync: this, duration: const Duration(milliseconds: 520));
+  final _rand = Random();
+  Timer? _blinkTimer;
+  bool _blinking = false;
+  bool _live = false;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
-    if (Mascot.animate && !reduce && !_c.isAnimating) {
-      _c.repeat(reverse: true);
+    _live = Mascot.animate && !reduce;
+    if (_live && !_float.isAnimating) {
+      _float.repeat(reverse: true);
+      _scheduleBlink();
     }
+    final b = widget.pose.blink;
+    if (_live && b != null) precacheImage(AssetImage(b), context);
+  }
+
+  @override
+  void didUpdateWidget(Mascot old) {
+    super.didUpdateWidget(old);
+    if (_live && old.pose != widget.pose) {
+      _hop.forward(from: 0);
+      final b = widget.pose.blink;
+      if (b != null) precacheImage(AssetImage(b), context);
+    }
+  }
+
+  void _scheduleBlink() {
+    _blinkTimer?.cancel();
+    _blinkTimer =
+        Timer(Duration(milliseconds: 2200 + _rand.nextInt(3200)), () async {
+      if (!mounted) return;
+      if (widget.pose.blink != null) {
+        setState(() => _blinking = true);
+        await Future<void>.delayed(const Duration(milliseconds: 140));
+        if (!mounted) return;
+        setState(() => _blinking = false);
+      }
+      _scheduleBlink();
+    });
+  }
+
+  void _tapped() {
+    if (!_live) return;
+    Sfx.play(SfxSound.tap);
+    _hop.forward(from: 0);
   }
 
   @override
   void dispose() {
-    _c.dispose();
+    _blinkTimer?.cancel();
+    _float.dispose();
+    _hop.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final img = Image.asset(widget.pose.asset,
+    final asset = _blinking && widget.pose.blink != null
+        ? widget.pose.blink!
+        : widget.pose.asset;
+    final img = Image.asset(asset,
         key: const Key('mascot'),
         width: widget.size,
         height: widget.size,
+        gaplessPlayback: true,
         semanticLabel: 'فانوس براق');
-    return AnimatedBuilder(
-      animation: _c,
-      builder: (_, child) => Transform.translate(
-        offset: Offset(0, -6 * Curves.easeInOut.transform(_c.value)),
-        child: child,
-      ),
+    final body = AnimatedBuilder(
+      animation: Listenable.merge([_float, _hop]),
+      builder: (_, child) {
+        final f = Curves.easeInOut.transform(_float.value);
+        // النطّة: يتكمّش شوية، يطير لفوق، وينزل يتمطّ ويرجع.
+        final h = _hop.value;
+        final up = sin(pi * h) * widget.size * 0.16;
+        final squash = h == 0 ? 0.0 : sin(pi * 2 * h) * 0.08;
+        return Transform.translate(
+          offset: Offset(0, -6 * f - up),
+          child: Transform.scale(
+            scaleX: 1 + squash,
+            scaleY: 1 - squash,
+            alignment: Alignment.bottomCenter,
+            child: child,
+          ),
+        );
+      },
       child: img,
+    );
+    if (!widget.interactive) return body;
+    return Semantics(
+      button: true,
+      label: 'فانوس براق',
+      excludeSemantics: true,
+      child: GestureDetector(
+        key: const Key('mascot_tap'),
+        behavior: HitTestBehavior.opaque,
+        onTap: _tapped,
+        child: body,
+      ),
     );
   }
 }

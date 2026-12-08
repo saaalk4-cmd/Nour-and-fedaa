@@ -74,7 +74,7 @@ class KidsHome extends StatelessWidget {
                       ],
                     ),
                   ),
-                  const Mascot(size: 104),
+                  const Mascot(size: 104, interactive: true),
                 ],
               ),
               const SizedBox(height: 14),

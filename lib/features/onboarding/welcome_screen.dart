@@ -32,7 +32,7 @@ class WelcomeScreen extends StatelessWidget {
                         const Spacer(flex: 2),
                         const BrandMark(width: 130),
                         const SizedBox(height: 12),
-                        const Mascot(size: 170),
+                        const Mascot(size: 170, interactive: true),
                         const SizedBox(height: 18),
                         const Text(
                           'أهلًا بك في براق',

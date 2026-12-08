@@ -97,7 +97,7 @@ class TweenHome extends StatelessWidget {
                       ],
                     ),
                   ),
-                  const Mascot(size: 84),
+                  const Mascot(size: 84, interactive: true),
                 ],
               ),
               const SizedBox(height: 12),

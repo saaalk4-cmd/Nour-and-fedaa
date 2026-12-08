@@ -120,7 +120,9 @@ class AchievementsScreen extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Center(child: Mascot(size: 120, pose: MascotPose.cheer)),
+              const Center(
+                  child: Mascot(
+                      size: 120, pose: MascotPose.cheer, interactive: true)),
               const SizedBox(height: 8),
               Row(
                 children: [
