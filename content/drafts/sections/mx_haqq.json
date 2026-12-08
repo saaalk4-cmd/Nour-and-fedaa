@@ -1,0 +1,53 @@
+{
+  "id": "mx_haqq",
+  "title": "حق الله وحق العباد",
+  "icon": "☝️",
+  "section": "aqeedah",
+  "band": "murahiqun",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 2856؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. مسودة بانتظار المراجع الشرعي.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_2856"
+    },
+    {
+      "type": "choose",
+      "question": "حق الله على العباد…",
+      "options": [
+        "أن يعبدوه ولا يشركوا به شيئًا",
+        "أن يكثروا الكلام",
+        "أن يتركوا العمل"
+      ],
+      "answer": 0,
+      "prompt": "☝️"
+    },
+    {
+      "type": "choose",
+      "question": "وحق العباد على الله…",
+      "options": [
+        "ألا يعذّب من لا يشرك به شيئًا",
+        "أن يعطيهم كل ما يريدون",
+        "لا شيء"
+      ],
+      "answer": 0,
+      "prompt": "💚"
+    },
+    {
+      "type": "choose",
+      "question": "لماذا قال: «لا تبشّرهم»؟",
+      "options": [
+        "فيحزنوا",
+        "فينسوا",
+        "فيتّكلوا"
+      ],
+      "answer": 2,
+      "prompt": "💬"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

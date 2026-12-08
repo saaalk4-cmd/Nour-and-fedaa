@@ -1,0 +1,42 @@
+{
+  "id": "mx_akhlaq",
+  "title": "أحاسنكم أخلاقًا",
+  "icon": "🌿",
+  "section": "akhlaq",
+  "band": "murahiqun",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 6035؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. مسودة بانتظار المراجع الشرعي.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_6035"
+    },
+    {
+      "type": "choose",
+      "question": "إن خياركم…",
+      "options": [
+        "أكثركم مالًا",
+        "أحاسنكم أخلاقًا",
+        "أقواكم جسمًا"
+      ],
+      "answer": 1,
+      "prompt": "🌿"
+    },
+    {
+      "type": "choose",
+      "question": "كيف وصف عبد الله بن عمرو النبي ﷺ؟",
+      "options": [
+        "كان كثير الغضب",
+        "كان قليل الكلام",
+        "لم يكن فاحشًا ولا متفحشًا"
+      ],
+      "answer": 2,
+      "prompt": "💬"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "ax_sleep",
+  "title": "أنام وأصحو",
+  "icon": "🛏️",
+  "section": "adhkar",
+  "band": "atfal",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 6312؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. مسودة بانتظار المراجع الشرعي.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_6312"
+    },
+    {
+      "type": "choose",
+      "question": "ماذا نقول إذا أوينا إلى الفراش؟",
+      "options": [
+        "باسمك أموت وأحيا",
+        "صباح الخير",
+        "لا شيء"
+      ],
+      "answer": 0,
+      "prompt": "🛏️"
+    },
+    {
+      "type": "choose",
+      "question": "ماذا نقول إذا قمنا من النوم؟",
+      "options": [
+        "باسمك أموت وأحيا",
+        "بسم الله",
+        "الحمد لله الذي أحيانا بعد ما أماتنا وإليه النشور"
+      ],
+      "answer": 2,
+      "prompt": "🌅"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

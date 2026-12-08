@@ -1,0 +1,42 @@
+{
+  "id": "mx_hawqala",
+  "title": "لا حول ولا قوة إلا بالله",
+  "icon": "💎",
+  "section": "aqeedah",
+  "band": "murahiqun",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 6409؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. مسودة بانتظار المراجع الشرعي.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_6409"
+    },
+    {
+      "type": "choose",
+      "question": "لماذا قال النبي ﷺ: «فإنكم لا تدعون أصمّ ولا غائبًا»؟",
+      "options": [
+        "لأنهم ناموا",
+        "لأنهم سكتوا",
+        "لأن رجلًا رفع صوته بالتكبير"
+      ],
+      "answer": 2,
+      "prompt": "📢"
+    },
+    {
+      "type": "choose",
+      "question": "ما الكلمة التي هي من كنز الجنة؟",
+      "options": [
+        "الله أكبر",
+        "لا حول ولا قوة إلا بالله",
+        "سبحان الله"
+      ],
+      "answer": 1,
+      "prompt": "💎"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

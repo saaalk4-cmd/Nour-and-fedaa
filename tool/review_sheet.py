@@ -33,7 +33,7 @@ def main(key):
             t = st['type']
             if t == 'hadith':
                 h = json.load(open(os.path.join(ROOT, 'assets/content/hadith', st['hadith'] + '.json')))
-                out.append(f'> **{h["collection"]} {h["number"]}** عن {h["narrator"]}: {h["matn"]}')
+                out.append(f'> **{h["collection"]} {h["number"]}** (الراوي: {h["narrator"]}): {h["matn"]}')
                 out.append('')
             elif t == 'choose':
                 opts = ' · '.join(('**✔ ' + o + '**') if j == st['answer'] else o

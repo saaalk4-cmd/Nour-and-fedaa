@@ -1,0 +1,42 @@
+{
+  "id": "nx_sleep",
+  "title": "دعاء النوم",
+  "icon": "🛏️",
+  "section": "adhkar",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 6320؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. مسودة بانتظار المراجع الشرعي.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_6320"
+    },
+    {
+      "type": "choose",
+      "question": "ماذا نفعل بالفراش قبل أن ننام؟",
+      "options": [
+        "نرميه",
+        "ننفضه",
+        "نطويه"
+      ],
+      "answer": 1,
+      "prompt": "🛏️"
+    },
+    {
+      "type": "choose",
+      "question": "أكمل: «باسمك ربّ وضعت جنبي، وبك…»",
+      "options": [
+        "أرفعه",
+        "أنام",
+        "أقوم"
+      ],
+      "answer": 0,
+      "prompt": "🤲"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

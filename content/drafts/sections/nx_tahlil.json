@@ -1,0 +1,53 @@
+{
+  "id": "nx_tahlil",
+  "title": "مائة مرة في اليوم",
+  "icon": "💯",
+  "section": "adhkar",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 3293؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. مسودة بانتظار المراجع الشرعي.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_3293"
+    },
+    {
+      "type": "choose",
+      "question": "كم مرة في اليوم يقول الذكر؟",
+      "options": [
+        "مرة واحدة",
+        "مائة مرة",
+        "عشر مرات"
+      ],
+      "answer": 1,
+      "prompt": "💯"
+    },
+    {
+      "type": "choose",
+      "question": "كم حسنة تُكتب له؟",
+      "options": [
+        "مائة حسنة",
+        "عشر حسنات",
+        "حسنة واحدة"
+      ],
+      "answer": 0,
+      "prompt": "⭐"
+    },
+    {
+      "type": "choose",
+      "question": "الذكر حرز له من…",
+      "options": [
+        "البرد",
+        "الشيطان",
+        "التعب"
+      ],
+      "answer": 1,
+      "prompt": "🛡️"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

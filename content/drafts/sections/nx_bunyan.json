@@ -1,0 +1,53 @@
+{
+  "id": "nx_bunyan",
+  "title": "كالبنيان",
+  "icon": "🧱",
+  "section": "akhlaq",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 6026؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. مسودة بانتظار المراجع الشرعي.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_6026"
+    },
+    {
+      "type": "choose",
+      "question": "المؤمن للمؤمن كـ…",
+      "options": [
+        "البنيان",
+        "البحر",
+        "الطريق"
+      ],
+      "answer": 0,
+      "prompt": "🧱"
+    },
+    {
+      "type": "choose",
+      "question": "البنيان يشدّ…",
+      "options": [
+        "بعضه بعضًا",
+        "نفسه فقط",
+        "لا شيء"
+      ],
+      "answer": 0,
+      "prompt": "🤝"
+    },
+    {
+      "type": "choose",
+      "question": "ماذا فعل النبي ﷺ بعد أن قالها؟",
+      "options": [
+        "رفع يده",
+        "جلس",
+        "شبّك بين أصابعه"
+      ],
+      "answer": 2,
+      "prompt": "🤲"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

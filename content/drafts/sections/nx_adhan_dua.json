@@ -1,0 +1,51 @@
+{
+  "id": "nx_adhan_dua",
+  "title": "الدعاء بعد الأذان",
+  "icon": "🤲",
+  "section": "prayer",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 614؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. مسودة بانتظار المراجع الشرعي.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_614"
+    },
+    {
+      "type": "choose",
+      "question": "متى يُقال هذا الدعاء؟",
+      "options": [
+        "قبل الأكل",
+        "حين يسمع النداء",
+        "عند النوم"
+      ],
+      "answer": 1,
+      "prompt": "📢"
+    },
+    {
+      "type": "order",
+      "question": "رتّب أول الدعاء",
+      "items": [
+        "اللهم رب هذه الدعوة التامة",
+        "والصلاة القائمة",
+        "آت محمدًا الوسيلة والفضيلة"
+      ]
+    },
+    {
+      "type": "choose",
+      "question": "ماذا ينال من قاله؟",
+      "options": [
+        "يصبح غنيًا",
+        "لا شيء",
+        "حلّت له شفاعتي يوم القيامة"
+      ],
+      "answer": 2,
+      "prompt": "🌳"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "nx_siwak",
+  "title": "السواك",
+  "icon": "🪥",
+  "section": "prayer",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 887؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. مسودة بانتظار المراجع الشرعي.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_887"
+    },
+    {
+      "type": "choose",
+      "question": "بماذا كان النبي ﷺ سيأمر مع كل صلاة لولا المشقة؟",
+      "options": [
+        "بالطعام",
+        "بالنوم",
+        "بالسواك"
+      ],
+      "answer": 2,
+      "prompt": "🪥"
+    },
+    {
+      "type": "choose",
+      "question": "لماذا لم يأمر به أمرًا؟",
+      "options": [
+        "لئلا يشقّ على أمته",
+        "لأنه صعب الوجود",
+        "لأنه غالٍ"
+      ],
+      "answer": 0,
+      "prompt": "💚"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

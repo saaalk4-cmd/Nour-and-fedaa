@@ -1,0 +1,53 @@
+{
+  "id": "mx_sleep",
+  "title": "آخر ما تقول",
+  "icon": "🛏️",
+  "section": "adhkar",
+  "band": "murahiqun",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 6311؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. مسودة بانتظار المراجع الشرعي.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_6311"
+    },
+    {
+      "type": "choose",
+      "question": "ماذا نفعل قبل أن نأتي المضجع؟",
+      "options": [
+        "نأكل",
+        "نتوضأ وضوءنا للصلاة",
+        "نلعب"
+      ],
+      "answer": 1,
+      "prompt": "💧"
+    },
+    {
+      "type": "choose",
+      "question": "على أي شق نضطجع؟",
+      "options": [
+        "الأيسر",
+        "الأيمن",
+        "على الظهر"
+      ],
+      "answer": 1,
+      "prompt": "🛏️"
+    },
+    {
+      "type": "choose",
+      "question": "صحّح النبي ﷺ للبراء: قل «وبنبيّك الذي أرسلت» لا…",
+      "options": [
+        "وبرسولك الذي أرسلت",
+        "وبكتابك الذي أنزلت",
+        "آمنت بك"
+      ],
+      "answer": 0,
+      "prompt": "💬"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

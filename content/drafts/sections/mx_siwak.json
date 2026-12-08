@@ -1,0 +1,42 @@
+{
+  "id": "mx_siwak",
+  "title": "لولا أن أشقّ على أمتي",
+  "icon": "🪥",
+  "section": "prayer",
+  "band": "murahiqun",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 887؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. مسودة بانتظار المراجع الشرعي.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_887"
+    },
+    {
+      "type": "choose",
+      "question": "بماذا كان سيأمر مع كل صلاة؟",
+      "options": [
+        "بالوضوء من جديد",
+        "بالسواك",
+        "بالصيام"
+      ],
+      "answer": 1,
+      "prompt": "🪥"
+    },
+    {
+      "type": "choose",
+      "question": "ماذا منعه من الأمر به؟",
+      "options": [
+        "أن يشقّ على أمته",
+        "أنه غير مهم",
+        "لا شيء"
+      ],
+      "answer": 0,
+      "prompt": "💚"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}
