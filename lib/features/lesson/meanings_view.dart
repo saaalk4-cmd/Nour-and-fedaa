@@ -1,3 +1,4 @@
+import '../../core/widgets/emoji3d.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -43,7 +44,7 @@ class MeaningsPanel extends ConsumerWidget {
       child: ExpansionTile(
         key: const Key('meanings_toggle'),
         shape: const Border(),
-        leading: const Text('📘', style: TextStyle(fontSize: 26)),
+        leading: EmojiOrText('📘', size: 26),
         title: const Text('معاني الآيات',
             style: TextStyle(
                 color: AppColors.navy,

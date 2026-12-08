@@ -1,3 +1,4 @@
+import 'emoji3d.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
@@ -19,7 +20,7 @@ class FriendlyError extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text('🌙', style: TextStyle(fontSize: 56)),
+                EmojiOrText('🌙', size: 56),
                 SizedBox(height: 12),
                 Text(
                   'حدث خطأ بسيط، ارجع للخلف وحاول مرة أخرى',

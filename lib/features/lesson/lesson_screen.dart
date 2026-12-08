@@ -531,7 +531,7 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
                           const Mascot(size: 68, pose: MascotPose.cheer),
                           const SizedBox(width: 8),
                           _textFree
-                              ? const Text('⭐', style: TextStyle(fontSize: 34))
+                              ? EmojiOrText('⭐', size: 34)
                               : Text('أحسنت!',
                                   style: t.titleLarge
                                       ?.copyWith(color: AppColors.leaf)),
@@ -546,8 +546,7 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
                             const Mascot(size: 68, pose: MascotPose.think),
                             const SizedBox(width: 8),
                             _textFree
-                                ? const Text('🔁',
-                                    style: TextStyle(fontSize: 32))
+                                ? EmojiOrText('🔁', size: 32)
                                 : Text('حاول مرة أخرى', style: t.titleLarge),
                           ],
                         )

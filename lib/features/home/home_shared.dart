@@ -1,3 +1,4 @@
+import '../../core/widgets/emoji3d.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -340,7 +341,7 @@ class FamilyChallengeCard extends ConsumerWidget {
       child: Row(
         children: [
           if (c.kids > 1 && !c.reached)
-            const Text('👨‍👩‍👧', style: TextStyle(fontSize: 34))
+            EmojiOrText('👨‍👩‍👧', size: 34)
           else
             Icon3D(c.reached ? 'trophy' : 'target', size: 44),
           const SizedBox(width: 12),

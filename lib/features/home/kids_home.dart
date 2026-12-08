@@ -1,3 +1,4 @@
+import '../../core/widgets/emoji3d.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -209,7 +210,7 @@ class _ContinueCard extends StatelessWidget {
           const IconBubble(
               color: Color(0xFF3F5F9E),
               size: 58,
-              child: Text('📖', style: TextStyle(fontSize: 30))),
+              child: EmojiOrText('📖', size: 30)),
           const SizedBox(width: 14),
           Expanded(
             child: Column(

@@ -1,3 +1,4 @@
+import '../../core/widgets/emoji3d.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -158,7 +159,7 @@ class _CardState extends ConsumerState<_Card> {
             ),
             child: Row(
               children: [
-                Text(c.icon ?? '🤲', style: const TextStyle(fontSize: 40)),
+                EmojiOrText(c.icon ?? '🤲', size: 40),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(c.title,

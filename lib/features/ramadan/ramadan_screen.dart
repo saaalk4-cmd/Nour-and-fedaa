@@ -1,3 +1,4 @@
+import '../../core/widgets/emoji3d.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -50,7 +51,7 @@ class RamadanCard extends ConsumerWidget {
         onTap: () => context.push('/ramadan'),
         child: Row(
           children: [
-            const Text('🌙', style: TextStyle(fontSize: 42)),
+            EmojiOrText('🌙', size: 42),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
@@ -272,7 +273,7 @@ class _DeedTile extends StatelessWidget {
         onTap: onTap,
         child: Row(
           children: [
-            Text(deed.emoji, style: const TextStyle(fontSize: 32)),
+            EmojiOrText(deed.emoji, size: 32),
             const SizedBox(width: 12),
             Expanded(
               child: Text(deed.label,
@@ -491,8 +492,7 @@ class _RamadanLessons extends ConsumerWidget {
               color: Colors.white.withValues(alpha: 0.1),
               child: ListTile(
                 key: Key('ramadan_lesson_${l.id}'),
-                leading:
-                    Text(l.icon ?? '🌙', style: const TextStyle(fontSize: 26)),
+                leading: EmojiOrText(l.icon ?? '🌙', size: 26),
                 title: Text(l.title,
                     style: const TextStyle(
                         color: Colors.white, fontWeight: FontWeight.w700)),

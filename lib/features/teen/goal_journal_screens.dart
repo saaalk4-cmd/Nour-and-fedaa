@@ -1,3 +1,4 @@
+import '../../core/widgets/emoji3d.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -133,7 +134,7 @@ class _MiniCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(emoji, style: const TextStyle(fontSize: 28)),
+              EmojiOrText(emoji, size: 28),
               const SizedBox(height: 4),
               Text(title,
                   style: const TextStyle(
@@ -347,7 +348,7 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
               padding: const EdgeInsets.all(14),
               onTap: () => setState(() => _kind = k),
               child: Row(children: [
-                Text(emoji, style: const TextStyle(fontSize: 26)),
+                EmojiOrText(emoji, size: 26),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(label,

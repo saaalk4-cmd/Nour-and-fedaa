@@ -1,3 +1,4 @@
+import '../../core/widgets/emoji3d.dart';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -96,7 +97,7 @@ class _Header extends StatelessWidget {
                         color: AppColors.navy,
                         fontSize: 22,
                         fontWeight: FontWeight.w800)),
-                const Text('🌷', style: TextStyle(fontSize: 22)),
+                EmojiOrText('🌷', size: 22),
               ]),
               if (growing != null) ...[
                 const SizedBox(height: 6),

@@ -1,3 +1,4 @@
+import 'helpers/emoji_finder.dart';
 import 'package:buraq/domain/lesson.dart';
 import 'package:buraq/features/lesson/game_steps.dart';
 import 'package:flutter/material.dart';
@@ -128,19 +129,19 @@ void main() {
           }),
           onSolved: () => solved++,
         ));
-    expect(find.text('🕌'), findsNothing);
+    expect(findEmoji('🕌'), findsNothing);
     await t.tap(find.byKey(const Key('memory_0')));
     await t.tap(find.byKey(const Key('memory_1')));
     await t.pumpAndSettle();
     await t.pump(const Duration(milliseconds: 50));
     await t.pumpAndSettle();
-    expect(find.text('🕌'), findsNothing);
+    expect(findEmoji('🕌'), findsNothing);
     for (final k in [0, 2, 1, 3]) {
       await t.tap(find.byKey(Key('memory_$k')));
       await t.pumpAndSettle();
     }
     expect(solved, 1);
-    expect(find.text('🕌'), findsNWidgets(2));
+    expect(findEmoji('🕌'), findsNWidgets(2));
   });
 
   test('trace coverage counts only the letter cells', () {

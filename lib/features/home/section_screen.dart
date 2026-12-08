@@ -1,3 +1,4 @@
+import '../../core/widgets/emoji3d.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -93,7 +94,7 @@ class _Header extends StatelessWidget {
     final icon = s?.iconAsset != null
         ? Image.asset(s!.iconAsset!,
             width: 120, height: 120, excludeFromSemantics: true)
-        : Text(s?.emoji ?? '🌙', style: const TextStyle(fontSize: 72));
+        : EmojiOrText(s?.emoji ?? '🌙', size: 72);
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 22),
@@ -345,8 +346,7 @@ class _IconTile extends StatelessWidget {
             alignment: Alignment.center,
             children: [
               ExcludeSemantics(
-                child: Text(lesson.icon ?? '🎧',
-                    style: const TextStyle(fontSize: 64)),
+                child: EmojiOrText(lesson.icon ?? '🎧', size: 64),
               ),
               if (done)
                 const PositionedDirectional(

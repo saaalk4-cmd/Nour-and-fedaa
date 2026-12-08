@@ -1,3 +1,4 @@
+import '../../core/widgets/emoji3d.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -30,7 +31,7 @@ class StoriesShelf extends ConsumerWidget {
         onTap: () => context.push('/stories'),
         child: Row(
           children: [
-            const Text('📚', style: TextStyle(fontSize: 40)),
+            EmojiOrText('📚', size: 40),
             const SizedBox(width: 12),
             Expanded(
               child: Text('قصص الأنبياء (${displayDigits(list.length)})',
@@ -90,7 +91,7 @@ class StoriesScreen extends ConsumerWidget {
                   onTap: () => context.push('/story/${s.id}'),
                   child: Row(
                     children: [
-                      Text(s.icon, style: const TextStyle(fontSize: 40)),
+                      EmojiOrText(s.icon, size: 40),
                       const SizedBox(width: 12),
                       Expanded(
                         child: Column(
@@ -289,9 +290,7 @@ class _SceneView extends StatelessWidget {
                     borderRadius: BorderRadius.circular(29),
                     child: Image.asset(scene.image!, fit: BoxFit.cover),
                   )
-                : PopIn(
-                    child: Text(scene.emoji,
-                        style: const TextStyle(fontSize: 110))),
+                : PopIn(child: EmojiOrText(scene.emoji, size: 110)),
           ),
           if (scene.narration != null) ...[
             const SizedBox(height: 18),

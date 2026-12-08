@@ -87,7 +87,7 @@ class _SurahStepViewState extends ConsumerState<SurahStepView> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text('📶', style: TextStyle(fontSize: 64)),
+            EmojiOrText('📶', size: 64),
             if (!widget.textFree)
               const Padding(
                 padding: EdgeInsets.all(12),

@@ -1,3 +1,4 @@
+import 'helpers/emoji_finder.dart';
 import 'package:buraq/data/models/child.dart';
 import 'package:buraq/data/providers.dart';
 import 'package:buraq/domain/age_band.dart';
@@ -48,7 +49,7 @@ void main() {
   testWidgets('toddler sees icons only: no lesson title and no section name',
       (t) async {
     await _show(t, 3, 'buraem');
-    expect(find.text('🍽️'), findsOneWidget);
+    expect(findEmoji('🍽️'), findsOneWidget);
     expect(find.text('عنوان الدرس'), findsNothing);
     expect(find.text('آدابي'), findsNothing);
     // الاسم متاح لقارئ الشاشة

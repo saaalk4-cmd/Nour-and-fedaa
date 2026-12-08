@@ -1,3 +1,4 @@
+import '../../core/widgets/emoji3d.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -60,7 +61,7 @@ class ParentsCornerScreen extends ConsumerWidget {
           const ListTile(
             key: Key('tafsir_source'),
             contentPadding: EdgeInsets.zero,
-            leading: Text('📘', style: TextStyle(fontSize: 24)),
+            leading: EmojiOrText('📘', size: 24),
             title: Text('معاني الآيات (للناشئة والمراهقين)'),
             subtitle: Text(
                 'التفسير الميسّر، مجمع الملك فهد لطباعة المصحف الشريف، منقول حرفيًا عبر AlQuran Cloud لسور المنهج.'),

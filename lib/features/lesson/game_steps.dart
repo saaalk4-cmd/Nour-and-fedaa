@@ -558,7 +558,7 @@ class _MemoryCard extends StatelessWidget {
                 onTap: onTap,
                 child: Center(
                   child: showFace
-                      ? Text(face, style: const TextStyle(fontSize: 40))
+                      ? EmojiOrText(face, size: 40)
                       : const Text('✦',
                           style:
                               TextStyle(fontSize: 30, color: AppColors.gold)),

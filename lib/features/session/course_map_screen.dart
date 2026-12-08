@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../lesson/lesson_backdrop.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/feedback/sfx.dart';
 import '../../core/widgets/celebration.dart';
@@ -20,21 +21,25 @@ class CourseMapScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final data = ref.watch(courseMapProvider);
-    return Scaffold(
-      backgroundColor: AppColors.cream,
-      appBar: AppBar(
-        backgroundColor: AppColors.cream,
-        title: const Text('خريطة المنهج'),
-      ),
-      body: data.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, __) => const Center(child: Text('تعذّر تحميل المنهج')),
-        data: (d) {
-          if (d == null) return const Center(child: Text('لا يوجد منهج بعد'));
-          return _MapBody(all: d.all, done: d.done);
-        },
-      ),
-    );
+    return LessonBackdrop(
+        section: 'aqeedah',
+        child: Scaffold(
+          backgroundColor: Colors.transparent,
+          appBar: AppBar(
+            backgroundColor: Colors.transparent,
+            surfaceTintColor: Colors.transparent,
+            title: const Text('خريطة المنهج'),
+          ),
+          body: data.when(
+            loading: () => const Center(child: CircularProgressIndicator()),
+            error: (_, __) => const Center(child: Text('تعذّر تحميل المنهج')),
+            data: (d) {
+              if (d == null)
+                return const Center(child: Text('لا يوجد منهج بعد'));
+              return _MapBody(all: d.all, done: d.done);
+            },
+          ),
+        ));
   }
 }
 

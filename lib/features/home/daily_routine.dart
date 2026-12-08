@@ -1,3 +1,4 @@
+import '../../core/widgets/emoji3d.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -55,8 +56,7 @@ class DailyRoutineStrip extends ConsumerWidget {
         ),
         child: Row(
           children: [
-            const ExcludeSemantics(
-                child: Text('☀️', style: TextStyle(fontSize: 24))),
+            const ExcludeSemantics(child: EmojiOrText('☀️', size: 24)),
             for (final (i, l) in list.indexed)
               Expanded(
                 child: Semantics(
@@ -78,15 +78,13 @@ class DailyRoutineStrip extends ConsumerWidget {
                             width: 2),
                       ),
                       child: ExcludeSemantics(
-                        child: Text(l.icon ?? '⭐',
-                            style: const TextStyle(fontSize: 26)),
+                        child: EmojiOrText(l.icon ?? '⭐', size: 26),
                       ),
                     ),
                   ),
                 ),
               ),
-            const ExcludeSemantics(
-                child: Text('🌙', style: TextStyle(fontSize: 24))),
+            const ExcludeSemantics(child: EmojiOrText('🌙', size: 24)),
           ],
         ),
       ),

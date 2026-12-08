@@ -1,3 +1,5 @@
+import '../lesson/lesson_backdrop.dart';
+import '../../core/widgets/emoji3d.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -19,64 +21,68 @@ class SessionScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final data = ref.watch(sessionByNumberProvider(number));
-    return Scaffold(
-      backgroundColor: AppColors.cream,
-      appBar: AppBar(backgroundColor: AppColors.cream),
-      body: data.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, __) => const Center(child: Text('تعذّر تحميل الحصة')),
-        data: (d) {
-          if (d == null) return const Center(child: Text('لا توجد حصة'));
-          final s = d.session;
-          return SafeArea(
-            child: ListView(
-              padding: const EdgeInsets.all(24),
-              children: [
-                Text(
-                  'الحصة ${displayDigits(s.n)}',
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                      color: AppColors.navy,
-                      fontSize: 30,
-                      fontWeight: FontWeight.w800),
+    return LessonBackdrop(
+        section: 'prayer',
+        child: Scaffold(
+          backgroundColor: Colors.transparent,
+          appBar: AppBar(
+              backgroundColor: Colors.transparent,
+              surfaceTintColor: Colors.transparent),
+          body: data.when(
+            loading: () => const Center(child: CircularProgressIndicator()),
+            error: (_, __) => const Center(child: Text('تعذّر تحميل الحصة')),
+            data: (d) {
+              if (d == null) return const Center(child: Text('لا توجد حصة'));
+              final s = d.session;
+              return SafeArea(
+                child: ListView(
+                  padding: const EdgeInsets.all(24),
+                  children: [
+                    Text(
+                      'الحصة ${displayDigits(s.n)}',
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                          color: AppColors.navy,
+                          fontSize: 30,
+                          fontWeight: FontWeight.w800),
+                    ),
+                    Text(
+                      s.unitTitle,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                          color: AppColors.navy.withValues(alpha: 0.65),
+                          fontSize: 18,
+                          fontWeight: FontWeight.w700),
+                    ),
+                    const SizedBox(height: 24),
+                    for (var i = 0; i < s.lessons.length; i++)
+                      _LessonTile(
+                        key: Key('session_lesson_$i'),
+                        lessonId: s.lessons[i],
+                        done: d.done.contains(s.lessons[i]),
+                        // الدرس التالي يُفتح بعد إتمام الذي قبله.
+                        locked: i > 0 && !d.done.contains(s.lessons[i - 1]),
+                        onTap: () async {
+                          await context.push('/lesson/${s.lessons[i]}');
+                          ref.invalidate(sessionByNumberProvider(number));
+                          ref.invalidate(todaySessionProvider);
+                          ref.invalidate(courseMapProvider);
+                        },
+                      ),
+                    if (s.isDone(d.done))
+                      ConfettiBurst(
+                          child: _SessionDone(
+                        number: s.n,
+                        hasNext: s.n < d.total,
+                        textFree: d.textFree,
+                        unitTitle: d.unitDone ? s.unitTitle : null,
+                      )),
+                  ],
                 ),
-                Text(
-                  s.unitTitle,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                      color: AppColors.navy.withValues(alpha: 0.65),
-                      fontSize: 18,
-                      fontWeight: FontWeight.w700),
-                ),
-                const SizedBox(height: 24),
-                for (var i = 0; i < s.lessons.length; i++)
-                  _LessonTile(
-                    key: Key('session_lesson_$i'),
-                    lessonId: s.lessons[i],
-                    done: d.done.contains(s.lessons[i]),
-                    // الدرس التالي يُفتح بعد إتمام الذي قبله.
-                    locked: i > 0 && !d.done.contains(s.lessons[i - 1]),
-                    onTap: () async {
-                      await context.push('/lesson/${s.lessons[i]}');
-                      ref.invalidate(sessionByNumberProvider(number));
-                      ref.invalidate(todaySessionProvider);
-                      ref.invalidate(courseMapProvider);
-                    },
-                  ),
-                if (s.isDone(d.done))
-                  ConfettiBurst(
-                      child: _SessionDone(
-                    number: s.n,
-                    hasNext: s.n < d.total,
-                    textFree: d.textFree,
-                    unitTitle: d.unitDone ? s.unitTitle : null,
-                  )),
-              ],
-            ),
-          );
-        },
-      ),
-    );
+              );
+            },
+          ),
+        ));
   }
 }
 
@@ -116,7 +122,7 @@ class _LessonTile extends ConsumerWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text(lesson?.icon ?? '⭐', style: const TextStyle(fontSize: 90)),
+              EmojiOrText(lesson?.icon ?? '⭐', size: 90),
               if (lesson != null && !lesson.textFreeForChild) ...[
                 const SizedBox(width: 16),
                 Flexible(

@@ -1,3 +1,4 @@
+import 'emoji3d.dart';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -307,7 +308,7 @@ class GlassPill extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(icon, style: const TextStyle(fontSize: 17)),
+            EmojiOrText(icon, size: 17),
             const SizedBox(width: 6),
             Text(label,
                 style: const TextStyle(

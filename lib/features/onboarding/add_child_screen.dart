@@ -1,3 +1,4 @@
+import '../../core/widgets/emoji3d.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -189,7 +190,7 @@ class _AvatarChip extends StatelessWidget {
             width: 4,
           ),
         ),
-        child: Text(emoji, style: const TextStyle(fontSize: 32)),
+        child: EmojiOrText(emoji, size: 32),
       ),
     );
   }

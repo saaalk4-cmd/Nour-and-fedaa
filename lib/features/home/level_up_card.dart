@@ -1,3 +1,4 @@
+import '../../core/widgets/emoji3d.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -25,7 +26,7 @@ class LevelUpCard extends ConsumerWidget {
         ),
         child: Column(
           children: [
-            const PopIn(child: Text('🎓', style: TextStyle(fontSize: 56))),
+            const PopIn(child: EmojiOrText('🎓', size: 56)),
             const SizedBox(height: 6),
             Text('خلّصت مستوى «${up.from.label}»!',
                 textAlign: TextAlign.center,
