@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/emoji3d.dart';
+import '../../core/widgets/tactile.dart';
 import '../../data/models/child.dart';
 import '../../data/providers.dart';
 import '../../domain/age_band.dart';
@@ -152,7 +154,10 @@ class ChildReportScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final async = ref.watch(childReportProvider(childId));
     return Scaffold(
-      appBar: AppBar(title: const Text('تقرير الأسبوع')),
+      backgroundColor: const Color(0xFFF6F1E7),
+      appBar: AppBar(
+          backgroundColor: const Color(0xFFF6F1E7),
+          title: const Text('تقرير الأسبوع')),
       body: async.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, __) => const Center(child: Text('تعذّر تحميل التقرير')),
@@ -165,208 +170,241 @@ class ChildReportScreen extends ConsumerWidget {
     final t = Theme.of(context).textTheme;
     final maxMin = r.days.fold(1, (m, d) => d.$2 > m ? d.$2 : m);
     final hasCheck = r.child.band() != AgeBand.buraem;
+    final activeDays = r.days.where((d) => d.$2 > 0).length;
     return ListView(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
       children: [
-        Text('${r.child.avatarEmoji} ${r.child.nickname}',
-            style: t.headlineSmall),
-        const SizedBox(height: 16),
-        Text('وقت الاستخدام: ${displayDigits(r.weekMinutes)} دقيقة هذا الأسبوع',
-            style: t.titleMedium),
-        const SizedBox(height: 12),
-        SizedBox(
-          height: 140,
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              for (final (d, m) in r.days)
-                Expanded(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      Text(displayDigits(m), style: t.labelSmall),
-                      const SizedBox(height: 2),
-                      Container(
-                        height: 90 * m / maxMin + 2,
-                        margin: const EdgeInsets.symmetric(horizontal: 4),
-                        decoration: BoxDecoration(
-                          color: AppColors.gold,
-                          borderRadius: BorderRadius.circular(6),
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      FittedBox(
-                        child:
-                            Text(_weekdays[d.weekday - 1], style: t.labelSmall),
-                      ),
-                    ],
-                  ),
-                ),
-            ],
-          ),
-        ),
-        if (r.course != null) ...[
-          const Divider(height: 32),
-          Text('منهج السنة', style: t.titleMedium),
-          Text('المستوى: ${r.child.course().label}',
-              key: const Key('report_course_level')),
-          const SizedBox(height: 8),
-          Text(
-            'أنهى ${displayDigits(r.course!.completed)} من ${displayDigits(r.course!.total)} حصة',
-            key: const Key('report_course_progress'),
-          ),
-          const SizedBox(height: 8),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(6),
-            child: LinearProgressIndicator(
-              value: r.course!.total == 0
-                  ? 0
-                  : r.course!.completed / r.course!.total,
-              minHeight: 8,
-              backgroundColor: const Color(0xFFEBDDBE),
-              color: AppColors.leaf,
-            ),
-          ),
-          if (r.course!.current != null &&
-              r.course!.completed < r.course!.total) ...[
-            const SizedBox(height: 8),
-            Text(
-              'الحصة الحالية: ${displayDigits(r.course!.current!.n)} • ${r.course!.current!.unitTitle}',
-              style: t.bodySmall,
-            ),
+        _Header(
+          emoji: r.child.avatarEmoji,
+          name: r.child.nickname,
+          band: r.child.band().label,
+          stats: [
+            ('⏱️', displayDigits(r.weekMinutes), 'دقيقة'),
+            ('📅', displayDigits(activeDays), 'أيام نشاط'),
+            ('🏅', displayDigits(r.badges.length), 'شارة'),
           ],
-        ],
-        if (r.askAbout != null) ...[
-          const Divider(height: 32),
-          Text('اسأل ${r.child.nickname} اليوم', style: t.titleMedium),
-          const SizedBox(height: 8),
-          Container(
-            key: const Key('ask_about'),
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: AppColors.cream,
-              borderRadius: BorderRadius.circular(16),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+        ),
+        _Card(
+          emoji: '📊',
+          title:
+              'وقت الاستخدام: ${displayDigits(r.weekMinutes)} دقيقة هذا الأسبوع',
+          child: SizedBox(
+            height: 150,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                Text('من درس «${r.askAbout!.lesson}»', style: t.bodySmall),
-                const SizedBox(height: 6),
-                Text(r.askAbout!.question, style: t.titleSmall),
-                const SizedBox(height: 6),
-                Text('الإجابة: ${r.askAbout!.answer}', style: t.bodyMedium),
+                for (final (i, (d, m)) in r.days.indexed)
+                  Expanded(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        Text(displayDigits(m),
+                            style: t.labelSmall
+                                ?.copyWith(fontWeight: FontWeight.w800)),
+                        const SizedBox(height: 2),
+                        TweenAnimationBuilder<double>(
+                          tween: Tween(begin: 0, end: m / maxMin),
+                          duration: Duration(milliseconds: 500 + 80 * i),
+                          curve: Curves.easeOutBack,
+                          builder: (_, v, __) => Container(
+                            height: 95 * v.clamp(0, 1.1) + 4,
+                            margin: const EdgeInsets.symmetric(horizontal: 5),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(10),
+                              gradient: LinearGradient(
+                                begin: Alignment.topCenter,
+                                end: Alignment.bottomCenter,
+                                colors: i == r.days.length - 1
+                                    ? [const Color(0xFF8BD67A), AppColors.leaf]
+                                    : [const Color(0xFFF2CE8E), AppColors.gold],
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        FittedBox(
+                          child: Text(_weekdays[d.weekday - 1],
+                              style: t.labelSmall),
+                        ),
+                      ],
+                    ),
+                  ),
               ],
             ),
           ),
-        ],
-        const Divider(height: 32),
-        Text('خريطة المهارات', style: t.titleMedium),
-        const SizedBox(height: 4),
-        Text(
-            'تقدّمه في كل قسم من أقسام سنّه. المهارة الأضعف يقترحها التطبيق أولًا.',
-            style: t.bodySmall),
-        const SizedBox(height: 10),
-        if (r.skills.isEmpty)
-          for (final e in r.bySection.entries)
-            ListTile(
-              dense: true,
-              contentPadding: EdgeInsets.zero,
-              title: Text(e.key),
-              trailing: Text('${displayDigits(e.value)} درس'),
-            )
-        else
-          for (final sk in r.skills.where((x) => x.total > 0))
-            _SkillRow(
-                skill: sk,
-                weakest: weakestSkill(r.skills)?.id == sk.id &&
-                    r.skills.any((x) => x.done > 0)),
-        const Divider(height: 32),
-        Text('نصيحة الأسبوع', style: t.titleMedium),
-        const SizedBox(height: 8),
-        Container(
-          key: const Key('weekly_tip'),
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-            color: const Color(0xFFEFF6EC),
-            borderRadius: BorderRadius.circular(16),
-          ),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Text('💡', style: TextStyle(fontSize: 24)),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(weeklyTip(r.child.band(), reportNow()),
-                    style: t.bodyMedium?.copyWith(height: 1.6)),
-              ),
-            ],
-          ),
         ),
-        if (r.recent.isNotEmpty) ...[
-          const Divider(height: 32),
-          Text('آخر الدروس', style: t.titleMedium),
-          for (final (i, (title, at)) in r.recent.indexed)
-            ListTile(
-              dense: true,
-              contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.star_rounded, color: AppColors.gold),
-              title: Text(title),
-              trailing: Row(
-                mainAxisSize: MainAxisSize.min,
+        if (r.course != null)
+          _Card(
+            emoji: '🗺️',
+            title: 'منهج السنة',
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('المستوى: ${r.child.course().label}',
+                    key: const Key('report_course_level'), style: t.bodyMedium),
+                const SizedBox(height: 4),
+                Text(
+                  'أنهى ${displayDigits(r.course!.completed)} من ${displayDigits(r.course!.total)} حصة',
+                  key: const Key('report_course_progress'),
+                  style: t.titleMedium,
+                ),
+                const SizedBox(height: 10),
+                GlossyBar(
+                  value: r.course!.total == 0
+                      ? 0
+                      : r.course!.completed / r.course!.total,
+                  height: 16,
+                  color: AppColors.leaf,
+                  track: const Color(0xFFEFE6D4),
+                ),
+                if (r.course!.current != null &&
+                    r.course!.completed < r.course!.total) ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    'الحصة الحالية: ${displayDigits(r.course!.current!.n)} • ${r.course!.current!.unitTitle}',
+                    style: t.bodySmall,
+                  ),
+                ],
+              ],
+            ),
+          ),
+        if (r.askAbout != null)
+          _Card(
+            emoji: '💬',
+            title: 'اسأل ${r.child.nickname} اليوم',
+            color: const Color(0xFFFFF4DE),
+            child: Container(
+              key: const Key('ask_about'),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  if (at != null)
-                    Text('${displayDigits(at.day)}/${displayDigits(at.month)}'),
-                  if (i < r.recentIds.length)
-                    IconButton(
-                      key: Key('report_problem_$i'),
-                      tooltip: 'أبلغ عن خطأ في هذا الدرس',
-                      icon: const Icon(Icons.outlined_flag),
-                      onPressed: () => showReportProblem(context,
-                          lessonId: r.recentIds[i], lessonTitle: title),
-                    ),
+                  Text('من درس «${r.askAbout!.lesson}»', style: t.bodySmall),
+                  const SizedBox(height: 6),
+                  Text(r.askAbout!.question, style: t.titleSmall),
+                  const SizedBox(height: 6),
+                  Text('الإجابة: ${r.askAbout!.answer}', style: t.bodyMedium),
                 ],
               ),
             ),
-        ],
-        if (r.unitsDone.isNotEmpty || r.levelsDone.isNotEmpty) ...[
-          const Divider(height: 32),
-          Text('الشهادات', style: t.titleMedium),
-          const SizedBox(height: 8),
-          Wrap(spacing: 8, runSpacing: 8, children: [
-            for (final l in r.levelsDone)
-              ActionChip(
-                key: Key('level_certificate_${l.key}'),
-                avatar: const Text('🎓'),
-                label: Text('مستوى ${l.label}'),
-                onPressed: () => showCertificate(context,
-                    nickname: r.child.nickname,
-                    unitTitle: l.label,
-                    bandLabel: l.band.label,
-                    isLevel: true),
-              ),
-            for (final u in r.unitsDone)
-              ActionChip(
-                key: Key('certificate_$u'),
-                avatar: const Text('🏅'),
-                label: Text(u),
-                onPressed: () => showCertificate(context,
-                    nickname: r.child.nickname,
-                    unitTitle: u,
-                    bandLabel: r.child.band().label),
-              ),
-          ]),
-        ],
-        if (r.badges.isNotEmpty) ...[
-          const Divider(height: 32),
-          Text('الشارات', style: t.titleMedium),
-          const SizedBox(height: 8),
-          Wrap(spacing: 12, children: [
-            for (final b in r.badges)
-              Chip(label: Text('${b.emoji} ${b.title}')),
-          ]),
-        ],
+          ),
+        _Card(
+          emoji: '🧩',
+          title: 'خريطة المهارات',
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                  'تقدّمه في كل قسم من أقسام سنّه. المهارة الأضعف يقترحها التطبيق أولًا.',
+                  style: t.bodySmall),
+              const SizedBox(height: 10),
+              if (r.skills.isEmpty)
+                for (final e in r.bySection.entries)
+                  ListTile(
+                    dense: true,
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(e.key),
+                    trailing: Text('${displayDigits(e.value)} درس'),
+                  )
+              else
+                for (final sk in r.skills.where((x) => x.total > 0))
+                  _SkillRow(
+                      skill: sk,
+                      weakest: weakestSkill(r.skills)?.id == sk.id &&
+                          r.skills.any((x) => x.done > 0)),
+            ],
+          ),
+        ),
+        _Card(
+          emoji: '💡',
+          title: 'نصيحة الأسبوع',
+          color: const Color(0xFFEAF6E6),
+          child: Text(weeklyTip(r.child.band(), reportNow()),
+              key: const Key('weekly_tip'),
+              style: t.bodyMedium?.copyWith(height: 1.7)),
+        ),
+        if (r.recent.isNotEmpty)
+          _Card(
+            emoji: '📚',
+            title: 'آخر الدروس',
+            child: Column(children: [
+              for (final (i, (title, at)) in r.recent.indexed)
+                ListTile(
+                  dense: true,
+                  contentPadding: EdgeInsets.zero,
+                  leading:
+                      const Icon(Icons.star_rounded, color: AppColors.gold),
+                  title: Text(title),
+                  trailing: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (at != null)
+                        Text(
+                            '${displayDigits(at.day)}/${displayDigits(at.month)}'),
+                      if (i < r.recentIds.length)
+                        IconButton(
+                          key: Key('report_problem_$i'),
+                          tooltip: 'أبلغ عن خطأ في هذا الدرس',
+                          icon: const Icon(Icons.outlined_flag),
+                          onPressed: () => showReportProblem(context,
+                              lessonId: r.recentIds[i], lessonTitle: title),
+                        ),
+                    ],
+                  ),
+                ),
+            ]),
+          ),
+        if (r.unitsDone.isNotEmpty || r.levelsDone.isNotEmpty)
+          _Card(
+            emoji: '🎓',
+            title: 'الشهادات',
+            child: Wrap(spacing: 8, runSpacing: 8, children: [
+              for (final l in r.levelsDone)
+                ActionChip(
+                  key: Key('level_certificate_${l.key}'),
+                  avatar: const Text('🎓'),
+                  label: Text('مستوى ${l.label}'),
+                  onPressed: () => showCertificate(context,
+                      nickname: r.child.nickname,
+                      unitTitle: l.label,
+                      bandLabel: l.band.label,
+                      isLevel: true),
+                ),
+              for (final u in r.unitsDone)
+                ActionChip(
+                  key: Key('certificate_$u'),
+                  avatar: const Text('🏅'),
+                  label: Text(u),
+                  onPressed: () => showCertificate(context,
+                      nickname: r.child.nickname,
+                      unitTitle: u,
+                      bandLabel: r.child.band().label),
+                ),
+            ]),
+          ),
+        if (r.badges.isNotEmpty)
+          _Card(
+            emoji: '🏆',
+            title: 'الشارات',
+            child: Wrap(spacing: 10, runSpacing: 10, children: [
+              for (final b in r.badges)
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFFFF4DE),
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(color: AppColors.gold, width: 1.5),
+                  ),
+                  child: Row(mainAxisSize: MainAxisSize.min, children: [
+                    EmojiOrText(b.emoji, size: 20),
+                    const SizedBox(width: 6),
+                    Text(b.title, style: t.labelLarge),
+                  ]),
+                ),
+            ]),
+          ),
         if (hasCheck) ...[
-          const Divider(height: 32),
+          const SizedBox(height: 4),
           OutlinedButton.icon(
             key: const Key('retake_check'),
             onPressed: () {
@@ -377,16 +415,157 @@ class ChildReportScreen extends ConsumerWidget {
             label: const Text('إعادة اختبار المستوى'),
           ),
         ],
-        const Divider(height: 32),
-        Text('التجربة المقفولة', style: t.titleMedium),
-        const SizedBox(height: 4),
-        Text(
-            'لو أنتم من أسر التجربة: ابعتوا الملخص ده لفريق براق كل أسبوع. '
-            'مفيهوش اسم الطفل ولا أي بيانات شخصية.',
-            style: t.bodySmall),
-        const SizedBox(height: 8),
-        TrialSummaryButton(childId: r.child.id),
+        _Card(
+          emoji: '🧪',
+          title: 'التجربة المقفولة',
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                  'لو أنتم من أسر التجربة: ابعتوا الملخص ده لفريق براق كل أسبوع. '
+                  'مفيهوش اسم الطفل ولا أي بيانات شخصية.',
+                  style: t.bodySmall),
+              const SizedBox(height: 8),
+              TrialSummaryButton(childId: r.child.id),
+            ],
+          ),
+        ),
       ],
+    );
+  }
+}
+
+/// رأس التقرير: صورة الطفل واسمه وأرقام الأسبوع على خلفية كحلي.
+class _Header extends StatelessWidget {
+  const _Header(
+      {required this.emoji,
+      required this.name,
+      required this.band,
+      required this.stats});
+
+  final String emoji, name, band;
+  final List<(String, String, String)> stats;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    return Container(
+      margin: const EdgeInsets.only(bottom: 14),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(26),
+        gradient: const LinearGradient(
+          begin: Alignment.topRight,
+          end: Alignment.bottomLeft,
+          colors: [Color(0xFF26346B), AppColors.navy],
+        ),
+        boxShadow: [
+          BoxShadow(
+              color: AppColors.navy.withValues(alpha: 0.25),
+              blurRadius: 14,
+              offset: const Offset(0, 6)),
+        ],
+      ),
+      child: Column(
+        children: [
+          Row(children: [
+            Container(
+              width: 60,
+              height: 60,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: Colors.white.withValues(alpha: 0.12),
+                border: Border.all(color: AppColors.gold, width: 2),
+              ),
+              child: EmojiOrText(emoji, size: 32),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(name,
+                      style: t.headlineSmall?.copyWith(
+                          color: Colors.white, fontWeight: FontWeight.w800)),
+                  Text(band,
+                      style: t.bodySmall?.copyWith(color: AppColors.gold)),
+                ],
+              ),
+            ),
+          ]),
+          const SizedBox(height: 14),
+          Row(children: [
+            for (final (e, v, l) in stats)
+              Expanded(
+                child: Container(
+                  margin: const EdgeInsets.symmetric(horizontal: 4),
+                  padding: const EdgeInsets.symmetric(vertical: 10),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.10),
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Column(children: [
+                    EmojiOrText(e, size: 22),
+                    const SizedBox(height: 2),
+                    Text(v,
+                        style: t.titleLarge?.copyWith(
+                            color: Colors.white, fontWeight: FontWeight.w800)),
+                    Text(l,
+                        style: t.labelSmall?.copyWith(color: Colors.white70)),
+                  ]),
+                ),
+              ),
+          ]),
+        ],
+      ),
+    );
+  }
+}
+
+/// بطاقة قسم في التقرير: رمز وعنوان ثم المحتوى.
+class _Card extends StatelessWidget {
+  const _Card(
+      {required this.emoji,
+      required this.title,
+      required this.child,
+      this.color = Colors.white});
+
+  final String emoji, title;
+  final Widget child;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    return Container(
+      margin: const EdgeInsets.only(bottom: 14),
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+      decoration: BoxDecoration(
+        color: color,
+        borderRadius: BorderRadius.circular(22),
+        boxShadow: [
+          BoxShadow(
+              color: AppColors.navy.withValues(alpha: 0.06),
+              blurRadius: 12,
+              offset: const Offset(0, 4)),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(children: [
+            EmojiOrText(emoji, size: 22),
+            const SizedBox(width: 8),
+            Expanded(
+                child: Text(title,
+                    style:
+                        t.titleMedium?.copyWith(fontWeight: FontWeight.w800))),
+          ]),
+          const SizedBox(height: 12),
+          child,
+        ],
+      ),
     );
   }
 }
@@ -430,11 +609,10 @@ class _SkillRow extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 6),
-          LinearProgressIndicator(
+          GlossyBar(
             value: skill.ratio,
-            minHeight: 8,
-            borderRadius: BorderRadius.circular(4),
-            backgroundColor: const Color(0xFFEDE7DA),
+            height: 12,
+            track: const Color(0xFFEFE6D4),
             color: skill.finished ? AppColors.leaf : AppColors.gold,
           ),
         ],

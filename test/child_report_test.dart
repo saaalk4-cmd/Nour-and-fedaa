@@ -102,6 +102,10 @@ void main() {
             child: ChildReportScreen(childId: 1)),
       ),
     ));
+    // التقرير بقى بطاقات أطول: شاشة طويلة عشان كل البطاقات تتبني.
+    t.view.physicalSize = const Size(800, 5000);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
     await t.pumpAndSettle();
     expect(find.textContaining('21 دقيقة'), findsOneWidget);
     expect(find.text('عربيتي'), findsOneWidget);
