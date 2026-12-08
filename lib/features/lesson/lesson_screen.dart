@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import '../../core/widgets/emoji3d.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -97,6 +99,10 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
   }
 
   void _next() {
+    if (_index + 1 < widget.lesson.steps.length &&
+        widget.lesson.steps[_index + 1].type != StepType.reward) {
+      Sfx.play(SfxSound.step);
+    }
     setState(() {
       _index++;
       _repeats = 0;
@@ -356,8 +362,11 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
               for (var i = 0; i < _step.stars; i++)
                 PopIn(
                   delayMs: 150 * i,
-                  child: const Icon(Icons.star_rounded,
-                      size: 64, color: AppColors.gold),
+                  child: _StarChime(
+                    delayMs: 350 + 150 * i,
+                    child: const Icon(Icons.star_rounded,
+                        size: 64, color: AppColors.gold),
+                  ),
                 ),
             ],
           ),
@@ -681,4 +690,36 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
         overflow: TextOverflow.ellipsis,
         style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700));
   }
+}
+
+/// نجمة المكافأة بترنّ رنّة خفيفة لحظة ظهورها.
+class _StarChime extends StatefulWidget {
+  const _StarChime({required this.delayMs, required this.child});
+
+  final int delayMs;
+  final Widget child;
+
+  @override
+  State<_StarChime> createState() => _StarChimeState();
+}
+
+class _StarChimeState extends State<_StarChime> {
+  Timer? _t;
+
+  @override
+  void initState() {
+    super.initState();
+    if (Sfx.silent) return;
+    _t = Timer(
+        Duration(milliseconds: widget.delayMs), () => Sfx.play(SfxSound.star));
+  }
+
+  @override
+  void dispose() {
+    _t?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }

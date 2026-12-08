@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/brand_mark.dart';
 import '../../core/widgets/tactile.dart';
+import '../lesson/lesson_backdrop.dart';
 
 /// هيكل مشترك لشاشات التسجيل: رأس بالعلامة، عنوان، محتوى، وزر سفلي.
 class OnboardingScaffold extends StatelessWidget {
@@ -28,60 +29,62 @@ class OnboardingScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final fg = dark ? AppColors.cream : AppColors.navy;
-    return Scaffold(
-      backgroundColor: dark ? AppColors.navy : AppColors.cream,
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 12, 24, 20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Row(
-                children: [
-                  const BrandMark(width: 72),
-                  const Spacer(),
-                  if (step != null)
-                    Flexible(
-                      child: Text(step!,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                              color: fg.withValues(alpha: 0.75), fontSize: 16)),
-                    ),
-                  if (canGoBack && Navigator.of(context).canPop())
-                    IconButton(
-                      tooltip: 'رجوع',
-                      onPressed: () => Navigator.of(context).maybePop(),
-                      icon: Icon(Icons.arrow_back, color: fg),
-                    ),
-                ],
-              ),
-              const SizedBox(height: 16),
-              Text(
-                title,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: fg,
-                  fontSize: 30,
-                  fontWeight: FontWeight.w800,
-                  height: 1.3,
-                ),
-              ),
-              if (subtitle != null) ...[
-                const SizedBox(height: 8),
-                Text(
-                  subtitle!,
-                  textAlign: TextAlign.center,
-                  style:
-                      TextStyle(color: fg.withValues(alpha: 0.8), fontSize: 17),
-                ),
+    final body = SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(24, 12, 24, 20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                const BrandMark(width: 72),
+                const Spacer(),
+                if (step != null)
+                  Flexible(
+                    child: Text(step!,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                            color: fg.withValues(alpha: 0.75), fontSize: 16)),
+                  ),
+                if (canGoBack && Navigator.of(context).canPop())
+                  IconButton(
+                    tooltip: 'رجوع',
+                    onPressed: () => Navigator.of(context).maybePop(),
+                    icon: Icon(Icons.arrow_back, color: fg),
+                  ),
               ],
-              const SizedBox(height: 20),
-              Expanded(child: child),
+            ),
+            const SizedBox(height: 16),
+            Text(
+              title,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: fg,
+                fontSize: 30,
+                fontWeight: FontWeight.w800,
+                height: 1.3,
+              ),
+            ),
+            if (subtitle != null) ...[
+              const SizedBox(height: 8),
+              Text(
+                subtitle!,
+                textAlign: TextAlign.center,
+                style:
+                    TextStyle(color: fg.withValues(alpha: 0.8), fontSize: 17),
+              ),
             ],
-          ),
+            const SizedBox(height: 20),
+            Expanded(child: child),
+          ],
         ),
       ),
+    );
+    return Scaffold(
+      backgroundColor: dark ? AppColors.navy : AppColors.cream,
+      // الشاشات الفاتحة: تدرّج هادي بفقاعات ونجوم بدل لون سادة.
+      body: dark ? body : LessonBackdrop(child: body),
     );
   }
 }

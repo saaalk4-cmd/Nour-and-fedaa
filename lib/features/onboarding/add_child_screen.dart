@@ -72,6 +72,61 @@ class _AddChildScreenState extends ConsumerState<AddChildScreen> {
       title: 'أضف طفلك',
       child: ListView(
         children: [
+          // بطاقة معاينة: الطفل يشوف رمزه ولقبه بيتكوّنوا قدّامه.
+          Center(
+            child: Container(
+              key: const Key('child_preview'),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+              margin: const EdgeInsets.only(bottom: 18),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(26),
+                gradient: const LinearGradient(
+                  begin: Alignment.topRight,
+                  end: Alignment.bottomLeft,
+                  colors: [Color(0xFF26346B), AppColors.navy],
+                ),
+                boxShadow: [
+                  BoxShadow(
+                      color: AppColors.navy.withValues(alpha: 0.25),
+                      blurRadius: 14,
+                      offset: const Offset(0, 6)),
+                ],
+              ),
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 300),
+                  transitionBuilder: (c, a) =>
+                      ScaleTransition(scale: a, child: c),
+                  child: Container(
+                    key: ValueKey(draft.avatar),
+                    width: 64,
+                    height: 64,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: Colors.white.withValues(alpha: 0.12),
+                      border: Border.all(color: AppColors.gold, width: 2),
+                    ),
+                    child:
+                        EmojiOrText(Avatars.all[draft.avatar] ?? '⭐', size: 34),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Flexible(
+                  child: Text(
+                    draft.nickname.trim().isEmpty
+                        ? 'طفلك'
+                        : draft.nickname.trim(),
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 26,
+                        fontWeight: FontWeight.w800),
+                  ),
+                ),
+              ]),
+            ),
+          ),
           Text('اللقب (ليس الاسم الحقيقي)',
               style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 8),
@@ -178,19 +233,32 @@ class _AvatarChip extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(40),
-      child: Container(
-        width: 64,
-        height: 64,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: Colors.white,
-          shape: BoxShape.circle,
-          border: Border.all(
-            color: selected ? AppColors.gold : Colors.transparent,
-            width: 4,
+      child: AnimatedScale(
+        scale: selected ? 1.15 : 1,
+        duration: const Duration(milliseconds: 220),
+        curve: Curves.easeOutBack,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 220),
+          width: 64,
+          height: 64,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: selected ? const Color(0xFFFFF4DE) : Colors.white,
+            shape: BoxShape.circle,
+            border: Border.all(
+              color: selected ? AppColors.gold : Colors.transparent,
+              width: 4,
+            ),
+            boxShadow: [
+              BoxShadow(
+                  color:
+                      AppColors.navy.withValues(alpha: selected ? 0.18 : 0.06),
+                  blurRadius: selected ? 12 : 6,
+                  offset: const Offset(0, 4)),
+            ],
           ),
+          child: EmojiOrText(emoji, size: 32),
         ),
-        child: EmojiOrText(emoji, size: 32),
       ),
     );
   }

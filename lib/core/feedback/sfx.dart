@@ -8,7 +8,13 @@ enum SfxSound {
   tap('sfx/tap.wav', 0.35),
   correct('sfx/correct.wav', 0.6),
   wrong('sfx/wrong.wav', 0.45),
-  cheer('sfx/cheer.wav', 0.6);
+  cheer('sfx/cheer.wav', 0.6),
+
+  /// انتقال بين خطوات الدرس (هوووش خفيف).
+  step('sfx/step.wav', 0.25),
+
+  /// نجمة بتظهر في المكافأة.
+  star('sfx/star.wav', 0.4);
 
   const SfxSound(this.asset, this.volume);
   final String asset;
@@ -42,9 +48,9 @@ class Sfx {
 
   static void _haptic(SfxSound s) {
     switch (s) {
-      case SfxSound.tap:
+      case SfxSound.tap || SfxSound.step:
         HapticFeedback.selectionClick();
-      case SfxSound.correct:
+      case SfxSound.correct || SfxSound.star:
         HapticFeedback.lightImpact();
       case SfxSound.wrong:
         HapticFeedback.mediumImpact();
