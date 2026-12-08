@@ -1,6 +1,7 @@
 import 'package:buraq/data/models/child.dart';
 import 'package:buraq/data/providers.dart';
 import 'package:buraq/data/repositories/settings_repository.dart';
+import 'package:buraq/domain/lesson.dart';
 import 'package:buraq/domain/ramadan.dart';
 import 'package:buraq/features/ramadan/ramadan_screen.dart';
 import 'package:flutter/material.dart';
@@ -54,7 +55,22 @@ void main() {
     expect(RamadanLog.fromJson('not json').totalDeeds, 0);
   });
 
-  Future<_MemSettings> show(WidgetTester t, DateTime now, int age) async {
+  test('a lantern lights after 7 days of good deeds in its ten', () {
+    var log = RamadanLog();
+    for (var d = 1; d <= 6; d++) {
+      log = log.toggle(d, RamadanDeed.dua);
+    }
+    log = log.toggle(11, RamadanDeed.dua);
+    expect(log.activeDaysIn(0), 6);
+    expect(log.lanternLit(0), isFalse);
+    log = log.toggle(10, RamadanDeed.help);
+    expect(log.lanternLit(0), isTrue);
+    expect(log.activeDaysIn(1), 1);
+    expect(log.lanternLit(2), isFalse);
+  });
+
+  Future<_MemSettings> show(WidgetTester t, DateTime now, int age,
+      {List<Lesson> lessons = const []}) async {
     Ramadan.now = () => now;
     final settings = _MemSettings();
     t.view.physicalSize = const Size(1080, 2400);
@@ -64,6 +80,8 @@ void main() {
       overrides: [
         settingsRepositoryProvider.overrideWithValue(settings),
         selectedChildProvider.overrideWith((_) async => _kid(age)),
+        sectionLessonsProvider.overrideWith((ref, k) async =>
+            k.section == 'ramadan' ? lessons : const <Lesson>[]),
       ],
       child: const MaterialApp(
           home: Directionality(
@@ -103,5 +121,34 @@ void main() {
     }
     expect(RamadanLog.fromJson(settings.m['ramadan_log_3_2027']).fasts[5],
         RamadanFast.half);
+  });
+
+  Lesson ramadanLesson(bool verified) => Lesson.fromJson({
+        'id': 'r_a_suhoor',
+        'title': 'السحور',
+        'band': 'atfal',
+        'section': 'ramadan',
+        'source_type': 'sahih_sunnah',
+        'content_verified': verified,
+        'steps': [
+          {'type': 'reward', 'stars': 3}
+        ],
+      });
+
+  testWidgets('lanterns show, and Ramadan lessons appear only when approved',
+      (t) async {
+    await show(t, DateTime(2027, 2, 12), 6, lessons: [ramadanLesson(false)]);
+    expect(find.byKey(const Key('lantern_0'), skipOffstage: false),
+        findsOneWidget);
+    expect(
+        find.byKey(const Key('ramadan_lesson_r_a_suhoor'), skipOffstage: false),
+        findsNothing);
+  });
+
+  testWidgets('an approved Ramadan lesson is listed', (t) async {
+    await show(t, DateTime(2027, 1, 29), 6, lessons: [ramadanLesson(true)]);
+    expect(
+        find.byKey(const Key('ramadan_lesson_r_a_suhoor'), skipOffstage: false),
+        findsOneWidget);
   });
 }

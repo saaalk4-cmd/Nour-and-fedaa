@@ -74,6 +74,17 @@ class RamadanLog {
   RamadanLog setFast(int day, RamadanFast f) =>
       RamadanLog(deeds: deeds, fasts: {...fasts, day: f});
 
+  /// تحدّي الفوانيس: الشهر 3 عشرات، وكل فانوس بينوّر لما الطفل يعمل خير
+  /// في [lanternDays] أيام أو أكتر من عشرته. [ten] من 0 لـ 2.
+  static const lanternDays = 7;
+
+  int activeDaysIn(int ten) => [
+        for (var d = ten * 10 + 1; d <= ten * 10 + 10; d++)
+          if (on(d).isNotEmpty) d
+      ].length;
+
+  bool lanternLit(int ten) => activeDaysIn(ten) >= lanternDays;
+
   int get totalDeeds => deeds.values.fold(0, (a, s) => a + s.length);
 
   int get fastDays => fasts.values.where((f) => f != RamadanFast.none).length;

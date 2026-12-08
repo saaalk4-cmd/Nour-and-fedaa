@@ -1,0 +1,53 @@
+{
+  "id": "r_m_junnah",
+  "title": "الصيام جُنّة",
+  "icon": "🛡️",
+  "section": "ramadan",
+  "band": "murahiqun",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 1894؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. مسودة بانتظار المراجع الشرعي.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_1894"
+    },
+    {
+      "type": "choose",
+      "question": "بماذا وصف الحديث الصيام؟",
+      "options": [
+        "جُنّة",
+        "تعب",
+        "عادة"
+      ],
+      "answer": 0,
+      "prompt": "🛡️"
+    },
+    {
+      "type": "choose",
+      "question": "ماذا يقول الصائم إن قاتله أحد أو شاتمه؟",
+      "options": [
+        "إني صائم",
+        "سأردّ عليك",
+        "لا أسامحك"
+      ],
+      "answer": 0,
+      "prompt": "🤐"
+    },
+    {
+      "type": "choose",
+      "question": "كم مرة يقولها كما في الحديث؟",
+      "options": [
+        "مرة",
+        "مرتين",
+        "ثلاثًا"
+      ],
+      "answer": 1,
+      "prompt": "✌️"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

@@ -173,7 +173,10 @@ class _RamadanScreenState extends ConsumerState<RamadanScreen> {
                 if (today != null) ...[
                   const SizedBox(height: 14),
                   _Totals(log: log, canFast: canFast),
+                  const SizedBox(height: 20),
+                  _Lanterns(log: log, today: today),
                 ],
+                _RamadanLessons(band: band),
               ],
             ),
     );
@@ -390,6 +393,112 @@ class _MoonCell extends StatelessWidget {
           ),
         ),
       );
+}
+
+/// تحدّي الفوانيس: فانوس لكل عشرة أيام، ينوّر بـ7 أيام فيها خير.
+class _Lanterns extends StatelessWidget {
+  const _Lanterns({required this.log, required this.today});
+
+  final RamadanLog log;
+  final int today;
+
+  static const _names = ['العشر الأولى', 'العشر الثانية', 'العشر الأخيرة'];
+
+  @override
+  Widget build(BuildContext context) => Column(
+        children: [
+          const Text('تحدّي الفوانيس',
+              style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 18,
+                  fontWeight: FontWeight.w800)),
+          const SizedBox(height: 4),
+          Text(
+              'نوّر كل فانوس بـ${displayDigits(RamadanLog.lanternDays)} أيام فيها خير',
+              style: TextStyle(color: Colors.white.withValues(alpha: 0.75))),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              for (var t = 0; t < 3; t++)
+                Expanded(
+                  child: Semantics(
+                    label: '${_names[t]}: '
+                        '${log.lanternLit(t) ? 'الفانوس منوّر' : '${displayDigits(log.activeDaysIn(t))} من ${displayDigits(RamadanLog.lanternDays)} أيام'}',
+                    excludeSemantics: true,
+                    child: Column(
+                      key: Key('lantern_$t'),
+                      children: [
+                        Opacity(
+                          opacity: log.lanternLit(t)
+                              ? 1
+                              : (today > t * 10 ? 0.45 : 0.2),
+                          child:
+                              const Text('🏮', style: TextStyle(fontSize: 40)),
+                        ),
+                        Text(_names[t],
+                            style: const TextStyle(
+                                color: Colors.white, fontSize: 13)),
+                        Text(
+                          log.lanternLit(t)
+                              ? '✨'
+                              : '${displayDigits(log.activeDaysIn(t))}/${displayDigits(RamadanLog.lanternDays)}',
+                          style: const TextStyle(
+                              color: _moon, fontWeight: FontWeight.w800),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ],
+      );
+}
+
+/// دروس رمضان (أذكار الصيام والإفطار وآدابه): المعتمدة شرعيًا فقط.
+class _RamadanLessons extends ConsumerWidget {
+  const _RamadanLessons({required this.band});
+
+  final AgeBand band;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final lessons = ref
+            .watch(sectionLessonsProvider((section: 'ramadan', band: band)))
+            .valueOrNull
+            ?.where((l) => l.contentVerified)
+            .toList() ??
+        const [];
+    if (lessons.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const Text('دروس رمضان',
+              style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 18,
+                  fontWeight: FontWeight.w800)),
+          const SizedBox(height: 8),
+          for (final l in lessons)
+            Card(
+              color: Colors.white.withValues(alpha: 0.1),
+              child: ListTile(
+                key: Key('ramadan_lesson_${l.id}'),
+                leading:
+                    Text(l.icon ?? '🌙', style: const TextStyle(fontSize: 26)),
+                title: Text(l.title,
+                    style: const TextStyle(
+                        color: Colors.white, fontWeight: FontWeight.w700)),
+                trailing: const Icon(Icons.play_arrow_rounded, color: _moon),
+                onTap: () => context.push('/lesson/${l.id}'),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
 }
 
 class _Totals extends StatelessWidget {

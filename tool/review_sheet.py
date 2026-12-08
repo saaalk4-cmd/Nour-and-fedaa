@@ -14,11 +14,17 @@ def main(key):
     out = []
     # بنفس ترتيب المنهج (ترتيب DRAFT_LIST في المولّد).
     sys.path.insert(0, os.path.join(ROOT, 'tool'))
-    spec = importlib.util.spec_from_file_location('gen', os.path.join(ROOT, 'tool', f'gen_{key}_year.py'))
+    gen_path = os.path.join(ROOT, 'tool', f'gen_{key}_year.py')
+    if not os.path.exists(gen_path):
+        gen_path = os.path.join(ROOT, 'tool', f'gen_{key}.py')
+    spec = importlib.util.spec_from_file_location('gen', gen_path)
     gen = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(gen)
     for i, g in enumerate(gen.DRAFT_LIST, 1):
-        d = json.load(open(os.path.join(folder, g['id'] + '.json')))
+        path = os.path.join(folder, g['id'] + '.json')
+        if not os.path.exists(path):
+            continue  # اتوافق عليه خلاص
+        d = json.load(open(path))
         out.append(f'### {i}. {d["title"]}')
         note = d['source_note'].replace(' مسودة بانتظار المراجع الشرعي.', '').split('؛')[0]
         out.append(f'`{d["id"]}` · المصدر: {note}')
