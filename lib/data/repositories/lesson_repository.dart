@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/services.dart';
 
 import '../../domain/age_band.dart';
@@ -18,18 +20,44 @@ class LessonRepository {
     return _cache[id] = Lesson.fromJsonString(raw);
   }
 
+  Future<List<(String, String?, String)>>? _index;
+
+  /// فهرس الدروس (المعرّف، القسم، الفئة) من lesson_index.json، عشان منفتحش
+  /// كل ملفات الدروس على الموبايلات الضعيفة. لو الفهرس مش موجود نرجع لقايمة الملفات.
+  Future<List<(String, String?, String)>> _lessonIndex() =>
+      _index ??= () async {
+        try {
+          final j = jsonDecode(
+                  await _bundle.loadString('assets/content/lesson_index.json'))
+              as Map;
+          return [
+            for (final r in j['lessons'] as List)
+              (r[0] as String, r[1] as String?, r[2] as String)
+          ];
+        } catch (_) {
+          final manifest = await AssetManifest.loadFromAssetBundle(_bundle);
+          final ids = manifest
+              .listAssets()
+              .where((a) =>
+                  a.startsWith('assets/content/lessons/') &&
+                  a.endsWith('.json'))
+              .map((a) => a.split('/').last.replaceAll('.json', ''))
+              .toList()
+            ..sort();
+          final out = <(String, String?, String)>[];
+          for (final id in ids) {
+            final l = await byId(id);
+            out.add((id, l.section, l.band.name));
+          }
+          return out;
+        }
+      }();
+
   /// دروس القسم للفئة المحددة، مرتبة بالمستوى ثم بالمعرّف (الترتيب مستقر).
   Future<List<Lesson>> bySection(String section, AgeBand band) async {
-    final manifest = await AssetManifest.loadFromAssetBundle(_bundle);
-    final paths = manifest
-        .listAssets()
-        .where((a) =>
-            a.startsWith('assets/content/lessons/') && a.endsWith('.json'))
-        .toList()
-      ..sort();
     final out = <Lesson>[];
-    for (final p in paths) {
-      final id = p.split('/').last.replaceAll('.json', '');
+    for (final (id, sec, b) in await _lessonIndex()) {
+      if (sec != section || b != band.name) continue;
       final l = await byId(id);
       if (l.section == section && l.band == band) out.add(l);
     }

@@ -143,6 +143,9 @@ class Level:
             f.write(json.dumps({'band': self.band, 'level': self.key, 'sessions': sessions},
                                ensure_ascii=False, indent=1) + '\n')
         print(self.key, len(sessions), 'sessions;', len(drafts), 'drafts;', len(approved), 'approved')
+        import lesson_index  # noqa: E402
+        rows = lesson_index.build()
+        lesson_index.OUT.write_text(json.dumps({"lessons": rows}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
 
     def _load(self, id_):
         if id_ in self.drafts: return self.drafts[id_]
