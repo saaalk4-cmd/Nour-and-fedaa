@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:buraq/data/providers.dart';
 import 'package:buraq/data/quran/quran_source.dart';
 import 'package:buraq/domain/age_band.dart';
+import 'package:buraq/data/models/child.dart';
 import 'package:buraq/domain/story.dart';
 import 'package:buraq/features/stories/story_screens.dart';
 import 'package:flutter/material.dart';
@@ -49,11 +50,13 @@ Future<void> _settle(WidgetTester t) async {
 }
 
 void main() {
-  test('every story file is valid, sourced and still a draft', () {
-    final stories = _assetStories();
+  test('prophet stories are valid, sourced and still drafts', () {
+    final stories = [
+      for (final s in _assetStories())
+        if (s.sourceType == 'quran') s,
+    ];
     expect(stories.length, 4);
     for (final s in stories) {
-      expect(s.sourceType, 'quran');
       expect(s.contentVerified, isFalse,
           reason: '${s.id}: لا تُعتمد قصة إلا بموافقة المراجع');
       for (final sc in s.scenes) {
@@ -61,6 +64,46 @@ void main() {
         if (a == null) continue;
         expect(a.to, lessThanOrEqualTo(_ayahCounts[a.surah]!),
             reason: '${s.id}: ${a.surah}:${a.to}');
+      }
+    }
+  });
+
+  test('illustrated tales: drawn scenes, no people, no religious text', () {
+    final tales = [
+      for (final s in _assetStories())
+        if (s.sourceType != 'quran') s,
+    ];
+    expect(tales.map((s) => s.id),
+        ['s_dove_ant', 's_elephant_spring', 's_tortoise_rabbit']);
+    // نص لا يحتاج المراجع الشرعي: بلا آيات ولا أحاديث ولا كلام ديني.
+    const religious = [
+      'الله',
+      'النبي',
+      'رسول',
+      'ﷺ',
+      'القرآن',
+      'حديث',
+      'سورة',
+      'آية',
+      'عليه السلام',
+      'رضي',
+    ];
+    for (final s in tales) {
+      expect(s.sourceType, 'educational');
+      expect(s.contentVerified, isTrue);
+      expect(s.bands, {AgeBand.atfal, AgeBand.nashia});
+      expect(s.scenes, hasLength(4));
+      final words = [
+        s.title,
+        s.lesson!,
+        for (final sc in s.scenes) sc.narration!,
+      ].join(' ');
+      for (final w in religious) {
+        expect(words, isNot(contains(w)), reason: '${s.id}: $w');
+      }
+      for (final sc in s.scenes) {
+        expect(sc.ayah, isNull);
+        expect(File(sc.image!).existsSync(), isTrue, reason: sc.image);
       }
     }
   });
@@ -89,7 +132,7 @@ void main() {
         throwsFormatException);
   });
 
-  testWidgets('children see no stories while all are drafts', (t) async {
+  testWidgets('children see only the approved tales, never drafts', (t) async {
     final c = ProviderContainer();
     addTearDown(c.dispose);
     final kids = c.listen(storiesProvider(AgeBand.atfal), (_, __) {});
@@ -98,8 +141,82 @@ void main() {
       await c.read(storiesProvider(AgeBand.atfal).future);
       await c.read(allStoriesProvider.future);
     });
-    expect(kids.read().value, isEmpty);
-    expect(all.read().value!.length, 4);
+    expect(kids.read().value!.map((s) => s.id),
+        ['s_dove_ant', 's_elephant_spring', 's_tortoise_rabbit']);
+    expect(all.read().value!.length, 7);
+  });
+
+  testWidgets('a drawn tale shows its pictures and ends with its lesson',
+      (t) async {
+    await t.pumpWidget(ProviderScope(
+      overrides: [
+        storyProvider.overrideWith(
+            (_, id) async => _assetStories().firstWhere((s) => s.id == id)),
+      ],
+      child: const MaterialApp(
+        home: Directionality(
+            textDirection: TextDirection.rtl,
+            child: StoryScreen(storyId: 's_dove_ant')),
+      ),
+    ));
+    await _settle(t);
+    expect(find.byKey(const Key('story_draft_banner')), findsNothing);
+    final img = t.widget<Image>(find.byKey(const Key('story_image_0')));
+    expect((img.image as AssetImage).assetName,
+        'assets/brand/stories/s_dove_ant_1.webp');
+    expect(find.textContaining('نملة صغيرة'), findsOneWidget);
+    for (var i = 0; i < 4; i++) {
+      await t.tap(find.byKey(const Key('story_next')));
+      await _settle(t);
+    }
+    expect(find.byKey(const Key('story_lesson')), findsOneWidget);
+    expect(
+        t.widget<Text>(find.byKey(const Key('story_counter'))).data, '5 من 5');
+  });
+
+  testWidgets('the shelf and the list show the drawn covers', (t) async {
+    final kid = Child(
+        id: 1,
+        nickname: 'سلمى',
+        avatar: 'star',
+        birthYear: DateTime.now().year - 7,
+        birthMonth: 1);
+    // القصص من الملفات مباشرة: صور الاختبار اللي قبله بتشغل قراءة الأصول.
+    final overrides = [
+      selectedChildProvider.overrideWith((_) async => kid),
+      storiesProvider.overrideWith((_, band) async => [
+            for (final s in _assetStories())
+              if (s.visibleFor(band)) s,
+          ]),
+    ];
+    await t.pumpWidget(ProviderScope(
+      overrides: overrides,
+      child: const MaterialApp(
+        home: Directionality(
+            textDirection: TextDirection.rtl,
+            child: Scaffold(body: Column(children: [StoriesShelf()]))),
+      ),
+    ));
+    await _settle(t);
+    expect(find.text('قصص مصوّرة (3)'), findsOneWidget);
+    expect(
+        find.descendant(
+            of: find.byKey(const Key('stories_fan')),
+            matching: find.byType(Image)),
+        findsNWidgets(3));
+
+    await t.pumpWidget(ProviderScope(
+      overrides: overrides,
+      child: const MaterialApp(
+        home: Directionality(
+            textDirection: TextDirection.rtl, child: StoriesScreen()),
+      ),
+    ));
+    await _settle(t);
+    expect(find.text('قصص مصوّرة'), findsOneWidget);
+    for (final id in ['s_dove_ant', 's_elephant_spring', 's_tortoise_rabbit']) {
+      expect(find.byKey(Key('story_cover_$id')), findsOneWidget);
+    }
   });
 
   testWidgets('the reader turns pages and ends with the lesson', (t) async {

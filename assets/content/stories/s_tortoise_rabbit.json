@@ -1,0 +1,35 @@
+{
+ "id": "s_tortoise_rabbit",
+ "title": "السلحفاة والأرنب",
+ "icon": "🐢",
+ "bands": [
+  "atfal",
+  "nashia"
+ ],
+ "source_type": "educational",
+ "source_note": "حكاية قديمة يرويها الناس للأطفال، بتصرّف.",
+ "content_verified": true,
+ "lesson": "من يجتهد ولا يتوقف يصل، والغرور يُضيّع صاحبه.",
+ "scenes": [
+  {
+   "emoji": "🐇",
+   "image": "assets/brand/stories/s_tortoise_rabbit_1.webp",
+   "narration": "ضحك الأرنب السريع من السلحفاة البطيئة، فقالت له: تعالَ نتسابق إلى الشجرة الكبيرة."
+  },
+  {
+   "emoji": "🌳",
+   "image": "assets/brand/stories/s_tortoise_rabbit_2.webp",
+   "narration": "انطلق الأرنب بسرعة، ثم قال: أنا أسبقها بكثير، سأنام قليلًا في الظل."
+  },
+  {
+   "emoji": "🐢",
+   "image": "assets/brand/stories/s_tortoise_rabbit_3.webp",
+   "narration": "ومشت السلحفاة خطوة بعد خطوة، ولم تتوقف أبدًا."
+  },
+  {
+   "emoji": "🎀",
+   "image": "assets/brand/stories/s_tortoise_rabbit_4.webp",
+   "narration": "استيقظ الأرنب، فوجد السلحفاة قد وصلت إلى الشجرة قبله!"
+  }
+ ]
+}

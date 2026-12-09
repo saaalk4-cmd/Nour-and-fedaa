@@ -1,0 +1,35 @@
+{
+ "id": "s_elephant_spring",
+ "title": "الفيل الصغير والنبع",
+ "icon": "🐘",
+ "bands": [
+  "atfal",
+  "nashia"
+ ],
+ "source_type": "educational",
+ "source_note": "حكاية من تأليف براق.",
+ "content_verified": true,
+ "lesson": "الماء نعمة: لا نُسرف فيه، ونشارك به من يحتاج.",
+ "scenes": [
+  {
+   "emoji": "💦",
+   "image": "assets/brand/stories/s_elephant_spring_1.webp",
+   "narration": "في يوم حارّ، وجد الفيل الصغير نبعًا صافيًا، فأخذ يرشّ الماء في كل مكان ويلعب."
+  },
+  {
+   "emoji": "🦌",
+   "image": "assets/brand/stories/s_elephant_spring_2.webp",
+   "narration": "وحين عطشت الغزالة والعصافير، وجدت الماء في النبع قد قلّ."
+  },
+  {
+   "emoji": "🐢",
+   "image": "assets/brand/stories/s_elephant_spring_3.webp",
+   "narration": "قالت السلحفاة الحكيمة: الماء قليل في الصيف يا صغيري، فلا نُضيّعه."
+  },
+  {
+   "emoji": "🐘",
+   "image": "assets/brand/stories/s_elephant_spring_4.webp",
+   "narration": "أخذ الفيل الماء بخرطومه بهدوء، وسقى أصحابه العطشى، وصار يأخذ من الماء قدر حاجته."
+  }
+ ]
+}

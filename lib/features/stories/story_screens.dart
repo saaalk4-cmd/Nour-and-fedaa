@@ -31,10 +31,10 @@ class StoriesShelf extends ConsumerWidget {
         onTap: () => context.push('/stories'),
         child: Row(
           children: [
-            EmojiOrText('📚', size: 40),
+            _CoverFan(stories: list),
             const SizedBox(width: 12),
             Expanded(
-              child: Text('قصص الأنبياء (${displayDigits(list.length)})',
+              child: Text('قصص مصوّرة (${displayDigits(list.length)})',
                   style: const TextStyle(
                       color: Colors.white,
                       fontSize: 22,
@@ -63,8 +63,8 @@ class StoriesScreen extends ConsumerWidget {
         ? ref.watch(allStoriesProvider)
         : ref.watch(storiesProvider(band));
     return Scaffold(
-      appBar: AppBar(
-          title: Text(drafts ? 'القصص (معاينة المراجع)' : 'قصص الأنبياء')),
+      appBar:
+          AppBar(title: Text(drafts ? 'القصص (معاينة المراجع)' : 'قصص مصوّرة')),
       body: stories.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('تعذّر تحميل القصص\n$e')),
@@ -91,7 +91,7 @@ class StoriesScreen extends ConsumerWidget {
                   onTap: () => context.push('/story/${s.id}'),
                   child: Row(
                     children: [
-                      EmojiOrText(s.icon, size: 40),
+                      _Cover(story: s),
                       const SizedBox(width: 12),
                       Expanded(
                         child: Column(
@@ -118,6 +118,82 @@ class StoriesScreen extends ConsumerWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// أغلفة أول تلات قصص مرسومة فوق بعض على رفّ الرئيسية (أو 📚 لو مفيش رسوم).
+class _CoverFan extends StatelessWidget {
+  const _CoverFan({required this.stories});
+
+  final List<Story> stories;
+
+  @override
+  Widget build(BuildContext context) {
+    final covers = [
+      for (final s in stories)
+        if (s.scenes.first.image case final image?) image,
+    ].take(3).toList();
+    if (covers.isEmpty) return const EmojiOrText('📚', size: 40);
+    return SizedBox(
+      key: const Key('stories_fan'),
+      width: 56 + 18.0 * (covers.length - 1),
+      height: 50,
+      child: Stack(
+        children: [
+          // الأولى فوق الكل وأقرب للبداية.
+          for (var i = covers.length - 1; i >= 0; i--)
+            PositionedDirectional(
+              start: 18.0 * i,
+              top: 5,
+              child: Transform.rotate(
+                angle: (i - 1) * 0.09,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: Colors.white, width: 2),
+                    boxShadow: [
+                      BoxShadow(
+                          color: Colors.black.withValues(alpha: 0.25),
+                          blurRadius: 6,
+                          offset: const Offset(0, 2)),
+                    ],
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(8),
+                    child: Image.asset(covers[i],
+                        width: 52,
+                        height: 39,
+                        cacheWidth: 156,
+                        fit: BoxFit.cover),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// غلاف القصة في القائمة: أول مشهد مرسوم، أو أيقونتها لو بلا رسوم.
+class _Cover extends StatelessWidget {
+  const _Cover({required this.story});
+
+  final Story story;
+
+  @override
+  Widget build(BuildContext context) {
+    final image = story.scenes.first.image;
+    if (image == null) return EmojiOrText(story.icon, size: 40);
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(16),
+      child: Image.asset(image,
+          key: Key('story_cover_${story.id}'),
+          width: 88,
+          height: 66,
+          cacheWidth: 264,
+          fit: BoxFit.cover),
     );
   }
 }
@@ -273,25 +349,36 @@ class _SceneView extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Container(
-            height: 220,
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [Color(0xFFBFE3F5), Color(0xFFFDF1D8)],
+          if (scene.image != null)
+            AspectRatio(
+              aspectRatio: 4 / 3,
+              child: Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(32),
+                  border: Border.all(color: const Color(0xFFE8D9B5), width: 3),
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(29),
+                  child: Image.asset(scene.image!,
+                      key: Key('story_image_$index'), fit: BoxFit.cover),
+                ),
               ),
-              borderRadius: BorderRadius.circular(32),
-              border: Border.all(color: const Color(0xFFE8D9B5), width: 3),
+            )
+          else
+            Container(
+              height: 220,
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Color(0xFFBFE3F5), Color(0xFFFDF1D8)],
+                ),
+                borderRadius: BorderRadius.circular(32),
+                border: Border.all(color: const Color(0xFFE8D9B5), width: 3),
+              ),
+              alignment: Alignment.center,
+              child: PopIn(child: EmojiOrText(scene.emoji, size: 110)),
             ),
-            alignment: Alignment.center,
-            child: scene.image != null
-                ? ClipRRect(
-                    borderRadius: BorderRadius.circular(29),
-                    child: Image.asset(scene.image!, fit: BoxFit.cover),
-                  )
-                : PopIn(child: EmojiOrText(scene.emoji, size: 110)),
-          ),
           if (scene.narration != null) ...[
             const SizedBox(height: 18),
             Text(scene.narration!,

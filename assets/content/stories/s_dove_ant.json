@@ -1,0 +1,35 @@
+{
+ "id": "s_dove_ant",
+ "title": "الحمامة والنملة",
+ "icon": "🕊️",
+ "bands": [
+  "atfal",
+  "nashia"
+ ],
+ "source_type": "educational",
+ "source_note": "حكاية قديمة يرويها الناس للأطفال، بتصرّف.",
+ "content_verified": true,
+ "lesson": "الخير الذي نصنعه يعود إلينا، وحتى الصغير يقدر أن يساعد.",
+ "scenes": [
+  {
+   "emoji": "🐜",
+   "image": "assets/brand/stories/s_dove_ant_1.webp",
+   "narration": "ذهبت نملة صغيرة إلى النهر لتشرب، فزلّت قدمها ووقعت في الماء."
+  },
+  {
+   "emoji": "🍃",
+   "image": "assets/brand/stories/s_dove_ant_2.webp",
+   "narration": "رأتها حمامة من فوق الشجرة، فألقت لها ورقة خضراء. صعدت النملة على الورقة ونجت."
+  },
+  {
+   "emoji": "🐈",
+   "image": "assets/brand/stories/s_dove_ant_3.webp",
+   "narration": "وبعد أيام، نامت الحمامة على غصن قريب من الأرض، واقترب منها قطّ يريد أن يصطادها."
+  },
+  {
+   "emoji": "🕊️",
+   "image": "assets/brand/stories/s_dove_ant_4.webp",
+   "narration": "رأت النملة القطّ، فقرصته في قدمه! فقفز القطّ، واستيقظت الحمامة وطارت بسلام."
+  }
+ ]
+}
