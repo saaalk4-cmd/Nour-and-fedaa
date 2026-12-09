@@ -128,6 +128,20 @@ void main() {
     });
   }
 
+  test('kids 2: an approved lesson fills its slot, once in the review unit',
+      () async {
+    final all = await SessionRepository().forLevel(CourseLevel.atfal2);
+    final repo = LessonRepository();
+    final wudu = <int>[];
+    for (final s in all) {
+      final l = await repo.byId(s.lessons[1]);
+      if (l.title == 'الوضوء خطوة بخطوة') wudu.add(s.n);
+    }
+    // حصته في الوحدة الأولى، ومرة واحدة بس في وحدة المراجعة (61–70)،
+    // وباقي خانات المراجعة أسئلة متنوعة متوافق عليها.
+    expect(wudu, [2, 62]);
+  });
+
   test('kids 2: reading and tracing words, not just letters', () async {
     final repo = LessonRepository();
     final traces = <String>[];

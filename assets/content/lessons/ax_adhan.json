@@ -1,0 +1,42 @@
+{
+  "id": "ax_adhan",
+  "title": "أردّد مع المؤذن",
+  "icon": "📢",
+  "section": "prayer",
+  "band": "atfal",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 611؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. روجع شرعيًا ووُوفق عليه (ورقة المراجعة 7، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_611"
+    },
+    {
+      "type": "choose",
+      "question": "إذا سمعنا النداء نقول…",
+      "options": [
+        "لا شيء",
+        "كلامًا آخر",
+        "مثل ما يقول المؤذن"
+      ],
+      "answer": 2,
+      "prompt": "📢"
+    },
+    {
+      "type": "choose",
+      "question": "من الذي ينادي للصلاة؟",
+      "options": [
+        "البائع",
+        "السائق",
+        "المؤذن"
+      ],
+      "answer": 2,
+      "prompt": "🕌"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

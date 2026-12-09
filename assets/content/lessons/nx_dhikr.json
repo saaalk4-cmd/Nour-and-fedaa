@@ -1,0 +1,42 @@
+{
+  "id": "nx_dhikr",
+  "title": "الحي والميت",
+  "icon": "💚",
+  "section": "aqeedah",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 6407؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. روجع شرعيًا ووُوفق عليه (ورقة المراجعة 7، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_6407"
+    },
+    {
+      "type": "choose",
+      "question": "مثل الذي يذكر ربه والذي لا يذكر مثل…",
+      "options": [
+        "الليل والنهار",
+        "الحي والميت",
+        "الكبير والصغير"
+      ],
+      "answer": 1,
+      "prompt": "💚"
+    },
+    {
+      "type": "choose",
+      "question": "من روى الحديث؟",
+      "options": [
+        "أبو موسى",
+        "أبو هريرة",
+        "عائشة"
+      ],
+      "answer": 0,
+      "prompt": "📜"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

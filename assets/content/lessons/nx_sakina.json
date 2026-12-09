@@ -1,0 +1,53 @@
+{
+  "id": "nx_sakina",
+  "title": "أمشي إلى الصلاة بسكينة",
+  "icon": "🚶",
+  "section": "prayer",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 636؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. روجع شرعيًا ووُوفق عليه (ورقة المراجعة 7، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_636"
+    },
+    {
+      "type": "choose",
+      "question": "إذا سمعنا الإقامة…",
+      "options": [
+        "نمشي إلى الصلاة",
+        "نجري بسرعة",
+        "نبقى في البيت"
+      ],
+      "answer": 0,
+      "prompt": "🚶"
+    },
+    {
+      "type": "choose",
+      "question": "ماذا علينا ونحن نمشي؟",
+      "options": [
+        "السكينة والوقار",
+        "الصياح",
+        "الجري"
+      ],
+      "answer": 0,
+      "prompt": "😌"
+    },
+    {
+      "type": "choose",
+      "question": "وما فاتنا من الصلاة…",
+      "options": [
+        "نتركه",
+        "نتمّه",
+        "نعيد الصلاة كلها"
+      ],
+      "answer": 1,
+      "prompt": "🕌"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

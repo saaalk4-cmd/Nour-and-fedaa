@@ -1,0 +1,42 @@
+{
+  "id": "r_m_iman",
+  "title": "إيمانًا واحتسابًا",
+  "icon": "🌙",
+  "section": "ramadan",
+  "band": "murahiqun",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 38؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. روجع شرعيًا ووُوفق عليه (ورقة المراجعة 6، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_38"
+    },
+    {
+      "type": "choose",
+      "question": "أكمل: «من صام رمضان إيمانًا و…»",
+      "options": [
+        "احتسابًا",
+        "تعبًا",
+        "عادة"
+      ],
+      "answer": 0,
+      "prompt": "🌙"
+    },
+    {
+      "type": "choose",
+      "question": "ما جزاؤه كما في الحديث؟",
+      "options": [
+        "غُفر له ما تقدّم من ذنبه",
+        "لا شيء",
+        "يأكل كثيرًا"
+      ],
+      "answer": 0,
+      "prompt": "🤲"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

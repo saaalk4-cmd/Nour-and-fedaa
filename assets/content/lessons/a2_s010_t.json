@@ -30,14 +30,14 @@
     },
     {
       "type": "choose",
-      "question": "كم صلاة نصلّي في اليوم والليلة؟",
+      "question": "كم مرة غسل اليدين إلى المرفقين في الحديث؟",
       "options": [
-        "3",
-        "5",
-        "7"
+        "مرة",
+        "ثلاث مرات",
+        "عشر مرات"
       ],
       "answer": 1,
-      "audio": "assets/audio/atfal/a_salah_five_1.mp3"
+      "prompt": "🔢"
     },
     {
       "type": "choose",

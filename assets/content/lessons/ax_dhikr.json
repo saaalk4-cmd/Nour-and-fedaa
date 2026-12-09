@@ -1,0 +1,42 @@
+{
+  "id": "ax_dhikr",
+  "title": "أذكر ربي",
+  "icon": "💚",
+  "section": "aqeedah",
+  "band": "atfal",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 6407؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. روجع شرعيًا ووُوفق عليه (ورقة المراجعة 7، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_6407"
+    },
+    {
+      "type": "choose",
+      "question": "الذي يذكر ربه مثل…",
+      "options": [
+        "النائم",
+        "الحيّ",
+        "الغائب"
+      ],
+      "answer": 1,
+      "prompt": "💚"
+    },
+    {
+      "type": "choose",
+      "question": "من الذي يذكره هذا الحديث؟",
+      "options": [
+        "صديقه",
+        "لعبته",
+        "ربّه"
+      ],
+      "answer": 2,
+      "prompt": "🤲"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

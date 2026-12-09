@@ -30,15 +30,14 @@
     },
     {
       "type": "choose",
-      "question": "من الذي جاء يسأل النبي ﷺ؟",
+      "question": "كم مرة غسل اليدين إلى المرفقين في الحديث؟",
       "options": [
-        "جبريل",
-        "تاجر",
-        "طفل"
+        "مرة",
+        "ثلاث مرات",
+        "عشر مرات"
       ],
-      "answer": 0,
-      "prompt": "❓",
-      "audio": "assets/audio/atfal/a_aqeedah_iman_1.mp3"
+      "answer": 1,
+      "prompt": "🔢"
     },
     {
       "type": "choose",

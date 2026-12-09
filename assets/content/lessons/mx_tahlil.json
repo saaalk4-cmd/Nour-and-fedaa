@@ -1,0 +1,53 @@
+{
+  "id": "mx_tahlil",
+  "title": "لا إله إلا الله وحده",
+  "icon": "💯",
+  "section": "adhkar",
+  "band": "murahiqun",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 3293؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. روجع شرعيًا ووُوفق عليه (ورقة المراجعة 7، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_3293"
+    },
+    {
+      "type": "choose",
+      "question": "كم مرة في اليوم؟",
+      "options": [
+        "ثلاث مرات",
+        "مائة مرة",
+        "مرة"
+      ],
+      "answer": 1,
+      "prompt": "💯"
+    },
+    {
+      "type": "choose",
+      "question": "كانت له عدل…",
+      "options": [
+        "عشر رقاب",
+        "مائة رقبة",
+        "رقبة واحدة"
+      ],
+      "answer": 0,
+      "prompt": "⚖️"
+    },
+    {
+      "type": "choose",
+      "question": "وتُمحى عنه…",
+      "options": [
+        "عشر سيئات",
+        "لا شيء",
+        "مائة سيئة"
+      ],
+      "answer": 2,
+      "prompt": "✨"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

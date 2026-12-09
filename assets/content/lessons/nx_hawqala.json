@@ -1,0 +1,42 @@
+{
+  "id": "nx_hawqala",
+  "title": "كنز من كنوز الجنة",
+  "icon": "💎",
+  "section": "aqeedah",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 6409؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. روجع شرعيًا ووُوفق عليه (ورقة المراجعة 7، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_6409"
+    },
+    {
+      "type": "choose",
+      "question": "ما الكلمة التي هي من كنز الجنة؟",
+      "options": [
+        "صباح الخير",
+        "لا حول ولا قوة إلا بالله",
+        "شكرًا"
+      ],
+      "answer": 1,
+      "prompt": "💎"
+    },
+    {
+      "type": "choose",
+      "question": "قال النبي ﷺ: «فإنكم لا تدعون أصمّ ولا…»",
+      "options": [
+        "نائمًا",
+        "غائبًا",
+        "بعيدًا"
+      ],
+      "answer": 1,
+      "prompt": "👂"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

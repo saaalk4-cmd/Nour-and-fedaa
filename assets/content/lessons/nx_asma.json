@@ -1,0 +1,42 @@
+{
+  "id": "nx_asma",
+  "title": "تسعة وتسعون اسمًا",
+  "icon": "✨",
+  "section": "aqeedah",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 7392؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. روجع شرعيًا ووُوفق عليه (ورقة المراجعة 7، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_7392"
+    },
+    {
+      "type": "choose",
+      "question": "كم اسمًا لله في الحديث؟",
+      "options": [
+        "مائة إلا واحدًا",
+        "مائة",
+        "خمسون"
+      ],
+      "answer": 0,
+      "prompt": "✨"
+    },
+    {
+      "type": "choose",
+      "question": "ما جزاء من أحصاها؟",
+      "options": [
+        "دخل الجنة",
+        "كثر ماله",
+        "لا شيء"
+      ],
+      "answer": 0,
+      "prompt": "🌳"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

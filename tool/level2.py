@@ -89,6 +89,7 @@ class Level:
             attach(d, self.key)
             self._write(d)
         rev = [0]
+        in_review = 0  # كام خانة إيمان اتملت في وحدة المراجعة
 
         def next_review():
             r = earlier[rev[0] % len(earlier)]
@@ -123,9 +124,12 @@ class Level:
                     b = arr[(k - 1) // 2]
                 elif k in (2, 4, 6, 8):
                     draft_id = unit_drafts[k // 2 - 1] if unit_drafts else None
-                    if draft_id is None:  # وحدة المراجعة: مسودات الوحدات اللي اتوافق عليها بالدور.
+                    if draft_id is None:
+                        # وحدة المراجعة: كل درس اتوافق عليه مرة واحدة بالدور، ولو
+                        # المعتمد أقل من الخانات، الباقي مراجعة لأسئلة متوافق عليها.
                         ok = [x for u in units for x in (u[2] or []) if x in approved]
-                        draft_id = ok[slot % len(ok)] if ok else None
+                        draft_id = ok[in_review] if in_review < len(ok) else None
+                        in_review += 1
                     f = self._faith_slot(sid, draft_id, pool, slot)
                     slot += 1
                     attach(f, self.key)

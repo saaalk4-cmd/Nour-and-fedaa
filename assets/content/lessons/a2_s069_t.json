@@ -10,15 +10,14 @@
   "steps": [
     {
       "type": "choose",
-      "question": "أيّ هذه من أركان الإسلام؟",
+      "question": "كم مرة غسل اليدين إلى المرفقين في الحديث؟",
       "options": [
-        "إقام الصلاة",
-        "اللعب",
-        "النوم"
+        "مرة",
+        "ثلاث مرات",
+        "عشر مرات"
       ],
-      "answer": 0,
-      "prompt": "🕌",
-      "audio": "assets/audio/atfal/a_aqeedah_pillars_2.mp3"
+      "answer": 1,
+      "prompt": "🔢"
     },
     {
       "type": "choose",

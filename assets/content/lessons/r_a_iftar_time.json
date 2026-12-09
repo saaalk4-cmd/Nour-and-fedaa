@@ -1,0 +1,42 @@
+{
+  "id": "r_a_iftar_time",
+  "title": "وقت الإفطار",
+  "icon": "🌅",
+  "section": "ramadan",
+  "band": "atfal",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 1954؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. روجع شرعيًا ووُوفق عليه (ورقة المراجعة 6، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_1954"
+    },
+    {
+      "type": "choose",
+      "question": "متى يُفطر الصائم كما في الحديث؟",
+      "options": [
+        "إذا طلعت الشمس",
+        "عند الظهر",
+        "إذا غربت الشمس"
+      ],
+      "answer": 2,
+      "prompt": "🌅"
+    },
+    {
+      "type": "choose",
+      "question": "ما الذي يُقبل في الحديث؟",
+      "options": [
+        "الليل",
+        "النهار",
+        "المطر"
+      ],
+      "answer": 0,
+      "prompt": "🌙"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

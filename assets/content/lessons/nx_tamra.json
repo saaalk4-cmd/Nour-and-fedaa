@@ -1,0 +1,42 @@
+{
+  "id": "nx_tamra",
+  "title": "ولو بشق تمرة",
+  "icon": "🌴",
+  "section": "akhlaq",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 6023؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. روجع شرعيًا ووُوفق عليه (ورقة المراجعة 7، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_6023"
+    },
+    {
+      "type": "choose",
+      "question": "اتقوا النار ولو بـ…",
+      "options": [
+        "شق تمرة",
+        "كيس ذهب",
+        "بيت كبير"
+      ],
+      "answer": 0,
+      "prompt": "🌴"
+    },
+    {
+      "type": "choose",
+      "question": "فإن لم تجد…",
+      "options": [
+        "فبكلمة طيبة",
+        "فلا شيء",
+        "فاسكت"
+      ],
+      "answer": 0,
+      "prompt": "💬"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

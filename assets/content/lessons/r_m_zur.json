@@ -1,0 +1,31 @@
+{
+  "id": "r_m_zur",
+  "title": "صيام اللسان",
+  "icon": "🤐",
+  "section": "ramadan",
+  "band": "murahiqun",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 1903؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. روجع شرعيًا ووُوفق عليه (ورقة المراجعة 6، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_1903"
+    },
+    {
+      "type": "choose",
+      "question": "من لم يدَع ماذا، فليس لله حاجة في أن يدع طعامه وشرابه؟",
+      "options": [
+        "قول الزور والعمل به",
+        "النوم",
+        "اللعب"
+      ],
+      "answer": 0,
+      "prompt": "🤐"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

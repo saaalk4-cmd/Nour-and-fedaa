@@ -1,52 +1,51 @@
 {
   "id": "a2_s002_f",
-  "title": "أتذكّر ما تعلّمت",
-  "icon": "🔁",
+  "title": "الوضوء خطوة بخطوة",
+  "icon": "💧",
   "section": "course",
   "band": "atfal",
   "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: a_salah_five، a_salah_wudu، a_salah_takbir.",
+  "source_note": "صحيح البخاري 159؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه.",
   "content_verified": true,
   "steps": [
     {
-      "type": "choose",
-      "question": "كم صلاة نصلّي في اليوم والليلة؟",
-      "options": [
-        "3",
-        "5",
-        "7"
+      "type": "hadith",
+      "hadith": "bukhari_159"
+    },
+    {
+      "type": "order",
+      "question": "رتّب خطوات الوضوء",
+      "items": [
+        "غسل الكفين",
+        "المضمضة والاستنشاق",
+        "غسل الوجه",
+        "غسل اليدين إلى المرفقين",
+        "مسح الرأس",
+        "غسل الرجلين"
       ],
-      "answer": 1,
-      "audio": "assets/audio/atfal/a_salah_five_1.mp3"
+      "pictures": [
+        "🤲",
+        "💧",
+        "🙂",
+        "💪",
+        "💦",
+        "🦶"
+      ]
     },
     {
       "type": "choose",
-      "question": "كم مرة غسل عثمان رضي الله عنه وجهه؟",
+      "question": "كم مرة غسل اليدين إلى المرفقين في الحديث؟",
       "options": [
         "مرة",
         "ثلاث مرات",
         "عشر مرات"
       ],
       "answer": 1,
-      "prompt": "🙂",
-      "audio": "assets/audio/atfal/a_salah_wudu_2.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "ماذا يقول حين يرفع من الركوع؟",
-      "options": [
-        "الله أكبر",
-        "آمين",
-        "سمع الله لمن حمده"
-      ],
-      "answer": 2,
-      "prompt": "⬆️",
-      "audio": "assets/audio/atfal/a_salah_takbir_3.mp3"
+      "prompt": "🔢"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

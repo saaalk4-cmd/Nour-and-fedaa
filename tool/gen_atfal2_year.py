@@ -20,7 +20,8 @@ L = Level('atfal2', 'atfal', 'a2', 'gen_atfal2_year.py')
 ar, draft = L.ar, L.draft
 
 # المسودات اللي وافق عليها المراجع الشرعي (فاضية لحد أول دفعة).
-APPROVED: set[str] = set()
+# صور «الوضوء خطوة بخطوة» وافق عليها المراجع (9 ديسمبر 2026، بتأكيد صاحب المشروع).
+APPROVED: set[str] = {'d_a2_wudu_steps'}
 
 
 def pics(items, k0):

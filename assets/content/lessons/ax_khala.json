@@ -1,0 +1,42 @@
+{
+  "id": "ax_khala",
+  "title": "دعاء دخول الخلاء",
+  "icon": "🚪",
+  "section": "adhkar",
+  "band": "atfal",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 142؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. روجع شرعيًا ووُوفق عليه (ورقة المراجعة 7، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_142"
+    },
+    {
+      "type": "choose",
+      "question": "متى كان النبي ﷺ يقول هذا الدعاء؟",
+      "options": [
+        "إذا أكل",
+        "إذا دخل الخلاء",
+        "إذا نام"
+      ],
+      "answer": 1,
+      "prompt": "🚪"
+    },
+    {
+      "type": "choose",
+      "question": "بماذا يبدأ الدعاء؟",
+      "options": [
+        "الحمد لله",
+        "السلام عليكم",
+        "اللهم إني أعوذ بك"
+      ],
+      "answer": 2,
+      "prompt": "🤲"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

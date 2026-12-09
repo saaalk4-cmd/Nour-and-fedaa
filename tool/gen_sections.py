@@ -14,7 +14,9 @@ DRAFTS = os.path.join(ROOT, 'content/drafts/sections')
 LESSONS = os.path.join(ROOT, 'assets/content/lessons')
 
 # المعرّفات اللي وافق عليها المراجع (مع رقم ورقة المراجعة والتاريخ).
-APPROVED = {}
+# وافق المراجع الشرعي على الورقة كلها (ورقة المراجعة 7، 9 ديسمبر 2026، بتأكيد صاحب المشروع).
+_NOTE = 'روجع شرعيًا ووُوفق عليه (ورقة المراجعة 7، 9 ديسمبر 2026، بتأكيد صاحب المشروع).'
+APPROVED = None  # يتملا تحت بعد DRAFT_LIST
 
 
 def q(question, options, answer, prompt='❓'):
@@ -264,6 +266,9 @@ DRAFT_LIST = [
         q('«وسكّنوا ولا…»', ['تنفّروا', 'تضحكوا', 'تناموا'], 0, '🤝'),
     ]),
 ]
+
+
+APPROVED = {d['id']: _NOTE for d in DRAFT_LIST}
 
 
 def main():

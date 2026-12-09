@@ -13,7 +13,9 @@ DRAFTS = os.path.join(ROOT, 'content/drafts/ramadan')
 LESSONS = os.path.join(ROOT, 'assets/content/lessons')
 
 # المعرّفات اللي وافق عليها المراجع (مع رقم ورقة المراجعة والتاريخ).
-APPROVED = {}
+# وافق المراجع الشرعي على الورقة كلها (ورقة المراجعة 6، 9 ديسمبر 2026، بتأكيد صاحب المشروع).
+_NOTE = 'روجع شرعيًا ووُوفق عليه (ورقة المراجعة 6، 9 ديسمبر 2026، بتأكيد صاحب المشروع).'
+APPROVED = None  # يتملا تحت بعد DRAFT_LIST
 
 def q(question, options, answer, prompt):
     return {'type': 'choose', 'question': question, 'options': options,
@@ -76,6 +78,9 @@ DRAFT_LIST = [
         q('ما جزاؤه كما في الحديث؟', ['غُفر له ما تقدّم من ذنبه', 'لا شيء', 'يأكل كثيرًا'], 0, '🤲'),
     ]),
 ]
+
+
+APPROVED = {d['id']: _NOTE for d in DRAFT_LIST}
 
 
 def main():

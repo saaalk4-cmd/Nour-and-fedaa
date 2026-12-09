@@ -41,15 +41,24 @@ void main() {
 
   test('salah: five prayers and the fard rak`ah counts are correct', () async {
     final lessons = await repo.bySection('prayer', AgeBand.atfal);
-    expect(lessons.map((l) => l.id),
-        ['a_salah_five', 'a_salah_wudu', 'a_salah_rakat', 'a_salah_takbir']);
+    // دروس القسم المعتمدة (ورقة المراجعة 7) في المستوى الأول بعد الوضوء.
+    expect(lessons.map((l) => l.id), [
+      'a_salah_five',
+      'a_salah_wudu',
+      'ax_adhan',
+      'ax_masjid',
+      'ax_salah_order',
+      'a_salah_rakat',
+      'a_salah_takbir',
+    ]);
+    Lesson byId(String id) => lessons.firstWhere((l) => l.id == id);
     String correct(LessonStep s) => s.options[s.answer];
 
-    final five = _chooses(lessons[0]).toList();
+    final five = _chooses(byId('a_salah_five')).toList();
     expect(correct(five[0]), '5');
     expect(five.skip(1).map(correct), ['الفجر', 'العصر', 'المغرب', 'العشاء']);
 
-    final rakat = _chooses(lessons[2]).map(correct).toList();
+    final rakat = _chooses(byId('a_salah_rakat')).map(correct).toList();
     // الفجر، الظهر، العصر، المغرب، العشاء
     expect(rakat, ['2', '4', '4', '3', '4']);
   });
@@ -87,11 +96,7 @@ void moreContentTests() {
 
   test('akhlaq for 5-7 is general educational content', () async {
     final lessons = await repo.bySection('akhlaq', AgeBand.atfal);
-    expect(lessons.length, 5);
-    for (final l in lessons) {
-      expect(l.sourceType, 'educational');
-      expect(_chooses(l).length, greaterThanOrEqualTo(3));
-    }
+    _expectGeneralPlusApproved(lessons, general: 5, prefix: 'ax_');
   });
 
   test('older bands now have Arabic lessons', () async {
@@ -128,13 +133,30 @@ void moreContentTests() {
 void olderAkhlaqTests() {
   test('akhlaq for 8-11 and 12-14: general educational scenarios', () async {
     final repo = LessonRepository();
-    for (final band in [AgeBand.nashia, AgeBand.murahiqun]) {
+    for (final (band, prefix) in [
+      (AgeBand.nashia, 'nx_'),
+      (AgeBand.murahiqun, 'mx_'),
+    ]) {
       final lessons = await repo.bySection('akhlaq', band);
-      expect(lessons.length, 4, reason: band.name);
-      for (final l in lessons) {
-        expect(l.sourceType, 'educational');
-        expect(_chooses(l).length, greaterThanOrEqualTo(3));
-      }
+      _expectGeneralPlusApproved(lessons, general: 4, prefix: prefix);
     }
   });
+}
+
+/// دروس الأخلاق العامة (تربوية) بعددها، والباقي دروس القسم اللي وافق عليها
+/// المراجع (ورقة المراجعة 7) وكلها من أحاديث صحيحة.
+void _expectGeneralPlusApproved(List<Lesson> lessons,
+    {required int general, required String prefix}) {
+  final educational = lessons.where((l) => l.sourceType == 'educational');
+  expect(educational.length, general, reason: prefix);
+  for (final l in educational) {
+    expect(_chooses(l).length, greaterThanOrEqualTo(3), reason: l.id);
+  }
+  final others = lessons.where((l) => l.sourceType != 'educational');
+  expect(others, isNotEmpty, reason: prefix);
+  for (final l in others) {
+    expect(l.id, startsWith(prefix));
+    expect(l.sourceType, 'sahih_sunnah', reason: l.id);
+    expect(l.contentVerified, isTrue, reason: l.id);
+  }
 }

@@ -1,0 +1,42 @@
+{
+  "id": "ax_asma",
+  "title": "أسماء الله",
+  "icon": "✨",
+  "section": "aqeedah",
+  "band": "atfal",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 7392؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. روجع شرعيًا ووُوفق عليه (ورقة المراجعة 7، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_7392"
+    },
+    {
+      "type": "choose",
+      "question": "كم اسمًا لله في الحديث؟",
+      "options": [
+        "تسعة وتسعون",
+        "عشرة",
+        "خمسة"
+      ],
+      "answer": 0,
+      "prompt": "✨"
+    },
+    {
+      "type": "choose",
+      "question": "من أحصاها دخل…",
+      "options": [
+        "المدرسة",
+        "البيت",
+        "الجنة"
+      ],
+      "answer": 2,
+      "prompt": "🌳"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "nx_khala",
+  "title": "دعاء الخلاء",
+  "icon": "🚪",
+  "section": "adhkar",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 142؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. روجع شرعيًا ووُوفق عليه (ورقة المراجعة 7، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_142"
+    },
+    {
+      "type": "choose",
+      "question": "ماذا كان النبي ﷺ يقول إذا دخل الخلاء؟",
+      "options": [
+        "بسم الله الرحمن الرحيم",
+        "اللهم إني أعوذ بك من الخبث والخبائث",
+        "الحمد لله"
+      ],
+      "answer": 1,
+      "prompt": "🚪"
+    },
+    {
+      "type": "choose",
+      "question": "من روى الحديث؟",
+      "options": [
+        "أنس",
+        "معاذ",
+        "جابر"
+      ],
+      "answer": 0,
+      "prompt": "📜"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}

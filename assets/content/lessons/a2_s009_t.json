@@ -10,15 +10,14 @@
   "steps": [
     {
       "type": "choose",
-      "question": "كم مرة غسل عثمان رضي الله عنه وجهه؟",
+      "question": "كم مرة غسل اليدين إلى المرفقين في الحديث؟",
       "options": [
         "مرة",
         "ثلاث مرات",
         "عشر مرات"
       ],
       "answer": 1,
-      "prompt": "🙂",
-      "audio": "assets/audio/atfal/a_salah_wudu_2.mp3"
+      "prompt": "🔢"
     },
     {
       "type": "choose",

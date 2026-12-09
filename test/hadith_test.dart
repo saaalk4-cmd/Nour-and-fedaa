@@ -170,14 +170,15 @@ void main() {
         }
       }
     }
-    expect((await repo.bySection('adhkar', AgeBand.atfal)).length, 5);
-    expect((await repo.bySection('aqeedah', AgeBand.atfal)).length, 4);
-    expect((await repo.bySection('aqeedah', AgeBand.nashia)).length, 1);
-    expect((await repo.bySection('aqeedah', AgeBand.murahiqun)).length, 1);
-    expect((await repo.bySection('prayer', AgeBand.nashia)).length, 1);
-    expect((await repo.bySection('prayer', AgeBand.murahiqun)).length, 1);
-    expect((await repo.bySection('adhkar', AgeBand.nashia)).length, 1);
-    expect((await repo.bySection('adhkar', AgeBand.murahiqun)).length, 2);
+    // الأعداد تشمل دروس الأقسام المعتمدة (ورقة المراجعة 7).
+    expect((await repo.bySection('adhkar', AgeBand.atfal)).length, 7);
+    expect((await repo.bySection('aqeedah', AgeBand.atfal)).length, 6);
+    expect((await repo.bySection('aqeedah', AgeBand.nashia)).length, 6);
+    expect((await repo.bySection('aqeedah', AgeBand.murahiqun)).length, 6);
+    expect((await repo.bySection('prayer', AgeBand.nashia)).length, 5);
+    expect((await repo.bySection('prayer', AgeBand.murahiqun)).length, 5);
+    expect((await repo.bySection('adhkar', AgeBand.nashia)).length, 5);
+    expect((await repo.bySection('adhkar', AgeBand.murahiqun)).length, 6);
   });
 
   testWidgets('hadith step shows the text, narrator and reference', (t) async {

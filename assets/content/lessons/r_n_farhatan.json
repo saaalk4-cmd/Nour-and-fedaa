@@ -1,0 +1,53 @@
+{
+  "id": "r_n_farhatan",
+  "title": "فرحتا الصائم",
+  "icon": "😊",
+  "section": "ramadan",
+  "band": "nashia",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 1904؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. روجع شرعيًا ووُوفق عليه (ورقة المراجعة 6، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
+  "content_verified": true,
+  "steps": [
+    {
+      "type": "hadith",
+      "hadith": "bukhari_1904"
+    },
+    {
+      "type": "choose",
+      "question": "كم فرحة للصائم في الحديث؟",
+      "options": [
+        "فرحة واحدة",
+        "فرحتان",
+        "ثلاث فرحات"
+      ],
+      "answer": 1,
+      "prompt": "😊"
+    },
+    {
+      "type": "choose",
+      "question": "متى يفرح الصائم الفرحة الأولى؟",
+      "options": [
+        "إذا أفطر",
+        "إذا نام",
+        "إذا تسحّر"
+      ],
+      "answer": 0,
+      "prompt": "🌅"
+    },
+    {
+      "type": "choose",
+      "question": "ماذا يقول الصائم إذا سابّه أحد؟",
+      "options": [
+        "أنا أقوى منك",
+        "إني امرؤ صائم",
+        "لا شيء"
+      ],
+      "answer": 1,
+      "prompt": "🤐"
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ]
+}
