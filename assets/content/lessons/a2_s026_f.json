@@ -17,7 +17,8 @@
         "يونس"
       ],
       "answer": 0,
-      "prompt": "🔥"
+      "prompt": "🔥",
+      "audio": "assets/audio/atfal2/t_047a5121a936.mp3"
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "عيسى"
       ],
       "answer": 1,
-      "prompt": "🕋"
+      "prompt": "🕋",
+      "audio": "assets/audio/atfal2/t_7506ea67c408.mp3"
     },
     {
       "type": "choose",
@@ -39,11 +41,13 @@
         "الخليل"
       ],
       "answer": 2,
-      "prompt": "💗"
+      "prompt": "💗",
+      "audio": "assets/audio/atfal2/t_d2f4e59fc3c2.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

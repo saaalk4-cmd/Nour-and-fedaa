@@ -17,7 +17,8 @@
         "في بيته"
       ],
       "answer": 0,
-      "prompt": "🐋"
+      "prompt": "🐋",
+      "audio": "assets/audio/atfal2/t_042db8086e26.mp3"
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "وبحمدك"
       ],
       "answer": 1,
-      "prompt": "🤲"
+      "prompt": "🤲",
+      "audio": "assets/audio/atfal2/t_bd4242ecd16a.mp3"
     },
     {
       "type": "choose",
@@ -39,11 +41,13 @@
         "نجّاه من الغم"
       ],
       "answer": 2,
-      "prompt": "✨"
+      "prompt": "✨",
+      "audio": "assets/audio/atfal2/t_7142a57f71d3.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

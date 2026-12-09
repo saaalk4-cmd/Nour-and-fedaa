@@ -17,7 +17,8 @@
         "نار"
       ],
       "answer": 1,
-      "prompt": "🏺"
+      "prompt": "🏺",
+      "audio": "assets/audio/atfal2/t_eeec67316189.mp3"
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "عبادة الله وحده"
       ],
       "answer": 2,
-      "prompt": "☝️"
+      "prompt": "☝️",
+      "audio": "assets/audio/atfal2/t_0fecf8b785b7.mp3"
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "يونس"
       ],
       "answer": 0,
-      "prompt": "🔥"
+      "prompt": "🔥",
+      "audio": "assets/audio/atfal2/t_047a5121a936.mp3"
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "أصحاب الفيل"
       ],
       "answer": 1,
-      "prompt": "🏜️"
+      "prompt": "🏜️",
+      "audio": "assets/audio/atfal2/t_a63a8824f0d8.mp3"
     },
     {
       "type": "choose",
@@ -71,7 +75,8 @@
         "زَيْتٌ",
         "نَحْلَةٌ"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/atfal2/t_7efaacd74486.mp3"
     },
     {
       "type": "reward",

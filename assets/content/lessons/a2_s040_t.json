@@ -17,7 +17,8 @@
         "بَارِدٍ"
       ],
       "answer": 2,
-      "prompt": "🧥"
+      "prompt": "🧥",
+      "audio": "assets/audio/atfal2/t_3a1d5f447fcf.mp3"
     },
     {
       "type": "choose",
@@ -39,7 +40,8 @@
         "جبلًا"
       ],
       "answer": 0,
-      "prompt": "⭐"
+      "prompt": "⭐",
+      "audio": "assets/audio/atfal2/t_dee99c6f5303.mp3"
     },
     {
       "type": "choose",
@@ -50,11 +52,13 @@
         "سفينة كبيرة"
       ],
       "answer": 1,
-      "prompt": "📦"
+      "prompt": "📦",
+      "audio": "assets/audio/atfal2/t_9bb2d2ab01bf.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

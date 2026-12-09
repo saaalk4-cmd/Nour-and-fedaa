@@ -16,7 +16,8 @@
         "طَالِبَةٌ",
         "طَالِبَانِ"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/atfal2/t_91776834ba26.mp3"
     },
     {
       "type": "choose",
@@ -27,7 +28,8 @@
         "وَرْدَانِ"
       ],
       "answer": 0,
-      "prompt": "🌹🌹"
+      "prompt": "🌹🌹",
+      "audio": "assets/audio/atfal2/t_fec0d30c73ae.mp3"
     },
     {
       "type": "choose",
@@ -50,7 +52,8 @@
         "تاهوا"
       ],
       "answer": 1,
-      "prompt": "🌊"
+      "prompt": "🌊",
+      "audio": "assets/audio/atfal2/t_ab76115c05d0.mp3"
     },
     {
       "type": "reward",

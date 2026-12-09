@@ -17,7 +17,8 @@
         "اذهبوا عني"
       ],
       "answer": 1,
-      "prompt": "🤝"
+      "prompt": "🤝",
+      "audio": "assets/audio/atfal2/t_dd68734c901c.mp3"
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "موسى"
       ],
       "answer": 2,
-      "prompt": "📜"
+      "prompt": "📜",
+      "audio": "assets/audio/atfal2/t_818440b51bbc.mp3"
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "في بيته"
       ],
       "answer": 0,
-      "prompt": "🐋"
+      "prompt": "🐋",
+      "audio": "assets/audio/atfal2/t_042db8086e26.mp3"
     },
     {
       "type": "choose",
@@ -61,7 +64,8 @@
         "تحت الطاولة"
       ],
       "answer": 2,
-      "prompt": "🐱"
+      "prompt": "🐱",
+      "audio": "assets/audio/atfal2/t_319423f8e06e.mp3"
     },
     {
       "type": "choose",
@@ -72,11 +76,13 @@
         "الشاي"
       ],
       "answer": 0,
-      "prompt": "🥛"
+      "prompt": "🥛",
+      "audio": "assets/audio/atfal2/t_49dbc9b58110.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

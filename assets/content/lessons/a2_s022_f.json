@@ -29,7 +29,8 @@
         "نار"
       ],
       "answer": 1,
-      "prompt": "🏺"
+      "prompt": "🏺",
+      "audio": "assets/audio/atfal2/t_eeec67316189.mp3"
     },
     {
       "type": "choose",
@@ -40,7 +41,8 @@
         "تاب إلى الله فتاب عليه"
       ],
       "answer": 2,
-      "prompt": "🤲"
+      "prompt": "🤲",
+      "audio": "assets/audio/atfal2/t_39281d494639.mp3"
     },
     {
       "type": "reward",

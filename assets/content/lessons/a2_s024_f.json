@@ -17,7 +17,8 @@
         "جسرًا"
       ],
       "answer": 0,
-      "prompt": "⛵"
+      "prompt": "⛵",
+      "audio": "assets/audio/atfal2/t_b92042b1f9de.mp3"
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "تاهوا"
       ],
       "answer": 1,
-      "prompt": "🌊"
+      "prompt": "🌊",
+      "audio": "assets/audio/atfal2/t_ab76115c05d0.mp3"
     },
     {
       "type": "choose",
@@ -39,11 +41,13 @@
         "عبادة الله وحده"
       ],
       "answer": 2,
-      "prompt": "☝️"
+      "prompt": "☝️",
+      "audio": "assets/audio/atfal2/t_0fecf8b785b7.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }
