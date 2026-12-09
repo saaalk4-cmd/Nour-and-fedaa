@@ -347,7 +347,10 @@ class _MascotState extends State<Mascot> with TickerProviderStateMixin {
         height: widget.size,
         gaplessPlayback: true,
         semanticLabel: 'فانوس براق');
-    final body = AnimatedBuilder(
+    // الطفو شغّال طول الوقت: حدود رسم خاصة بيه، فكل إطار يعيد رسم الفانوس بس
+    // مش الشاشة اللي حواليه.
+    final body = RepaintBoundary(
+        child: AnimatedBuilder(
       animation: Listenable.merge([_float, _hop]),
       builder: (_, child) {
         final f = Curves.easeInOut.transform(_float.value);
@@ -366,7 +369,7 @@ class _MascotState extends State<Mascot> with TickerProviderStateMixin {
         );
       },
       child: img,
-    );
+    ));
     if (!widget.interactive) return body;
     return Semantics(
       button: true,

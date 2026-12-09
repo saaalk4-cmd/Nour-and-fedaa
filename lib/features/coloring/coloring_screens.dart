@@ -175,6 +175,9 @@ class _PageArt extends ConsumerWidget {
         else
           FillLayer(map: map, fills: fills, stride: stride),
         Image.asset(page.lines,
+            // في شبكة الكتاب الصفحة صغيرة: نفك الخطوط بنص حجمها بدل 1024
+            // كاملة (8 صفحات = 8 ميجا بدل 32 على الموبايلات الضعيفة).
+            cacheWidth: stride > 1 ? 512 : null,
             fit: BoxFit.fill,
             excludeFromSemantics: true,
             filterQuality: FilterQuality.medium,

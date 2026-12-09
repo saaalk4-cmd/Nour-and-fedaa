@@ -175,6 +175,12 @@ void main() {
         expect(find.byKey(Key('coloring_page_${p.id}')), findsOneWidget);
         expect(find.text(p.name), findsOneWidget);
       }
+      // صور الشبكة تتفك صغيرة (512) مش 1024 كاملة.
+      final img = t.widget<Image>(find.descendant(
+          of: find.byKey(const Key('coloring_page_mosque')),
+          matching: find.byType(Image)));
+      expect(img.image, isA<ResizeImage>());
+      expect((img.image as ResizeImage).width, 512);
     });
 
     testWidgets('little ones see the pictures without words', (t) async {
