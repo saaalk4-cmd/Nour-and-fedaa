@@ -17,7 +17,8 @@
         "آمين"
       ],
       "answer": 1,
-      "prompt": "🧍"
+      "prompt": "🧍",
+      "audio": "assets/audio/atfal2/t_373ca9231852.mp3"
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "ثلاث سجدات"
       ],
       "answer": 0,
-      "prompt": "🔢"
+      "prompt": "🔢",
+      "audio": "assets/audio/atfal2/t_cd218cf51c16.mp3"
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "الأذان"
       ],
       "answer": 0,
-      "prompt": "🧎"
+      "prompt": "🧎",
+      "audio": "assets/audio/atfal2/t_6fccf1be1138.mp3"
     },
     {
       "type": "choose",

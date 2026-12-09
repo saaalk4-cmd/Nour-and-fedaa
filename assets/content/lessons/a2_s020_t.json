@@ -17,7 +17,8 @@
         "ا"
       ],
       "answer": 1,
-      "prompt": "🏠"
+      "prompt": "🏠",
+      "audio": "assets/audio/atfal2/t_9c480125b6f9.mp3"
     },
     {
       "type": "choose",
@@ -39,7 +40,8 @@
         "آمين"
       ],
       "answer": 1,
-      "prompt": "🧍"
+      "prompt": "🧍",
+      "audio": "assets/audio/atfal2/t_373ca9231852.mp3"
     },
     {
       "type": "choose",
@@ -50,7 +52,8 @@
         "سورة الأعلى"
       ],
       "answer": 2,
-      "prompt": "📖"
+      "prompt": "📖",
+      "audio": "assets/audio/atfal2/t_cf44bbaf613e.mp3"
     },
     {
       "type": "reward",

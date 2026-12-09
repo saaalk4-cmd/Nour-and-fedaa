@@ -17,7 +17,8 @@
         "سمع الله لمن حمده"
       ],
       "answer": 1,
-      "prompt": "🤲"
+      "prompt": "🤲",
+      "audio": "assets/audio/atfal2/t_26adc6cb87f9.mp3"
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "سورة الأعلى"
       ],
       "answer": 2,
-      "prompt": "📖"
+      "prompt": "📖",
+      "audio": "assets/audio/atfal2/t_cf44bbaf613e.mp3"
     },
     {
       "type": "choose",
@@ -39,11 +41,13 @@
         "ثلاث سجدات"
       ],
       "answer": 0,
-      "prompt": "🔢"
+      "prompt": "🔢",
+      "audio": "assets/audio/atfal2/t_cd218cf51c16.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

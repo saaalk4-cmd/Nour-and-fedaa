@@ -17,7 +17,8 @@
         "الأذان"
       ],
       "answer": 0,
-      "prompt": "🧎"
+      "prompt": "🧎",
+      "audio": "assets/audio/atfal2/t_6fccf1be1138.mp3"
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "نصفّق"
       ],
       "answer": 1,
-      "prompt": "👋"
+      "prompt": "👋",
+      "audio": "assets/audio/atfal2/t_9c1392f7abc8.mp3"
     },
     {
       "type": "choose",
@@ -39,11 +41,13 @@
         "اليسار"
       ],
       "answer": 2,
-      "prompt": "↩️"
+      "prompt": "↩️",
+      "audio": "assets/audio/atfal2/t_a67ee7e5cc2a.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

@@ -38,7 +38,8 @@
         "إبراهيم"
       ],
       "answer": 0,
-      "prompt": "🌍"
+      "prompt": "🌍",
+      "audio": "assets/audio/atfal2/t_9f375857eef7.mp3"
     },
     {
       "type": "choose",
@@ -55,5 +56,6 @@
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }
