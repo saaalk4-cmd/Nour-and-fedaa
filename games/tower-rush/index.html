@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+<meta name="theme-color" content="#070b18" />
+<title>برج الكرين</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%; overflow: hidden; background: #070b18;
+    touch-action: none; -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none; user-select: none;
+    font-family: "Noto Naskh Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+  }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  .hud {
+    position: fixed; top: max(16px, env(safe-area-inset-top)); left: 0; right: 0;
+    text-align: center; color: #fff; pointer-events: none;
+    text-shadow: 0 2px 10px rgba(0,0,0,.45);
+  }
+  #score { font-size: 64px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+  #best { font-size: 16px; opacity: .9; margin-top: 6px; }
+  .screen {
+    position: fixed; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 12px; padding: 24px;
+    background: rgba(7,11,24,.6); color: #fff; text-align: center;
+    pointer-events: none; transition: opacity .3s;
+  }
+  .screen.hidden { opacity: 0; visibility: hidden; }
+  .screen h1 { font-size: 46px; margin: 0; font-weight: 800; text-shadow: 0 4px 16px rgba(0,0,0,.5); }
+  .screen p { margin: 0; font-size: 18px; opacity: .92; line-height: 1.8; max-width: 330px; }
+  .stat { font-size: 22px; font-weight: 700; }
+  .stat b { color: #ffc53d; font-variant-numeric: tabular-nums; }
+  .record { font-size: 20px; font-weight: 800; color: #ffe066; }
+  .pill {
+    margin-top: 14px; background: #ffc53d; color: #1a1200; font-weight: 800;
+    font-size: 20px; padding: 12px 28px; border-radius: 999px; box-shadow: 0 6px 0 #c48a00;
+  }
+  .pulse { animation: pulse 1.2s ease-in-out infinite; }
+  @keyframes pulse { 50% { transform: scale(1.07); } }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hud">
+  <div id="score">0</div>
+  <div id="best"></div>
+</div>
+
+<div id="start" class="screen">
+  <h1>برج الكرين</h1>
+  <p>اضبط اللحظة المناسبة وأسقط الكتلة فوق البرج. الإسقاط الدقيق يكافئك بنقطتين، والخطأ يقطع جزءًا من الكتلة.</p>
+  <div class="pill pulse">اضغط للبدء</div>
+</div>
+
+<div id="over" class="screen hidden">
+  <h1>انتهت اللعبة</h1>
+  <div class="stat">النقاط: <b id="finalScore">0</b></div>
+  <div class="stat">أعلى نتيجة: <b id="finalBest">0</b></div>
+  <div class="record" id="newRecord" style="display:none">🏆 رقم قياسي جديد!</div>
+  <div class="pill">اضغط للعب تاني</div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  // ---------- Constants (logical world units) ----------
+  const W = 400, H = 700;          // design width / reference height
+  const BH = 26;                   // block height
+  const BASE_W = 220;              // base & max block width
+  const GROUND_Y = 640;            // top edge of the base block
+  const HANG = 150;                // how far above the stack the block hangs
+  const PERFECT_TOL = 4;           // px tolerance for a "perfect" drop
+  const GRAV = 2600;
+
+  // Sky palettes; the sky changes every 12 floors
+  const PALETTES = [
+    { top: '#6ec6ff', bot: '#e6f7ff' },
+    { top: '#ff8a65', bot: '#ffe9c7' },
+    { top: '#8e7dff', bot: '#f2eaff' },
+    { top: '#2fbf7a', bot: '#dcf9ea' },
+    { top: '#2a2f73', bot: '#f7c6d9' },
+    { top: '#070b18', bot: '#27304f' },
+  ];
+
+  // ---------- DOM ----------
+  const $ = id => document.getElementById(id);
+  const canvas = $('c');
+  const ctx = canvas.getContext('2d');
+  const elScore = $('score'), elBest = $('best');
+  const elStart = $('start'), elOver = $('over');
+
+  // ---------- Helpers ----------
+  const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+  const hue = i => (190 + i * 17) % 360;
+
+  let best = 0;
+  try { best = +localStorage.getItem('tower-best') || 0; } catch (e) {}
+
+  // ---------- Audio (WebAudio, no files) ----------
+  let AC = null;
+  function tone(f, d, type = 'sine', v = 0.12, slide = 0) {
+    try {
+      if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
+      if (AC.state === 'suspended') AC.resume();
+      const t = AC.currentTime;
+      const o = AC.createOscillator(), g = AC.createGain();
+      o.type = type;
+      o.frequency.setValueAtTime(f, t);
+      if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + d);
+      g.gain.setValueAtTime(v, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+      o.connect(g); g.connect(AC.destination);
+      o.start(t); o.stop(t + d + 0.02);
+    } catch (e) {}
+  }
+
+  // ---------- Viewport ----------
+  let dpr = 1, scale = 1, ox = 0, vw = 0, vh = 0;
+  function resize() {
+    vw = innerWidth; vh = innerHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(vw * dpr);
+    canvas.height = Math.round(vh * dpr);
+    scale = Math.min(vw / W, vh / H);
+    ox = (vw - W * scale) / 2;
+  }
+  addEventListener('resize', resize);
+  resize();
+
+  // ---------- State ----------
+  let state = 'ready';            // ready | playing | over
+  let blocks = [], debris = [], parts = [], pops = [];
+  let fall = null;                // block currently dropping
+  let mv = { x: 0, w: BASE_W, dir: 1 };   // block swinging on the crane
+  let score = 0, combo = 0, camY = 0;
+  let overT = 0, overReady = false, newRecord = false;
+  let palPrev = 0, palCur = 0, palFade = 1;
+  let time = 0;
+
+  // Parallax city silhouettes (3 layers)
+  const city = [0, 1, 2].map(L => {
+    const arr = [];
+    let x = -20;
+    for (let i = 0; x < W + 40; i++) {
+      const w = 30 + hash(i * 7 + L * 3) * 50;
+      const h = (40 + hash(i * 11 + L) * 80) * (1 - L * 0.2);
+      arr.push({ x, w, h });
+      x += w - 6;
+    }
+    return arr;
+  });
+
+  function resetWorld() {
+    blocks = [{ x: (W - BASE_W) / 2, w: BASE_W, y: GROUND_Y, h: 215, base: true }];
+    debris = []; parts = []; pops = []; fall = null;
+    score = 0; combo = 0;
+    palPrev = 0; palCur = 0; palFade = 1;
+    newRecord = false; overReady = false; overT = 0;
+  }
+
+  function spawnMoving() {
+    const top = blocks[blocks.length - 1];
+    const fromLeft = blocks.length % 2 === 1;
+    mv = { w: top.w, x: fromLeft ? 0 : W - top.w, dir: fromLeft ? 1 : -1 };
+  }
+
+  function start() {
+    resetWorld();
+    state = 'playing';
+    elStart.classList.add('hidden');
+    elOver.classList.add('hidden');
+    spawnMoving();
+    updateHUD();
+    tone(523, 0.12, 'square', 0.08, 784);
+  }
+
+  function endGame() {
+    state = 'over'; overT = 0; overReady = false; combo = 0;
+    if (score > best) {
+      best = score; newRecord = true;
+      try { localStorage.setItem('tower-best', String(best)); } catch (e) {}
+    }
+    $('finalScore').textContent = score;
+    $('finalBest').textContent = best;
+    $('newRecord').style.display = newRecord ? 'block' : 'none';
+    updateHUD();
+    tone(330, 0.1, 'square', 0.1, 196);
+    setTimeout(() => tone(196, 0.35, 'sawtooth', 0.1, 90), 120);
+  }
+
+  function updateHUD() {
+    elScore.textContent = score;
+    elBest.textContent = best ? 'أفضل نتيجة: ' + best : '';
+  }
+
+  function burst(x, y, h) {
+    for (let i = 0; i < 14; i++) {
+      const a = Math.random() * Math.PI * 2, s = 60 + Math.random() * 160;
+      parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 120, t: 0, life: 0.6 + Math.random() * 0.4, h: h + Math.random() * 40 - 20 });
+    }
+  }
+
+  // Drop the swinging block (or start / restart the game)
+  function onTap(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    if (state === 'ready') { start(); return; }
+    if (state === 'over') { if (overReady) start(); return; }
+    if (state === 'playing' && !fall) {
+      const top = blocks[blocks.length - 1];
+      fall = { x: mv.x, w: mv.w, y: top.y - HANG, vy: 0, h: hue(blocks.length) };
+      tone(360, 0.08, 'triangle', 0.1, 240);
+    }
+  }
+  addEventListener('pointerdown', onTap, { passive: false });
+  addEventListener('keydown', e => { if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); onTap(); } });
+  addEventListener('contextmenu', e => e.preventDefault());
+
+  // Landing logic: cut the overhang, reward perfect drops, or end the game
+  function land(target) {
+    const top = blocks[blocks.length - 1];
+    const f = fall; fall = null;
+    f.y = target;
+
+    const l = Math.max(f.x, top.x), r = Math.min(f.x + f.w, top.x + top.w);
+    const ov = r - l;
+
+    if (ov <= 0) {                       // missed completely
+      debris.push({ x: f.x, w: f.w, y: target, vy: 0, vx: (f.x < top.x ? -1 : 1) * 60, h: f.h, rot: 0, vr: f.x < top.x ? -2 : 2 });
+      endGame();
+      return;
+    }
+
+    const perfect = Math.abs(f.x - top.x) <= PERFECT_TOL;
+    let nx, nw;
+    if (perfect) {
+      combo++;
+      nx = top.x;
+      nw = Math.min(top.w + 2, BASE_W);  // perfect drops widen the next blocks a bit
+      score += 2;
+      burst(top.x + top.w / 2, target, f.h);
+      pops.push({ text: combo > 1 ? `مثالي ×${combo}` : 'مثالي!', x: top.x + top.w / 2, y: target - 14, t: 0, c: '#ffe066' });
+      tone(880, 0.12, 'sine', 0.12, 1320);
+    } else {
+      combo = 0;
+      nx = l; nw = ov;
+      score += 1;
+      if (f.x < top.x) debris.push({ x: f.x, w: top.x - f.x, y: target, vy: 0, vx: -40, h: f.h, rot: 0, vr: -1.6 });
+      const fr = f.x + f.w, tr = top.x + top.w;
+      if (fr > tr) debris.push({ x: tr, w: fr - tr, y: target, vy: 0, vx: 40, h: f.h, rot: 0, vr: 1.6 });
+      tone(260, 0.1, 'triangle', 0.12, 180);
+    }
+
+    blocks.push({ x: nx, w: nw, y: target, h: f.h });
+
+    const pi = Math.floor((blocks.length - 1) / 12) % PALETTES.length;
+    if (pi !== palCur) { palPrev = palCur; palCur = pi; palFade = 0; }
+
+    spawnMoving();
+    updateHUD();
+  }
+
+  // ---------- Update ----------
+  function update(dt) {
+    time += dt;
+
+    if (palFade < 1) {
+      palFade = Math.min(1, palFade + dt * 1.2);
+      if (palFade >= 1) palPrev = palCur;
+    }
+
+    // Camera: tower grows from the floor, then the view follows its top
+    const Hv = vh / scale;
+    const top = blocks[blocks.length - 1];
+    const tgt = Math.min(top.y - 0.42 * Hv, GROUND_Y + BH - 0.95 * Hv);
+    camY += (tgt - camY) * Math.min(1, dt * 5);
+
+    if (state === 'playing') {
+      if (!fall) {
+        const n = blocks.length - 1;
+        const spd = Math.min(130 + n * 8, 430);
+        mv.x += mv.dir * spd * dt;
+        if (mv.x < 0) { mv.x = 0; mv.dir = 1; }
+        if (mv.x + mv.w > W) { mv.x = W - mv.w; mv.dir = -1; }
+      } else {
+        fall.vy += GRAV * dt;
+        fall.y += fall.vy * dt;
+        const target = top.y - BH;
+        if (fall.y >= target) land(target);
+      }
+    } else if (state === 'over') {
+      overT += dt;
+      if (!overReady && overT > 0.8) {
+        overReady = true;
+        elOver.classList.remove('hidden');
+      }
+    }
+
+    for (const d of debris) { d.vy += GRAV * dt; d.y += d.vy * dt; d.x += d.vx * dt; d.rot += d.vr * dt; }
+    debris = debris.filter(d => d.y < camY + Hv + 200);
+
+    for (const p of parts) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 900 * dt; p.t += dt; }
+    parts = parts.filter(p => p.t < p.life);
+
+    for (const p of pops) { p.t += dt; p.y -= 30 * dt; }
+    pops = pops.filter(p => p.t < 0.9);
+  }
+
+  // ---------- Drawing ----------
+  function rr(x, y, w, h, r) {
+    r = Math.max(0, Math.min(r, w / 2, h / 2));
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function paintSky(p, alpha) {
+    const g = ctx.createLinearGradient(0, 0, 0, vh);
+    g.addColorStop(0, p.top);
+    g.addColorStop(1, p.bot);
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, vw, vh);
+    ctx.globalAlpha = 1;
+  }
+
+  function drawSky() {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    paintSky(PALETTES[palPrev], 1);
+    if (palFade < 1) paintSky(PALETTES[palCur], palFade);
+  }
+
+  function drawCity() {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const alphas = [0.1, 0.16, 0.24];
+    for (let L = 0; L < 3; L++) {
+      const off = -camY * scale * (0.05 + L * 0.04);
+      const baseY = vh * 0.8 + off;
+      ctx.fillStyle = `rgba(10,16,40,${alphas[L]})`;
+      for (const b of city[L]) {
+        const sx = (b.x / W) * vw, sw = (b.w / W) * vw * 1.02;
+        const sh = b.h * scale;
+        ctx.fillRect(sx, baseY - sh, sw, sh + vh);
+      }
+    }
+  }
+
+  function applyWorld() {
+    const k = dpr * scale;
+    ctx.setTransform(k, 0, 0, k, dpr * ox, -camY * k);
+  }
+
+  function drawBlock(x, y, w, h, sat = 65, lt = 56) {
+    const g = ctx.createLinearGradient(0, y, 0, y + BH);
+    g.addColorStop(0, `hsl(${h} ${sat}% ${lt + 10}%)`);
+    g.addColorStop(1, `hsl(${h} ${sat}% ${lt - 12}%)`);
+    ctx.fillStyle = g;
+    rr(x, y, w, BH, 6); ctx.fill();
+
+    ctx.fillStyle = 'rgba(255,255,255,.35)';
+    rr(x + 3, y + 2, Math.max(0, w - 6), 4, 2); ctx.fill();
+
+    if (w >= 50) {
+      const cnt = Math.floor(w / 40);
+      for (let i = 0; i < cnt; i++) {
+        const wx = x + (w / (cnt + 1)) * (i + 1) - 6;
+        ctx.fillStyle = hash(x * 3 + i) > 0.35 ? '#ffe9a3' : 'rgba(20,30,50,.35)';
+        rr(wx, y + 9, 12, 9, 2); ctx.fill();
+      }
+    }
+  }
+
+  function drawWorld() {
+    applyWorld();
+
+    // ground
+    ctx.fillStyle = '#2b2f44';
+    ctx.fillRect(-300, GROUND_Y + BH, W + 600, 800);
+
+    // stacked blocks
+    for (let i = 0; i < blocks.length; i++) {
+      const b = blocks[i];
+      if (b.base) drawBlock(b.x, b.y, b.w, 215, 14, 42);
+      else drawBlock(b.x, b.y, b.w, b.h);
+    }
+
+    // crane + swinging block
+    if (state === 'playing') {
+      const top = blocks[blocks.length - 1];
+      const hy = top.y - HANG;
+      const beamY = hy - 90;
+      const cx = mv.x + mv.w / 2;
+
+      ctx.fillStyle = '#ffb300';
+      ctx.fillRect(-60, beamY, W + 120, 8);
+      ctx.fillStyle = 'rgba(0,0,0,.35)';
+      for (let x = -60; x < W + 60; x += 18) ctx.fillRect(x, beamY, 8, 8);
+
+      if (!fall) {
+        ctx.fillStyle = '#333';
+        ctx.fillRect(cx - 12, beamY + 8, 24, 10);
+        ctx.strokeStyle = '#222';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(cx, beamY + 18); ctx.lineTo(cx, hy); ctx.stroke();
+        drawBlock(mv.x, hy, mv.w, hue(blocks.length));
+      }
+    }
+
+    // dropping block
+    if (fall) drawBlock(fall.x, fall.y, fall.w, fall.h);
+
+    // debris
+    for (const d of debris) {
+      ctx.save();
+      ctx.translate(d.x + d.w / 2, d.y + BH / 2);
+      ctx.rotate(d.rot);
+      drawBlock(-d.w / 2, -BH / 2, d.w, d.h);
+      ctx.restore();
+    }
+
+    // sparkles
+    for (const p of parts) {
+      ctx.globalAlpha = Math.max(0, 1 - p.t / p.life);
+      ctx.fillStyle = `hsl(${p.h} 90% 70%)`;
+      ctx.beginPath(); ctx.arc(p.x, p.y, 3, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    // popups
+    ctx.textAlign = 'center';
+    ctx.font = 'bold 24px "Noto Naskh Arabic", Tahoma, Arial, sans-serif';
+    for (const p of pops) {
+      ctx.globalAlpha = Math.max(0, 1 - p.t / 0.9);
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = 'rgba(0,0,0,.45)';
+      ctx.strokeText(p.text, p.x, p.y);
+      ctx.fillStyle = p.c;
+      ctx.fillText(p.text, p.x, p.y);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function draw() {
+    drawSky();
+    drawCity();
+    drawWorld();
+  }
+
+  // ---------- Loop ----------
+  resetWorld();
+  let last = performance.now();
+  function loop(now) {
+    const dt = Math.min(0.033, (now - last) / 1000);
+    last = now;
+    update(dt);
+    draw();
+    requestAnimationFrame(loop);
+  }
+  updateHUD();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
