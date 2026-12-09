@@ -5,8 +5,8 @@ import 'package:go_router/go_router.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/tactile.dart';
+import 'garden_screen.dart';
 import '../../data/providers.dart';
-import '../../domain/garden.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/badges.dart';
 import '../../domain/lesson.dart';
@@ -142,18 +142,17 @@ class AchievementsScreen extends ConsumerWidget {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                 onTap: () => context.push('/garden'),
-                child: Row(children: [
-                  Text(GardenState.fromStars(a.stars).plants.last.glyph,
-                      style: const TextStyle(fontSize: 34)),
-                  const SizedBox(width: 12),
-                  const Expanded(
+                child: const Row(children: [
+                  GardenPeek(size: 42),
+                  SizedBox(width: 12),
+                  Expanded(
                     child: Text('حديقتي',
                         style: TextStyle(
                             color: Colors.white,
                             fontSize: 22,
                             fontWeight: FontWeight.w800)),
                   ),
-                  const Icon(Icons.arrow_back_ios_new_rounded,
+                  Icon(Icons.arrow_back_ios_new_rounded,
                       color: Colors.white, textDirection: TextDirection.ltr),
                 ]),
               ),

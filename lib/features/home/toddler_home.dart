@@ -12,6 +12,7 @@ import '../../data/providers.dart';
 import 'level_up_card.dart';
 import '../../domain/arabic_digits.dart';
 import 'daily_routine.dart';
+import 'garden_screen.dart';
 import 'home_shared.dart';
 import 'sections.dart';
 
@@ -160,12 +161,10 @@ class _Garden extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  for (var i = 0; i < 5; i++)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 3),
-                      child: EmojiOrText(i < stars ? '🌟' : '🌱', size: 26),
-                    ),
-                  const SizedBox(width: 8),
+                  const GardenPeek(size: 38),
+                  const SizedBox(width: 12),
+                  const Icon3D('star', size: 24),
+                  const SizedBox(width: 4),
                   Text(displayDigits(stars),
                       style: const TextStyle(
                           color: AppColors.navy,
