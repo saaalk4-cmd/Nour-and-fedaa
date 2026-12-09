@@ -33,7 +33,8 @@
         "نوم"
       ],
       "answer": 1,
-      "prompt": "✨"
+      "prompt": "✨",
+      "audio": "assets/audio/atfal/t_8641970facbd.mp3"
     },
     {
       "type": "reward",

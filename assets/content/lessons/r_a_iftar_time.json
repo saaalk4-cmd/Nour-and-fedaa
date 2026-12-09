@@ -33,7 +33,8 @@
         "المطر"
       ],
       "answer": 0,
-      "prompt": "🌙"
+      "prompt": "🌙",
+      "audio": "assets/audio/atfal/t_1debce09ccc6.mp3"
     },
     {
       "type": "reward",
