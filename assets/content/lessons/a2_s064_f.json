@@ -21,7 +21,8 @@
         "اللعب"
       ],
       "answer": 0,
-      "prompt": "🕌"
+      "prompt": "🕌",
+      "audio": "assets/audio/atfal2/t_e47758394c48.mp3"
     },
     {
       "type": "choose",
@@ -32,11 +33,13 @@
         "السفر"
       ],
       "answer": 1,
-      "prompt": "💗"
+      "prompt": "💗",
+      "audio": "assets/audio/atfal2/t_673353450ba8.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

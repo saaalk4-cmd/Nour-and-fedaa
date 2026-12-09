@@ -45,11 +45,13 @@
         "ب",
         "ك"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/atfal2/t_761724e88ebc.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

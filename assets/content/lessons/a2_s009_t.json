@@ -29,7 +29,8 @@
         "اللعب"
       ],
       "answer": 0,
-      "prompt": "🕌"
+      "prompt": "🕌",
+      "audio": "assets/audio/atfal2/t_e47758394c48.mp3"
     },
     {
       "type": "choose",
@@ -40,7 +41,8 @@
         "حين ينام"
       ],
       "answer": 0,
-      "prompt": "🙇"
+      "prompt": "🙇",
+      "audio": "assets/audio/atfal2/t_100b5cbe4dab.mp3"
     },
     {
       "type": "choose",
@@ -51,7 +53,8 @@
         "جالسون"
       ],
       "answer": 1,
-      "prompt": "🧍"
+      "prompt": "🧍",
+      "audio": "assets/audio/atfal2/t_6401a8f35c83.mp3"
     },
     {
       "type": "choose",

@@ -49,7 +49,8 @@
         "اللعب"
       ],
       "answer": 0,
-      "prompt": "🕌"
+      "prompt": "🕌",
+      "audio": "assets/audio/atfal2/t_e47758394c48.mp3"
     },
     {
       "type": "reward",
