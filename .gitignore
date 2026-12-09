@@ -28,3 +28,13 @@ secrets.*
 
 # OS
 .DS_Store
+
+# Tower Rush (Capacitor)
+games/tower-rush/node_modules/
+games/tower-rush/android/app/src/main/assets/public/
+games/tower-rush/android/app/src/main/assets/capacitor.*
+games/tower-rush/android/capacitor-cordova-android-plugins/
+games/tower-rush/android/.gradle/
+games/tower-rush/android/app/build/
+games/tower-rush/android/build/
+games/tower-rush/android/local.properties

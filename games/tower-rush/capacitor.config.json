@@ -1,0 +1,17 @@
+{
+  "appId": "com.nourfedaa.towerrush",
+  "appName": "برج الكرين",
+  "webDir": "www",
+  "backgroundColor": "#070b18",
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#070b18"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 800,
+      "backgroundColor": "#070b18",
+      "showSpinner": false
+    }
+  }
+}

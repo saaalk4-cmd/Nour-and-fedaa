@@ -38,12 +38,20 @@
     margin-top: 14px; background: #ffc53d; color: #1a1200; font-weight: 800;
     font-size: 20px; padding: 12px 28px; border-radius: 999px; box-shadow: 0 6px 0 #c48a00;
   }
+  .snd {
+    position: fixed; top: max(14px, env(safe-area-inset-top)); left: 14px; z-index: 5;
+    width: 46px; height: 46px; border-radius: 50%; border: 0; cursor: pointer;
+    background: rgba(255,255,255,.22); color: #fff; font-size: 22px; line-height: 46px;
+    text-align: center; padding: 0; backdrop-filter: blur(4px);
+  }
+  .snd:active { transform: scale(.94); }
   .pulse { animation: pulse 1.2s ease-in-out infinite; }
   @keyframes pulse { 50% { transform: scale(1.07); } }
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
+<button id="snd" class="snd" aria-label="تشغيل/إيقاف الصوت">🔊</button>
 <div class="hud">
   <div id="score">0</div>
   <div id="best"></div>
@@ -97,12 +105,19 @@
   const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
   const hue = i => (190 + i * 17) % 360;
 
-  let best = 0;
-  try { best = +localStorage.getItem('tower-best') || 0; } catch (e) {}
+  let best = 0, muted = false;
+  try {
+    best = +localStorage.getItem('tower-best') || 0;
+    muted = localStorage.getItem('tower-muted') === '1';
+  } catch (e) {}
+
+  // Haptics (Android WebView supports navigator.vibrate)
+  function buzz(pattern) { try { if (!muted && navigator.vibrate) navigator.vibrate(pattern); } catch (e) {} }
 
   // ---------- Audio (WebAudio, no files) ----------
   let AC = null;
   function tone(f, d, type = 'sine', v = 0.12, slide = 0) {
+    if (muted) return;
     try {
       if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
       if (AC.state === 'suspended') AC.resume();
@@ -188,6 +203,7 @@
     $('finalBest').textContent = best;
     $('newRecord').style.display = newRecord ? 'block' : 'none';
     updateHUD();
+    buzz([0, 70, 60, 120]);
     tone(330, 0.1, 'square', 0.1, 196);
     setTimeout(() => tone(196, 0.35, 'sawtooth', 0.1, 90), 120);
   }
@@ -215,7 +231,22 @@
       tone(360, 0.08, 'triangle', 0.1, 240);
     }
   }
+  // Sound toggle: stop the event so it does not also drop a block
+  const elSnd = $('snd');
+  function paintSnd() { elSnd.textContent = muted ? '🔇' : '🔊'; }
+  elSnd.addEventListener('pointerdown', e => {
+    e.stopPropagation();
+    muted = !muted;
+    try { localStorage.setItem('tower-muted', muted ? '1' : '0'); } catch (err) {}
+    paintSnd();
+  });
+  paintSnd();
+
   addEventListener('pointerdown', onTap, { passive: false });
+
+  // Pause simulation while the app is in the background
+  let paused = false;
+  document.addEventListener('visibilitychange', () => { paused = document.hidden; if (!paused) last = performance.now(); });
   addEventListener('keydown', e => { if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); onTap(); } });
   addEventListener('contextmenu', e => e.preventDefault());
 
@@ -244,6 +275,7 @@
       burst(top.x + top.w / 2, target, f.h);
       pops.push({ text: combo > 1 ? `مثالي ×${combo}` : 'مثالي!', x: top.x + top.w / 2, y: target - 14, t: 0, c: '#ffe066' });
       tone(880, 0.12, 'sine', 0.12, 1320);
+      buzz(18);
     } else {
       combo = 0;
       nx = l; nw = ov;
@@ -459,8 +491,7 @@
   function loop(now) {
     const dt = Math.min(0.033, (now - last) / 1000);
     last = now;
-    update(dt);
-    draw();
+    if (!paused) { update(dt); draw(); }
     requestAnimationFrame(loop);
   }
   updateHUD();
