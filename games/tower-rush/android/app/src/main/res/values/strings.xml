@@ -1,7 +1,0 @@
-<?xml version='1.0' encoding='utf-8'?>
-<resources>
-    <string name="app_name">برج الكرين</string>
-    <string name="title_activity_main">برج الكرين</string>
-    <string name="package_name">com.nourfedaa.towerrush</string>
-    <string name="custom_url_scheme">com.nourfedaa.towerrush</string>
-</resources>
