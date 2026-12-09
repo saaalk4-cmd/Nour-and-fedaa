@@ -45,6 +45,32 @@ def lesson(id_, title, icon, section, band, hadiths, steps):
     }
 
 
+def salah_order():
+    """الصلوات الخمس بالترتيب، بصور سماء اليوم (أشياء بلا أشخاص).
+
+    الأسماء وصور الفجر والظهر والمغرب والعشاء من درس «صلواتي الخمس» المتوافق عليه،
+    وسؤالاه بعد اللعبة منسوخان منه كما هما بصوتهما.
+    """
+    five = json.load(open(os.path.join(LESSONS, 'a_salah_five.json'), encoding='utf-8'))
+    assert five['content_verified'], 'a_salah_five'
+    asks = [st for st in five['steps'] if st['type'] == 'choose']
+    return {
+        'id': 'ax_salah_order', 'title': 'صلواتي بالترتيب', 'icon': '🌅',
+        'section': 'prayer', 'band': 'atfal', 'source_type': 'scholars',
+        'source_note': 'ترتيب الصلوات الخمس المفروضة في اليوم والليلة، وهو مما أجمع عليه العلماء؛ '
+                       'الأسماء والصور والسؤالان الأخيران من درس «صلواتي الخمس» المتوافق عليه (a_salah_five).',
+        'content_verified': False,
+        'steps': [
+            {'type': 'order', 'question': 'رتّب صلواتك من الفجر إلى العشاء',
+             'items': ['الفجر', 'الظهر', 'العصر', 'المغرب', 'العشاء'],
+             'pictures': ['🌅', '☀️', '🌤️', '🌇', '🌙']},
+            asks[2], asks[3],
+            {'type': 'reward', 'stars': 3},
+        ],
+        'audio_license': five['audio_license'],
+    }
+
+
 A, N, M = 'atfal', 'nashia', 'murahiqun'
 AQ, PR, AD, AK = 'aqeedah', 'prayer', 'adhkar', 'akhlaq'
 
@@ -62,6 +88,7 @@ DRAFT_LIST = [
         q('إذا دخلنا المسجد نصلّي…', ['ركعتين', 'أربع ركعات', 'لا نصلّي'], 0, '🕌'),
         q('متى نصلّيهما؟', ['قبل أن نجلس', 'بعد أن ننام', 'عند الخروج'], 0, '🧎'),
     ]),
+    salah_order(),
     lesson('ax_adhan', 'أردّد مع المؤذن', '📢', PR, A, ['bukhari_611'], [
         q('إذا سمعنا النداء نقول…', ['مثل ما يقول المؤذن', 'لا شيء', 'كلامًا آخر'], 0, '📢'),
         q('من الذي ينادي للصلاة؟', ['المؤذن', 'البائع', 'السائق'], 0, '🕌'),

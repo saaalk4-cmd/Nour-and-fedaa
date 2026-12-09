@@ -39,6 +39,7 @@ class LessonStep {
     this.audio,
     this.pairs = const [],
     this.items = const [],
+    this.pictures = const [],
     this.cards = const [],
     this.count = 0,
   });
@@ -76,6 +77,10 @@ class LessonStep {
   /// و[surah] محدّدة، فالعناصر أول [count] آيات من نص السورة الموثّق.
   final List<String> items;
 
+  /// خطوة order: صورة (إيموجي) لكل عنصر بنفس ترتيب [items]، فتظهر العناصر
+  /// بطاقات كبيرة بالصور. فارغة = بلاطات نص عادية.
+  final List<String> pictures;
+
   /// خطوة memory: رموز تُكرَّر كل منها مرتين وتُقلب.
   final List<String> cards;
 
@@ -109,6 +114,12 @@ class LessonStep {
     ];
     final items = ((j['items'] as List<dynamic>?) ?? const []).cast<String>();
     final cards = ((j['cards'] as List<dynamic>?) ?? const []).cast<String>();
+    final pictures =
+        ((j['pictures'] as List<dynamic>?) ?? const []).cast<String>();
+    if (pictures.isNotEmpty &&
+        (type != StepType.order || pictures.length != items.length)) {
+      throw const FormatException('عدد الصور لا يطابق عناصر الترتيب');
+    }
     final count = (j['count'] as int?) ?? 0;
     if (type == StepType.match && pairs.length < 2) {
       throw const FormatException('لعبة توصيل بأقل من زوجين');
@@ -148,6 +159,7 @@ class LessonStep {
       audio: j['audio'] as String?,
       pairs: pairs,
       items: items,
+      pictures: pictures,
       cards: cards,
       count: count,
     );

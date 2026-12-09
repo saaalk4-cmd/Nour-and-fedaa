@@ -204,7 +204,7 @@ void main() {
       await settle(t);
       expect(stored(s, 'mosque').fills, {center: 0});
 
-      await t.tap(find.byKey(Key('coloring_color_$coloringEraser')));
+      await t.tap(find.byKey(const Key('coloring_color_$coloringEraser')));
       await t.tap(canvas);
       await settle(t);
       expect(stored(s, 'mosque').fills, isEmpty);
@@ -224,7 +224,7 @@ void main() {
       final page = coloringPageById('crescent')!;
       final m = _asset(page);
       final center = m.at(0.5, 0.5);
-      final saved = ColoringBook().withPage(
+      final saved = const ColoringBook().withPage(
           'crescent',
           PageFills(fills: {
             for (var id = 1; id <= m.count; id++)

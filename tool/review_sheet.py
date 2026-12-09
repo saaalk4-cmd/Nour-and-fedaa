@@ -40,7 +40,10 @@ def main(key):
                                   for j, o in enumerate(st['options']))
                 out.append(f'- سؤال: {st["question"]} — {opts}')
             elif t == 'order':
-                out.append('- رتّب: ' + ' ← '.join(st['items']))
+                pics = st.get('pictures') or [''] * len(st['items'])
+                out.append('- رتّب: ' + ' ← '.join(f'{p} {x}'.strip() for p, x in zip(pics, st['items'])))
+                if st.get('pictures'):
+                    out.append('  (الصور بطاقات كبيرة يرتّبها الطفل، والاسم تحت كل صورة)')
         out.append('')
         out.append('القرار: ☐ موافق ☐ موافق بتعديل ☐ مرفوض — الملاحظة: ……')
         out.append('')

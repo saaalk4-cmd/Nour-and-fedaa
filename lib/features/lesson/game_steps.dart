@@ -266,6 +266,7 @@ class OrderStepView extends ConsumerWidget {
     if (step.items.isNotEmpty) {
       return _OrderGame(
         items: step.items,
+        pictures: step.pictures,
         title: step.question ?? 'رتّب بالترتيب الصحيح',
         textFree: textFree,
         onSolved: onSolved,
@@ -304,11 +305,15 @@ class _OrderGame extends StatefulWidget {
     required this.title,
     required this.textFree,
     required this.onSolved,
+    this.pictures = const [],
     this.quran = false,
     this.next,
   });
 
   final List<String> items;
+
+  /// صورة لكل عنصر (نفس الترتيب): لو موجودة، اللعبة بطاقات صور كبيرة.
+  final List<String> pictures;
   final String title;
   final bool textFree;
   final bool quran;
@@ -340,9 +345,152 @@ class _OrderGameState extends State<_OrderGame> {
     }
   }
 
+  /// وجه بطاقة الصورة: الصورة كبيرة، واسمها تحتها (من غير كلام للصغار).
+  Widget _face(int i, double w) => Padding(
+        padding: const EdgeInsets.all(6),
+        child: Column(children: [
+          Expanded(
+            flex: 5,
+            child: FittedBox(child: EmojiOrText(widget.pictures[i], size: 48)),
+          ),
+          if (!widget.textFree)
+            Expanded(
+              flex: 4,
+              child: Center(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: SizedBox(
+                    width: w - 16,
+                    child: Text(widget.items[i],
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                            color: AppColors.navy,
+                            fontSize: 15,
+                            height: 1.15,
+                            fontWeight: FontWeight.w800)),
+                  ),
+                ),
+              ),
+            ),
+        ]),
+      );
+
+  /// لعبة الصور: خانات مرقّمة فوق، والبطاقات المخلوطة تحت. مكان البطاقة اللي
+  /// اتحطت بيفضل فاضي، فالباقي ما يتحركش من تحت صباع الطفل.
+  Widget _pictureBoard() => LayoutBuilder(builder: (context, c) {
+        final items = widget.items;
+        final w = min(150.0, (c.maxWidth - 20) / 3);
+        final h = widget.textFree ? w : w * 1.2;
+        // تلات بطاقات في السطر دايمًا، حتى على التابلت، فالسطور متوازنة.
+        return Center(
+            child: SizedBox(
+          width: 3 * w + 20,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 10,
+                runSpacing: 10,
+                children: [
+                  for (var i = 0; i < items.length; i++)
+                    Container(
+                      key: Key('order_slot_$i'),
+                      width: w,
+                      height: h,
+                      decoration: BoxDecoration(
+                        color: i < _placed
+                            ? const Color(0xFFDDF2D6)
+                            : AppColors.navy.withValues(alpha: 0.04),
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(
+                            color: i < _placed
+                                ? AppColors.leaf
+                                : AppColors.navy.withValues(alpha: 0.25),
+                            width: 2),
+                      ),
+                      child: i < _placed
+                          ? Stack(children: [
+                              Positioned.fill(child: PopIn(child: _face(i, w))),
+                              PositionedDirectional(
+                                top: 4,
+                                start: 4,
+                                child: IconBubble(
+                                  color: AppColors.leaf,
+                                  size: 26,
+                                  child: Text(displayDigits(i + 1),
+                                      style: const TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 13,
+                                          fontWeight: FontWeight.w800)),
+                                ),
+                              ),
+                            ])
+                          : Center(
+                              child: Text(displayDigits(i + 1),
+                                  style: TextStyle(
+                                      color:
+                                          AppColors.navy.withValues(alpha: 0.3),
+                                      fontSize: w * 0.4,
+                                      fontWeight: FontWeight.w900)),
+                            ),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 18),
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 10,
+                runSpacing: 10,
+                children: [
+                  for (final i in _pool)
+                    SizedBox(
+                      width: w,
+                      height: h,
+                      child: i < _placed
+                          ? DecoratedBox(
+                              decoration: BoxDecoration(
+                                color: AppColors.navy.withValues(alpha: 0.05),
+                                borderRadius: BorderRadius.circular(20),
+                              ),
+                            )
+                          : Shake(
+                              trigger: _wrong == i ? _wrongTick : 0,
+                              child: Tactile(
+                                tapKey: Key('order_item_$i'),
+                                color: Colors.white,
+                                gradient: false,
+                                radius: 20,
+                                depth: 5,
+                                sound: false,
+                                padding: EdgeInsets.zero,
+                                onTap: () => _tap(i),
+                                child: SizedBox(
+                                    width: w,
+                                    height: h - 5,
+                                    child: _face(i, w)),
+                              ),
+                            ),
+                    ),
+                ],
+              ),
+            ],
+          ),
+        ));
+      });
+
   @override
   Widget build(BuildContext context) {
     final items = widget.items;
+    if (widget.pictures.isNotEmpty) {
+      return _GameFrame(
+        title: widget.title,
+        textFree: widget.textFree,
+        solved: _placed == items.length,
+        next: widget.next,
+        child: _pictureBoard(),
+      );
+    }
     final font = widget.quran ? 'AmiriQuran' : null;
     final size =
         widget.quran ? 22.0 : (items.first.characters.length > 3 ? 22.0 : 34.0);
