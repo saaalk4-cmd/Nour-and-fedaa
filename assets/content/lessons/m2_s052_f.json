@@ -1,50 +1,49 @@
 {
   "id": "m2_s052_f",
-  "title": "أتذكّر ما تعلّمت",
-  "icon": "🔁",
+  "title": "وبالوالدين إحسانًا",
+  "icon": "👨‍👩‍👧",
   "section": "course",
   "band": "murahiqun",
-  "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: mr_akhlaq_brother، mr_akhlaq_sadaqa، mr_salah_jamaa.",
+  "source_type": "quran",
+  "source_note": "النساء 36؛ بالمرجع القرآني، والنص القرآني يُعرض من المصحف لا من هنا. المعاني من التفسير الميسر. روجع شرعيًا ووُوفق عليه (ورقة المراجعة 8، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
   "content_verified": true,
   "steps": [
     {
       "type": "choose",
-      "question": "من روى الحديث؟",
+      "question": "واعبدوا الله ولا تشركوا به شيئًا وبالوالدين…",
       "options": [
-        "أنس بن مالك",
-        "عمر بن الخطاب",
-        "عبد الله بن عمر"
+        "إحسانًا",
+        "جدالًا",
+        "بعدًا"
       ],
-      "answer": 2,
-      "audio": "assets/audio/murahiqun/t_b5f936650c72.mp3"
+      "answer": 0,
+      "prompt": "💗"
     },
     {
       "type": "choose",
-      "question": "«والكلمة الطيبة …»",
+      "question": "من ذكرت الآية بعد الوالدين؟",
       "options": [
-        "زينة",
-        "عادة",
-        "صدقة"
+        "الأغنياء فقط",
+        "ذوي القربى واليتامى والمساكين والجار",
+        "المشاهير"
       ],
-      "answer": 2,
-      "audio": "assets/audio/murahiqun/t_1253176fd31e.mp3"
+      "answer": 1,
+      "prompt": "🏘️"
     },
     {
       "type": "choose",
-      "question": "«الفذّ» هو الذي يصلّي…",
+      "question": "مثال على الإحسان للوالدين اليوم:",
       "options": [
-        "مع الجماعة",
-        "في المسجد",
-        "وحده"
+        "الرد بضيق",
+        "تجاهل رسائلهم",
+        "المساعدة في البيت دون أن يطلبوا"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_585d81b3d8ec.mp3"
+      "prompt": "🧺"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

@@ -4,56 +4,53 @@
   "icon": "🔁",
   "section": "course",
   "band": "murahiqun",
-  "source_type": "sahih_sunnah",
+  "source_type": "quran",
   "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: m2_s062_f، m2_s064_f، m2_s066_f، m2_s068_f، m2_ar_25، m2_ar_26.",
   "content_verified": true,
   "steps": [
     {
       "type": "choose",
-      "question": "بماذا أجاب النبي ﷺ عن موعد الساعة؟",
+      "question": "التدبّر يعني…",
       "options": [
-        "بعد ألف سنة",
-        "ما المسؤول عنها بأعلم من السائل",
-        "لم يجب"
+        "القراءة السريعة",
+        "التفكّر في المعنى والعمل به",
+        "حفظ الأرقام"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_f32657c03030.mp3"
+      "prompt": "💭"
     },
     {
       "type": "choose",
-      "question": "عندك اختبار غدًا وأصدقاؤك يدعونك للعب الليلة. ما الأفضل؟",
+      "question": "لماذا تعدّد السورة هذه النعم؟",
       "options": [
-        "أذاكر أولًا ثم أرتاح",
-        "ألعب طوال الليل",
-        "لا أذاكر"
-      ],
-      "answer": 0,
-      "prompt": "📚",
-      "audio": "assets/audio/murahiqun/t_dc69a403473b.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "اختلفت مع أحدهم في التعليقات. ما الأسلوب الأفضل؟",
-      "options": [
-        "أهينه",
-        "أنشر صورته",
-        "أحاوره بأدب أو أتوقف"
+        "للتسلية",
+        "لنعرف الأرقام",
+        "لنتفكّر في قدرة الخالق ونشكره"
       ],
       "answer": 2,
-      "prompt": "💬",
-      "audio": "assets/audio/murahiqun/t_66cd099a9a49.mp3"
+      "prompt": "💭"
     },
     {
       "type": "choose",
-      "question": "شعرت بغضب شديد من زميل. ما أول خطوة؟",
+      "question": "وجعلنا نومكم…",
       "options": [
-        "أتوقف وأتنفس بهدوء",
-        "أردّ فورًا",
-        "أنشر عنه على الإنترنت"
+        "سباتًا",
+        "لباسًا",
+        "معاشًا"
       ],
       "answer": 0,
-      "prompt": "😤",
-      "audio": "assets/audio/murahiqun/t_5046e198062b.mp3"
+      "prompt": "😴"
+    },
+    {
+      "type": "choose",
+      "question": "يوم ينظر المرء ما…",
+      "options": [
+        "جمع من مال",
+        "قدّمت يداه",
+        "قال الناس عنه"
+      ],
+      "answer": 1,
+      "prompt": "🤲"
     },
     {
       "type": "choose",
@@ -79,6 +76,5 @@
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

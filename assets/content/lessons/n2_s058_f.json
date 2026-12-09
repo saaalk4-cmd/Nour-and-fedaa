@@ -1,51 +1,42 @@
 {
   "id": "n2_s058_f",
-  "title": "أتذكّر ما تعلّمت",
-  "icon": "🔁",
+  "title": "الدين يسر",
+  "icon": "🌈",
   "section": "course",
   "band": "nashia",
   "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: n_akhlaq_trust، ny_akhlaq_love، ny_akhlaq_speech.",
+  "source_note": "صحيح البخاري 39؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. روجع شرعيًا ووُوفق عليه (ورقة المراجعة 8، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
   "content_verified": true,
   "steps": [
     {
+      "type": "hadith",
+      "hadith": "bukhari_39"
+    },
+    {
       "type": "choose",
-      "question": "وجدت محفظة في الشارع. ماذا تفعل؟",
+      "question": "في الحديث: إن الدين…",
       "options": [
-        "أسلّمها لمن يوصلها لصاحبها",
-        "آخذ ما فيها",
-        "أتركها"
+        "يسر",
+        "عسر",
+        "ثقيل"
       ],
       "answer": 0,
-      "prompt": "👛",
-      "audio": "assets/audio/nashia/t_5adf1371f31c.mp3"
+      "prompt": "🌈"
     },
     {
       "type": "choose",
-      "question": "«لا يؤمن أحدكم حتى يحبّ لأخيه …»",
+      "question": "ماذا يعني «سدّدوا وقاربوا»؟",
       "options": [
-        "ما يكره",
-        "نصف ما يحب",
-        "ما يحبّ لنفسه"
-      ],
-      "answer": 2,
-      "audio": "assets/audio/nashia/t_7f5faf597346.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "«فلا يؤذِ …»",
-      "options": [
-        "صديقه فقط",
-        "جاره",
-        "نفسه"
+        "اتركوا العمل",
+        "اجتهدوا في الصواب على قدر طاقتكم",
+        "شدّدوا على أنفسكم"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_f34f376ca1d6.mp3"
+      "prompt": "🎯"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

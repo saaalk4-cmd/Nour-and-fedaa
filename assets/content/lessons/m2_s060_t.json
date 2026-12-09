@@ -4,7 +4,7 @@
   "icon": "🎉",
   "section": "course",
   "band": "murahiqun",
-  "source_type": "sahih_sunnah",
+  "source_type": "quran",
   "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: m2_ar_23، m2_ar_24، m2_s052_f، m2_s054_f.",
   "content_verified": true,
   "steps": [
@@ -30,30 +30,29 @@
     },
     {
       "type": "choose",
-      "question": "من روى الحديث؟",
+      "question": "واعبدوا الله ولا تشركوا به شيئًا وبالوالدين…",
       "options": [
-        "أنس بن مالك",
-        "عمر بن الخطاب",
-        "عبد الله بن عمر"
+        "إحسانًا",
+        "جدالًا",
+        "بعدًا"
       ],
-      "answer": 2,
-      "audio": "assets/audio/murahiqun/t_b5f936650c72.mp3"
+      "answer": 0,
+      "prompt": "💗"
     },
     {
       "type": "choose",
-      "question": "«الفذّ» هو الذي يصلّي…",
+      "question": "أيّها من الإصلاح في الأرض؟",
       "options": [
-        "مع الجماعة",
-        "في المسجد",
-        "وحده"
+        "رمي النفايات في الشارع",
+        "ترشيد الماء والكهرباء",
+        "قطع الأشجار بلا حاجة"
       ],
-      "answer": 2,
-      "audio": "assets/audio/murahiqun/t_585d81b3d8ec.mp3"
+      "answer": 1,
+      "prompt": "💧"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

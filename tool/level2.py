@@ -17,6 +17,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LESSONS = os.path.join(ROOT, 'assets/content/lessons')
 COURSE = 'course'
 DRAFT_TAG = ' مسودة بانتظار المراجع الشرعي.'
+SHEET8 = 'روجع شرعيًا ووُوفق عليه (ورقة المراجعة 8، 9 ديسمبر 2026، بتأكيد صاحب المشروع).'
 QNOTE = ('تلاوة بالمرجع فقط: النص من مشروع تنزيل عبر AlQuran Cloud، والتلاوة للشيخ محمد أيوب (مجمع الملك فهد) '
          'أونلاين، بترخيص مؤكَّد بقرار صاحب المشروع (27 نوفمبر 2026). لعبة الترتيب تأخذ الآيات من المصحف نفسه. بلا نص مؤلَّف.')
 
@@ -179,6 +180,11 @@ class Level:
         if draft_id in self.approved:
             d = dict(self.drafts[draft_id], id=rid, content_verified=True)
             d['source_note'] = d['source_note'].replace(DRAFT_TAG, '')
+            # APPROVED ممكن يكون قاموس {المعرّف: ملاحظة الاعتماد}؛ الملاحظة الفاضية تسيب المصدر زي ما هو.
+            note = self.approved.get(draft_id) if isinstance(self.approved, dict) else None
+            if note:
+                base = d['source_note'].rstrip()
+                d['source_note'] = (base if base.endswith('.') else base + '.') + ' ' + note
             return d
         srcs = [pool[(i + j) % len(pool)] for j in range(3)]
         return self._review(rid, 'أتذكّر ما تعلّمت', '🔁', srcs, offset=i)

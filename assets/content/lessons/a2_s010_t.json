@@ -42,15 +42,14 @@
     },
     {
       "type": "choose",
-      "question": "ماذا يقول حين يرفع من الركوع؟",
+      "question": "ما أحبّ العمل إلى الله في الحديث؟",
       "options": [
-        "الله أكبر",
-        "آمين",
-        "سمع الله لمن حمده"
+        "الصلاة على وقتها",
+        "كثرة النوم",
+        "اللعب"
       ],
-      "answer": 2,
-      "prompt": "⬆️",
-      "audio": "assets/audio/atfal/a_salah_takbir_3.mp3"
+      "answer": 0,
+      "prompt": "🕌"
     },
     {
       "type": "reward",

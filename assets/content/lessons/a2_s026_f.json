@@ -1,53 +1,49 @@
 {
   "id": "a2_s026_f",
-  "title": "أتذكّر ما تعلّمت",
-  "icon": "🔁",
+  "title": "إبراهيم خليل الله",
+  "icon": "🔥",
   "section": "course",
   "band": "atfal",
-  "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: a_aqeedah_tawhid، a_aqeedah_iman، a_aqeedah_pillars.",
+  "source_type": "quran",
+  "source_note": "الأنبياء 68–69، والبقرة 127، والنساء 125؛ القصة بالمرجع القرآني، والنص القرآني يُعرض من المصحف لا من هنا. بلا تصوير لأي نبي. روجع شرعيًا ووُوفق عليه (ورقة المراجعة 8، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
   "content_verified": true,
   "steps": [
     {
       "type": "choose",
-      "question": "الله واحدٌ أم كثير؟",
+      "question": "قال الله للنار: كوني بردًا وسلامًا على…",
       "options": [
-        "كثير",
-        "واحدٌ أحد",
-        "اثنان"
+        "إبراهيم",
+        "موسى",
+        "يونس"
       ],
-      "answer": 1,
-      "prompt": "☝️",
-      "audio": "assets/audio/atfal/a_aqeedah_tawhid_1.mp3"
+      "answer": 0,
+      "prompt": "🔥"
     },
     {
       "type": "choose",
-      "question": "أيّ هذه من أركان الإيمان أيضًا؟",
+      "question": "من بنى الكعبة مع إبراهيم؟",
       "options": [
-        "الإيمان بالألعاب",
-        "الإيمان باليوم الآخر",
-        "الإيمان بالأحلام"
+        "يوسف",
+        "إسماعيل",
+        "عيسى"
       ],
       "answer": 1,
-      "prompt": "🌅",
-      "audio": "assets/audio/atfal/a_aqeedah_iman_4.mp3"
+      "prompt": "🕋"
     },
     {
       "type": "choose",
-      "question": "على كم بُني الإسلام؟",
+      "question": "لقّب الله إبراهيم بـ…",
       "options": [
-        "ثلاث",
-        "خمس",
-        "سبع"
+        "الملك",
+        "الغني",
+        "الخليل"
       ],
-      "answer": 1,
-      "prompt": "🖐️",
-      "audio": "assets/audio/atfal/a_aqeedah_pillars_1.mp3"
+      "answer": 2,
+      "prompt": "💗"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

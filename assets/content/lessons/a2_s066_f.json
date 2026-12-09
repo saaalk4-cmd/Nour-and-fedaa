@@ -1,53 +1,42 @@
 {
   "id": "a2_s066_f",
-  "title": "أتذكّر ما تعلّمت",
-  "icon": "🔁",
+  "title": "الله أكبر",
+  "icon": "🙌",
   "section": "course",
   "band": "atfal",
   "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: ay_aqeedah_rahman، a_aqeedah_ihsan، a_akhlaq_truth.",
+  "source_note": "صحيح البخاري 789؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. روجع شرعيًا ووُوفق عليه (ورقة المراجعة 8، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
   "content_verified": true,
   "steps": [
     {
+      "type": "hadith",
+      "hadith": "bukhari_789"
+    },
+    {
       "type": "choose",
-      "question": "«الرحمن» و«الرحيم» من أسماء…",
+      "question": "بماذا نبدأ الصلاة؟",
       "options": [
-        "الملائكة",
-        "الأنبياء",
-        "الله"
+        "السلام عليكم",
+        "بسم الله",
+        "الله أكبر"
       ],
       "answer": 2,
-      "prompt": "✨",
-      "audio": "assets/audio/atfal/t_1ae0b391c567.mp3"
+      "prompt": "🕌"
     },
     {
       "type": "choose",
-      "question": "الإحسان أن تعبد الله كأنك...",
+      "question": "متى كان النبي ﷺ يكبّر أيضًا؟",
       "options": [
-        "تراه",
-        "تنام",
-        "تلعب"
+        "حين يركع",
+        "حين يأكل",
+        "حين ينام"
       ],
       "answer": 0,
-      "prompt": "💡",
-      "audio": "assets/audio/atfal/a_aqeedah_ihsan_1.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "سألتك أمك: هل رتّبت سريرك؟ ولم تفعل. ماذا تقول؟",
-      "options": [
-        "نعم رتّبته",
-        "لا، سأرتّبه الآن",
-        "لا أجيب"
-      ],
-      "answer": 1,
-      "prompt": "🛏️",
-      "audio": "assets/audio/atfal/a_akhlaq_truth_2.mp3"
+      "prompt": "🙇"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

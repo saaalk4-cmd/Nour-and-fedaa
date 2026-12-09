@@ -1,50 +1,49 @@
 {
   "id": "m2_s038_f",
-  "title": "أتذكّر ما تعلّمت",
-  "icon": "🔁",
+  "title": "ونهى النفس عن الهوى",
+  "icon": "⏳",
   "section": "course",
   "band": "murahiqun",
-  "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: mr_akhlaq_zann، mr_akhlaq_noanger، mr_akhlaq_strong.",
+  "source_type": "quran",
+  "source_note": "النازعات 37–41؛ بالمرجع القرآني، والنص القرآني يُعرض من المصحف لا من هنا. المعاني من التفسير الميسر. روجع شرعيًا ووُوفق عليه (ورقة المراجعة 8، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
   "content_verified": true,
   "steps": [
     {
       "type": "choose",
-      "question": "«إياكم و…»",
+      "question": "وأما من خاف مقام ربه ونهى النفس عن…",
       "options": [
-        "الصدق",
-        "الظن",
-        "العمل"
+        "الهوى",
+        "الطعام",
+        "العلم"
       ],
-      "answer": 1,
-      "audio": "assets/audio/murahiqun/t_c0daa7529ef4.mp3"
+      "answer": 0,
+      "prompt": "🧭"
     },
     {
       "type": "choose",
-      "question": "بماذا أوصاه؟",
+      "question": "فأما من طغى وآثر…",
       "options": [
-        "لا تنم",
-        "لا تغضب",
-        "لا تأكل"
+        "الآخرة",
+        "الحياة الدنيا",
+        "العلم"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_bf6919f480a9.mp3"
+      "prompt": "⚖️"
     },
     {
       "type": "choose",
-      "question": "أغضبك أخوك. ما الذي يوافق الحديث؟",
+      "question": "ضبط وقت الألعاب والشاشات مثال على…",
       "options": [
-        "أضربه",
-        "أملك نفسي وأهدأ",
-        "أصرخ في وجهه"
+        "التشدد",
+        "الكسل",
+        "نهي النفس عن الهوى"
       ],
-      "answer": 1,
-      "audio": "assets/audio/murahiqun/t_a890cb579b29.mp3"
+      "answer": 2,
+      "prompt": "🎮"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

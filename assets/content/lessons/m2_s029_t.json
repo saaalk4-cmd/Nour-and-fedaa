@@ -4,54 +4,53 @@
   "icon": "🔁",
   "section": "course",
   "band": "murahiqun",
-  "source_type": "sahih_sunnah",
+  "source_type": "quran",
   "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: m2_s022_f، m2_s024_f، m2_s026_f، m2_s028_f، m2_ar_09، m2_ar_10.",
   "content_verified": true,
   "steps": [
     {
       "type": "choose",
-      "question": "«إياكم و…»",
+      "question": "وصلتك رسالة مثيرة بلا مصدر. ماذا تفعل؟",
       "options": [
-        "الصدق",
-        "الظن",
-        "العمل"
+        "أنشرها فورًا",
+        "أتحقق قبل أن أشارك",
+        "أضيف إليها"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_c0daa7529ef4.mp3"
+      "prompt": "📲"
     },
     {
       "type": "choose",
-      "question": "أغضبك أخوك. ما الذي يوافق الحديث؟",
+      "question": "غضّ البصر في الآية سببه أنه…",
       "options": [
-        "أضربه",
-        "أملك نفسي وأهدأ",
-        "أصرخ في وجهه"
+        "أصعب",
+        "موضة",
+        "أزكى لهم"
       ],
-      "answer": 1,
-      "audio": "assets/audio/murahiqun/t_a890cb579b29.mp3"
+      "answer": 2,
+      "prompt": "✨"
     },
     {
       "type": "choose",
-      "question": "بماذا أوصاه؟",
+      "question": "ما يلفظ من قول إلا لديه…",
       "options": [
-        "لا تنم",
-        "لا تغضب",
-        "لا تأكل"
+        "رقيب عتيد",
+        "صديق قريب",
+        "سامع بعيد"
       ],
-      "answer": 1,
-      "audio": "assets/audio/murahiqun/t_bf6919f480a9.mp3"
+      "answer": 0,
+      "prompt": "💬"
     },
     {
       "type": "choose",
-      "question": "وصلتك رسالة فيها خبر مثير لم تتأكد منه. ماذا تفعل؟",
+      "question": "إنّ السمع والبصر والفؤاد كل أولئك كان عنه…",
       "options": [
-        "أنشره فورًا",
-        "أتحقق من مصدره أولًا",
-        "أضيف عليه"
+        "بعيدًا",
+        "مسؤولًا",
+        "غافلًا"
       ],
       "answer": 1,
-      "prompt": "📰",
-      "audio": "assets/audio/murahiqun/t_87a59b82723c.mp3"
+      "prompt": "⚖️"
     },
     {
       "type": "choose",
@@ -76,6 +75,5 @@
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

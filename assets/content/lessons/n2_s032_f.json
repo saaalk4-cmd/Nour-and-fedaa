@@ -1,50 +1,49 @@
 {
   "id": "n2_s032_f",
-  "title": "أتذكّر ما تعلّمت",
-  "icon": "🔁",
+  "title": "ليلة القدر",
+  "icon": "🌟",
   "section": "course",
   "band": "nashia",
-  "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: ny_salah_ontime، ny_salah_rivers، ny_salah_jamaa.",
+  "source_type": "quran",
+  "source_note": "سورة القدر (حفظها الطفل في «ناشئة 1»)؛ الوقائع بالمرجع القرآني وكتب السيرة المعتمدة، والنص القرآني يُعرض من المصحف لا من هنا. بلا تصوير للنبي ﷺ ولا للصحابة. روجع شرعيًا ووُوفق عليه (ورقة المراجعة 8، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
   "content_verified": true,
   "steps": [
     {
       "type": "choose",
-      "question": "أيّ العمل أحبّ إلى الله؟",
+      "question": "ليلة القدر خير من…",
       "options": [
-        "النوم مبكرًا",
-        "كثرة الكلام",
-        "الصلاة على وقتها"
+        "ألف شهر",
+        "ألف يوم",
+        "سنة"
       ],
-      "answer": 2,
-      "audio": "assets/audio/nashia/t_0e49a85ec14d.mp3"
+      "answer": 0,
+      "prompt": "🌟"
     },
     {
       "type": "choose",
-      "question": "كم مرة يغتسل في النهر كل يوم؟",
+      "question": "في أيّ شهر تكون ليلة القدر؟",
       "options": [
-        "مرة",
-        "خمسًا",
-        "عشرًا"
+        "شوال",
+        "رمضان",
+        "رجب"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_d4581d31e5d5.mp3"
+      "prompt": "🌙"
     },
     {
       "type": "choose",
-      "question": "من روى الحديث؟",
+      "question": "ماذا نفعل في ليلة القدر؟",
       "options": [
-        "أبو هريرة",
-        "أنس بن مالك",
-        "عبد الله بن عمر"
+        "ننام مبكرًا",
+        "نلعب طول الليل",
+        "نصلي وندعو ونقرأ القرآن"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_52a1b9fcbdcc.mp3"
+      "prompt": "🤲"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

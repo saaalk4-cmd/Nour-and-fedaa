@@ -1,53 +1,42 @@
 {
   "id": "a2_s044_f",
-  "title": "أتذكّر ما تعلّمت",
-  "icon": "🔁",
+  "title": "الصدق يهدي إلى الجنة",
+  "icon": "✅",
   "section": "course",
   "band": "atfal",
-  "source_type": "educational",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: ay_akhlaq_trust، a_akhlaq_truth، a_akhlaq_respect.",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 6094؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. روجع شرعيًا ووُوفق عليه (ورقة المراجعة 8، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
   "content_verified": true,
   "steps": [
     {
-      "type": "choose",
-      "question": "استعرتَ لعبة من صديقك. ماذا تفعل؟",
-      "options": [
-        "أكسرها",
-        "لا أعيدها",
-        "أحافظ عليها وأعيدها"
-      ],
-      "answer": 2,
-      "prompt": "🧸",
-      "audio": "assets/audio/atfal/t_07027a50f8ed.mp3"
+      "type": "hadith",
+      "hadith": "bukhari_6094"
     },
     {
       "type": "choose",
-      "question": "كسرتَ كوبًا بالخطأ. ماذا تفعل؟",
+      "question": "إلى أين يهدي الصدق؟",
       "options": [
-        "أقول الحقيقة",
-        "أخفي الكوب",
-        "ألوم أخي"
+        "إلى البرّ",
+        "إلى الخوف",
+        "إلى الكسل"
       ],
       "answer": 0,
-      "prompt": "🥛",
-      "audio": "assets/audio/atfal/a_akhlaq_truth_1.mp3"
+      "prompt": "✅"
     },
     {
       "type": "choose",
-      "question": "يتكلّم والدك معك. ماذا تفعل؟",
+      "question": "كسرتَ كوبًا بالخطأ. ماذا تقول لأمك؟",
       "options": [
-        "أنصت إليه",
-        "أقاطعه",
-        "ألعب بالهاتف"
+        "لم أكسره",
+        "أنا كسرته بالخطأ، آسف",
+        "كسره أخي"
       ],
-      "answer": 0,
-      "prompt": "👂",
-      "audio": "assets/audio/atfal/a_akhlaq_respect_2.mp3"
+      "answer": 1,
+      "prompt": "🥛"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

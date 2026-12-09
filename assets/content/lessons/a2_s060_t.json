@@ -4,7 +4,7 @@
   "icon": "🎉",
   "section": "course",
   "band": "atfal",
-  "source_type": "educational",
+  "source_type": "sahih_sunnah",
   "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: a2_ar_23، a2_ar_24، a2_s052_f، a2_s054_f.",
   "content_verified": true,
   "steps": [
@@ -31,32 +31,29 @@
     },
     {
       "type": "choose",
-      "question": "أمي تحمل أكياسًا كثيرة. ماذا أفعل؟",
+      "question": "كم مرة قال النبي ﷺ «أمك»؟",
       "options": [
-        "أساعدها",
-        "أكمل اللعب",
-        "أختبئ"
+        "مرة",
+        "ثلاث مرات",
+        "خمس مرات"
       ],
-      "answer": 0,
-      "prompt": "🛍️",
-      "audio": "assets/audio/atfal/a_akhlaq_help_0.mp3"
+      "answer": 1,
+      "prompt": "🔢"
     },
     {
       "type": "choose",
-      "question": "أعطتك جدّتك هدية. ماذا تقول؟",
+      "question": "المؤمن لا يؤذي…",
       "options": [
-        "لا أريدها",
-        "شكرًا يا جدّتي",
-        "أعطني غيرها"
+        "جاره",
+        "نفسه",
+        "حيوانه"
       ],
-      "answer": 1,
-      "prompt": "🎁",
-      "audio": "assets/audio/atfal/t_ef5c91133bfe.mp3"
+      "answer": 0,
+      "prompt": "🏘️"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

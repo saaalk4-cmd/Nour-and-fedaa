@@ -4,7 +4,7 @@
   "icon": "🎉",
   "section": "course",
   "band": "murahiqun",
-  "source_type": "sahih_sunnah",
+  "source_type": "quran",
   "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: m2_ar_27، m2_ar_28، m2_s062_f، m2_s064_f.",
   "content_verified": true,
   "steps": [
@@ -30,31 +30,29 @@
     },
     {
       "type": "choose",
-      "question": "«إن الدين …»",
+      "question": "لماذا أنزل الله القرآن كما في سورة ص؟",
       "options": [
-        "عسر",
-        "يسر",
-        "صعب"
+        "ليدّبّروا آياته",
+        "ليُقرأ في المناسبات فقط",
+        "ليُحفظ دون فهم"
       ],
-      "answer": 1,
-      "audio": "assets/audio/murahiqun/t_76f74b1b115f.mp3"
+      "answer": 0,
+      "prompt": "📖"
     },
     {
       "type": "choose",
-      "question": "اختلفت مع أحدهم في التعليقات. ما الأسلوب الأفضل؟",
+      "question": "والجبال…",
       "options": [
-        "أهينه",
-        "أنشر صورته",
-        "أحاوره بأدب أو أتوقف"
+        "أنهارًا",
+        "أوتادًا",
+        "سرابًا"
       ],
-      "answer": 2,
-      "prompt": "💬",
-      "audio": "assets/audio/murahiqun/t_66cd099a9a49.mp3"
+      "answer": 1,
+      "prompt": "⛰️"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

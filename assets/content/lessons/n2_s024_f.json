@@ -1,51 +1,42 @@
 {
   "id": "n2_s024_f",
-  "title": "أتذكّر ما تعلّمت",
-  "icon": "🔁",
+  "title": "من صام رمضان إيمانًا",
+  "icon": "✨",
   "section": "course",
   "band": "nashia",
   "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: ny_adhkar_tasbih، ny_adhkar_istighfar، n_salah_wudu.",
+  "source_note": "صحيح البخاري 38؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. روجع شرعيًا ووُوفق عليه (ورقة المراجعة 8، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
   "content_verified": true,
   "steps": [
     {
-      "type": "choose",
-      "question": "ما الذكر في الحديث؟",
-      "options": [
-        "صباح الخير",
-        "شكرًا لك",
-        "سبحان الله وبحمده"
-      ],
-      "answer": 2,
-      "audio": "assets/audio/nashia/t_ed4cf54fa364.mp3"
+      "type": "hadith",
+      "hadith": "bukhari_38"
     },
     {
       "type": "choose",
-      "question": "«إني لأستغفر الله و…»",
+      "question": "ماذا ينال من صام رمضان إيمانًا واحتسابًا؟",
       "options": [
-        "أحمده",
-        "أتوب إليه",
-        "أذكره"
-      ],
-      "answer": 1,
-      "audio": "assets/audio/nashia/t_c2c86e95568f.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "ماذا فعل بعد غسل الكفّين؟",
-      "options": [
-        "مضمض واستنشق",
-        "غسل رجليه",
-        "صلّى"
+        "يُغفر له ما تقدّم من ذنبه",
+        "يصير غنيًّا",
+        "يصير مشهورًا"
       ],
       "answer": 0,
-      "prompt": "💧",
-      "audio": "assets/audio/nashia/t_fe9bf2d8b203.mp3"
+      "prompt": "✨"
+    },
+    {
+      "type": "choose",
+      "question": "معنى «احتسابًا»:",
+      "options": [
+        "ليراه الناس",
+        "يرجو الأجر من الله",
+        "بلا نية"
+      ],
+      "answer": 1,
+      "prompt": "🤲"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

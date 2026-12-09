@@ -22,39 +22,36 @@
     },
     {
       "type": "choose",
-      "question": "كم ركعة في صلاة المغرب؟",
+      "question": "ما أحبّ العمل إلى الله في الحديث؟",
       "options": [
-        "3",
-        "4",
-        "2"
+        "الصلاة على وقتها",
+        "كثرة النوم",
+        "اللعب"
       ],
       "answer": 0,
-      "prompt": "🌇",
-      "audio": "assets/audio/atfal/a_salah_rakat_4.mp3"
+      "prompt": "🕌"
     },
     {
       "type": "choose",
-      "question": "ماذا يقول حين يرفع من الركوع؟",
+      "question": "متى كان النبي ﷺ يكبّر أيضًا؟",
       "options": [
-        "الله أكبر",
-        "آمين",
-        "سمع الله لمن حمده"
+        "حين يركع",
+        "حين يأكل",
+        "حين ينام"
       ],
-      "answer": 2,
-      "prompt": "⬆️",
-      "audio": "assets/audio/atfal/a_salah_takbir_3.mp3"
+      "answer": 0,
+      "prompt": "🙇"
     },
     {
       "type": "choose",
-      "question": "الكعبة في المسجد…",
+      "question": "نقرأ الفاتحة ونحن…",
       "options": [
-        "الأقصى",
-        "الحرام",
-        "القريب"
+        "ساجدون",
+        "قائمون",
+        "جالسون"
       ],
       "answer": 1,
-      "prompt": "🕌",
-      "audio": "assets/audio/atfal/t_0f76f38f9a6b.mp3"
+      "prompt": "🧍"
     },
     {
       "type": "choose",

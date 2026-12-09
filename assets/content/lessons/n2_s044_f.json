@@ -1,50 +1,42 @@
 {
   "id": "n2_s044_f",
-  "title": "أتذكّر ما تعلّمت",
-  "icon": "🔁",
+  "title": "كالجسد الواحد",
+  "icon": "🫀",
   "section": "course",
   "band": "nashia",
   "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: ny_akhlaq_speech، ny_akhlaq_tongue، ny_akhlaq_truth.",
+  "source_note": "صحيح البخاري 6011؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. روجع شرعيًا ووُوفق عليه (ورقة المراجعة 8، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
   "content_verified": true,
   "steps": [
     {
-      "type": "choose",
-      "question": "«فليكرم …»",
-      "options": [
-        "نفسه",
-        "ماله",
-        "ضيفه"
-      ],
-      "answer": 2,
-      "audio": "assets/audio/nashia/t_ec99b6e7367a.mp3"
+      "type": "hadith",
+      "hadith": "bukhari_6011"
     },
     {
       "type": "choose",
-      "question": "«المسلم من سلم المسلمون من …»",
+      "question": "بماذا شبّه النبي ﷺ المؤمنين في تراحمهم؟",
       "options": [
-        "ماله وبيته",
-        "لسانه ويده",
-        "طعامه"
+        "بالجسد الواحد",
+        "بالبيت",
+        "بالشجرة"
+      ],
+      "answer": 0,
+      "prompt": "🫀"
+    },
+    {
+      "type": "choose",
+      "question": "زميلك مريض. ماذا تفعل؟",
+      "options": [
+        "لا أهتم",
+        "أسأل عنه وأدعو له",
+        "أفرح"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_8981c787c8b2.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "«وإنّ البر يهدي إلى …»",
-      "options": [
-        "النار",
-        "السوق",
-        "الجنة"
-      ],
-      "answer": 2,
-      "audio": "assets/audio/nashia/t_d0d27e8a747c.mp3"
+      "prompt": "💌"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

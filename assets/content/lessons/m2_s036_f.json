@@ -1,51 +1,42 @@
 {
   "id": "m2_s036_f",
-  "title": "أتذكّر ما تعلّمت",
-  "icon": "🔁",
+  "title": "لماذا أنشر؟",
+  "icon": "🎯",
   "section": "course",
   "band": "murahiqun",
   "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: m_akhlaq_anger، mr_akhlaq_zann، mr_akhlaq_noanger.",
+  "source_note": "صحيح البخاري 54؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. روجع شرعيًا ووُوفق عليه (ورقة المراجعة 8، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
   "content_verified": true,
   "steps": [
     {
-      "type": "choose",
-      "question": "اختلفت مع أخيك على شيء. ما الأفضل؟",
-      "options": [
-        "أصرخ حتى يسكت",
-        "أقاطعه أسبوعًا",
-        "أهدأ ثم نتحاور"
-      ],
-      "answer": 2,
-      "prompt": "🗣️",
-      "audio": "assets/audio/murahiqun/t_38a1fec60e06.mp3"
+      "type": "hadith",
+      "hadith": "bukhari_54"
     },
     {
       "type": "choose",
-      "question": "«إياكم و…»",
+      "question": "الأعمال بـ…",
       "options": [
-        "الصدق",
-        "الظن",
-        "العمل"
+        "النية",
+        "الكثرة",
+        "الشهرة"
       ],
-      "answer": 1,
-      "audio": "assets/audio/murahiqun/t_c0daa7529ef4.mp3"
+      "answer": 0,
+      "prompt": "🎯"
     },
     {
       "type": "choose",
-      "question": "بماذا أوصاه؟",
+      "question": "أيّ نية أفضل قبل نشر منشور؟",
       "options": [
-        "لا تنم",
-        "لا تغضب",
-        "لا تأكل"
+        "جمع الإعجابات بأي ثمن",
+        "نفع الناس وقول الحق",
+        "إغاظة الآخرين"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_bf6919f480a9.mp3"
+      "prompt": "💡"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

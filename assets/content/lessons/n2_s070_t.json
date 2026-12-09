@@ -4,7 +4,7 @@
   "icon": "🎉",
   "section": "course",
   "band": "nashia",
-  "source_type": "sahih_sunnah",
+  "source_type": "educational",
   "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: n2_ar_27، n2_ar_28، n2_s062_f، n2_s064_f.",
   "content_verified": true,
   "steps": [
@@ -30,30 +30,29 @@
     },
     {
       "type": "choose",
-      "question": "أيّ العمل أحبّ إلى الله؟",
+      "question": "أيّ سورة حفظناها تحكي قصة عام مولده ﷺ؟",
       "options": [
-        "النوم مبكرًا",
-        "كثرة الكلام",
-        "الصلاة على وقتها"
+        "سورة الفيل",
+        "سورة الناس",
+        "سورة البلد"
       ],
-      "answer": 2,
-      "audio": "assets/audio/nashia/t_0e49a85ec14d.mp3"
+      "answer": 0,
+      "prompt": "📖"
     },
     {
       "type": "choose",
-      "question": "من روى الحديث؟",
+      "question": "عند من كان الناس يضعون أماناتهم؟",
       "options": [
-        "أبو هريرة",
-        "أنس بن مالك",
-        "عبد الله بن عمر"
+        "عند التجار الأغنياء",
+        "عند النبي ﷺ",
+        "عند أبي جهل"
       ],
-      "answer": 2,
-      "audio": "assets/audio/nashia/t_52a1b9fcbdcc.mp3"
+      "answer": 1,
+      "prompt": "💼"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

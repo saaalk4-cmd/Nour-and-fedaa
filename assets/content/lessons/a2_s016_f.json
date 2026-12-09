@@ -1,53 +1,49 @@
 {
   "id": "a2_s016_f",
-  "title": "أتذكّر ما تعلّمت",
-  "icon": "🔁",
+  "title": "التشهد والتسليم",
+  "icon": "👋",
   "section": "course",
   "band": "atfal",
   "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: a_salah_five، a_salah_wudu، a_salah_takbir.",
+  "source_note": "التشهد في آخر الصلاة ثم التسليم يمينًا ويسارًا: صحيح البخاري 831 وصحيح مسلم 582 (بالمرجع). روجع شرعيًا ووُوفق عليه (ورقة المراجعة 8، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
   "content_verified": true,
   "steps": [
     {
       "type": "choose",
-      "question": "ما الصلاة التي نصليها عند الفجر قبل طلوع الشمس؟",
+      "question": "في آخر الصلاة نجلس ونقرأ…",
       "options": [
-        "الفجر",
-        "الظهر",
-        "العصر"
+        "التشهد",
+        "سورة الفيل",
+        "الأذان"
       ],
       "answer": 0,
-      "prompt": "🌅",
-      "audio": "assets/audio/atfal/a_salah_five_2.mp3"
+      "prompt": "🧎"
     },
     {
       "type": "choose",
-      "question": "ما آخر ما نغسله؟",
+      "question": "كيف نخرج من الصلاة؟",
       "options": [
-        "الرجلين",
-        "الوجه",
-        "الكفّين"
+        "نقوم بسرعة",
+        "نقول: السلام عليكم ورحمة الله",
+        "نصفّق"
       ],
-      "answer": 0,
-      "prompt": "🦶",
-      "audio": "assets/audio/atfal/a_salah_wudu_4.mp3"
+      "answer": 1,
+      "prompt": "👋"
     },
     {
       "type": "choose",
-      "question": "ماذا كان النبي ﷺ يقول حين يقوم إلى الصلاة؟",
+      "question": "نسلّم إلى اليمين ثم إلى…",
       "options": [
-        "الله أكبر",
-        "السلام عليكم",
-        "بسم الله"
+        "الأمام",
+        "الخلف",
+        "اليسار"
       ],
-      "answer": 0,
-      "prompt": "🙌",
-      "audio": "assets/audio/atfal/a_salah_takbir_1.mp3"
+      "answer": 2,
+      "prompt": "↩️"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

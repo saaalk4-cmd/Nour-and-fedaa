@@ -4,7 +4,7 @@
   "icon": "🎉",
   "section": "course",
   "band": "atfal",
-  "source_type": "sahih_sunnah",
+  "source_type": "quran",
   "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: a2_ar_15، a2_ar_16، a2_s032_f، a2_s034_f.",
   "content_verified": true,
   "steps": [
@@ -32,32 +32,29 @@
     },
     {
       "type": "choose",
-      "question": "على كم بُني الإسلام؟",
+      "question": "رأى يوسف في منامه أحد عشر…",
       "options": [
-        "ثلاث",
-        "خمس",
-        "سبع"
+        "كوكبًا",
+        "بحرًا",
+        "جبلًا"
       ],
-      "answer": 1,
-      "prompt": "🖐️",
-      "audio": "assets/audio/atfal/a_aqeedah_pillars_1.mp3"
+      "answer": 0,
+      "prompt": "⭐"
     },
     {
       "type": "choose",
-      "question": "أنت وحدك في الغرفة. هل يراك الله؟",
+      "question": "وضعت أم موسى ابنها الصغير في…",
       "options": [
-        "لا",
-        "أحيانًا",
-        "نعم، الله يراني دائمًا"
+        "بيت",
+        "تابوت في اليمّ",
+        "سفينة كبيرة"
       ],
-      "answer": 2,
-      "prompt": "🏠",
-      "audio": "assets/audio/atfal/t_c150c0708bcd.mp3"
+      "answer": 1,
+      "prompt": "📦"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

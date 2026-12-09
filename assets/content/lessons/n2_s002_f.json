@@ -1,51 +1,60 @@
 {
   "id": "n2_s002_f",
-  "title": "أتذكّر ما تعلّمت",
-  "icon": "🔁",
+  "title": "مولد النبي ﷺ ونشأته",
+  "icon": "🌙",
   "section": "course",
   "band": "nashia",
-  "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: ny_aqeedah_pillars، n_aqeedah_jibril، ny_aqeedah_ikhlas.",
+  "source_type": "seerah",
+  "source_note": "الوقائع من السيرة النبوية لابن هشام والرحيق المختوم (حقائق مشهورة، بلا اقتباس نصي)؛ الوقائع بالمرجع القرآني وكتب السيرة المعتمدة، والنص القرآني يُعرض من المصحف لا من هنا. بلا تصوير للنبي ﷺ ولا للصحابة. روجع شرعيًا ووُوفق عليه (ورقة المراجعة 8، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
   "content_verified": true,
   "steps": [
     {
       "type": "choose",
-      "question": "بُني الإسلام على…",
+      "question": "في أيّ عام وُلد النبي ﷺ؟",
       "options": [
-        "ثلاث",
-        "خمس",
-        "سبع"
-      ],
-      "answer": 1,
-      "audio": "assets/audio/nashia/t_d23961ecece6.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "لماذا جاء؟ كما في آخر الحديث:",
-      "options": [
-        "ليعلّمنا ديننا",
-        "ليسأل عن الطريق",
-        "ليبيع شيئًا"
+        "عام الفيل",
+        "عام الحزن",
+        "عام الفتح"
       ],
       "answer": 0,
-      "prompt": "📚",
-      "audio": "assets/audio/nashia/t_e301d3cb7c79.mp3"
+      "prompt": "🐘"
     },
     {
       "type": "choose",
-      "question": "«لم يلد ولم …»",
+      "question": "في أيّ مدينة وُلد النبي ﷺ؟",
       "options": [
-        "ينم",
-        "يولد",
-        "يأكل"
+        "المدينة",
+        "مكة",
+        "الطائف"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_2091ebb1e0d4.mp3"
+      "prompt": "🕋"
+    },
+    {
+      "type": "choose",
+      "question": "من كفل النبي ﷺ بعد وفاة جدّه عبد المطلب؟",
+      "options": [
+        "أبو بكر",
+        "حمزة",
+        "عمّه أبو طالب"
+      ],
+      "answer": 2,
+      "prompt": "🤝"
+    },
+    {
+      "type": "choose",
+      "question": "أيّ سورة حفظناها تحكي قصة عام مولده ﷺ؟",
+      "options": [
+        "سورة الفيل",
+        "سورة الناس",
+        "سورة البلد"
+      ],
+      "answer": 0,
+      "prompt": "📖"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

@@ -1,53 +1,49 @@
 {
   "id": "a2_s068_f",
-  "title": "أتذكّر ما تعلّمت",
-  "icon": "🔁",
+  "title": "الفاتحة في كل ركعة",
+  "icon": "📖",
   "section": "course",
   "band": "atfal",
   "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: a_aqeedah_ihsan، a_akhlaq_truth، a_akhlaq_respect.",
+  "source_note": "حكم قراءة الفاتحة في كل ركعة: صحيح البخاري 756 (بالمرجع، بلا اقتباس نصه). روجع شرعيًا ووُوفق عليه (ورقة المراجعة 8، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
   "content_verified": true,
   "steps": [
     {
       "type": "choose",
-      "question": "الإحسان أن تعبد الله كأنك...",
+      "question": "أيّ سورة نقرؤها في كل ركعة؟",
       "options": [
-        "تراه",
-        "تنام",
-        "تلعب"
+        "الفاتحة",
+        "الناس",
+        "الكوثر"
       ],
       "answer": 0,
-      "prompt": "💡",
-      "audio": "assets/audio/atfal/a_aqeedah_ihsan_1.mp3"
+      "prompt": "📖"
     },
     {
       "type": "choose",
-      "question": "سألتك أمك: هل رتّبت سريرك؟ ولم تفعل. ماذا تقول؟",
+      "question": "نقرأ الفاتحة ونحن…",
       "options": [
-        "نعم رتّبته",
-        "لا، سأرتّبه الآن",
-        "لا أجيب"
+        "ساجدون",
+        "قائمون",
+        "جالسون"
       ],
       "answer": 1,
-      "prompt": "🛏️",
-      "audio": "assets/audio/atfal/a_akhlaq_truth_2.mp3"
+      "prompt": "🧍"
     },
     {
       "type": "choose",
-      "question": "جدّتك تحمل حقيبة ثقيلة. ماذا تفعل؟",
+      "question": "آخر كلمة نقولها بعد الفاتحة:",
       "options": [
-        "أضحك",
-        "أنظر فقط",
-        "أساعدها"
+        "السلام",
+        "سبحان",
+        "آمين"
       ],
       "answer": 2,
-      "prompt": "👜",
-      "audio": "assets/audio/atfal/a_akhlaq_respect_3.mp3"
+      "prompt": "🤲"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

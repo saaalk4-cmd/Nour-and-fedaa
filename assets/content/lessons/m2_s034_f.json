@@ -1,52 +1,49 @@
 {
   "id": "m2_s034_f",
-  "title": "أتذكّر ما تعلّمت",
-  "icon": "🔁",
+  "title": "ولا تجسّسوا",
+  "icon": "🔐",
   "section": "course",
   "band": "murahiqun",
-  "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: m_akhlaq_time، m_akhlaq_anger، mr_akhlaq_zann.",
+  "source_type": "quran",
+  "source_note": "الحجرات 12؛ بالمرجع القرآني، والنص القرآني يُعرض من المصحف لا من هنا. المعاني من التفسير الميسر. روجع شرعيًا ووُوفق عليه (ورقة المراجعة 8، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
   "content_verified": true,
   "steps": [
     {
       "type": "choose",
-      "question": "تقضي ساعات طويلة على الهاتف دون فائدة. ماذا تفعل؟",
+      "question": "في سورة الحجرات: ولا تجسّسوا ولا…",
       "options": [
-        "أزيد المدة",
-        "أضع لنفسي وقتًا محددًا",
-        "أخفي ذلك عن أهلي"
+        "يغتب بعضكم بعضًا",
+        "تتكلموا",
+        "تقرؤوا"
       ],
-      "answer": 1,
-      "prompt": "📱",
-      "audio": "assets/audio/murahiqun/t_fc4e13c4b6e0.mp3"
+      "answer": 0,
+      "prompt": "🔐"
     },
     {
       "type": "choose",
-      "question": "اختلفت مع أخيك على شيء. ما الأفضل؟",
+      "question": "فتح هاتف صديقك دون إذنه وقراءة رسائله…",
       "options": [
-        "أصرخ حتى يسكت",
-        "أقاطعه أسبوعًا",
-        "أهدأ ثم نتحاور"
+        "مسموح إذا كان صديقًا",
+        "تجسّس منهي عنه",
+        "لا شيء فيه"
+      ],
+      "answer": 1,
+      "prompt": "📱"
+    },
+    {
+      "type": "choose",
+      "question": "نشر صورة لشخص دون إذنه…",
+      "options": [
+        "حرية شخصية",
+        "أمر عادي",
+        "اعتداء على خصوصيته"
       ],
       "answer": 2,
-      "prompt": "🗣️",
-      "audio": "assets/audio/murahiqun/t_38a1fec60e06.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "«إياكم و…»",
-      "options": [
-        "الصدق",
-        "الظن",
-        "العمل"
-      ],
-      "answer": 1,
-      "audio": "assets/audio/murahiqun/t_c0daa7529ef4.mp3"
+      "prompt": "🖼️"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

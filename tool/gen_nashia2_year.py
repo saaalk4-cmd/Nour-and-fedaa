@@ -9,12 +9,13 @@
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from level2 import Level, ch, qs, hadith, read, order  # noqa: E402
+from level2 import Level, ch, qs, hadith, read, order, SHEET8  # noqa: E402
 
 L = Level('nashia2', 'nashia', 'n2', 'gen_nashia2_year.py')
 
-# المسودات اللي وافق عليها المراجع الشرعي (فاضية لحد أول دفعة).
-APPROVED: set[str] = set()
+# المسودات اللي وافق عليها المراجع الشرعي: {المعرّف: ملاحظة الاعتماد اللي تتضاف لمصدر الدرس}.
+# كلها اتوافق عليها في ورقة المراجعة 8 (تحت بعد DRAFT_LIST).
+APPROVED: dict[str, str] = {}
 
 
 def vocab(id_, title, items, k0):
@@ -316,6 +317,8 @@ DRAFT_LIST = [
    ch('في الحديث: إن الدين…', ['يسر', 'عسر', 'ثقيل'], 0, '🌈'),
    ch('ماذا يعني «سدّدوا وقاربوا»؟', ['اتركوا العمل', 'اجتهدوا في الصواب على قدر طاقتكم', 'شدّدوا على أنفسكم'], 1, '🎯')]),
 ]
+# ورقة المراجعة 8: المراجع وافق على المسودات كلها كما هي.
+APPROVED.update({d['id']: SHEET8 for d in DRAFT_LIST})
 
 AQ = ['ny_aqeedah_pillars', 'n_aqeedah_jibril', 'ny_aqeedah_ikhlas', 'ny_aqeedah_angels', 'ny_aqeedah_amal']
 IB = ['ny_salah_ontime', 'ny_salah_rivers', 'ny_salah_jamaa', 'ny_adhkar_tasbih', 'ny_adhkar_istighfar', 'n_salah_wudu']

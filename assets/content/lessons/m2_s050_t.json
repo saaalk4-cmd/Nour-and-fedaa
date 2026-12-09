@@ -4,7 +4,7 @@
   "icon": "🎉",
   "section": "course",
   "band": "murahiqun",
-  "source_type": "sahih_sunnah",
+  "source_type": "quran",
   "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: m2_ar_19، m2_ar_20، m2_s042_f، m2_s044_f.",
   "content_verified": true,
   "steps": [
@@ -30,31 +30,29 @@
     },
     {
       "type": "choose",
-      "question": "«الفذّ» هو الذي يصلّي…",
+      "question": "إن الله يأمركم أن تؤدّوا الأمانات إلى…",
       "options": [
-        "مع الجماعة",
-        "في المسجد",
-        "وحده"
+        "أهلها",
+        "أصدقائكم",
+        "أنفسكم"
       ],
-      "answer": 2,
-      "audio": "assets/audio/murahiqun/t_585d81b3d8ec.mp3"
+      "answer": 0,
+      "prompt": "🎒"
     },
     {
       "type": "choose",
-      "question": "طلبت منك أمك المساعدة وأنت مشغول بلعبة. ماذا تفعل؟",
+      "question": "ولا تزر وازرة…",
       "options": [
-        "أتجاهلها",
-        "أوقف اللعبة وأساعدها",
-        "أتذمّر بصوت عالٍ"
+        "عملًا",
+        "وزر أخرى",
+        "مالًا"
       ],
       "answer": 1,
-      "prompt": "🎮",
-      "audio": "assets/audio/murahiqun/t_b0f8e7b4e81e.mp3"
+      "prompt": "🎒"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

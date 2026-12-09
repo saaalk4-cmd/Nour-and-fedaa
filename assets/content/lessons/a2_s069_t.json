@@ -22,39 +22,36 @@
     },
     {
       "type": "choose",
-      "question": "الإحسان أن تعبد الله كأنك...",
+      "question": "ما أحبّ العمل إلى الله في الحديث؟",
       "options": [
-        "تراه",
-        "تنام",
-        "تلعب"
+        "الصلاة على وقتها",
+        "كثرة النوم",
+        "اللعب"
       ],
       "answer": 0,
-      "prompt": "💡",
-      "audio": "assets/audio/atfal/a_aqeedah_ihsan_1.mp3"
+      "prompt": "🕌"
     },
     {
       "type": "choose",
-      "question": "«الرحمن» و«الرحيم» من أسماء…",
+      "question": "متى كان النبي ﷺ يكبّر أيضًا؟",
       "options": [
-        "الملائكة",
-        "الأنبياء",
-        "الله"
+        "حين يركع",
+        "حين يأكل",
+        "حين ينام"
       ],
-      "answer": 2,
-      "prompt": "✨",
-      "audio": "assets/audio/atfal/t_1ae0b391c567.mp3"
+      "answer": 0,
+      "prompt": "🙇"
     },
     {
       "type": "choose",
-      "question": "سألتك أمك: هل رتّبت سريرك؟ ولم تفعل. ماذا تقول؟",
+      "question": "نقرأ الفاتحة ونحن…",
       "options": [
-        "نعم رتّبته",
-        "لا، سأرتّبه الآن",
-        "لا أجيب"
+        "ساجدون",
+        "قائمون",
+        "جالسون"
       ],
       "answer": 1,
-      "prompt": "🛏️",
-      "audio": "assets/audio/atfal/a_akhlaq_truth_2.mp3"
+      "prompt": "🧍"
     },
     {
       "type": "choose",

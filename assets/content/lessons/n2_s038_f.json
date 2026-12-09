@@ -1,51 +1,42 @@
 {
   "id": "n2_s038_f",
-  "title": "أتذكّر ما تعلّمت",
-  "icon": "🔁",
+  "title": "رمضان شهر الخير",
+  "icon": "🎁",
   "section": "course",
   "band": "nashia",
   "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: ny_adhkar_tasbih، ny_adhkar_istighfar، n_salah_wudu.",
+  "source_note": "صحيح البخاري 6236 (إطعام الطعام)؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. روجع شرعيًا ووُوفق عليه (ورقة المراجعة 8، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
   "content_verified": true,
   "steps": [
     {
-      "type": "choose",
-      "question": "ما الذكر في الحديث؟",
-      "options": [
-        "صباح الخير",
-        "شكرًا لك",
-        "سبحان الله وبحمده"
-      ],
-      "answer": 2,
-      "audio": "assets/audio/nashia/t_ed4cf54fa364.mp3"
+      "type": "hadith",
+      "hadith": "bukhari_6236"
     },
     {
       "type": "choose",
-      "question": "«إني لأستغفر الله و…»",
+      "question": "أيّ الإسلام خير كما في الحديث؟",
       "options": [
-        "أحمده",
-        "أتوب إليه",
-        "أذكره"
+        "تطعم الطعام وتقرأ السلام",
+        "تجمع المال",
+        "تنام كثيرًا"
       ],
-      "answer": 1,
-      "audio": "assets/audio/nashia/t_c2c86e95568f.mp3"
+      "answer": 0,
+      "prompt": "🍲"
     },
     {
       "type": "choose",
-      "question": "إلى أين غسل يديه؟",
+      "question": "نقرأ السلام على…",
       "options": [
-        "إلى الرسغين",
-        "إلى المرفقين",
-        "إلى الكتفين"
+        "من نعرف فقط",
+        "من عرفنا ومن لم نعرف",
+        "الكبار فقط"
       ],
       "answer": 1,
-      "prompt": "💪",
-      "audio": "assets/audio/nashia/t_29b2bf48da58.mp3"
+      "prompt": "👋"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

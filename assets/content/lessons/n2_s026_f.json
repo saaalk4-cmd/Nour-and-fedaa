@@ -1,51 +1,42 @@
 {
   "id": "n2_s026_f",
-  "title": "أتذكّر ما تعلّمت",
-  "icon": "🔁",
+  "title": "الصيام يهذّب اللسان",
+  "icon": "🤐",
   "section": "course",
   "band": "nashia",
   "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: ny_adhkar_istighfar، n_salah_wudu، ny_salah_ontime.",
+  "source_note": "صحيح البخاري 1903؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. روجع شرعيًا ووُوفق عليه (ورقة المراجعة 8، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
   "content_verified": true,
   "steps": [
     {
-      "type": "choose",
-      "question": "«إني لأستغفر الله و…»",
-      "options": [
-        "أحمده",
-        "أتوب إليه",
-        "أذكره"
-      ],
-      "answer": 1,
-      "audio": "assets/audio/nashia/t_c2c86e95568f.mp3"
+      "type": "hadith",
+      "hadith": "bukhari_1903"
     },
     {
       "type": "choose",
-      "question": "ماذا فعل بعد غسل الكفّين؟",
+      "question": "الصائم يترك الطعام والشراب و…",
       "options": [
-        "مضمض واستنشق",
-        "غسل رجليه",
-        "صلّى"
+        "قول الزور والعمل به",
+        "النوم",
+        "الكلام الطيب"
       ],
       "answer": 0,
-      "prompt": "💧",
-      "audio": "assets/audio/nashia/t_fe9bf2d8b203.mp3"
+      "prompt": "🤐"
     },
     {
       "type": "choose",
-      "question": "أيّ العمل أحبّ إلى الله؟",
+      "question": "صائم سبّه أحد. ماذا يفعل؟",
       "options": [
-        "النوم مبكرًا",
-        "كثرة الكلام",
-        "الصلاة على وقتها"
+        "يسبّه أكثر",
+        "يصبر ولا يردّ بالسوء",
+        "يضربه"
       ],
-      "answer": 2,
-      "audio": "assets/audio/nashia/t_0e49a85ec14d.mp3"
+      "answer": 1,
+      "prompt": "😌"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

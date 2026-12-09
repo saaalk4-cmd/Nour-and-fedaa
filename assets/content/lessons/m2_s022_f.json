@@ -1,51 +1,49 @@
 {
   "id": "m2_s022_f",
-  "title": "أتذكّر ما تعلّمت",
-  "icon": "🔁",
+  "title": "فتبيّنوا",
+  "icon": "🔎",
   "section": "course",
   "band": "murahiqun",
-  "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: m_akhlaq_anger، mr_akhlaq_zann، mr_akhlaq_noanger.",
+  "source_type": "quran",
+  "source_note": "الحجرات 6؛ بالمرجع القرآني، والنص القرآني يُعرض من المصحف لا من هنا. المعاني من التفسير الميسر. روجع شرعيًا ووُوفق عليه (ورقة المراجعة 8، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
   "content_verified": true,
   "steps": [
     {
       "type": "choose",
-      "question": "شعرت بغضب شديد من زميل. ما أول خطوة؟",
+      "question": "إن جاءكم فاسق بنبأ…",
       "options": [
-        "أتوقف وأتنفس بهدوء",
-        "أردّ فورًا",
-        "أنشر عنه على الإنترنت"
+        "فتبيّنوا",
+        "فانشروه",
+        "فصدّقوه"
       ],
       "answer": 0,
-      "prompt": "😤",
-      "audio": "assets/audio/murahiqun/t_5046e198062b.mp3"
+      "prompt": "🔎"
     },
     {
       "type": "choose",
-      "question": "«إياكم و…»",
+      "question": "وصلتك رسالة مثيرة بلا مصدر. ماذا تفعل؟",
       "options": [
-        "الصدق",
-        "الظن",
-        "العمل"
+        "أنشرها فورًا",
+        "أتحقق قبل أن أشارك",
+        "أضيف إليها"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_c0daa7529ef4.mp3"
+      "prompt": "📲"
     },
     {
       "type": "choose",
-      "question": "بماذا أوصاه؟",
+      "question": "لماذا أمرنا الله بالتبيّن؟",
       "options": [
-        "لا تنم",
-        "لا تغضب",
-        "لا تأكل"
+        "لنتأخر",
+        "لنكسب متابعين",
+        "حتى لا نصيب قومًا بجهالة فنندم"
       ],
-      "answer": 1,
-      "audio": "assets/audio/murahiqun/t_bf6919f480a9.mp3"
+      "answer": 2,
+      "prompt": "⚖️"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

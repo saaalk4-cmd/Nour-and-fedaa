@@ -1,52 +1,42 @@
 {
   "id": "m2_s058_f",
-  "title": "أتذكّر ما تعلّمت",
-  "icon": "🔁",
+  "title": "مسؤوليتي نحو أمتي",
+  "icon": "🌍",
   "section": "course",
   "band": "murahiqun",
   "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: m_salah_best، m_akhlaq_parents، mr_akhlaq_mother.",
+  "source_note": "صحيح البخاري 6011؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. روجع شرعيًا ووُوفق عليه (ورقة المراجعة 8، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
   "content_verified": true,
   "steps": [
     {
-      "type": "choose",
-      "question": "من الذي سأل النبي ﷺ في الحديث؟",
-      "options": [
-        "أبو هريرة",
-        "أنس",
-        "عبد الله (صاحب الدار)"
-      ],
-      "answer": 2,
-      "prompt": "❓",
-      "audio": "assets/audio/murahiqun/t_34043dc4f9c8.mp3"
+      "type": "hadith",
+      "hadith": "bukhari_6011"
     },
     {
       "type": "choose",
-      "question": "طلبت منك أمك المساعدة وأنت مشغول بلعبة. ماذا تفعل؟",
+      "question": "المؤمنون في تراحمهم كالجسد إذا اشتكى منه عضو…",
       "options": [
-        "أتجاهلها",
-        "أوقف اللعبة وأساعدها",
-        "أتذمّر بصوت عالٍ"
+        "تداعى له سائر الجسد",
+        "تركه وحده",
+        "نسيه"
+      ],
+      "answer": 0,
+      "prompt": "🫀"
+    },
+    {
+      "type": "choose",
+      "question": "كيف تعيش هذا المعنى وأنت في سنّك؟",
+      "options": [
+        "لا أهتم بأحد",
+        "أدعو وأتطوّع وأتبرّع بما أستطيع",
+        "أنتظر أن أكبر"
       ],
       "answer": 1,
-      "prompt": "🎮",
-      "audio": "assets/audio/murahiqun/t_b0f8e7b4e81e.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "كم مرة قال النبي ﷺ «أمّك»؟",
-      "options": [
-        "مرة واحدة",
-        "مرتين",
-        "ثلاث مرات"
-      ],
-      "answer": 2,
-      "audio": "assets/audio/murahiqun/t_8f6c1c78aaa4.mp3"
+      "prompt": "🤲"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

@@ -1,53 +1,42 @@
 {
   "id": "a2_s012_f",
-  "title": "أتذكّر ما تعلّمت",
-  "icon": "🔁",
+  "title": "الركوع",
+  "icon": "🙇",
   "section": "course",
   "band": "atfal",
   "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: ay_salah_qibla، ay_salah_jamaa، a_salah_five.",
+  "source_note": "ذكر الركوع «سبحان ربي العظيم»: صحيح مسلم 772 (بالمرجع). والتكبير للركوع والتسميع عند الرفع من البخاري 789. روجع شرعيًا ووُوفق عليه (ورقة المراجعة 8، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
   "content_verified": true,
   "steps": [
     {
-      "type": "choose",
-      "question": "الكعبة في المسجد…",
-      "options": [
-        "الأقصى",
-        "الحرام",
-        "القريب"
-      ],
-      "answer": 1,
-      "prompt": "🕌",
-      "audio": "assets/audio/atfal/t_0f76f38f9a6b.mp3"
+      "type": "hadith",
+      "hadith": "bukhari_789"
     },
     {
       "type": "choose",
-      "question": "صلاة الجماعة أفضل بكم درجة؟",
+      "question": "ماذا نقول في الركوع؟",
       "options": [
-        "بعشر",
-        "بسبع وعشرين",
-        "بثلاث"
-      ],
-      "answer": 1,
-      "prompt": "🔢",
-      "audio": "assets/audio/atfal/t_243ed853715a.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "ما الصلاة التي نصليها عند الفجر قبل طلوع الشمس؟",
-      "options": [
-        "الفجر",
-        "الظهر",
-        "العصر"
+        "سبحان ربي العظيم",
+        "سبحان ربي الأعلى",
+        "الله أكبر"
       ],
       "answer": 0,
-      "prompt": "🌅",
-      "audio": "assets/audio/atfal/a_salah_five_2.mp3"
+      "prompt": "🙇"
+    },
+    {
+      "type": "choose",
+      "question": "ماذا نقول ونحن نرفع من الركوع؟",
+      "options": [
+        "الحمد لله",
+        "سمع الله لمن حمده",
+        "آمين"
+      ],
+      "answer": 1,
+      "prompt": "🧍"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

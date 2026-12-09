@@ -50,16 +50,21 @@ Future<void> _settle(WidgetTester t) async {
 }
 
 void main() {
-  test('prophet stories are valid, sourced and still drafts', () {
+  test('prophet stories are valid, sourced and approved by the reviewer', () {
     final stories = [
       for (final s in _assetStories())
         if (s.sourceType == 'quran') s,
     ];
-    expect(stories.length, 4);
+    expect(stories.map((s) => s.id),
+        ['s_ibrahim', 's_musa_baby', 's_nuh', 's_yunus']);
     for (final s in stories) {
-      expect(s.contentVerified, isFalse,
-          reason: '${s.id}: لا تُعتمد قصة إلا بموافقة المراجع');
+      // وافق عليها المراجع الشرعي (ورقة المراجعة 8، 9 ديسمبر 2026).
+      expect(s.contentVerified, isTrue, reason: s.id);
+      expect(s.sourceNote, contains('ورقة المراجعة 8'), reason: s.id);
+      expect(s.bands, {AgeBand.atfal, AgeBand.nashia}, reason: s.id);
       for (final sc in s.scenes) {
+        // قرار المراجع: السرد كلام غير مباشر، فلا يُقرأ كأنه لفظ الآية اللي تحته.
+        expect(sc.narration ?? '', isNot(contains(':')), reason: s.id);
         final a = sc.ayah;
         if (a == null) continue;
         expect(a.to, lessThanOrEqualTo(_ayahCounts[a.surah]!),
@@ -132,17 +137,27 @@ void main() {
         throwsFormatException);
   });
 
-  testWidgets('children see only the approved tales, never drafts', (t) async {
+  testWidgets('children see every approved story for their band', (t) async {
     final c = ProviderContainer();
     addTearDown(c.dispose);
     final kids = c.listen(storiesProvider(AgeBand.atfal), (_, __) {});
+    final teens = c.listen(storiesProvider(AgeBand.murahiqun), (_, __) {});
     final all = c.listen(allStoriesProvider, (_, __) {});
     await t.runAsync(() async {
       await c.read(storiesProvider(AgeBand.atfal).future);
+      await c.read(storiesProvider(AgeBand.murahiqun).future);
       await c.read(allStoriesProvider.future);
     });
-    expect(kids.read().value!.map((s) => s.id),
-        ['s_dove_ant', 's_elephant_spring', 's_tortoise_rabbit']);
+    expect(kids.read().value!.map((s) => s.id), [
+      's_dove_ant',
+      's_elephant_spring',
+      's_ibrahim',
+      's_musa_baby',
+      's_nuh',
+      's_tortoise_rabbit',
+      's_yunus',
+    ]);
+    expect(teens.read().value, isEmpty);
     expect(all.read().value!.length, 7);
   });
 
@@ -198,7 +213,7 @@ void main() {
       ),
     ));
     await _settle(t);
-    expect(find.text('قصص مصوّرة (3)'), findsOneWidget);
+    expect(find.text('قصص مصوّرة (7)'), findsOneWidget);
     expect(
         find.descendant(
             of: find.byKey(const Key('stories_fan')),
@@ -214,8 +229,26 @@ void main() {
     ));
     await _settle(t);
     expect(find.text('قصص مصوّرة'), findsOneWidget);
-    for (final id in ['s_dove_ant', 's_elephant_spring', 's_tortoise_rabbit']) {
-      expect(find.byKey(Key('story_cover_$id')), findsOneWidget);
+    // القائمة بقت أطول من الشاشة (القصص المرسومة وقصص الأنبياء): ننزل لكل قصة.
+    // القصص المرسومة غلافها أول مشهد، وقصص الأنبياء بلا رسوم فغلافها أيقونة.
+    const drawn = {'s_dove_ant', 's_elephant_spring', 's_tortoise_rabbit'};
+    for (final id in [
+      's_dove_ant',
+      's_elephant_spring',
+      's_ibrahim',
+      's_musa_baby',
+      's_nuh',
+      's_tortoise_rabbit',
+      's_yunus',
+    ]) {
+      final tile = find.byKey(Key('story_$id'));
+      await t.scrollUntilVisible(tile, 120);
+      expect(tile, findsOneWidget);
+      expect(find.byKey(Key('story_cover_$id')),
+          drawn.contains(id) ? findsOneWidget : findsNothing);
+      // كلها معتمدة: مفيش شارة «مسودة» على أي قصة في قائمة الأطفال.
+      expect(find.descendant(of: tile, matching: find.text('مسودة')),
+          findsNothing);
     }
   });
 
@@ -237,7 +270,7 @@ void main() {
       ),
     ));
     await _settle(t);
-    expect(find.byKey(const Key('story_draft_banner')), findsOneWidget);
+    expect(find.byKey(const Key('story_draft_banner')), findsNothing);
     expect(find.textContaining('آية 139'), findsOneWidget);
     for (var i = 0; i < 7; i++) {
       await t.tap(find.byKey(const Key('story_next')));

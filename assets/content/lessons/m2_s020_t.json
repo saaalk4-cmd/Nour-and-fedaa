@@ -4,7 +4,7 @@
   "icon": "🎉",
   "section": "course",
   "band": "murahiqun",
-  "source_type": "sahih_sunnah",
+  "source_type": "quran",
   "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: m2_ar_07، m2_ar_08، m2_s012_f، m2_s014_f.",
   "content_verified": true,
   "steps": [
@@ -30,30 +30,29 @@
     },
     {
       "type": "choose",
-      "question": "كم نعمة ذُكرت في الحديث؟",
+      "question": "من الذي جاء يسعى وهو يخشى في سورة عبس؟",
       "options": [
-        "ثلاث",
-        "خمس",
-        "اثنتان"
+        "الأعمى",
+        "التاجر",
+        "الملك"
       ],
-      "answer": 2,
-      "audio": "assets/audio/murahiqun/t_c42aa51c4fa0.mp3"
+      "answer": 0,
+      "prompt": "💎"
     },
     {
       "type": "choose",
-      "question": "«فإن لم تكن تراه فإنه...»",
+      "question": "أنا صببنا الماء…",
       "options": [
-        "يغفر لك",
-        "يحبك",
-        "يراك"
+        "قليلًا",
+        "صبًّا",
+        "نارًا"
       ],
-      "answer": 2,
-      "audio": "assets/audio/murahiqun/t_713176a5e9f0.mp3"
+      "answer": 1,
+      "prompt": "💧"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

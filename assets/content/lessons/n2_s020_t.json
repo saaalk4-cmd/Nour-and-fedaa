@@ -4,7 +4,7 @@
   "icon": "🎉",
   "section": "course",
   "band": "nashia",
-  "source_type": "sahih_sunnah",
+  "source_type": "educational",
   "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: n2_ar_07، n2_ar_08، n2_s012_f، n2_s014_f.",
   "content_verified": true,
   "steps": [
@@ -30,31 +30,29 @@
     },
     {
       "type": "choose",
-      "question": "«يومئذ تحدّث …» (الأرض)",
+      "question": "ماذا قال النبي ﷺ لصاحبه كما في سورة التوبة؟",
       "options": [
-        "أسرارها",
-        "أشجارها",
-        "أخبارها"
+        "لا تحزن إن الله معنا",
+        "اهرب بسرعة",
+        "لنرجع"
       ],
-      "answer": 2,
-      "audio": "assets/audio/nashia/t_cc17d55ccd71.mp3"
+      "answer": 0,
+      "prompt": "📖"
     },
     {
       "type": "choose",
-      "question": "كم شيئًا ذُكر في جواب «الإيمان»؟",
+      "question": "آخى النبي ﷺ بين المهاجرين و…",
       "options": [
-        "أربعة",
-        "خمسة",
-        "ستة"
+        "الروم",
+        "الأنصار",
+        "الفرس"
       ],
-      "answer": 2,
-      "prompt": "🔢",
-      "audio": "assets/audio/nashia/t_152dbac0c356.mp3"
+      "answer": 1,
+      "prompt": "🤝"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

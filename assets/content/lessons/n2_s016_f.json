@@ -1,51 +1,49 @@
 {
   "id": "n2_s016_f",
-  "title": "أتذكّر ما تعلّمت",
-  "icon": "🔁",
+  "title": "رحمة النبي ﷺ",
+  "icon": "💗",
   "section": "course",
   "band": "nashia",
-  "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: n_aqeedah_jibril، ny_aqeedah_ikhlas، ny_aqeedah_angels.",
+  "source_type": "quran",
+  "source_note": "آل عمران 159، والأنبياء 107؛ الوقائع بالمرجع القرآني وكتب السيرة المعتمدة، والنص القرآني يُعرض من المصحف لا من هنا. بلا تصوير للنبي ﷺ ولا للصحابة. روجع شرعيًا ووُوفق عليه (ورقة المراجعة 8، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
   "content_verified": true,
   "steps": [
     {
       "type": "choose",
-      "question": "كم شيئًا ذُكر في جواب «الإيمان»؟",
+      "question": "قال الله عن نبيّه: وما أرسلناك إلا … للعالمين",
       "options": [
-        "أربعة",
-        "خمسة",
-        "ستة"
+        "رحمة",
+        "ملكًا",
+        "غنيًّا"
       ],
-      "answer": 2,
-      "prompt": "🔢",
-      "audio": "assets/audio/nashia/t_152dbac0c356.mp3"
+      "answer": 0,
+      "prompt": "💗"
     },
     {
       "type": "choose",
-      "question": "«ولم يكن له كفوًا …»",
+      "question": "لو كان النبي ﷺ فظًّا غليظ القلب لـ…",
       "options": [
-        "شيء",
-        "أبدًا",
-        "أحد"
+        "اجتمع الناس حوله",
+        "انفضّوا من حوله",
+        "أحبّوه أكثر"
       ],
-      "answer": 2,
-      "audio": "assets/audio/nashia/t_472a7eca5660.mp3"
+      "answer": 1,
+      "prompt": "👥"
     },
     {
       "type": "choose",
-      "question": "«سلام هي حتى مطلع …»",
+      "question": "كيف نقتدي برحمة النبي ﷺ؟",
       "options": [
-        "الشمس",
-        "القمر",
-        "الفجر"
+        "نسخر من الضعفاء",
+        "نغضب من كل خطأ",
+        "نرفق بالصغير والضعيف والحيوان"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_1b37a05e4834.mp3"
+      "prompt": "🐱"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

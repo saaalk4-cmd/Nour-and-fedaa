@@ -1,53 +1,42 @@
 {
   "id": "a2_s064_f",
-  "title": "أتذكّر ما تعلّمت",
-  "icon": "🔁",
+  "title": "الصلاة على وقتها",
+  "icon": "⏰",
   "section": "course",
   "band": "atfal",
   "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: a_aqeedah_pillars، ay_aqeedah_rahman، a_aqeedah_ihsan.",
+  "source_note": "صحيح البخاري 527؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. روجع شرعيًا ووُوفق عليه (ورقة المراجعة 8، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
   "content_verified": true,
   "steps": [
     {
-      "type": "choose",
-      "question": "أيّ هذه من أركان الإسلام؟",
-      "options": [
-        "إقام الصلاة",
-        "اللعب",
-        "النوم"
-      ],
-      "answer": 0,
-      "prompt": "🕌",
-      "audio": "assets/audio/atfal/a_aqeedah_pillars_2.mp3"
+      "type": "hadith",
+      "hadith": "bukhari_527"
     },
     {
       "type": "choose",
-      "question": "«الرحمن» و«الرحيم» من أسماء…",
+      "question": "ما أحبّ العمل إلى الله في الحديث؟",
       "options": [
-        "الملائكة",
-        "الأنبياء",
-        "الله"
+        "الصلاة على وقتها",
+        "كثرة النوم",
+        "اللعب"
       ],
-      "answer": 2,
-      "prompt": "✨",
-      "audio": "assets/audio/atfal/t_1ae0b391c567.mp3"
+      "answer": 0,
+      "prompt": "🕌"
     },
     {
       "type": "choose",
-      "question": "الإحسان أن تعبد الله كأنك...",
+      "question": "وماذا بعد الصلاة على وقتها؟",
       "options": [
-        "تراه",
-        "تنام",
-        "تلعب"
+        "الأكل",
+        "برّ الوالدين",
+        "السفر"
       ],
-      "answer": 0,
-      "prompt": "💡",
-      "audio": "assets/audio/atfal/a_aqeedah_ihsan_1.mp3"
+      "answer": 1,
+      "prompt": "💗"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

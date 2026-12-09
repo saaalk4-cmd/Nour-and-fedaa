@@ -4,53 +4,53 @@
   "icon": "🔁",
   "section": "course",
   "band": "murahiqun",
-  "source_type": "sahih_sunnah",
+  "source_type": "quran",
   "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: m2_s012_f، m2_s014_f، m2_s016_f، m2_s018_f، m2_ar_05، m2_ar_06.",
   "content_verified": true,
   "steps": [
     {
       "type": "choose",
-      "question": "«فسدّدوا وقاربوا و…»",
+      "question": "ماذا نتعلّم من بداية سورة عبس؟",
       "options": [
-        "أبشروا",
-        "اسكتوا",
-        "ارجعوا"
-      ],
-      "answer": 0,
-      "audio": "assets/audio/murahiqun/t_e2e9dd785bb4.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "«إن الذين آمنوا وعملوا الصالحات أولئك هم خير …»",
-      "options": [
-        "الأيام",
-        "البرية",
-        "البلاد"
+        "نهتم بالأغنياء فقط",
+        "قيمة الإنسان بإيمانه وحرصه لا بمكانته",
+        "لا نجيب السائلين"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_0e5898bee945.mp3"
+      "prompt": "⚖️"
     },
     {
       "type": "choose",
-      "question": "«فإن لم تكن تراه فإنه...»",
+      "question": "كيف نشكر نعمة الطعام عمليًا؟",
       "options": [
-        "يغفر لك",
-        "يحبك",
-        "يراك"
+        "نرمي الباقي",
+        "نأكل بلا تسمية",
+        "لا نسرف ونحمد الله"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_713176a5e9f0.mp3"
+      "prompt": "🍽️"
     },
     {
       "type": "choose",
-      "question": "من روى الحديث؟",
+      "question": "يوم يفرّ المرء من…",
       "options": [
-        "أنس بن مالك",
-        "النعمان بن بشير",
-        "عبد الله بن عمر"
+        "أخيه",
+        "عدوه",
+        "بيته"
+      ],
+      "answer": 0,
+      "prompt": "🏃"
+    },
+    {
+      "type": "choose",
+      "question": "فمن شاء اتخذ إلى ربه…",
+      "options": [
+        "مالًا",
+        "مآبًا",
+        "صاحبًا"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_c3b847021913.mp3"
+      "prompt": "🧭"
     },
     {
       "type": "choose",
@@ -76,6 +76,5 @@
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

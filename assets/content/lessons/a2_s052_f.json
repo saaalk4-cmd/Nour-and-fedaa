@@ -1,53 +1,42 @@
 {
   "id": "a2_s052_f",
-  "title": "أتذكّر ما تعلّمت",
-  "icon": "🔁",
+  "title": "أمك ثم أمك",
+  "icon": "💗",
   "section": "course",
   "band": "atfal",
-  "source_type": "educational",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: a_akhlaq_help، a_akhlaq_mercy، ay_akhlaq_thanks.",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 5971؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. روجع شرعيًا ووُوفق عليه (ورقة المراجعة 8، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
   "content_verified": true,
   "steps": [
     {
-      "type": "choose",
-      "question": "أمي تحمل أكياسًا كثيرة. ماذا أفعل؟",
-      "options": [
-        "أساعدها",
-        "أكمل اللعب",
-        "أختبئ"
-      ],
-      "answer": 0,
-      "prompt": "🛍️",
-      "audio": "assets/audio/atfal/a_akhlaq_help_0.mp3"
+      "type": "hadith",
+      "hadith": "bukhari_5971"
     },
     {
       "type": "choose",
-      "question": "رأيتَ قطة جائعة. ماذا تفعل؟",
+      "question": "من أحق الناس بحسن صحبتك أولًا؟",
       "options": [
-        "أطعمها",
-        "أخيفها",
-        "أتركها تجوع"
+        "أمك",
+        "صديقك",
+        "جارك"
       ],
       "answer": 0,
-      "prompt": "🐱",
-      "audio": "assets/audio/atfal/a_akhlaq_mercy_1.mp3"
+      "prompt": "💗"
     },
     {
       "type": "choose",
-      "question": "أعطتك جدّتك هدية. ماذا تقول؟",
+      "question": "كم مرة قال النبي ﷺ «أمك»؟",
       "options": [
-        "لا أريدها",
-        "شكرًا يا جدّتي",
-        "أعطني غيرها"
+        "مرة",
+        "ثلاث مرات",
+        "خمس مرات"
       ],
       "answer": 1,
-      "prompt": "🎁",
-      "audio": "assets/audio/atfal/t_ef5c91133bfe.mp3"
+      "prompt": "🔢"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

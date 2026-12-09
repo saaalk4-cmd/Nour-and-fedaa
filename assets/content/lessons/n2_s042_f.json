@@ -1,50 +1,42 @@
 {
   "id": "n2_s042_f",
-  "title": "أتذكّر ما تعلّمت",
-  "icon": "🔁",
+  "title": "المسلم أخو المسلم",
+  "icon": "🤝",
   "section": "course",
   "band": "nashia",
   "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: ny_akhlaq_love، ny_akhlaq_speech، ny_akhlaq_tongue.",
+  "source_note": "صحيح البخاري 2442؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. روجع شرعيًا ووُوفق عليه (ورقة المراجعة 8، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
   "content_verified": true,
   "steps": [
     {
+      "type": "hadith",
+      "hadith": "bukhari_2442"
+    },
+    {
       "type": "choose",
-      "question": "فاز زميلك بجائزة. ما الذي يوافق الحديث؟",
+      "question": "المسلم أخو المسلم لا يظلمه و…",
       "options": [
-        "أفرح له وأهنّئه",
-        "أحزن",
-        "أتجاهله"
+        "لا يُسلمه",
+        "لا يكلّمه",
+        "لا يزوره"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_82c549347244.mp3"
+      "prompt": "🤝"
     },
     {
       "type": "choose",
-      "question": "«فليكرم …»",
+      "question": "من كان في حاجة أخيه…",
       "options": [
-        "نفسه",
-        "ماله",
-        "ضيفه"
-      ],
-      "answer": 2,
-      "audio": "assets/audio/nashia/t_ec99b6e7367a.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "«المسلم من سلم المسلمون من …»",
-      "options": [
-        "ماله وبيته",
-        "لسانه ويده",
-        "طعامه"
+        "ضاع وقته",
+        "كان الله في حاجته",
+        "تعب بلا فائدة"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_8981c787c8b2.mp3"
+      "prompt": "✨"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

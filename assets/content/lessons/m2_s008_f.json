@@ -1,50 +1,49 @@
 {
   "id": "m2_s008_f",
-  "title": "أتذكّر ما تعلّمت",
-  "icon": "🔁",
+  "title": "ينظر المرء ما قدّمت يداه",
+  "icon": "📋",
   "section": "course",
   "band": "murahiqun",
-  "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: mr_iman_sweetness، mr_iman_time، mr_iman_yusr.",
+  "source_type": "quran",
+  "source_note": "النبأ 29 و40؛ بالمرجع القرآني، والنص القرآني يُعرض من المصحف لا من هنا. المعاني من التفسير الميسر. روجع شرعيًا ووُوفق عليه (ورقة المراجعة 8، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
   "content_verified": true,
   "steps": [
     {
       "type": "choose",
-      "question": "«ثلاث من كنّ فيه وجد حلاوة …»",
+      "question": "في سورة النبأ: وكل شيء أحصيناه…",
       "options": [
-        "الإيمان",
-        "الطعام",
-        "الدنيا"
+        "كتابًا",
+        "عددًا",
+        "سرًّا"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_324c0456939c.mp3"
+      "prompt": "📋"
     },
     {
       "type": "choose",
-      "question": "كم نعمة ذُكرت في الحديث؟",
+      "question": "يوم ينظر المرء ما…",
       "options": [
-        "ثلاث",
-        "خمس",
-        "اثنتان"
+        "جمع من مال",
+        "قدّمت يداه",
+        "قال الناس عنه"
+      ],
+      "answer": 1,
+      "prompt": "🤲"
+    },
+    {
+      "type": "choose",
+      "question": "كيف نعيش هذا المعنى اليوم؟",
+      "options": [
+        "نؤجّل التوبة",
+        "لا نهتم بأعمالنا",
+        "نقدّم عملًا طيبًا كل يوم"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_c42aa51c4fa0.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "«فسدّدوا وقاربوا و…»",
-      "options": [
-        "أبشروا",
-        "اسكتوا",
-        "ارجعوا"
-      ],
-      "answer": 0,
-      "audio": "assets/audio/murahiqun/t_e2e9dd785bb4.mp3"
+      "prompt": "🌱"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

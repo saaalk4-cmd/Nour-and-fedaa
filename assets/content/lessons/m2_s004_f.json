@@ -1,50 +1,49 @@
 {
   "id": "m2_s004_f",
-  "title": "أتذكّر ما تعلّمت",
-  "icon": "🔁",
+  "title": "آيات في الكون",
+  "icon": "🌍",
   "section": "course",
   "band": "murahiqun",
-  "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: mr_iman_body، mr_iman_niyyah، mr_iman_sweetness.",
+  "source_type": "quran",
+  "source_note": "النبأ 6–16؛ بالمرجع القرآني، والنص القرآني يُعرض من المصحف لا من هنا. المعاني من التفسير الميسر. روجع شرعيًا ووُوفق عليه (ورقة المراجعة 8، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
   "content_verified": true,
   "steps": [
     {
       "type": "choose",
-      "question": "«إذا اشتكى عضوًا تداعى له سائر جسده بالسهر و…»",
+      "question": "في سورة النبأ: ألم نجعل الأرض…",
       "options": [
-        "الحمى",
-        "النوم",
-        "الراحة"
+        "مهادًا",
+        "جبالًا",
+        "بحارًا"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_cb824f4f5c8e.mp3"
+      "prompt": "🌍"
     },
     {
       "type": "choose",
-      "question": "من روى الحديث؟",
+      "question": "والجبال…",
       "options": [
-        "أبو هريرة",
-        "عمر بن الخطاب",
-        "أنس بن مالك"
+        "أنهارًا",
+        "أوتادًا",
+        "سرابًا"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_b3661303934a.mp3"
+      "prompt": "⛰️"
     },
     {
       "type": "choose",
-      "question": "«ثلاث من كنّ فيه وجد حلاوة …»",
+      "question": "لماذا تعدّد السورة هذه النعم؟",
       "options": [
-        "الإيمان",
-        "الطعام",
-        "الدنيا"
+        "للتسلية",
+        "لنعرف الأرقام",
+        "لنتفكّر في قدرة الخالق ونشكره"
       ],
-      "answer": 0,
-      "audio": "assets/audio/murahiqun/t_324c0456939c.mp3"
+      "answer": 2,
+      "prompt": "💭"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

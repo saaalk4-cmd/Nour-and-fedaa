@@ -1,50 +1,49 @@
 {
   "id": "m2_s018_f",
-  "title": "أتذكّر ما تعلّمت",
-  "icon": "🔁",
+  "title": "من التدبّر إلى العمل",
+  "icon": "🌱",
   "section": "course",
   "band": "murahiqun",
-  "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: mr_iman_bayyina، mr_iman_body، mr_iman_niyyah.",
+  "source_type": "quran",
+  "source_note": "محمد 24، والنبأ 39؛ بالمرجع القرآني، والنص القرآني يُعرض من المصحف لا من هنا. المعاني من التفسير الميسر. روجع شرعيًا ووُوفق عليه (ورقة المراجعة 8، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
   "content_verified": true,
   "steps": [
     {
       "type": "choose",
-      "question": "«إن الذين آمنوا وعملوا الصالحات أولئك هم خير …»",
+      "question": "أفلا يتدبّرون القرآن أم على قلوب…",
       "options": [
-        "الأيام",
-        "البرية",
-        "البلاد"
+        "أقفالها",
+        "أبوابها",
+        "أنوارها"
       ],
-      "answer": 1,
-      "audio": "assets/audio/murahiqun/t_0e5898bee945.mp3"
+      "answer": 0,
+      "prompt": "🔒"
     },
     {
       "type": "choose",
-      "question": "من روى الحديث؟",
+      "question": "فمن شاء اتخذ إلى ربه…",
       "options": [
-        "أنس بن مالك",
-        "النعمان بن بشير",
-        "عبد الله بن عمر"
+        "مالًا",
+        "مآبًا",
+        "صاحبًا"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_c3b847021913.mp3"
+      "prompt": "🧭"
     },
     {
       "type": "choose",
-      "question": "«الأعمال بـ…»",
+      "question": "أيّ خطة تحوّل التدبّر إلى عمل؟",
       "options": [
-        "الكثرة",
-        "القوة",
-        "النية"
+        "أقرأ دون تفكير",
+        "أنسى ما قرأت",
+        "أختار آية كل أسبوع وأطبّق معناها"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_11961ea739fe.mp3"
+      "prompt": "📅"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

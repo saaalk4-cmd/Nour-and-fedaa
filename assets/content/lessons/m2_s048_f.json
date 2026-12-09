@@ -1,50 +1,49 @@
 {
   "id": "m2_s048_f",
-  "title": "أتذكّر ما تعلّمت",
-  "icon": "🔁",
+  "title": "فقولا له قولًا ليّنًا",
+  "icon": "🗣️",
   "section": "course",
   "band": "murahiqun",
-  "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: mr_akhlaq_mother، mr_akhlaq_brother، mr_akhlaq_sadaqa.",
+  "source_type": "quran",
+  "source_note": "النازعات 15–19، وطه 43–44؛ بالمرجع القرآني، والنص القرآني يُعرض من المصحف لا من هنا. المعاني من التفسير الميسر. روجع شرعيًا ووُوفق عليه (ورقة المراجعة 8، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
   "content_verified": true,
   "steps": [
     {
       "type": "choose",
-      "question": "كم مرة قال النبي ﷺ «أمّك»؟",
+      "question": "أمر الله موسى وهارون أن يقولا لفرعون قولًا…",
       "options": [
-        "مرة واحدة",
-        "مرتين",
-        "ثلاث مرات"
+        "ليّنًا",
+        "قاسيًا",
+        "ساخرًا"
       ],
-      "answer": 2,
-      "audio": "assets/audio/murahiqun/t_8f6c1c78aaa4.mp3"
+      "answer": 0,
+      "prompt": "🗣️"
     },
     {
       "type": "choose",
-      "question": "من روى الحديث؟",
+      "question": "في سورة النازعات قال موسى لفرعون: هل لك إلى أن…",
       "options": [
-        "أنس بن مالك",
-        "عمر بن الخطاب",
-        "عبد الله بن عمر"
+        "تغضب",
+        "تزكّى",
+        "تهرب"
       ],
-      "answer": 2,
-      "audio": "assets/audio/murahiqun/t_b5f936650c72.mp3"
+      "answer": 1,
+      "prompt": "💬"
     },
     {
       "type": "choose",
-      "question": "«والكلمة الطيبة …»",
+      "question": "ماذا نتعلّم لحواراتنا اليوم؟",
       "options": [
-        "زينة",
-        "عادة",
-        "صدقة"
+        "الأسلوب لا يهم",
+        "نرفع الصوت لنُقنع",
+        "اللين يفتح القلوب حتى مع المخالف"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_1253176fd31e.mp3"
+      "prompt": "🤝"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

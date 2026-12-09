@@ -4,7 +4,7 @@
   "icon": "🎉",
   "section": "course",
   "band": "murahiqun",
-  "source_type": "sahih_sunnah",
+  "source_type": "quran",
   "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: m2_ar_11، m2_ar_12، m2_s022_f، m2_s024_f.",
   "content_verified": true,
   "steps": [
@@ -30,31 +30,29 @@
     },
     {
       "type": "choose",
-      "question": "شعرت بغضب شديد من زميل. ما أول خطوة؟",
+      "question": "إن جاءكم فاسق بنبأ…",
       "options": [
-        "أتوقف وأتنفس بهدوء",
-        "أردّ فورًا",
-        "أنشر عنه على الإنترنت"
+        "فتبيّنوا",
+        "فانشروه",
+        "فصدّقوه"
       ],
       "answer": 0,
-      "prompt": "😤",
-      "audio": "assets/audio/murahiqun/t_5046e198062b.mp3"
+      "prompt": "🔎"
     },
     {
       "type": "choose",
-      "question": "بماذا أوصاه؟",
+      "question": "ظهر لك محتوى غير لائق. ماذا تفعل؟",
       "options": [
-        "لا تنم",
-        "لا تغضب",
-        "لا تأكل"
+        "أكمل المشاهدة",
+        "أغلقه فورًا وأبلغ عنه إن لزم",
+        "أرسله لغيري"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_bf6919f480a9.mp3"
+      "prompt": "🚫"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

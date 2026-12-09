@@ -14,14 +14,15 @@
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from level2 import Level, ch, place, qs, hadith, read  # noqa: E402
+from level2 import Level, ch, place, qs, hadith, read, SHEET8  # noqa: E402
 
 L = Level('atfal2', 'atfal', 'a2', 'gen_atfal2_year.py')
 ar, draft = L.ar, L.draft
 
-# المسودات اللي وافق عليها المراجع الشرعي (فاضية لحد أول دفعة).
-# صور «الوضوء خطوة بخطوة» وافق عليها المراجع (9 ديسمبر 2026، بتأكيد صاحب المشروع).
-APPROVED: set[str] = {'d_a2_wudu_steps'}
+# المسودات اللي وافق عليها المراجع الشرعي: {المعرّف: ملاحظة الاعتماد اللي تتضاف لمصدر الدرس}.
+# صور «الوضوء خطوة بخطوة» وافق عليها المراجع (ورقة المراجعة 7، 9 ديسمبر 2026، بتأكيد صاحب المشروع)،
+# ومصدرها يفضل زي ما اتعتمد. الباقي وافق عليه في ورقة المراجعة 8 (تحت بعد DRAFT_LIST).
+APPROVED: dict[str, str] = {'d_a2_wudu_steps': ''}
 
 
 def pics(items, k0):
@@ -303,6 +304,8 @@ DRAFT_LIST = [
    ch('عندك حلوى وصديقك ليس معه. ماذا تفعل؟', ['آكلها وحدي', 'أشاركه فيها', 'أخفيها'], 1, '🍬')]),
 ]
 DRAFTS_BY_ID = {d['id']: d for d in DRAFT_LIST}
+# ورقة المراجعة 8: المراجع وافق على باقي المسودات كما هي.
+APPROVED.update({d['id']: SHEET8 for d in DRAFT_LIST if d['id'] not in APPROVED})
 
 # ---------- الوحدات ----------
 # (عنوان الوحدة، سورتها الجديدة، أربع مسودات للخانات 2 و4 و6 و8، ومصدر المراجعة لو لسه ما اتوافقش)

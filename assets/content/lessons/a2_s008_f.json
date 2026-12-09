@@ -1,53 +1,49 @@
 {
   "id": "a2_s008_f",
-  "title": "أتذكّر ما تعلّمت",
-  "icon": "🔁",
+  "title": "الفاتحة في كل ركعة",
+  "icon": "📖",
   "section": "course",
   "band": "atfal",
   "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: a_salah_rakat، ay_salah_qibla، ay_salah_jamaa.",
+  "source_note": "حكم قراءة الفاتحة في كل ركعة: صحيح البخاري 756 (بالمرجع، بلا اقتباس نصه). روجع شرعيًا ووُوفق عليه (ورقة المراجعة 8، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
   "content_verified": true,
   "steps": [
     {
       "type": "choose",
-      "question": "كم ركعة في صلاة المغرب؟",
+      "question": "أيّ سورة نقرؤها في كل ركعة؟",
       "options": [
-        "3",
-        "4",
-        "2"
+        "الفاتحة",
+        "الناس",
+        "الكوثر"
       ],
       "answer": 0,
-      "prompt": "🌇",
-      "audio": "assets/audio/atfal/a_salah_rakat_4.mp3"
+      "prompt": "📖"
     },
     {
       "type": "choose",
-      "question": "الكعبة في المسجد…",
+      "question": "نقرأ الفاتحة ونحن…",
       "options": [
-        "الأقصى",
-        "الحرام",
-        "القريب"
+        "ساجدون",
+        "قائمون",
+        "جالسون"
       ],
       "answer": 1,
-      "prompt": "🕌",
-      "audio": "assets/audio/atfal/t_0f76f38f9a6b.mp3"
+      "prompt": "🧍"
     },
     {
       "type": "choose",
-      "question": "صلاة الجماعة أفضل بكم درجة؟",
+      "question": "آخر كلمة نقولها بعد الفاتحة:",
       "options": [
-        "بعشر",
-        "بسبع وعشرين",
-        "بثلاث"
+        "السلام",
+        "سبحان",
+        "آمين"
       ],
-      "answer": 1,
-      "prompt": "🔢",
-      "audio": "assets/audio/atfal/t_243ed853715a.mp3"
+      "answer": 2,
+      "prompt": "🤲"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

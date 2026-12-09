@@ -1,53 +1,49 @@
 {
   "id": "a2_s028_f",
-  "title": "أتذكّر ما تعلّمت",
-  "icon": "🔁",
+  "title": "صالح وناقة الله",
+  "icon": "🐪",
   "section": "course",
   "band": "atfal",
-  "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: a_aqeedah_iman، a_aqeedah_pillars، ay_aqeedah_rahman.",
+  "source_type": "quran",
+  "source_note": "الشمس 11–14 (السورة التي يحفظها الطفل في هذا المستوى)، والأعراف 73؛ القصة بالمرجع القرآني، والنص القرآني يُعرض من المصحف لا من هنا. بلا تصوير لأي نبي. روجع شرعيًا ووُوفق عليه (ورقة المراجعة 8، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
   "content_verified": true,
   "steps": [
     {
       "type": "choose",
-      "question": "أيّ هذه من أركان الإيمان أيضًا؟",
+      "question": "أيّ سورة حفظناها تحكي عن ناقة الله؟",
       "options": [
-        "الإيمان بالألعاب",
-        "الإيمان باليوم الآخر",
-        "الإيمان بالأحلام"
-      ],
-      "answer": 1,
-      "prompt": "🌅",
-      "audio": "assets/audio/atfal/a_aqeedah_iman_4.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "على كم بُني الإسلام؟",
-      "options": [
-        "ثلاث",
-        "خمس",
-        "سبع"
-      ],
-      "answer": 1,
-      "prompt": "🖐️",
-      "audio": "assets/audio/atfal/a_aqeedah_pillars_1.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "في أيّ سورة نقرأ «الرحمن الرحيم» في كل صلاة؟",
-      "options": [
-        "الفاتحة",
-        "الكوثر",
-        "الفيل"
+        "سورة الشمس",
+        "سورة الفيل",
+        "سورة الكوثر"
       ],
       "answer": 0,
-      "prompt": "🕌",
-      "audio": "assets/audio/atfal/t_ac19208f58c8.mp3"
+      "prompt": "📖"
+    },
+    {
+      "type": "choose",
+      "question": "من القوم الذين كذّبوا في سورة الشمس؟",
+      "options": [
+        "قريش",
+        "ثمود",
+        "أصحاب الفيل"
+      ],
+      "answer": 1,
+      "prompt": "🏜️"
+    },
+    {
+      "type": "choose",
+      "question": "ماذا فعلوا بالناقة؟",
+      "options": [
+        "سقوها",
+        "تركوها",
+        "عقروها"
+      ],
+      "answer": 2,
+      "prompt": "🐪"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

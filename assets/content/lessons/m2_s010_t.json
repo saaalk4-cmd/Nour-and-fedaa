@@ -4,7 +4,7 @@
   "icon": "🎉",
   "section": "course",
   "band": "murahiqun",
-  "source_type": "sahih_sunnah",
+  "source_type": "quran",
   "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: m2_ar_03، m2_ar_04، m2_s002_f، m2_s004_f.",
   "content_verified": true,
   "steps": [
@@ -30,30 +30,29 @@
     },
     {
       "type": "choose",
-      "question": "«وما أمروا إلا ليعبدوا الله مخلصين له …»",
+      "question": "لماذا أنزل الله القرآن كما في سورة ص؟",
       "options": [
-        "الدين",
-        "المال",
-        "العمل"
+        "ليدّبّروا آياته",
+        "ليُقرأ في المناسبات فقط",
+        "ليُحفظ دون فهم"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_69eedffb720d.mp3"
+      "prompt": "📖"
     },
     {
       "type": "choose",
-      "question": "من روى الحديث؟",
+      "question": "والجبال…",
       "options": [
-        "أبو هريرة",
-        "عمر بن الخطاب",
-        "أنس بن مالك"
+        "أنهارًا",
+        "أوتادًا",
+        "سرابًا"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_b3661303934a.mp3"
+      "prompt": "⛰️"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

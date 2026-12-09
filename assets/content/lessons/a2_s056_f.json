@@ -1,53 +1,42 @@
 {
   "id": "a2_s056_f",
-  "title": "أتذكّر ما تعلّمت",
-  "icon": "🔁",
+  "title": "الكلمة الطيبة صدقة",
+  "icon": "🌷",
   "section": "course",
   "band": "atfal",
-  "source_type": "educational",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: ay_akhlaq_thanks، ay_akhlaq_trust، a_akhlaq_truth.",
+  "source_type": "sahih_sunnah",
+  "source_note": "صحيح البخاري 2989؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. روجع شرعيًا ووُوفق عليه (ورقة المراجعة 8، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
   "content_verified": true,
   "steps": [
     {
-      "type": "choose",
-      "question": "أعطتك جدّتك هدية. ماذا تقول؟",
-      "options": [
-        "لا أريدها",
-        "شكرًا يا جدّتي",
-        "أعطني غيرها"
-      ],
-      "answer": 1,
-      "prompt": "🎁",
-      "audio": "assets/audio/atfal/t_ef5c91133bfe.mp3"
+      "type": "hadith",
+      "hadith": "bukhari_2989"
     },
     {
       "type": "choose",
-      "question": "استعرتَ لعبة من صديقك. ماذا تفعل؟",
+      "question": "في الحديث: الكلمة الطيبة…",
       "options": [
-        "أكسرها",
-        "لا أعيدها",
-        "أحافظ عليها وأعيدها"
-      ],
-      "answer": 2,
-      "prompt": "🧸",
-      "audio": "assets/audio/atfal/t_07027a50f8ed.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "كسرتَ كوبًا بالخطأ. ماذا تفعل؟",
-      "options": [
-        "أقول الحقيقة",
-        "أخفي الكوب",
-        "ألوم أخي"
+        "صدقة",
+        "لعب",
+        "كلام فارغ"
       ],
       "answer": 0,
-      "prompt": "🥛",
-      "audio": "assets/audio/atfal/a_akhlaq_truth_1.mp3"
+      "prompt": "🌷"
+    },
+    {
+      "type": "choose",
+      "question": "أيّها صدقة أيضًا كما في الحديث؟",
+      "options": [
+        "رمي الأذى في الطريق",
+        "إماطة الأذى عن الطريق",
+        "إغلاق الطريق"
+      ],
+      "answer": 1,
+      "prompt": "🛣️"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

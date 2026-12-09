@@ -1,51 +1,42 @@
 {
   "id": "n2_s046_f",
-  "title": "أتذكّر ما تعلّمت",
-  "icon": "🔁",
+  "title": "لا تظنّوا ولا تحاسدوا",
+  "icon": "🕵️",
   "section": "course",
   "band": "nashia",
   "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: ny_akhlaq_tongue، ny_akhlaq_truth، n_akhlaq_neighbors.",
+  "source_note": "صحيح البخاري 6064؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. روجع شرعيًا ووُوفق عليه (ورقة المراجعة 8، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
   "content_verified": true,
   "steps": [
     {
+      "type": "hadith",
+      "hadith": "bukhari_6064"
+    },
+    {
       "type": "choose",
-      "question": "«المسلم من سلم المسلمون من …»",
+      "question": "في الحديث: الظن أكذب…",
       "options": [
-        "ماله وبيته",
-        "لسانه ويده",
-        "طعامه"
+        "الحديث",
+        "الناس",
+        "الأيام"
+      ],
+      "answer": 0,
+      "prompt": "🗣️"
+    },
+    {
+      "type": "choose",
+      "question": "ماذا يطلب منا الحديث في آخره؟",
+      "options": [
+        "أن نتجسّس",
+        "أن نكون عباد الله إخوانًا",
+        "أن نتحاسد"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_8981c787c8b2.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "«وإنّ البر يهدي إلى …»",
-      "options": [
-        "النار",
-        "السوق",
-        "الجنة"
-      ],
-      "answer": 2,
-      "audio": "assets/audio/nashia/t_d0d27e8a747c.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "سقطت أكياس جارك المسنّ. ماذا تفعل؟",
-      "options": [
-        "أمشي",
-        "أصوّره",
-        "أساعده في حملها"
-      ],
-      "answer": 2,
-      "prompt": "🛍️",
-      "audio": "assets/audio/nashia/t_d45b0045d2f9.mp3"
+      "prompt": "🤝"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

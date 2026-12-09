@@ -1,51 +1,49 @@
 {
   "id": "m2_s054_f",
-  "title": "أتذكّر ما تعلّمت",
-  "icon": "🔁",
+  "title": "ولا تفسدوا في الأرض",
+  "icon": "🌳",
   "section": "course",
   "band": "murahiqun",
-  "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: mr_akhlaq_sadaqa، mr_salah_jamaa، m_salah_best.",
+  "source_type": "quran",
+  "source_note": "الأعراف 56؛ بالمرجع القرآني، والنص القرآني يُعرض من المصحف لا من هنا. المعاني من التفسير الميسر. روجع شرعيًا ووُوفق عليه (ورقة المراجعة 8، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
   "content_verified": true,
   "steps": [
     {
       "type": "choose",
-      "question": "«والكلمة الطيبة …»",
+      "question": "ولا تفسدوا في الأرض بعد…",
       "options": [
-        "زينة",
-        "عادة",
-        "صدقة"
+        "إصلاحها",
+        "بنائها",
+        "زراعتها"
       ],
-      "answer": 2,
-      "audio": "assets/audio/murahiqun/t_1253176fd31e.mp3"
+      "answer": 0,
+      "prompt": "🌳"
     },
     {
       "type": "choose",
-      "question": "«الفذّ» هو الذي يصلّي…",
+      "question": "أيّها من الإصلاح في الأرض؟",
       "options": [
-        "مع الجماعة",
-        "في المسجد",
-        "وحده"
+        "رمي النفايات في الشارع",
+        "ترشيد الماء والكهرباء",
+        "قطع الأشجار بلا حاجة"
       ],
-      "answer": 2,
-      "audio": "assets/audio/murahiqun/t_585d81b3d8ec.mp3"
+      "answer": 1,
+      "prompt": "💧"
     },
     {
       "type": "choose",
-      "question": "من الذي سأل النبي ﷺ في الحديث؟",
+      "question": "مسؤوليتك تجاه البيئة تبدأ…",
       "options": [
-        "أبو هريرة",
-        "أنس",
-        "عبد الله (صاحب الدار)"
+        "حين تكبر",
+        "إذا رآك أحد",
+        "من سلوكك اليومي الآن"
       ],
       "answer": 2,
-      "prompt": "❓",
-      "audio": "assets/audio/murahiqun/t_34043dc4f9c8.mp3"
+      "prompt": "♻️"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

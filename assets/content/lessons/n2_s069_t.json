@@ -4,53 +4,53 @@
   "icon": "🔁",
   "section": "course",
   "band": "nashia",
-  "source_type": "sahih_sunnah",
+  "source_type": "educational",
   "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: n2_s062_f، n2_s064_f، n2_s066_f، n2_s068_f، n2_ar_25، n2_ar_26.",
   "content_verified": true,
   "steps": [
     {
       "type": "choose",
-      "question": "كم مرة يغتسل في النهر كل يوم؟",
+      "question": "في أيّ مدينة وُلد النبي ﷺ؟",
       "options": [
-        "مرة",
-        "خمسًا",
-        "عشرًا"
+        "المدينة",
+        "مكة",
+        "الطائف"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_d4581d31e5d5.mp3"
+      "prompt": "🕋"
     },
     {
       "type": "choose",
-      "question": "ما الذكر في الحديث؟",
+      "question": "ماذا نتعلم من هذا اللقب؟",
       "options": [
-        "صباح الخير",
-        "شكرًا لك",
-        "سبحان الله وبحمده"
+        "أن الصدق لا يهم",
+        "أن نخفي الحقيقة",
+        "أن الصدق والأمانة يرفعان الإنسان"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_ed4cf54fa364.mp3"
+      "prompt": "🌟"
     },
     {
       "type": "choose",
-      "question": "من روى الحديث؟",
+      "question": "كم كان عمر النبي ﷺ حين نزل عليه الوحي؟",
       "options": [
-        "أبو هريرة",
-        "أنس بن مالك",
-        "عبد الله بن عمر"
+        "أربعون سنة",
+        "عشرون سنة",
+        "ستون سنة"
       ],
-      "answer": 2,
-      "audio": "assets/audio/nashia/t_52a1b9fcbdcc.mp3"
+      "answer": 0,
+      "prompt": "🔢"
     },
     {
       "type": "choose",
-      "question": "«إني لأستغفر الله و…»",
+      "question": "كيف بدأت الدعوة في أول الأمر؟",
       "options": [
-        "أحمده",
-        "أتوب إليه",
-        "أذكره"
+        "سرًّا",
+        "بالحرب",
+        "بالرسائل للملوك"
       ],
-      "answer": 1,
-      "audio": "assets/audio/nashia/t_c2c86e95568f.mp3"
+      "answer": 0,
+      "prompt": "🤫"
     },
     {
       "type": "choose",
@@ -76,6 +76,5 @@
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

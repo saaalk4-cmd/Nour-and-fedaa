@@ -4,53 +4,53 @@
   "icon": "🔁",
   "section": "course",
   "band": "murahiqun",
-  "source_type": "sahih_sunnah",
+  "source_type": "quran",
   "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: m2_s002_f، m2_s004_f، m2_s006_f، m2_s008_f، m2_ar_01، m2_ar_02.",
   "content_verified": true,
   "steps": [
     {
       "type": "choose",
-      "question": "«إذا اشتكى عضوًا تداعى له سائر جسده بالسهر و…»",
+      "question": "التدبّر يعني…",
       "options": [
-        "الحمى",
-        "النوم",
-        "الراحة"
-      ],
-      "answer": 0,
-      "audio": "assets/audio/murahiqun/t_cb824f4f5c8e.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "«ثلاث من كنّ فيه وجد حلاوة …»",
-      "options": [
-        "الإيمان",
-        "الطعام",
-        "الدنيا"
-      ],
-      "answer": 0,
-      "audio": "assets/audio/murahiqun/t_324c0456939c.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "من روى الحديث؟",
-      "options": [
-        "أبو هريرة",
-        "عمر بن الخطاب",
-        "أنس بن مالك"
+        "القراءة السريعة",
+        "التفكّر في المعنى والعمل به",
+        "حفظ الأرقام"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_b3661303934a.mp3"
+      "prompt": "💭"
     },
     {
       "type": "choose",
-      "question": "كم نعمة ذُكرت في الحديث؟",
+      "question": "لماذا تعدّد السورة هذه النعم؟",
       "options": [
-        "ثلاث",
-        "خمس",
-        "اثنتان"
+        "للتسلية",
+        "لنعرف الأرقام",
+        "لنتفكّر في قدرة الخالق ونشكره"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_c42aa51c4fa0.mp3"
+      "prompt": "💭"
+    },
+    {
+      "type": "choose",
+      "question": "وجعلنا نومكم…",
+      "options": [
+        "سباتًا",
+        "لباسًا",
+        "معاشًا"
+      ],
+      "answer": 0,
+      "prompt": "😴"
+    },
+    {
+      "type": "choose",
+      "question": "يوم ينظر المرء ما…",
+      "options": [
+        "جمع من مال",
+        "قدّمت يداه",
+        "قال الناس عنه"
+      ],
+      "answer": 1,
+      "prompt": "🤲"
     },
     {
       "type": "choose",
@@ -76,6 +76,5 @@
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

@@ -1,50 +1,49 @@
 {
   "id": "n2_s034_f",
-  "title": "أتذكّر ما تعلّمت",
-  "icon": "🔁",
+  "title": "زكاة الفطر والعيد",
+  "icon": "🎉",
   "section": "course",
   "band": "nashia",
   "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: ny_salah_rivers، ny_salah_jamaa، ny_adhkar_tasbih.",
+  "source_note": "فرض زكاة الفطر: صحيح البخاري 1503 (بالمرجع، بلا اقتباس نصه). روجع شرعيًا ووُوفق عليه (ورقة المراجعة 8، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
   "content_verified": true,
   "steps": [
     {
       "type": "choose",
-      "question": "كم مرة يغتسل في النهر كل يوم؟",
+      "question": "متى نُخرج زكاة الفطر؟",
       "options": [
-        "مرة",
-        "خمسًا",
-        "عشرًا"
+        "قبل صلاة العيد",
+        "بعد شهر من العيد",
+        "في أول رمضان"
+      ],
+      "answer": 0,
+      "prompt": "⏰"
+    },
+    {
+      "type": "choose",
+      "question": "لمن نعطي زكاة الفطر؟",
+      "options": [
+        "للأغنياء",
+        "للفقراء والمساكين",
+        "لأنفسنا"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_d4581d31e5d5.mp3"
+      "prompt": "🤲"
     },
     {
       "type": "choose",
-      "question": "من روى الحديث؟",
+      "question": "ماذا نفعل يوم العيد؟",
       "options": [
-        "أبو هريرة",
-        "أنس بن مالك",
-        "عبد الله بن عمر"
+        "نختلف مع الأقارب",
+        "ننام عن الصلاة",
+        "نصلي العيد ونصل الأرحام ونفرح"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_52a1b9fcbdcc.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "ما الذكر في الحديث؟",
-      "options": [
-        "صباح الخير",
-        "شكرًا لك",
-        "سبحان الله وبحمده"
-      ],
-      "answer": 2,
-      "audio": "assets/audio/nashia/t_ed4cf54fa364.mp3"
+      "prompt": "🎉"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

@@ -4,54 +4,53 @@
   "icon": "🔁",
   "section": "course",
   "band": "nashia",
-  "source_type": "sahih_sunnah",
+  "source_type": "educational",
   "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: n2_s002_f، n2_s004_f، n2_s006_f، n2_s008_f، n2_ar_01، n2_ar_02.",
   "content_verified": true,
   "steps": [
     {
       "type": "choose",
-      "question": "لماذا جاء؟ كما في آخر الحديث:",
+      "question": "في أيّ مدينة وُلد النبي ﷺ؟",
       "options": [
-        "ليعلّمنا ديننا",
-        "ليسأل عن الطريق",
-        "ليبيع شيئًا"
-      ],
-      "answer": 0,
-      "prompt": "📚",
-      "audio": "assets/audio/nashia/t_e301d3cb7c79.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "في سورة القدر: «تنزّل … والروح فيها بإذن ربهم»",
-      "options": [
-        "الملائكة",
-        "الأنبياء",
-        "الناس"
-      ],
-      "answer": 0,
-      "audio": "assets/audio/nashia/t_f3d933d9a744.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "«لم يلد ولم …»",
-      "options": [
-        "ينم",
-        "يولد",
-        "يأكل"
+        "المدينة",
+        "مكة",
+        "الطائف"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_2091ebb1e0d4.mp3"
+      "prompt": "🕋"
     },
     {
       "type": "choose",
-      "question": "«يومئذ تحدّث …» (الأرض)",
+      "question": "ماذا نتعلم من هذا اللقب؟",
       "options": [
-        "أسرارها",
-        "أشجارها",
-        "أخبارها"
+        "أن الصدق لا يهم",
+        "أن نخفي الحقيقة",
+        "أن الصدق والأمانة يرفعان الإنسان"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_cc17d55ccd71.mp3"
+      "prompt": "🌟"
+    },
+    {
+      "type": "choose",
+      "question": "كم كان عمر النبي ﷺ حين نزل عليه الوحي؟",
+      "options": [
+        "أربعون سنة",
+        "عشرون سنة",
+        "ستون سنة"
+      ],
+      "answer": 0,
+      "prompt": "🔢"
+    },
+    {
+      "type": "choose",
+      "question": "كيف بدأت الدعوة في أول الأمر؟",
+      "options": [
+        "سرًّا",
+        "بالحرب",
+        "بالرسائل للملوك"
+      ],
+      "answer": 0,
+      "prompt": "🤫"
     },
     {
       "type": "choose",
@@ -77,6 +76,5 @@
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

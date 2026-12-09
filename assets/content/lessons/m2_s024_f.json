@@ -1,50 +1,49 @@
 {
   "id": "m2_s024_f",
-  "title": "أتذكّر ما تعلّمت",
-  "icon": "🔁",
+  "title": "غضّ البصر",
+  "icon": "👁️",
   "section": "course",
   "band": "murahiqun",
-  "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: mr_akhlaq_zann، mr_akhlaq_noanger، mr_akhlaq_strong.",
+  "source_type": "quran",
+  "source_note": "النور 30–31؛ بالمرجع القرآني، والنص القرآني يُعرض من المصحف لا من هنا. المعاني من التفسير الميسر. روجع شرعيًا ووُوفق عليه (ورقة المراجعة 8، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
   "content_verified": true,
   "steps": [
     {
       "type": "choose",
-      "question": "«إياكم و…»",
+      "question": "أمر الله المؤمنين والمؤمنات بـ…",
       "options": [
-        "الصدق",
-        "الظن",
-        "العمل"
+        "غضّ البصر",
+        "السهر",
+        "كثرة النظر"
       ],
-      "answer": 1,
-      "audio": "assets/audio/murahiqun/t_c0daa7529ef4.mp3"
+      "answer": 0,
+      "prompt": "👁️"
     },
     {
       "type": "choose",
-      "question": "بماذا أوصاه؟",
+      "question": "ظهر لك محتوى غير لائق. ماذا تفعل؟",
       "options": [
-        "لا تنم",
-        "لا تغضب",
-        "لا تأكل"
+        "أكمل المشاهدة",
+        "أغلقه فورًا وأبلغ عنه إن لزم",
+        "أرسله لغيري"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_bf6919f480a9.mp3"
+      "prompt": "🚫"
     },
     {
       "type": "choose",
-      "question": "أغضبك أخوك. ما الذي يوافق الحديث؟",
+      "question": "غضّ البصر في الآية سببه أنه…",
       "options": [
-        "أضربه",
-        "أملك نفسي وأهدأ",
-        "أصرخ في وجهه"
+        "أصعب",
+        "موضة",
+        "أزكى لهم"
       ],
-      "answer": 1,
-      "audio": "assets/audio/murahiqun/t_a890cb579b29.mp3"
+      "answer": 2,
+      "prompt": "✨"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

@@ -9,12 +9,13 @@
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from level2 import Level, ch, qs, hadith, read, order  # noqa: E402
+from level2 import Level, ch, qs, hadith, read, order, SHEET8  # noqa: E402
 
 L = Level('murahiqun2', 'murahiqun', 'm2', 'gen_murahiqun2_year.py')
 
-# المسودات اللي وافق عليها المراجع الشرعي (فاضية لحد أول دفعة).
-APPROVED: set[str] = set()
+# المسودات اللي وافق عليها المراجع الشرعي: {المعرّف: ملاحظة الاعتماد اللي تتضاف لمصدر الدرس}.
+# كلها اتوافق عليها في ورقة المراجعة 8 (تحت بعد DRAFT_LIST).
+APPROVED: dict[str, str] = {}
 
 
 def lang(id_, title, items, k0, icon='✍️'):
@@ -300,6 +301,8 @@ DRAFT_LIST = [
    ch('المؤمنون في تراحمهم كالجسد إذا اشتكى منه عضو…', ['تداعى له سائر الجسد', 'تركه وحده', 'نسيه'], 0, '🫀'),
    ch('كيف تعيش هذا المعنى وأنت في سنّك؟', ['لا أهتم بأحد', 'أدعو وأتطوّع وأتبرّع بما أستطيع', 'أنتظر أن أكبر'], 1, '🤲')]),
 ]
+# ورقة المراجعة 8: المراجع وافق على المسودات كلها كما هي.
+APPROVED.update({d['id']: SHEET8 for d in DRAFT_LIST})
 
 IM = ['mr_iman_bayyina', 'mr_iman_body', 'mr_iman_niyyah', 'mr_iman_sweetness', 'mr_iman_time', 'mr_iman_yusr', 'm_aqeedah_jibril']
 DG = ['m_akhlaq_digital', 'm_akhlaq_time', 'm_akhlaq_anger', 'mr_akhlaq_zann', 'mr_akhlaq_noanger', 'mr_akhlaq_strong']

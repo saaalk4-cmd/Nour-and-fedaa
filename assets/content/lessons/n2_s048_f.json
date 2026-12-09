@@ -1,52 +1,42 @@
 {
   "id": "n2_s048_f",
-  "title": "أتذكّر ما تعلّمت",
-  "icon": "🔁",
+  "title": "القوي من يملك نفسه",
+  "icon": "💪",
   "section": "course",
   "band": "nashia",
   "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: ny_akhlaq_truth، n_akhlaq_neighbors، n_akhlaq_bullying.",
+  "source_note": "صحيح البخاري 6114؛ نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، والأسئلة من نصه. روجع شرعيًا ووُوفق عليه (ورقة المراجعة 8، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
   "content_verified": true,
   "steps": [
     {
-      "type": "choose",
-      "question": "«وإنّ البر يهدي إلى …»",
-      "options": [
-        "النار",
-        "السوق",
-        "الجنة"
-      ],
-      "answer": 2,
-      "audio": "assets/audio/nashia/t_d0d27e8a747c.mp3"
+      "type": "hadith",
+      "hadith": "bukhari_6114"
     },
     {
       "type": "choose",
-      "question": "سقطت أكياس جارك المسنّ. ماذا تفعل؟",
+      "question": "من الشديد القوي في الحديث؟",
       "options": [
-        "أمشي",
-        "أصوّره",
-        "أساعده في حملها"
+        "من يملك نفسه عند الغضب",
+        "من يغلب الناس",
+        "من يصرخ"
       ],
-      "answer": 2,
-      "prompt": "🛍️",
-      "audio": "assets/audio/nashia/t_d45b0045d2f9.mp3"
+      "answer": 0,
+      "prompt": "💪"
     },
     {
       "type": "choose",
-      "question": "أرسل لك أحدهم صورة محرجة لزميل. ماذا تفعل؟",
+      "question": "غضبتَ من أخيك. ماذا تفعل أولًا؟",
       "options": [
-        "أنشرها",
-        "أعلّق عليها",
-        "لا أنشرها وأخبر شخصًا كبيرًا"
+        "أضربه",
+        "أهدأ وأبتعد قليلًا",
+        "أكسر لعبته"
       ],
-      "answer": 2,
-      "prompt": "📱",
-      "audio": "assets/audio/nashia/t_e192dc0184d5.mp3"
+      "answer": 1,
+      "prompt": "😌"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

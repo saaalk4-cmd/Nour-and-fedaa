@@ -1,50 +1,49 @@
 {
   "id": "m2_s014_f",
-  "title": "أتذكّر ما تعلّمت",
-  "icon": "🔁",
+  "title": "فلينظر الإنسان إلى طعامه",
+  "icon": "🍇",
   "section": "course",
   "band": "murahiqun",
-  "source_type": "sahih_sunnah",
-  "source_note": "مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: mr_iman_yusr، m_aqeedah_jibril، mr_iman_bayyina.",
+  "source_type": "quran",
+  "source_note": "عبس 24–32؛ بالمرجع القرآني، والنص القرآني يُعرض من المصحف لا من هنا. المعاني من التفسير الميسر. روجع شرعيًا ووُوفق عليه (ورقة المراجعة 8، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
   "content_verified": true,
   "steps": [
     {
       "type": "choose",
-      "question": "«فسدّدوا وقاربوا و…»",
+      "question": "فلينظر الإنسان إلى…",
       "options": [
-        "أبشروا",
-        "اسكتوا",
-        "ارجعوا"
+        "طعامه",
+        "ماله",
+        "هاتفه"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_e2e9dd785bb4.mp3"
+      "prompt": "🍇"
     },
     {
       "type": "choose",
-      "question": "«فإن لم تكن تراه فإنه...»",
+      "question": "أنا صببنا الماء…",
       "options": [
-        "يغفر لك",
-        "يحبك",
-        "يراك"
-      ],
-      "answer": 2,
-      "audio": "assets/audio/murahiqun/t_713176a5e9f0.mp3"
-    },
-    {
-      "type": "choose",
-      "question": "«إن الذين آمنوا وعملوا الصالحات أولئك هم خير …»",
-      "options": [
-        "الأيام",
-        "البرية",
-        "البلاد"
+        "قليلًا",
+        "صبًّا",
+        "نارًا"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_0e5898bee945.mp3"
+      "prompt": "💧"
+    },
+    {
+      "type": "choose",
+      "question": "كيف نشكر نعمة الطعام عمليًا؟",
+      "options": [
+        "نرمي الباقي",
+        "نأكل بلا تسمية",
+        "لا نسرف ونحمد الله"
+      ],
+      "answer": 2,
+      "prompt": "🍽️"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }

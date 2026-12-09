@@ -10,51 +10,47 @@
   "steps": [
     {
       "type": "choose",
-      "question": "صلاة الجماعة أفضل بكم درجة؟",
+      "question": "ماذا نقول ونحن نرفع من الركوع؟",
       "options": [
-        "بعشر",
-        "بسبع وعشرين",
-        "بثلاث"
+        "الحمد لله",
+        "سمع الله لمن حمده",
+        "آمين"
       ],
       "answer": 1,
-      "prompt": "🔢",
-      "audio": "assets/audio/atfal/t_243ed853715a.mp3"
+      "prompt": "🧍"
     },
     {
       "type": "choose",
-      "question": "ما آخر ما نغسله؟",
+      "question": "في كل ركعة كم سجدة؟",
       "options": [
-        "الرجلين",
-        "الوجه",
-        "الكفّين"
+        "سجدتان",
+        "سجدة واحدة",
+        "ثلاث سجدات"
       ],
       "answer": 0,
-      "prompt": "🦶",
-      "audio": "assets/audio/atfal/a_salah_wudu_4.mp3"
+      "prompt": "🔢"
     },
     {
       "type": "choose",
-      "question": "ما الصلاة التي نصليها عند الفجر قبل طلوع الشمس؟",
+      "question": "في آخر الصلاة نجلس ونقرأ…",
       "options": [
-        "الفجر",
-        "الظهر",
-        "العصر"
+        "التشهد",
+        "سورة الفيل",
+        "الأذان"
       ],
       "answer": 0,
-      "prompt": "🌅",
-      "audio": "assets/audio/atfal/a_salah_five_2.mp3"
+      "prompt": "🧎"
     },
     {
       "type": "choose",
-      "question": "ماذا كان النبي ﷺ يقول حين يقوم إلى الصلاة؟",
+      "question": "كم صلاة فرضها الله في اليوم والليلة؟",
       "options": [
-        "الله أكبر",
-        "السلام عليكم",
-        "بسم الله"
+        "ثلاث",
+        "خمس",
+        "عشر"
       ],
-      "answer": 0,
-      "prompt": "🙌",
-      "audio": "assets/audio/atfal/a_salah_takbir_1.mp3"
+      "answer": 1,
+      "prompt": "🖐️"
     },
     {
       "type": "choose",
@@ -80,6 +76,5 @@
       "type": "reward",
       "stars": 3
     }
-  ],
-  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+  ]
 }
