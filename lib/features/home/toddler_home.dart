@@ -47,7 +47,7 @@ class ToddlerHome extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Mascot(size: 76, interactive: true),
+                    const GreetingMascot(size: 76),
                     const SizedBox(width: 6),
                     Flexible(
                       child: Container(
@@ -77,6 +77,9 @@ class ToddlerHome extends StatelessWidget {
                               ),
                             ),
                           ),
+                          const SizedBox(width: 6),
+                          // الصغار لا يقرؤون: الشمس أو القمر تقول الوقت.
+                          EmojiOrText(DayPart.now.emoji, size: 26),
                         ]),
                       ),
                     ),

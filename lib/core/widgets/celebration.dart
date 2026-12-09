@@ -1,4 +1,5 @@
 import '../feedback/sfx.dart';
+import 'emoji3d.dart';
 import 'dart:async';
 import 'dart:math';
 
@@ -253,6 +254,7 @@ class Mascot extends StatefulWidget {
     this.size = 160,
     this.pose = MascotPose.wave,
     this.interactive = false,
+    this.onTap,
   });
 
   final double size;
@@ -260,6 +262,9 @@ class Mascot extends StatefulWidget {
 
   /// لو true: لمسة الطفل بتخليه ينطّ ويضحك.
   final bool interactive;
+
+  /// يُنادى عند لمس الفانوس (مع [interactive]).
+  final VoidCallback? onTap;
 
   /// يُطفأ في الاختبارات (test/flutter_test_config.dart) لأن الحركة لا تنتهي.
   static bool animate = true;
@@ -317,6 +322,7 @@ class _MascotState extends State<Mascot> with TickerProviderStateMixin {
   }
 
   void _tapped() {
+    widget.onTap?.call();
     if (!_live) return;
     Sfx.play(SfxSound.tap);
     _hop.forward(from: 0);
@@ -372,6 +378,100 @@ class _MascotState extends State<Mascot> with TickerProviderStateMixin {
         onTap: _tapped,
         child: body,
       ),
+    );
+  }
+}
+
+/// فترات اليوم حسب ساعة الجهاز: الفانوس يستقبل الطفل الصبح بشكل وبالليل بشكل.
+enum DayPart {
+  morning('☀️', 'صباح الخير! يوم جديد ومغامرة جديدة'),
+  noon('🌤️', 'نهارك سعيد! هيا إلى حصة اليوم'),
+  evening('🌇', 'مساء الخير! نكمل رحلتنا؟'),
+  night('🌙', 'ليلة سعيدة! حصة قصيرة ثم نوم هادئ');
+
+  const DayPart(this.emoji, this.line);
+  final String emoji;
+  final String line;
+
+  static DayPart of(DateTime t) {
+    final h = t.hour;
+    if (h >= 4 && h < 12) return morning;
+    if (h >= 12 && h < 17) return noon;
+    if (h >= 17 && h < 20) return evening;
+    return night;
+  }
+
+  /// الساعة المستخدمة (تُثبَّت في الاختبارات).
+  static DateTime Function() clock = DateTime.now;
+  static DayPart get now => of(clock());
+}
+
+/// فانوس الاستقبال في الرئيسية: يلوّح الصبح، ويشاور على حصة اليوم الظهر،
+/// ويحكي بالمساء، وينام بالليل. لو لمسه الطفل بالليل يصحى ويلوّح له شوية.
+class GreetingMascot extends StatefulWidget {
+  const GreetingMascot({super.key, this.size = 100});
+
+  final double size;
+
+  @override
+  State<GreetingMascot> createState() => _GreetingMascotState();
+}
+
+class _GreetingMascotState extends State<GreetingMascot> {
+  bool _awake = false;
+  Timer? _sleepAgain;
+
+  void _tapped() {
+    if (DayPart.now != DayPart.night) return;
+    setState(() => _awake = true);
+    _sleepAgain?.cancel();
+    if (!Mascot.animate) return;
+    _sleepAgain = Timer(const Duration(seconds: 5), () {
+      if (mounted) setState(() => _awake = false);
+    });
+  }
+
+  @override
+  void dispose() {
+    _sleepAgain?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final pose = switch (DayPart.now) {
+      DayPart.morning => MascotPose.wave,
+      DayPart.noon => MascotPose.point,
+      DayPart.evening => MascotPose.explain,
+      DayPart.night => _awake ? MascotPose.wave : MascotPose.sleep,
+    };
+    return Mascot(
+        size: widget.size, pose: pose, interactive: true, onTap: _tapped);
+  }
+}
+
+/// سطر تحية حسب وقت اليوم (☀️ الصبح، 🌙 بالليل) تحت اسم الطفل.
+class DayGreetingLine extends StatelessWidget {
+  const DayGreetingLine({super.key, this.color = AppColors.cream});
+
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = DayPart.now;
+    return Row(
+      children: [
+        EmojiOrText(p.emoji, size: 16),
+        const SizedBox(width: 6),
+        Flexible(
+          child: Text(p.line,
+              key: const Key('day_greeting'),
+              style: TextStyle(
+                  color: color.withValues(alpha: 0.82),
+                  fontSize: 15,
+                  fontWeight: FontWeight.w700)),
+        ),
+      ],
     );
   }
 }

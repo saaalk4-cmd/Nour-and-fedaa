@@ -57,6 +57,7 @@ flutter:
     - assets/brand/
     - assets/brand/icons/
     - assets/brand/bg/
+    - assets/brand/lands/
     - assets/emoji/
     - assets/fonts/
   fonts:

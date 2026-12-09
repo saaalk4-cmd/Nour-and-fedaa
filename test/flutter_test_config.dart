@@ -16,5 +16,7 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   GameShuffle.enabled = false;
   // يوم ثابت غير الجمعة، فلا تتغيّر الرئيسية حسب يوم تشغيل الاختبارات.
   FridayChallenge.now = () => DateTime(2026, 12, 5);
+  // والساعة ثابتة صباحًا، فلا يتغيّر وضع الفانوس حسب وقت التشغيل.
+  DayPart.clock = () => DateTime(2026, 12, 5, 9);
   await testMain();
 }

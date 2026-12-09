@@ -5,16 +5,19 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../lesson/lesson_backdrop.dart';
+import 'journey_lands.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/feedback/sfx.dart';
 import '../../core/widgets/celebration.dart';
+import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/tactile.dart';
 import '../../data/providers.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/course_session.dart';
 
-/// خريطة المنهج: كل حصص السنة مقسّمة على الوحدات.
-/// المكتملة خضراء، والحالية برتقالية، والقادمة مقفلة حتى يصل إليها الطفل.
+/// خريطة المنهج: رحلة براق عبر سبع أراضٍ مرسومة، لكل وحدة أرض.
+/// الحصص المكتملة خضراء، والحالية برتقالية، والقادمة مقفلة حتى يصل إليها الطفل،
+/// والفانوس يقفز على الطريق إلى حصة اليوم.
 class CourseMapScreen extends ConsumerWidget {
   const CourseMapScreen({super.key});
 
@@ -56,33 +59,82 @@ class _MapBody extends ConsumerWidget {
     for (final s in all) {
       units.putIfAbsent(s.unit, () => []).add(s);
     }
+    final here = p.current == null ? null : landForUnit(p.current!.unit);
+    // كل الأراضي تُبنى مرة واحدة (لا قائمة كسولة)، فيصل التمرير التلقائي
+    // إلى حصة اليوم حتى لو كانت في الأرض السابعة.
     return SafeArea(
-      child: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
-        children: [
-          Text(
-            'أنهيت ${displayDigits(p.completed)} من ${displayDigits(p.total)} حصة',
-            key: const Key('course_map_summary'),
-            style: const TextStyle(
-                color: AppColors.navy,
-                fontSize: 20,
-                fontWeight: FontWeight.w800),
-          ),
-          const SizedBox(height: 10),
-          AnimatedBar(
-            value: p.total == 0 ? 0 : p.completed / p.total,
-            minHeight: 10,
-            color: AppColors.leaf,
-          ),
-          const SizedBox(height: 20),
-          for (final e in units.entries)
-            _UnitBlock(
-              unit: e.key,
-              sessions: e.value,
-              current: p.current,
-              done: done,
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Container(
+              padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.94),
+                borderRadius: BorderRadius.circular(24),
+                boxShadow: [
+                  BoxShadow(
+                      color: AppColors.navy.withValues(alpha: 0.08),
+                      blurRadius: 16,
+                      offset: const Offset(0, 6)),
+                ],
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      const EmojiOrText('🗺️', size: 34),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'أنهيت ${displayDigits(p.completed)} من ${displayDigits(p.total)} حصة',
+                              key: const Key('course_map_summary'),
+                              style: const TextStyle(
+                                  color: AppColors.navy,
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.w800),
+                            ),
+                            if (here != null)
+                              Text(
+                                'أنت الآن في ${here.name}',
+                                key: const Key('course_map_here'),
+                                style: TextStyle(
+                                    color:
+                                        AppColors.navy.withValues(alpha: 0.7),
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w700),
+                              ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  GlossyBar(
+                    value: p.total == 0 ? 0 : p.completed / p.total,
+                    height: 14,
+                    color: AppColors.leaf,
+                    track: const Color(0xFFEDE6D6),
+                  ),
+                ],
+              ),
             ),
-        ],
+            const SizedBox(height: 18),
+            for (final e in units.entries)
+              _UnitBlock(
+                unit: e.key,
+                sessions: e.value,
+                current: p.current,
+                done: done,
+              ),
+            const _JourneyEnd(),
+          ],
+        ),
       ),
     );
   }
@@ -91,6 +143,7 @@ class _MapBody extends ConsumerWidget {
 /// إزاحة كل حصة عن منتصف الطريق (نسبة من نصف العرض): طريق متعرّج.
 const _wave = [0.0, 0.45, 0.7, 0.45, 0.0, -0.45, -0.7, -0.45];
 
+/// وحدة = أرض في رحلة براق: لافتة مرسومة، ثم طريق الحصص على أرضية بلونها.
 class _UnitBlock extends ConsumerWidget {
   const _UnitBlock({
     required this.unit,
@@ -108,105 +161,324 @@ class _UnitBlock extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final land = landForUnit(unit);
+    final states = [for (final s in sessions) sessionState(s, current, done)];
     final finished = sessions.where((s) => s.isDone(done)).length;
-    final all = finished == sessions.length;
-    return Column(
+    final locked = states.every((s) => s == SessionState.locked);
+    final hereAt =
+        current == null ? -1 : sessions.indexWhere((s) => s.n == current!.n);
+    return Container(
       key: Key('course_unit_$unit'),
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Container(
-          margin: const EdgeInsets.only(bottom: 12),
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-          decoration: BoxDecoration(
-            gradient: LinearGradient(colors: [
-              all ? AppColors.leaf : AppColors.navy,
-              shade(all ? AppColors.leaf : AppColors.navy, 0.1),
-            ]),
-            borderRadius: BorderRadius.circular(20),
+      margin: const EdgeInsets.only(bottom: 22),
+      padding: const EdgeInsets.fromLTRB(8, 8, 8, 4),
+      decoration: BoxDecoration(
+        color: land.tint.withValues(alpha: locked ? 0.72 : 1),
+        borderRadius: BorderRadius.circular(32),
+        border: Border.all(color: Colors.white, width: 3),
+        boxShadow: [
+          BoxShadow(
+              color: AppColors.navy.withValues(alpha: 0.07),
+              blurRadius: 12,
+              offset: const Offset(0, 4)),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _LandBanner(
+            unit: unit,
+            land: land,
+            title: sessions.first.unitTitle,
+            finished: finished,
+            total: sessions.length,
+            locked: locked,
+            here: hereAt >= 0,
           ),
-          child: Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('الوحدة ${displayDigits(unit)}',
-                        style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.8),
-                            fontSize: 14,
-                            fontWeight: FontWeight.w700)),
-                    Text(sessions.first.unitTitle,
-                        style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 20,
-                            fontWeight: FontWeight.w800)),
-                  ],
-                ),
-              ),
-              Text(
-                all
-                    ? '🏅'
-                    : '${displayDigits(finished)}/${displayDigits(sessions.length)}',
-                style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 20,
-                    fontWeight: FontWeight.w800),
-              ),
-            ],
-          ),
-        ),
-        LayoutBuilder(builder: (context, c) {
-          final w = c.maxWidth;
-          Offset at(int i) => Offset(
-              w / 2 + _wave[i % _wave.length] * (w / 2 - 60),
-              _step / 2 + i * _step);
-          final points = [for (var i = 0; i < sessions.length; i++) at(i)];
-          return SizedBox(
-            height: sessions.length * _step,
-            child: Stack(
-              clipBehavior: Clip.none,
-              children: [
-                Positioned.fill(
-                  child: CustomPaint(
-                      painter: _PathPainter(points,
-                          doneUpTo:
-                              sessions.lastIndexWhere((s) => s.isDone(done)))),
-                ),
-                for (var i = 0; i < sessions.length; i++) ...[
-                  Positioned(
-                    left: points[i].dx - 38,
-                    top: points[i].dy - 38,
-                    child: sessionState(sessions[i], current, done) ==
-                            SessionState.current
-                        ? _ScrollIntoView(
-                            child: _SessionDot(
-                                session: sessions[i],
-                                state: SessionState.current))
-                        : _SessionDot(
-                            session: sessions[i],
-                            state: sessionState(sessions[i], current, done),
-                          ),
+          LayoutBuilder(builder: (context, c) {
+            final w = c.maxWidth;
+            Offset at(int i) => Offset(
+                w / 2 + _wave[i % _wave.length] * (w / 2 - 60),
+                _step / 2 + i * _step);
+            final points = [for (var i = 0; i < sessions.length; i++) at(i)];
+            // الفانوس يقف بجوار حصة اليوم، في الجهة الأوسع.
+            Offset standBy(Offset p) =>
+                Offset(p.dx > w / 2 ? p.dx - 130 : p.dx + 46, p.dy - 46);
+            return SizedBox(
+              height: sessions.length * _step,
+              child: Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  Positioned.fill(
+                    child: CustomPaint(
+                        painter: _PathPainter(points,
+                            doneUpTo:
+                                sessions.lastIndexWhere((s) => s.isDone(done)),
+                            rest: shade(land.tint, -0.2))),
                   ),
-                  if (sessionState(sessions[i], current, done) ==
-                      SessionState.current)
+                  // زينة الأرض على الجهة الخالية من الطريق.
+                  for (var i = 0; i < sessions.length; i++)
+                    if (_wave[i % _wave.length] != 0)
+                      Positioned(
+                        left: w / 2 -
+                            _wave[i % _wave.length].sign * (w / 2 - 30) -
+                            19,
+                        top: points[i].dy - 19,
+                        child: IgnorePointer(
+                          child: ExcludeSemantics(
+                            child: Opacity(
+                              opacity: locked ? 0.45 : 1,
+                              child: EmojiOrText(
+                                  land.props[i % land.props.length],
+                                  size: 29),
+                            ),
+                          ),
+                        ),
+                      ),
+                  for (var i = 0; i < sessions.length; i++)
                     Positioned(
-                      // الفانوس يقف بجوار حصة اليوم، في الجهة الأوسع.
-                      left: points[i].dx > w / 2
-                          ? points[i].dx - 130
-                          : points[i].dx + 46,
-                      top: points[i].dy - 46,
-                      child: const IgnorePointer(
-                          child: Mascot(size: 84, pose: MascotPose.wave)),
+                      left: points[i].dx - 38,
+                      top: points[i].dy - 38,
+                      child: i == hereAt
+                          ? _ScrollIntoView(
+                              child: _SessionDot(
+                                  session: sessions[i], state: states[i]))
+                          : _SessionDot(session: sessions[i], state: states[i]),
+                    ),
+                  if (hereAt >= 0)
+                    Positioned(
+                      left: standBy(points[hereAt]).dx,
+                      top: standBy(points[hereAt]).dy,
+                      child: IgnorePointer(
+                        child: _HopIn(
+                          id: sessions[hereAt].n,
+                          from: (hereAt == 0
+                                  ? Offset(w / 2 - 42, -110)
+                                  : standBy(points[hereAt - 1])) -
+                              standBy(points[hereAt]),
+                          child: Mascot(
+                              size: 84,
+                              pose: states[hereAt] == SessionState.done
+                                  ? MascotPose.cheer
+                                  : MascotPose.wave),
+                        ),
+                      ),
                     ),
                 ],
-              ],
-            ),
-          );
-        }),
-        const SizedBox(height: 16),
-      ],
+              ),
+            );
+          }),
+          const SizedBox(height: 6),
+        ],
+      ),
     );
   }
+}
+
+/// لافتة الأرض: رسمة المكان واسمه، ورقم الوحدة وعنوانها، وتقدّم الطفل فيها.
+/// الأرض التي لم يصل إليها الطفل بعد باهتة الألوان وعليها قفل.
+class _LandBanner extends StatelessWidget {
+  const _LandBanner({
+    required this.unit,
+    required this.land,
+    required this.title,
+    required this.finished,
+    required this.total,
+    required this.locked,
+    required this.here,
+  });
+
+  final int unit;
+  final JourneyLand land;
+  final String title;
+  final int finished;
+  final int total;
+  final bool locked;
+  final bool here;
+
+  static Widget _chip(Widget child) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+        decoration: BoxDecoration(
+          color: Colors.white.withValues(alpha: 0.93),
+          borderRadius: BorderRadius.circular(30),
+        ),
+        child: child,
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    final all = finished == total;
+    Widget art = Image.asset(land.asset,
+        fit: BoxFit.cover, excludeFromSemantics: true, gaplessPlayback: true);
+    if (locked) {
+      art = ColorFiltered(colorFilter: saturationFilter(0.15), child: art);
+    }
+    return Container(
+      height: 156,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(24),
+        border: here ? Border.all(color: AppColors.gold, width: 3) : null,
+        boxShadow: [
+          BoxShadow(
+              color: AppColors.navy.withValues(alpha: 0.18),
+              blurRadius: 10,
+              offset: const Offset(0, 5)),
+        ],
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(here ? 21 : 24),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            ColoredBox(color: land.tint),
+            art,
+            const DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  stops: [0.3, 1],
+                  colors: [Color(0x000E1630), Color(0xD90E1630)],
+                ),
+              ),
+            ),
+            if (locked) ColoredBox(color: Colors.white.withValues(alpha: 0.15)),
+            PositionedDirectional(
+              top: 10,
+              start: 10,
+              child: _chip(Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const EmojiOrText('📍', size: 15),
+                  const SizedBox(width: 4),
+                  Text(land.name,
+                      style: const TextStyle(
+                          color: AppColors.navy,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w800)),
+                ],
+              )),
+            ),
+            PositionedDirectional(
+              top: 10,
+              end: 10,
+              child: _chip(locked
+                  ? const EmojiOrText('🔒', size: 17)
+                  : all
+                      ? const EmojiOrText('🏅', size: 19)
+                      : Text(
+                          '${displayDigits(finished)}/${displayDigits(total)}',
+                          style: const TextStyle(
+                              color: AppColors.navy,
+                              fontSize: 15,
+                              fontWeight: FontWeight.w800))),
+            ),
+            PositionedDirectional(
+              start: 14,
+              end: 14,
+              bottom: 10,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text('الوحدة ${displayDigits(unit)}',
+                      style: TextStyle(
+                          color: Colors.white.withValues(alpha: 0.85),
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700)),
+                  Text(title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 21,
+                          fontWeight: FontWeight.w800,
+                          shadows: [
+                            Shadow(color: Color(0x66000000), blurRadius: 6)
+                          ])),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// الفانوس يقفز على الطريق من محطة الحصة السابقة إلى حصة اليوم.
+/// يقفز مرة واحدة لكل حصة جديدة في كل تشغيل، فلا يتكرر كلما فُتحت الخريطة.
+class _HopIn extends StatefulWidget {
+  const _HopIn({required this.id, required this.from, required this.child});
+
+  final int id;
+  final Offset from;
+  final Widget child;
+
+  static final _hopped = <int>{};
+
+  @override
+  State<_HopIn> createState() => _HopInState();
+}
+
+class _HopInState extends State<_HopIn> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+      vsync: this, duration: const Duration(milliseconds: 2200));
+  bool _started = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_started) return;
+    _started = true;
+    final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    if (!Mascot.animate || reduce || _HopIn._hopped.contains(widget.id)) {
+      _c.value = 1;
+    } else {
+      _HopIn._hopped.add(widget.id);
+      _c.forward();
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+        animation: _c,
+        child: widget.child,
+        builder: (_, child) {
+          // ينتظر حتى تصل الخريطة إلى حصة اليوم، ثم يقفز ثلاث قفزات.
+          final t = const Interval(0.35, 1, curve: Curves.easeInOut)
+              .transform(_c.value);
+          final hop = sin(t * pi * 3).abs() * 22;
+          return Transform.translate(
+              offset: widget.from * (1 - t) + Offset(0, -hop), child: child);
+        },
+      );
+}
+
+/// خط النهاية بعد آخر أرض.
+class _JourneyEnd extends StatelessWidget {
+  const _JourneyEnd();
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(top: 4, bottom: 8),
+        child: Column(
+          children: [
+            const EmojiOrText('🏁', size: 40),
+            const SizedBox(height: 4),
+            Text('خط النهاية',
+                style: TextStyle(
+                    color: AppColors.navy.withValues(alpha: 0.75),
+                    fontSize: 16,
+                    fontWeight: FontWeight.w800)),
+          ],
+        ),
+      );
 }
 
 /// يمرّر الخريطة تلقائيًا إلى حصة اليوم عند فتحها.
@@ -237,10 +509,11 @@ class _ScrollIntoViewState extends State<_ScrollIntoView> {
 
 /// الطريق: نقاط منحنية، الجزء المقطوع أخضر والباقي رمادي.
 class _PathPainter extends CustomPainter {
-  _PathPainter(this.points, {required this.doneUpTo});
+  _PathPainter(this.points, {required this.doneUpTo, required this.rest});
 
   final List<Offset> points;
   final int doneUpTo;
+  final Color rest;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -250,7 +523,7 @@ class _PathPainter extends CustomPainter {
         ..moveTo(a.dx, a.dy)
         ..cubicTo(a.dx, (a.dy + b.dy) / 2, b.dx, (a.dy + b.dy) / 2, b.dx, b.dy);
       final paint = Paint()
-        ..color = i < doneUpTo ? AppColors.leaf : const Color(0xFFDCD3C0)
+        ..color = i < doneUpTo ? AppColors.leaf : rest
         ..style = PaintingStyle.stroke
         ..strokeWidth = 10
         ..strokeCap = StrokeCap.round;
@@ -264,7 +537,7 @@ class _PathPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_PathPainter old) =>
-      old.points != points || old.doneUpTo != doneUpTo;
+      old.points != points || old.doneUpTo != doneUpTo || old.rest != rest;
 }
 
 class _SessionDot extends ConsumerWidget {
