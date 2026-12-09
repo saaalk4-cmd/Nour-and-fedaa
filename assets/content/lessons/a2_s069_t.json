@@ -17,7 +17,8 @@
         "عشر مرات"
       ],
       "answer": 1,
-      "prompt": "🔢"
+      "prompt": "🔢",
+      "audio": "assets/audio/atfal2/t_e1eeda0b13f1.mp3"
     },
     {
       "type": "choose",

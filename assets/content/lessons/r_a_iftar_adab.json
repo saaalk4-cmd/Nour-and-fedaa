@@ -21,7 +21,8 @@
         "اجلس"
       ],
       "answer": 0,
-      "prompt": "🤲"
+      "prompt": "🤲",
+      "audio": "assets/audio/atfal/t_a170a272be02.mp3"
     },
     {
       "type": "choose",
@@ -32,7 +33,8 @@
         "بالملعقة فقط"
       ],
       "answer": 1,
-      "prompt": "✋"
+      "prompt": "✋",
+      "audio": "assets/audio/atfal/t_7ad86135fff1.mp3"
     },
     {
       "type": "choose",
@@ -43,11 +45,13 @@
         "من طبق غيرنا"
       ],
       "answer": 0,
-      "prompt": "🍽️"
+      "prompt": "🍽️",
+      "audio": "assets/audio/atfal/t_b74a51bd16fe.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

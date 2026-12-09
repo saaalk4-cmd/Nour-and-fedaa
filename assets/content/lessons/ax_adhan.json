@@ -21,7 +21,8 @@
         "مثل ما يقول المؤذن"
       ],
       "answer": 2,
-      "prompt": "📢"
+      "prompt": "📢",
+      "audio": "assets/audio/atfal/t_823c006f510a.mp3"
     },
     {
       "type": "choose",
@@ -32,11 +33,13 @@
         "المؤذن"
       ],
       "answer": 2,
-      "prompt": "🕌"
+      "prompt": "🕌",
+      "audio": "assets/audio/atfal/t_e738051f54c4.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

@@ -20,10 +20,13 @@ def main(key):
     spec = importlib.util.spec_from_file_location('gen', gen_path)
     gen = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(gen)
-    for i, g in enumerate(gen.DRAFT_LIST, 1):
+    approved = getattr(gen, 'APPROVED', None) or ()
+    i = 0
+    for g in gen.DRAFT_LIST:
         path = os.path.join(folder, g['id'] + '.json')
-        if not os.path.exists(path):
-            continue  # اتوافق عليه خلاص
+        if g['id'] in approved or not os.path.exists(path):
+            continue  # اتوافق عليه خلاص (ملف مسودة المستوى التاني بيفضل موجود)
+        i += 1
         d = json.load(open(path))
         out.append(f'### {i}. {d["title"]}')
         note = d['source_note'].replace(' مسودة بانتظار المراجع الشرعي.', '').split('؛')[0]

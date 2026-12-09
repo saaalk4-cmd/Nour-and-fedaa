@@ -21,7 +21,8 @@
         "الغائب"
       ],
       "answer": 1,
-      "prompt": "💚"
+      "prompt": "💚",
+      "audio": "assets/audio/atfal/t_4c7cd97df28e.mp3"
     },
     {
       "type": "choose",
@@ -32,11 +33,13 @@
         "ربّه"
       ],
       "answer": 2,
-      "prompt": "🤲"
+      "prompt": "🤲",
+      "audio": "assets/audio/atfal/t_30699240c9d9.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

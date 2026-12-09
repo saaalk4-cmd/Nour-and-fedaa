@@ -6,11 +6,13 @@
 الأحاديث من assets/content/hadith (البخاري، متحقق منها من مصدرين مستقلين)،
 والأسئلة من نص الحديث نفسه. البراعم مالهمش دروس هنا (شاشتهم من غير كلام).
 """
-import json, os
+import json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DRAFTS = os.path.join(ROOT, 'content/drafts/ramadan')
 LESSONS = os.path.join(ROOT, 'assets/content/lessons')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from audio_tts import attach  # noqa: E402
 
 # المعرّفات اللي وافق عليها المراجع (مع رقم ورقة المراجعة والتاريخ).
 # وافق المراجع الشرعي على الورقة كلها (ورقة المراجعة 6، 9 ديسمبر 2026، بتأكيد صاحب المشروع).
@@ -91,6 +93,9 @@ def main():
         if d['id'] in APPROVED:
             d = {**d, 'content_verified': True,
                  'source_note': d['source_note'] + ' ' + APPROVED[d['id']]}
+            # صوت الأسئلة المعتمدة (لو اتولّد) في assets/audio/<الفئة>/.
+            d['steps'] = [dict(st) for st in d['steps']]
+            attach(d, d['band'])
             path, other = live, draft
         else:
             d = {**d, 'source_note': d['source_note'] + ' مسودة بانتظار المراجع الشرعي.'}
