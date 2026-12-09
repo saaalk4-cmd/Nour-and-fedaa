@@ -4,15 +4,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/widgets/celebration.dart';
-import '../../core/widgets/tactile.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/brand_mark.dart';
 import '../../data/models/child.dart';
 import '../../data/providers.dart';
 import 'level_up_card.dart';
-import '../../domain/arabic_digits.dart';
 import 'daily_routine.dart';
-import 'garden_screen.dart';
+import 'play_corner.dart';
 import 'home_shared.dart';
 import 'sections.dart';
 
@@ -121,61 +119,12 @@ class ToddlerHome extends StatelessWidget {
                 const DailyRoutineStrip(),
                 const _TodaySessionButton(),
                 const _ReviewButton(),
-                _Garden(stars: child.stars),
+                PlayCorner(stars: child.stars),
               ],
             ),
           ),
         ),
       ]),
-    );
-  }
-}
-
-class _Garden extends StatelessWidget {
-  const _Garden({required this.stars});
-
-  final int stars;
-
-  @override
-  Widget build(BuildContext context) {
-    return Tactile(
-      tapKey: const Key('open_garden'),
-      color: Colors.white,
-      gradient: false,
-      radius: 22,
-      depth: 5,
-      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 16),
-      onTap: () => context.push('/garden'),
-      child: Row(
-        children: [
-          const Text('حديقتي',
-              style: TextStyle(
-                  color: AppColors.navy,
-                  fontSize: 20,
-                  fontWeight: FontWeight.w800)),
-          const SizedBox(width: 8),
-          Expanded(
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: AlignmentDirectional.centerEnd,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const GardenPeek(size: 38),
-                  const SizedBox(width: 12),
-                  const Icon3D('star', size: 24),
-                  const SizedBox(width: 4),
-                  Text(displayDigits(stars),
-                      style: const TextStyle(
-                          color: AppColors.navy,
-                          fontSize: 20,
-                          fontWeight: FontWeight.w800)),
-                ],
-              ),
-            ),
-          ),
-        ],
-      ),
     );
   }
 }

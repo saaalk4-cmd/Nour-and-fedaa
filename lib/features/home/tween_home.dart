@@ -10,6 +10,7 @@ import '../../data/models/child.dart';
 import '../../domain/friday.dart';
 import '../../domain/arabic_digits.dart';
 import 'home_shared.dart';
+import 'play_corner.dart';
 import '../stories/story_screens.dart';
 import '../ramadan/ramadan_screen.dart';
 import '../review/review_today_screen.dart';
@@ -149,6 +150,7 @@ class TweenHome extends StatelessWidget {
               const RamadanCard(),
               const ReviewTodayCard(),
               const StoriesShelf(),
+              const PlayCorner(),
               const SizedBox(height: 14),
               Consumer(builder: (context, ref, _) {
                 final earned =

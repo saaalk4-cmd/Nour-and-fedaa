@@ -3,6 +3,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../features/boot/boot_screen.dart';
 import '../../features/home/garden_screen.dart';
+import '../../features/coloring/coloring_screens.dart';
+import '../../domain/coloring.dart';
 import '../../features/adhkar/adhkar_cards_screen.dart';
 import '../../features/stories/story_screens.dart';
 import '../../features/recite/recite_screen.dart';
@@ -91,6 +93,16 @@ final routerProvider = Provider<GoRouter>((ref) {
           builder: (_, __) => const AchievementsScreen()),
       GoRoute(path: '/course', builder: (_, __) => const CourseMapScreen()),
       GoRoute(path: '/garden', builder: (_, __) => const GardenScreen()),
+      GoRoute(
+          path: '/coloring', builder: (_, __) => const ColoringBookScreen()),
+      GoRoute(
+          path: '/coloring/:id',
+          redirect: (_, state) =>
+              coloringPageById(state.pathParameters['id']!) == null
+                  ? '/coloring'
+                  : null,
+          builder: (_, state) =>
+              ColoringPageScreen(pageId: state.pathParameters['id']!)),
       GoRoute(path: '/stories', builder: (_, __) => const StoriesScreen()),
       GoRoute(
           path: '/parent/stories',

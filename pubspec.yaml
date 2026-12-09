@@ -59,6 +59,7 @@ flutter:
     - assets/brand/bg/
     - assets/brand/lands/
     - assets/brand/garden/
+    - assets/brand/coloring/
     - assets/emoji/
     - assets/fonts/
   fonts:

@@ -11,6 +11,7 @@ import '../../data/models/child.dart';
 import '../../domain/friday.dart';
 import '../../domain/arabic_digits.dart';
 import 'home_shared.dart';
+import 'play_corner.dart';
 import '../stories/story_screens.dart';
 import '../ramadan/ramadan_screen.dart';
 import 'tween_home.dart';
@@ -98,6 +99,7 @@ class KidsHome extends StatelessWidget {
                   );
                 },
               ),
+              const PlayCorner(),
               const SizedBox(height: 16),
               const FamilyChallengeCard(dark: true),
               const _SectionsTitle('عالمي'),
