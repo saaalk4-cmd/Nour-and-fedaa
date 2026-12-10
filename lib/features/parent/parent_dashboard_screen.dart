@@ -7,6 +7,7 @@ import '../../core/feedback/sfx.dart';
 import '../../core/theme/app_theme.dart';
 import '../../data/models/child.dart';
 import '../../data/providers.dart';
+import '../../data/recitation/voice.dart';
 import '../../domain/reminders.dart';
 import '../../data/repositories/settings_repository.dart';
 import '../../domain/age_band.dart';
@@ -229,7 +230,8 @@ class _ChildCard extends ConsumerWidget {
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text('حذف ${child.nickname}؟'),
-        content: const Text('سيُحذف ملف الطفل وتقدّمه نهائيًا.'),
+        content: const Text(
+            'سيُحذف ملف الطفل وتقدّمه وتسجيلات «سمّعني» من هذا الهاتف نهائيًا.'),
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(ctx, false),
@@ -243,6 +245,10 @@ class _ChildCard extends ConsumerWidget {
     );
     if (ok != true) return;
     await ref.read(childRepositoryProvider).delete(child.id);
+    // تسجيلات «سمّعني» للطفل على الجهاز تُحذف معه.
+    try {
+      await ref.read(recitationStoreProvider).deleteChild(child.id);
+    } catch (_) {/* لا نوقف حذف الطفل بسبب ملفات محلية */}
     final cloudId = child.cloudId;
     if (cloudId != null) {
       ref.read(syncServiceProvider)?.deleteChildInBackground(cloudId);

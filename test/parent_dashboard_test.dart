@@ -3,6 +3,8 @@ import 'package:buraq/core/widgets/usage_tracker.dart';
 import 'package:buraq/data/db/app_database.dart';
 import 'package:buraq/data/models/child.dart';
 import 'package:buraq/data/providers.dart';
+import 'package:buraq/data/recitation/recitation_store.dart';
+import 'package:buraq/data/recitation/voice.dart';
 import 'package:buraq/data/repositories/child_repository.dart';
 import 'package:buraq/data/repositories/settings_repository.dart';
 import 'package:buraq/data/repositories/usage_repository.dart';
@@ -126,5 +128,55 @@ void main() {
     expect(saved!.daily, isTrue);
     expect(saved.hour, 18);
     expect(saved.weekly, isFalse);
+  });
+
+  testWidgets('deleting a child also deletes their «سمّعني» recordings only',
+      (t) async {
+    t.view.physicalSize = const Size(1080, 4000);
+    t.view.devicePixelRatio = 2.5;
+    addTearDown(t.view.reset);
+    final dir = Directory.systemTemp.createTempSync('buraq_rec');
+    final store = RecitationStore(baseDir: () async => dir);
+    late int gone, kept;
+    await t.runAsync(() async {
+      final repo = ChildRepository();
+      gone = await repo.add(const ChildDraft(
+          nickname: 'أ', avatar: 'star', birthYear: 2018, birthMonth: 1));
+      kept = await repo.add(const ChildDraft(
+          nickname: 'ب', avatar: 'moon', birthYear: 2017, birthMonth: 3));
+      for (final id in [gone, kept]) {
+        await File(await store.pathFor(id, 1, 1)).writeAsBytes([1, 2, 3]);
+        await store.rate(id, 1, 1, 3);
+      }
+    });
+    await t.pumpWidget(ProviderScope(
+      overrides: [
+        reminderSchedulerProvider.overrideWithValue(NoopReminderScheduler()),
+        recitationStoreProvider.overrideWithValue(store),
+      ],
+      child: const MaterialApp(home: ParentDashboardScreen()),
+    ));
+    Future<void> settle() async {
+      for (var i = 0; i < 10; i++) {
+        await t.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 50)));
+        await t.pump(const Duration(milliseconds: 50));
+      }
+    }
+
+    await settle();
+    final del = find.byKey(Key('delete_$gone'));
+    await t.ensureVisible(del);
+    await t.tap(del);
+    await settle();
+    await t.tap(find.byKey(const Key('confirm_delete')));
+    await settle();
+    bool exists(int id) =>
+        Directory('${dir.path}/recitations/c$id').existsSync();
+    expect(exists(gone), isFalse);
+    expect(exists(kept), isTrue);
+    expect(await t.runAsync(() => store.has(kept, 1, 1)), isTrue);
+    expect(await t.runAsync(() => store.stars(kept, 1, 1)), 3);
+    expect(await t.runAsync(() => ChildRepository().byId(gone)), isNull);
   });
 }
