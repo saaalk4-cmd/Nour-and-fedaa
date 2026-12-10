@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:buraq/data/providers.dart';
@@ -11,7 +12,45 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// عدد آيات السور المستخدمة في القصص، للتحقق من المراجع.
-const _ayahCounts = {11: 123, 21: 112, 28: 88, 37: 182};
+const _ayahCounts = {
+  9: 129,
+  11: 123,
+  17: 111,
+  21: 112,
+  28: 88,
+  33: 73,
+  37: 182,
+  53: 62,
+  59: 24,
+  68: 52,
+  74: 56,
+  93: 11,
+  96: 19,
+  105: 5,
+  110: 3,
+};
+
+/// رموز الأشخاص والأيدي والوجوه (وألوان البشرة) ممنوعة في القصص الدينية:
+/// الرسم أشياء وطبيعة فقط.
+bool _personOrHand(String emoji) => emoji.runes.any((r) =>
+    (r >= 0x1F3FB && r <= 0x1F3FF) ||
+    (r >= 0x1F3C2 && r <= 0x1F3CC) ||
+    (r >= 0x1F440 && r <= 0x1F450) ||
+    (r >= 0x1F464 && r <= 0x1F487) ||
+    (r >= 0x1F574 && r <= 0x1F57A) ||
+    (r >= 0x1F590 && r <= 0x1F596) ||
+    (r >= 0x1F600 && r <= 0x1F64F) ||
+    (r >= 0x1F6B4 && r <= 0x1F6B6) ||
+    (r >= 0x1F910 && r <= 0x1F93E) ||
+    (r >= 0x1F970 && r <= 0x1F97A) ||
+    (r >= 0x1F9B5 && r <= 0x1F9BF) ||
+    (r >= 0x1F9CD && r <= 0x1F9DF) ||
+    (r >= 0x1FAC3 && r <= 0x1FAC5) ||
+    (r >= 0x1FAE0 && r <= 0x1FAF8) ||
+    (r >= 0x270A && r <= 0x270D) ||
+    const {0x261D, 0x26F9, 0x1F4AA, 0x1F5E3, 0x1F6A3, 0x1F6C0, 0x1F6CC}
+        .contains(r) ||
+    const {0x1F90C, 0x1F90F}.contains(r));
 
 List<Story> _assetStories() => [
       for (final f
@@ -73,10 +112,71 @@ void main() {
     }
   });
 
+  test('Seerah stories stay hidden drafts until the reviewer approves them',
+      () {
+    final stories = [
+      for (final s in _assetStories())
+        if (s.sourceType == 'seerah') s,
+    ];
+    expect(stories.map((s) => s.id), [
+      's_seerah_1_fil',
+      's_seerah_2_yatim',
+      's_seerah_3_iqra',
+      's_seerah_4_isra',
+      's_seerah_5_hijra',
+      's_seerah_6_fath',
+      's_seerah_7_khuluq',
+    ]);
+    // أساس كل مشهد بلا آيات (وما يحتاج قرار المراجع) لورقة المراجعة 9.
+    final notes =
+        jsonDecode(File('content/drafts/stories/notes.json').readAsStringSync())
+            as Map<String, dynamic>;
+    for (final s in stories) {
+      expect(s.contentVerified, isFalse,
+          reason: '${s.id}: لا تُعتمد قصة إلا بموافقة المراجع');
+      expect(s.sourceNote, endsWith('مسودة بانتظار المراجع الشرعي.'));
+      expect(s.bands, {AgeBand.atfal, AgeBand.nashia}, reason: s.id);
+      expect(s.scenes.any((sc) => sc.ayah != null), isTrue, reason: s.id);
+      final basis = notes[s.id] as Map<String, dynamic>? ?? const {};
+      for (final (i, sc) in s.scenes.indexed) {
+        expect(sc.narration ?? '', isNot(contains(':')), reason: s.id);
+        final a = sc.ayah;
+        if (a == null) {
+          expect(basis['${i + 1}'], isNotNull,
+              reason: '${s.id} مشهد ${i + 1}: بلا آيات ولا أساس');
+        } else {
+          expect(a.to, lessThanOrEqualTo(_ayahCounts[a.surah]!),
+              reason: '${s.id}: ${a.surah}:${a.to}');
+        }
+      }
+      for (final n in basis.values.cast<Map<String, dynamic>>()) {
+        if (n['hadith'] case final String id) {
+          expect(File('assets/content/hadith/$id.json').existsSync(), isTrue,
+              reason: id);
+        }
+      }
+    }
+  });
+
+  test('religious stories are drawn with things and nature, never people', () {
+    expect(_personOrHand('🤲'), isTrue);
+    expect(_personOrHand('👦'), isTrue);
+    expect(_personOrHand('👋🏽'), isTrue);
+    expect(_personOrHand('🕋'), isFalse);
+    for (final s in _assetStories()) {
+      expect({'quran', 'seerah', 'educational'}, contains(s.sourceType),
+          reason: s.id);
+      if (s.sourceType == 'educational') continue;
+      for (final e in [s.icon, for (final sc in s.scenes) sc.emoji]) {
+        expect(_personOrHand(e), isFalse, reason: '${s.id}: $e');
+      }
+    }
+  });
+
   test('illustrated tales: drawn scenes, no people, no religious text', () {
     final tales = [
       for (final s in _assetStories())
-        if (s.sourceType != 'quran') s,
+        if (s.sourceType == 'educational') s,
     ];
     expect(tales.map((s) => s.id),
         ['s_dove_ant', 's_elephant_spring', 's_tortoise_rabbit']);
@@ -158,7 +258,8 @@ void main() {
       's_yunus',
     ]);
     expect(teens.read().value, isEmpty);
-    expect(all.read().value!.length, 7);
+    // ومعها مسودات السيرة السبع، للمعاينة في ركن الأهل فقط.
+    expect(all.read().value!.length, 14);
   });
 
   testWidgets('a drawn tale shows its pictures and ends with its lesson',

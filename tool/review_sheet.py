@@ -3,10 +3,89 @@
 
 لكل مسودة: العنوان، والمصدر، ونص الحديث كاملًا من assets/content/hadith، والأسئلة
 بخياراتها والإجابة الصحيحة مُعلَّمة، ومكان لقرار المراجع.
+
+ومسودات القصص: python3 -I tool/review_sheet.py stories
+لكل مشهد: السرد، ونص الآيات من المصحف (quran-uthmani) والتفسير الميسّر كما يرسلهما
+AlQuran Cloud بالمرجع (لا يُكتب نص قرآني يدويًا)، وأساس المشاهد التي بلا آيات من
+content/drafts/stories/notes.json، مع تعليم ما يحتاج قرار المراجع.
 """
 import importlib.util, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+STORY_TAIL = ' نص الآيات يُعرض من المصحف بالمرجع. السرد والعبرة مسودة بانتظار المراجع الشرعي.'
+
+
+def _hadith_quote(hid):
+    h = json.load(open(os.path.join(ROOT, 'assets/content/hadith', hid + '.json'), encoding='utf-8'))
+    return f'> **{h["collection"]} {h["number"]}** (الراوي: {h["narrator"]}): {h["matn"]}'
+
+
+def stories():
+    import urllib.request
+
+    cache = {}
+
+    def ayah(surah, n, edition):
+        key = (surah, n, edition)
+        if key not in cache:
+            url = f'https://api.alquran.cloud/v1/ayah/{surah}:{n}/{edition}'
+            with urllib.request.urlopen(url, timeout=30) as r:
+                cache[key] = json.load(r)['data']
+        return cache[key]
+
+    # البسملة من الفاتحة نفسها، كما يفعل التطبيق، لتُحذف من أول آية في السورة.
+    basmala = ayah(1, 1, 'quran-uthmani')['text'].replace('﻿', '').strip()
+    notes = json.load(open(os.path.join(ROOT, 'content/drafts/stories/notes.json'), encoding='utf-8'))
+    folder = os.path.join(ROOT, 'assets/content/stories')
+    out, i = [], 0
+    for name in sorted(os.listdir(folder)):
+        d = json.load(open(os.path.join(folder, name), encoding='utf-8'))
+        if d.get('content_verified'):
+            continue
+        i += 1
+        story_notes = notes.get(d['id'], {})
+        shown = {}  # التفسير الميسّر يجمع آيات متتالية في نص واحد؛ لا نكرره في القصة نفسها.
+        out.append(f'### {i}. {d["title"]} {d["icon"]}')
+        out.append(f'`{d["id"]}` · المصدر: {d["source_note"].replace(STORY_TAIL, "")}')
+        out.append(f'العبرة في آخر القصة: {d["lesson"]}')
+        out.append('')
+        for k, sc in enumerate(d['scenes'], 1):
+            out.append(f'{k}. {sc["emoji"]} {sc["narration"]}')
+            ref = sc.get('ayah')
+            if ref:
+                texts, meanings = [], []
+                for n in range(ref['from'], ref['to'] + 1):
+                    t = ayah(ref['surah'], n, 'quran-uthmani')
+                    s = t['text'].replace('﻿', '').strip()
+                    if n == 1 and s.startswith(basmala + ' '):
+                        s = s[len(basmala) + 1:]
+                    texts.append(f'{s} ﴿{n}﴾')
+                    m = ayah(ref['surah'], n, 'ar.muyassar')['text'].strip()
+                    if m not in meanings:
+                        meanings.append(m)
+                span = str(ref['from']) if ref['from'] == ref['to'] else f'{ref["from"]}–{ref["to"]}'
+                surah_name = t['surah']['name']
+                out.append(f'   > {" ".join(texts)} ({surah_name} {span})')
+                for m in meanings:
+                    if m in shown:
+                        out.append(f'   التفسير الميسّر: نفسه في المشهد {shown[m]}.')
+                    else:
+                        shown[m] = k
+                        out.append(f'   التفسير الميسّر: {m}')
+            note = story_notes.get(str(k))
+            if note:
+                if note.get('flag'):
+                    out.append(f'   ⚠️ يحتاج قرارك: {note["note"]}')
+                else:
+                    out.append(f'   الأساس: {note["note"]}')
+                if note.get('hadith'):
+                    out.append('   ' + _hadith_quote(note['hadith']))
+            elif not ref:
+                raise SystemExit(f'{d["id"]} مشهد {k}: بلا آيات ولا أساس في notes.json')
+        out.append('')
+        out.append('القرار: ☐ موافق ☐ موافق بتعديل ☐ مرفوض — الملاحظة: ……')
+        out.append('')
+    print('\n'.join(out))
 
 
 def main(key):
@@ -35,8 +114,7 @@ def main(key):
         for st in d['steps']:
             t = st['type']
             if t == 'hadith':
-                h = json.load(open(os.path.join(ROOT, 'assets/content/hadith', st['hadith'] + '.json')))
-                out.append(f'> **{h["collection"]} {h["number"]}** (الراوي: {h["narrator"]}): {h["matn"]}')
+                out.append(_hadith_quote(st['hadith']))
                 out.append('')
             elif t == 'choose':
                 opts = ' · '.join(('**✔ ' + o + '**') if j == st['answer'] else o
@@ -54,4 +132,4 @@ def main(key):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1])
+    stories() if sys.argv[1] == 'stories' else main(sys.argv[1])
