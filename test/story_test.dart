@@ -353,6 +353,50 @@ void main() {
     }
   });
 
+  testWidgets('the reviewer previews a Seerah draft, marked as a draft',
+      (t) async {
+    Surah fake(int n, int count) => Surah(number: n, name: 'سورة $n', ayahs: [
+          for (var i = 1; i <= count; i++)
+            Ayah(number: i, numberInSurah: i, text: 'آية $n:$i', audioUrl: ''),
+        ]);
+    final overrides = [
+      allStoriesProvider.overrideWith((_) async => _assetStories()),
+      surahProvider.overrideWith((_, n) async => fake(n, _ayahCounts[n]!)),
+      storyProvider.overrideWith(
+          (_, id) async => _assetStories().firstWhere((s) => s.id == id)),
+    ];
+    await t.pumpWidget(ProviderScope(
+      overrides: overrides,
+      child: const MaterialApp(
+        home: Directionality(
+            textDirection: TextDirection.rtl,
+            child: StoriesScreen(drafts: true)),
+      ),
+    ));
+    await _settle(t);
+    final tile = find.byKey(const Key('story_s_seerah_5_hijra'));
+    await t.scrollUntilVisible(tile, 120);
+    expect(find.descendant(of: tile, matching: find.text('مسودة')),
+        findsOneWidget);
+
+    await t.pumpWidget(ProviderScope(
+      overrides: overrides,
+      child: const MaterialApp(
+        home: Directionality(
+            textDirection: TextDirection.rtl,
+            child: StoryScreen(storyId: 's_seerah_5_hijra')),
+      ),
+    ));
+    await _settle(t);
+    expect(find.byKey(const Key('story_draft_banner')), findsOneWidget);
+    // المشهد الثالث: آية التوبة 40 من المصدر بالمرجع.
+    for (var i = 0; i < 2; i++) {
+      await t.tap(find.byKey(const Key('story_next')));
+      await _settle(t);
+    }
+    expect(find.textContaining('آية 9:40'), findsOneWidget);
+  });
+
   testWidgets('the reader turns pages and ends with the lesson', (t) async {
     final fake = Surah(number: 37, name: 'الصافات', ayahs: [
       for (var i = 1; i <= 182; i++)
