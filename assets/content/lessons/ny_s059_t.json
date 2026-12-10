@@ -52,7 +52,8 @@
         "أكسر الكرة"
       ],
       "answer": 0,
-      "prompt": "🤝"
+      "prompt": "🤝",
+      "audio": "assets/audio/nashia/t_bf3296d5c349.mp3"
     },
     {
       "type": "choose",

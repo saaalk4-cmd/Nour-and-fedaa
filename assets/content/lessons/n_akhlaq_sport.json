@@ -18,7 +18,8 @@
         "أكسر الكرة"
       ],
       "answer": 0,
-      "prompt": "🤝"
+      "prompt": "🤝",
+      "audio": "assets/audio/nashia/t_bf3296d5c349.mp3"
     },
     {
       "type": "choose",
@@ -29,7 +30,8 @@
         "أتباهى كثيرًا"
       ],
       "answer": 1,
-      "prompt": "🏆"
+      "prompt": "🏆",
+      "audio": "assets/audio/nashia/t_ffe6cf0ba1db.mp3"
     },
     {
       "type": "choose",
@@ -40,7 +42,8 @@
         "لا بأس، المرة القادمة"
       ],
       "answer": 2,
-      "prompt": "💬"
+      "prompt": "💬",
+      "audio": "assets/audio/nashia/t_4e5cf4e9f883.mp3"
     },
     {
       "type": "choose",
@@ -51,11 +54,13 @@
         "أترك الملعب"
       ],
       "answer": 0,
-      "prompt": "🟨"
+      "prompt": "🟨",
+      "audio": "assets/audio/nashia/t_b7c9f361017e.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

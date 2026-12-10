@@ -25,7 +25,8 @@
         "يتركون السحور"
       ],
       "answer": 0,
-      "prompt": "🌅"
+      "prompt": "🌅",
+      "audio": "assets/audio/nashia/t_19dd8998f097.mp3"
     },
     {
       "type": "choose",
@@ -36,7 +37,8 @@
         "عند العصر"
       ],
       "answer": 0,
-      "prompt": "🌇"
+      "prompt": "🌇",
+      "audio": "assets/audio/nashia/t_136805c4ed31.mp3"
     },
     {
       "type": "choose",
@@ -47,11 +49,13 @@
         "أبو هريرة"
       ],
       "answer": 1,
-      "prompt": "📜"
+      "prompt": "📜",
+      "audio": "assets/audio/nashia/t_b2ff20fc7f7c.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

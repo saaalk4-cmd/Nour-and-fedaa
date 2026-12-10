@@ -21,7 +21,8 @@
         "حين يبقى ثلث الليل الآخر"
       ],
       "answer": 2,
-      "prompt": "🌌"
+      "prompt": "🌌",
+      "audio": "assets/audio/murahiqun/t_e280e7ac25ca.mp3"
     },
     {
       "type": "order",
@@ -36,5 +37,6 @@
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

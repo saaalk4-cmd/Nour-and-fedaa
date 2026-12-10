@@ -25,7 +25,8 @@
         "بالجار"
       ],
       "answer": 2,
-      "prompt": "🏡"
+      "prompt": "🏡",
+      "audio": "assets/audio/nashia/t_65d25e76198a.mp3"
     },
     {
       "type": "choose",
@@ -36,7 +37,8 @@
         "يكلّم جاره"
       ],
       "answer": 0,
-      "prompt": "🤝"
+      "prompt": "🤝",
+      "audio": "assets/audio/nashia/t_4b35300b39df.mp3"
     },
     {
       "type": "choose",
@@ -47,11 +49,13 @@
         "لعبته"
       ],
       "answer": 1,
-      "prompt": "☕"
+      "prompt": "☕",
+      "audio": "assets/audio/nashia/t_6b669375a31e.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

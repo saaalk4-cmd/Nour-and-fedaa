@@ -21,7 +21,8 @@
         "عشر مرات"
       ],
       "answer": 1,
-      "prompt": "💯"
+      "prompt": "💯",
+      "audio": "assets/audio/nashia/t_915a64621bc7.mp3"
     },
     {
       "type": "choose",
@@ -32,7 +33,8 @@
         "حسنة واحدة"
       ],
       "answer": 0,
-      "prompt": "⭐"
+      "prompt": "⭐",
+      "audio": "assets/audio/nashia/t_7cace7e9bc08.mp3"
     },
     {
       "type": "choose",
@@ -43,11 +45,13 @@
         "التعب"
       ],
       "answer": 1,
-      "prompt": "🛡️"
+      "prompt": "🛡️",
+      "audio": "assets/audio/nashia/t_6671d601a882.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

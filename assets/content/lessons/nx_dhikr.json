@@ -21,7 +21,8 @@
         "الكبير والصغير"
       ],
       "answer": 1,
-      "prompt": "💚"
+      "prompt": "💚",
+      "audio": "assets/audio/nashia/t_5808a3dd85c4.mp3"
     },
     {
       "type": "choose",
@@ -32,11 +33,13 @@
         "عائشة"
       ],
       "answer": 0,
-      "prompt": "📜"
+      "prompt": "📜",
+      "audio": "assets/audio/nashia/t_58b3b6a2b3fd.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

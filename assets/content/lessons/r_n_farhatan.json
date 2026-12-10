@@ -21,7 +21,8 @@
         "ثلاث فرحات"
       ],
       "answer": 1,
-      "prompt": "😊"
+      "prompt": "😊",
+      "audio": "assets/audio/nashia/t_b1087a22783c.mp3"
     },
     {
       "type": "choose",
@@ -32,7 +33,8 @@
         "إذا تسحّر"
       ],
       "answer": 0,
-      "prompt": "🌅"
+      "prompt": "🌅",
+      "audio": "assets/audio/nashia/t_f80aa65b7ef9.mp3"
     },
     {
       "type": "choose",
@@ -43,11 +45,13 @@
         "لا شيء"
       ],
       "answer": 1,
-      "prompt": "🤐"
+      "prompt": "🤐",
+      "audio": "assets/audio/nashia/t_7ff51c995c29.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

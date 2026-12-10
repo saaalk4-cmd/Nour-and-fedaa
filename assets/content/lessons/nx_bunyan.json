@@ -21,7 +21,8 @@
         "الطريق"
       ],
       "answer": 0,
-      "prompt": "🧱"
+      "prompt": "🧱",
+      "audio": "assets/audio/nashia/t_543745f3f37a.mp3"
     },
     {
       "type": "choose",
@@ -32,7 +33,8 @@
         "لا شيء"
       ],
       "answer": 0,
-      "prompt": "🤝"
+      "prompt": "🤝",
+      "audio": "assets/audio/nashia/t_764f8634f2e1.mp3"
     },
     {
       "type": "choose",
@@ -43,11 +45,13 @@
         "شبّك بين أصابعه"
       ],
       "answer": 2,
-      "prompt": "🤲"
+      "prompt": "🤲",
+      "audio": "assets/audio/nashia/t_6f7c915c4b60.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

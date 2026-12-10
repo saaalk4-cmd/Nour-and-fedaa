@@ -21,7 +21,8 @@
         "عادة"
       ],
       "answer": 0,
-      "prompt": "🛡️"
+      "prompt": "🛡️",
+      "audio": "assets/audio/murahiqun/t_ed6fbf4d23fd.mp3"
     },
     {
       "type": "choose",
@@ -32,7 +33,8 @@
         "لا أسامحك"
       ],
       "answer": 0,
-      "prompt": "🤐"
+      "prompt": "🤐",
+      "audio": "assets/audio/murahiqun/t_abf020bb7654.mp3"
     },
     {
       "type": "choose",
@@ -43,11 +45,13 @@
         "ثلاثًا"
       ],
       "answer": 1,
-      "prompt": "✌️"
+      "prompt": "✌️",
+      "audio": "assets/audio/murahiqun/t_4a79359f94e4.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

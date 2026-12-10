@@ -21,7 +21,8 @@
         "نطويه"
       ],
       "answer": 1,
-      "prompt": "🛏️"
+      "prompt": "🛏️",
+      "audio": "assets/audio/nashia/t_a1055a9220b0.mp3"
     },
     {
       "type": "choose",
@@ -32,11 +33,13 @@
         "أقوم"
       ],
       "answer": 0,
-      "prompt": "🤲"
+      "prompt": "🤲",
+      "audio": "assets/audio/nashia/t_2a4fcb6ba243.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }
