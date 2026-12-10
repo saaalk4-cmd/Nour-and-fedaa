@@ -17,7 +17,8 @@
         "الأرقام فقط"
       ],
       "answer": 1,
-      "prompt": "📝"
+      "prompt": "📝",
+      "audio": "assets/audio/atfal2/t_68e7415c2673.mp3"
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "إلى الكسل"
       ],
       "answer": 0,
-      "prompt": "✅"
+      "prompt": "✅",
+      "audio": "assets/audio/atfal2/t_9f1d43516268.mp3"
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "أن يقول كلامًا طيبًا"
       ],
       "answer": 2,
-      "prompt": "🕊️"
+      "prompt": "🕊️",
+      "audio": "assets/audio/atfal2/t_abd3f6286c21.mp3"
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "لا تأكل"
       ],
       "answer": 0,
-      "prompt": "😌"
+      "prompt": "😌",
+      "audio": "assets/audio/atfal2/t_1a6d30de6b47.mp3"
     },
     {
       "type": "choose",
@@ -60,7 +64,8 @@
         "برتقالة",
         "تفاحة"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/atfal2/t_825ee756df39.mp3"
     },
     {
       "type": "choose",
@@ -70,11 +75,13 @@
         "على النافذة",
         "على الشجرة"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/atfal2/t_73ec96b95e0a.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

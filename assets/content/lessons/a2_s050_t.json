@@ -16,7 +16,8 @@
         "الكرة",
         "الحقيبة"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/atfal2/t_aaf055c219ab.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "ليأكل منه",
         "ليساعد أمه"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/atfal2/t_b43830bd92c0.mp3"
     },
     {
       "type": "choose",
@@ -37,7 +39,8 @@
         "لغافلين"
       ],
       "answer": 0,
-      "prompt": "📖"
+      "prompt": "📖",
+      "audio": "assets/audio/atfal2/t_149d92126ac4.mp3"
     },
     {
       "type": "choose",
@@ -48,11 +51,13 @@
         "إلى الكسل"
       ],
       "answer": 0,
-      "prompt": "✅"
+      "prompt": "✅",
+      "audio": "assets/audio/atfal2/t_9f1d43516268.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

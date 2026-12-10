@@ -64,7 +64,8 @@
         "مرتاحة",
         "خائفة"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/atfal2/t_8be1a87d7ce4.mp3"
     },
     {
       "type": "choose",
@@ -74,7 +75,8 @@
         "الأب",
         "الأحفاد"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/atfal2/t_e8f618c51489.mp3"
     },
     {
       "type": "reward",

@@ -16,7 +16,8 @@
         "سفينة",
         "قصرًا من الرمل"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/atfal2/t_f02c06cdd890.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "معًا",
         "لم يكملاه"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/atfal2/t_4f605a1c3ef8.mp3"
     },
     {
       "type": "choose",

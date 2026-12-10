@@ -17,7 +17,8 @@
         "خمس مرات"
       ],
       "answer": 1,
-      "prompt": "🔢"
+      "prompt": "🔢",
+      "audio": "assets/audio/atfal2/t_31d8f384226d.mp3"
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "حيوانه"
       ],
       "answer": 0,
-      "prompt": "🏘️"
+      "prompt": "🏘️",
+      "audio": "assets/audio/atfal2/t_b50e3facfe6c.mp3"
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "إغلاق الطريق"
       ],
       "answer": 1,
-      "prompt": "🛣️"
+      "prompt": "🛣️",
+      "audio": "assets/audio/atfal2/t_93a8f3e9f7bd.mp3"
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "لأبيه"
       ],
       "answer": 0,
-      "prompt": "🤝"
+      "prompt": "🤝",
+      "audio": "assets/audio/atfal2/t_a0a469e833ad.mp3"
     },
     {
       "type": "choose",
@@ -60,7 +64,8 @@
         "كَمْ",
         "مَاذَا"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/atfal2/t_b3942735909f.mp3"
     },
     {
       "type": "choose",
@@ -71,11 +76,13 @@
         "خُبْزًا وَجُبْنًا"
       ],
       "answer": 1,
-      "prompt": "🍳"
+      "prompt": "🍳",
+      "audio": "assets/audio/atfal2/t_1e44126bdda9.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

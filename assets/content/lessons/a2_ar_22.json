@@ -16,7 +16,8 @@
         "مَنْ",
         "مَتَى"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/atfal2/t_a06e839f7ec7.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "مَتَى",
         "مَاذَا"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/atfal2/t_abea5f0bb7b3.mp3"
     },
     {
       "type": "choose",
@@ -37,7 +39,8 @@
         "خُبْزًا وَجُبْنًا"
       ],
       "answer": 1,
-      "prompt": "🍳"
+      "prompt": "🍳",
+      "audio": "assets/audio/atfal2/t_1e44126bdda9.mp3"
     },
     {
       "type": "choose",
@@ -48,11 +51,13 @@
         "عَيْنَانِ"
       ],
       "answer": 2,
-      "prompt": "👀"
+      "prompt": "👀",
+      "audio": "assets/audio/atfal2/t_1ccf7cf78ce6.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

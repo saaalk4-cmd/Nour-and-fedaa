@@ -29,7 +29,8 @@
         "المَطَرُ يَنْزِلُ"
       ],
       "answer": 1,
-      "prompt": "🚢"
+      "prompt": "🚢",
+      "audio": "assets/audio/atfal2/t_86134aca74ba.mp3"
     },
     {
       "type": "choose",

@@ -21,7 +21,8 @@
         "بيته"
       ],
       "answer": 1,
-      "prompt": "✋"
+      "prompt": "✋",
+      "audio": "assets/audio/atfal2/t_b35851114be2.mp3"
     },
     {
       "type": "choose",
@@ -32,11 +33,13 @@
         "أن يقول كلامًا طيبًا"
       ],
       "answer": 2,
-      "prompt": "🕊️"
+      "prompt": "🕊️",
+      "audio": "assets/audio/atfal2/t_abd3f6286c21.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }
