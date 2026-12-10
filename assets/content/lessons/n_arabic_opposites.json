@@ -16,7 +16,8 @@
         "عالٍ",
         "كبير"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_afd7e0791e50.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "بطيء",
         "خفيف"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_c9bedf4d12e5.mp3"
     },
     {
       "type": "choose",
@@ -36,7 +38,8 @@
         "ظهر",
         "ليل"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_f842d246be46.mp3"
     },
     {
       "type": "choose",
@@ -46,7 +49,8 @@
         "دافئ",
         "ساخن"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_112f10155eb7.mp3"
     },
     {
       "type": "choose",
@@ -56,11 +60,13 @@
         "متّسخ",
         "جميل"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_ad56c8022feb.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

@@ -16,7 +16,8 @@
         "استمرّ واجتهد",
         "كسل"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia2/t_20068563e4fc.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "غاضب",
         "يعطي بسخاء"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia2/t_fc64b905f9f1.mp3"
     },
     {
       "type": "choose",
@@ -36,7 +38,8 @@
         "انسه",
         "غيّره"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia2/t_fbb7a7b7bd43.mp3"
     },
     {
       "type": "choose",
@@ -46,11 +49,13 @@
         "قاسٍ",
         "جميل"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia2/t_2354909e5df9.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

@@ -26,7 +26,8 @@
         "لكن",
         "لأن"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia2/t_4675a9bfec7f.mp3"
     },
     {
       "type": "choose",
@@ -36,11 +37,13 @@
         "في يوم جميل خرجنا في رحلة إلى البحر.",
         "لذلك فرحنا."
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia2/t_007253a73bf8.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

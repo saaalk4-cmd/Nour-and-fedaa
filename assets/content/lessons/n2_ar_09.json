@@ -16,7 +16,8 @@
         "كتابات",
         "كتّاب"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia2/t_cb175d5b1344.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "معلّمات",
         "معالم"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia2/t_8dde66dfef7a.mp3"
     },
     {
       "type": "choose",
@@ -36,7 +38,8 @@
         "هندسة",
         "مهندسون"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia2/t_5b0c727125d2.mp3"
     },
     {
       "type": "choose",
@@ -46,11 +49,13 @@
         "شجر",
         "مشجّر"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia2/t_c317eae622f0.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

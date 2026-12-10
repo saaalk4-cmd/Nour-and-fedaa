@@ -17,7 +17,8 @@
         "بالرسائل للملوك"
       ],
       "answer": 0,
-      "prompt": "🤫"
+      "prompt": "🤫",
+      "audio": "assets/audio/nashia2/t_2e71d113d96d.mp3"
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "أبو جهل"
       ],
       "answer": 1,
-      "prompt": "🤝"
+      "prompt": "🤝",
+      "audio": "assets/audio/nashia2/t_8f9dd63e3440.mp3"
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "خديجة"
       ],
       "answer": 2,
-      "prompt": "💗"
+      "prompt": "💗",
+      "audio": "assets/audio/nashia2/t_b919d1a65a8a.mp3"
     },
     {
       "type": "choose",
@@ -50,11 +53,13 @@
         "بالانتقام"
       ],
       "answer": 0,
-      "prompt": "😌"
+      "prompt": "😌",
+      "audio": "assets/audio/nashia2/t_f0f889e0193d.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

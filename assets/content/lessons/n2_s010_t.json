@@ -16,7 +16,8 @@
         "يغنّي تحت الشجرة",
         "يبني بيتًا"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia2/t_03448ea0dd8a.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "لكن",
         "لأن"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia2/t_4675a9bfec7f.mp3"
     },
     {
       "type": "choose",
@@ -37,7 +39,8 @@
         "سورة البلد"
       ],
       "answer": 0,
-      "prompt": "📖"
+      "prompt": "📖",
+      "audio": "assets/audio/nashia2/t_a8b8f45d56d0.mp3"
     },
     {
       "type": "choose",
@@ -48,11 +51,13 @@
         "عند أبي جهل"
       ],
       "answer": 1,
-      "prompt": "💼"
+      "prompt": "💼",
+      "audio": "assets/audio/nashia2/t_c8a02ac694df.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

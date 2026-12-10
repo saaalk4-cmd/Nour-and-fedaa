@@ -16,7 +16,8 @@
         "جاءت من المدرسة",
         "تبرّع بها الأهالي"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia2/t_541cf2f8ec11.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "لأنني",
         "أو"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia2/t_db1e86abea22.mp3"
     },
     {
       "type": "choose",
@@ -37,7 +39,8 @@
         "لنرجع"
       ],
       "answer": 0,
-      "prompt": "📖"
+      "prompt": "📖",
+      "audio": "assets/audio/nashia2/t_abf5429171ef.mp3"
     },
     {
       "type": "choose",
@@ -48,11 +51,13 @@
         "الفرس"
       ],
       "answer": 1,
-      "prompt": "🤝"
+      "prompt": "🤝",
+      "audio": "assets/audio/nashia2/t_400d97bff052.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

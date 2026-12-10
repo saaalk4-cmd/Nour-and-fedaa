@@ -17,7 +17,8 @@
         "الشاعر"
       ],
       "answer": 0,
-      "prompt": "✅"
+      "prompt": "✅",
+      "audio": "assets/audio/nashia2/t_7d44a872f909.mp3"
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "عند أبي جهل"
       ],
       "answer": 1,
-      "prompt": "💼"
+      "prompt": "💼",
+      "audio": "assets/audio/nashia2/t_c8a02ac694df.mp3"
     },
     {
       "type": "choose",
@@ -39,11 +41,13 @@
         "أن الصدق والأمانة يرفعان الإنسان"
       ],
       "answer": 2,
-      "prompt": "🌟"
+      "prompt": "🌟",
+      "audio": "assets/audio/nashia2/t_cb47eb4a5ea3.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

@@ -21,7 +21,8 @@
         "مشبّهات"
       ],
       "answer": 2,
-      "prompt": "⚖️"
+      "prompt": "⚖️",
+      "audio": "assets/audio/murahiqun/t_9531db76f2b9.mp3"
     },
     {
       "type": "choose",
@@ -32,7 +33,8 @@
         "لا شيء"
       ],
       "answer": 1,
-      "prompt": "🛡️"
+      "prompt": "🛡️",
+      "audio": "assets/audio/murahiqun/t_d63fdb12c530.mp3"
     },
     {
       "type": "choose",
@@ -43,11 +45,13 @@
         "القلب"
       ],
       "answer": 2,
-      "prompt": "❤️"
+      "prompt": "❤️",
+      "audio": "assets/audio/murahiqun/t_5f6519d5b984.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

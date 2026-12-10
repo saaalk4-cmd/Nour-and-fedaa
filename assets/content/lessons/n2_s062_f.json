@@ -17,7 +17,8 @@
         "عام الفتح"
       ],
       "answer": 0,
-      "prompt": "🐘"
+      "prompt": "🐘",
+      "audio": "assets/audio/nashia2/t_af47b2926c38.mp3"
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "الطائف"
       ],
       "answer": 1,
-      "prompt": "🕋"
+      "prompt": "🕋",
+      "audio": "assets/audio/nashia2/t_3d27a9ad9767.mp3"
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "عمّه أبو طالب"
       ],
       "answer": 2,
-      "prompt": "🤝"
+      "prompt": "🤝",
+      "audio": "assets/audio/nashia2/t_089e3410a5ac.mp3"
     },
     {
       "type": "choose",
@@ -50,11 +53,13 @@
         "سورة البلد"
       ],
       "answer": 0,
-      "prompt": "📖"
+      "prompt": "📖",
+      "audio": "assets/audio/nashia2/t_a8b8f45d56d0.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

@@ -17,7 +17,8 @@
         "تُكتب وتُنطق (قمرية)"
       ],
       "answer": 0,
-      "prompt": "☀️"
+      "prompt": "☀️",
+      "audio": "assets/audio/nashia/t_1a1de14e43ec.mp3"
     },
     {
       "type": "choose",
@@ -27,7 +28,8 @@
         "تُكتب وتُنطق (قمرية)"
       ],
       "answer": 1,
-      "prompt": "🌙"
+      "prompt": "🌙",
+      "audio": "assets/audio/nashia/t_ee29b0b1f9ab.mp3"
     },
     {
       "type": "choose",
@@ -37,7 +39,8 @@
         "الشجرة",
         "البيت"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_62d14897c73e.mp3"
     },
     {
       "type": "choose",
@@ -47,11 +50,13 @@
         "السماء",
         "القلم"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_cb43de48c9a7.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

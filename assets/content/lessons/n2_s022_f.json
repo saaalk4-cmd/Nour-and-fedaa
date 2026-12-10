@@ -17,7 +17,8 @@
         "محرّم"
       ],
       "answer": 0,
-      "prompt": "🌙"
+      "prompt": "🌙",
+      "audio": "assets/audio/nashia2/t_7519638cb342.mp3"
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "توفير الطعام"
       ],
       "answer": 1,
-      "prompt": "📖"
+      "prompt": "📖",
+      "audio": "assets/audio/nashia2/t_cffeeddf2132.mp3"
     },
     {
       "type": "choose",
@@ -39,11 +41,13 @@
         "القرآن"
       ],
       "answer": 2,
-      "prompt": "📜"
+      "prompt": "📜",
+      "audio": "assets/audio/nashia2/t_c3fcc8023b7b.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

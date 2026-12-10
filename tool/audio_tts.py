@@ -2,7 +2,7 @@
 """صوت أسئلة الاختيار: نص منطوق ← ملف باسم بصمة النص.
 
 - spoken(lesson_id, step): النص الذي يُنطق للسؤال، أو None إن لم يُنطق.
-  دروس القراءة والنحو (ay_ar_*, ny_ar_*, m_arabic_*) يُنطق فيها السؤال وحده حتى يبقى الاختيار قراءةً.
+  دروس القراءة والنحو (READING: ay_ar_*, ny_ar_*, n_arabic_*, m_arabic_*، ودروس عربية المستوى الثاني) يُنطق فيها السؤال وحده حتى يبقى الاختيار قراءةً.
 - path(band, text): assets/audio/<band>/t_<sha1>.mp3
 - attach(d, band): يربط كل خطوة اختيار لها ملف موجود (يُستدعى من مولّدات المناهج).
 
@@ -16,7 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LESSONS = os.path.join(ROOT, 'assets/content/lessons')
 LIC = ("مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — "
        "التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة.")
-READING = ('ay_ar_', 'a2_ar_', 'ny_ar_', 'ny_read_', 'mr_ar_', 'mr_read_', 'm_arabic_')
+READING = ('ay_ar_', 'a2_ar_', 'ny_ar_', 'ny_read_', 'n_arabic_', 'n2_ar_', 'mr_ar_', 'mr_read_', 'm_arabic_', 'm2_ar_')
 NO_AUDIO = {'ay_ar_24', 'ay_ar_25', 'a2_ar_01', 'a2_ar_02', 'a2_ar_03', 'a2_ar_04'}  # «اقرأ: …» — النطق يكشف الإجابة
 EMOJI_FREE = lambda s: all(ord(c) < 0x2190 or 0x0600 <= ord(c) <= 0x06FF or c in '«»…—،؟' for c in s)
 
@@ -27,7 +27,7 @@ def spoken(lesson_id, step):
     if step.get('type') == 'read':
         return step['prompt'].strip()
     # دروس المراجعة تنسخ خطوات دروس أخرى بصوتها، فلا تُنطق من جديد.
-    if step.get('type') != 'choose' or lesson_id in NO_AUDIO or re.match(r'^((ay|ny|mr)_s\d+_t|a2_s\d+_t)$', lesson_id):
+    if step.get('type') != 'choose' or lesson_id in NO_AUDIO or re.match(r'^((ay|ny|mr)_s\d+_t|(a2|n2|m2)_s\d+_t)$', lesson_id):
         return None
     q = step['question'].strip().replace('___', '…')  # الفراغ يُنطق وقفة
     if lesson_id.startswith(READING):

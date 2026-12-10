@@ -21,7 +21,8 @@
         "أربعًا"
       ],
       "answer": 1,
-      "prompt": "🕌"
+      "prompt": "🕌",
+      "audio": "assets/audio/murahiqun/t_7a60f5d60a96.mp3"
     },
     {
       "type": "choose",
@@ -32,7 +33,8 @@
         "قبل أن يجلس"
       ],
       "answer": 2,
-      "prompt": "🧎"
+      "prompt": "🧎",
+      "audio": "assets/audio/murahiqun/t_b1f0e7bebfb2.mp3"
     },
     {
       "type": "choose",
@@ -43,11 +45,13 @@
         "أنس بن مالك"
       ],
       "answer": 0,
-      "prompt": "📜"
+      "prompt": "📜",
+      "audio": "assets/audio/murahiqun/t_87ac5ea6df44.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

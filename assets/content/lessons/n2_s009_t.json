@@ -17,7 +17,8 @@
         "الطائف"
       ],
       "answer": 1,
-      "prompt": "🕋"
+      "prompt": "🕋",
+      "audio": "assets/audio/nashia2/t_3d27a9ad9767.mp3"
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "أن الصدق والأمانة يرفعان الإنسان"
       ],
       "answer": 2,
-      "prompt": "🌟"
+      "prompt": "🌟",
+      "audio": "assets/audio/nashia2/t_cb47eb4a5ea3.mp3"
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "ستون سنة"
       ],
       "answer": 0,
-      "prompt": "🔢"
+      "prompt": "🔢",
+      "audio": "assets/audio/nashia2/t_def749d9350a.mp3"
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "بالرسائل للملوك"
       ],
       "answer": 0,
-      "prompt": "🤫"
+      "prompt": "🤫",
+      "audio": "assets/audio/nashia2/t_2e71d113d96d.mp3"
     },
     {
       "type": "choose",
@@ -60,7 +64,8 @@
         "جاء",
         "نام"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia2/t_095123956dee.mp3"
     },
     {
       "type": "choose",
@@ -70,11 +75,13 @@
         "يرفع",
         "يصنع"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia2/t_0aaee1589923.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

@@ -17,7 +17,8 @@
         "غنيًّا"
       ],
       "answer": 0,
-      "prompt": "💗"
+      "prompt": "💗",
+      "audio": "assets/audio/nashia2/t_acb8fb998efe.mp3"
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "أحبّوه أكثر"
       ],
       "answer": 1,
-      "prompt": "👥"
+      "prompt": "👥",
+      "audio": "assets/audio/nashia2/t_09b6d4da0c1b.mp3"
     },
     {
       "type": "choose",
@@ -39,11 +41,13 @@
         "نرفق بالصغير والضعيف والحيوان"
       ],
       "answer": 2,
-      "prompt": "🐱"
+      "prompt": "🐱",
+      "audio": "assets/audio/nashia2/t_5723e5030603.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

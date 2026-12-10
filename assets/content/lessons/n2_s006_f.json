@@ -17,7 +17,8 @@
         "في المدينة"
       ],
       "answer": 0,
-      "prompt": "⛰️"
+      "prompt": "⛰️",
+      "audio": "assets/audio/nashia2/t_c8d9ff534eab.mp3"
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "الحمد"
       ],
       "answer": 1,
-      "prompt": "📖"
+      "prompt": "📖",
+      "audio": "assets/audio/nashia2/t_f1db3756366e.mp3"
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "جبريل"
       ],
       "answer": 2,
-      "prompt": "✨"
+      "prompt": "✨",
+      "audio": "assets/audio/nashia2/t_53852bbcd702.mp3"
     },
     {
       "type": "choose",
@@ -50,11 +53,13 @@
         "ستون سنة"
       ],
       "answer": 0,
-      "prompt": "🔢"
+      "prompt": "🔢",
+      "audio": "assets/audio/nashia2/t_def749d9350a.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

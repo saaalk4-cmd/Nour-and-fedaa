@@ -16,7 +16,8 @@
         "فعل",
         "حرف"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_efe2024e76df.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "فعل",
         "حرف"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_c6dceacdd4d2.mp3"
     },
     {
       "type": "choose",
@@ -36,7 +38,8 @@
         "فعل",
         "حرف"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_a01821d8ca6d.mp3"
     },
     {
       "type": "choose",
@@ -46,7 +49,8 @@
         "فعل",
         "حرف"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_a604f1a9ac54.mp3"
     },
     {
       "type": "choose",
@@ -56,7 +60,8 @@
         "فعل",
         "حرف"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_772ebee5c6f3.mp3"
     },
     {
       "type": "choose",
@@ -66,11 +71,13 @@
         "فعل",
         "حرف"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_dac162854145.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

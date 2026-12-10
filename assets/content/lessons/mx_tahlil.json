@@ -21,7 +21,8 @@
         "مرة"
       ],
       "answer": 1,
-      "prompt": "💯"
+      "prompt": "💯",
+      "audio": "assets/audio/murahiqun/t_fce1993f57ce.mp3"
     },
     {
       "type": "choose",
@@ -32,7 +33,8 @@
         "رقبة واحدة"
       ],
       "answer": 0,
-      "prompt": "⚖️"
+      "prompt": "⚖️",
+      "audio": "assets/audio/murahiqun/t_e48b25439b48.mp3"
     },
     {
       "type": "choose",
@@ -43,11 +45,13 @@
         "مائة سيئة"
       ],
       "answer": 2,
-      "prompt": "✨"
+      "prompt": "✨",
+      "audio": "assets/audio/murahiqun/t_5c7fed4e9a4c.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

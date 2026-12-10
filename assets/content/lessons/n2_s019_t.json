@@ -17,7 +17,8 @@
         "علي"
       ],
       "answer": 1,
-      "prompt": "🤝"
+      "prompt": "🤝",
+      "audio": "assets/audio/nashia2/t_071364442a60.mp3"
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "شاركوهم بيوتهم وأموالهم"
       ],
       "answer": 2,
-      "prompt": "🏠"
+      "prompt": "🏠",
+      "audio": "assets/audio/nashia2/t_299781a8fe50.mp3"
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "غنيًّا"
       ],
       "answer": 0,
-      "prompt": "💗"
+      "prompt": "💗",
+      "audio": "assets/audio/nashia2/t_acb8fb998efe.mp3"
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "سورة الكوثر"
       ],
       "answer": 1,
-      "prompt": "📖"
+      "prompt": "📖",
+      "audio": "assets/audio/nashia2/t_168f6d8ccfa7.mp3"
     },
     {
       "type": "choose",
@@ -60,7 +64,8 @@
         "توقف",
         "جفّ"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia2/t_fbd51a3bac7e.mp3"
     },
     {
       "type": "choose",
@@ -70,11 +75,13 @@
         "وقف",
         "عجّل"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia2/t_9cdf6f85d360.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

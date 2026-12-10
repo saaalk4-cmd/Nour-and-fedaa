@@ -17,7 +17,8 @@
         "توفير الطعام"
       ],
       "answer": 1,
-      "prompt": "📖"
+      "prompt": "📖",
+      "audio": "assets/audio/nashia2/t_cffeeddf2132.mp3"
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "يصير مشهورًا"
       ],
       "answer": 0,
-      "prompt": "✨"
+      "prompt": "✨",
+      "audio": "assets/audio/nashia2/t_4159d12329d4.mp3"
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "يضربه"
       ],
       "answer": 1,
-      "prompt": "😌"
+      "prompt": "😌",
+      "audio": "assets/audio/nashia2/t_8dd918f5292f.mp3"
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "عند منتصف الليل"
       ],
       "answer": 1,
-      "prompt": "🌇"
+      "prompt": "🌇",
+      "audio": "assets/audio/nashia2/t_375a17d68070.mp3"
     },
     {
       "type": "choose",
@@ -60,7 +64,8 @@
         "معلّمات",
         "معالم"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia2/t_8dde66dfef7a.mp3"
     },
     {
       "type": "choose",
@@ -70,11 +75,13 @@
         "الصيف",
         "الشتاء"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia2/t_ab0f8cf984d7.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

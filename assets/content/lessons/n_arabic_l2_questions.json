@@ -17,7 +17,8 @@
         "متى",
         "كم"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_8c94ca8aa0ba.mp3"
     },
     {
       "type": "choose",
@@ -27,7 +28,8 @@
         "مَن",
         "متى"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_d2f721af3682.mp3"
     },
     {
       "type": "choose",
@@ -37,7 +39,8 @@
         "كم",
         "أين"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_08a827d33751.mp3"
     },
     {
       "type": "choose",
@@ -47,11 +50,13 @@
         "ما",
         "أين"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_f20ae2b79a03.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

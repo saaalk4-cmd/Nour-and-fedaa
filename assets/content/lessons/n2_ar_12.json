@@ -17,7 +17,8 @@
         "ذهبتُ."
       ],
       "answer": 0,
-      "prompt": "🌷"
+      "prompt": "🌷",
+      "audio": "assets/audio/nashia2/t_5ef82dac3265.mp3"
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "زئير"
       ],
       "answer": 1,
-      "prompt": "🐦"
+      "prompt": "🐦",
+      "audio": "assets/audio/nashia2/t_6446d9601b23.mp3"
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "زئير"
       ],
       "answer": 2,
-      "prompt": "🦁"
+      "prompt": "🦁",
+      "audio": "assets/audio/nashia2/t_abbd6b16f605.mp3"
     },
     {
       "type": "choose",
@@ -50,11 +53,13 @@
         "جافّ"
       ],
       "answer": 0,
-      "prompt": "🌊"
+      "prompt": "🌊",
+      "audio": "assets/audio/nashia2/t_50fe8f1cb5fe.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

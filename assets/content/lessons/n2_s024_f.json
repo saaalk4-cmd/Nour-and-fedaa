@@ -21,7 +21,8 @@
         "يصير مشهورًا"
       ],
       "answer": 0,
-      "prompt": "✨"
+      "prompt": "✨",
+      "audio": "assets/audio/nashia2/t_4159d12329d4.mp3"
     },
     {
       "type": "choose",
@@ -32,11 +33,13 @@
         "بلا نية"
       ],
       "answer": 1,
-      "prompt": "🤲"
+      "prompt": "🤲",
+      "audio": "assets/audio/nashia2/t_14783599a5dd.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

@@ -16,7 +16,8 @@
         "الجُبن",
         "الكرم"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia2/t_5389d71671a9.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "الوفاء",
         "الكذب"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia2/t_eb91acfa38a1.mp3"
     },
     {
       "type": "choose",
@@ -36,7 +38,8 @@
         "يرفع",
         "يصنع"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia2/t_0aaee1589923.mp3"
     },
     {
       "type": "choose",
@@ -46,11 +49,13 @@
         "بعيد",
         "صديق"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia2/t_69b045ef609d.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

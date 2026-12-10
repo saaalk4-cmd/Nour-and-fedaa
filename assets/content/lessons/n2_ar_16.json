@@ -26,7 +26,8 @@
         "بعنوان الدرس",
         "بسؤال"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia2/t_5b4beb0b5993.mp3"
     },
     {
       "type": "choose",
@@ -36,11 +37,13 @@
         "شكرًا لأنك علّمتِني بصبر.",
         "الواجب صعب."
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia2/t_9dc1bf8293f6.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

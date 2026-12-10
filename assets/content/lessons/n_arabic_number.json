@@ -16,7 +16,8 @@
         "قلمان",
         "قلمٌ"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_fda4452a82f7.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "كاتب",
         "كُتُب"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_ae17d80c9e64.mp3"
     },
     {
       "type": "choose",
@@ -36,7 +38,8 @@
         "معلّمان",
         "تعليم"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_8732581ba558.mp3"
     },
     {
       "type": "choose",
@@ -46,7 +49,8 @@
         "بنتان",
         "بنيّة"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_5e146f4ee96e.mp3"
     },
     {
       "type": "choose",
@@ -56,11 +60,13 @@
         "شجرتان",
         "شاجر"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_dcc05fe477a6.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

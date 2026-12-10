@@ -17,7 +17,8 @@
         "علامة الاستفهام (؟)",
         "علامة التعجب (!)"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_6093f932e1ac.mp3"
     },
     {
       "type": "choose",
@@ -27,7 +28,8 @@
         "علامة الاستفهام (؟)",
         "علامة التعجب (!)"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_f728b97c4575.mp3"
     },
     {
       "type": "choose",
@@ -37,7 +39,8 @@
         "علامة الاستفهام (؟)",
         "علامة التعجب (!)"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_25bc4747b8cd.mp3"
     },
     {
       "type": "choose",
@@ -47,11 +50,13 @@
         "النقطة (.)",
         "علامة التعجب (!)"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_596ffb1b5640.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

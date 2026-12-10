@@ -25,7 +25,8 @@
         "مثل الحي والميت"
       ],
       "answer": 2,
-      "prompt": "💚"
+      "prompt": "💚",
+      "audio": "assets/audio/murahiqun/t_e35f3e5db943.mp3"
     },
     {
       "type": "choose",
@@ -36,11 +37,13 @@
         "ذكره الله في ملأ خير منهم"
       ],
       "answer": 2,
-      "prompt": "✨"
+      "prompt": "✨",
+      "audio": "assets/audio/murahiqun/t_a9e1d14ab2c4.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

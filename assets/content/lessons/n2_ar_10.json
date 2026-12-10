@@ -17,7 +17,8 @@
         "موز"
       ],
       "answer": 1,
-      "prompt": "🍎🍌✏️"
+      "prompt": "🍎🍌✏️",
+      "audio": "assets/audio/nashia2/t_ab0f8cf984d7.mp3"
     },
     {
       "type": "choose",
@@ -27,7 +28,8 @@
         "نمر",
         "كرسي"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia2/t_ab0f8cf984d7.mp3"
     },
     {
       "type": "choose",
@@ -37,7 +39,8 @@
         "الصيف",
         "الشتاء"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia2/t_ab0f8cf984d7.mp3"
     },
     {
       "type": "choose",
@@ -47,11 +50,13 @@
         "بحر",
         "أزرق"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia2/t_ab0f8cf984d7.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

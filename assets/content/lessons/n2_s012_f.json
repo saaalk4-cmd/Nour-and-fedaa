@@ -17,7 +17,8 @@
         "القدس"
       ],
       "answer": 0,
-      "prompt": "🏙️"
+      "prompt": "🏙️",
+      "audio": "assets/audio/nashia2/t_62ce4e4b57f0.mp3"
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "علي"
       ],
       "answer": 1,
-      "prompt": "🤝"
+      "prompt": "🤝",
+      "audio": "assets/audio/nashia2/t_071364442a60.mp3"
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "غار ثور"
       ],
       "answer": 2,
-      "prompt": "⛰️"
+      "prompt": "⛰️",
+      "audio": "assets/audio/nashia2/t_effd66c21733.mp3"
     },
     {
       "type": "choose",
@@ -50,11 +53,13 @@
         "لنرجع"
       ],
       "answer": 0,
-      "prompt": "📖"
+      "prompt": "📖",
+      "audio": "assets/audio/nashia2/t_abf5429171ef.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

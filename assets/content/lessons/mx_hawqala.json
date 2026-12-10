@@ -21,7 +21,8 @@
         "لأن رجلًا رفع صوته بالتكبير"
       ],
       "answer": 2,
-      "prompt": "📢"
+      "prompt": "📢",
+      "audio": "assets/audio/murahiqun/t_15fcbcdb3626.mp3"
     },
     {
       "type": "choose",
@@ -32,11 +33,13 @@
         "سبحان الله"
       ],
       "answer": 1,
-      "prompt": "💎"
+      "prompt": "💎",
+      "audio": "assets/audio/murahiqun/t_eaa4d8682949.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

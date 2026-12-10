@@ -16,7 +16,8 @@
         "من الدخان",
         "من الرمل"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia2/t_3c93c6374e66.mp3"
     },
     {
       "type": "choose",
@@ -27,7 +28,8 @@
         "زئير"
       ],
       "answer": 2,
-      "prompt": "🦁"
+      "prompt": "🦁",
+      "audio": "assets/audio/nashia2/t_abbd6b16f605.mp3"
     },
     {
       "type": "choose",
@@ -38,7 +40,8 @@
         "محرّم"
       ],
       "answer": 0,
-      "prompt": "🌙"
+      "prompt": "🌙",
+      "audio": "assets/audio/nashia2/t_7519638cb342.mp3"
     },
     {
       "type": "choose",
@@ -49,11 +52,13 @@
         "يصير مشهورًا"
       ],
       "answer": 0,
-      "prompt": "✨"
+      "prompt": "✨",
+      "audio": "assets/audio/nashia2/t_4159d12329d4.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

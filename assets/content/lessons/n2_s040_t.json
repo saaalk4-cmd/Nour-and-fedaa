@@ -16,7 +16,8 @@
         "كتابًا عن جسم الإنسان",
         "كتب الطبخ"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia2/t_971f640ea080.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "بعنوان الدرس",
         "بسؤال"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia2/t_5b4beb0b5993.mp3"
     },
     {
       "type": "choose",
@@ -37,7 +39,8 @@
         "سنة"
       ],
       "answer": 0,
-      "prompt": "🌟"
+      "prompt": "🌟",
+      "audio": "assets/audio/nashia2/t_b76d663fcb3a.mp3"
     },
     {
       "type": "choose",
@@ -48,11 +51,13 @@
         "لأنفسنا"
       ],
       "answer": 1,
-      "prompt": "🤲"
+      "prompt": "🤲",
+      "audio": "assets/audio/nashia2/t_fe4dd7bfb6d7.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

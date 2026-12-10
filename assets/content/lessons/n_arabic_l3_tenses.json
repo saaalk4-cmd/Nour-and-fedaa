@@ -17,7 +17,8 @@
         "مضارع",
         "أمر"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_b49121c737af.mp3"
     },
     {
       "type": "choose",
@@ -27,7 +28,8 @@
         "مضارع",
         "أمر"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_de23f6e2f56d.mp3"
     },
     {
       "type": "choose",
@@ -37,7 +39,8 @@
         "مضارع",
         "أمر"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_2e64ebc7c43f.mp3"
     },
     {
       "type": "choose",
@@ -47,11 +50,13 @@
         "يَذْهَبُ",
         "اِذْهَبْ"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_0b7c994cb71b.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

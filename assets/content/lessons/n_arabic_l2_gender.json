@@ -17,7 +17,8 @@
         "معلّمون",
         "تعليم"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_01507bcfe2b8.mp3"
     },
     {
       "type": "choose",
@@ -27,7 +28,8 @@
         "طالب",
         "طلّاب"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_9ad834663fb0.mp3"
     },
     {
       "type": "choose",
@@ -37,7 +39,8 @@
         "باب",
         "شجرة"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_aa59ae183858.mp3"
     },
     {
       "type": "choose",
@@ -47,11 +50,13 @@
         "الألف",
         "الواو"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_f15d154c3fd2.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

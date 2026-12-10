@@ -25,7 +25,8 @@
         "رحمه"
       ],
       "answer": 2,
-      "prompt": "👨‍👩‍👧"
+      "prompt": "👨‍👩‍👧",
+      "audio": "assets/audio/murahiqun/t_2900365b68f1.mp3"
     },
     {
       "type": "choose",
@@ -36,7 +37,8 @@
         "تعسّروا"
       ],
       "answer": 2,
-      "prompt": "😊"
+      "prompt": "😊",
+      "audio": "assets/audio/murahiqun/t_26f9e2d30735.mp3"
     },
     {
       "type": "choose",
@@ -47,11 +49,13 @@
         "تنفّروا"
       ],
       "answer": 2,
-      "prompt": "🤝"
+      "prompt": "🤝",
+      "audio": "assets/audio/murahiqun/t_efd29175cba3.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

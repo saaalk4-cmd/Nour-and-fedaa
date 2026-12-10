@@ -17,7 +17,8 @@
         "طردهم"
       ],
       "answer": 0,
-      "prompt": "🤝"
+      "prompt": "🤝",
+      "audio": "assets/audio/nashia2/t_c5104d216fad.mp3"
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "سورة الكوثر"
       ],
       "answer": 1,
-      "prompt": "📖"
+      "prompt": "📖",
+      "audio": "assets/audio/nashia2/t_168f6d8ccfa7.mp3"
     },
     {
       "type": "choose",
@@ -39,11 +41,13 @@
         "العفو عند المقدرة"
       ],
       "answer": 2,
-      "prompt": "💗"
+      "prompt": "💗",
+      "audio": "assets/audio/nashia2/t_a66cfa73b60b.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

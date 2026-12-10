@@ -16,7 +16,8 @@
         "نظر بعيدًا",
         "استمع"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia2/t_a6a3aa9e6261.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "توقف",
         "جفّ"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia2/t_fbd51a3bac7e.mp3"
     },
     {
       "type": "choose",
@@ -36,7 +38,8 @@
         "واسعة",
         "ضيقة"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia2/t_5aedc3cb2dff.mp3"
     },
     {
       "type": "choose",
@@ -46,11 +49,13 @@
         "ركض",
         "نظر وفكّر"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia2/t_fc6d3c5afec3.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }
