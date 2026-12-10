@@ -16,6 +16,21 @@ class CourseSession {
 
   bool isDone(Set<String> done) => lessons.every(done.contains);
 
+  /// الحصة من غير الدروس الموقوفة مؤقتًا. الحصة اللي اتوقفت دروسها كلها
+  /// تفضل برقمها (فاضية)، فتُعدّ مكتملة ولا يقف الطفل عندها.
+  CourseSession without(Set<String> paused) =>
+      paused.isEmpty || !lessons.any(paused.contains)
+          ? this
+          : CourseSession(
+              n: n,
+              unit: unit,
+              unitTitle: unitTitle,
+              lessons: [
+                for (final l in lessons)
+                  if (!paused.contains(l)) l
+              ],
+            );
+
   factory CourseSession.fromJson(Map<String, dynamic> j) {
     final lessons = (j['lessons'] as List<dynamic>).cast<String>();
     if (lessons.isEmpty) throw const FormatException('حصة بلا دروس');

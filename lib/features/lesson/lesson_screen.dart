@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/feedback/sfx.dart';
 import '../../core/widgets/celebration.dart';
+import '../../core/widgets/paused_content.dart';
 import '../../core/widgets/tactile.dart';
 import '../../data/lesson_audio.dart';
 import '../../data/providers.dart';
@@ -34,6 +35,10 @@ class LessonScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // أوقفه فريق براق مؤقتًا للمراجعة: لا يُعرض ولا يُحسب.
+    if (ref.watch(pausedLessonsProvider).contains(lessonId)) {
+      return const PausedContentScreen();
+    }
     final lesson = ref.watch(lessonProvider(lessonId));
     final String? section = lesson.maybeWhen(
         data: (l) => lessonArt(section: l.section, sourceType: l.sourceType),

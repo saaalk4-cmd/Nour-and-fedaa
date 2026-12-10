@@ -14,6 +14,10 @@ abstract class CloudStore {
 
   /// يحذف كل بيانات الأسرة من السحابة (عند حذف الحساب)، والبلاغات معها.
   Future<void> deleteAll(String uid);
+
+  /// وثيقة content/flags: ما أوقفه فريق براق مؤقتًا (null = لا شيء موقوف).
+  /// قراءة فقط لكل حساب مسجّل، والكتابة من لوحة Firebase فقط (firestore.rules).
+  Future<Map<String, dynamic>?> contentFlags();
 }
 
 class FirestoreCloudStore implements CloudStore {
@@ -59,6 +63,10 @@ class FirestoreCloudStore implements CloudStore {
       });
 
   @override
+  Future<Map<String, dynamic>?> contentFlags() async =>
+      (await _db.collection('content').doc('flags').get()).data();
+
+  @override
   Future<void> deleteAll(String uid) async {
     final kids = await _parent(uid).collection('children').get();
     final reports = await _parent(uid).collection('reports').get();
@@ -76,6 +84,12 @@ class MemoryCloudStore implements CloudStore {
   final children = <String, Map<String, Map<String, dynamic>>>{};
   final settings = <String, Map<String, dynamic>>{};
   final reports = <String, List<Map<String, dynamic>>>{};
+
+  /// وثيقة content/flags (null = غير موجودة).
+  Map<String, dynamic>? flags;
+
+  @override
+  Future<Map<String, dynamic>?> contentFlags() async => flags;
 
   @override
   Future<void> addReport(String uid, Map<String, dynamic> data) async =>

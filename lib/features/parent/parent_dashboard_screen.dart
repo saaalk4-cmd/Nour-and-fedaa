@@ -157,6 +157,9 @@ class _ParentDashboardScreenState extends ConsumerState<ParentDashboardScreen> {
             for (final s in appSections)
               SwitchListTile(
                 title: Text('${s.emoji}  ${s.title}'),
+                subtitle: ref.watch(pausedSectionsProvider).contains(s.id)
+                    ? const Text('موقوف مؤقتًا من فريق براق للمراجعة')
+                    : null,
                 value: states[s.id] ?? true,
                 onChanged: (v) async {
                   await ref

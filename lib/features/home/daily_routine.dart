@@ -20,7 +20,9 @@ const dailyRoutineIds = [
 final dailyRoutineProvider =
     FutureProvider.autoDispose<List<Lesson>>((ref) async {
   final out = <Lesson>[];
+  final paused = ref.watch(pausedLessonsProvider);
   for (final id in dailyRoutineIds) {
+    if (paused.contains(id)) continue;
     try {
       final l = await ref.watch(lessonProvider(id).future);
       if (l.contentVerified) out.add(l);

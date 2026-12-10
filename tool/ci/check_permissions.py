@@ -21,6 +21,11 @@ DECLARED = {
     'android.permission.POST_NOTIFICATIONS': 'تذكيرات ولي الأمر المحلية',
     'android.permission.VIBRATE': 'اهتزاز التذكير',
     'android.permission.RECEIVE_BOOT_COMPLETED': 'إعادة جدولة التذكير بعد التشغيل',
+    # تضيفها مكتبات Google نفسها (ظهرت في أول تشغيل للحارس، ١٠ ديسمبر ٢٠٢٦):
+    'android.permission.USE_BIOMETRIC': 'مكتبة Credential Manager للدخول بجوجل، لا يستخدمها التطبيق',
+    'android.permission.USE_FINGERPRINT': 'مكتبة Credential Manager للدخول بجوجل، لا يستخدمها التطبيق',
+    'com.google.android.providers.gsf.permission.READ_GSERVICES':
+        'مكتبات Google Play services (Firebase والدخول بجوجل)',
 }
 
 # صلاحية داخلية تضيفها AndroidX لكل تطبيق (مستوى signature، لا تمس المستخدم).

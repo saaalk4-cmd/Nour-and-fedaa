@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
+import '../../core/widgets/paused_content.dart';
 import '../../core/widgets/tactile.dart';
 import '../../data/providers.dart';
 import '../../domain/age_band.dart';
@@ -241,6 +242,9 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (ref.watch(pausedStoriesProvider).contains(widget.storyId)) {
+      return const PausedContentScreen();
+    }
     final story = ref.watch(storyProvider(widget.storyId));
     return Scaffold(
       backgroundColor: const Color(0xFFFFF8EA),

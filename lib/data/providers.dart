@@ -9,9 +9,11 @@ import 'notifications/reminder_service.dart';
 import '../domain/reminders.dart';
 import '../domain/family_challenge.dart';
 import '../domain/age_band.dart';
+import '../domain/content_pause.dart';
 import '../domain/lesson.dart';
 import 'repositories/badge_repository.dart';
 import 'repositories/child_repository.dart';
+import 'repositories/content_pause_repository.dart';
 import 'repositories/lesson_repository.dart';
 import 'repositories/placement_repository.dart';
 import 'repositories/progress_repository.dart';
@@ -72,6 +74,32 @@ final sectionStatesProvider = FutureProvider<Map<String, bool>>(
   (ref) => ref.watch(settingsRepositoryProvider).sectionStates(),
 );
 
+final contentPauseRepositoryProvider = Provider(
+    (ref) => ContentPauseRepository(ref.watch(settingsRepositoryProvider)));
+
+/// ما أوقفه فريق براق مؤقتًا (آخر نسخة على الهاتف). يُحدَّث عند فتح الرئيسية.
+final contentPauseProvider = FutureProvider<ContentPause>(
+    (ref) => ref.watch(contentPauseRepositoryProvider).cached());
+
+/// المعرّفات الموقوفة، بلا انتظار: فاضية لحد ما تتقري النسخة المحفوظة.
+/// (لا تتغير إلا لو اتغيّر الموقوف فعلًا، فلا تعيد بناء ما يعتمد عليها بلا داعٍ.)
+final pausedLessonsProvider = Provider<Set<String>>((ref) => ref.watch(
+    contentPauseProvider.select((a) => a.valueOrNull?.lessons ?? const {})));
+final pausedStoriesProvider = Provider<Set<String>>((ref) => ref.watch(
+    contentPauseProvider.select((a) => a.valueOrNull?.stories ?? const {})));
+final pausedSectionsProvider = Provider<Set<String>>((ref) => ref.watch(
+    contentPauseProvider.select((a) => a.valueOrNull?.sections ?? const {})));
+
+/// الأقسام كما يراها الطفل: ما تركه ولي الأمر ظاهرًا، ناقص ما أوقفه فريق براق.
+final activeSectionStatesProvider =
+    FutureProvider<Map<String, bool>>((ref) async {
+  final states = await ref.watch(sectionStatesProvider.future);
+  final paused = ref.watch(pausedSectionsProvider);
+  return {
+    for (final e in states.entries) e.key: e.value && !paused.contains(e.key)
+  };
+});
+
 /// بيانات الطفل أثناء رحلة التسجيل.
 final childDraftProvider = StateProvider<ChildDraft>((_) => const ChildDraft());
 
@@ -97,7 +125,15 @@ final limitReachedProvider = Provider<bool>((ref) {
 /// دروس قسم معيّن للفئة المحددة.
 final sectionLessonsProvider = FutureProvider.autoDispose
     .family<List<Lesson>, ({String section, AgeBand band})>(
-  (ref, k) => ref.watch(lessonRepositoryProvider).bySection(k.section, k.band),
+  (ref, k) async {
+    final paused = ref.watch(pausedLessonsProvider);
+    return [
+      for (final l in await ref
+          .watch(lessonRepositoryProvider)
+          .bySection(k.section, k.band))
+        if (!paused.contains(l.id)) l
+    ];
+  },
 );
 
 final reviewRepositoryProvider = Provider((_) => ReviewRepository());
@@ -106,7 +142,11 @@ final reviewRepositoryProvider = Provider((_) => ReviewRepository());
 final dueReviewProvider = FutureProvider.autoDispose<List<String>>((ref) async {
   final id = ref.watch(selectedChildIdProvider);
   if (id == null) return const [];
-  return ref.watch(reviewRepositoryProvider).due(id);
+  final paused = ref.watch(pausedLessonsProvider);
+  return [
+    for (final l in await ref.watch(reviewRepositoryProvider).due(id))
+      if (!paused.contains(l)) l
+  ];
 });
 
 final cloudStoreProvider = Provider<CloudStore>((_) => FirestoreCloudStore());
@@ -140,10 +180,13 @@ final storyRepositoryProvider = Provider((_) => StoryRepository());
 
 /// القصص المعتمدة للفئة فقط: المسودات لا تصل للأطفال.
 final storiesProvider = FutureProvider.autoDispose.family<List<Story>, AgeBand>(
-  (ref, band) async => [
-    for (final s in await ref.watch(storyRepositoryProvider).all())
-      if (s.visibleFor(band)) s,
-  ],
+  (ref, band) async {
+    final paused = ref.watch(pausedStoriesProvider);
+    return [
+      for (final s in await ref.watch(storyRepositoryProvider).all())
+        if (s.visibleFor(band) && !paused.contains(s.id)) s,
+    ];
+  },
 );
 
 /// كل القصص مع المسودات، لمعاينة المراجع.
@@ -159,7 +202,9 @@ final hadithProvider = FutureProvider.family<Hadith, String>(
   (ref, id) => ref.watch(hadithRepositoryProvider).byId(id),
 );
 
-final sessionRepositoryProvider = Provider((_) => SessionRepository());
+/// المنهج من غير الدروس الموقوفة مؤقتًا (فلا يقف الطفل عند درس موقوف).
+final sessionRepositoryProvider = Provider(
+    (ref) => SessionRepository(paused: ref.watch(pausedLessonsProvider)));
 
 /// حصة اليوم للطفل المختار مع الدروس التي أتمّها (null = لا منهج لفئته بعد).
 final todaySessionProvider = FutureProvider.autoDispose<
@@ -298,6 +343,24 @@ Future<void> flushReports(Ref ref) async {
 }
 
 final reportsBootProvider = FutureProvider<void>((ref) => flushReports(ref));
+
+/// يجلب content/flags مرة عند فتح الرئيسية، ويحدّث الموقوف لو اتغيّر.
+/// صامت: بلا إنترنت أو بلا حساب يبقى آخر ما وصل.
+Future<void> refreshContentPause(Ref ref) async {
+  final sync = ref.read(syncServiceProvider);
+  if (sync == null) return;
+  try {
+    final before = await ref.read(contentPauseProvider.future);
+    final now = await ref
+        .read(contentPauseRepositoryProvider)
+        .refresh(sync.store)
+        .timeout(const Duration(seconds: 8));
+    if (now.key != before.key) ref.invalidate(contentPauseProvider);
+  } catch (_) {/* يُعاد عند الفتح التالي */}
+}
+
+final contentPauseBootProvider =
+    FutureProvider<void>((ref) => refreshContentPause(ref));
 
 /// يحفظ نص وتلاوة سور حصة اليوم والتالية على الهاتف (عند فتح الرئيسية).
 /// صامت: أي فشل يُترك للمرة القادمة.

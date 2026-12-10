@@ -7,10 +7,15 @@ import '../models/child.dart';
 
 /// منهج السنة لكل فئة: assets/content/sessions/<band>.json. فئة بلا ملف = بلا منهج بعد.
 class SessionRepository {
-  SessionRepository({AssetBundle? bundle}) : _bundle = bundle ?? rootBundle;
+  SessionRepository({AssetBundle? bundle, Set<String> paused = const {}})
+      : _bundle = bundle ?? rootBundle,
+        _paused = paused;
 
   final AssetBundle _bundle;
   final _cache = <String, List<CourseSession>>{};
+
+  /// دروس أوقفها فريق براق مؤقتًا (ContentPause): تُحذف من الحصص.
+  final Set<String> _paused;
 
   /// منهج الفئة (المستوى الأكبر فيها).
   Future<List<CourseSession>> forBand(AgeBand band) => _load(band.name);
@@ -23,15 +28,18 @@ class SessionRepository {
   Future<List<CourseSession>> forLevel(CourseLevel level) => _load(level.key);
 
   Future<List<CourseSession>> _load(String key) async {
-    final cached = _cache[key];
-    if (cached != null) return cached;
+    final all = _cache[key] ??= await _read(key);
+    return _paused.isEmpty ? all : [for (final s in all) s.without(_paused)];
+  }
+
+  Future<List<CourseSession>> _read(String key) async {
     String raw;
     try {
       raw = await _bundle.loadString('assets/content/sessions/$key.json');
     } catch (_) {
-      return _cache[key] = const [];
+      return const [];
     }
-    return _cache[key] = CourseSession.listFromJsonString(raw);
+    return CourseSession.listFromJsonString(raw);
   }
 }
 

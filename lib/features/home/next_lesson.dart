@@ -33,7 +33,8 @@ class NextLesson {
 final nextLessonProvider = FutureProvider.autoDispose<NextLesson>((ref) async {
   final child = await ref.watch(selectedChildProvider.future);
   if (child == null) return const NextLesson(done: 0, total: 0);
-  final enabled = await ref.watch(sectionStatesProvider.future);
+  final enabled = await ref.watch(activeSectionStatesProvider.future);
+  final paused = ref.watch(pausedLessonsProvider);
   final lessons = ref.watch(lessonRepositoryProvider);
   final progress = ref.watch(progressRepositoryProvider);
   final placement =
@@ -46,6 +47,7 @@ final nextLessonProvider = FutureProvider.autoDispose<NextLesson>((ref) async {
     final pending = <Lesson>[];
     var sDone = 0, sTotal = 0;
     for (final l in await lessons.bySection(section, child.band())) {
+      if (paused.contains(l.id)) continue;
       sTotal++;
       if (await progress.isDone(child.id, l.id)) {
         sDone++;
