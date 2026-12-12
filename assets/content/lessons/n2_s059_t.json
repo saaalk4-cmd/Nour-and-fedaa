@@ -17,7 +17,8 @@
         "أترك المدرسة"
       ],
       "answer": 1,
-      "prompt": "🕊️"
+      "prompt": "🕊️",
+      "audio": "assets/audio/nashia2/t_9dc1cb702684.mp3"
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "نعم، نستأذن دائمًا"
       ],
       "answer": 2,
-      "prompt": "📱"
+      "prompt": "📱",
+      "audio": "assets/audio/nashia2/t_7ec19614d17b.mp3"
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "أعطيه لغيره"
       ],
       "answer": 1,
-      "prompt": "📘"
+      "prompt": "📘",
+      "audio": "assets/audio/nashia2/t_c3195358e7b2.mp3"
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "ثقيل"
       ],
       "answer": 0,
-      "prompt": "🌈"
+      "prompt": "🌈",
+      "audio": "assets/audio/nashia2/t_9d0dcd84904c.mp3"
     },
     {
       "type": "choose",
@@ -60,7 +64,8 @@
         "ترك العمل",
         "العمل معًا"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia2/t_7177108e2b8a.mp3"
     },
     {
       "type": "choose",
@@ -70,11 +75,13 @@
         "،",
         "!"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia2/t_75b685429007.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

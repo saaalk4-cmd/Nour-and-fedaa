@@ -16,7 +16,8 @@
         "الحلوى",
         "الكتب"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia2/t_61ea40bc6aab.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "الماء يغلي على النار.",
         "أرى أن القراءة أجمل هواية."
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia2/t_7b0bbb7d4b91.mp3"
     },
     {
       "type": "choose",
@@ -37,7 +39,8 @@
         "تعب بلا فائدة"
       ],
       "answer": 1,
-      "prompt": "✨"
+      "prompt": "✨",
+      "audio": "assets/audio/nashia2/t_ef2560802d72.mp3"
     },
     {
       "type": "choose",
@@ -48,11 +51,13 @@
         "بالشجرة"
       ],
       "answer": 0,
-      "prompt": "🫀"
+      "prompt": "🫀",
+      "audio": "assets/audio/nashia2/t_44403b99e741.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

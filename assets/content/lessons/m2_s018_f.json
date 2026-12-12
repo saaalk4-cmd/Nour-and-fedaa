@@ -17,7 +17,8 @@
         "أنوارها"
       ],
       "answer": 0,
-      "prompt": "🔒"
+      "prompt": "🔒",
+      "audio": "assets/audio/murahiqun2/t_36b0f0148756.mp3"
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "صاحبًا"
       ],
       "answer": 1,
-      "prompt": "🧭"
+      "prompt": "🧭",
+      "audio": "assets/audio/murahiqun2/t_cf5d442f6f34.mp3"
     },
     {
       "type": "choose",
@@ -39,11 +41,13 @@
         "أختار آية كل أسبوع وأطبّق معناها"
       ],
       "answer": 2,
-      "prompt": "📅"
+      "prompt": "📅",
+      "audio": "assets/audio/murahiqun2/t_2b192540688c.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

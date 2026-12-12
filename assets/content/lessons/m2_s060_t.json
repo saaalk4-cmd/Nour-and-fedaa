@@ -26,7 +26,8 @@
         "حياد",
         "دقة"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun2/t_ba0b52468d08.mp3"
     },
     {
       "type": "choose",
@@ -54,5 +55,6 @@
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

@@ -17,7 +17,8 @@
         "تعب بلا فائدة"
       ],
       "answer": 1,
-      "prompt": "✨"
+      "prompt": "✨",
+      "audio": "assets/audio/nashia2/t_ef2560802d72.mp3"
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "بالشجرة"
       ],
       "answer": 0,
-      "prompt": "🫀"
+      "prompt": "🫀",
+      "audio": "assets/audio/nashia2/t_44403b99e741.mp3"
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "أن نتحاسد"
       ],
       "answer": 1,
-      "prompt": "🤝"
+      "prompt": "🤝",
+      "audio": "assets/audio/nashia2/t_26765bdb86c9.mp3"
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "من يصرخ"
       ],
       "answer": 0,
-      "prompt": "💪"
+      "prompt": "💪",
+      "audio": "assets/audio/nashia2/t_0dd11b4766b4.mp3"
     },
     {
       "type": "choose",
@@ -60,7 +64,8 @@
         "غروب الشمس",
         "منتصف الليل"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia2/t_c648b26a4de1.mp3"
     },
     {
       "type": "choose",
@@ -70,11 +75,13 @@
         "مخبز",
         "ملعب"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia2/t_f9dd5934cea3.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

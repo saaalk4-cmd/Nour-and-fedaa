@@ -17,7 +17,8 @@
         "سعيدة"
       ],
       "answer": 0,
-      "prompt": "⚖️"
+      "prompt": "⚖️",
+      "audio": "assets/audio/murahiqun2/t_a3722edbf7cc.mp3"
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "مالًا"
       ],
       "answer": 1,
-      "prompt": "🎒"
+      "prompt": "🎒",
+      "audio": "assets/audio/murahiqun2/t_5c2f2c010c86.mp3"
     },
     {
       "type": "choose",
@@ -39,11 +41,13 @@
         "أعترف وأصلح خطئي"
       ],
       "answer": 2,
-      "prompt": "🛠️"
+      "prompt": "🛠️",
+      "audio": "assets/audio/murahiqun2/t_9452c0a8ce68.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

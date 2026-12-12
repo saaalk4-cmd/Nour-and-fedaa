@@ -16,7 +16,8 @@
         "تأتي في آخرها دائمًا",
         "فيها أطول كلمة"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun2/t_63cb4fa47509.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "للرياضة فوائد كثيرة للجسم والعقل.",
         "الكرة مستديرة."
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun2/t_4a6561ab812c.mp3"
     },
     {
       "type": "choose",
@@ -36,7 +38,8 @@
         "قلة النوم تضعف التركيز.",
         "أحب لون السماء الأزرق."
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/murahiqun2/t_6b1b08332510.mp3"
     },
     {
       "type": "choose",
@@ -46,11 +49,13 @@
         "تغيّر الموضوع",
         "تكرّر العنوان"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun2/t_ae0b14c9df4a.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

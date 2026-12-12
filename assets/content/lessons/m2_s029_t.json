@@ -17,7 +17,8 @@
         "أضيف إليها"
       ],
       "answer": 1,
-      "prompt": "📲"
+      "prompt": "📲",
+      "audio": "assets/audio/murahiqun2/t_ca500a9ce782.mp3"
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "أزكى لهم"
       ],
       "answer": 2,
-      "prompt": "✨"
+      "prompt": "✨",
+      "audio": "assets/audio/murahiqun2/t_21d2195348a3.mp3"
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "سامع بعيد"
       ],
       "answer": 0,
-      "prompt": "💬"
+      "prompt": "💬",
+      "audio": "assets/audio/murahiqun2/t_81c47ca94ca7.mp3"
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "غافلًا"
       ],
       "answer": 1,
-      "prompt": "⚖️"
+      "prompt": "⚖️",
+      "audio": "assets/audio/murahiqun2/t_5064beaa1db8.mp3"
     },
     {
       "type": "choose",
@@ -59,7 +63,8 @@
         "حقيقة",
         "رأي"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun2/t_da7d5302d120.mp3"
     },
     {
       "type": "choose",
@@ -69,11 +74,13 @@
         "يقول الناس إن…",
         "من المعروف أن…"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun2/t_e35a52ff2986.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

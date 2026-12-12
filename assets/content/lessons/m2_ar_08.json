@@ -16,7 +16,8 @@
         "مدرسه",
         "مدرست"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun2/t_96dbad60b756.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "كتابه (أي: كتاب الولد)",
         "كتابت (أي: كتاب الولد)"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun2/t_96dbad60b756.mp3"
     },
     {
       "type": "choose",
@@ -36,7 +38,8 @@
         "تأتي أول الكلمة",
         "تُنطق تاء عند الوصل"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/murahiqun2/t_739ee109e0d1.mp3"
     },
     {
       "type": "choose",
@@ -46,11 +49,13 @@
         "هاء",
         "تاء مفتوحة"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun2/t_7029ea362b22.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

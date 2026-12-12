@@ -17,7 +17,8 @@
         "نطرق بقوة ونصرخ"
       ],
       "answer": 0,
-      "prompt": "🚪"
+      "prompt": "🚪",
+      "audio": "assets/audio/nashia2/t_0f4ed6973b7f.mp3"
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "ندخل رغم ذلك"
       ],
       "answer": 1,
-      "prompt": "↩️"
+      "prompt": "↩️",
+      "audio": "assets/audio/nashia2/t_12e7f5fed6b4.mp3"
     },
     {
       "type": "choose",
@@ -39,11 +41,13 @@
         "نعم، نستأذن دائمًا"
       ],
       "answer": 2,
-      "prompt": "📱"
+      "prompt": "📱",
+      "audio": "assets/audio/nashia2/t_7ec19614d17b.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

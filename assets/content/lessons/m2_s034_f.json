@@ -17,7 +17,8 @@
         "تقرؤوا"
       ],
       "answer": 0,
-      "prompt": "🔐"
+      "prompt": "🔐",
+      "audio": "assets/audio/murahiqun2/t_3627f09a67dc.mp3"
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "لا شيء فيه"
       ],
       "answer": 1,
-      "prompt": "📱"
+      "prompt": "📱",
+      "audio": "assets/audio/murahiqun2/t_e9dbb9baefd6.mp3"
     },
     {
       "type": "choose",
@@ -39,11 +41,13 @@
         "اعتداء على خصوصيته"
       ],
       "answer": 2,
-      "prompt": "🖼️"
+      "prompt": "🖼️",
+      "audio": "assets/audio/murahiqun2/t_f089c5fdb5cd.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

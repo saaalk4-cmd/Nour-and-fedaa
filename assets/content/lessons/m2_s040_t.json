@@ -16,7 +16,8 @@
         "حصل ما حصل بسبب الأمور.",
         "تأخرتُ لأسباب لها أسباب."
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun2/t_039abfcde466.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "الرموز التعبيرية",
         "الفصحى الواضحة"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/murahiqun2/t_0add9db7c410.mp3"
     },
     {
       "type": "choose",
@@ -37,7 +39,8 @@
         "أقوى منهم"
       ],
       "answer": 0,
-      "prompt": "🛑"
+      "prompt": "🛑",
+      "audio": "assets/audio/murahiqun2/t_ee831f9f8e67.mp3"
     },
     {
       "type": "choose",
@@ -48,11 +51,13 @@
         "لا شيء فيه"
       ],
       "answer": 1,
-      "prompt": "📱"
+      "prompt": "📱",
+      "audio": "assets/audio/murahiqun2/t_e9dbb9baefd6.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

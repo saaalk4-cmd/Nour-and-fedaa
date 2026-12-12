@@ -16,7 +16,8 @@
         "لم يساعدوا",
         "بالرأي والطعام"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia2/t_bc874584962e.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "حتى لو كان المكان بعيدًا",
         "عندما نلتقي"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia2/t_26cbff169a0c.mp3"
     },
     {
       "type": "choose",

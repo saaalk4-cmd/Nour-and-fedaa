@@ -16,7 +16,8 @@
         "افعلوا ما أقول وإلا…",
         "فكرتكم فاشلة."
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun2/t_cd0f8bf0606d.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "أكتب بهدوء وأحترم شخصه",
         "أنشر صورته ساخرًا"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun2/t_27bcaad02897.mp3"
     },
     {
       "type": "choose",
@@ -36,7 +38,8 @@
         "لا أريد سماعك.",
         "ما رأيك لو…؟"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/murahiqun2/t_452cee60ce38.mp3"
     },
     {
       "type": "choose",
@@ -46,11 +49,13 @@
         "أغيّر الموضوع",
         "أهاجم الآخر"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun2/t_44a1996cc329.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

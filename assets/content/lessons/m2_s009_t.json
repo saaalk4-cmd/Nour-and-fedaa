@@ -17,7 +17,8 @@
         "حفظ الأرقام"
       ],
       "answer": 1,
-      "prompt": "💭"
+      "prompt": "💭",
+      "audio": "assets/audio/murahiqun2/t_e436f6c25a6e.mp3"
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "لنتفكّر في قدرة الخالق ونشكره"
       ],
       "answer": 2,
-      "prompt": "💭"
+      "prompt": "💭",
+      "audio": "assets/audio/murahiqun2/t_cb24d0f6acbc.mp3"
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "معاشًا"
       ],
       "answer": 0,
-      "prompt": "😴"
+      "prompt": "😴",
+      "audio": "assets/audio/murahiqun2/t_6bc8651f6ce9.mp3"
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "قال الناس عنه"
       ],
       "answer": 1,
-      "prompt": "🤲"
+      "prompt": "🤲",
+      "audio": "assets/audio/murahiqun2/t_145fe13d95a4.mp3"
     },
     {
       "type": "choose",
@@ -60,7 +64,8 @@
         "للرياضة فوائد كثيرة للجسم والعقل.",
         "الكرة مستديرة."
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun2/t_4a6561ab812c.mp3"
     },
     {
       "type": "choose",
@@ -70,11 +75,13 @@
         "لكن",
         "إذا"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun2/t_a329d41069ea.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

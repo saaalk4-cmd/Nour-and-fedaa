@@ -16,7 +16,8 @@
         "أحترم رأيك، لكنّي أرى غير ذلك.",
         "اسكت!"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia2/t_75761a41e927.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "هاهاها",
         "جرّب مرة أخرى، ستعرفها."
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia2/t_a0784aae0b9a.mp3"
     },
     {
       "type": "choose",
@@ -36,7 +38,8 @@
         "هات القلم!",
         "القلم الآن!"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia2/t_c837fcef891d.mp3"
     },
     {
       "type": "choose",
@@ -46,11 +49,13 @@
         "أنا آسف، لن أكررها.",
         "لا يهمني."
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia2/t_430a6d8fb19f.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

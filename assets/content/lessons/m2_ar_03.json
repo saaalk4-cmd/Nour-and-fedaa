@@ -16,7 +16,8 @@
         "ومع ذلك",
         "لأنّ"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun2/t_a976e1871189.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "أو",
         "لذا"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/murahiqun2/t_e8aa93067e8b.mp3"
     },
     {
       "type": "choose",
@@ -36,7 +38,8 @@
         "لذلك",
         "ثمّ"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun2/t_df698c287a18.mp3"
     },
     {
       "type": "choose",
@@ -46,11 +49,13 @@
         "ثمّ",
         "لأنّ"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun2/t_07e6e72b1185.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

@@ -53,7 +53,8 @@
         "تنام كثيرًا"
       ],
       "answer": 0,
-      "prompt": "🍲"
+      "prompt": "🍲",
+      "audio": "assets/audio/nashia2/t_10739bae05da.mp3"
     },
     {
       "type": "choose",

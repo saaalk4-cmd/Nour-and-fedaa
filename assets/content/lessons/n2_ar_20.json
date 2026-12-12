@@ -16,7 +16,8 @@
         "ثم ذهبنا.",
         "وفي الختام نمنا."
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia2/t_08c21d47594e.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "لذلك فلنحافظ على نظافتنا دائمًا.",
         "في يوم من الأيام."
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia2/t_035a5415cd35.mp3"
     },
     {
       "type": "choose",
@@ -36,7 +38,8 @@
         "الماء يغلي على النار.",
         "أرى أن القراءة أجمل هواية."
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia2/t_7b0bbb7d4b91.mp3"
     },
     {
       "type": "choose",
@@ -46,11 +49,13 @@
         "الصيف أجمل الفصول.",
         "كرة القدم أمتع لعبة."
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia2/t_4d0383d712e9.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

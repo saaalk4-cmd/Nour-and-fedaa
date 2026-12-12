@@ -17,7 +17,8 @@
         "كثرة النظر"
       ],
       "answer": 0,
-      "prompt": "👁️"
+      "prompt": "👁️",
+      "audio": "assets/audio/murahiqun2/t_2564c14c771e.mp3"
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "أرسله لغيري"
       ],
       "answer": 1,
-      "prompt": "🚫"
+      "prompt": "🚫",
+      "audio": "assets/audio/murahiqun2/t_965353ef6e8f.mp3"
     },
     {
       "type": "choose",
@@ -39,11 +41,13 @@
         "أزكى لهم"
       ],
       "answer": 2,
-      "prompt": "✨"
+      "prompt": "✨",
+      "audio": "assets/audio/murahiqun2/t_21d2195348a3.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

@@ -27,7 +27,8 @@
         "الماء يتجمّد إذا برد كثيرًا.",
         "التفاح ألذّ فاكهة."
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia2/t_5ed768f8b200.mp3"
     },
     {
       "type": "choose",
@@ -37,7 +38,8 @@
         "بسؤال",
         "باسم الكاتب"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia2/t_4997c3a86f1b.mp3"
     },
     {
       "type": "choose",
@@ -47,7 +49,8 @@
         "افتح النافذة الآن!",
         "النافذة!"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia2/t_5c7e2812d3a8.mp3"
     },
     {
       "type": "reward",

@@ -17,7 +17,8 @@
         "أضحك فقط"
       ],
       "answer": 1,
-      "prompt": "🛡️"
+      "prompt": "🛡️",
+      "audio": "assets/audio/murahiqun2/t_87335ea35b91.mp3"
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "اعتداء على خصوصيته"
       ],
       "answer": 2,
-      "prompt": "🖼️"
+      "prompt": "🖼️",
+      "audio": "assets/audio/murahiqun2/t_f089c5fdb5cd.mp3"
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "إغاظة الآخرين"
       ],
       "answer": 1,
-      "prompt": "💡"
+      "prompt": "💡",
+      "audio": "assets/audio/murahiqun2/t_0d261c2d5000.mp3"
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "العلم"
       ],
       "answer": 1,
-      "prompt": "⚖️"
+      "prompt": "⚖️",
+      "audio": "assets/audio/murahiqun2/t_a8fe59288991.mp3"
     },
     {
       "type": "choose",
@@ -60,7 +64,8 @@
         "في سطر الموضوع",
         "لا نكتبه"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun2/t_1ac366816544.mp3"
     },
     {
       "type": "choose",
@@ -70,11 +75,13 @@
         "أول الكلام",
         "التعجب"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun2/t_7915117c5c3e.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

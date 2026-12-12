@@ -21,7 +21,8 @@
         "الشهرة"
       ],
       "answer": 0,
-      "prompt": "🎯"
+      "prompt": "🎯",
+      "audio": "assets/audio/murahiqun2/t_7f76831764a4.mp3"
     },
     {
       "type": "choose",
@@ -32,11 +33,13 @@
         "إغاظة الآخرين"
       ],
       "answer": 1,
-      "prompt": "💡"
+      "prompt": "💡",
+      "audio": "assets/audio/murahiqun2/t_0d261c2d5000.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

@@ -17,7 +17,8 @@
         "معاشًا"
       ],
       "answer": 0,
-      "prompt": "😴"
+      "prompt": "😴",
+      "audio": "assets/audio/murahiqun2/t_6bc8651f6ce9.mp3"
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "سباتًا"
       ],
       "answer": 1,
-      "prompt": "☀️"
+      "prompt": "☀️",
+      "audio": "assets/audio/murahiqun2/t_31584797ed4d.mp3"
     },
     {
       "type": "choose",
@@ -39,11 +41,13 @@
         "أن النوم نعمة للراحة فلا نضيّعها"
       ],
       "answer": 2,
-      "prompt": "📱"
+      "prompt": "📱",
+      "audio": "assets/audio/murahiqun2/t_e8bfe6fd3adb.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

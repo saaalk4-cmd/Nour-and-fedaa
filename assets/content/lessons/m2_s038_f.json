@@ -17,7 +17,8 @@
         "العلم"
       ],
       "answer": 0,
-      "prompt": "🧭"
+      "prompt": "🧭",
+      "audio": "assets/audio/murahiqun2/t_acc8c4326bde.mp3"
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "العلم"
       ],
       "answer": 1,
-      "prompt": "⚖️"
+      "prompt": "⚖️",
+      "audio": "assets/audio/murahiqun2/t_a8fe59288991.mp3"
     },
     {
       "type": "choose",
@@ -39,11 +41,13 @@
         "نهي النفس عن الهوى"
       ],
       "answer": 2,
-      "prompt": "🎮"
+      "prompt": "🎮",
+      "audio": "assets/audio/murahiqun2/t_e239fa01af34.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

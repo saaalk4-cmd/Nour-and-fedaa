@@ -21,7 +21,8 @@
         "لا يزوره"
       ],
       "answer": 0,
-      "prompt": "🤝"
+      "prompt": "🤝",
+      "audio": "assets/audio/nashia2/t_ca8d15762395.mp3"
     },
     {
       "type": "choose",
@@ -32,11 +33,13 @@
         "تعب بلا فائدة"
       ],
       "answer": 1,
-      "prompt": "✨"
+      "prompt": "✨",
+      "audio": "assets/audio/nashia2/t_ef2560802d72.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

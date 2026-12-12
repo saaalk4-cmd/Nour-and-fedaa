@@ -17,7 +17,8 @@
         "لا نجيب السائلين"
       ],
       "answer": 1,
-      "prompt": "⚖️"
+      "prompt": "⚖️",
+      "audio": "assets/audio/murahiqun2/t_befa804ab083.mp3"
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "لا نسرف ونحمد الله"
       ],
       "answer": 2,
-      "prompt": "🍽️"
+      "prompt": "🍽️",
+      "audio": "assets/audio/murahiqun2/t_758c9d1dab0c.mp3"
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "بيته"
       ],
       "answer": 0,
-      "prompt": "🏃"
+      "prompt": "🏃",
+      "audio": "assets/audio/murahiqun2/t_11365b8937a5.mp3"
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "صاحبًا"
       ],
       "answer": 1,
-      "prompt": "🧭"
+      "prompt": "🧭",
+      "audio": "assets/audio/murahiqun2/t_cf5d442f6f34.mp3"
     },
     {
       "type": "choose",
@@ -60,7 +64,8 @@
         "استغفار",
         "أستغفار"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun2/t_96dbad60b756.mp3"
     },
     {
       "type": "choose",
@@ -70,11 +75,13 @@
         "رئس",
         "رؤس"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun2/t_96dbad60b756.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

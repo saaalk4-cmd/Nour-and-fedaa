@@ -16,7 +16,8 @@
         "أفضل",
         "تاريخ"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun2/t_898913a1c2b3.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "يفتح المطعم الساعة التاسعة.",
         "الجميع يحب هذا المطعم."
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/murahiqun2/t_ffe1a5db9167.mp3"
     },
     {
       "type": "choose",
@@ -36,7 +38,8 @@
         "يقول الناس إن…",
         "من المعروف أن…"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun2/t_e35a52ff2986.mp3"
     },
     {
       "type": "choose",
@@ -46,11 +49,13 @@
         "احتمال",
         "أمر"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun2/t_37ec7b589ba6.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

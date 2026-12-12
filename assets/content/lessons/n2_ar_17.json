@@ -16,7 +16,8 @@
         "الظهر",
         "بعد العصر"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia2/t_38c92d2e5d04.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "غروب الشمس",
         "منتصف الليل"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia2/t_c648b26a4de1.mp3"
     },
     {
       "type": "choose",
@@ -36,7 +38,8 @@
         "غرفة النوم",
         "ما يوضع عليه الطعام"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia2/t_fd6989d11b9a.mp3"
     },
     {
       "type": "choose",
@@ -46,11 +49,13 @@
         "عطشان",
         "تعبان"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia2/t_47236b32c619.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

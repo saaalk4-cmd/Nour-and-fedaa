@@ -16,7 +16,8 @@
         "يعرض جانبًا واحدًا فقط",
         "لا يكتب رأيه أبدًا"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun2/t_1fd3a62d7df3.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "الأزرق العظيم يسحق الجميع",
         "نتائج مباراة الأمس: فوز الفريق الأزرق 2-1"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/murahiqun2/t_0a5024c029bd.mp3"
     },
     {
       "type": "choose",
@@ -36,7 +38,8 @@
         "حياد",
         "دقة"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun2/t_ba0b52468d08.mp3"
     },
     {
       "type": "choose",
@@ -46,11 +49,13 @@
         "نقرأ مصادر أخرى لنرى الصورة كاملة",
         "نشتم كاتبه"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun2/t_d7cc8ac84276.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

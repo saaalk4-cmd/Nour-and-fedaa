@@ -16,7 +16,8 @@
         "بآرائهم الشخصية فقط",
         "بسعر الهواتف"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun2/t_55c2c3701dc1.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "لا أريد سماعك.",
         "ما رأيك لو…؟"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/murahiqun2/t_452cee60ce38.mp3"
     },
     {
       "type": "choose",
@@ -37,7 +39,8 @@
         "أنفسكم"
       ],
       "answer": 0,
-      "prompt": "🎒"
+      "prompt": "🎒",
+      "audio": "assets/audio/murahiqun2/t_2487ba405976.mp3"
     },
     {
       "type": "choose",
@@ -48,11 +51,13 @@
         "مالًا"
       ],
       "answer": 1,
-      "prompt": "🎒"
+      "prompt": "🎒",
+      "audio": "assets/audio/murahiqun2/t_5c2f2c010c86.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

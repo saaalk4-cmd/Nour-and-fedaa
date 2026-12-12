@@ -16,7 +16,8 @@
         "دراسات تبيّن أثرها في صحة القلب",
         "لأنها مشهورة"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun2/t_50f0d3d756ab.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "السخرية من الآخر",
         "دليل ومنطق"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/murahiqun2/t_a0617e3c2226.mp3"
     },
     {
       "type": "choose",
@@ -36,7 +38,8 @@
         "الدليل العلمي",
         "المقارنة العادلة"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun2/t_d28ebb7334f4.mp3"
     },
     {
       "type": "choose",
@@ -46,11 +49,13 @@
         "الفكرة لا الشخص",
         "لا شيء"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun2/t_aad6ebf3958f.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

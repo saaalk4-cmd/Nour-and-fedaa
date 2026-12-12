@@ -16,7 +16,8 @@
         "القول أو التعداد",
         "السؤال"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun2/t_5af9e4253254.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "العناوين الجانبية",
         "الكلام المنقول بنصه"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/murahiqun2/t_ca3d260c6f4b.mp3"
     },
     {
       "type": "choose",
@@ -36,7 +38,8 @@
         "أول الكلام",
         "التعجب"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun2/t_7915117c5c3e.mp3"
     },
     {
       "type": "choose",
@@ -46,11 +49,13 @@
         "جملة توضيحية",
         "النتيجة"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun2/t_2a8ddfe29dc9.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

@@ -17,7 +17,8 @@
         "سرًّا"
       ],
       "answer": 0,
-      "prompt": "📋"
+      "prompt": "📋",
+      "audio": "assets/audio/murahiqun2/t_eadb105fd7d7.mp3"
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "قال الناس عنه"
       ],
       "answer": 1,
-      "prompt": "🤲"
+      "prompt": "🤲",
+      "audio": "assets/audio/murahiqun2/t_145fe13d95a4.mp3"
     },
     {
       "type": "choose",
@@ -39,11 +41,13 @@
         "نقدّم عملًا طيبًا كل يوم"
       ],
       "answer": 2,
-      "prompt": "🌱"
+      "prompt": "🌱",
+      "audio": "assets/audio/murahiqun2/t_1ce33e520212.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

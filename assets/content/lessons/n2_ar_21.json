@@ -16,7 +16,8 @@
         "أن تقول آسف حين تخطئ",
         "أن تسكت دائمًا"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia2/t_9c4062205094.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "ترك العمل",
         "العمل معًا"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/nashia2/t_7177108e2b8a.mp3"
     },
     {
       "type": "choose",
@@ -36,7 +38,8 @@
         "الانتقام",
         "الشكوى"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/nashia2/t_a1bc0b3618ce.mp3"
     },
     {
       "type": "choose",
@@ -46,11 +49,13 @@
         "الاستماع باهتمام",
         "المقاطعة"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/nashia2/t_8f80f4428d8d.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

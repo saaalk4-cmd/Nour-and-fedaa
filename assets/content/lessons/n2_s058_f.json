@@ -21,7 +21,8 @@
         "ثقيل"
       ],
       "answer": 0,
-      "prompt": "🌈"
+      "prompt": "🌈",
+      "audio": "assets/audio/nashia2/t_9d0dcd84904c.mp3"
     },
     {
       "type": "choose",
@@ -32,11 +33,13 @@
         "شدّدوا على أنفسكم"
       ],
       "answer": 1,
-      "prompt": "🎯"
+      "prompt": "🎯",
+      "audio": "assets/audio/nashia2/t_e2d133e358a2.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

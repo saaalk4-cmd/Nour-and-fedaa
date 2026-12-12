@@ -17,7 +17,8 @@
         "صديق"
       ],
       "answer": 0,
-      "prompt": "📖"
+      "prompt": "📖",
+      "audio": "assets/audio/murahiqun2/t_8c3607d5696b.mp3"
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "غافلًا"
       ],
       "answer": 1,
-      "prompt": "⚖️"
+      "prompt": "⚖️",
+      "audio": "assets/audio/murahiqun2/t_5064beaa1db8.mp3"
     },
     {
       "type": "choose",
@@ -39,11 +41,13 @@
         "أختار ما ينفعني لأني مسؤول عنه"
       ],
       "answer": 2,
-      "prompt": "🎧"
+      "prompt": "🎧",
+      "audio": "assets/audio/murahiqun2/t_a349599a8467.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }
