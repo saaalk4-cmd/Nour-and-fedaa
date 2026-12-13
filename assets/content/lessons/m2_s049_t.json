@@ -41,7 +41,8 @@
         "بيوتكم"
       ],
       "answer": 0,
-      "prompt": "🛠️"
+      "prompt": "🛠️",
+      "audio": "assets/audio/murahiqun2/t_fb3c9f7d7bf2.mp3"
     },
     {
       "type": "choose",
@@ -52,7 +53,8 @@
         "تهرب"
       ],
       "answer": 1,
-      "prompt": "💬"
+      "prompt": "💬",
+      "audio": "assets/audio/murahiqun2/t_830a6e4e89df.mp3"
     },
     {
       "type": "choose",

@@ -16,7 +16,8 @@
         "أصدقائهم فقط",
         "مجلس الحي"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/murahiqun2/t_b89cec64b9db.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "نلخّص ونترك أثرًا",
         "نكتب التحية"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun2/t_0175ead5ea3d.mp3"
     },
     {
       "type": "choose",

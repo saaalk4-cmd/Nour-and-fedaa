@@ -16,7 +16,8 @@
         "الجو كان حارًّا",
         "أحمد كان في المسبح"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun2/t_65d395bdc3db.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "القصة أعجبتها",
         "الكتاب ضاع"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun2/t_e7c395d77148.mp3"
     },
     {
       "type": "choose",
@@ -36,7 +38,8 @@
         "رأي صديقي",
         "أدلة من النص"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/murahiqun2/t_e6b2bf9faebe.mp3"
     },
     {
       "type": "choose",
@@ -46,11 +49,13 @@
         "الحصة بدأت للتو",
         "الطلاب جائعون فقط"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun2/t_c7292ffc1ec5.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

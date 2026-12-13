@@ -15,7 +15,8 @@
         "رأي",
         "حقيقة"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun2/t_651792de233f.mp3"
     },
     {
       "type": "choose",
@@ -25,7 +26,8 @@
         "نتحقق منه قبل نشره",
         "نصدّقه"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun2/t_b37056f14526.mp3"
     },
     {
       "type": "choose",
@@ -35,7 +37,8 @@
         "الاستنتاج",
         "اتباع الكثرة"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/murahiqun2/t_e5c2a245b994.mp3"
     },
     {
       "type": "choose",
@@ -45,11 +48,13 @@
         "التخمين",
         "الشهرة"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun2/t_e6b2bf9faebe.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

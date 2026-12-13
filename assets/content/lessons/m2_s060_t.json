@@ -16,7 +16,8 @@
         "القصة أعجبتها",
         "الكتاب ضاع"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun2/t_e7c395d77148.mp3"
     },
     {
       "type": "choose",
@@ -38,7 +39,8 @@
         "بعدًا"
       ],
       "answer": 0,
-      "prompt": "💗"
+      "prompt": "💗",
+      "audio": "assets/audio/murahiqun2/t_85bfd07f4e80.mp3"
     },
     {
       "type": "choose",
@@ -49,7 +51,8 @@
         "قطع الأشجار بلا حاجة"
       ],
       "answer": 1,
-      "prompt": "💧"
+      "prompt": "💧",
+      "audio": "assets/audio/murahiqun2/t_d417b95685a3.mp3"
     },
     {
       "type": "reward",

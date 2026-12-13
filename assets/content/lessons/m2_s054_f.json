@@ -17,7 +17,8 @@
         "زراعتها"
       ],
       "answer": 0,
-      "prompt": "🌳"
+      "prompt": "🌳",
+      "audio": "assets/audio/murahiqun2/t_b6cb7b7f64aa.mp3"
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "قطع الأشجار بلا حاجة"
       ],
       "answer": 1,
-      "prompt": "💧"
+      "prompt": "💧",
+      "audio": "assets/audio/murahiqun2/t_d417b95685a3.mp3"
     },
     {
       "type": "choose",
@@ -39,11 +41,13 @@
         "من سلوكك اليومي الآن"
       ],
       "answer": 2,
-      "prompt": "♻️"
+      "prompt": "♻️",
+      "audio": "assets/audio/murahiqun2/t_0ddbea66f7dc.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

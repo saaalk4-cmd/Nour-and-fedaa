@@ -17,7 +17,8 @@
         "بيوتكم"
       ],
       "answer": 0,
-      "prompt": "🛠️"
+      "prompt": "🛠️",
+      "audio": "assets/audio/murahiqun2/t_fb3c9f7d7bf2.mp3"
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "العمل لا يهم"
       ],
       "answer": 1,
-      "prompt": "✨"
+      "prompt": "✨",
+      "audio": "assets/audio/murahiqun2/t_e38660d67cd4.mp3"
     },
     {
       "type": "choose",
@@ -39,11 +41,13 @@
         "أراجع عملي قبل تسليمه"
       ],
       "answer": 2,
-      "prompt": "✅"
+      "prompt": "✅",
+      "audio": "assets/audio/murahiqun2/t_5b183fda8b9c.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

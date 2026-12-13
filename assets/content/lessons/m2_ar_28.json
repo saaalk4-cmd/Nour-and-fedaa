@@ -16,7 +16,8 @@
         "هي العنوان دائمًا",
         "تلخّص فكرة الفقرة"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/murahiqun2/t_a9eab5ada756.mp3"
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "لذلك",
         "لأنّ"
       ],
-      "answer": 0
+      "answer": 0,
+      "audio": "assets/audio/murahiqun2/t_6fc407e76db2.mp3"
     },
     {
       "type": "choose",
@@ -36,7 +38,8 @@
         "نلخّص ونترك أثرًا",
         "نكتب التحية"
       ],
-      "answer": 1
+      "answer": 1,
+      "audio": "assets/audio/murahiqun2/t_0175ead5ea3d.mp3"
     },
     {
       "type": "choose",
@@ -46,11 +49,13 @@
         "الصوت الأعلى",
         "الفكرة لا الشخص"
       ],
-      "answer": 2
+      "answer": 2,
+      "audio": "assets/audio/murahiqun2/t_71e679999265.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }

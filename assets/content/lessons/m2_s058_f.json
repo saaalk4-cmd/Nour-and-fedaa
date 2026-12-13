@@ -21,7 +21,8 @@
         "نسيه"
       ],
       "answer": 0,
-      "prompt": "🫀"
+      "prompt": "🫀",
+      "audio": "assets/audio/murahiqun2/t_1d056adade1a.mp3"
     },
     {
       "type": "choose",
@@ -32,11 +33,13 @@
         "أنتظر أن أكبر"
       ],
       "answer": 1,
-      "prompt": "🤲"
+      "prompt": "🤲",
+      "audio": "assets/audio/murahiqun2/t_31aaec32d956.mp3"
     },
     {
       "type": "reward",
       "stars": 3
     }
-  ]
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
 }
