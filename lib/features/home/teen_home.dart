@@ -4,7 +4,9 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/brand_mark.dart';
+import '../../core/widgets/celebration.dart';
 import '../../core/widgets/tactile.dart';
+import '../../core/widgets/world_sky.dart';
 import '../../data/models/child.dart';
 import '../../domain/friday.dart';
 import '../../domain/arabic_digits.dart';
@@ -28,11 +30,15 @@ class TeenHome extends StatelessWidget {
     final tracks =
         appSections.where((s) => !s.soon && (enabled[s.id] ?? true)).toList();
 
+    final part = DayPart.now;
+    final dark = WorldSky.isDark(part);
+    final ink = WorldSky.ink(part);
     return Scaffold(
-      backgroundColor: AppColors.navy,
+      backgroundColor: WorldSky.base(part),
       extendBody: true,
-      bottomNavigationBar: const HomeTabs(),
-      body: NightSky(
+      bottomNavigationBar: HomeTabs(dark: dark),
+      body: WorldSky(
+        part: part,
         child: SafeArea(
           bottom: false,
           child: ListView(
@@ -42,22 +48,22 @@ class TeenHome extends StatelessWidget {
                 children: [
                   const BrandMark(width: 66),
                   const Spacer(),
-                  const ParentLockButton(color: AppColors.cream),
+                  ParentLockButton(color: ink),
                 ],
               ),
               const SizedBox(height: 8),
               Text('السلام عليكم يا ${child.nickname}',
-                  style: const TextStyle(
-                      color: AppColors.cream,
-                      fontSize: 28,
-                      fontWeight: FontWeight.w800)),
-              const SizedBox(height: 18),
+                  style: TextStyle(
+                      color: ink, fontSize: 28, fontWeight: FontWeight.w800)),
+              const SizedBox(height: 4),
+              DayGreetingLine(color: ink),
+              const SizedBox(height: 14),
               const TodaySessionCard(),
               if (FridayChallenge.isFriday()) const FridayChallengeCard(),
               const RamadanCard(),
               const ReviewTodayCard(),
               const TeenGrowthCards(),
-              const FamilyChallengeCard(dark: true),
+              FamilyChallengeCard(dark: dark),
               Consumer(builder: (context, ref, _) {
                 final next = ref.watch(nextLessonProvider).valueOrNull;
                 final status = next == null || next.done == 0
@@ -92,9 +98,9 @@ class TeenHome extends StatelessWidget {
                 );
               }),
               const SizedBox(height: 22),
-              const Text('مساراتي',
+              Text('مساراتي',
                   style: TextStyle(
-                      color: AppColors.gold,
+                      color: dark ? AppColors.gold : AppColors.navy,
                       fontSize: 20,
                       fontWeight: FontWeight.w800)),
               const SizedBox(height: 10),
@@ -108,6 +114,8 @@ class TeenHome extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 16, vertical: 14),
                       decoration: BoxDecoration(
+                        color:
+                            dark ? null : Colors.white.withValues(alpha: 0.88),
                         borderRadius: BorderRadius.circular(18),
                         border: Border.all(
                             color: AppColors.gold.withValues(alpha: 0.5)),
@@ -130,8 +138,8 @@ class TeenHome extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(t.title,
-                                    style: const TextStyle(
-                                        color: AppColors.cream,
+                                    style: TextStyle(
+                                        color: ink,
                                         fontSize: 18,
                                         fontWeight: FontWeight.w700)),
                                 const SizedBox(height: 8),
@@ -146,8 +154,10 @@ class TeenHome extends StatelessWidget {
                           ),
                           const SizedBox(width: 12),
                           Text('${displayDigits(0)}%',
-                              style: const TextStyle(
-                                  color: AppColors.gold,
+                              style: TextStyle(
+                                  color: dark
+                                      ? AppColors.gold
+                                      : const Color(0xFF9A5A1C),
                                   fontWeight: FontWeight.w800)),
                         ],
                       ),

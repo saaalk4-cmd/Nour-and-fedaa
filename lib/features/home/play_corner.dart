@@ -24,6 +24,12 @@ class PlayCorner extends StatelessWidget {
                 color: const Color(0xFFE3F2D3),
                 title: 'حديقتي',
                 onTap: () => context.push('/garden'),
+                background: Image.asset('assets/brand/garden/lawn.webp',
+                    fit: BoxFit.cover,
+                    alignment: const Alignment(0, -0.8),
+                    cacheWidth: 360,
+                    excludeFromSemantics: true,
+                    errorBuilder: (_, __, ___) => const SizedBox.shrink()),
                 art: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -48,6 +54,13 @@ class PlayCorner extends StatelessWidget {
                 color: const Color(0xFFFFF0C9),
                 title: 'لوّن',
                 onTap: () => context.push('/coloring'),
+                background: const DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: RadialGradient(
+                      colors: [Color(0xFFFFF7DE), Color(0xFFFFD98A)],
+                    ),
+                  ),
+                ),
                 art: ClipRRect(
                   borderRadius: BorderRadius.circular(12),
                   child: Image.asset('assets/brand/coloring/sample.webp',
@@ -71,6 +84,7 @@ class _PlayCard extends StatelessWidget {
     required this.title,
     required this.art,
     required this.onTap,
+    required this.background,
   });
 
   final Key tapKey;
@@ -78,6 +92,9 @@ class _PlayCard extends StatelessWidget {
   final String title;
   final Widget art;
   final VoidCallback onTap;
+
+  /// لوحة خلف الرسمة (مرج الحديقة، ورق التلوين).
+  final Widget background;
 
   @override
   Widget build(BuildContext context) => Semantics(
@@ -90,16 +107,30 @@ class _PlayCard extends StatelessWidget {
           gradient: false,
           radius: 24,
           depth: 5,
-          padding: const EdgeInsets.fromLTRB(10, 10, 10, 8),
+          padding: const EdgeInsets.fromLTRB(6, 6, 6, 6),
           onTap: onTap,
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               // يصغر ليناسب الهواتف الصغيرة والخط الكبير.
-              SizedBox(
-                height: 60,
-                child:
-                    Center(child: FittedBox(fit: BoxFit.scaleDown, child: art)),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(18),
+                child: SizedBox(
+                  height: 68,
+                  width: double.infinity,
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      background,
+                      Padding(
+                        padding: const EdgeInsets.all(4),
+                        child: Center(
+                            child:
+                                FittedBox(fit: BoxFit.scaleDown, child: art)),
+                      ),
+                    ],
+                  ),
+                ),
               ),
               const SizedBox(height: 4),
               FittedBox(

@@ -240,8 +240,12 @@ class _UnitBlock extends ConsumerWidget {
                       top: points[i].dy - 38,
                       child: i == hereAt
                           ? _ScrollIntoView(
+                              // حصة اليوم تنبض: «أنا التالية!».
+                              child: Breathing(
+                              amount: 0.06,
                               child: _SessionDot(
-                                  session: sessions[i], state: states[i]))
+                                  session: sessions[i], state: states[i]),
+                            ))
                           : _SessionDot(session: sessions[i], state: states[i]),
                     ),
                   if (hereAt >= 0)

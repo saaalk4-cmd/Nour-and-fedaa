@@ -15,6 +15,7 @@ import '../../domain/story.dart';
 const _ink = Color(0xFF2C3E6B);
 
 /// رفّ القصص في الرئيسية: لا يظهر إلا إن وُجدت قصص معتمدة لفئة الطفل.
+/// لوحة من مشهد قصة مرسومة، وعليها أغلفة القصص كأنها كتب على رفّ.
 class StoriesShelf extends ConsumerWidget {
   const StoriesShelf({super.key});
 
@@ -24,26 +25,76 @@ class StoriesShelf extends ConsumerWidget {
     if (band == null) return const SizedBox.shrink();
     final list = ref.watch(storiesProvider(band)).valueOrNull ?? const [];
     if (list.isEmpty) return const SizedBox.shrink();
+    final backdrop = [
+      for (final s in list)
+        if (s.scenes.length > 1 && s.scenes[1].image != null) s.scenes[1].image!
+    ].firstOrNull;
+    const blue = Color(0xFF2F5F9E);
     return Padding(
       padding: const EdgeInsets.only(top: 14),
       child: Tactile(
         tapKey: const Key('open_stories'),
-        color: const Color(0xFF3C6E9E),
+        color: blue,
+        border: Colors.white.withValues(alpha: 0.85),
+        gradient: false,
+        padding: EdgeInsets.zero,
         onTap: () => context.push('/stories'),
-        child: Row(
-          children: [
-            _CoverFan(stories: list),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Text('قصص مصوّرة (${displayDigits(list.length)})',
-                  style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 22,
-                      fontWeight: FontWeight.w800)),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(25),
+          child: SizedBox(
+            height: 108,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                if (backdrop != null)
+                  Image.asset(backdrop,
+                      fit: BoxFit.cover,
+                      cacheWidth: 720,
+                      excludeFromSemantics: true,
+                      errorBuilder: (_, __, ___) => const SizedBox.shrink()),
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: AlignmentDirectional.centerStart,
+                      end: AlignmentDirectional.centerEnd,
+                      colors: [
+                        blue.withValues(alpha: 0.95),
+                        blue.withValues(alpha: 0.7),
+                        blue.withValues(alpha: 0.05),
+                      ],
+                      stops: const [0, 0.5, 1],
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text('قصص مصوّرة (${displayDigits(list.length)})',
+                                style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 22,
+                                    fontWeight: FontWeight.w800)),
+                            Text('نقرأ ونتعلّم العبرة',
+                                style: TextStyle(
+                                    color: Colors.white.withValues(alpha: 0.85),
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w700)),
+                          ],
+                        ),
+                      ),
+                      _CoverFan(stories: list),
+                    ],
+                  ),
+                ),
+              ],
             ),
-            const Icon(Icons.chevron_left_rounded,
-                color: Colors.white, size: 34),
-          ],
+          ),
         ),
       ),
     );
@@ -69,58 +120,82 @@ class StoriesScreen extends ConsumerWidget {
       body: stories.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('تعذّر تحميل القصص\n$e')),
-        data: (list) => ListView(
-          padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
-          children: [
+        data: (list) => CustomScrollView(
+          slivers: [
             if (drafts)
-              const Padding(
-                padding: EdgeInsets.only(bottom: 14),
-                child: Text(
-                  'المسودات لا تظهر للأطفال حتى يوافق المراجع الشرعي عليها. '
-                  'نص الآيات يُعرض من المصحف بالمرجع، والسرد هو ما يحتاج المراجعة.',
-                  style: TextStyle(fontSize: 15, height: 1.6),
-                ),
-              ),
-            for (final s in list)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 14),
-                child: Tactile(
-                  tapKey: Key('story_${s.id}'),
-                  color: Colors.white,
-                  border: const Color(0xFFE3DCCB),
-                  gradient: false,
-                  onTap: () => context.push('/story/${s.id}'),
-                  child: Row(
-                    children: [
-                      _Cover(story: s),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(s.title,
-                                style: const TextStyle(
-                                    color: AppColors.navy,
-                                    fontSize: 20,
-                                    fontWeight: FontWeight.w800)),
-                            Text('${displayDigits(s.scenes.length)} مشاهد',
-                                style: TextStyle(
-                                    color:
-                                        AppColors.navy.withValues(alpha: 0.6),
-                                    fontSize: 14)),
-                          ],
-                        ),
-                      ),
-                      if (!s.contentVerified) const _DraftChip(),
-                    ],
+              const SliverPadding(
+                padding: EdgeInsets.fromLTRB(20, 16, 20, 0),
+                sliver: SliverToBoxAdapter(
+                  child: Text(
+                    'المسودات لا تظهر للأطفال حتى يوافق المراجع الشرعي عليها. '
+                    'نص الآيات يُعرض من المصحف بالمرجع، والسرد هو ما يحتاج المراجعة.',
+                    style: TextStyle(fontSize: 15, height: 1.6),
                   ),
                 ),
               ),
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
+              sliver: SliverGrid.count(
+                crossAxisCount: 2,
+                mainAxisSpacing: 16,
+                crossAxisSpacing: 14,
+                childAspectRatio: 0.8,
+                children: [
+                  for (final s in list) _StoryCard(story: s),
+                ],
+              ),
+            ),
           ],
         ),
       ),
     );
   }
+}
+
+/// بطاقة قصة على الرفّ: غلاف كبير فوق، والعنوان وعدد المشاهد تحته.
+class _StoryCard extends StatelessWidget {
+  const _StoryCard({required this.story});
+
+  final Story story;
+
+  @override
+  Widget build(BuildContext context) => Tactile(
+        tapKey: Key('story_${story.id}'),
+        color: Colors.white,
+        border: const Color(0xFFE3DCCB),
+        gradient: false,
+        padding: const EdgeInsets.all(8),
+        onTap: () => context.push('/story/${story.id}'),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  _Cover(story: story),
+                  if (!story.contentVerified)
+                    const PositionedDirectional(
+                        top: 6, start: 6, child: _DraftChip()),
+                ],
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(story.title,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                    color: AppColors.navy,
+                    fontSize: 17,
+                    height: 1.25,
+                    fontWeight: FontWeight.w800)),
+            Text('${displayDigits(story.scenes.length)} مشاهد',
+                style: TextStyle(
+                    color: AppColors.navy.withValues(alpha: 0.6),
+                    fontSize: 13)),
+          ],
+        ),
+      );
 }
 
 /// أغلفة أول تلات قصص مرسومة فوق بعض على رفّ الرئيسية (أو 📚 لو مفيش رسوم).
@@ -177,24 +252,85 @@ class _CoverFan extends StatelessWidget {
   }
 }
 
-/// غلاف القصة في القائمة: أول مشهد مرسوم، أو أيقونتها لو بلا رسوم.
+/// غلاف القصة: أول مشهد مرسوم، أو لوحة ملوّنة عليها أيقونتها لو بلا رسوم
+/// (قصص الأنبياء عليهم السلام: لا نرسم الأنبياء، فالغلاف رمز من القصة).
 class _Cover extends StatelessWidget {
   const _Cover({required this.story});
 
   final Story story;
 
+  static const _palettes = [
+    [Color(0xFF5DB7E8), Color(0xFF2F6FB3)],
+    [Color(0xFF4CC3A6), Color(0xFF1F8A7A)],
+    [Color(0xFFF6B25E), Color(0xFFDB6F45)],
+    [Color(0xFFA58BE0), Color(0xFF6A4FB5)],
+    [Color(0xFF8FD46B), Color(0xFF4E9F3D)],
+  ];
+
   @override
   Widget build(BuildContext context) {
     final image = story.scenes.first.image;
-    if (image == null) return EmojiOrText(story.icon, size: 40);
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(16),
-      child: Image.asset(image,
-          key: Key('story_cover_${story.id}'),
-          width: 88,
-          height: 66,
-          cacheWidth: 264,
-          fit: BoxFit.cover),
+    if (image != null) {
+      return ClipRRect(
+        borderRadius: BorderRadius.circular(18),
+        child: Image.asset(image,
+            key: Key('story_cover_${story.id}'),
+            cacheWidth: 420,
+            fit: BoxFit.cover),
+      );
+    }
+    final pick = _palettes[
+        story.id.codeUnits.fold(0, (a, b) => a + b) % _palettes.length];
+    return Container(
+      key: Key('story_icon_${story.id}'),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(18),
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: pick,
+        ),
+      ),
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Positioned(
+            top: -18,
+            right: -14,
+            child: Container(
+              width: 70,
+              height: 70,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: Colors.white.withValues(alpha: 0.16),
+              ),
+            ),
+          ),
+          Positioned(
+            bottom: -22,
+            left: -16,
+            child: Container(
+              width: 80,
+              height: 80,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: Colors.white.withValues(alpha: 0.12),
+              ),
+            ),
+          ),
+          Container(
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: RadialGradient(colors: [
+                Colors.white.withValues(alpha: 0.5),
+                Colors.white.withValues(alpha: 0),
+              ]),
+            ),
+            child: EmojiOrText(story.icon, size: 56),
+          ),
+        ],
+      ),
     );
   }
 }

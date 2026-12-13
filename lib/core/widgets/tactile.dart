@@ -291,19 +291,35 @@ class _SkyPainter extends CustomPainter {
 }
 
 /// كبسولة زجاجية صغيرة (عدّاد النجوم، الأيام المتتالية…).
+/// [dark] فوق سماء داكنة؛ وإلا كبسولة بيضاء بنص كحلي فوق سماء النهار.
 class GlassPill extends StatelessWidget {
-  const GlassPill({super.key, required this.icon, required this.label});
+  const GlassPill(
+      {super.key, required this.icon, required this.label, this.dark = true});
 
   final String icon;
   final String label;
+  final bool dark;
 
   @override
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: 0.10),
+          color: dark
+              ? Colors.white.withValues(alpha: 0.10)
+              : Colors.white.withValues(alpha: 0.88),
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: Colors.white.withValues(alpha: 0.18)),
+          border: Border.all(
+              color: dark
+                  ? Colors.white.withValues(alpha: 0.18)
+                  : AppColors.navy.withValues(alpha: 0.08)),
+          boxShadow: dark
+              ? null
+              : [
+                  BoxShadow(
+                      color: AppColors.navy.withValues(alpha: 0.08),
+                      blurRadius: 8,
+                      offset: const Offset(0, 3)),
+                ],
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -311,12 +327,60 @@ class GlassPill extends StatelessWidget {
             EmojiOrText(icon, size: 17),
             const SizedBox(width: 6),
             Text(label,
-                style: const TextStyle(
-                    color: AppColors.cream,
+                style: TextStyle(
+                    color: dark ? AppColors.cream : AppColors.navy,
                     fontSize: 16,
                     fontWeight: FontWeight.w800)),
           ],
         ),
+      );
+}
+
+/// ينبض ما بداخله بهدوء (يكبر ويصغر): «المسني!» لأهم زر في الشاشة.
+class Breathing extends StatefulWidget {
+  const Breathing({
+    super.key,
+    required this.child,
+    this.amount = 0.07,
+    this.period = const Duration(milliseconds: 1500),
+  });
+
+  final Widget child;
+  final double amount;
+  final Duration period;
+
+  /// يُطفأ في الاختبارات لأن النبض لا ينتهي.
+  static bool animate = true;
+
+  @override
+  State<Breathing> createState() => _BreathingState();
+}
+
+class _BreathingState extends State<Breathing>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _c =
+      AnimationController(vsync: this, duration: widget.period);
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    if (Breathing.animate && !reduce && !_c.isAnimating) {
+      _c.repeat(reverse: true);
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => ScaleTransition(
+        scale: Tween(begin: 1.0, end: 1 + widget.amount)
+            .animate(CurvedAnimation(parent: _c, curve: Curves.easeInOut)),
+        child: widget.child,
       );
 }
 

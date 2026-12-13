@@ -10,7 +10,8 @@ class AppSection {
     this.color, {
     this.soon = false,
     this.icon,
-  });
+    Color? tile,
+  }) : tile = tile ?? color;
 
   final String id;
   final String emoji;
@@ -23,23 +24,27 @@ class AppSection {
   /// اسم أيقونة مجسّمة في assets/brand/icons (بدل الإيموجي) إن وُجدت.
   final String? icon;
 
+  /// لون بلاطة القسم الزاهي في «عالمي» (لكل قسم لونه يعرفه الطفل به).
+  final Color tile;
+
   String? get iconAsset => icon == null ? null : 'assets/brand/icons/$icon.png';
 }
 
 /// أقسام المحتوى (الفئات الأكبر من البراعم).
 const appSections = <AppSection>[
-  AppSection(SectionIds.quran, '📖', 'قرآني', Color(0xFF1F3A5F), icon: 'quran'),
+  AppSection(SectionIds.quran, '📖', 'قرآني', Color(0xFF1F3A5F),
+      icon: 'quran', tile: Color(0xFF14A08F)),
   AppSection(SectionIds.prayer, '🕌', 'صلاتي', Color(0xFFCC6E4C),
-      icon: 'prayer'),
+      icon: 'prayer', tile: Color(0xFF3B8BDB)),
   AppSection(
       SectionIds.aqeedah, '🌙', 'ما لا يسع الطفل جهله', Color(0xFF4E7D6B),
-      icon: 'aqeedah'),
+      icon: 'aqeedah', tile: Color(0xFF8662CF)),
   AppSection(SectionIds.arabic, 'ع', 'عربيتي', Color(0xFF3F5F9E),
-      icon: 'arabic'),
+      icon: 'arabic', tile: Color(0xFFEE9530)),
   AppSection(SectionIds.adhkar, '🤲', 'أذكاري', Color(0xFF7A6BB0),
-      icon: 'adhkar'),
+      icon: 'adhkar', tile: Color(0xFFE0628A)),
   AppSection(SectionIds.akhlaq, '🌿', 'أخلاقي', Color(0xFF5F8F4E),
-      icon: 'akhlaq'),
+      icon: 'akhlaq', tile: Color(0xFF55AE3F)),
 ];
 
 /// بلاطات البراعم (2–4): وحدات المنهج الصغيرة.

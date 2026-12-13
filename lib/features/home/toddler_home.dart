@@ -8,6 +8,8 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/brand_mark.dart';
 import '../../data/models/child.dart';
 import '../../data/providers.dart';
+import '../../core/widgets/tactile.dart';
+import '../session/journey_lands.dart';
 import 'level_up_card.dart';
 import 'daily_routine.dart';
 import 'play_corner.dart';
@@ -84,7 +86,10 @@ class ToddlerHome extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: 14),
+                const SizedBox(height: 12),
+                // أهم زر للصغار فوق: حصة اليوم، وكل درس فيها زهرة تتفتّح.
+                const _TodaySessionButton(),
+                const _ReviewButton(),
                 Expanded(
                   child: LayoutBuilder(
                     builder: (context, box) {
@@ -106,7 +111,7 @@ class ToddlerHome extends StatelessWidget {
                               color: t.color,
                               soon: t.soon,
                               iconAsset: t.iconAsset,
-                              emojiSize: t.emoji.length > 2 ? 34 : 52,
+                              emojiSize: t.emoji.length > 2 ? 30 : 34,
                               titleSize: 22,
                               onTap: () => context.push('/section/${t.id}'),
                             ),
@@ -117,8 +122,6 @@ class ToddlerHome extends StatelessWidget {
                 ),
                 const SizedBox(height: 10),
                 const DailyRoutineStrip(),
-                const _TodaySessionButton(),
-                const _ReviewButton(),
                 PlayCorner(stars: child.stars),
               ],
             ),
@@ -163,7 +166,8 @@ class _ReviewButton extends ConsumerWidget {
   }
 }
 
-/// زر «حصة اليوم»: يظهر حين يوجد منهج سنة لفئة الطفل.
+/// زر «حصة اليوم»: لوحة أرض الوحدة وزر تشغيل ذهبي ينبض، وبرعم لكل درس
+/// يصير زهرة حين يتمّه الطفل. يظهر حين يوجد منهج سنة لفئة الطفل.
 class _TodaySessionButton extends ConsumerWidget {
   const _TodaySessionButton();
 
@@ -175,35 +179,65 @@ class _TodaySessionButton extends ConsumerWidget {
     final today = ref.watch(todaySessionProvider).valueOrNull;
     if (today == null) return const SizedBox.shrink();
     final s = today.session;
+    final land = landForUnit(s.unit);
     final doneCount = s.lessons.where(today.done.contains).length;
     return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
-      child: SizedBox(
-        width: double.infinity,
-        height: 72,
-        child: FilledButton(
-          key: const Key('today_session_button'),
-          style: FilledButton.styleFrom(
-            backgroundColor: AppColors.terracotta,
-            foregroundColor: Colors.white,
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-          ),
-          onPressed: () => context.push('/session/${s.n}'),
-          child: Semantics(
-            label: 'حصة اليوم',
-            child: ExcludeSemantics(
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Semantics(
+        label: 'حصة اليوم',
+        button: true,
+        excludeSemantics: true,
+        child: Tactile(
+          tapKey: const Key('today_session_button'),
+          color: shade(land.tint, -0.3),
+          border: Colors.white,
+          gradient: false,
+          radius: 26,
+          padding: EdgeInsets.zero,
+          onTap: () => context.push('/session/${s.n}'),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(25),
+            child: SizedBox(
+              height: 84,
+              child: Stack(
+                fit: StackFit.expand,
                 children: [
-                  const Text('▶️', style: TextStyle(fontSize: 34)),
-                  const SizedBox(width: 16),
-                  for (var i = 0; i < s.lessons.length; i++)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 4),
-                      child: Text(i < doneCount ? '🌸' : '⚪',
-                          style: const TextStyle(fontSize: 28)),
+                  Image.asset(land.asset,
+                      fit: BoxFit.cover,
+                      alignment: const Alignment(0, 0.3),
+                      cacheWidth: 720,
+                      excludeFromSemantics: true,
+                      errorBuilder: (_, __, ___) =>
+                          ColoredBox(color: land.tint)),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    child: Row(
+                      children: [
+                        const Breathing(child: PlayDisc(size: 62)),
+                        const Spacer(),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 10, vertical: 4),
+                          decoration: BoxDecoration(
+                            color: Colors.white.withValues(alpha: 0.88),
+                            borderRadius: BorderRadius.circular(22),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              for (var i = 0; i < s.lessons.length; i++)
+                                Padding(
+                                  padding:
+                                      const EdgeInsets.symmetric(horizontal: 3),
+                                  child: Text(i < doneCount ? '🌸' : '🌱',
+                                      style: const TextStyle(fontSize: 30)),
+                                ),
+                            ],
+                          ),
+                        ),
+                      ],
                     ),
+                  ),
                 ],
               ),
             ),

@@ -29,10 +29,11 @@ class SectionScreen extends ConsumerWidget {
         ? const AsyncValue<List<Lesson>>.data([])
         : ref.watch(
             sectionLessonsProvider((section: sectionId, band: child.band())));
-    final color = s?.color ?? AppColors.navy;
+    final color = s?.tile ?? AppColors.navy;
     // ألوان البراعم فاتحة: نغمّقها للرأس.
-    final head =
-        HSLColor.fromColor(color).lightness > 0.6 ? shade(color, -0.35) : color;
+    final head = HSLColor.fromColor(color).lightness > 0.75
+        ? shade(color, -0.35)
+        : color;
     return Scaffold(
       backgroundColor: AppColors.cream,
       appBar: AppBar(

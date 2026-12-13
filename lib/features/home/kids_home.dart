@@ -7,6 +7,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/brand_mark.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/tactile.dart';
+import '../../core/widgets/world_sky.dart';
 import '../../data/models/child.dart';
 import '../../domain/friday.dart';
 import '../../domain/arabic_digits.dart';
@@ -31,11 +32,15 @@ class KidsHome extends StatelessWidget {
     final open = visible.where((s) => !s.soon).toList();
     final soon = visible.where((s) => s.soon).toList();
 
+    final part = DayPart.now;
+    final dark = WorldSky.isDark(part);
+    final ink = WorldSky.ink(part);
     return Scaffold(
-      backgroundColor: AppColors.navy,
+      backgroundColor: WorldSky.base(part),
       extendBody: true,
-      bottomNavigationBar: const HomeTabs(),
-      body: NightSky(
+      bottomNavigationBar: HomeTabs(dark: dark),
+      body: WorldSky(
+        part: part,
         child: SafeArea(
           bottom: false,
           child: ListView(
@@ -45,9 +50,10 @@ class KidsHome extends StatelessWidget {
                 children: [
                   const BrandMark(width: 62),
                   const SizedBox(width: 10),
-                  _StarChip(stars: child.stars),
+                  GlassPill(
+                      icon: '⭐', label: displayDigits(child.stars), dark: dark),
                   const Spacer(),
-                  const ParentLockButton(color: AppColors.cream),
+                  ParentLockButton(color: ink),
                 ],
               ),
               const SizedBox(height: 6),
@@ -60,20 +66,20 @@ class KidsHome extends StatelessWidget {
                       children: [
                         Text('السلام عليكم',
                             style: TextStyle(
-                                color: AppColors.gold.withValues(alpha: 0.95),
+                                color: WorldSky.accent(part),
                                 fontSize: 18,
                                 fontWeight: FontWeight.w700)),
                         Text(
                           'يا ${child.nickname} 👋',
-                          style: const TextStyle(
-                            color: AppColors.cream,
+                          style: TextStyle(
+                            color: ink,
                             fontSize: 32,
                             height: 1.15,
                             fontWeight: FontWeight.w800,
                           ),
                         ),
                         const SizedBox(height: 4),
-                        const DayGreetingLine(),
+                        DayGreetingLine(color: ink),
                       ],
                     ),
                   ),
@@ -101,8 +107,8 @@ class KidsHome extends StatelessWidget {
               ),
               const PlayCorner(),
               const SizedBox(height: 16),
-              const FamilyChallengeCard(dark: true),
-              const _SectionsTitle('عالمي'),
+              FamilyChallengeCard(dark: dark),
+              _SectionsTitle('عالمي', color: ink),
               const SizedBox(height: 10),
               GridView.count(
                 crossAxisCount: 2,
@@ -110,16 +116,15 @@ class KidsHome extends StatelessWidget {
                 physics: const NeverScrollableScrollPhysics(),
                 mainAxisSpacing: 14,
                 crossAxisSpacing: 14,
-                childAspectRatio: 1.25,
+                childAspectRatio: 1.1,
                 children: [
                   for (final s in open)
-                    SectionCard(
+                    WorldTile(
                       emoji: s.emoji,
                       title: s.title,
-                      color: AppColors.cream,
-                      accent: s.color,
+                      color: s.tile,
                       iconAsset: s.iconAsset,
-                      emojiSize: 34,
+                      iconSize: 70,
                       titleSize: 19,
                       onTap: () => context.push('/section/${s.id}'),
                     ),
@@ -159,17 +164,16 @@ class KidsHome extends StatelessWidget {
 }
 
 class _SectionsTitle extends StatelessWidget {
-  const _SectionsTitle(this.text);
+  const _SectionsTitle(this.text, {required this.color});
   final String text;
+  final Color color;
 
   @override
   Widget build(BuildContext context) => Row(
         children: [
           Text(text,
-              style: const TextStyle(
-                  color: AppColors.cream,
-                  fontSize: 22,
-                  fontWeight: FontWeight.w800)),
+              style: TextStyle(
+                  color: color, fontSize: 22, fontWeight: FontWeight.w800)),
           const SizedBox(width: 10),
           Expanded(
             child: Container(
@@ -182,15 +186,6 @@ class _SectionsTitle extends StatelessWidget {
           ),
         ],
       );
-}
-
-class _StarChip extends StatelessWidget {
-  const _StarChip({required this.stars});
-  final int stars;
-
-  @override
-  Widget build(BuildContext context) =>
-      GlassPill(icon: '⭐', label: displayDigits(stars));
 }
 
 class _ContinueCard extends StatelessWidget {
@@ -222,11 +217,12 @@ class _ContinueCard extends StatelessWidget {
               children: [
                 Text(title,
                     key: const Key('continue_title'),
-                    maxLines: 1,
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
                         color: AppColors.navy,
-                        fontSize: 22,
+                        fontSize: 20,
+                        height: 1.25,
                         fontWeight: FontWeight.w800)),
                 const SizedBox(height: 8),
                 GlossyBar(

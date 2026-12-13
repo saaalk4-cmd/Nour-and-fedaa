@@ -7,6 +7,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/tactile.dart';
 import '../../data/providers.dart';
 import '../../domain/arabic_digits.dart';
+import '../session/journey_lands.dart';
 import 'level_up_card.dart';
 
 /// شريط التنقل السفلي: كبسولة عائمة، والتبويب الحالي ذهبي.
@@ -198,9 +199,14 @@ class SectionCard extends StatelessWidget {
   }
 }
 
-/// «حصة اليوم» من منهج السنة: رقم الحصة ووحدتها ودرساها.
+/// «حصة اليوم» من منهج السنة: لوحة أرض الوحدة من رحلة براق، فوقها رقم الحصة
+/// والوحدة ودرساها، وزر تشغيل ذهبي ينبض.
 class TodaySessionCard extends ConsumerWidget {
   const TodaySessionCard({super.key});
+
+  static const _shadow = [
+    Shadow(color: Color(0x99000000), blurRadius: 8, offset: Offset(0, 2)),
+  ];
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -210,108 +216,292 @@ class TodaySessionCard extends ConsumerWidget {
     final today = ref.watch(todaySessionProvider).valueOrNull;
     if (today == null) return const SizedBox.shrink();
     final s = today.session;
+    final land = landForUnit(s.unit);
     final doneCount = s.lessons.where(today.done.contains).length;
     return Padding(
       padding: const EdgeInsets.only(bottom: 16),
       child: Tactile(
         tapKey: const Key('today_session_card'),
-        color: AppColors.terracotta,
+        color: shade(land.tint, -0.3),
+        border: Colors.white.withValues(alpha: 0.85),
+        gradient: false,
         depth: 7,
-        padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+        radius: 28,
+        padding: EdgeInsets.zero,
         onTap: () => context.push('/session/${s.n}'),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(27),
+          child: SizedBox(
+            height: 184,
+            child: Stack(
+              fit: StackFit.expand,
               children: [
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                Image.asset(land.asset,
+                    fit: BoxFit.cover,
+                    alignment: const Alignment(0, 0.2),
+                    excludeFromSemantics: true,
+                    errorBuilder: (_, __, ___) => ColoredBox(color: land.tint)),
+                DecoratedBox(
                   decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.2),
-                    borderRadius: BorderRadius.circular(12),
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        Colors.black.withValues(alpha: 0.08),
+                        Colors.black.withValues(alpha: 0.05),
+                        Colors.black.withValues(alpha: 0.62),
+                      ],
+                      stops: const [0, 0.4, 1],
+                    ),
                   ),
-                  child: Text(
-                      'الحصة ${displayDigits(s.n)} من ${displayDigits(today.total)}',
-                      style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 13,
-                          fontWeight: FontWeight.w800)),
                 ),
-                const Spacer(),
-                IconButton(
-                  key: const Key('course_map_button'),
-                  tooltip: 'خريطة المنهج',
-                  visualDensity: VisualDensity.compact,
-                  padding: EdgeInsets.zero,
-                  constraints:
-                      const BoxConstraints(minWidth: 40, minHeight: 40),
-                  onPressed: () => context.push('/course'),
-                  icon: const Icon(Icons.map_rounded, color: Colors.white),
-                ),
-              ],
-            ),
-            Row(
-              children: [
-                Expanded(
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text('حصة اليوم',
-                          style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 28,
-                              height: 1.2,
-                              fontWeight: FontWeight.w800)),
-                      Text(s.unitTitle,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                              color: Colors.white.withValues(alpha: 0.9),
-                              fontSize: 16)),
+                      Row(
+                        children: [
+                          _GlassChip(
+                              'الحصة ${displayDigits(s.n)} من ${displayDigits(today.total)}'),
+                          const SizedBox(width: 6),
+                          Expanded(
+                            child: Align(
+                              alignment: AlignmentDirectional.centerStart,
+                              child: _GlassChip('📍 ${land.name}'),
+                            ),
+                          ),
+                          Material(
+                            color: Colors.white.withValues(alpha: 0.28),
+                            shape: const CircleBorder(),
+                            child: IconButton(
+                              key: const Key('course_map_button'),
+                              tooltip: 'خريطة المنهج',
+                              visualDensity: VisualDensity.compact,
+                              constraints: const BoxConstraints(
+                                  minWidth: 40, minHeight: 40),
+                              onPressed: () => context.push('/course'),
+                              icon: const Icon(Icons.map_rounded,
+                                  color: Colors.white),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const Spacer(),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const Text('حصة اليوم',
+                                    style: TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 30,
+                                        height: 1.1,
+                                        fontWeight: FontWeight.w800,
+                                        shadows: _shadow)),
+                                Text(s.unitTitle,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 17,
+                                        fontWeight: FontWeight.w700,
+                                        shadows: _shadow)),
+                              ],
+                            ),
+                          ),
+                          const Breathing(child: PlayDisc(size: 64)),
+                        ],
+                      ),
+                      const SizedBox(height: 10),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: GlossyBar(
+                              value: s.lessons.isEmpty
+                                  ? 0
+                                  : doneCount / s.lessons.length,
+                              color: AppColors.sun,
+                              track: Colors.white.withValues(alpha: 0.3),
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          Text(
+                              '${displayDigits(doneCount)}/${displayDigits(s.lessons.length)} دروس',
+                              style: const TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w800,
+                                  shadows: _shadow)),
+                        ],
+                      ),
                     ],
                   ),
                 ),
-                Container(
-                  width: 58,
-                  height: 58,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    shape: BoxShape.circle,
-                    boxShadow: [
-                      BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.2),
-                          blurRadius: 8,
-                          offset: const Offset(0, 4)),
-                    ],
-                  ),
-                  child: const Icon(Icons.play_arrow_rounded,
-                      size: 40, color: AppColors.terracotta),
-                ),
               ],
             ),
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                Expanded(
-                  child: GlossyBar(
-                    value: s.lessons.isEmpty ? 0 : doneCount / s.lessons.length,
-                    color: AppColors.sun,
-                    track: Colors.black.withValues(alpha: 0.18),
-                  ),
-                ),
-                const SizedBox(width: 10),
-                Text(
-                    '${displayDigits(doneCount)}/${displayDigits(s.lessons.length)} دروس',
-                    style: const TextStyle(
-                        color: Colors.white, fontWeight: FontWeight.w800)),
-              ],
-            ),
-          ],
+          ),
         ),
       ),
     );
   }
+}
+
+class _GlassChip extends StatelessWidget {
+  const _GlassChip(this.text);
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+        decoration: BoxDecoration(
+          color: Colors.black.withValues(alpha: 0.28),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: Colors.white.withValues(alpha: 0.35)),
+        ),
+        child: Text(text,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+                color: Colors.white,
+                fontSize: 13,
+                fontWeight: FontWeight.w800)),
+      );
+}
+
+/// قرص تشغيل ذهبي بحافة بيضاء: زر «ابدأ» في بطاقات الرئيسية.
+class PlayDisc extends StatelessWidget {
+  const PlayDisc({super.key, this.size = 60});
+
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: const LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0xFFF8DDA4), AppColors.gold],
+          ),
+          border: Border.all(color: Colors.white, width: 3),
+          boxShadow: [
+            BoxShadow(
+                color: Colors.black.withValues(alpha: 0.3),
+                blurRadius: 10,
+                offset: const Offset(0, 4)),
+          ],
+        ),
+        child: Icon(Icons.play_arrow_rounded,
+            size: size * 0.66, color: AppColors.navy),
+      );
+}
+
+/// بلاطة قسم بلون القسم الزاهي: أيقونة مجسّمة كبيرة فوق هالة، والاسم أبيض.
+class WorldTile extends StatelessWidget {
+  const WorldTile({
+    super.key,
+    required this.title,
+    required this.color,
+    required this.onTap,
+    this.iconAsset,
+    this.emoji = '',
+    this.iconSize = 66,
+    this.titleSize = 19,
+  });
+
+  final String title;
+  final Color color;
+  final VoidCallback onTap;
+  final String? iconAsset;
+  final String emoji;
+  final double iconSize;
+  final double titleSize;
+
+  @override
+  Widget build(BuildContext context) => Tactile(
+        color: color,
+        border: shade(color, 0.14),
+        padding: EdgeInsets.zero,
+        onTap: onTap,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(25),
+          child: Stack(
+            children: [
+              // فقاعات زينة خافتة في الركنين.
+              PositionedDirectional(
+                top: -26,
+                end: -20,
+                child: _bubble(86, 0.16),
+              ),
+              PositionedDirectional(
+                bottom: -30,
+                start: -24,
+                child: _bubble(80, 0.10),
+              ),
+              Positioned.fill(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(8, 10, 8, 10),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Container(
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            gradient: RadialGradient(colors: [
+                              Colors.white.withValues(alpha: 0.45),
+                              Colors.white.withValues(alpha: 0),
+                            ]),
+                          ),
+                          padding: const EdgeInsets.all(6),
+                          child: iconAsset != null
+                              ? Image.asset(iconAsset!,
+                                  width: iconSize,
+                                  height: iconSize,
+                                  filterQuality: FilterQuality.medium,
+                                  excludeFromSemantics: true)
+                              : EmojiOrText(emoji, size: iconSize * 0.7),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          title,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: titleSize,
+                            fontWeight: FontWeight.w800,
+                            shadows: [
+                              Shadow(
+                                  color: shade(color, -0.25),
+                                  blurRadius: 4,
+                                  offset: const Offset(0, 2)),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+
+  Widget _bubble(double size, double alpha) => Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: Colors.white.withValues(alpha: alpha),
+        ),
+      );
 }
 
 /// تحدّي الأسرة: شريط واحد للأسرة كلها، بلا نصيب لكل طفل.

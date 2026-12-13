@@ -403,20 +403,24 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
     required IconData icon,
     required VoidCallback onTap,
     Color color = AppColors.navy,
+    double width = 64,
   }) =>
       Tactile(
         tapKey: key,
         color: color,
         radius: 32,
-        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 64),
+        padding: EdgeInsets.symmetric(vertical: 10, horizontal: width),
         onTap: onTap,
         // arrow_forward ينعكس تلقائيًا في RTL فيشير لليسار (للأمام).
         child: Icon(icon, size: 40, color: Colors.white),
       );
 
-  Widget _nextButton() => _wideButton(
+  /// [compact] في لوحة الرد: أضيق، وأخضر يكمّل فرحة الإجابة الصحيحة.
+  Widget _nextButton({bool compact = false}) => _wideButton(
         key: const Key('next_button'),
         icon: Icons.arrow_forward_rounded,
+        color: compact ? AppColors.leaf : AppColors.navy,
+        width: compact ? 34 : 64,
         onTap: _next,
       );
 
@@ -488,101 +492,154 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
   Widget _choose(LessonStep step) {
     final t = Theme.of(context).textTheme;
     return SafeArea(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          children: [
-            if (step.prompt != null)
-              PopIn(
-                child: EmojiOrText(step.prompt!,
-                    key: const Key('choose_prompt'),
-                    size: 110,
-                    style: const TextStyle(
-                        fontWeight: FontWeight.w800, color: AppColors.navy)),
+      child: Column(
+        children: [
+          Expanded(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(24, 24, 24, 16),
+              child: Column(
+                children: [
+                  if (step.prompt != null)
+                    PopIn(
+                      child: EmojiOrText(step.prompt!,
+                          key: const Key('choose_prompt'),
+                          size: 110,
+                          style: const TextStyle(
+                              fontWeight: FontWeight.w800,
+                              color: AppColors.navy)),
+                    ),
+                  if (!_textFree)
+                    _questionBubble(step.question!, t,
+                        mascot: !_solved && _wrong.isEmpty)
+                  else if (step.audio == null)
+                    // لا صوت بعد: السؤال بخط صغير ليقرأه ولي الأمر للطفل.
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: Text('👨‍👩‍👧 ${step.question!}',
+                          key: const Key('parent_reads_question'),
+                          textAlign: TextAlign.center,
+                          style: t.titleSmall?.copyWith(color: Colors.black54)),
+                    ),
+                  if (step.audio != null)
+                    IconButton(
+                      key: const Key('question_audio'),
+                      tooltip: 'اسمع السؤال',
+                      iconSize: _textFree ? 72 : 44,
+                      color: AppColors.navy,
+                      icon: const Icon(Icons.volume_up_rounded),
+                      onPressed: () =>
+                          ref.read(lessonAudioProvider).playAsset(step.audio!),
+                    ),
+                  const SizedBox(height: 24),
+                  Wrap(
+                    alignment: WrapAlignment.center,
+                    spacing: 16,
+                    runSpacing: 16,
+                    children: [
+                      for (var i = 0; i < step.options.length; i++)
+                        _optionTile(step, i),
+                    ],
+                  ),
+                ],
               ),
-            if (!_textFree)
-              _questionBubble(step.question!, t,
-                  mascot: !_solved && _wrong.isEmpty)
-            else if (step.audio == null)
-              // لا صوت بعد: السؤال بخط صغير ليقرأه ولي الأمر للطفل.
-              Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: Text('👨‍👩‍👧 ${step.question!}',
-                    key: const Key('parent_reads_question'),
-                    textAlign: TextAlign.center,
-                    style: t.titleSmall?.copyWith(color: Colors.black54)),
-              ),
-            if (step.audio != null)
-              IconButton(
-                key: const Key('question_audio'),
-                tooltip: 'اسمع السؤال',
-                iconSize: _textFree ? 72 : 44,
-                color: AppColors.navy,
-                icon: const Icon(Icons.volume_up_rounded),
-                onPressed: () =>
-                    ref.read(lessonAudioProvider).playAsset(step.audio!),
-              ),
-            const SizedBox(height: 24),
-            Wrap(
-              alignment: WrapAlignment.center,
-              spacing: 16,
-              runSpacing: 16,
-              children: [
-                for (var i = 0; i < step.options.length; i++)
-                  _optionTile(step, i),
-              ],
             ),
-            const SizedBox(height: 16),
-            // بعد الخطأ: الفانوس يفكّر مع الطفل، تشجيع لا لوم.
-            SizedBox(
-              height: 72,
-              child: _solved
-                  ? PopIn(
-                      child: Row(
-                        key: const Key('well_done'),
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const Mascot(size: 68, pose: MascotPose.cheer),
-                          const SizedBox(width: 8),
-                          _textFree
-                              ? EmojiOrText('⭐', size: 34)
-                              : Text('أحسنت!',
-                                  style: t.titleLarge
-                                      ?.copyWith(color: AppColors.leaf)),
-                        ],
-                      ),
-                    )
-                  : _wrong.isNotEmpty
-                      ? Row(
-                          key: const Key('try_again'),
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            const Mascot(size: 68, pose: MascotPose.think),
-                            const SizedBox(width: 8),
-                            _textFree
-                                ? EmojiOrText('🔁', size: 32)
-                                : Text('حاول مرة أخرى', style: t.titleLarge),
-                          ],
-                        )
-                      : null,
-            ),
-            const SizedBox(height: 16),
-            SizedBox(height: 72, child: _solved ? _nextButton() : null),
-          ],
-        ),
+          ),
+          _feedbackPanel(t),
+        ],
       ),
     );
   }
+
+  /// لوحة الرد تطلع من تحت وتفضل ظاهرة مهما طالت الخيارات: بعد الصح الفانوس
+  /// يفرح وزر «التالي» قدّام الطفل، وبعد الخطأ يفكّر معه (تشجيع بلا لوم).
+  Widget _feedbackPanel(TextTheme t) {
+    final Widget? panel = _solved
+        ? _panel(
+            key: const Key('well_done'),
+            color: const Color(0xFFE3F6DC),
+            edge: AppColors.leaf,
+            pose: MascotPose.cheer,
+            label: _textFree
+                ? EmojiOrText('⭐', size: 34)
+                : Text('أحسنت!',
+                    style: t.headlineSmall?.copyWith(
+                        color: shade(AppColors.leaf, -0.2),
+                        fontWeight: FontWeight.w800)),
+            action: _nextButton(compact: true),
+          )
+        : _wrong.isNotEmpty
+            ? _panel(
+                key: const Key('try_again'),
+                color: const Color(0xFFFFF4D8),
+                edge: AppColors.sun,
+                pose: MascotPose.think,
+                label: _textFree
+                    ? EmojiOrText('🔁', size: 32)
+                    : Text('حاول مرة أخرى',
+                        style: t.titleLarge?.copyWith(
+                            color: AppColors.navy,
+                            fontWeight: FontWeight.w800)),
+              )
+            : null;
+    final child = panel ??
+        const SizedBox(key: ValueKey('no_feedback'), width: double.infinity);
+    if (!StepTransition.animate) return child;
+    return AnimatedSwitcher(
+      duration: const Duration(milliseconds: 280),
+      switchInCurve: Curves.easeOutBack,
+      switchOutCurve: Curves.easeIn,
+      transitionBuilder: (c, a) => SlideTransition(
+        position: Tween(begin: const Offset(0, 1), end: Offset.zero).animate(a),
+        child: c,
+      ),
+      child: child,
+    );
+  }
+
+  Widget _panel({
+    required Key key,
+    required Color color,
+    required Color edge,
+    required MascotPose pose,
+    required Widget label,
+    Widget? action,
+  }) =>
+      Container(
+        key: key,
+        width: double.infinity,
+        padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
+        decoration: BoxDecoration(
+          color: color,
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+          border: Border(top: BorderSide(color: edge, width: 3)),
+          boxShadow: [
+            BoxShadow(
+                color: AppColors.navy.withValues(alpha: 0.12),
+                blurRadius: 16,
+                offset: const Offset(0, -4)),
+          ],
+        ),
+        child: Row(
+          children: [
+            Mascot(size: 64, pose: pose),
+            const SizedBox(width: 8),
+            Expanded(
+                child: Align(
+                    alignment: AlignmentDirectional.centerStart, child: label)),
+            if (action != null) action,
+          ],
+        ),
+      );
 
   Widget _optionTile(LessonStep step, int i) {
     final isRight = _solved && i == step.answer;
     final isWrong = _wrong.contains(i);
     final bg = isRight
-        ? const Color(0xFFDDF2D6)
+        ? const Color(0xFFC6EBB6)
         : isWrong
             ? Colors.grey.shade300
             : Colors.white;
-    return Shake(
+    final tile = Shake(
       trigger: isWrong ? 1 : 0,
       child: SparkleBurst(
         active: isRight,
@@ -631,6 +688,37 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
           ),
         ),
       ),
+    );
+    if (!isRight) return tile;
+    // الإجابة الصحيحة: شارة ✓ خضراء تقفز على ركنها.
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        tile,
+        PositionedDirectional(
+          top: -10,
+          end: -8,
+          child: PopIn(
+            child: Container(
+              width: 36,
+              height: 36,
+              decoration: BoxDecoration(
+                color: AppColors.leaf,
+                shape: BoxShape.circle,
+                border: Border.all(color: Colors.white, width: 3),
+                boxShadow: [
+                  BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.2),
+                      blurRadius: 6,
+                      offset: const Offset(0, 2)),
+                ],
+              ),
+              child: const Icon(Icons.check_rounded,
+                  color: Colors.white, size: 22),
+            ),
+          ),
+        ),
+      ],
     );
   }
 

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:buraq/core/feedback/sfx.dart';
 import 'package:buraq/core/widgets/celebration.dart';
 import 'package:buraq/core/widgets/tactile.dart';
+import 'package:buraq/core/widgets/world_sky.dart';
 import 'package:buraq/domain/friday.dart';
 import 'package:buraq/features/lesson/game_steps.dart';
 import 'package:buraq/features/lesson/lesson_backdrop.dart';
@@ -12,6 +13,8 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   Mascot.animate = false;
   StepTransition.animate = false;
   NightSky.animate = false;
+  WorldSky.animate = false;
+  Breathing.animate = false;
   Sfx.silent = true;
   GameShuffle.enabled = false;
   // يوم ثابت غير الجمعة، فلا تتغيّر الرئيسية حسب يوم تشغيل الاختبارات.

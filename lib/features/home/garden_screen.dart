@@ -1,3 +1,4 @@
+import 'dart:ui' as ui;
 import 'dart:math';
 
 import 'package:flutter/gestures.dart';
@@ -187,15 +188,19 @@ class _GardenScreenState extends ConsumerState<GardenScreen> {
       clipBehavior: Clip.none,
       alignment: Alignment.bottomCenter,
       children: [
-        // ظل ناعم تحت القطعة.
+        // ظل ناعم تحت القطعة: بيضاوي مموّه، لا لوح رمادي.
         Positioned(
-          bottom: -size * 0.02,
-          child: Container(
-            width: size * 0.7,
-            height: size * 0.12,
-            decoration: BoxDecoration(
-              color: Colors.black.withValues(alpha: dragging ? 0.08 : 0.14),
-              borderRadius: BorderRadius.all(Radius.elliptical(size, size)),
+          bottom: -size * 0.03,
+          child: ImageFiltered(
+            imageFilter: ui.ImageFilter.blur(sigmaX: 5, sigmaY: 3),
+            child: Container(
+              width: size * 0.62,
+              height: size * 0.13,
+              decoration: ShapeDecoration(
+                shape: const OvalBorder(),
+                color: const Color(0xFF2E4A1C)
+                    .withValues(alpha: dragging ? 0.14 : 0.26),
+              ),
             ),
           ),
         ),

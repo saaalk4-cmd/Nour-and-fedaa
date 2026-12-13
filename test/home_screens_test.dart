@@ -64,8 +64,9 @@ void main() {
             n: 5, unit: 1, unitTitle: 'أنا وربي', lessons: ['a', 'b']));
     await t.pumpAndSettle();
     expect(find.byKey(const Key('today_session_button')), findsOneWidget);
+    // درس تمّ صار زهرة، والآخر ما زال برعمًا.
     expect(find.text('🌸'), findsOneWidget);
-    expect(find.text('⚪'), findsOneWidget);
+    expect(find.text('🌱'), findsOneWidget);
     expect(t.takeException(), isNull);
   });
 

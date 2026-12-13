@@ -6,6 +6,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/brand_mark.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/tactile.dart';
+import '../../core/widgets/world_sky.dart';
 import '../../data/models/child.dart';
 import '../../domain/friday.dart';
 import '../../domain/arabic_digits.dart';
@@ -59,11 +60,15 @@ class TweenHome extends StatelessWidget {
   Widget build(BuildContext context) {
     final visible = appSections.where((s) => enabled[s.id] ?? true).toList();
 
+    final part = DayPart.now;
+    final dark = WorldSky.isDark(part);
+    final ink = WorldSky.ink(part);
     return Scaffold(
-      backgroundColor: AppColors.navy,
+      backgroundColor: WorldSky.base(part),
       extendBody: true,
-      bottomNavigationBar: const HomeTabs(),
-      body: NightSky(
+      bottomNavigationBar: HomeTabs(dark: dark),
+      body: WorldSky(
+        part: part,
         child: SafeArea(
           bottom: false,
           child: ListView(
@@ -73,7 +78,7 @@ class TweenHome extends StatelessWidget {
                 children: [
                   const BrandMark(width: 58),
                   const Spacer(),
-                  const ParentLockButton(color: AppColors.cream),
+                  ParentLockButton(color: ink),
                 ],
               ),
               Row(
@@ -85,18 +90,18 @@ class TweenHome extends StatelessWidget {
                       children: [
                         Text('السلام عليكم',
                             style: TextStyle(
-                                color: AppColors.gold.withValues(alpha: 0.95),
+                                color: WorldSky.accent(part),
                                 fontSize: 17,
                                 fontWeight: FontWeight.w700)),
                         Text('يا ${child.nickname}',
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                                color: AppColors.cream,
+                            style: TextStyle(
+                                color: ink,
                                 fontSize: 30,
                                 height: 1.15,
                                 fontWeight: FontWeight.w800)),
                         const SizedBox(height: 4),
-                        const DayGreetingLine(),
+                        DayGreetingLine(color: ink),
                       ],
                     ),
                   ),
@@ -105,7 +110,7 @@ class TweenHome extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               const TodaySessionCard(),
-              const FamilyChallengeCard(dark: true),
+              FamilyChallengeCard(dark: dark),
               Consumer(builder: (context, ref, _) {
                 final a = ref.watch(childActivityProvider).valueOrNull ??
                     const ChildActivity();
@@ -114,6 +119,7 @@ class TweenHome extends StatelessWidget {
                   children: [
                     Expanded(
                       child: _StatCard(
+                        dark: dark,
                         title: 'هدف اليوم',
                         value:
                             '${displayDigits(done)} من ${displayDigits(_dailyGoal)}',
@@ -132,6 +138,7 @@ class TweenHome extends StatelessWidget {
                     const SizedBox(width: 12),
                     Expanded(
                       child: _StatCard(
+                        dark: dark,
                         title: 'أيام متتالية',
                         value: displayDigits(a.streak),
                         leading: const Icon3D('flame', size: 48),
@@ -169,7 +176,9 @@ class TweenHome extends StatelessWidget {
                             width: 56,
                             margin: const EdgeInsetsDirectional.only(end: 10),
                             decoration: BoxDecoration(
-                              color: Colors.white.withValues(alpha: 0.07),
+                              color: dark
+                                  ? Colors.white.withValues(alpha: 0.07)
+                                  : Colors.white.withValues(alpha: 0.8),
                               borderRadius: BorderRadius.circular(18),
                               border: Border.all(
                                   color: AppColors.gold.withValues(
@@ -191,20 +200,30 @@ class TweenHome extends StatelessWidget {
                 physics: const NeverScrollableScrollPhysics(),
                 mainAxisSpacing: 12,
                 crossAxisSpacing: 12,
-                childAspectRatio: 1.35,
+                childAspectRatio: 1.25,
                 children: [
                   for (final s in visible)
-                    SectionCard(
-                      emoji: s.emoji,
-                      title: s.title,
-                      color: AppColors.cream,
-                      accent: s.color,
-                      iconAsset: s.iconAsset,
-                      soon: s.soon,
-                      emojiSize: 26,
-                      titleSize: 16,
-                      onTap: () => context.push('/section/${s.id}'),
-                    ),
+                    s.soon
+                        ? SectionCard(
+                            emoji: s.emoji,
+                            title: s.title,
+                            color: AppColors.cream,
+                            accent: s.color,
+                            iconAsset: s.iconAsset,
+                            soon: true,
+                            emojiSize: 26,
+                            titleSize: 16,
+                            onTap: () {},
+                          )
+                        : WorldTile(
+                            emoji: s.emoji,
+                            title: s.title,
+                            color: s.tile,
+                            iconAsset: s.iconAsset,
+                            iconSize: 58,
+                            titleSize: 17,
+                            onTap: () => context.push('/section/${s.id}'),
+                          ),
                 ],
               ),
             ],
@@ -220,19 +239,26 @@ class _StatCard extends StatelessWidget {
     required this.title,
     required this.value,
     required this.leading,
+    required this.dark,
   });
 
   final String title;
   final String value;
   final Widget leading;
+  final bool dark;
 
   @override
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: 0.07),
+          color: dark
+              ? Colors.white.withValues(alpha: 0.07)
+              : Colors.white.withValues(alpha: 0.9),
           borderRadius: BorderRadius.circular(22),
-          border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
+          border: Border.all(
+              color: dark
+                  ? Colors.white.withValues(alpha: 0.12)
+                  : AppColors.navy.withValues(alpha: 0.06)),
         ),
         child: Row(
           children: [
@@ -243,8 +269,9 @@ class _StatCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(title,
-                      style: const TextStyle(
-                          color: AppColors.gold,
+                      style: TextStyle(
+                          color:
+                              dark ? AppColors.gold : const Color(0xFF9A5A1C),
                           fontWeight: FontWeight.w700,
                           fontSize: 15)),
                   FittedBox(
@@ -252,8 +279,8 @@ class _StatCard extends StatelessWidget {
                     alignment: AlignmentDirectional.centerStart,
                     child: Text(value,
                         maxLines: 1,
-                        style: const TextStyle(
-                            color: AppColors.cream,
+                        style: TextStyle(
+                            color: dark ? AppColors.cream : AppColors.navy,
                             fontWeight: FontWeight.w800,
                             fontSize: 22)),
                   ),
