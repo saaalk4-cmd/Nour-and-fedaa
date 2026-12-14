@@ -1,0 +1,314 @@
+import 'dart:math';
+
+import 'package:buraq/data/models/child.dart';
+import 'package:buraq/data/providers.dart';
+import 'package:buraq/data/repositories/settings_repository.dart';
+import 'package:buraq/domain/balloon_game.dart';
+import 'package:buraq/features/home/play_corner.dart';
+import 'package:buraq/features/play/balloon_screen.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+
+class _MemSettings extends SettingsRepository {
+  final data = <String, String>{};
+  @override
+  Future<String?> read(String key) async => data[key];
+  @override
+  Future<void> write(String key, String value) async => data[key] = value;
+}
+
+Child _kid({int birthYear = 2020}) => Child(
+    id: 8,
+    nickname: 'مريم',
+    avatar: 'star',
+    birthYear: birthYear,
+    birthMonth: 1);
+
+/// يُجري الدور [seconds] ثانية ويجمع كل بالون ظهر فيه.
+/// [longestWait]: أطول مدة مرّت بلا بالون مطلوب ظاهر.
+({List<Balloon> all, double longestWait}) fly(BalloonRound r, double seconds,
+    {double dt = 0.05}) {
+  final seen = <int, Balloon>{for (final b in r.balloons) b.id: b};
+  var wait = 0.0;
+  var longest = 0.0;
+  for (var t = 0.0; t < seconds; t += dt) {
+    r.tick(dt);
+    for (final b in r.balloons) {
+      seen[b.id] = b;
+    }
+    final inSight = r.balloons.any((b) => b.target && !b.popped && b.y < 1.0);
+    wait = inSight ? 0 : wait + dt;
+    longest = max(longest, wait);
+  }
+  return (all: seen.values.toList(), longestWait: longest);
+}
+
+void main() {
+  group('balloon round', () {
+    test('the wanted letter is in sight from the start and keeps coming', () {
+      for (final l in BalloonLevel.values) {
+        for (var seed = 0; seed < 20; seed++) {
+          final r = BalloonRound.start(l, random: Random(seed));
+          expect(r.balloons.where((b) => b.target && b.y < 1.0), isNotEmpty);
+          final run = fly(r, 60);
+          final targets = run.all.where((b) => b.target).length;
+          expect(targets / run.all.length, greaterThan(0.3),
+              reason: '$l seed $seed');
+          expect(run.longestWait, lessThan(6), reason: '$l seed $seed');
+          // ما طار بلا فرقعة لا يُحسب خطأ.
+          expect(r.misses, 0);
+          expect(r.balloons.where((b) => !b.popped).length,
+              lessThanOrEqualTo(l.maxUp));
+        }
+      }
+    });
+
+    test('the letter pops; another balloon only shakes, counted once', () {
+      final r = BalloonRound(
+          level: BalloonLevel.medium, letter: 'ب', random: Random(1));
+      final t = r.balloons.firstWhere((b) => b.target);
+      final x = r.balloons.firstWhere((b) => !b.target);
+      expect(r.pop(x.id), PopResult.miss);
+      expect(r.pop(x.id), PopResult.miss);
+      expect(r.misses, 1);
+      expect(x.popped, isFalse);
+      expect(r.pop(t.id), PopResult.hit);
+      expect(r.pop(t.id), PopResult.ignored);
+      expect(r.hits, 1);
+      expect(r.pop(999), PopResult.ignored);
+    });
+
+    test('the round ends at its goal, and stars follow the mistakes', () {
+      final r = BalloonRound(
+          level: BalloonLevel.easy, letter: 'م', random: Random(2));
+      var guard = 0;
+      while (!r.done && guard++ < 20000) {
+        r.tick(0.05);
+        for (final b in [...r.balloons]) {
+          if (b.target && !b.popped && b.y < 1.0) r.pop(b.id);
+        }
+      }
+      expect(r.done, isTrue);
+      expect(r.hits, BalloonLevel.easy.goal);
+      expect(r.stars, 3);
+      for (final b in [...r.balloons]) {
+        expect(r.pop(b.id), PopResult.ignored);
+      }
+      // بعد النهاية لا بالونات جديدة، والباقي يطير.
+      fly(r, 30);
+      expect(r.balloons, isEmpty);
+      expect([
+        for (final m in [0, 1, 2, 3, 4, 9]) BalloonRound.starsFor(m)
+      ], [
+        3,
+        3,
+        2,
+        2,
+        1,
+        1
+      ]);
+    });
+
+    test('easy keeps look-alikes away; medium mixes them in', () {
+      const alike = {'ت', 'ث', 'ن', 'ي'};
+      final easy = fly(
+              BalloonRound(
+                  level: BalloonLevel.easy, letter: 'ب', random: Random(3)),
+              120)
+          .all;
+      expect(easy.where((b) => !b.target).map((b) => b.glyph).toSet(),
+          isNot(anyElement(isIn(alike))));
+      expect(easy.where((b) => b.target).map((b) => b.glyph).toSet(), {'ب'});
+
+      final medium = fly(
+              BalloonRound(
+                  level: BalloonLevel.medium, letter: 'ب', random: Random(3)),
+              120)
+          .all;
+      expect(medium.where((b) => !b.target).map((b) => b.glyph).toSet(),
+          anyElement(isIn(alike)));
+      expect(medium.every((b) => b.target == (b.glyph == 'ب')), isTrue);
+    });
+
+    test('hard shows the letter at the start, middle and end of a word', () {
+      final all = fly(
+              BalloonRound(
+                  level: BalloonLevel.hard, letter: 'ع', random: Random(4)),
+              120)
+          .all;
+      final targets = all.where((b) => b.target).map((b) => b.glyph).toSet();
+      expect(targets, containsAll(['عـ', 'ـعـ', 'ـع']));
+      expect(formsOf('ع'), containsAll(targets));
+      for (final b in all.where((b) => !b.target)) {
+        expect(b.glyph.replaceAll('ـ', ''), isNot('ع'));
+      }
+      expect(formsOf('د'), ['د', 'ـد']);
+      expect(formsOf('ب'), ['ب', 'بـ', 'ـبـ', 'ـب']);
+      expect(lookAlikesOf('ج'), ['ح', 'خ']);
+      expect(lookAlikesOf('م'), isEmpty);
+      expect(arabicLetters.toSet(), hasLength(28));
+    });
+
+    test('a long pause does not make the balloons jump', () {
+      final r = BalloonRound(
+          level: BalloonLevel.hard, letter: 'س', random: Random(5));
+      final before = {for (final b in r.balloons) b.id: b.y};
+      r.tick(30);
+      for (final b in r.balloons.where((b) => before.containsKey(b.id))) {
+        expect(
+            before[b.id]! - b.y, closeTo(BalloonLevel.hard.speed * 0.1, 1e-9));
+      }
+    });
+
+    test('a new round brings another letter', () {
+      for (var s = 0; s < 40; s++) {
+        expect(
+            BalloonRound.start(BalloonLevel.easy, avoid: 'ب', random: Random(s))
+                .letter,
+            isNot('ب'));
+      }
+      final letters = {
+        for (var s = 0; s < 200; s++)
+          BalloonRound.start(BalloonLevel.hard, random: Random(s)).letter
+      };
+      expect(letters.length, greaterThan(20));
+    });
+
+    test('the book keeps the best stars per level and ignores bad data', () {
+      final b = const BalloonBook()
+          .record(BalloonLevel.easy, 2)
+          .record(BalloonLevel.easy, 1)
+          .record(BalloonLevel.hard, 3);
+      final back = BalloonBook.decode(b.encode());
+      expect(back.starsOf(BalloonLevel.easy), 2);
+      expect(back.starsOf(BalloonLevel.medium), 0);
+      expect(back.starsOf(BalloonLevel.hard), 3);
+      for (final bad in [null, '', '{', '[]', '{"s":{"easy":9,"hard":"3"}}']) {
+        expect(BalloonBook.decode(bad).best, isEmpty, reason: '$bad');
+      }
+      expect(BalloonBook.key(7), 'balloons_7');
+    });
+  });
+
+  group('balloon screen', () {
+    Future<_MemSettings> open(WidgetTester t, {Child? kid}) async {
+      t.view.physicalSize = const Size(1080, 2340);
+      t.view.devicePixelRatio = 3;
+      addTearDown(t.view.reset);
+      final k = kid ?? _kid();
+      final s = _MemSettings();
+      await t.pumpWidget(ProviderScope(
+        overrides: [
+          selectedChildProvider.overrideWith((_) async => k),
+          selectedChildIdProvider.overrideWith((_) => k.id),
+          settingsRepositoryProvider.overrideWithValue(s),
+        ],
+        child: const MaterialApp(
+          home: Directionality(
+              textDirection: TextDirection.rtl,
+              child: BalloonGameScreen(seed: 1)),
+        ),
+      ));
+      await t.pump(const Duration(milliseconds: 100));
+      await t.pump(const Duration(milliseconds: 100));
+      return s;
+    }
+
+    /// مراكز بالونات [kind] (t مطلوب، x غيره) الظاهرة كلها داخل السماء.
+    Map<String, Offset> inSight(WidgetTester t, String kind) {
+      final field = t.getRect(find.byKey(const Key('balloon_field')));
+      final out = <String, Offset>{};
+      for (final e in find
+          .byWidgetPredicate((w) =>
+              w.key is ValueKey<String> &&
+              (w.key! as ValueKey<String>).value.startsWith('balloon_${kind}_'))
+          .evaluate()) {
+        final box = e.renderObject! as RenderBox;
+        final c = box.localToGlobal(box.size.center(Offset.zero));
+        if (field.deflate(12).contains(c)) {
+          out[(e.widget.key! as ValueKey<String>).value] = c;
+        }
+      }
+      return out;
+    }
+
+    testWidgets('a 6-year-old pops the letter six times and wins the stars',
+        (t) async {
+      final s = await open(t);
+      expect(find.text('بالونات الحروف'), findsOneWidget);
+      expect(find.text('فرقع البالونات التي عليها هذا الحرف'), findsOneWidget);
+      expect(find.byKey(const Key('balloon_forms')), findsNothing);
+
+      var guard = 0;
+      while (find.byKey(const Key('balloon_done')).evaluate().isEmpty &&
+          guard++ < 600) {
+        final hits = inSight(t, 't');
+        if (hits.isNotEmpty) await t.tapAt(hits.values.first);
+        await t.pump(const Duration(milliseconds: 100));
+      }
+      expect(find.byKey(const Key('balloon_done')), findsOneWidget);
+      // الاحتفال يبدأ مع الإطار التالي لآخر فرقعة.
+      await t.pump(const Duration(milliseconds: 100));
+      expect(find.byKey(const Key('confetti')), findsOneWidget);
+      expect(find.text('أحسنت! فرقعت كل بالونات الحرف'), findsOneWidget);
+      expect(
+          BalloonBook.decode(s.data[BalloonBook.key(8)])
+              .starsOf(BalloonLevel.medium),
+          3);
+
+      // مستوى أصعب: الحرف بأشكاله في الكلمة.
+      await t.tap(find.byKey(const Key('balloon_harder')));
+      await t.pump(const Duration(milliseconds: 100));
+      expect(find.byKey(const Key('balloon_done')), findsNothing);
+      expect(find.byKey(const Key('balloon_forms')), findsOneWidget);
+    });
+
+    testWidgets('little ones see no words, and a wrong balloon only shakes',
+        (t) async {
+      final semantics = t.ensureSemantics();
+      await open(t, kid: _kid(birthYear: 2023));
+      expect(find.text('بالونات الحروف'), findsNothing);
+      expect(find.byKey(const Key('balloon_hint')), findsNothing);
+      expect(find.byKey(const Key('balloon_letter')), findsOneWidget);
+
+      MapEntry<String, Offset>? wrong;
+      for (var i = 0; i < 150 && wrong == null; i++) {
+        final xs = inSight(t, 'x');
+        if (xs.isNotEmpty) {
+          wrong = xs.entries.first;
+        } else {
+          await t.pump(const Duration(milliseconds: 100));
+        }
+      }
+      expect(wrong, isNotNull);
+      await t.tapAt(wrong!.value);
+      await t.pump(const Duration(milliseconds: 100));
+      expect(find.byKey(Key(wrong.key)), findsOneWidget);
+      expect(find.bySemanticsLabel('فرقعت 0 من 5'), findsOneWidget);
+      semantics.dispose();
+    });
+
+    testWidgets('the play corner opens the balloons', (t) async {
+      t.view.physicalSize = const Size(1080, 2340);
+      t.view.devicePixelRatio = 3;
+      addTearDown(t.view.reset);
+      final router = GoRouter(routes: [
+        GoRoute(
+            path: '/',
+            builder: (_, __) => const Scaffold(
+                body: SingleChildScrollView(child: PlayCorner()))),
+        GoRoute(
+            path: '/balloons',
+            builder: (_, __) => const Scaffold(body: Text('balloons page'))),
+      ]);
+      await t.pumpWidget(MaterialApp.router(routerConfig: router));
+      await t.pump();
+      await t.tap(find.byKey(const Key('open_balloons')));
+      await t.pumpAndSettle();
+      expect(find.text('balloons page'), findsOneWidget);
+    });
+  });
+}

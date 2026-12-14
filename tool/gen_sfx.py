@@ -3,6 +3,7 @@
 تشغيل: python3 tool/gen_sfx.py
 """
 import math
+import random
 import struct
 import wave
 
@@ -57,6 +58,17 @@ def main():
     for k, f in enumerate([2093, 2637, 3136]):
         bell(f, 0.3, 14, 0.45 + 0.07 * k, b)
     write("cheer", b)
+
+    b = make(0.16)  # فرقعة بالون: نفخة قصيرة ثم «بُب» تهبط نغمتها
+    rnd = random.Random(7)
+    ph = 0.0
+    for i in range(len(b)):
+        t = i / SR
+        ph += 2 * math.pi * (170 + 650 * math.exp(-32 * t)) / SR
+        noise = (rnd.random() * 2 - 1) * math.exp(-150 * t)
+        bloop = math.exp(-30 * t) * math.sin(ph)
+        b[i] = (0.5 * noise + 0.85 * bloop) * min(1, t * 3000)
+    write("pop", b)
 
 
 if __name__ == "__main__":

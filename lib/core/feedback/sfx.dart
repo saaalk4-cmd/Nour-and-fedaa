@@ -14,7 +14,10 @@ enum SfxSound {
   step('sfx/step.wav', 0.25),
 
   /// نجمة بتظهر في المكافأة.
-  star('sfx/star.wav', 0.4);
+  star('sfx/star.wav', 0.4),
+
+  /// فرقعة بالون في «بالونات الحروف».
+  pop('sfx/pop.wav', 0.55);
 
   const SfxSound(this.asset, this.volume);
   final String asset;
@@ -50,7 +53,7 @@ class Sfx {
     switch (s) {
       case SfxSound.tap || SfxSound.step:
         HapticFeedback.selectionClick();
-      case SfxSound.correct || SfxSound.star:
+      case SfxSound.correct || SfxSound.star || SfxSound.pop:
         HapticFeedback.lightImpact();
       case SfxSound.wrong:
         HapticFeedback.mediumImpact();

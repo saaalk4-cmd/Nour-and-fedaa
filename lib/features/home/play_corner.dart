@@ -4,9 +4,11 @@ import 'package:go_router/go_router.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/tactile.dart';
 import '../../domain/arabic_digits.dart';
+import '../play/balloon_screen.dart';
 import 'garden_screen.dart';
 
-/// ركن اللعب في الرئيسية: حديقتي، لوّن، اكتب الحروف، ولعبة الذاكرة.
+/// ركن اللعب في الرئيسية: حديقتي، لوّن، اكتب الحروف، لعبة الذاكرة،
+/// وبالونات الحروف.
 /// [stars] يُظهر نجوم الطفل على بطاقة الحديقة (للبراعم).
 class PlayCorner extends StatelessWidget {
   const PlayCorner({super.key, this.stars});
@@ -26,21 +28,31 @@ class PlayCorner extends StatelessWidget {
           cacheWidth: 360,
           excludeFromSemantics: true,
           errorBuilder: (_, __, ___) => const SizedBox.shrink()),
-      art: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          const GardenPeek(size: 52),
-          if (stars != null) ...[
-            const SizedBox(width: 6),
-            const Icon3D('star', size: 22),
-            Text(displayDigits(stars!),
-                style: const TextStyle(
-                    color: AppColors.navy,
-                    fontSize: 18,
-                    fontWeight: FontWeight.w800)),
-          ],
-        ],
-      ),
+      art: const GardenPeek(size: 52),
+      // النجوم شارة في ركن البطاقة، فلا تصغر مع الرسمة في البطاقة الضيقة.
+      badge: stars == null
+          ? null
+          : Container(
+              key: const Key('garden_stars_badge'),
+              padding: const EdgeInsets.fromLTRB(6, 1, 6, 1),
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.92),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon3D('star', size: 16),
+                  const SizedBox(width: 2),
+                  Text(displayDigits(stars!),
+                      style: const TextStyle(
+                          color: AppColors.navy,
+                          fontSize: 15,
+                          height: 1.2,
+                          fontWeight: FontWeight.w800)),
+                ],
+              ),
+            ),
     );
     final coloring = _PlayCard(
       tapKey: const Key('open_coloring'),
@@ -98,23 +110,42 @@ class PlayCorner extends StatelessWidget {
       ),
       art: const _MemoryPeek(),
     );
+    final balloons = _PlayCard(
+      tapKey: const Key('open_balloons'),
+      color: const Color(0xFFDDF0FB),
+      title: 'بالونات',
+      onTap: () => context.push('/balloons'),
+      background: const DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0xFF9ED8FF), Color(0xFFEAF7FF)],
+          ),
+        ),
+      ),
+      art: const BalloonPeek(),
+    );
     return Padding(
       padding: const EdgeInsets.only(top: 14),
       child: Column(
         children: [
+          // صفّان بلا زيادة في طول الرئيسية: ثلاث بطاقات ثم اثنتان.
           Row(
             children: [
               Expanded(child: garden),
-              const SizedBox(width: 12),
+              const SizedBox(width: 10),
               Expanded(child: coloring),
+              const SizedBox(width: 10),
+              Expanded(child: trace),
             ],
           ),
           const SizedBox(height: 12),
           Row(
             children: [
-              Expanded(child: trace),
-              const SizedBox(width: 12),
               Expanded(child: memory),
+              const SizedBox(width: 12),
+              Expanded(child: balloons),
             ],
           ),
         ],
@@ -196,6 +227,7 @@ class _PlayCard extends StatelessWidget {
     required this.art,
     required this.onTap,
     required this.background,
+    this.badge,
   });
 
   final Key tapKey;
@@ -206,6 +238,9 @@ class _PlayCard extends StatelessWidget {
 
   /// لوحة خلف الرسمة (مرج الحديقة، ورق التلوين).
   final Widget background;
+
+  /// شارة صغيرة في ركن الرسمة (نجوم الحديقة للبراعم).
+  final Widget? badge;
 
   @override
   Widget build(BuildContext context) => Semantics(
@@ -239,6 +274,12 @@ class _PlayCard extends StatelessWidget {
                             child:
                                 FittedBox(fit: BoxFit.scaleDown, child: art)),
                       ),
+                      if (badge != null)
+                        Positioned(
+                          top: 3,
+                          left: 3,
+                          child: FittedBox(fit: BoxFit.scaleDown, child: badge),
+                        ),
                     ],
                   ),
                 ),
