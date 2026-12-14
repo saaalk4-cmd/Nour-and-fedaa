@@ -693,6 +693,8 @@ class _SceneView extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Stack(
+            // passthrough: اللوحة تملأ العرض كما في العمود (لا تنكمش على محتواها).
+            fit: StackFit.passthrough,
             clipBehavior: Clip.none,
             children: [
               _picture(),
@@ -761,6 +763,7 @@ class _SceneView extends StatelessWidget {
       );
     }
     return Container(
+      key: Key('story_panel_$index'),
       height: 230,
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(

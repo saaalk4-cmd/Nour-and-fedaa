@@ -603,6 +603,8 @@ void main() {
         audio: audio, quran: quran, child: _kid(6), surah: fake));
     await _settle(t);
     expect(audio.played, ['assets/audio/stories/s_yunus_1.mp3']);
+    // لوحة المشهد بلا رسمة تملأ عرض الصفحة (800 ناقص الحشو 20 من كل جانب).
+    expect(t.getSize(find.byKey(const Key('story_panel_0'))).width, 760);
     final stops = audio.stops;
     await t.ensureVisible(find.byKey(const Key('story_ayah_play')));
     await t.tap(find.byKey(const Key('story_ayah_play')));
