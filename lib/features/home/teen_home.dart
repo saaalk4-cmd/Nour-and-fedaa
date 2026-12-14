@@ -10,6 +10,7 @@ import '../../core/widgets/world_sky.dart';
 import '../../data/models/child.dart';
 import '../../domain/friday.dart';
 import '../../domain/arabic_digits.dart';
+import 'prayer_card.dart';
 import 'home_shared.dart';
 import '../ramadan/ramadan_screen.dart';
 import '../review/review_today_screen.dart';
@@ -59,6 +60,7 @@ class TeenHome extends StatelessWidget {
               DayGreetingLine(color: ink),
               const SizedBox(height: 14),
               const TodaySessionCard(),
+              const PrayerTodayCard(),
               if (FridayChallenge.isFriday()) const FridayChallengeCard(),
               const RamadanCard(),
               const ReviewTodayCard(),

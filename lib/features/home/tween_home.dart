@@ -11,6 +11,7 @@ import '../../data/models/child.dart';
 import '../../domain/friday.dart';
 import '../../domain/arabic_digits.dart';
 import 'home_shared.dart';
+import 'prayer_card.dart';
 import 'play_corner.dart';
 import '../stories/story_screens.dart';
 import '../ramadan/ramadan_screen.dart';
@@ -148,6 +149,7 @@ class TweenHome extends StatelessWidget {
                 );
               }),
               const SizedBox(height: 14),
+              const PrayerTodayCard(),
               FridayChallenge.isFriday()
                   ? const FridayChallengeCard()
                   : Consumer(

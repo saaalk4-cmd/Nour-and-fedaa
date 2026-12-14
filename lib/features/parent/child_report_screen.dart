@@ -14,6 +14,7 @@ import '../../domain/course_level.dart';
 import '../../domain/course_session.dart';
 import '../../domain/lesson.dart';
 import '../../domain/skills.dart';
+import '../home/prayer_card.dart';
 import '../home/sections.dart';
 import 'certificate.dart';
 import 'report_problem.dart';
@@ -268,6 +269,7 @@ class ChildReportScreen extends ConsumerWidget {
               ],
             ),
           ),
+        PrayerReportCard(child: r.child),
         if (r.askAbout != null)
           _Card(
             emoji: '💬',

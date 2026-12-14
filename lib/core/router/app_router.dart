@@ -9,6 +9,7 @@ import '../../features/adhkar/adhkar_cards_screen.dart';
 import '../../features/stories/story_screens.dart';
 import '../../features/trace/trace_screens.dart';
 import '../../features/play/memory_screen.dart';
+import '../../features/home/prayer_card.dart';
 import '../../features/recite/recite_screen.dart';
 import '../../features/ramadan/ramadan_screen.dart';
 import '../../features/qaida/qaida_screens.dart';
@@ -119,6 +120,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/qaida', builder: (_, __) => const QaidaScreen()),
       GoRoute(path: '/trace', builder: (_, __) => const TraceLettersScreen()),
       GoRoute(path: '/memory', builder: (_, __) => const MemoryGameScreen()),
+      GoRoute(path: '/prayers', builder: (_, __) => const PrayerWeekScreen()),
       GoRoute(
           path: '/trace/:i',
           builder: (_, s) => TraceLetterScreen(
