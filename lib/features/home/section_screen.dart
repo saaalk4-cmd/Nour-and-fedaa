@@ -12,6 +12,7 @@ import '../../domain/arabic_digits.dart';
 import '../../domain/age_band.dart';
 import '../../domain/lesson.dart';
 import '../qaida/qaida_screens.dart';
+import '../trace/trace_screens.dart';
 import 'sections.dart';
 
 /// شاشة القسم: تعرض دروسه للفئة الحالية، أو «قريبًا» إن لم توجد دروس بعد.
@@ -205,6 +206,7 @@ class _LessonList extends ConsumerWidget {
             ),
           ),
         if (qaida) const QaidaEntryTile(),
+        if (qaida) const TraceEntryTile(),
         if (cards)
           Padding(
             padding: const EdgeInsets.only(bottom: 18),

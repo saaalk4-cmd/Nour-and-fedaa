@@ -33,6 +33,8 @@ void main() {
           'qaida_$id',
           'garden_$id',
           'coloring_$id',
+          'trace_$id',
+          'memory_$id',
           'band_seen_$id',
           'ramadan_log_${id}_2026',
         ];

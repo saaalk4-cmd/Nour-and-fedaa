@@ -7,6 +7,8 @@ import '../../features/coloring/coloring_screens.dart';
 import '../../domain/coloring.dart';
 import '../../features/adhkar/adhkar_cards_screen.dart';
 import '../../features/stories/story_screens.dart';
+import '../../features/trace/trace_screens.dart';
+import '../../features/play/memory_screen.dart';
 import '../../features/recite/recite_screen.dart';
 import '../../features/ramadan/ramadan_screen.dart';
 import '../../features/qaida/qaida_screens.dart';
@@ -115,6 +117,12 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/ramadan', builder: (_, __) => const RamadanScreen()),
       GoRoute(path: '/review', builder: (_, __) => const ReviewTodayScreen()),
       GoRoute(path: '/qaida', builder: (_, __) => const QaidaScreen()),
+      GoRoute(path: '/trace', builder: (_, __) => const TraceLettersScreen()),
+      GoRoute(path: '/memory', builder: (_, __) => const MemoryGameScreen()),
+      GoRoute(
+          path: '/trace/:i',
+          builder: (_, s) => TraceLetterScreen(
+              index: int.tryParse(s.pathParameters['i'] ?? '') ?? 0)),
       GoRoute(
           path: '/qaida/:stage',
           builder: (_, state) => QaidaRoundScreen(
