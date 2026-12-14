@@ -270,6 +270,7 @@ class _PlayCard extends StatelessWidget {
         label: title,
         button: true,
         excludeSemantics: true,
+        onTap: onTap,
         child: Tactile(
           tapKey: tapKey,
           color: color,

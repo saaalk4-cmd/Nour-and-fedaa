@@ -375,6 +375,7 @@ class _MascotState extends State<Mascot> with TickerProviderStateMixin {
       button: true,
       label: 'فانوس براق',
       excludeSemantics: true,
+      onTap: _tapped,
       child: GestureDetector(
         key: const Key('mascot_tap'),
         behavior: HitTestBehavior.opaque,

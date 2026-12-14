@@ -30,6 +30,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
+import 'helpers/buttons_tappable.dart';
+
 class _MemSettings extends SettingsRepository {
   final data = <String, String>{};
   @override
@@ -111,6 +113,7 @@ void main() {
         t.view.physicalSize = Size(w * 2, h * 2);
         t.view.devicePixelRatio = 2;
         addTearDown(t.view.reset);
+        final sem = label == 'small phone' ? t.ensureSemantics() : null;
         final kid = _kid(e.value.$1);
         final s = _MemSettings();
         final day = DateTime.now();
@@ -166,6 +169,11 @@ void main() {
           await t.pump(const Duration(milliseconds: 100));
         }
         expect(t.takeException(), isNull);
+        if (sem != null) {
+          // وكل ما يُقرأ «زرًا» يقبل النقر من قارئ الشاشة.
+          await expectLater(t, meetsGuideline(buttonsTappableGuideline));
+          sem.dispose();
+        }
       });
     }
   }

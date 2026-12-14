@@ -220,9 +220,10 @@ class _GardenScreenState extends ConsumerState<GardenScreen> {
       top: p.y * h - size,
       width: size,
       height: size,
+      // قطعة في الحديقة تُسحب بالإصبع: صورة لقارئ الشاشة، لا زر.
       child: Semantics(
         label: item.name,
-        button: true,
+        image: true,
         excludeSemantics: true,
         child: GestureDetector(
           key: Key('garden_item_$i'),
@@ -432,6 +433,7 @@ class _ShopBar extends StatelessWidget {
             button: true,
             selected: sel,
             excludeSemantics: true,
+            onTap: onTap == null ? null : () => onTap!(item),
             child: GestureDetector(
               key: Key('shop_${item.id}'),
               onTap: onTap == null ? null : () => onTap!(item),

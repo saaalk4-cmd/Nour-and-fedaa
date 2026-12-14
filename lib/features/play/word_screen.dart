@@ -459,6 +459,7 @@ class _Tiles extends StatelessWidget {
                     label: 'حرف ${t.letter}',
                     button: true,
                     excludeSemantics: true,
+                    onTap: t.used ? null : () => onTap(t),
                     child: Tactile(
                       tapKey: Key('word_tile_${t.id}'),
                       color: Colors.white,
@@ -570,6 +571,7 @@ class _LevelChip extends StatelessWidget {
         selected: selected,
         button: true,
         excludeSemantics: true,
+        onTap: onTap,
         child: Tactile(
           tapKey: Key('word_level_${level.name}'),
           color: selected ? _orange : Colors.white,
@@ -680,6 +682,7 @@ class _PanelButton extends StatelessWidget {
         label: label,
         button: true,
         excludeSemantics: true,
+        onTap: onTap,
         child: Tactile(
           color: color,
           radius: 40,

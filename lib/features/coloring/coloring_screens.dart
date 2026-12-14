@@ -108,6 +108,7 @@ class _ColoringBookState extends ConsumerState<ColoringBookScreen>
             label: p.name,
             button: true,
             excludeSemantics: true,
+            onTap: child == null ? null : () => _open(p.id, child.id),
             child: Tactile(
               tapKey: Key('coloring_page_${p.id}'),
               color: Colors.white,
@@ -544,6 +545,7 @@ class _Swatch extends StatelessWidget {
       button: true,
       selected: selected,
       excludeSemantics: true,
+      onTap: onTap,
       child: GestureDetector(
         key: Key('coloring_color_$index'),
         onTap: onTap,

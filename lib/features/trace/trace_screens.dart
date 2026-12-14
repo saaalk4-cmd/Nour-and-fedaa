@@ -338,6 +338,7 @@ class _LetterTile extends StatelessWidget {
           : '${displayDigits(stars)} من ${displayDigits(3)} نجوم',
       button: true,
       excludeSemantics: true,
+      onTap: onTap,
       child: Tactile(
         tapKey: Key('trace_letter_$index'),
         color: stars > 0 ? Colors.white : _tiles[index % _tiles.length],
@@ -800,6 +801,7 @@ class _RoundButton extends StatelessWidget {
         button: true,
         enabled: onTap != null,
         excludeSemantics: true,
+        onTap: onTap,
         child: Opacity(
           opacity: onTap == null ? 0.35 : 1,
           child: Tactile(

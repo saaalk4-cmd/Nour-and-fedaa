@@ -687,6 +687,7 @@ class _LevelChip extends StatelessWidget {
         selected: selected,
         button: true,
         excludeSemantics: true,
+        onTap: onTap,
         child: Tactile(
           tapKey: Key('balloon_level_${level.name}'),
           color: selected ? const Color(0xFF2F7FD8) : Colors.white,
@@ -797,6 +798,7 @@ class _PanelButton extends StatelessWidget {
         label: label,
         button: true,
         excludeSemantics: true,
+        onTap: onTap,
         child: Tactile(
           color: color,
           radius: 40,

@@ -564,10 +564,19 @@ class _SessionDot extends ConsumerWidget {
     };
     final size = state == SessionState.current ? 76.0 : 64.0;
     final lip = shade(bg, -0.16);
+    final VoidCallback? open = state == SessionState.locked
+        ? null
+        : () async {
+            Sfx.play(SfxSound.tap);
+            await context.push('/session/${session.n}');
+            ref.invalidate(courseMapProvider);
+            ref.invalidate(todaySessionProvider);
+          };
     return Semantics(
       button: state != SessionState.locked,
       label: label,
       excludeSemantics: true,
+      onTap: open,
       child: SizedBox(
         width: 76,
         height: 82,
@@ -594,14 +603,7 @@ class _SessionDot extends ConsumerWidget {
               child: InkWell(
                 key: Key('course_session_${session.n}'),
                 customBorder: const CircleBorder(),
-                onTap: state == SessionState.locked
-                    ? null
-                    : () async {
-                        Sfx.play(SfxSound.tap);
-                        await context.push('/session/${session.n}');
-                        ref.invalidate(courseMapProvider);
-                        ref.invalidate(todaySessionProvider);
-                      },
+                onTap: open,
                 child: Center(
                   child: state == SessionState.locked
                       ? Icon(Icons.lock_rounded, size: 24, color: fg)

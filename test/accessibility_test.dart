@@ -10,6 +10,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'helpers/buttons_tappable.dart';
+
 /// قارئ الشاشة (TalkBack): كل زرار له اسم، وكل هدف لمس 48 بكسل على الأقل.
 Future<void> _check(WidgetTester t, Widget home,
     {List<Override> overrides = const []}) async {
@@ -27,6 +29,7 @@ Future<void> _check(WidgetTester t, Widget home,
   await t.pumpAndSettle();
   await expectLater(t, meetsGuideline(labeledTapTargetGuideline));
   await expectLater(t, meetsGuideline(androidTapTargetGuideline));
+  await expectLater(t, meetsGuideline(buttonsTappableGuideline));
   h.dispose();
 }
 

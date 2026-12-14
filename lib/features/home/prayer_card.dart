@@ -142,6 +142,7 @@ class _PrayerTodayCardState extends ConsumerState<PrayerTodayCard> {
                     label: 'صلواتي هذا الأسبوع',
                     button: true,
                     excludeSemantics: true,
+                    onTap: () => context.push('/prayers'),
                     child: IconButton(
                       key: const Key('open_prayer_week'),
                       onPressed: () => context.push('/prayers'),
@@ -208,6 +209,7 @@ class _PrayerDot extends StatelessWidget {
         checked: done,
         button: true,
         excludeSemantics: true,
+        onTap: onTap,
         child: GestureDetector(
           key: Key('prayer_${prayer.name}'),
           behavior: HitTestBehavior.opaque,
@@ -467,6 +469,7 @@ class _DayRow extends StatelessWidget {
                 checked: log.done(day, p),
                 button: editable,
                 excludeSemantics: true,
+                onTap: editable ? () => onToggle?.call(p) : null,
                 child: GestureDetector(
                   key: Key('prayer_${PrayerLog.dayKey(day)}_${p.name}'),
                   behavior: HitTestBehavior.opaque,

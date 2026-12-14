@@ -254,6 +254,7 @@ class _LevelChip extends StatelessWidget {
         selected: selected,
         button: true,
         excludeSemantics: true,
+        onTap: onTap,
         child: Tactile(
           tapKey: Key('memory_level_${level.name}'),
           color: selected ? const Color(0xFF8662CF) : Colors.white,
@@ -307,6 +308,7 @@ class _FlipCard extends StatelessWidget {
         label: up ? 'بطاقة مكشوفة' : 'بطاقة مقلوبة',
         button: !up,
         excludeSemantics: true,
+        onTap: up ? null : onTap,
         child: GestureDetector(
           onTap: onTap,
           child: TweenAnimationBuilder<double>(
@@ -486,6 +488,7 @@ class _PanelButton extends StatelessWidget {
         label: label,
         button: true,
         excludeSemantics: true,
+        onTap: onTap,
         child: Tactile(
           color: color,
           radius: 40,

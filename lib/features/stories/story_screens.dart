@@ -1012,6 +1012,7 @@ class _AyahBox extends ConsumerWidget {
                   button: true,
                   label: 'استمع للآية بصوت القارئ',
                   excludeSemantics: true,
+                  onTap: () => onRecite!([for (final a in ayahs) a.audioUrl]),
                   child: Tactile(
                     tapKey: const Key('story_ayah_play'),
                     color: AppColors.leaf,

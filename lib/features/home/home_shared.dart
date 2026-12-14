@@ -51,7 +51,8 @@ class HomeTabs extends StatelessWidget {
             for (var i = 0; i < _tabs.length; i++)
               Expanded(
                 child: Semantics(
-                  button: true,
+                  // التبويب الحالي «محدد» فقط: لا شيء يُفعَّل بالنقر عليه.
+                  button: _tabs[i].$3 != null,
                   selected: i == 0,
                   child: InkWell(
                     borderRadius: BorderRadius.circular(22),

@@ -13,6 +13,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'helpers/buttons_tappable.dart';
+
 Child _childBornYearsAgo(int years) => Child(
       id: 1,
       nickname: 'نجمة',
@@ -163,6 +165,7 @@ void main() {
       await _show(t, homeForBand(_childBornYearsAgo(age), const {}));
       await expectLater(t, meetsGuideline(labeledTapTargetGuideline));
       await expectLater(t, meetsGuideline(androidTapTargetGuideline));
+      await expectLater(t, meetsGuideline(buttonsTappableGuideline));
       h.dispose();
     });
   }

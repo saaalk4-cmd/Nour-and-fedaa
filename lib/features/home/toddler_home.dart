@@ -187,6 +187,7 @@ class _TodaySessionButton extends ConsumerWidget {
         label: 'حصة اليوم',
         button: true,
         excludeSemantics: true,
+        onTap: () => context.push('/session/${s.n}'),
         child: Tactile(
           tapKey: const Key('today_session_button'),
           color: shade(land.tint, -0.3),
