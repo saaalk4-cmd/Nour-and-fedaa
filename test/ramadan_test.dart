@@ -39,6 +39,33 @@ void main() {
     expect(Ramadan.showCard(start, DateTime(2027, 3, 12)), isFalse);
   });
 
+  test('Ramadan moves every year by the Umm al-Qura calendar', () {
+    expect(
+        Ramadan.expectedStartFor(DateTime(2026, 12, 14)), DateTime(2027, 2, 8));
+    // في رمضان نفسه، وحتى ٣ شوّال، يبقى موعد هذه السنة.
+    expect(
+        Ramadan.expectedStartFor(DateTime(2027, 3, 1)), DateTime(2027, 2, 8));
+    expect(
+        Ramadan.expectedStartFor(DateTime(2027, 3, 10)), DateTime(2027, 2, 8));
+    // بعد العيد بأيام: رمضان القادم ١٤٤٩.
+    expect(
+        Ramadan.expectedStartFor(DateTime(2027, 3, 20)), DateTime(2028, 1, 28));
+    expect(
+        Ramadan.expectedStartFor(DateTime(2028, 12, 1)), DateTime(2029, 1, 16));
+  });
+
+  test('a parent shift counts for this year only', () {
+    final now = DateTime(2027, 1, 20);
+    expect(Ramadan.effectiveStart(null, now), DateTime(2027, 2, 8));
+    expect(Ramadan.effectiveStart(DateTime(2027, 2, 9), now),
+        DateTime(2027, 2, 9));
+    expect(Ramadan.effectiveStart(DateTime(2027, 2, 7), now),
+        DateTime(2027, 2, 7));
+    // اختيار سنة ماضية لا يعلق: في ٢٠٢٨ يرجع الموعد المحسوب.
+    expect(Ramadan.effectiveStart(DateTime(2027, 2, 9), DateTime(2028, 1, 1)),
+        DateTime(2028, 1, 28));
+  });
+
   test('the log survives saving and counts deeds and fasts', () {
     final log = RamadanLog()
         .toggle(1, RamadanDeed.pray)
@@ -108,7 +135,7 @@ void main() {
     for (var i = 0; i < 5; i++) {
       await t.pump(const Duration(milliseconds: 100));
     }
-    expect(RamadanLog.fromJson(settings.m['ramadan_log_3_2027']).on(5),
+    expect(RamadanLog.fromJson(settings.m['ramadan_log_3_1448']).on(5),
         {RamadanDeed.pray});
     expect(find.text('ما شاء الله! 1 من الأعمال الطيبة'), findsOneWidget);
   });
@@ -119,7 +146,7 @@ void main() {
     for (var i = 0; i < 5; i++) {
       await t.pump(const Duration(milliseconds: 100));
     }
-    expect(RamadanLog.fromJson(settings.m['ramadan_log_3_2027']).fasts[5],
+    expect(RamadanLog.fromJson(settings.m['ramadan_log_3_1448']).fasts[5],
         RamadanFast.half);
   });
 

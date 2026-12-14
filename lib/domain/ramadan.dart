@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'hijri.dart';
+
 /// أعمال طيبة عامة يختارها الطفل يوميًا في رمضان (بلا أحكام ولا وعود بأجر محدد).
 enum RamadanDeed {
   pray('🕌', 'صلّيت'),
@@ -27,8 +29,30 @@ enum RamadanFast {
 class Ramadan {
   Ramadan._();
 
-  /// موعد متوقّع حسابيًا لرمضان 1448 (قد يتغيّر يومًا برؤية الهلال، ويعدّله الأهل).
-  static final expectedStart = DateTime(2027, 2, 8);
+  /// أول رمضان الحالي أو القادم بتقويم أم القرى (قد يتغيّر يومًا برؤية
+  /// الهلال، ويعدّله الأهل). رمضان 1448 = ٨ فبراير ٢٠٢٧، ثم يتقدّم كل سنة.
+  static DateTime get expectedStart => expectedStartFor(now());
+
+  /// «موسم» رمضان يمتد حتى ٣ شوّال، فلا يقفز الموعد إلى السنة التالية
+  /// قبل أن ينتهي رمضان في البلاد التي تتأخر يومًا عن أم القرى.
+  static DateTime expectedStartFor(DateTime d) {
+    final h = HijriDate.of(d);
+    if (h == null) return _fallback;
+    final y =
+        h.month < 10 || (h.month == 10 && h.day <= 3) ? h.year : h.year + 1;
+    return HijriDate.toGregorian(y, 9, 1) ?? _fallback;
+  }
+
+  static final _fallback = DateTime(2027, 2, 8);
+
+  /// تعديل الأهل يُقبل إن كان قريبًا من موعد هذه السنة فقط؛ تعديل سنة
+  /// ماضية لا يعلق بالسنوات التالية.
+  static DateTime effectiveStart(DateTime? saved, [DateTime? d]) {
+    final e = expectedStartFor(d ?? now());
+    if (saved == null) return e;
+    final s = DateTime(saved.year, saved.month, saved.day);
+    return s.difference(e).inDays.abs() <= 2 ? s : e;
+  }
 
   static const days = 30;
 

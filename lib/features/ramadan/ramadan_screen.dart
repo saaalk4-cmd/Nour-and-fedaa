@@ -9,6 +9,7 @@ import '../../core/widgets/tactile.dart';
 import '../../data/providers.dart';
 import '../../domain/age_band.dart';
 import '../../domain/arabic_digits.dart';
+import '../../domain/hijri.dart';
 import '../../domain/ramadan.dart';
 
 const _night = Color(0xFF1F2A55);
@@ -17,11 +18,14 @@ const _moon = Color(0xFFF3C969);
 /// أول أيام رمضان: الموعد المتوقع، أو ما اختاره الأهل بعد رؤية الهلال.
 final ramadanStartProvider = FutureProvider<DateTime>((ref) async {
   final v = await ref.watch(settingsRepositoryProvider).read('ramadan_start');
-  return (v == null ? null : DateTime.tryParse(v)) ?? Ramadan.expectedStart;
+  return Ramadan.effectiveStart(v == null ? null : DateTime.tryParse(v));
 });
 
-String _logKey(int childId, DateTime start) =>
-    'ramadan_log_${childId}_${start.year}';
+/// سجل كل رمضان بسنته الهجرية (في ٢٠٣٠ يبدأ رمضانان في السنة الميلادية نفسها).
+String _logKey(int childId, DateTime start) {
+  final h = HijriDate.of(start.add(const Duration(days: 14)));
+  return 'ramadan_log_${childId}_${h?.year ?? start.year}';
+}
 
 final ramadanLogProvider =
     FutureProvider.autoDispose.family<RamadanLog, int>((ref, childId) async {

@@ -280,10 +280,23 @@ class _SourceTile extends StatelessWidget {
   }
 }
 
-const _months = {2: 'فبراير', 3: 'مارس'};
+const _months = [
+  'يناير',
+  'فبراير',
+  'مارس',
+  'أبريل',
+  'مايو',
+  'يونيو',
+  'يوليو',
+  'أغسطس',
+  'سبتمبر',
+  'أكتوبر',
+  'نوفمبر',
+  'ديسمبر',
+];
 
 String _ramadanLabel(DateTime d) =>
-    '${displayDigits(d.day)} ${_months[d.month] ?? d.month} ${displayDigits(d.year)}';
+    '${displayDigits(d.day)} ${_months[d.month - 1]} ${displayDigits(d.year)}';
 
 /// الموعد المتوقع حسابيًا، ويعدّله الأهل يومًا قبله أو بعده حسب رؤية الهلال في بلدهم.
 Future<void> _pickRamadanStart(BuildContext context, WidgetRef ref) async {
