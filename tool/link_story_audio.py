@@ -7,11 +7,17 @@
 القصة التي ينقصها مقطع واحد لا تُربط (لا يُقرأ نصفها).
 المسودات لا تُربط: صوتها يُولَّد بعد موافقة المراجع.
 
+توقيت الكلمات (للقراءة مع الراوي): ملف JSON بالشكل {path: [[word, start_ms, end_ms], ...]}
+كما تعيده ElevenLabs مع كل مقطع. يضيف "audio_marks" لكل مشهد (بداية كل كلمة من كلمات
+السرد بالمللي ثانية)، و"end_audio_marks" لكلمات العبرة (بعد «انتهت القصة.»).
+لا يُربط توقيت مقطع إلا إذا طابقت كلماته النص كلمةً كلمة.
+
 CLI:
-  python3 tool/link_story_audio.py         ← يربط ويطبع ما رُبط
-  python3 tool/link_story_audio.py texts   ← سطور path|text للمقاطع الناقصة (للتوليد)
+  python3 tool/link_story_audio.py              ← يربط ويطبع ما رُبط
+  python3 tool/link_story_audio.py texts        ← سطور path|text للمقاطع الناقصة (للتوليد)
+  python3 tool/link_story_audio.py marks W.json ← يربط توقيت الكلمات من الملف
 """
-import glob, json, os, sys
+import glob, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIC = ("مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — "
@@ -22,7 +28,7 @@ def clips(d):
     """(مسار، النص المنطوق) لكل صفحة في القصة بالترتيب."""
     out = [(f"assets/audio/stories/{d['id']}_{i}.mp3", s['narration'].strip())
            for i, s in enumerate(d['scenes'], 1)]
-    out.append((f"assets/audio/stories/{d['id']}_end.mp3", 'انتهت القصة. ' + d['lesson'].strip()))
+    out.append((f"assets/audio/stories/{d['id']}_end.mp3", HEAD + ' ' + d['lesson'].strip()))
     return out
 
 
@@ -38,6 +44,18 @@ def indent_of(f):
         fh.readline()
         line = fh.readline()
     return max(1, len(line) - len(line.lstrip(' ')))
+
+
+HEAD = 'انتهت القصة.'
+
+
+def write(f, d):
+    """يكتب القصة بإزاحة ملفها، ومصفوفات الأرقام (التوقيتات) في سطر واحد."""
+    text = json.dumps(d, ensure_ascii=False, indent=indent_of(f))
+    text = re.sub(r'\[\s*(-?\d+(?:,\s*-?\d+)*)\s*\]',
+                  lambda m: '[' + ', '.join(re.split(r',\s*', m.group(1))) + ']', text)
+    with open(f, 'w', encoding='utf-8') as fh:
+        fh.write(text + '\n')
 
 
 def link():
@@ -58,12 +76,43 @@ def link():
             if k == 'lesson':
                 out['end_audio'] = cs[-1][0]
                 out['audio_license'] = d.get('audio_license', LIC)
-        ind = indent_of(f)
-        with open(f, 'w', encoding='utf-8') as fh:
-            json.dump(out, fh, ensure_ascii=False, indent=ind)
-            fh.write('\n')
+        write(f, out)
         linked.append(d['id'])
     print('linked', len(linked), ' '.join(linked))
+
+
+def starts(words, path, text):
+    """بدايات كلمات النص في المقطع، أو None إن لم تطابق كلماته النص."""
+    got = words.get(path)
+    if not got or [w for w, _, _ in got] != text.split():
+        return None
+    return [int(st) for _, st, _ in got]
+
+
+def marks(path):
+    with open(path, encoding='utf-8') as fh:
+        words = json.load(fh)
+    done = []
+    for f, d in stories():
+        if not d.get('end_audio'):
+            continue
+        cs = clips(d)
+        got = [starts(words, p, t) for p, t in cs]
+        if any(g is None for g in got):
+            print('skip', d['id'], '(توقيت ناقص أو لا يطابق النص)')
+            continue
+        for sc, m in zip(d['scenes'], got):
+            sc['audio_marks'] = m
+        out = {}
+        for k, v in d.items():
+            if k == 'end_audio_marks':
+                continue
+            out[k] = v
+            if k == 'end_audio':
+                out['end_audio_marks'] = got[-1][len(HEAD.split()):]
+        write(f, out)
+        done.append(d['id'])
+    print('marked', len(done), ' '.join(done))
 
 
 def texts():
@@ -76,4 +125,9 @@ def texts():
 
 
 if __name__ == '__main__':
-    texts() if sys.argv[1:] == ['texts'] else link()
+    if sys.argv[1:] == ['texts']:
+        texts()
+    elif sys.argv[1:2] == ['marks'] and len(sys.argv) == 3:
+        marks(sys.argv[2])
+    else:
+        link()

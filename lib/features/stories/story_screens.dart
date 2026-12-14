@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import '../../core/widgets/emoji3d.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -381,15 +383,28 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
   late final LessonAudio _audio;
   late final QuranPlayer _quran;
 
+  /// القراءة مع الراوي: الصفحة التي يقرؤها الآن، والكلمة التي ينطقها فيها.
+  Story? _story;
+  int? _speaking;
+  int _word = -1;
+
+  /// يزيد مع كل مقطع أو إسكات، فلا يُطفئ مقطعٌ قديم انتهى تلوينَ الجديد.
+  int _clipRun = 0;
+  StreamSubscription<Duration>? _progress;
+
   @override
   void initState() {
     super.initState();
     _audio = ref.read(lessonAudioProvider);
     _quran = ref.read(quranPlayerProvider);
+    if (_audio case final AudioProgress p) {
+      _progress = p.position.listen(_onPosition);
+    }
   }
 
   @override
   void dispose() {
+    _progress?.cancel();
     _audio.stop();
     _quran.stop();
     _pages.dispose();
@@ -403,22 +418,63 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
   String? _clip(Story s, int page) =>
       page < s.scenes.length ? s.scenes[page].audio : s.endAudio;
 
+  /// توقيت كلمات الصفحة في صوتها.
+  List<int>? _marks(Story s, int page) =>
+      page < s.scenes.length ? s.scenes[page].audioMarks : s.endAudioMarks;
+
   void _say(Story s, int page) {
     _quran.stop();
     final clip = _clip(s, page);
     if (clip == null) {
-      _audio.stop();
-    } else {
-      _audio.playAsset(clip);
+      _hush();
+      return;
     }
+    final run = ++_clipRun;
+    setState(() {
+      _story = s;
+      _speaking = page;
+      _word = -1;
+    });
+    _audio.playAsset(clip).then((_) {
+      if (mounted && run == _clipRun) _clearWord();
+    });
   }
+
+  /// يسكت الراوي ويطفئ تلوين الكلمات.
+  Future<void> _hush() {
+    _clipRun++;
+    _clearWord();
+    return _audio.stop();
+  }
+
+  void _clearWord() {
+    if (_speaking == null && _word == -1) return;
+    setState(() {
+      _speaking = null;
+      _word = -1;
+    });
+  }
+
+  /// تتلوّن الكلمة التي ينطقها الراوي الآن.
+  void _onPosition(Duration d) {
+    final s = _story, page = _speaking;
+    if (!mounted || s == null || page == null) return;
+    final marks = _marks(s, page);
+    if (marks == null) return;
+    // سبق خفيف: تتلوّن الكلمة مع أول صوتها لا بعده.
+    final w = wordAt(marks, d.inMilliseconds + 80);
+    if (w != _word) setState(() => _word = w);
+  }
+
+  /// الكلمة الملوّنة في صفحة [page] (-1 = لا شيء).
+  int _wordOn(int page) => _speaking == page ? _word : -1;
 
   void _onPage(Story s, int i) {
     setState(() => _page = i);
     if (_readAloud ?? false) {
       _say(s, i);
     } else {
-      _audio.stop();
+      _hush();
       _quran.stop();
     }
   }
@@ -429,13 +485,13 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
     if (on) {
       _say(s, _page);
     } else {
-      _audio.stop();
+      _hush();
     }
   }
 
   /// تلاوة آيات المشهد بصوت القارئ، بعد إيقاف الراوي.
   Future<void> _recite(List<String> urls) async {
-    await _audio.stop();
+    await _hush();
     await _quran.stop();
     if (mounted) _quran.playAll(urls);
   }
@@ -509,12 +565,14 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
                         scene: s.scenes[i],
                         index: i,
                         palette: _Cover.paletteFor(s),
+                        word: _wordOn(i),
                         onSpeak:
                             s.scenes[i].audio == null ? null : () => _say(s, i),
                         onRecite: _recite,
                       ),
                     _EndView(
                       story: s,
+                      word: _wordOn(s.scenes.length),
                       onSpeak: s.endAudio == null
                           ? null
                           : () => _say(s, s.scenes.length),
@@ -560,6 +618,37 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
 }
 
 /// مفتاح «اقرأ لي» في أعلى القصة: ذهبي حين يقرأ الراوي.
+/// نص يقرؤه الراوي: الكلمة التي ينطقها الآن ملوّنة، ليتابعها الطفل بعينه.
+class _ReadAlongText extends StatelessWidget {
+  const _ReadAlongText(this.text,
+      {super.key, required this.word, required this.style});
+
+  final String text;
+  final int word;
+  final TextStyle style;
+
+  static const highlight =
+      TextStyle(color: Color(0xFFB4470B), backgroundColor: Color(0xFFFFE7A3));
+
+  @override
+  Widget build(BuildContext context) {
+    if (word < 0) {
+      return Text(text, textAlign: TextAlign.center, style: style);
+    }
+    final words = readAlongWords(text);
+    return Text.rich(
+      TextSpan(children: [
+        for (var i = 0; i < words.length; i++) ...[
+          if (i > 0) const TextSpan(text: ' '),
+          TextSpan(text: words[i], style: i == word ? highlight : null),
+        ],
+      ]),
+      textAlign: TextAlign.center,
+      style: style,
+    );
+  }
+}
+
 class _ReadAloudToggle extends StatelessWidget {
   const _ReadAloudToggle({required this.on, required this.onTap});
 
@@ -668,12 +757,16 @@ class _SceneView extends StatelessWidget {
     required this.scene,
     required this.index,
     required this.palette,
+    this.word = -1,
     this.onSpeak,
     this.onRecite,
   });
 
   final StoryScene scene;
   final int index;
+
+  /// الكلمة التي ينطقها الراوي الآن من السرد (-1 = لا شيء).
+  final int word;
 
   /// ألوان لوحة المشهد حين لا رسمة له (نفس ألوان غلاف القصة).
   final List<Color> palette;
@@ -727,8 +820,9 @@ class _SceneView extends StatelessWidget {
                       offset: const Offset(0, 4)),
                 ],
               ),
-              child: Text(scene.narration!,
-                  textAlign: TextAlign.center,
+              child: _ReadAlongText(scene.narration!,
+                  key: Key('story_text_$index'),
+                  word: word,
                   style: const TextStyle(
                       color: _ink,
                       fontSize: 22,
@@ -894,9 +988,12 @@ class _AyahBox extends ConsumerWidget {
 }
 
 class _EndView extends StatelessWidget {
-  const _EndView({required this.story, this.onSpeak});
+  const _EndView({required this.story, this.word = -1, this.onSpeak});
 
   final Story story;
+
+  /// الكلمة التي ينطقها الراوي الآن من العبرة (-1 = لا شيء).
+  final int word;
 
   /// يعيد صوت العبرة (null = لا صوت لها).
   final VoidCallback? onSpeak;
@@ -930,9 +1027,9 @@ class _EndView extends StatelessWidget {
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(22),
               ),
-              child: Text(story.lesson!,
+              child: _ReadAlongText(story.lesson!,
                   key: const Key('story_lesson'),
-                  textAlign: TextAlign.center,
+                  word: word,
                   style: const TextStyle(
                       color: _ink,
                       fontSize: 20,

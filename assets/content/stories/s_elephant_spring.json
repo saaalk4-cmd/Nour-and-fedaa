@@ -11,31 +11,36 @@
  "content_verified": true,
  "lesson": "الماء نعمة: لا نُسرف فيه، ونشارك به من يحتاج.",
  "end_audio": "assets/audio/stories/s_elephant_spring_end.mp3",
+ "end_audio_marks": [1985, 2543, 3866, 4122, 4702, 5944, 6827, 7175, 7396],
  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة.",
  "scenes": [
   {
    "emoji": "💦",
    "image": "assets/brand/stories/s_elephant_spring_1.webp",
    "narration": "في يوم حارّ، وجد الفيل الصغير نبعًا صافيًا، فأخذ يرشّ الماء في كل مكان ويلعب.",
-   "audio": "assets/audio/stories/s_elephant_spring_1.mp3"
+   "audio": "assets/audio/stories/s_elephant_spring_1.mp3",
+   "audio_marks": [0, 244, 557, 1962, 2438, 2902, 3529, 4052, 5422, 6014, 6455, 6885, 7105, 7430, 7964]
   },
   {
    "emoji": "🦌",
    "image": "assets/brand/stories/s_elephant_spring_2.webp",
    "narration": "وحين عطشت الغزالة والعصافير، وجدت الماء في النبع قد قلّ.",
-   "audio": "assets/audio/stories/s_elephant_spring_2.mp3"
+   "audio": "assets/audio/stories/s_elephant_spring_2.mp3",
+   "audio_marks": [0, 522, 1068, 1811, 3541, 4063, 4528, 4644, 5143, 5422]
   },
   {
    "emoji": "🐢",
    "image": "assets/brand/stories/s_elephant_spring_3.webp",
    "narration": "قالت السلحفاة الحكيمة: الماء قليل في الصيف يا صغيري، فلا نُضيّعه.",
-   "audio": "assets/audio/stories/s_elephant_spring_3.mp3"
+   "audio": "assets/audio/stories/s_elephant_spring_3.mp3",
+   "audio_marks": [0, 453, 1161, 3065, 3611, 4168, 4284, 4830, 4992, 6455, 6920]
   },
   {
    "emoji": "🐘",
    "image": "assets/brand/stories/s_elephant_spring_4.webp",
    "narration": "أخذ الفيل الماء بخرطومه بهدوء، وسقى أصحابه العطشى، وصار يأخذ من الماء قدر حاجته.",
-   "audio": "assets/audio/stories/s_elephant_spring_4.mp3"
+   "audio": "assets/audio/stories/s_elephant_spring_4.mp3",
+   "audio_marks": [0, 395, 801, 1219, 2125, 3309, 3843, 4447, 5677, 6177, 6629, 6803, 7233, 7605]
   }
  ]
 }

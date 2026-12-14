@@ -11,6 +11,7 @@
   "content_verified": true,
   "lesson": "إذا وقعنا في ضيق نلجأ إلى الله وندعوه، فهو يسمعنا وينجّي المؤمنين.",
   "end_audio": "assets/audio/stories/s_yunus_end.mp3",
+  "end_audio_marks": [2473, 2821, 3344, 3529, 4435, 5004, 5213, 5677, 7094, 7535, 8603, 9300],
   "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة.",
   "scenes": [
     {
@@ -21,7 +22,8 @@
         "from": 139,
         "to": 139
       },
-      "audio": "assets/audio/stories/s_yunus_1.mp3"
+      "audio": "assets/audio/stories/s_yunus_1.mp3",
+      "audio_marks": [0, 476, 917, 1567, 2194, 2635, 3274, 3576]
     },
     {
       "emoji": "⛵",
@@ -31,7 +33,8 @@
         "from": 140,
         "to": 140
       },
-      "audio": "assets/audio/stories/s_yunus_2.mp3"
+      "audio": "assets/audio/stories/s_yunus_2.mp3",
+      "audio_marks": [0, 534, 964, 1300, 2438, 3181, 3889]
     },
     {
       "emoji": "🐋",
@@ -41,7 +44,8 @@
         "from": 142,
         "to": 142
       },
-      "audio": "assets/audio/stories/s_yunus_3.mp3"
+      "audio": "assets/audio/stories/s_yunus_3.mp3",
+      "audio_marks": [0, 789]
     },
     {
       "emoji": "🌑",
@@ -51,7 +55,8 @@
         "from": 87,
         "to": 87
       },
-      "audio": "assets/audio/stories/s_yunus_4.mp3"
+      "audio": "assets/audio/stories/s_yunus_4.mp3",
+      "audio_marks": [0, 267, 2043, 2426, 2891, 3367]
     },
     {
       "emoji": "🏝️",
@@ -61,7 +66,8 @@
         "from": 88,
         "to": 88
       },
-      "audio": "assets/audio/stories/s_yunus_5.mp3"
+      "audio": "assets/audio/stories/s_yunus_5.mp3",
+      "audio_marks": [0, 743, 1184, 1892, 2775, 2984]
     },
     {
       "emoji": "🌿",
@@ -71,7 +77,8 @@
         "from": 145,
         "to": 146
       },
-      "audio": "assets/audio/stories/s_yunus_6.mp3"
+      "audio": "assets/audio/stories/s_yunus_6.mp3",
+      "audio_marks": [0, 580, 998, 1254, 1707, 2392, 2728, 4017, 4574, 4969, 5457, 6026, 6235]
     },
     {
       "emoji": "🏘️",
@@ -81,7 +88,8 @@
         "from": 147,
         "to": 148
       },
-      "audio": "assets/audio/stories/s_yunus_7.mp3"
+      "audio": "assets/audio/stories/s_yunus_7.mp3",
+      "audio_marks": [0, 685, 1080, 1358, 1904]
     }
   ]
 }

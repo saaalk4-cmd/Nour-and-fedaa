@@ -11,6 +11,7 @@
   "content_verified": true,
   "lesson": "نعبد الله وحده، ومن توكّل على الله حفظه.",
   "end_audio": "assets/audio/stories/s_ibrahim_end.mp3",
+  "end_audio_marks": [1916, 2380, 2763, 3866, 4272, 4923, 5143, 5631],
   "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة.",
   "scenes": [
     {
@@ -21,7 +22,8 @@
         "from": 52,
         "to": 52
       },
-      "audio": "assets/audio/stories/s_ibrahim_1.mp3"
+      "audio": "assets/audio/stories/s_ibrahim_1.mp3",
+      "audio_marks": [0, 348, 940, 1265, 2473, 3053, 4180, 4888, 5039, 5561, 5840]
     },
     {
       "emoji": "🌌",
@@ -31,7 +33,8 @@
         "from": 56,
         "to": 56
       },
-      "audio": "assets/audio/stories/s_ibrahim_2.mp3"
+      "audio": "assets/audio/stories/s_ibrahim_2.mp3",
+      "audio_marks": [0, 1254, 1602, 2438, 2728, 2995, 3796, 4307, 4714]
     },
     {
       "emoji": "🪓",
@@ -41,7 +44,8 @@
         "from": 58,
         "to": 58
       },
-      "audio": "assets/audio/stories/s_ibrahim_3.mp3"
+      "audio": "assets/audio/stories/s_ibrahim_3.mp3",
+      "audio_marks": [0, 673, 1440, 1834]
     },
     {
       "emoji": "🔥",
@@ -51,7 +55,8 @@
         "from": 68,
         "to": 68
       },
-      "audio": "assets/audio/stories/s_ibrahim_4.mp3"
+      "audio": "assets/audio/stories/s_ibrahim_4.mp3",
+      "audio_marks": [0, 662, 1892, 2624, 2844, 3541]
     },
     {
       "emoji": "❄️",
@@ -61,7 +66,8 @@
         "from": 69,
         "to": 69
       },
-      "audio": "assets/audio/stories/s_ibrahim_5.mp3"
+      "audio": "assets/audio/stories/s_ibrahim_5.mp3",
+      "audio_marks": [0, 499, 848, 1277, 1451, 2032, 2775, 3437, 4632, 5050]
     },
     {
       "emoji": "🌷",
@@ -71,7 +77,8 @@
         "from": 70,
         "to": 70
       },
-      "audio": "assets/audio/stories/s_ibrahim_6.mp3"
+      "audio": "assets/audio/stories/s_ibrahim_6.mp3",
+      "audio_marks": [0, 685, 1741, 2322, 2821, 3332, 3541]
     }
   ]
 }

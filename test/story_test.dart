@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -95,6 +96,34 @@ class _Audio implements LessonAudio {
 
   @override
   Future<void> stop() async => stops++;
+}
+
+/// راوٍ يعلن موضع التشغيل، ومقطعه لا ينتهي إلا حين يُنهيه الاختبار.
+class _ProgressAudio extends _Audio implements AudioProgress {
+  final _pos = StreamController<Duration>.broadcast(sync: true);
+  Completer<void>? _clip;
+
+  @override
+  Stream<Duration> get position => _pos.stream;
+
+  void at(int ms) => _pos.add(Duration(milliseconds: ms));
+  void finish() => _clip?.complete();
+
+  @override
+  Future<void> playAsset(String path) {
+    played.add(path);
+    return (_clip = Completer<void>()).future;
+  }
+}
+
+/// الكلمة الملوّنة الآن في نص الصفحة، أو null.
+String? _lit(WidgetTester t, String key) {
+  final text = t.widget<Text>(
+      find.descendant(of: find.byKey(Key(key)), matching: find.byType(Text)));
+  for (final c in (text.textSpan as TextSpan?)?.children ?? const []) {
+    if (c is TextSpan && c.style?.backgroundColor != null) return c.text;
+  }
+  return null;
 }
 
 /// قارئ وهمي: يسجّل الآيات المطلوب تلاوتها.
@@ -519,14 +548,109 @@ void main() {
         expect(sc.audio, 'assets/audio/stories/${s.id}_${i + 1}.mp3',
             reason: s.id);
         expect(File(sc.audio!).existsSync(), isTrue, reason: sc.audio);
+        // توقيت لكل كلمة (يتحقق fromJson أن عددها عدد كلمات السرد).
+        expect(sc.audioMarks, isNotNull, reason: sc.audio);
       }
       expect(s.endAudio, 'assets/audio/stories/${s.id}_end.mp3');
+      expect(s.endAudioMarks, isNotNull, reason: s.endAudio);
       expect(File(s.endAudio!).existsSync(), isTrue, reason: s.endAudio);
     }
     // المسودات بلا صوت: صوتها بعد موافقة المراجع.
     for (final s in _assetStories()) {
       if (!s.contentVerified) expect(s.narrated, isFalse, reason: s.id);
     }
+  });
+
+  test('word timings follow the text, word by word', () {
+    expect(readAlongWords(' ذهبت نملة  صغيرة '), ['ذهبت', 'نملة', 'صغيرة']);
+    expect(wordAt(const [100, 500, 900], 50), -1);
+    expect(wordAt(const [100, 500, 900], 100), 0);
+    expect(wordAt(const [100, 500, 900], 899), 1);
+    expect(wordAt(const [100, 500, 900], 5000), 2);
+
+    Map<String, dynamic> scene(List<int> marks, {String? audio = 'a.mp3'}) => {
+          'emoji': '🐜',
+          'narration': 'ذهبت نملة صغيرة',
+          if (audio != null) 'audio': audio,
+          'audio_marks': marks,
+        };
+    expect(StoryScene.fromJson(scene([0, 400, 900])).audioMarks, [0, 400, 900]);
+    // عدد مختلف، أو ترتيب مقلوب، أو توقيت بلا صوت: يُرفض.
+    expect(() => StoryScene.fromJson(scene([0, 400])), throwsFormatException);
+    expect(
+        () => StoryScene.fromJson(scene([0, 900, 400])), throwsFormatException);
+    expect(() => StoryScene.fromJson(scene([0, 400, 900], audio: null)),
+        throwsFormatException);
+
+    final end = {
+      ..._json(verified: true),
+      'lesson': 'الخير يعود إلينا',
+      'end_audio': 'e.mp3',
+      'audio_license': 'ElevenLabs',
+    };
+    expect(
+        Story.fromJson({
+          ...end,
+          'end_audio_marks': [0, 300, 700]
+        }).endAudioMarks,
+        [0, 300, 700]);
+    expect(
+        () => Story.fromJson({
+              ...end,
+              'end_audio_marks': [0, 300]
+            }),
+        throwsFormatException);
+  });
+
+  testWidgets('the word the narrator says lights up in the text', (t) async {
+    final audio = _ProgressAudio();
+    await t.pumpWidget(_reader('s_dove_ant', audio: audio, child: _kid(6)));
+    await _settle(t);
+    expect(audio.played, ['assets/audio/stories/s_dove_ant_1.mp3']);
+    expect(_lit(t, 'story_text_0'), isNull);
+    // «ذهبت نملة صغيرة إلى النهر لتشرب، …» كلمة بكلمة مع الصوت.
+    audio.at(0);
+    await t.pump();
+    expect(_lit(t, 'story_text_0'), 'ذهبت');
+    audio.at(1100);
+    await t.pump();
+    expect(_lit(t, 'story_text_0'), 'صغيرة');
+    audio.at(7000);
+    await t.pump();
+    expect(_lit(t, 'story_text_0'), 'الماء.');
+    // انتهى المقطع: لا كلمة ملوّنة.
+    audio.finish();
+    await t.pump();
+    await t.pump();
+    expect(_lit(t, 'story_text_0'), isNull);
+
+    // الصفحة التالية تتلوّن من أولها، وإطفاء «اقرأ لي» يطفئ التلوين.
+    await t.tap(find.byKey(const Key('story_next')));
+    await _settle(t);
+    audio.at(0);
+    await t.pump();
+    expect(_lit(t, 'story_text_1'), isNotNull);
+    await t.tap(find.byKey(const Key('story_read_aloud')));
+    await t.pump();
+    expect(_lit(t, 'story_text_1'), isNull);
+    audio.at(2000);
+    await t.pump();
+    expect(_lit(t, 'story_text_1'), isNull);
+
+    // العبرة: تتلوّن كلماتها بعد «انتهت القصة».
+    for (var i = 0; i < 3; i++) {
+      await t.tap(find.byKey(const Key('story_next')));
+      await _settle(t);
+    }
+    await t.ensureVisible(find.byKey(const Key('story_lesson_speak')));
+    await t.tap(find.byKey(const Key('story_lesson_speak')));
+    await t.pump();
+    audio.at(1000);
+    await t.pump();
+    expect(_lit(t, 'story_lesson'), isNull);
+    audio.at(2400);
+    await t.pump();
+    expect(_lit(t, 'story_lesson'), 'الخير');
   });
 
   testWidgets('the narrator reads each page to a six-year-old', (t) async {

@@ -13,8 +13,14 @@ abstract class LessonAudio {
   Future<void> stop();
 }
 
+/// مشغّل يعلن موضع المقطع الجاري، لتلوين الكلمة التي يقرؤها الراوي.
+abstract class AudioProgress {
+  /// موضع التشغيل في المقطع الجاري، يبدأ من الصفر مع كل مقطع.
+  Stream<Duration> get position;
+}
+
 /// إن كان للدرس ملف صوت يُشغَّل من assets، وإلا يُحاكى بانتظار قصير (لا صوت مرخّص بعد).
-class AssetLessonAudio implements LessonAudio {
+class AssetLessonAudio implements LessonAudio, AudioProgress {
   AssetLessonAudio({
     AudioPlayer? player,
     this.fallbackDuration = const Duration(seconds: 2),
@@ -56,6 +62,10 @@ class AssetLessonAudio implements LessonAudio {
 
   @override
   Future<void> stop() async => _player?.stop();
+
+  @override
+  Stream<Duration> get position =>
+      silent ? const Stream.empty() : _p.onPositionChanged;
 }
 
 final lessonAudioProvider = Provider<LessonAudio>((ref) {

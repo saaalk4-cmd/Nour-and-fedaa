@@ -11,31 +11,36 @@
  "content_verified": true,
  "lesson": "الخير الذي نصنعه يعود إلينا، وحتى الصغير يقدر أن يساعد.",
  "end_audio": "assets/audio/stories/s_dove_ant_end.mp3",
+ "end_audio_marks": [2345, 2844, 3204, 3936, 4389, 5875, 6432, 7082, 7755, 7930],
  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة.",
  "scenes": [
   {
    "emoji": "🐜",
    "image": "assets/brand/stories/s_dove_ant_1.webp",
    "narration": "ذهبت نملة صغيرة إلى النهر لتشرب، فزلّت قدمها ووقعت في الماء.",
-   "audio": "assets/audio/stories/s_dove_ant_1.mp3"
+   "audio": "assets/audio/stories/s_dove_ant_1.mp3",
+   "audio_marks": [0, 569, 1057, 1649, 1858, 2287, 3692, 4389, 5782, 6676, 6803]
   },
   {
    "emoji": "🍃",
    "image": "assets/brand/stories/s_dove_ant_2.webp",
    "narration": "رأتها حمامة من فوق الشجرة، فألقت لها ورقة خضراء. صعدت النملة على الورقة ونجت.",
-   "audio": "assets/audio/stories/s_dove_ant_2.mp3"
+   "audio": "assets/audio/stories/s_dove_ant_2.mp3",
+   "audio_marks": [0, 557, 1231, 1451, 1846, 3518, 4133, 4400, 4957, 6269, 6792, 7314, 7500, 8115]
   },
   {
    "emoji": "🐈",
    "image": "assets/brand/stories/s_dove_ant_3.webp",
    "narration": "وبعد أيام، نامت الحمامة على غصن قريب من الأرض، واقترب منها قطّ يريد أن يصطادها.",
-   "audio": "assets/audio/stories/s_dove_ant_3.mp3"
+   "audio": "assets/audio/stories/s_dove_ant_3.mp3",
+   "audio_marks": [0, 522, 1904, 2310, 3007, 3309, 3901, 4458, 4667, 6107, 6734, 7117, 7488, 7883, 8011]
   },
   {
    "emoji": "🕊️",
    "image": "assets/brand/stories/s_dove_ant_4.webp",
    "narration": "رأت النملة القطّ، فقرصته في قدمه! فقفز القطّ، واستيقظت الحمامة وطارت بسلام.",
-   "audio": "assets/audio/stories/s_dove_ant_4.mp3"
+   "audio": "assets/audio/stories/s_dove_ant_4.mp3",
+   "audio_marks": [0, 441, 975, 2043, 2949, 3181, 4389, 4992, 6095, 7024, 7732, 8336]
   }
  ]
 }

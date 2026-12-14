@@ -2,6 +2,36 @@ import 'dart:convert';
 
 import 'age_band.dart';
 
+/// كلمات النص كما يقرؤها الراوي: كل ما بين المسافات كلمة.
+List<String> readAlongWords(String text) => text.trim().split(RegExp(r'\s+'));
+
+/// الكلمة التي ينطقها الراوي عند [ms] من بداية المقطع (-1 قبل أول كلمة).
+int wordAt(List<int> marks, int ms) {
+  var i = -1;
+  while (i + 1 < marks.length && marks[i + 1] <= ms) {
+    i++;
+  }
+  return i;
+}
+
+/// توقيت بداية كل كلمة من [text] في صوت الراوي (بالمللي ثانية).
+List<int>? _marks(Object? raw, {String? audio, String? text}) {
+  if (raw == null) return null;
+  final marks = [for (final m in raw as List<dynamic>) m as int];
+  if (audio == null || text == null) {
+    throw const FormatException('توقيت كلمات بلا صوت أو بلا نص');
+  }
+  if (marks.length != readAlongWords(text).length) {
+    throw const FormatException('عدد التوقيتات لا يطابق كلمات النص');
+  }
+  for (var i = 1; i < marks.length; i++) {
+    if (marks[i] < marks[i - 1]) {
+      throw const FormatException('توقيت الكلمات غير مرتّب');
+    }
+  }
+  return marks;
+}
+
 /// آيات تُعرض في المشهد بالمرجع فقط؛ النص يُجلب من مصدر القرآن المرخّص.
 class AyahRef {
   const AyahRef(this.surah, this.from, this.to);
@@ -29,6 +59,7 @@ class StoryScene {
     this.narration,
     this.ayah,
     this.audio,
+    this.audioMarks,
   });
 
   final String emoji;
@@ -36,6 +67,9 @@ class StoryScene {
   final String? narration;
   final AyahRef? ayah;
   final String? audio;
+
+  /// بداية كل كلمة من السرد في [audio]، لتلوين الكلمة التي يقرؤها الراوي.
+  final List<int>? audioMarks;
 
   factory StoryScene.fromJson(Map<String, dynamic> j) {
     final narration = (j['narration'] as String?)?.trim();
@@ -45,12 +79,14 @@ class StoryScene {
     if ((narration == null || narration.isEmpty) && ayah == null) {
       throw const FormatException('مشهد بلا سرد ولا آيات');
     }
+    final audio = j['audio'] as String?;
     return StoryScene(
       emoji: j['emoji'] as String? ?? '📖',
       image: j['image'] as String?,
       narration: narration,
       ayah: ayah,
-      audio: j['audio'] as String?,
+      audio: audio,
+      audioMarks: _marks(j['audio_marks'], audio: audio, text: narration),
     );
   }
 }
@@ -68,6 +104,7 @@ class Story {
     required this.scenes,
     this.lesson,
     this.endAudio,
+    this.endAudioMarks,
     this.audioLicense,
   });
 
@@ -85,6 +122,9 @@ class Story {
 
   /// صوت الراوي لصفحة النهاية («انتهت القصة» ثم العبرة).
   final String? endAudio;
+
+  /// بداية كل كلمة من العبرة في [endAudio] (بعد «انتهت القصة»).
+  final List<int>? endAudioMarks;
 
   /// ترخيص صوت الراوي؛ إلزامي متى كان للقصة أي صوت.
   final String? audioLicense;
@@ -132,6 +172,8 @@ class Story {
       scenes: scenes,
       lesson: j['lesson'] as String?,
       endAudio: endAudio,
+      endAudioMarks: _marks(j['end_audio_marks'],
+          audio: endAudio, text: j['lesson'] as String?),
       audioLicense: license,
     );
   }

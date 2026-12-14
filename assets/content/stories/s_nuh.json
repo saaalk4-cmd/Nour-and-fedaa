@@ -11,6 +11,7 @@
   "content_verified": true,
   "lesson": "نطيع الله ونصبر على العمل الصالح، ولو سخر منا الناس.",
   "end_audio": "assets/audio/stories/s_nuh_end.mp3",
+  "end_audio_marks": [2566, 3065, 4087, 4911, 5132, 5631, 6931, 7396, 7848, 8139],
   "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة.",
   "scenes": [
     {
@@ -21,7 +22,8 @@
         "from": 37,
         "to": 37
       },
-      "audio": "assets/audio/stories/s_nuh_1.mp3"
+      "audio": "assets/audio/stories/s_nuh_1.mp3",
+      "audio_marks": [0, 372, 766, 1289, 1672, 2264, 2461, 3053]
     },
     {
       "emoji": "🔨",
@@ -31,7 +33,8 @@
         "from": 38,
         "to": 38
       },
-      "audio": "assets/audio/stories/s_nuh_2.mp3"
+      "audio": "assets/audio/stories/s_nuh_2.mp3",
+      "audio_marks": [0, 522, 1022, 1625, 2624, 3518, 4481, 4888, 5387]
     },
     {
       "emoji": "🦁",
@@ -41,7 +44,8 @@
         "from": 40,
         "to": 40
       },
-      "audio": "assets/audio/stories/s_nuh_3.mp3"
+      "audio": "assets/audio/stories/s_nuh_3.mp3",
+      "audio_marks": [0, 534, 940, 1115, 1614, 2995, 3274, 3622, 4168, 5294, 5689, 6072]
     },
     {
       "emoji": "⛵",
@@ -51,12 +55,14 @@
         "from": 41,
         "to": 41
       },
-      "audio": "assets/audio/stories/s_nuh_4.mp3"
+      "audio": "assets/audio/stories/s_nuh_4.mp3",
+      "audio_marks": [0, 685, 1428, 1718]
     },
     {
       "emoji": "🌊",
       "narration": "وجرت بهم السفينة في موج عالٍ كالجبال، والله يحفظهم.",
-      "audio": "assets/audio/stories/s_nuh_5.mp3"
+      "audio": "assets/audio/stories/s_nuh_5.mp3",
+      "audio_marks": [0, 569, 894, 1637, 1869, 2357, 2798, 3843, 4412]
     },
     {
       "emoji": "⛰️",
@@ -66,7 +72,8 @@
         "from": 44,
         "to": 44
       },
-      "audio": "assets/audio/stories/s_nuh_6.mp3"
+      "audio": "assets/audio/stories/s_nuh_6.mp3",
+      "audio_marks": [0, 325, 627, 964, 2113, 2415, 3007, 4296, 5387, 5689, 7036, 7802, 8487, 8684]
     }
   ]
 }
