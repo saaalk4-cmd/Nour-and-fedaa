@@ -523,9 +523,12 @@ class _TraceLetterState extends ConsumerState<TraceLetterScreen>
         child: SafeArea(
           top: false,
           child: LayoutBuilder(builder: (context, box) {
-            // اللوحة مربعة بأكبر حجم يترك مكانًا للأزرار تحتها.
-            final side =
-                min(box.maxWidth - 32, box.maxHeight - 270).clamp(160.0, 560.0);
+            // اللوحة مربعة بأكبر حجم يترك مكانًا للأزرار تحتها، ولجملة
+            // الفانوس التي تطول سطرًا مع الخط الكبير.
+            final grow = MediaQuery.textScalerOf(context).scale(100) / 100 - 1;
+            final reserve = 270 + 80 * grow.clamp(0.0, 1.0);
+            final side = min(box.maxWidth - 32, box.maxHeight - reserve)
+                .clamp(160.0, 560.0);
             return Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
