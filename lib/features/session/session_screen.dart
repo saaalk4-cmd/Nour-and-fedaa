@@ -254,12 +254,12 @@ class _LessonTile extends ConsumerWidget {
             height: 150,
             child: Row(
               children: [
-                const SizedBox(width: 18),
+                const SizedBox(width: 16),
                 Opacity(
                   opacity: locked ? 0.5 : 1,
-                  child: EmojiOrText(lesson?.icon ?? '⭐', size: 80),
+                  child: EmojiOrText(lesson?.icon ?? '⭐', size: 72),
                 ),
-                const SizedBox(width: 14),
+                const SizedBox(width: 12),
                 Expanded(
                   child: title != null
                       ? Text(title,
@@ -274,9 +274,9 @@ class _LessonTile extends ConsumerWidget {
                       : const SizedBox.shrink(),
                 ),
                 // مسافة تمنع العنوان من ملامسة الزر وهو ينبض.
-                const SizedBox(width: 12),
+                const SizedBox(width: 10),
                 state,
-                const SizedBox(width: 18),
+                const SizedBox(width: 16),
               ],
             ),
           ),
