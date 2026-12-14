@@ -210,6 +210,9 @@ class _QuizState extends ConsumerState<NextAyahQuizScreen> {
   int? _picked;
   bool _saved = false;
 
+  /// نتيجة كل سؤال أجاب عنه الطفل، لشريط التقدم.
+  final _results = <bool>[];
+
   bool get _finished => _qs != null && _i >= _qs!.length;
 
   void _pick(int option) {
@@ -218,6 +221,7 @@ class _QuizState extends ConsumerState<NextAyahQuizScreen> {
     Sfx.play(ok ? SfxSound.correct : SfxSound.wrong);
     setState(() {
       _picked = option;
+      _results.add(ok);
       if (ok) _correct++;
     });
   }
@@ -246,10 +250,15 @@ class _QuizState extends ConsumerState<NextAyahQuizScreen> {
   Widget build(BuildContext context) {
     final surah = ref.watch(surahProvider(widget.surah));
     return Scaffold(
-      backgroundColor: AppColors.cream,
+      backgroundColor: _paper,
       appBar: AppBar(
         backgroundColor: _teal,
         foregroundColor: Colors.white,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        flexibleSpace: const DecoratedBox(
+            decoration: BoxDecoration(gradient: _band),
+            child: SizedBox.expand()),
         title: Text(surah.valueOrNull?.name ?? 'أكمل الآية'),
       ),
       body: surah.when(
@@ -277,154 +286,384 @@ class _QuizState extends ConsumerState<NextAyahQuizScreen> {
     );
   }
 
-  Widget _question(NextAyahQuestion q, int total) => SafeArea(
-        child: Column(children: [
-          Expanded(
-            child: ListView(
-              key: ValueKey('quiz_page_$_i'),
-              padding: const EdgeInsets.fromLTRB(18, 14, 18, 24),
-              children: [
-                Text(
-                    'السؤال ${displayDigits(_i + 1)} من ${displayDigits(total)}',
-                    key: const Key('quiz_counter'),
+  Widget _question(NextAyahQuestion q, int total) {
+    final right = _picked == q.answer;
+    return SafeArea(
+      top: false,
+      child: Column(children: [
+        _ProgressBand(index: _i, total: total, results: _results),
+        Expanded(
+          child: ListView(
+            key: ValueKey('quiz_page_$_i'),
+            padding: const EdgeInsets.fromLTRB(18, 16, 18, 24),
+            children: [
+              _AyahFrame(
+                child: Text('${q.prompt} ﴿${displayDigits(q.promptNumber)}﴾',
+                    key: const Key('quiz_prompt'),
                     textAlign: TextAlign.center,
                     style: const TextStyle(
-                        color: AppColors.navy,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700)),
-                const SizedBox(height: 10),
-                Container(
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFE3F2F0),
-                    borderRadius: BorderRadius.circular(22),
-                  ),
-                  child: Text('${q.prompt} ﴿${displayDigits(q.promptNumber)}﴾',
-                      key: const Key('quiz_prompt'),
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                          fontFamily: 'AmiriQuran',
-                          fontSize: 24,
-                          height: 2.1,
-                          color: AppColors.navy)),
-                ),
-                const SizedBox(height: 14),
-                const Text('ما الآية التي تليها؟',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                        color: AppColors.navy,
-                        fontSize: 20,
-                        fontWeight: FontWeight.w800)),
-                const SizedBox(height: 12),
-                for (final (j, o) in q.options.indexed)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 10),
+                        fontFamily: 'AmiriQuran',
+                        fontSize: 25,
+                        height: 2.1,
+                        color: AppColors.navy)),
+              ),
+              const SizedBox(height: 14),
+              Row(
+                children: [
+                  Mascot(
+                      size: 58,
+                      pose: _picked == null
+                          ? MascotPose.think
+                          : right
+                              ? MascotPose.cheer
+                              : MascotPose.explain),
+                  const SizedBox(width: 8),
+                  const Expanded(child: _Bubble('ما الآية التي تليها؟')),
+                ],
+              ),
+              const SizedBox(height: 14),
+              for (final (j, o) in q.options.indexed)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: AnimatedOpacity(
+                    duration: const Duration(milliseconds: 250),
+                    // بعد الإجابة تبهت الآيات الأخرى، فتبقى العين على الصحيحة.
+                    opacity: _picked != null && j != q.answer && j != _picked
+                        ? 0.5
+                        : 1,
                     child: Tactile(
                       tapKey: Key('quiz_option_$j'),
                       color: _optionColor(q, j),
                       gradient: false,
                       sound: false,
-                      radius: 20,
-                      depth: 4,
-                      border: _teal.withValues(alpha: 0.35),
+                      radius: 22,
+                      depth: 5,
+                      padding: const EdgeInsets.fromLTRB(12, 6, 12, 6),
+                      border: _optionBorder(q, j),
                       onTap: () => _pick(j),
-                      child: SizedBox(
-                        width: double.infinity,
-                        child: Text(o,
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(
-                                fontFamily: 'AmiriQuran',
-                                fontSize: 21,
-                                height: 2,
-                                color: AppColors.navy)),
+                      child: Row(
+                        children: [
+                          _Mark(
+                              state: _picked == null
+                                  ? null
+                                  : j == q.answer
+                                      ? true
+                                      : j == _picked
+                                          ? false
+                                          : null),
+                          const SizedBox(width: 6),
+                          Expanded(
+                            child: Text(o,
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                    fontFamily: 'AmiriQuran',
+                                    fontSize: 21,
+                                    height: 2,
+                                    color: AppColors.navy)),
+                          ),
+                          // مساحة مقابلة للعلامة، فيبقى النص في المنتصف.
+                          const SizedBox(width: 34),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        if (_picked != null)
+          Container(
+            margin: const EdgeInsets.fromLTRB(16, 4, 16, 14),
+            padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
+            decoration: BoxDecoration(
+              color: right ? const Color(0xFFE3F6DC) : const Color(0xFFE8F1FB),
+              borderRadius: BorderRadius.circular(24),
+              border: Border.all(
+                  color: right ? AppColors.leaf : const Color(0xFF9CC3EA),
+                  width: 2),
+            ),
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              Text(
+                right
+                    ? 'أحسنت! ✔'
+                    : 'الآية الصحيحة باللون الأخضر، ستتذكرها في المرة القادمة',
+                key: const Key('quiz_feedback'),
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                    color: right ? const Color(0xFF2E7D32) : AppColors.navy,
+                    fontSize: 17,
+                    fontWeight: FontWeight.w800),
+              ),
+              const SizedBox(height: 10),
+              Tactile(
+                tapKey: const Key('quiz_next'),
+                color: _teal,
+                radius: 30,
+                depth: 6,
+                padding: const EdgeInsets.symmetric(vertical: 12),
+                onTap: _next,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(_i + 1 >= total ? 'النتيجة' : 'التالي',
+                        style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 19,
+                            fontWeight: FontWeight.w800)),
+                    const SizedBox(width: 6),
+                    const Icon(Icons.arrow_forward_rounded,
+                        color: Colors.white, size: 24),
+                  ],
+                ),
+              ),
+            ]),
+          ),
+      ]),
+    );
+  }
+
+  Color _optionColor(NextAyahQuestion q, int j) {
+    if (_picked == null) return Colors.white;
+    if (j == q.answer) return const Color(0xFFDDF3D5);
+    if (j == _picked) return const Color(0xFFFFE0E5);
+    return Colors.white;
+  }
+
+  Color _optionBorder(NextAyahQuestion q, int j) {
+    if (_picked != null && j == q.answer) return AppColors.leaf;
+    if (_picked != null && j == _picked) return const Color(0xFFE57C8E);
+    return _teal.withValues(alpha: 0.3);
+  }
+
+  Widget _result(int total) {
+    final passed = nextAyahPassed(_correct, total);
+    final ratio = total == 0 ? 0.0 : _correct / total;
+    final stars = ratio >= 1
+        ? 3
+        : ratio >= 0.6
+            ? 2
+            : ratio > 0
+                ? 1
+                : 0;
+    return ConfettiBurst(
+      play: passed,
+      child: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Mascot(
+                  size: 140,
+                  pose: passed ? MascotPose.cheer : MascotPose.think),
+              const SizedBox(height: 10),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  for (var s = 1; s <= 3; s++)
+                    s <= stars
+                        ? PopIn(
+                            delayMs: 150 * s,
+                            child: const Icon3D('star', size: 44))
+                        : Icon(Icons.star_rounded,
+                            size: 44,
+                            color: AppColors.navy.withValues(alpha: 0.15)),
+                ],
+              ),
+              const SizedBox(height: 6),
+              Text('${displayDigits(_correct)} من ${displayDigits(total)}',
+                  key: const Key('quiz_score'),
+                  style: const TextStyle(
+                      color: AppColors.navy,
+                      fontSize: 34,
+                      fontWeight: FontWeight.w900)),
+              const SizedBox(height: 8),
+              Text(
+                passed
+                    ? 'ما شاء الله! السورة ثابتة في ذاكرتك، نراجعها بعد مدة أطول'
+                    : 'لا بأس، استمع للسورة مرة أخرى، وسنراجعها معًا غدًا',
+                key: const Key('quiz_verdict'),
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                    color: AppColors.navy,
+                    fontSize: 19,
+                    height: 1.6,
+                    fontWeight: FontWeight.w700),
+              ),
+              const SizedBox(height: 20),
+              SizedBox(
+                width: 220,
+                child: Tactile(
+                  tapKey: const Key('quiz_done'),
+                  color: _teal,
+                  radius: 30,
+                  depth: 6,
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  onTap: () => context.pop(),
+                  child: const Center(
+                    child: Text('تم',
+                        style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 19,
+                            fontWeight: FontWeight.w800)),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// ورق المصحف الهادئ خلف المسابقة، وشريط القسم الأخضر المائل للزرقة.
+const _paper = Color(0xFFFBF6EA);
+const _band = LinearGradient(
+  begin: Alignment.centerRight,
+  end: Alignment.centerLeft,
+  colors: [Color(0xFF237A73), Color(0xFF3AA39A)],
+);
+
+/// شريط أعلى المسابقة: رقم السؤال، وقطعة لكل سؤال تتلون بنتيجته.
+class _ProgressBand extends StatelessWidget {
+  const _ProgressBand(
+      {required this.index, required this.total, required this.results});
+
+  final int index;
+  final int total;
+  final List<bool> results;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        width: double.infinity,
+        padding: const EdgeInsets.fromLTRB(20, 2, 20, 16),
+        decoration: const BoxDecoration(
+          gradient: _band,
+          borderRadius: BorderRadius.vertical(bottom: Radius.circular(28)),
+        ),
+        child: Column(
+          children: [
+            Text(
+                'السؤال ${displayDigits(index + 1)} من ${displayDigits(total)}',
+                key: const Key('quiz_counter'),
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700)),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                for (var k = 0; k < total; k++)
+                  Expanded(
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 300),
+                      height: 10,
+                      margin: const EdgeInsets.symmetric(horizontal: 3),
+                      decoration: BoxDecoration(
+                        color: k < results.length
+                            ? (results[k]
+                                ? const Color(0xFFA6E58A)
+                                : const Color(0xFFFFB3C0))
+                            : k == index
+                                ? Colors.white
+                                : Colors.white.withValues(alpha: 0.3),
+                        borderRadius: BorderRadius.circular(6),
                       ),
                     ),
                   ),
               ],
             ),
-          ),
-          if (_picked != null)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(18, 4, 18, 16),
-              child: Column(mainAxisSize: MainAxisSize.min, children: [
-                const SizedBox(height: 6),
-                Text(
-                  _picked == q.answer
-                      ? 'أحسنت! ✔'
-                      : 'الآية الصحيحة باللون الأخضر، ستتذكرها في المرة القادمة',
-                  key: const Key('quiz_feedback'),
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                      color: _picked == q.answer
-                          ? const Color(0xFF2E7D32)
-                          : AppColors.navy,
-                      fontSize: 17,
-                      fontWeight: FontWeight.w700),
-                ),
-                const SizedBox(height: 10),
-                FilledButton(
-                  key: const Key('quiz_next'),
-                  style: FilledButton.styleFrom(
-                      backgroundColor: _teal,
-                      minimumSize: const Size.fromHeight(54)),
-                  onPressed: _next,
-                  child: const Text('التالي',
-                      style:
-                          TextStyle(fontSize: 19, fontWeight: FontWeight.w800)),
-                ),
-              ]),
-            ),
-        ]),
-      );
-
-  Color _optionColor(NextAyahQuestion q, int j) {
-    if (_picked == null) return Colors.white;
-    if (j == q.answer) return const Color(0xFFC8E6C9);
-    if (j == _picked) return const Color(0xFFFFCDD2);
-    return Colors.white;
-  }
-
-  Widget _result(int total) {
-    final passed = nextAyahPassed(_correct, total);
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Mascot(
-                size: 140, pose: passed ? MascotPose.cheer : MascotPose.think),
-            const SizedBox(height: 14),
-            Text('${displayDigits(_correct)} من ${displayDigits(total)}',
-                key: const Key('quiz_score'),
-                style: const TextStyle(
-                    color: AppColors.navy,
-                    fontSize: 34,
-                    fontWeight: FontWeight.w900)),
-            const SizedBox(height: 8),
-            Text(
-              passed
-                  ? 'ما شاء الله! السورة ثابتة في ذاكرتك، نراجعها بعد مدة أطول'
-                  : 'لا بأس، استمع للسورة مرة أخرى، وسنراجعها معًا غدًا',
-              key: const Key('quiz_verdict'),
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                  color: AppColors.navy,
-                  fontSize: 19,
-                  height: 1.6,
-                  fontWeight: FontWeight.w700),
-            ),
-            const SizedBox(height: 18),
-            FilledButton(
-              key: const Key('quiz_done'),
-              style: FilledButton.styleFrom(
-                  backgroundColor: _teal, minimumSize: const Size(200, 54)),
-              onPressed: () => context.pop(),
-              child: const Text('تم',
-                  style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800)),
-            ),
           ],
         ),
+      );
+}
+
+/// إطار مزدوج بلون ذهبي كحاشية المصحف حول الآية.
+class _AyahFrame extends StatelessWidget {
+  const _AyahFrame({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.all(5),
+        decoration: BoxDecoration(
+          color: const Color(0xFFFFFDF6),
+          borderRadius: BorderRadius.circular(22),
+          border: Border.all(color: AppColors.gold, width: 2.5),
+          boxShadow: [
+            BoxShadow(
+                color: AppColors.navy.withValues(alpha: 0.1),
+                blurRadius: 10,
+                offset: const Offset(0, 4)),
+          ],
+        ),
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(14, 8, 14, 8),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(
+                color: AppColors.gold.withValues(alpha: 0.45), width: 1),
+          ),
+          child: child,
+        ),
+      );
+}
+
+/// فقاعة كلام الفانوس.
+class _Bubble extends StatelessWidget {
+  const _Bubble(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: _teal.withValues(alpha: 0.25), width: 1.5),
+        ),
+        child: Text(text,
+            style: const TextStyle(
+                color: AppColors.navy,
+                fontSize: 19,
+                fontWeight: FontWeight.w800)),
+      );
+}
+
+/// دائرة بجانب الخيار: فارغة قبل الإجابة، ✓ للصحيحة، ✗ لاختيار خطأ.
+/// أيقونة لا نص، فيبقى نص الآية وحده داخل الخيار.
+class _Mark extends StatelessWidget {
+  const _Mark({required this.state});
+
+  final bool? state;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = state;
+    if (s == null) {
+      return Container(
+        width: 28,
+        height: 28,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          border: Border.all(color: _teal.withValues(alpha: 0.35), width: 2),
+        ),
+      );
+    }
+    return PopIn(
+      child: Container(
+        width: 28,
+        height: 28,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: s ? AppColors.leaf : const Color(0xFFE57C8E),
+        ),
+        child: Icon(s ? Icons.check_rounded : Icons.close_rounded,
+            color: Colors.white, size: 20),
       ),
     );
   }
