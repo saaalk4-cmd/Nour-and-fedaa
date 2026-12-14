@@ -9,12 +9,16 @@ import 'tactile.dart';
 /// سماء الرئيسية تعيش مع يوم الطفل، مثل الفانوس: صبح فاتح بشمس وسحاب،
 /// ظهر أزرق صافٍ، مغرب برتقالي بأول النجوم، وليل كحلي بنجومه (هوية براق).
 class WorldSky extends StatefulWidget {
-  const WorldSky({super.key, required this.child, this.part});
+  const WorldSky({super.key, required this.child, this.part, this.sunX});
 
   final Widget child;
 
   /// فترة ثابتة (للمعاينة)؛ وإلا فحسب ساعة الجهاز.
   final DayPart? part;
+
+  /// موضع الشمس أفقيًا (نسبة من العرض) للشاشات التي في وسط أعلاها عنوان،
+  /// حتى لا يقع العنوان فوق الشمس. بدونها فمكان الرئيسية المعتاد.
+  final double? sunX;
 
   /// يُطفأ في الاختبارات لأن حركة السحاب لا تنتهي.
   static bool animate = true;
@@ -80,8 +84,8 @@ class _WorldSkyState extends State<WorldSky>
           child: RepaintBoundary(
             child: AnimatedBuilder(
               animation: _c,
-              builder: (_, __) =>
-                  CustomPaint(painter: _DaySkyPainter(p, _c.value)),
+              builder: (_, __) => CustomPaint(
+                  painter: _DaySkyPainter(p, _c.value, widget.sunX)),
             ),
           ),
         ),
@@ -111,9 +115,10 @@ class _WorldSkyState extends State<WorldSky>
 }
 
 class _DaySkyPainter extends CustomPainter {
-  _DaySkyPainter(this.part, this.t);
+  _DaySkyPainter(this.part, this.t, this.sunX);
 
   final DayPart part;
+  final double? sunX;
 
   /// موضع السحاب في دورته (0..1).
   final double t;
@@ -155,9 +160,11 @@ class _DaySkyPainter extends CustomPainter {
     } else {
       _sun(
           canvas,
-          part == DayPart.morning
-              ? Offset(w * 0.42, 34)
-              : Offset(w * 0.55, 14));
+          sunX != null
+              ? Offset(w * sunX!, 40)
+              : part == DayPart.morning
+                  ? Offset(w * 0.42, 34)
+                  : Offset(w * 0.55, 14));
     }
     final cloud = Paint()
       ..color = _evening
@@ -206,5 +213,6 @@ class _DaySkyPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_DaySkyPainter old) => old.t != t || old.part != part;
+  bool shouldRepaint(_DaySkyPainter old) =>
+      old.t != t || old.part != part || old.sunX != sunX;
 }

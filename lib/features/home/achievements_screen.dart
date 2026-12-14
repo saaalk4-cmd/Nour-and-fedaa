@@ -106,6 +106,8 @@ class AchievementsScreen extends ConsumerWidget {
           title: const Text('إنجازاتي')),
       body: WorldSky(
         part: part,
+        // العنوان في الوسط: الشمس على الجانب.
+        sunX: 0.13,
         child: a.when(
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (_, __) => Center(
