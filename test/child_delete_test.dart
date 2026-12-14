@@ -36,6 +36,7 @@ void main() {
           'trace_$id',
           'memory_$id',
           'balloons_$id',
+          'words_$id',
           'prayers_$id',
           'occasions_$id',
           'band_seen_$id',

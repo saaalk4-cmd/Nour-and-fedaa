@@ -17,6 +17,7 @@ import 'package:buraq/features/home/prayer_card.dart';
 import 'package:buraq/features/occasions/occasion_screens.dart';
 import 'package:buraq/features/play/balloon_screen.dart';
 import 'package:buraq/features/play/memory_screen.dart';
+import 'package:buraq/features/play/word_screen.dart';
 import 'package:buraq/features/qaida/qaida_screens.dart';
 import 'package:buraq/features/ramadan/ramadan_screen.dart';
 import 'package:buraq/features/recite/recite_screen.dart';
@@ -83,6 +84,8 @@ void main() {
     'trace letters': (6, () => const TraceLettersScreen()),
     'trace letter': (6, () => const TraceLetterScreen(index: 1)),
     'memory': (6, () => const MemoryGameScreen()),
+    'words': (6, () => const WordGameScreen(seed: 1)),
+    'words hard': (13, () => const WordGameScreen(seed: 1)),
     'prayer week': (9, () => const PrayerWeekScreen()),
     'garden': (6, () => const GardenScreen()),
     'coloring book': (6, () => const ColoringBookScreen()),

@@ -122,7 +122,7 @@ class ToddlerHome extends StatelessWidget {
                 ),
                 const SizedBox(height: 10),
                 const DailyRoutineStrip(),
-                PlayCorner(stars: child.stars),
+                PlayCorner(stars: child.stars, words: false),
               ],
             ),
           ),

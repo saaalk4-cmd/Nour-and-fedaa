@@ -5,15 +5,19 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/tactile.dart';
 import '../../domain/arabic_digits.dart';
 import '../play/balloon_screen.dart';
+import '../play/word_screen.dart';
 import 'garden_screen.dart';
 
 /// ركن اللعب في الرئيسية: حديقتي، لوّن، اكتب الحروف، لعبة الذاكرة،
-/// وبالونات الحروف.
+/// وبالونات الحروف، و«ركّب اسم الصورة» لمن يقرأ.
 /// [stars] يُظهر نجوم الطفل على بطاقة الحديقة (للبراعم).
 class PlayCorner extends StatelessWidget {
-  const PlayCorner({super.key, this.stars});
+  const PlayCorner({super.key, this.stars, this.words = true});
 
   final int? stars;
+
+  /// بطاقة «ركّب اسم الصورة»: تحتاج من يعرف الحروف، فلا تظهر للبراعم.
+  final bool words;
 
   @override
   Widget build(BuildContext context) {
@@ -126,11 +130,26 @@ class PlayCorner extends StatelessWidget {
       ),
       art: const BalloonPeek(),
     );
+    final wordCard = _PlayCard(
+      tapKey: const Key('open_words'),
+      color: const Color(0xFFFFEBCB),
+      title: 'كلمات',
+      onTap: () => context.push('/words'),
+      background: const DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: RadialGradient(
+            colors: [Color(0xFFFFF8EA), Color(0xFFFFD49A)],
+          ),
+        ),
+      ),
+      art: const WordPeek(),
+    );
     return Padding(
       padding: const EdgeInsets.only(top: 14),
       child: Column(
         children: [
-          // صفّان بلا زيادة في طول الرئيسية: ثلاث بطاقات ثم اثنتان.
+          // صفّان بلا زيادة في طول الرئيسية: ثلاث بطاقات ثم ثلاث
+          // (اثنتان للبراعم).
           Row(
             children: [
               Expanded(child: garden),
@@ -144,8 +163,12 @@ class PlayCorner extends StatelessWidget {
           Row(
             children: [
               Expanded(child: memory),
-              const SizedBox(width: 12),
+              SizedBox(width: words ? 10 : 12),
               Expanded(child: balloons),
+              if (words) ...[
+                const SizedBox(width: 10),
+                Expanded(child: wordCard),
+              ],
             ],
           ),
         ],
