@@ -10,26 +10,32 @@
  "source_note": "حكاية قديمة يرويها الناس للأطفال، بتصرّف.",
  "content_verified": true,
  "lesson": "من يجتهد ولا يتوقف يصل، والغرور يُضيّع صاحبه.",
+ "end_audio": "assets/audio/stories/s_tortoise_rabbit_end.mp3",
+ "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة.",
  "scenes": [
   {
    "emoji": "🐇",
    "image": "assets/brand/stories/s_tortoise_rabbit_1.webp",
-   "narration": "ضحك الأرنب السريع من السلحفاة البطيئة، فقالت له: تعالَ نتسابق إلى الشجرة الكبيرة."
+   "narration": "ضحك الأرنب السريع من السلحفاة البطيئة، فقالت له: تعالَ نتسابق إلى الشجرة الكبيرة.",
+   "audio": "assets/audio/stories/s_tortoise_rabbit_1.mp3"
   },
   {
    "emoji": "🌳",
    "image": "assets/brand/stories/s_tortoise_rabbit_2.webp",
-   "narration": "انطلق الأرنب بسرعة، ثم قال: أنا أسبقها بكثير، سأنام قليلًا في الظل."
+   "narration": "انطلق الأرنب بسرعة، ثم قال: أنا أسبقها بكثير، سأنام قليلًا في الظل.",
+   "audio": "assets/audio/stories/s_tortoise_rabbit_2.mp3"
   },
   {
    "emoji": "🐢",
    "image": "assets/brand/stories/s_tortoise_rabbit_3.webp",
-   "narration": "ومشت السلحفاة خطوة بعد خطوة، ولم تتوقف أبدًا."
+   "narration": "ومشت السلحفاة خطوة بعد خطوة، ولم تتوقف أبدًا.",
+   "audio": "assets/audio/stories/s_tortoise_rabbit_3.mp3"
   },
   {
    "emoji": "🎀",
    "image": "assets/brand/stories/s_tortoise_rabbit_4.webp",
-   "narration": "استيقظ الأرنب، فوجد السلحفاة قد وصلت إلى الشجرة قبله!"
+   "narration": "استيقظ الأرنب، فوجد السلحفاة قد وصلت إلى الشجرة قبله!",
+   "audio": "assets/audio/stories/s_tortoise_rabbit_4.mp3"
   }
  ]
 }

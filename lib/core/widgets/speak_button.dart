@@ -23,6 +23,8 @@ class SpeakButton extends StatelessWidget {
         label: label,
         button: true,
         excludeSemantics: true,
+        // excludeSemantics يحذف نقرة Tactile، فنعيدها لقارئ الشاشة.
+        onTap: onTap,
         child: Tactile(
           color: const Color(0xFF2F7FD8),
           radius: size,

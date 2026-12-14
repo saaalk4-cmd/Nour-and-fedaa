@@ -10,26 +10,32 @@
  "source_note": "حكاية قديمة يرويها الناس للأطفال، بتصرّف.",
  "content_verified": true,
  "lesson": "الخير الذي نصنعه يعود إلينا، وحتى الصغير يقدر أن يساعد.",
+ "end_audio": "assets/audio/stories/s_dove_ant_end.mp3",
+ "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة.",
  "scenes": [
   {
    "emoji": "🐜",
    "image": "assets/brand/stories/s_dove_ant_1.webp",
-   "narration": "ذهبت نملة صغيرة إلى النهر لتشرب، فزلّت قدمها ووقعت في الماء."
+   "narration": "ذهبت نملة صغيرة إلى النهر لتشرب، فزلّت قدمها ووقعت في الماء.",
+   "audio": "assets/audio/stories/s_dove_ant_1.mp3"
   },
   {
    "emoji": "🍃",
    "image": "assets/brand/stories/s_dove_ant_2.webp",
-   "narration": "رأتها حمامة من فوق الشجرة، فألقت لها ورقة خضراء. صعدت النملة على الورقة ونجت."
+   "narration": "رأتها حمامة من فوق الشجرة، فألقت لها ورقة خضراء. صعدت النملة على الورقة ونجت.",
+   "audio": "assets/audio/stories/s_dove_ant_2.mp3"
   },
   {
    "emoji": "🐈",
    "image": "assets/brand/stories/s_dove_ant_3.webp",
-   "narration": "وبعد أيام، نامت الحمامة على غصن قريب من الأرض، واقترب منها قطّ يريد أن يصطادها."
+   "narration": "وبعد أيام، نامت الحمامة على غصن قريب من الأرض، واقترب منها قطّ يريد أن يصطادها.",
+   "audio": "assets/audio/stories/s_dove_ant_3.mp3"
   },
   {
    "emoji": "🕊️",
    "image": "assets/brand/stories/s_dove_ant_4.webp",
-   "narration": "رأت النملة القطّ، فقرصته في قدمه! فقفز القطّ، واستيقظت الحمامة وطارت بسلام."
+   "narration": "رأت النملة القطّ، فقرصته في قدمه! فقفز القطّ، واستيقظت الحمامة وطارت بسلام.",
+   "audio": "assets/audio/stories/s_dove_ant_4.mp3"
   }
  ]
 }

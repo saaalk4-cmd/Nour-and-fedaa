@@ -10,6 +10,8 @@
   "source_note": "القرآن الكريم (سورة الأنبياء 52–70). نص الآيات يُعرض من المصحف بالمرجع. السرد والعبرة روجعا شرعيًا ووُوفق عليهما (ورقة المراجعة 8، 9 ديسمبر 2026، بتأكيد صاحب المشروع).",
   "content_verified": true,
   "lesson": "نعبد الله وحده، ومن توكّل على الله حفظه.",
+  "end_audio": "assets/audio/stories/s_ibrahim_end.mp3",
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة.",
   "scenes": [
     {
       "emoji": "🗿",
@@ -18,7 +20,8 @@
         "surah": 21,
         "from": 52,
         "to": 52
-      }
+      },
+      "audio": "assets/audio/stories/s_ibrahim_1.mp3"
     },
     {
       "emoji": "🌌",
@@ -27,7 +30,8 @@
         "surah": 21,
         "from": 56,
         "to": 56
-      }
+      },
+      "audio": "assets/audio/stories/s_ibrahim_2.mp3"
     },
     {
       "emoji": "🪓",
@@ -36,7 +40,8 @@
         "surah": 21,
         "from": 58,
         "to": 58
-      }
+      },
+      "audio": "assets/audio/stories/s_ibrahim_3.mp3"
     },
     {
       "emoji": "🔥",
@@ -45,7 +50,8 @@
         "surah": 21,
         "from": 68,
         "to": 68
-      }
+      },
+      "audio": "assets/audio/stories/s_ibrahim_4.mp3"
     },
     {
       "emoji": "❄️",
@@ -54,7 +60,8 @@
         "surah": 21,
         "from": 69,
         "to": 69
-      }
+      },
+      "audio": "assets/audio/stories/s_ibrahim_5.mp3"
     },
     {
       "emoji": "🌷",
@@ -63,7 +70,8 @@
         "surah": 21,
         "from": 70,
         "to": 70
-      }
+      },
+      "audio": "assets/audio/stories/s_ibrahim_6.mp3"
     }
   ]
 }

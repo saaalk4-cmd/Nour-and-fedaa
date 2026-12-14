@@ -67,6 +67,8 @@ class Story {
     required this.contentVerified,
     required this.scenes,
     this.lesson,
+    this.endAudio,
+    this.audioLicense,
   });
 
   final String id;
@@ -80,6 +82,15 @@ class Story {
 
   /// العبرة في سطر واحد، تُعرض في آخر القصة.
   final String? lesson;
+
+  /// صوت الراوي لصفحة النهاية («انتهت القصة» ثم العبرة).
+  final String? endAudio;
+
+  /// ترخيص صوت الراوي؛ إلزامي متى كان للقصة أي صوت.
+  final String? audioLicense;
+
+  /// للقصة راوٍ: لكل مشهد فيها صوت يُقرأ.
+  bool get narrated => scenes.any((s) => s.audio != null);
 
   bool visibleFor(AgeBand band) => contentVerified && bands.contains(band);
 
@@ -104,6 +115,12 @@ class Story {
         if (AgeBand.byName(b as String) case final band?) band,
     };
     if (bands.isEmpty) throw const FormatException('القصة بلا فئة');
+    final endAudio = j['end_audio'] as String?;
+    final license = j['audio_license'] as String?;
+    final anyAudio = endAudio != null || scenes.any((s) => s.audio != null);
+    if (anyAudio && (license == null || license.trim().isEmpty)) {
+      throw const FormatException('الصوت بلا audio_license (الترخيص إلزامي)');
+    }
     return Story(
       id: j['id'] as String,
       title: j['title'] as String,
@@ -114,6 +131,8 @@ class Story {
       contentVerified: j['content_verified'] as bool? ?? false,
       scenes: scenes,
       lesson: j['lesson'] as String?,
+      endAudio: endAudio,
+      audioLicense: license,
     );
   }
 

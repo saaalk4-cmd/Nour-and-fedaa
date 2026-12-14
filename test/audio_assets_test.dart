@@ -3,11 +3,12 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// يجمع كل قيمة "audio" في ملف محتوى، على أي عمق.
+/// يجمع كل قيمة "audio" (و"end_audio" لنهاية القصة) في ملف محتوى، على أي عمق.
 void _collect(Object? node, List<String> out) {
   if (node is Map) {
-    final a = node['audio'];
-    if (a is String) out.add(a);
+    for (final k in const ['audio', 'end_audio']) {
+      if (node[k] case final String a) out.add(a);
+    }
     for (final v in node.values) {
       _collect(v, out);
     }

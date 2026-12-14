@@ -19,7 +19,10 @@ class AudioQuranPlayer implements QuranPlayer {
   /// إن وُجدت الآية محفوظة على الهاتف تُشغَّل منه بلا إنترنت.
   final AyahAudioCache? cache;
   AudioPlayer? _player;
-  bool _stopped = false;
+
+  /// رقم التشغيل الحالي: كل تشغيل أو إيقاف جديد يُنهي ما قبله، فلا تتداخل
+  /// تلاوتان إن بدأ الطفل التلاوة من جديد قبل أن تنتهي.
+  int _run = 0;
 
   AudioPlayer get _p => _player ??= AudioPlayer();
 
@@ -29,14 +32,15 @@ class AudioQuranPlayer implements QuranPlayer {
     int repeatEach = 1,
     void Function(int index)? onAyah,
   }) async {
-    _stopped = false;
+    final run = ++_run;
     for (var i = 0; i < urls.length; i++) {
       for (var r = 0; r < repeatEach; r++) {
-        if (_stopped) return;
+        if (run != _run) return;
         onAyah?.call(i);
         try {
           final done = _p.onPlayerComplete.first;
           final src = await cache?.resolve(urls[i]) ?? urls[i];
+          if (run != _run) return;
           await _p.play(
               src.startsWith('http') ? UrlSource(src) : DeviceFileSource(src));
           await done;
@@ -50,7 +54,7 @@ class AudioQuranPlayer implements QuranPlayer {
 
   @override
   Future<void> stop() async {
-    _stopped = true;
+    _run++;
     await _player?.stop();
   }
 }

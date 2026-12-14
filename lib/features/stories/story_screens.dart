@@ -6,8 +6,12 @@ import 'package:go_router/go_router.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/paused_content.dart';
+import '../../core/widgets/speak_button.dart';
 import '../../core/widgets/tactile.dart';
+import '../../data/lesson_audio.dart';
+import '../../data/models/child.dart';
 import '../../data/providers.dart';
+import '../../data/quran/quran_player.dart';
 import '../../domain/age_band.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/story.dart';
@@ -370,8 +374,24 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
   final _pages = PageController();
   int _page = 0;
 
+  /// «اقرأ لي»: الراوي يقرأ كل صفحة حين تُفتح. يبدأ مفعّلًا لمن هم دون
+  /// الثامنة؛ والأكبر يقرأ بنفسه، ومعه زر في الأعلى وسماعة على كل رسمة.
+  bool? _readAloud;
+  bool _started = false;
+  late final LessonAudio _audio;
+  late final QuranPlayer _quran;
+
+  @override
+  void initState() {
+    super.initState();
+    _audio = ref.read(lessonAudioProvider);
+    _quran = ref.read(quranPlayerProvider);
+  }
+
   @override
   void dispose() {
+    _audio.stop();
+    _quran.stop();
     _pages.dispose();
     super.dispose();
   }
@@ -379,17 +399,85 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
   void _go(int i) => _pages.animateToPage(i,
       duration: const Duration(milliseconds: 350), curve: Curves.easeOut);
 
+  /// صوت الصفحة: مشهد، أو صفحة النهاية بعبرتها.
+  String? _clip(Story s, int page) =>
+      page < s.scenes.length ? s.scenes[page].audio : s.endAudio;
+
+  void _say(Story s, int page) {
+    _quran.stop();
+    final clip = _clip(s, page);
+    if (clip == null) {
+      _audio.stop();
+    } else {
+      _audio.playAsset(clip);
+    }
+  }
+
+  void _onPage(Story s, int i) {
+    setState(() => _page = i);
+    if (_readAloud ?? false) {
+      _say(s, i);
+    } else {
+      _audio.stop();
+      _quran.stop();
+    }
+  }
+
+  void _toggleReadAloud(Story s) {
+    final on = !(_readAloud ?? false);
+    setState(() => _readAloud = on);
+    if (on) {
+      _say(s, _page);
+    } else {
+      _audio.stop();
+    }
+  }
+
+  /// تلاوة آيات المشهد بصوت القارئ، بعد إيقاف الراوي.
+  Future<void> _recite(List<String> urls) async {
+    await _audio.stop();
+    await _quran.stop();
+    if (mounted) _quran.playAll(urls);
+  }
+
+  /// أول مرة تتوفر فيها القصة وفئة الطفل: نقرر «اقرأ لي» ونقرأ أول صفحة.
+  void _startOnce(Story s, AsyncValue<Child?> child) {
+    if (_started || child.isLoading) return;
+    _started = true;
+    final band = child.valueOrNull?.band();
+    _readAloud =
+        s.narrated && (band == null || band.index <= AgeBand.atfal.index);
+    if (_readAloud!) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _say(s, _page);
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     if (ref.watch(pausedStoriesProvider).contains(widget.storyId)) {
       return const PausedContentScreen();
     }
     final story = ref.watch(storyProvider(widget.storyId));
+    final child = ref.watch(selectedChildProvider);
+    final loaded = story.valueOrNull;
+    if (loaded != null) _startOnce(loaded, child);
     return Scaffold(
       backgroundColor: const Color(0xFFFFF8EA),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
-        title: Text(story.valueOrNull?.title ?? ''),
+        title: Text(loaded?.title ?? ''),
+        actions: [
+          if (loaded != null && loaded.narrated)
+            Padding(
+              padding: const EdgeInsetsDirectional.only(end: 12),
+              child: _ReadAloudToggle(
+                on: _readAloud ?? false,
+                onTap: () => _toggleReadAloud(loaded),
+              ),
+            ),
+        ],
       ),
       body: story.when(
         loading: () => const Center(child: CircularProgressIndicator()),
@@ -414,14 +502,23 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
                 child: PageView(
                   key: const Key('story_pages'),
                   controller: _pages,
-                  onPageChanged: (i) => setState(() => _page = i),
+                  onPageChanged: (i) => _onPage(s, i),
                   children: [
                     for (var i = 0; i < s.scenes.length; i++)
                       _SceneView(
-                          scene: s.scenes[i],
-                          index: i,
-                          palette: _Cover.paletteFor(s)),
-                    _EndView(story: s),
+                        scene: s.scenes[i],
+                        index: i,
+                        palette: _Cover.paletteFor(s),
+                        onSpeak:
+                            s.scenes[i].audio == null ? null : () => _say(s, i),
+                        onRecite: _recite,
+                      ),
+                    _EndView(
+                      story: s,
+                      onSpeak: s.endAudio == null
+                          ? null
+                          : () => _say(s, s.scenes.length),
+                    ),
                   ],
                 ),
               ),
@@ -460,6 +557,49 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
       ),
     );
   }
+}
+
+/// مفتاح «اقرأ لي» في أعلى القصة: ذهبي حين يقرأ الراوي.
+class _ReadAloudToggle extends StatelessWidget {
+  const _ReadAloudToggle({required this.on, required this.onTap});
+
+  final bool on;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+        container: true,
+        button: true,
+        toggled: on,
+        label: 'اقرأ لي',
+        excludeSemantics: true,
+        // excludeSemantics يحذف نقرة Tactile، فنعيدها لقارئ الشاشة.
+        onTap: onTap,
+        child: Center(
+          child: Tactile(
+            tapKey: const Key('story_read_aloud'),
+            color: on ? AppColors.gold : Colors.white,
+            border: on ? null : const Color(0xFFE8D9B5),
+            radius: 22,
+            depth: 3,
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+            onTap: onTap,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(on ? Icons.volume_up_rounded : Icons.volume_off_rounded,
+                    size: 20, color: on ? Colors.white : _ink),
+                const SizedBox(width: 6),
+                Text('اقرأ لي',
+                    style: TextStyle(
+                        color: on ? Colors.white : _ink,
+                        fontSize: 15,
+                        fontWeight: FontWeight.w800)),
+              ],
+            ),
+          ),
+        ),
+      );
 }
 
 Widget _glow(double size, double alpha) => Container(
@@ -524,14 +664,25 @@ class _NavButton extends StatelessWidget {
 }
 
 class _SceneView extends StatelessWidget {
-  const _SceneView(
-      {required this.scene, required this.index, required this.palette});
+  const _SceneView({
+    required this.scene,
+    required this.index,
+    required this.palette,
+    this.onSpeak,
+    this.onRecite,
+  });
 
   final StoryScene scene;
   final int index;
 
   /// ألوان لوحة المشهد حين لا رسمة له (نفس ألوان غلاف القصة).
   final List<Color> palette;
+
+  /// يعيد صوت الراوي لهذا المشهد (null = لا صوت له).
+  final VoidCallback? onSpeak;
+
+  /// يتلو آيات المشهد بصوت القارئ.
+  final ValueChanged<List<String>>? onRecite;
 
   @override
   Widget build(BuildContext context) {
@@ -541,59 +692,23 @@ class _SceneView extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (scene.image != null)
-            AspectRatio(
-              aspectRatio: 4 / 3,
-              child: Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(32),
-                  border: Border.all(color: const Color(0xFFE8D9B5), width: 3),
-                ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(29),
-                  child: Image.asset(scene.image!,
-                      key: Key('story_image_$index'), fit: BoxFit.cover),
-                ),
-              ),
-            )
-          else
-            Container(
-              height: 230,
-              clipBehavior: Clip.antiAlias,
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: palette,
-                ),
-                borderRadius: BorderRadius.circular(32),
-                border: Border.all(color: Colors.white, width: 3),
-                boxShadow: [
-                  BoxShadow(
-                      color: shade(palette.last, -0.15).withValues(alpha: 0.4),
-                      blurRadius: 14,
-                      offset: const Offset(0, 6)),
-                ],
-              ),
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  Positioned(top: -30, right: -20, child: _glow(130, 0.16)),
-                  Positioned(bottom: -40, left: -30, child: _glow(150, 0.12)),
-                  Container(
-                    padding: const EdgeInsets.all(18),
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      gradient: RadialGradient(colors: [
-                        Colors.white.withValues(alpha: 0.55),
-                        Colors.white.withValues(alpha: 0),
-                      ]),
-                    ),
-                    child: PopIn(child: EmojiOrText(scene.emoji, size: 110)),
+          Stack(
+            clipBehavior: Clip.none,
+            children: [
+              _picture(),
+              if (onSpeak != null)
+                PositionedDirectional(
+                  end: 10,
+                  bottom: 10,
+                  child: SpeakButton(
+                    key: Key('story_speak_$index'),
+                    label: 'اسمع الراوي',
+                    size: 26,
+                    onTap: onSpeak!,
                   ),
-                ],
-              ),
-            ),
+                ),
+            ],
+          ),
           if (scene.narration != null) ...[
             const SizedBox(height: 16),
             // السرد على ورقة بيضاء كصفحة كتاب.
@@ -621,8 +736,64 @@ class _SceneView extends StatelessWidget {
           ],
           if (scene.ayah != null) ...[
             const SizedBox(height: 16),
-            _AyahBox(ref: scene.ayah!),
+            _AyahBox(ref: scene.ayah!, onRecite: onRecite),
           ],
+        ],
+      ),
+    );
+  }
+
+  Widget _picture() {
+    if (scene.image != null) {
+      return AspectRatio(
+        aspectRatio: 4 / 3,
+        child: Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(32),
+            border: Border.all(color: const Color(0xFFE8D9B5), width: 3),
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(29),
+            child: Image.asset(scene.image!,
+                key: Key('story_image_$index'), fit: BoxFit.cover),
+          ),
+        ),
+      );
+    }
+    return Container(
+      height: 230,
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: palette,
+        ),
+        borderRadius: BorderRadius.circular(32),
+        border: Border.all(color: Colors.white, width: 3),
+        boxShadow: [
+          BoxShadow(
+              color: shade(palette.last, -0.15).withValues(alpha: 0.4),
+              blurRadius: 14,
+              offset: const Offset(0, 6)),
+        ],
+      ),
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Positioned(top: -30, right: -20, child: _glow(130, 0.16)),
+          Positioned(bottom: -40, left: -30, child: _glow(150, 0.12)),
+          Container(
+            padding: const EdgeInsets.all(18),
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: RadialGradient(colors: [
+                Colors.white.withValues(alpha: 0.55),
+                Colors.white.withValues(alpha: 0),
+              ]),
+            ),
+            child: PopIn(child: EmojiOrText(scene.emoji, size: 110)),
+          ),
         ],
       ),
     );
@@ -631,9 +802,12 @@ class _SceneView extends StatelessWidget {
 
 /// الآيات تُجلب من مصدر القرآن بالمرجع، ولا تُكتب في ملف القصة.
 class _AyahBox extends ConsumerWidget {
-  const _AyahBox({required this.ref});
+  const _AyahBox({required this.ref, this.onRecite});
 
   final AyahRef ref;
+
+  /// تلاوة الآيات بصوت القارئ (تسجيل الشيخ محمد أيوب).
+  final ValueChanged<List<String>>? onRecite;
 
   @override
   Widget build(BuildContext context, WidgetRef wref) {
@@ -677,6 +851,37 @@ class _AyahBox extends ConsumerWidget {
                     fontSize: 14,
                     fontWeight: FontWeight.w700),
               ),
+              if (onRecite != null && ayahs.isNotEmpty) ...[
+                const SizedBox(height: 10),
+                Semantics(
+                  container: true,
+                  button: true,
+                  label: 'استمع للآية بصوت القارئ',
+                  excludeSemantics: true,
+                  child: Tactile(
+                    tapKey: const Key('story_ayah_play'),
+                    color: AppColors.leaf,
+                    radius: 22,
+                    depth: 3,
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    onTap: () => onRecite!([for (final a in ayahs) a.audioUrl]),
+                    child: const Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.play_arrow_rounded,
+                            color: Colors.white, size: 24),
+                        SizedBox(width: 4),
+                        Text('استمع للآية',
+                            style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w800)),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
             ],
           );
         },
@@ -686,9 +891,12 @@ class _AyahBox extends ConsumerWidget {
 }
 
 class _EndView extends StatelessWidget {
-  const _EndView({required this.story});
+  const _EndView({required this.story, this.onSpeak});
 
   final Story story;
+
+  /// يعيد صوت العبرة (null = لا صوت لها).
+  final VoidCallback? onSpeak;
 
   @override
   Widget build(BuildContext context) {
@@ -702,6 +910,15 @@ class _EndView extends StatelessWidget {
           const Text('انتهت القصة',
               style: TextStyle(
                   color: _ink, fontSize: 26, fontWeight: FontWeight.w800)),
+          if (onSpeak != null) ...[
+            const SizedBox(height: 10),
+            SpeakButton(
+              key: const Key('story_lesson_speak'),
+              label: 'اسمع العبرة',
+              size: 26,
+              onTap: onSpeak!,
+            ),
+          ],
           if (story.lesson != null) ...[
             const SizedBox(height: 14),
             Container(

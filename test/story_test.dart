@@ -1,9 +1,12 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:buraq/data/lesson_audio.dart';
 import 'package:buraq/data/providers.dart';
+import 'package:buraq/data/quran/quran_player.dart';
 import 'package:buraq/data/quran/quran_source.dart';
 import 'package:buraq/domain/age_band.dart';
+import 'package:buraq/domain/lesson.dart';
 import 'package:buraq/data/models/child.dart';
 import 'package:buraq/domain/story.dart';
 import 'package:buraq/features/stories/story_screens.dart';
@@ -78,6 +81,59 @@ Map<String, dynamic> _json({bool verified = false, List<dynamic>? scenes}) => {
             {'emoji': '🐋', 'narration': 'ج'},
           ],
     };
+
+/// راوٍ وهمي: يسجّل ما طُلب تشغيله.
+class _Audio implements LessonAudio {
+  final played = <String>[];
+  int stops = 0;
+
+  @override
+  Future<void> play(Lesson lesson) async {}
+
+  @override
+  Future<void> playAsset(String path) async => played.add(path);
+
+  @override
+  Future<void> stop() async => stops++;
+}
+
+/// قارئ وهمي: يسجّل الآيات المطلوب تلاوتها.
+class _Quran implements QuranPlayer {
+  final played = <List<String>>[];
+  int stops = 0;
+
+  @override
+  Future<void> playAll(List<String> urls,
+          {int repeatEach = 1, void Function(int index)? onAyah}) async =>
+      played.add(urls);
+
+  @override
+  Future<void> stop() async => stops++;
+}
+
+Child _kid(int age) => Child(
+    id: 1,
+    nickname: 'سلمى',
+    avatar: 'star',
+    birthYear: DateTime.now().year - age,
+    birthMonth: 1);
+
+Widget _reader(String id,
+        {required _Audio audio, _Quran? quran, Child? child, Surah? surah}) =>
+    ProviderScope(
+      overrides: [
+        lessonAudioProvider.overrideWithValue(audio),
+        if (quran != null) quranPlayerProvider.overrideWithValue(quran),
+        selectedChildProvider.overrideWith((_) async => child),
+        if (surah != null) surahProvider.overrideWith((_, __) async => surah),
+        storyProvider.overrideWith(
+            (_, id) async => _assetStories().firstWhere((s) => s.id == id)),
+      ],
+      child: MaterialApp(
+        home: Directionality(
+            textDirection: TextDirection.rtl, child: StoryScreen(storyId: id)),
+      ),
+    );
 
 /// تحميل الأصول حقيقي؛ ننتظر بإطارات ثابتة بدل pumpAndSettle.
 Future<void> _settle(WidgetTester t) async {
@@ -424,5 +480,142 @@ void main() {
     expect(find.byKey(const Key('story_lesson')), findsOneWidget);
     expect(
         t.widget<Text>(find.byKey(const Key('story_counter'))).data, '8 من 8');
+  });
+
+  test('a narrated story needs a voice license', () {
+    final narrated = _json(verified: true, scenes: [
+      {
+        'emoji': '🌅',
+        'narration': 'أ',
+        'audio': 'assets/audio/stories/x_1.mp3'
+      },
+      {
+        'emoji': '⛵',
+        'narration': 'ب',
+        'ayah': {'surah': 1, 'from': 1}
+      },
+      {'emoji': '🐋', 'narration': 'ج'},
+    ]);
+    expect(() => Story.fromJson(narrated), throwsFormatException);
+    final ok = Story.fromJson({...narrated, 'audio_license': 'ElevenLabs'});
+    expect(ok.narrated, isTrue);
+    expect(Story.fromJson(_json(verified: true)).narrated, isFalse);
+    expect(
+        () => Story.fromJson(
+            {..._json(verified: true), 'end_audio': 'assets/audio/x.mp3'}),
+        throwsFormatException);
+  });
+
+  test('every approved story has a narrator for each page and its lesson', () {
+    final approved = [
+      for (final s in _assetStories())
+        if (s.contentVerified) s,
+    ];
+    expect(approved, hasLength(7));
+    for (final s in approved) {
+      expect(s.narrated, isTrue, reason: s.id);
+      expect(s.audioLicense, contains('ElevenLabs'), reason: s.id);
+      for (final (i, sc) in s.scenes.indexed) {
+        expect(sc.audio, 'assets/audio/stories/${s.id}_${i + 1}.mp3',
+            reason: s.id);
+        expect(File(sc.audio!).existsSync(), isTrue, reason: sc.audio);
+      }
+      expect(s.endAudio, 'assets/audio/stories/${s.id}_end.mp3');
+      expect(File(s.endAudio!).existsSync(), isTrue, reason: s.endAudio);
+    }
+    // المسودات بلا صوت: صوتها بعد موافقة المراجع.
+    for (final s in _assetStories()) {
+      if (!s.contentVerified) expect(s.narrated, isFalse, reason: s.id);
+    }
+  });
+
+  testWidgets('the narrator reads each page to a six-year-old', (t) async {
+    final audio = _Audio();
+    await t.pumpWidget(_reader('s_dove_ant', audio: audio, child: _kid(6)));
+    await _settle(t);
+    expect(audio.played, ['assets/audio/stories/s_dove_ant_1.mp3']);
+    expect(
+        t.getSemantics(find.byKey(const Key('story_read_aloud'))),
+        matchesSemantics(
+            label: 'اقرأ لي',
+            isButton: true,
+            hasToggledState: true,
+            isToggled: true,
+            hasTapAction: true));
+    await t.tap(find.byKey(const Key('story_next')));
+    await _settle(t);
+    expect(audio.played.last, 'assets/audio/stories/s_dove_ant_2.mp3');
+
+    // يطفئ «اقرأ لي»: الصفحات تمر صامتة، والسماعة على الرسمة تعيد الصوت.
+    await t.tap(find.byKey(const Key('story_read_aloud')));
+    await _settle(t);
+    await t.tap(find.byKey(const Key('story_next')));
+    await _settle(t);
+    expect(audio.played, hasLength(2));
+    await t.ensureVisible(find.byKey(const Key('story_speak_2')));
+    await t.tap(find.byKey(const Key('story_speak_2')));
+    await _settle(t);
+    expect(audio.played.last, 'assets/audio/stories/s_dove_ant_3.mp3');
+
+    // صفحة النهاية: العبرة بصوت الراوي.
+    for (var i = 0; i < 2; i++) {
+      await t.tap(find.byKey(const Key('story_next')));
+      await _settle(t);
+    }
+    await t.ensureVisible(find.byKey(const Key('story_lesson_speak')));
+    await t.tap(find.byKey(const Key('story_lesson_speak')));
+    await _settle(t);
+    expect(audio.played.last, 'assets/audio/stories/s_dove_ant_end.mp3');
+
+    // الخروج يسكت الراوي.
+    final stops = audio.stops;
+    await t.pumpWidget(const SizedBox());
+    expect(audio.stops, greaterThan(stops));
+  });
+
+  testWidgets('a nine-year-old reads alone, and can ask for the narrator',
+      (t) async {
+    final audio = _Audio();
+    await t
+        .pumpWidget(_reader('s_elephant_spring', audio: audio, child: _kid(9)));
+    await _settle(t);
+    expect(audio.played, isEmpty);
+    await t.ensureVisible(find.byKey(const Key('story_speak_0')));
+    await t.tap(find.byKey(const Key('story_speak_0')));
+    await _settle(t);
+    expect(audio.played, ['assets/audio/stories/s_elephant_spring_1.mp3']);
+    await t.tap(find.byKey(const Key('story_read_aloud')));
+    await _settle(t);
+    expect(audio.played.last, 'assets/audio/stories/s_elephant_spring_1.mp3');
+    expect(audio.played, hasLength(2));
+    await t.tap(find.byKey(const Key('story_next')));
+    await _settle(t);
+    expect(audio.played.last, 'assets/audio/stories/s_elephant_spring_2.mp3');
+  });
+
+  testWidgets('a prophet story recites its verse with the reciter', (t) async {
+    final fake = Surah(number: 37, name: 'الصافات', ayahs: [
+      for (var i = 1; i <= 182; i++)
+        Ayah(number: i, numberInSurah: i, text: 'آية $i', audioUrl: 'u$i'),
+    ]);
+    final audio = _Audio(), quran = _Quran();
+    await t.pumpWidget(_reader('s_yunus',
+        audio: audio, quran: quran, child: _kid(6), surah: fake));
+    await _settle(t);
+    expect(audio.played, ['assets/audio/stories/s_yunus_1.mp3']);
+    final stops = audio.stops;
+    await t.ensureVisible(find.byKey(const Key('story_ayah_play')));
+    await t.tap(find.byKey(const Key('story_ayah_play')));
+    await _settle(t);
+    // الراوي يسكت، ثم تُتلى آية المشهد.
+    expect(audio.stops, greaterThan(stops));
+    expect(quran.played, [
+      ['u139']
+    ]);
+    final qStops = quran.stops;
+    await t.tap(find.byKey(const Key('story_next')));
+    await _settle(t);
+    expect(quran.stops, greaterThan(qStops));
+    expect(audio.played.last, 'assets/audio/stories/s_yunus_2.mp3');
   });
 }

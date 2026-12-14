@@ -10,26 +10,32 @@
  "source_note": "حكاية من تأليف براق.",
  "content_verified": true,
  "lesson": "الماء نعمة: لا نُسرف فيه، ونشارك به من يحتاج.",
+ "end_audio": "assets/audio/stories/s_elephant_spring_end.mp3",
+ "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة.",
  "scenes": [
   {
    "emoji": "💦",
    "image": "assets/brand/stories/s_elephant_spring_1.webp",
-   "narration": "في يوم حارّ، وجد الفيل الصغير نبعًا صافيًا، فأخذ يرشّ الماء في كل مكان ويلعب."
+   "narration": "في يوم حارّ، وجد الفيل الصغير نبعًا صافيًا، فأخذ يرشّ الماء في كل مكان ويلعب.",
+   "audio": "assets/audio/stories/s_elephant_spring_1.mp3"
   },
   {
    "emoji": "🦌",
    "image": "assets/brand/stories/s_elephant_spring_2.webp",
-   "narration": "وحين عطشت الغزالة والعصافير، وجدت الماء في النبع قد قلّ."
+   "narration": "وحين عطشت الغزالة والعصافير، وجدت الماء في النبع قد قلّ.",
+   "audio": "assets/audio/stories/s_elephant_spring_2.mp3"
   },
   {
    "emoji": "🐢",
    "image": "assets/brand/stories/s_elephant_spring_3.webp",
-   "narration": "قالت السلحفاة الحكيمة: الماء قليل في الصيف يا صغيري، فلا نُضيّعه."
+   "narration": "قالت السلحفاة الحكيمة: الماء قليل في الصيف يا صغيري، فلا نُضيّعه.",
+   "audio": "assets/audio/stories/s_elephant_spring_3.mp3"
   },
   {
    "emoji": "🐘",
    "image": "assets/brand/stories/s_elephant_spring_4.webp",
-   "narration": "أخذ الفيل الماء بخرطومه بهدوء، وسقى أصحابه العطشى، وصار يأخذ من الماء قدر حاجته."
+   "narration": "أخذ الفيل الماء بخرطومه بهدوء، وسقى أصحابه العطشى، وصار يأخذ من الماء قدر حاجته.",
+   "audio": "assets/audio/stories/s_elephant_spring_4.mp3"
   }
  ]
 }

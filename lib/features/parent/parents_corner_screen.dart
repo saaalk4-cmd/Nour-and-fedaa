@@ -78,7 +78,7 @@ class ParentsCornerScreen extends ConsumerWidget {
           Text('الأصوات', style: t.titleLarge),
           const SizedBox(height: 8),
           const Text(
-              'تلاوة القرآن بصوت الشيخ محمد أيوب. أصوات الدروس والأسئلة مولّدة بتقنية ElevenLabs.',
+              'تلاوة القرآن بصوت الشيخ محمد أيوب. أصوات الدروس والأسئلة وراوي القصص مولّدة بتقنية ElevenLabs.',
               key: Key('voices_credit')),
           const Divider(height: 32),
           Text('الخصوصية', style: t.titleLarge),
