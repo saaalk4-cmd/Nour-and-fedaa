@@ -9,10 +9,13 @@ import 'package:go_router/go_router.dart';
 import '../../core/feedback/sfx.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
+import '../../core/widgets/speak_button.dart';
 import '../../core/widgets/tactile.dart';
+import '../../data/lesson_audio.dart';
 import '../../data/providers.dart';
 import '../../domain/age_band.dart';
 import '../../domain/arabic_digits.dart';
+import '../../domain/letter_sounds.dart';
 import '../../domain/letter_trace.dart';
 import '../../domain/qaida.dart';
 
@@ -395,7 +398,35 @@ class _TraceLetterState extends ConsumerState<TraceLetterScreen>
   /// نجوم هذه المحاولة بعد النجاح (صفر قبله).
   int _stars = 0;
 
+  /// الحرف الذي نُطق: يُسمع صوت الحرف مرة حين يظهر.
+  int? _spoken;
+  LessonAudio? _audio;
+
   String get _letter => arabicLetters[_i];
+
+  @override
+  void dispose() {
+    _audio?.stop();
+    super.dispose();
+  }
+
+  /// صوت الحرف: «بَطَّةٌ... بَ، بَ، بَ».
+  void _say() {
+    final clip = letterSoundClip(_letter);
+    if (clip == null) return;
+    final audio = _audio ?? ref.read<LessonAudio>(lessonAudioProvider);
+    _audio = audio;
+    audio.playAsset(clip);
+  }
+
+  void _sayOnce() {
+    if (_spoken == _i) return;
+    _spoken = _i;
+    final i = _i;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _i == i) _say();
+    });
+  }
 
   /// أقصى مسافة بين نقطتين في الأثر، حتى لا تفوت الحركةُ السريعة خلايا.
   static const _step = 0.012;
@@ -477,6 +508,7 @@ class _TraceLetterState extends ConsumerState<TraceLetterScreen>
         ? 0.0
         : (a.coverage / TraceAttempt.passCoverage).clamp(0.0, 1.0);
     final best = (book ?? const TraceBook()).starsOf(_letter);
+    _sayOnce();
     return Scaffold(
       backgroundColor: const Color(0xFFFFF6E6),
       appBar: AppBar(
@@ -497,7 +529,7 @@ class _TraceLetterState extends ConsumerState<TraceLetterScreen>
             return Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                _Hint(done: _stars > 0, textFree: textFree),
+                _Hint(done: _stars > 0, textFree: textFree, onSpeak: _say),
                 const SizedBox(height: 8),
                 Center(
                   child: _Paper(
@@ -781,10 +813,15 @@ class _RoundButton extends StatelessWidget {
 
 /// الفانوس يشرح ثم يفرح: «امشِ بإصبعك على الحرف» ثم «أحسنت!».
 class _Hint extends StatelessWidget {
-  const _Hint({required this.done, required this.textFree});
+  const _Hint({
+    required this.done,
+    required this.textFree,
+    required this.onSpeak,
+  });
 
   final bool done;
   final bool textFree;
+  final VoidCallback onSpeak;
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -813,11 +850,16 @@ class _Hint extends StatelessWidget {
                       style: TextStyle(
                           color:
                               done ? const Color(0xFF2E7D32) : AppColors.navy,
-                          fontSize: 19,
+                          fontSize: 18,
                           fontWeight: FontWeight.w800)),
                 ),
               ),
             ],
+            const SizedBox(width: 10),
+            SpeakButton(
+                key: const Key('trace_speak'),
+                onTap: onSpeak,
+                size: textFree ? 30 : 26),
           ],
         ),
       );

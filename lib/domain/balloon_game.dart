@@ -1,6 +1,10 @@
 import 'dart:convert';
 import 'dart:math';
 
+import 'qaida.dart';
+
+export 'qaida.dart' show arabicLetters;
+
 /// مستويات «بالونات الحروف». المستوى الأول حسب العمر، ويختار الطفل غيره.
 enum BalloonLevel {
   /// حروف مختلفة الشكل تمامًا، بالونات قليلة وبطيئة (من سنتين).
@@ -38,12 +42,6 @@ enum BalloonLevel {
   bool get lookAlikes => this != easy;
   bool get forms => this == hard;
 }
-
-/// الحروف الثمانية والعشرون.
-const arabicLetters = [
-  'ا', 'ب', 'ت', 'ث', 'ج', 'ح', 'خ', 'د', 'ذ', 'ر', 'ز', 'س', 'ش', 'ص', //
-  'ض', 'ط', 'ظ', 'ع', 'غ', 'ف', 'ق', 'ك', 'ل', 'م', 'ن', 'ه', 'و', 'ي',
-];
 
 /// حروف السهل: شكل كل منها واضح ومعروف للصغار.
 const _easyTargets = [
@@ -162,6 +160,9 @@ class BalloonRound {
   double clock = 0;
   double _next = 0;
   int _ids = 0;
+
+  /// عدد البالونات المتتالية التي ليست الحرف المطلوب.
+  int _othersInRow = 0;
   int _lastColor = -1;
 
   int hits = 0;
@@ -221,15 +222,19 @@ class BalloonRound {
   }
 
   void _spawn({double y = 1.2, bool? target}) {
-    // إن لم يبقَ في الجو بالون مطلوب، فالقادم مطلوب حتمًا.
-    final t =
-        target ?? (!_flying.any((b) => b.target) || _rnd.nextDouble() < 0.4);
+    // إن لم يبقَ في الجو بالون مطلوب، أو جاء بالونان غيره متتاليان،
+    // فالقادم مطلوب حتمًا: لا ينتظر الطفل طويلًا.
+    final t = target ??
+        (!_flying.any((b) => b.target) ||
+            _othersInRow >= 2 ||
+            _rnd.nextDouble() < 0.4);
+    _othersInRow = t ? 0 : _othersInRow + 1;
     final glyph = t ? _pick(targetGlyphs) : _distractor();
     balloons.add(Balloon(
       id: _ids++,
       glyph: glyph,
       target: t,
-      x: _freeX(),
+      x: _freeX(y),
       y: y,
       color: _color(),
       phase: _rnd.nextDouble() * pi * 2,
@@ -248,15 +253,54 @@ class BalloonRound {
     return level.forms ? _pick(formsOf(l)) : l;
   }
 
-  /// موضع أفقي بعيد عن آخر بالونين، حتى لا يغطي بالون بالونًا.
-  double _freeX() {
-    final recent = balloons.reversed.take(2).map((b) => b.x).toList();
-    var x = 0.5;
-    for (var i = 0; i < 6; i++) {
-      x = 0.14 + _rnd.nextDouble() * 0.72;
-      if (recent.every((r) => (r - x).abs() >= 0.24)) break;
+  /// موضع أفقي لبالون يولد عند [y] لا يغطي فيه بالونًا قريبًا منه رأسيًا:
+  /// يُختار عشوائيًا من الأماكن الخالية فقط. وإن ضاق المكان يُترك شرط
+  /// أبعدها رأسيًا أولًا، وأقربها مضمون دائمًا (عرض بالون واحد أقل من نصف
+  /// المدى). البالون الذي فُرقع لا يشغل مكانًا.
+  double _freeX(double y) {
+    final near = [
+      for (final b in balloons)
+        if (!b.popped && (b.y - y).abs() < overlapY) b,
+    ]..sort((a, b) => (a.y - y).abs().compareTo((b.y - y).abs()));
+    for (var n = near.length; n >= 0; n--) {
+      final spans =
+          freeSpans([for (final b in near.take(n)) b.x], level.size + swayGap);
+      final total = spans.fold(0.0, (t, s) => t + s.$2 - s.$1);
+      if (total <= 0) continue;
+      var r = _rnd.nextDouble() * total;
+      for (final (a, b) in spans) {
+        if (r <= b - a) return a + r;
+        r -= b - a;
+      }
+      return spans.last.$2;
     }
-    return x;
+    return minX + _rnd.nextDouble() * (maxX - minX);
+  }
+
+  /// مدى مركز البالون أفقيًا (كسر من عرض السماء).
+  static const minX = 0.14;
+  static const maxX = 0.86;
+
+  /// هامش التمايل: كل بالون يتمايل 0.015 يمينًا ويسارًا.
+  static const swayGap = 0.04;
+
+  /// أقصى فرق رأسي (كسر من ارتفاع السماء) قد يتلاقى فيه جسما بالونين
+  /// على شاشة قصيرة.
+  static const overlapY = 0.32;
+
+  /// أجزاء [minX, maxX] البعيدة بمقدار [gap] على الأقل عن كل مركز في [xs].
+  static List<(double, double)> freeSpans(List<double> xs, double gap) {
+    var spans = [(minX, maxX)];
+    for (final x in xs) {
+      final a = x - gap, b = x + gap;
+      spans = [
+        for (final (s, e) in spans) ...[
+          if (a > s) (s, min(e, a)),
+          if (b < e) (max(s, b), e),
+        ],
+      ].where((p) => p.$2 > p.$1).toList();
+    }
+    return spans;
   }
 
   int _color() {

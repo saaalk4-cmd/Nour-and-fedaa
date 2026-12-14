@@ -8,12 +8,15 @@ import '../../core/feedback/sfx.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/emoji3d.dart';
+import '../../core/widgets/speak_button.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/world_sky.dart';
+import '../../data/lesson_audio.dart';
 import '../../data/providers.dart';
 import '../../domain/age_band.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/balloon_game.dart';
+import '../../domain/letter_sounds.dart';
 
 /// المستوى المناسب لعمر الطفل أول مرة.
 BalloonLevel balloonLevelFor(AgeBand? band) => switch (band) {
@@ -70,6 +73,10 @@ class _BalloonState extends ConsumerState<BalloonGameScreen>
   BalloonBook _book = const BalloonBook();
   int? _loadedFor;
 
+  /// الدور الذي نُطق حرفه: يُسمع الحرف مرة أول كل دور.
+  BalloonRound? _spoken;
+  LessonAudio? _audio;
+
   @override
   void initState() {
     super.initState();
@@ -78,9 +85,28 @@ class _BalloonState extends ConsumerState<BalloonGameScreen>
 
   @override
   void dispose() {
+    _audio?.stop();
     _ticker.dispose();
     _frame.dispose();
     super.dispose();
+  }
+
+  /// صوت الحرف: «بَطَّةٌ... بَ، بَ، بَ»، لمن لا يقرأ بعد.
+  void _say(String letter) {
+    final clip = letterSoundClip(letter);
+    if (clip == null) return;
+    final audio = _audio ?? ref.read<LessonAudio>(lessonAudioProvider);
+    _audio = audio;
+    audio.playAsset(clip);
+  }
+
+  /// يُنطق حرف الدور الجديد بعد رسمه، مرة واحدة.
+  void _sayOnce(BalloonRound r) {
+    if (identical(r, _spoken)) return;
+    _spoken = r;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && identical(_round, r)) _say(r.letter);
+    });
   }
 
   void _onTick(Duration elapsed) {
@@ -161,6 +187,7 @@ class _BalloonState extends ConsumerState<BalloonGameScreen>
     if (child != null) _load(child.id);
     final textFree = band == AgeBand.buraem;
     final r = _round ??= _deal(balloonLevelFor(band));
+    _sayOnce(r);
     return Scaffold(
       backgroundColor: WorldSky.base(part),
       extendBodyBehindAppBar: true,
@@ -201,7 +228,11 @@ class _BalloonState extends ConsumerState<BalloonGameScreen>
                 ),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: _TargetCard(round: r, textFree: textFree),
+                  child: _TargetCard(
+                    round: r,
+                    textFree: textFree,
+                    onSpeak: () => _say(r.letter),
+                  ),
                 ),
                 const SizedBox(height: 8),
                 _Progress(round: r),
@@ -478,10 +509,15 @@ class _BurstPainter extends CustomPainter {
 
 /// بطاقة الحرف المطلوب أعلى السماء.
 class _TargetCard extends StatelessWidget {
-  const _TargetCard({required this.round, required this.textFree});
+  const _TargetCard({
+    required this.round,
+    required this.textFree,
+    required this.onSpeak,
+  });
 
   final BalloonRound round;
   final bool textFree;
+  final VoidCallback onSpeak;
 
   @override
   Widget build(BuildContext context) {
@@ -522,8 +558,12 @@ class _TargetCard extends StatelessWidget {
           mainAxisAlignment:
               textFree ? MainAxisAlignment.center : MainAxisAlignment.start,
           children: [
-            const EmojiOrText('🔍', size: 30),
-            const SizedBox(width: 10),
+            // زر السماعة يعيد صوت الحرف: «بَطَّةٌ... بَ، بَ، بَ».
+            SpeakButton(
+                key: const Key('balloon_speak'),
+                onTap: onSpeak,
+                size: textFree ? 30 : 24),
+            const SizedBox(width: 12),
             letter,
             if (!textFree) ...[
               const SizedBox(width: 12),

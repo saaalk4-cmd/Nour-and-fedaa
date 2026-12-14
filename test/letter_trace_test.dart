@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:buraq/data/lesson_audio.dart';
 import 'package:buraq/data/models/child.dart';
 import 'package:buraq/data/providers.dart';
 import 'package:buraq/data/repositories/settings_repository.dart';
+import 'package:buraq/domain/lesson.dart';
+import 'package:buraq/domain/letter_sounds.dart';
 import 'package:buraq/domain/letter_trace.dart';
 import 'package:buraq/domain/qaida.dart';
 import 'package:buraq/features/trace/trace_screens.dart';
@@ -14,6 +17,17 @@ class _MemSettings extends SettingsRepository {
   Future<String?> read(String key) async => data[key];
   @override
   Future<void> write(String key, String value) async => data[key] = value;
+}
+
+/// يسجّل ما شُغّل من أصوات بدل تشغيلها.
+class _Audio implements LessonAudio {
+  final played = <String>[];
+  @override
+  Future<void> play(Lesson lesson) async {}
+  @override
+  Future<void> playAsset(String path) async => played.add(path);
+  @override
+  Future<void> stop() async {}
 }
 
 Child _kid({int birthYear = 2020}) => Child(
@@ -113,6 +127,8 @@ void main() {
   });
 
   group('trace screens', () {
+    late _Audio audio;
+
     Future<void> settle(WidgetTester t) async {
       for (var i = 0; i < 8; i++) {
         await t.pump(const Duration(milliseconds: 100));
@@ -127,11 +143,13 @@ void main() {
       final k = kid ?? _kid();
       final s = _MemSettings();
       if (saved != null) s.data[TraceBook.key(k.id)] = saved.encode();
+      audio = _Audio();
       await t.pumpWidget(ProviderScope(
         overrides: [
           selectedChildProvider.overrideWith((_) async => k),
           selectedChildIdProvider.overrideWith((_) => k.id),
           settingsRepositoryProvider.overrideWithValue(s),
+          lessonAudioProvider.overrideWithValue(audio),
           glyphShapeProvider.overrideWith(
               (ref, letter) async => GlyphShape.withGrid(letter, _barAndDot())),
         ],
@@ -158,6 +176,8 @@ void main() {
         (t) async {
       final s = await open(t, const TraceLetterScreen(index: 1));
       expect(find.text('اكتب حرف الباء'), findsOneWidget);
+      // صوت الحرف يُسمع حين يظهر.
+      expect(audio.played, [letterSoundClip('ب')]);
       final canvas = find.byKey(const Key('trace_canvas'));
       final origin = t.getTopLeft(canvas);
       final side = t.getSize(canvas).width;
@@ -182,6 +202,7 @@ void main() {
       await settle(t);
       expect(find.text('اكتب حرف التاء'), findsOneWidget);
       expect(find.byKey(const Key('trace_done')), findsNothing);
+      expect(audio.played, [letterSoundClip('ب'), letterSoundClip('ت')]);
     });
 
     testWidgets('little ones trace without words', (t) async {
@@ -189,6 +210,10 @@ void main() {
           kid: _kid(birthYear: 2023));
       expect(find.text('اكتب حرف الألف'), findsNothing);
       expect(find.byKey(const Key('trace_canvas')), findsOneWidget);
+      // ومن لا يقرأ يعيد سماع الحرف بزر السماعة.
+      await t.tap(find.byKey(const Key('trace_speak')));
+      await settle(t);
+      expect(audio.played, [letterSoundClip('ا'), letterSoundClip('ا')]);
     });
   });
 }

@@ -1,9 +1,12 @@
 import 'dart:math';
 
+import 'package:buraq/data/lesson_audio.dart';
 import 'package:buraq/data/models/child.dart';
 import 'package:buraq/data/providers.dart';
 import 'package:buraq/data/repositories/settings_repository.dart';
 import 'package:buraq/domain/balloon_game.dart';
+import 'package:buraq/domain/letter_sounds.dart';
+import 'package:buraq/domain/lesson.dart';
 import 'package:buraq/features/home/play_corner.dart';
 import 'package:buraq/features/play/balloon_screen.dart';
 import 'package:flutter/material.dart';
@@ -18,6 +21,17 @@ class _MemSettings extends SettingsRepository {
   Future<String?> read(String key) async => data[key];
   @override
   Future<void> write(String key, String value) async => data[key] = value;
+}
+
+/// يسجّل ما شُغّل من أصوات بدل تشغيلها.
+class _Audio implements LessonAudio {
+  final played = <String>[];
+  @override
+  Future<void> play(Lesson lesson) async {}
+  @override
+  Future<void> playAsset(String path) async => played.add(path);
+  @override
+  Future<void> stop() async {}
 }
 
 Child _kid({int birthYear = 2020}) => Child(
@@ -64,6 +78,67 @@ void main() {
               lessThanOrEqualTo(l.maxUp));
         }
       }
+    });
+
+    test('a new balloon never comes up over the one nearest to it', () {
+      for (final l in BalloonLevel.values) {
+        final gap = l.size + BalloonRound.swayGap;
+        for (var seed = 0; seed < 30; seed++) {
+          final r = BalloonRound.start(l, random: Random(seed));
+          final rnd = Random(seed + 100);
+          final seen = <int>{};
+          var checked = 0;
+          for (var t = 0.0; t < 90; t += 0.05) {
+            for (final b in r.balloons) {
+              if (!seen.add(b.id)) continue;
+              // أقرب بالون طائر إليه رأسيًا لا يتلاقى معه أفقيًا.
+              final others = [
+                for (final o in r.balloons)
+                  if (o.id != b.id &&
+                      !o.popped &&
+                      (o.y - b.y).abs() < BalloonRound.overlapY)
+                    o,
+              ]..sort((p, q) => (p.y - b.y).abs().compareTo((q.y - b.y).abs()));
+              if (others.isNotEmpty) {
+                checked++;
+                expect((others.first.x - b.x).abs(),
+                    greaterThanOrEqualTo(gap - 1e-9),
+                    reason: '$l seed $seed balloon ${b.id}');
+              }
+              expect(
+                  b.x, inInclusiveRange(BalloonRound.minX, BalloonRound.maxX));
+            }
+            r.tick(0.05);
+            // الطفل يفرقع أحيانًا ما يراه، فتفرغ أماكن وتمتلئ.
+            for (final b in [...r.balloons]) {
+              if (b.target &&
+                  !b.popped &&
+                  b.y < 0.8 &&
+                  rnd.nextDouble() < 0.05) {
+                r.pop(b.id);
+              }
+            }
+            if (r.done) break;
+          }
+          expect(checked, greaterThan(3), reason: '$l seed $seed');
+        }
+      }
+    });
+
+    test('free spans leave room around every balloon', () {
+      expect(BalloonRound.freeSpans([], 0.3), [(0.14, 0.86)]);
+      final one = BalloonRound.freeSpans([0.5], 0.3);
+      expect(one.length, 2);
+      expect(one[0].$1, 0.14);
+      expect(one[0].$2, closeTo(0.2, 1e-9));
+      expect(one[1].$1, closeTo(0.8, 1e-9));
+      expect(one[1].$2, 0.86);
+      // بالون على الحافة يترك الباقي كله.
+      final edge = BalloonRound.freeSpans([0.14], 0.3);
+      expect(edge.single.$1, closeTo(0.44, 1e-9));
+      expect(edge.single.$2, 0.86);
+      // بالونان في المنتصف تقريبًا لا يتركان مكانًا.
+      expect(BalloonRound.freeSpans([0.4, 0.6], 0.31), isEmpty);
     });
 
     test('the letter pops; another balloon only shakes, counted once', () {
@@ -194,17 +269,21 @@ void main() {
   });
 
   group('balloon screen', () {
+    late _Audio audio;
+
     Future<_MemSettings> open(WidgetTester t, {Child? kid}) async {
       t.view.physicalSize = const Size(1080, 2340);
       t.view.devicePixelRatio = 3;
       addTearDown(t.view.reset);
       final k = kid ?? _kid();
       final s = _MemSettings();
+      audio = _Audio();
       await t.pumpWidget(ProviderScope(
         overrides: [
           selectedChildProvider.overrideWith((_) async => k),
           selectedChildIdProvider.overrideWith((_) => k.id),
           settingsRepositoryProvider.overrideWithValue(s),
+          lessonAudioProvider.overrideWithValue(audio),
         ],
         child: const MaterialApp(
           home: Directionality(
@@ -241,12 +320,21 @@ void main() {
       expect(find.text('بالونات الحروف'), findsOneWidget);
       expect(find.text('فرقع البالونات التي عليها هذا الحرف'), findsOneWidget);
       expect(find.byKey(const Key('balloon_forms')), findsNothing);
+      // يُسمع صوت الحرف أول الدور مرة واحدة.
+      String letter() =>
+          t.widget<Text>(find.byKey(const Key('balloon_letter'))).data!;
+      final first = letter();
+      expect(audio.played, [letterSoundClip(first)]);
 
       var guard = 0;
       while (find.byKey(const Key('balloon_done')).evaluate().isEmpty &&
           guard++ < 600) {
-        final hits = inSight(t, 't');
-        if (hits.isNotEmpty) await t.tapAt(hits.values.first);
+        // بالون مطلوب لا يغطيه بالون آخر، كما يختار الطفل.
+        final others = inSight(t, 'x').values;
+        final clear = inSight(t, 't')
+            .values
+            .where((c) => others.every((o) => (o - c).distance > 100));
+        if (clear.isNotEmpty) await t.tapAt(clear.first);
         await t.pump(const Duration(milliseconds: 100));
       }
       expect(find.byKey(const Key('balloon_done')), findsOneWidget);
@@ -264,6 +352,9 @@ void main() {
       await t.pump(const Duration(milliseconds: 100));
       expect(find.byKey(const Key('balloon_done')), findsNothing);
       expect(find.byKey(const Key('balloon_forms')), findsOneWidget);
+      // حرف الدور الجديد يُسمع كذلك.
+      expect(letter(), isNot(first));
+      expect(audio.played, [letterSoundClip(first), letterSoundClip(letter())]);
     });
 
     testWidgets('little ones see no words, and a wrong balloon only shakes',
@@ -288,6 +379,14 @@ void main() {
       await t.pump(const Duration(milliseconds: 100));
       expect(find.byKey(Key(wrong.key)), findsOneWidget);
       expect(find.bySemanticsLabel('فرقعت 0 من 5'), findsOneWidget);
+
+      // من لا يقرأ يسمع الحرف من جديد بزر السماعة.
+      expect(audio.played, hasLength(1));
+      await t.tap(find.byKey(const Key('balloon_speak')));
+      await t.pump(const Duration(milliseconds: 100));
+      expect(audio.played, hasLength(2));
+      expect(audio.played.toSet(), hasLength(1));
+      expect(find.bySemanticsLabel('اسمع الحرف'), findsOneWidget);
       semantics.dispose();
     });
 

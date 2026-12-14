@@ -23,6 +23,9 @@ class AssetLessonAudio implements LessonAudio {
   AudioPlayer? _player;
   final Duration fallbackDuration;
 
+  /// للاختبارات: لا مشغّل صوت حقيقي، فيكتمل التشغيل فورًا.
+  static bool silent = false;
+
   AudioPlayer get _p => _player ??= AudioPlayer();
 
   @override
@@ -37,6 +40,7 @@ class AssetLessonAudio implements LessonAudio {
 
   @override
   Future<void> playAsset(String path) async {
+    if (silent) return;
     try {
       // AssetSource يتوقع المسار بلا بادئة assets/
       final rel = path.startsWith('assets/') ? path.substring(7) : path;
