@@ -24,7 +24,9 @@ void main() {
     await _show(t, const Achievements());
     expect(find.byKey(const Key('achievements_empty')), findsOneWidget);
     expect(find.byKey(const Key('mascot')), findsOneWidget);
-    expect(find.text('🔒 أول درس'), findsOneWidget);
+    // الشارات على الرفّ مقفولة حتى يستحقها الطفل.
+    expect(find.text('أول درس'), findsOneWidget);
+    expect(find.byKey(const Key('badge_locked_first_lesson')), findsOneWidget);
   });
 
   testWidgets('learned surahs, hadiths and units are listed by name',
@@ -45,7 +47,9 @@ void main() {
     expect(find.text('سورة الكوثر'), findsOneWidget);
     expect(find.text('أدب العطاس'), findsOneWidget);
     expect(find.text('أنا مسلم'), findsOneWidget);
-    expect(find.text('🏅 أول وحدة'), findsOneWidget);
+    expect(find.byKey(const Key('badge_earned_first_unit')), findsOneWidget);
+    expect(find.byKey(const Key('badge_locked_full_course')), findsOneWidget);
+    expect(find.text('2/8'), findsOneWidget);
     expect(find.byKey(const Key('achievements_empty')), findsNothing);
   });
 }

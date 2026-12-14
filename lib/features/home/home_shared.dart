@@ -16,11 +16,12 @@ class HomeTabs extends StatelessWidget {
 
   final bool dark;
 
+  // أيقونات مجسّمة مثل باقي التطبيق، بدل أيقونات النظام المسطّحة.
   static const _tabs = [
-    (Icons.home_rounded, 'الرئيسية', null),
-    (Icons.map_rounded, 'دروسي', '/course'),
-    (Icons.emoji_events_rounded, 'إنجازاتي', '/achievements'),
-    (Icons.person_rounded, 'حسابي', '/parent'),
+    ('🏠', 'الرئيسية', null),
+    ('🗺️', 'دروسي', '/course'),
+    ('🏆', 'إنجازاتي', '/achievements'),
+    ('👨‍👩‍👧', 'حسابي', '/parent'),
   ];
 
   @override
@@ -72,8 +73,12 @@ class HomeTabs extends StatelessWidget {
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(_tabs[i].$1,
-                              size: 26, color: i == 0 ? AppColors.navy : fg),
+                          ExcludeSemantics(
+                            child: Opacity(
+                              opacity: i == 0 ? 1 : 0.85,
+                              child: EmojiOrText(_tabs[i].$1, size: 21),
+                            ),
+                          ),
                           Text(_tabs[i].$2,
                               style: TextStyle(
                                   fontSize: 12,

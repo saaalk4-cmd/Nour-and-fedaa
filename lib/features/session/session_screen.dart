@@ -9,7 +9,10 @@ import '../../core/widgets/celebration.dart';
 import '../../core/widgets/tactile.dart';
 import '../../data/providers.dart';
 import '../../domain/arabic_digits.dart';
+import '../../domain/course_session.dart';
 import '../../domain/praise.dart';
+import '../home/home_shared.dart';
+import 'journey_lands.dart';
 
 /// شاشة الحصة: دروسها بلاطات كبيرة بالترتيب، وعلامة ✓ لما اكتمل.
 /// بلا قراءة للبراعم: الرقم والوحدة يظهران صغيرين لولي الأمر فقط.
@@ -25,60 +28,60 @@ class SessionScreen extends ConsumerWidget {
         section: 'prayer',
         child: Scaffold(
           backgroundColor: Colors.transparent,
+          extendBodyBehindAppBar: true,
           appBar: AppBar(
               backgroundColor: Colors.transparent,
-              surfaceTintColor: Colors.transparent),
+              surfaceTintColor: Colors.transparent,
+              foregroundColor: Colors.white),
           body: data.when(
             loading: () => const Center(child: CircularProgressIndicator()),
             error: (_, __) => const Center(child: Text('تعذّر تحميل الحصة')),
             data: (d) {
               if (d == null) return const Center(child: Text('لا توجد حصة'));
               final s = d.session;
-              return SafeArea(
-                child: ListView(
-                  padding: const EdgeInsets.all(24),
-                  children: [
-                    Text(
-                      'الحصة ${displayDigits(s.n)}',
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                          color: AppColors.navy,
-                          fontSize: 30,
-                          fontWeight: FontWeight.w800),
+              // أول درس لم يكتمل: هو الذي ينبض زرّه.
+              final next = s.lessons.indexWhere((l) => !d.done.contains(l));
+              return ListView(
+                padding: EdgeInsets.zero,
+                children: [
+                  _SessionBanner(session: s),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(24, 22, 24, 24),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        for (var i = 0; i < s.lessons.length; i++) ...[
+                          if (i > 0) const _PathDots(),
+                          _LessonTile(
+                            key: Key('session_lesson_$i'),
+                            index: i,
+                            lessonId: s.lessons[i],
+                            done: d.done.contains(s.lessons[i]),
+                            next: i == next,
+                            // الدرس التالي يُفتح بعد إتمام الذي قبله.
+                            locked: i > 0 && !d.done.contains(s.lessons[i - 1]),
+                            onTap: () async {
+                              await context.push('/lesson/${s.lessons[i]}');
+                              ref.invalidate(sessionByNumberProvider(number));
+                              ref.invalidate(todaySessionProvider);
+                              ref.invalidate(courseMapProvider);
+                            },
+                          ),
+                        ],
+                        if (s.isDone(d.done)) ...[
+                          const SizedBox(height: 20),
+                          ConfettiBurst(
+                              child: _SessionDone(
+                            number: s.n,
+                            hasNext: s.n < d.total,
+                            textFree: d.textFree,
+                            unitTitle: d.unitDone ? s.unitTitle : null,
+                          )),
+                        ],
+                      ],
                     ),
-                    Text(
-                      s.unitTitle,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                          color: AppColors.navy.withValues(alpha: 0.65),
-                          fontSize: 18,
-                          fontWeight: FontWeight.w700),
-                    ),
-                    const SizedBox(height: 24),
-                    for (var i = 0; i < s.lessons.length; i++)
-                      _LessonTile(
-                        key: Key('session_lesson_$i'),
-                        lessonId: s.lessons[i],
-                        done: d.done.contains(s.lessons[i]),
-                        // الدرس التالي يُفتح بعد إتمام الذي قبله.
-                        locked: i > 0 && !d.done.contains(s.lessons[i - 1]),
-                        onTap: () async {
-                          await context.push('/lesson/${s.lessons[i]}');
-                          ref.invalidate(sessionByNumberProvider(number));
-                          ref.invalidate(todaySessionProvider);
-                          ref.invalidate(courseMapProvider);
-                        },
-                      ),
-                    if (s.isDone(d.done))
-                      ConfettiBurst(
-                          child: _SessionDone(
-                        number: s.n,
-                        hasNext: s.n < d.total,
-                        textFree: d.textFree,
-                        unitTitle: d.unitDone ? s.unitTitle : null,
-                      )),
-                  ],
-                ),
+                  ),
+                ],
               );
             },
           ),
@@ -86,64 +89,252 @@ class SessionScreen extends ConsumerWidget {
   }
 }
 
+/// رأس الحصة: لوحة أرض الوحدة من رحلة براق، ورقم الحصة ووحدتها فوقها.
+class _SessionBanner extends StatelessWidget {
+  const _SessionBanner({required this.session});
+
+  final CourseSession session;
+
+  static const _shadow = [
+    Shadow(color: Color(0x99000000), blurRadius: 8, offset: Offset(0, 2)),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final land = landForUnit(session.unit);
+    return ClipRRect(
+      borderRadius: const BorderRadius.vertical(bottom: Radius.circular(36)),
+      child: SizedBox(
+        height: 236,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            Image.asset(land.asset,
+                fit: BoxFit.cover,
+                cacheWidth: 900,
+                excludeFromSemantics: true,
+                errorBuilder: (_, __, ___) => ColoredBox(color: land.tint)),
+            DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Colors.black.withValues(alpha: 0.35),
+                    Colors.black.withValues(alpha: 0.0),
+                    Colors.black.withValues(alpha: 0.6),
+                  ],
+                  stops: const [0, 0.35, 1],
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(22, 0, 22, 20),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.end,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                    decoration: BoxDecoration(
+                      color: Colors.black.withValues(alpha: 0.28),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                          color: Colors.white.withValues(alpha: 0.35)),
+                    ),
+                    child: Text('📍 ${land.name}',
+                        style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 13,
+                            fontWeight: FontWeight.w800)),
+                  ),
+                  const SizedBox(height: 4),
+                  Text('الحصة ${displayDigits(session.n)}',
+                      style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 34,
+                          height: 1.15,
+                          fontWeight: FontWeight.w800,
+                          shadows: _shadow)),
+                  Text(session.unitTitle,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 18,
+                          fontWeight: FontWeight.w700,
+                          shadows: _shadow)),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// نقاط بين الدرسين: طريق صغير من الأول للثاني.
+class _PathDots extends StatelessWidget {
+  const _PathDots();
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.symmetric(vertical: 6),
+        child: Column(
+          children: [
+            for (var i = 0; i < 3; i++)
+              Container(
+                width: 8,
+                height: 8,
+                margin: const EdgeInsets.symmetric(vertical: 3),
+                decoration: BoxDecoration(
+                  color: AppColors.gold.withValues(alpha: 0.8),
+                  shape: BoxShape.circle,
+                ),
+              ),
+          ],
+        ),
+      );
+}
+
 class _LessonTile extends ConsumerWidget {
   const _LessonTile({
     super.key,
+    required this.index,
     required this.lessonId,
     required this.done,
+    required this.next,
     required this.locked,
     required this.onTap,
   });
 
+  final int index;
   final String lessonId;
   final bool done;
+
+  /// الدرس الذي عليه الدور: زرّه ينبض.
+  final bool next;
   final bool locked;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final lesson = ref.watch(lessonProvider(lessonId)).valueOrNull;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 20),
-      child: Tactile(
-        color: done
-            ? const Color(0xFFDDF2D6)
-            : locked
-                ? const Color(0xFFE6E1D8)
-                : Colors.white,
-        radius: 28,
-        depth: 7,
-        padding: EdgeInsets.zero,
-        gradient: false,
-        border: done ? AppColors.leaf : null,
-        onTap: locked ? null : onTap,
-        child: SizedBox(
-          height: 170,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              EmojiOrText(lesson?.icon ?? '⭐', size: 90),
-              if (lesson != null && !lesson.textFreeForChild) ...[
-                const SizedBox(width: 16),
-                Flexible(
-                  child: Text(lesson.title,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                          color: AppColors.navy,
-                          fontSize: 24,
-                          fontWeight: FontWeight.w800)),
+    final title =
+        lesson != null && !lesson.textFreeForChild ? lesson.title : null;
+    final Widget state = done
+        ? const _StateDisc(
+            color: AppColors.leaf, icon: Icons.check_rounded, label: 'تمّ')
+        : locked
+            ? const _StateDisc(
+                color: Color(0xFFB9B2A5),
+                icon: Icons.lock_rounded,
+                label: 'مقفول')
+            : next
+                ? const Breathing(child: PlayDisc(size: 64))
+                : const PlayDisc(size: 64);
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        Tactile(
+          color: done
+              ? const Color(0xFFD5F0CA)
+              : locked
+                  ? const Color(0xFFE9E4DA)
+                  : Colors.white,
+          radius: 28,
+          depth: 7,
+          padding: EdgeInsets.zero,
+          gradient: false,
+          border: done ? AppColors.leaf : null,
+          onTap: locked ? null : onTap,
+          child: SizedBox(
+            height: 150,
+            child: Row(
+              children: [
+                const SizedBox(width: 18),
+                Opacity(
+                  opacity: locked ? 0.5 : 1,
+                  child: EmojiOrText(lesson?.icon ?? '⭐', size: 80),
                 ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: title != null
+                      ? Text(title,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                              color: AppColors.navy
+                                  .withValues(alpha: locked ? 0.5 : 1),
+                              fontSize: 23,
+                              height: 1.25,
+                              fontWeight: FontWeight.w800))
+                      : const SizedBox.shrink(),
+                ),
+                // مسافة تمنع العنوان من ملامسة الزر وهو ينبض.
+                const SizedBox(width: 12),
+                state,
+                const SizedBox(width: 18),
               ],
-              const SizedBox(width: 24),
-              Text(done ? '✅' : (locked ? '🔒' : '▶️'),
-                  style: const TextStyle(fontSize: 48)),
-            ],
+            ),
           ),
         ),
-      ),
+        // رقم الدرس في الحصة (لولي الأمر وللطفل الذي يعدّ).
+        PositionedDirectional(
+          top: -10,
+          start: 14,
+          child: Container(
+            width: 34,
+            height: 34,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: AppColors.navy,
+              shape: BoxShape.circle,
+              border: Border.all(color: Colors.white, width: 3),
+            ),
+            child: Text(displayDigits(index + 1),
+                style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 15,
+                    fontWeight: FontWeight.w800)),
+          ),
+        ),
+      ],
     );
   }
+}
+
+/// قرص الحالة: ✓ أخضر للدرس المكتمل، وقفل رمادي لما لم يُفتح بعد.
+class _StateDisc extends StatelessWidget {
+  const _StateDisc(
+      {required this.color, required this.icon, required this.label});
+
+  final Color color;
+  final IconData icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+        label: label,
+        child: Container(
+          width: 64,
+          height: 64,
+          decoration: BoxDecoration(
+            color: color,
+            shape: BoxShape.circle,
+            border: Border.all(color: Colors.white, width: 3),
+            boxShadow: [
+              BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.2),
+                  blurRadius: 8,
+                  offset: const Offset(0, 3)),
+            ],
+          ),
+          child: Icon(icon, color: Colors.white, size: 38),
+        ),
+      );
 }
 
 /// بعد إتمام درسي الحصة: تهنئة وزر للحصة التالية.

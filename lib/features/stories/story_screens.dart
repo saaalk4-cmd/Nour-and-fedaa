@@ -267,6 +267,10 @@ class _Cover extends StatelessWidget {
     [Color(0xFF8FD46B), Color(0xFF4E9F3D)],
   ];
 
+  /// لوحة ألوان ثابتة لكل قصة (الغلاف ومشاهدها بلا رسوم بنفس الألوان).
+  static List<Color> paletteFor(Story s) =>
+      _palettes[s.id.codeUnits.fold(0, (a, b) => a + b) % _palettes.length];
+
   @override
   Widget build(BuildContext context) {
     final image = story.scenes.first.image;
@@ -279,8 +283,7 @@ class _Cover extends StatelessWidget {
             fit: BoxFit.cover),
       );
     }
-    final pick = _palettes[
-        story.id.codeUnits.fold(0, (a, b) => a + b) % _palettes.length];
+    final pick = paletteFor(story);
     return Container(
       key: Key('story_icon_${story.id}'),
       decoration: BoxDecoration(
@@ -414,11 +417,15 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
                   onPageChanged: (i) => setState(() => _page = i),
                   children: [
                     for (var i = 0; i < s.scenes.length; i++)
-                      _SceneView(scene: s.scenes[i], index: i),
+                      _SceneView(
+                          scene: s.scenes[i],
+                          index: i,
+                          palette: _Cover.paletteFor(s)),
                     _EndView(story: s),
                   ],
                 ),
               ),
+              _PageDots(count: total, current: _page),
               Padding(
                 padding: const EdgeInsets.fromLTRB(20, 6, 20, 20),
                 child: Row(
@@ -455,6 +462,47 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
   }
 }
 
+Widget _glow(double size, double alpha) => Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: Colors.white.withValues(alpha: alpha),
+      ),
+    );
+
+/// نقاط الصفحات: الحالية كبسولة ذهبية، وكل صفحة مقروءة نقطة ملوّنة.
+class _PageDots extends StatelessWidget {
+  const _PageDots({required this.count, required this.current});
+
+  final int count;
+  final int current;
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            for (var i = 0; i < count; i++)
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 250),
+                margin: const EdgeInsets.symmetric(horizontal: 3),
+                width: i == current ? 26 : 10,
+                height: 10,
+                decoration: BoxDecoration(
+                  color: i == current
+                      ? AppColors.gold
+                      : i < current
+                          ? AppColors.gold.withValues(alpha: 0.45)
+                          : const Color(0xFFE3DCCB),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+              ),
+          ],
+        ),
+      );
+}
+
 class _NavButton extends StatelessWidget {
   const _NavButton({super.key, required this.icon, this.onTap});
 
@@ -476,10 +524,14 @@ class _NavButton extends StatelessWidget {
 }
 
 class _SceneView extends StatelessWidget {
-  const _SceneView({required this.scene, required this.index});
+  const _SceneView(
+      {required this.scene, required this.index, required this.palette});
 
   final StoryScene scene;
   final int index;
+
+  /// ألوان لوحة المشهد حين لا رسمة له (نفس ألوان غلاف القصة).
+  final List<Color> palette;
 
   @override
   Widget build(BuildContext context) {
@@ -506,28 +558,66 @@ class _SceneView extends StatelessWidget {
             )
           else
             Container(
-              height: 220,
+              height: 230,
+              clipBehavior: Clip.antiAlias,
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
+                gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: [Color(0xFFBFE3F5), Color(0xFFFDF1D8)],
+                  colors: palette,
                 ),
                 borderRadius: BorderRadius.circular(32),
-                border: Border.all(color: const Color(0xFFE8D9B5), width: 3),
+                border: Border.all(color: Colors.white, width: 3),
+                boxShadow: [
+                  BoxShadow(
+                      color: shade(palette.last, -0.15).withValues(alpha: 0.4),
+                      blurRadius: 14,
+                      offset: const Offset(0, 6)),
+                ],
               ),
-              alignment: Alignment.center,
-              child: PopIn(child: EmojiOrText(scene.emoji, size: 110)),
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  Positioned(top: -30, right: -20, child: _glow(130, 0.16)),
+                  Positioned(bottom: -40, left: -30, child: _glow(150, 0.12)),
+                  Container(
+                    padding: const EdgeInsets.all(18),
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: RadialGradient(colors: [
+                        Colors.white.withValues(alpha: 0.55),
+                        Colors.white.withValues(alpha: 0),
+                      ]),
+                    ),
+                    child: PopIn(child: EmojiOrText(scene.emoji, size: 110)),
+                  ),
+                ],
+              ),
             ),
           if (scene.narration != null) ...[
-            const SizedBox(height: 18),
-            Text(scene.narration!,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                    color: _ink,
-                    fontSize: 22,
-                    height: 1.7,
-                    fontWeight: FontWeight.w700)),
+            const SizedBox(height: 16),
+            // السرد على ورقة بيضاء كصفحة كتاب.
+            Container(
+              padding: const EdgeInsets.fromLTRB(18, 14, 18, 16),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(24),
+                border: Border.all(color: const Color(0xFFEFE4CC)),
+                boxShadow: [
+                  BoxShadow(
+                      color: AppColors.navy.withValues(alpha: 0.06),
+                      blurRadius: 10,
+                      offset: const Offset(0, 4)),
+                ],
+              ),
+              child: Text(scene.narration!,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                      color: _ink,
+                      fontSize: 22,
+                      height: 1.7,
+                      fontWeight: FontWeight.w700)),
+            ),
           ],
           if (scene.ayah != null) ...[
             const SizedBox(height: 16),
