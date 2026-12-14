@@ -4,6 +4,10 @@
 لكل مسودة: العنوان، والمصدر، ونص الحديث كاملًا من assets/content/hadith، والأسئلة
 بخياراتها والإجابة الصحيحة مُعلَّمة، ومكان لقرار المراجع.
 
+ومسودات «مناسباتي»: python3 -I tool/review_sheet.py occasions
+لكل مناسبة: موعدها الهجري وموعدها القادم بالميلادي، والتعريف، ونص أحاديثها كاملًا،
+والأعمال التي يعلّم عليها الطفل، وملاحظات content/drafts/occasions/notes.json.
+
 ومسودات القصص: python3 -I tool/review_sheet.py stories
 لكل مشهد: السرد، ونص الآيات من المصحف (quran-uthmani) والتفسير الميسّر كما يرسلهما
 AlQuran Cloud بالمرجع (لا يُكتب نص قرآني يدويًا)، وأساس المشاهد التي بلا آيات من
@@ -88,6 +92,47 @@ def stories():
     print('\n'.join(out))
 
 
+MONTHS = ['محرّم', 'صفر', 'ربيع الأول', 'ربيع الآخر', 'جمادى الأولى', 'جمادى الآخرة',
+          'رجب', 'شعبان', 'رمضان', 'شوّال', 'ذو القعدة', 'ذو الحجة']
+BANDS = {'buraem': 'البراعم', 'atfal': 'الأطفال', 'nashia': 'الناشئة', 'murahiqun': 'المراهقون'}
+
+
+def occasions():
+    occs = json.load(open(os.path.join(ROOT, 'assets/content/occasions/occasions.json'), encoding='utf-8'))
+    notes = json.load(open(os.path.join(ROOT, 'content/drafts/occasions/notes.json'), encoding='utf-8'))
+    out, i = [], 0
+    for o in occs:
+        if o.get('content_verified'):
+            continue
+        i += 1
+        h = o['hijri']
+        m = MONTHS[h['month'] - 1]
+        when = f'{h["from"]} {m}' if h['from'] == h['to'] else f'{h["from"]}–{h["to"]} {m}'
+        out.append(f'### {i}. {o["title"]} {o["emoji"]}')
+        bands = '، '.join(BANDS[b] for b in o['bands'])
+        out.append(f'`{o["id"]}` · الموعد: {when} بتقويم أم القرى · يظهر لـ: {bands}')
+        out.append('')
+        out.append(f'**التعريف:** {o["intro"]}')
+        out.append('')
+        out.append('**الأحاديث (تُعرض بنصها كما هنا):**')
+        out.append('')
+        for hid in o['hadith']:
+            out.append(_hadith_quote(hid))
+            out.append('')
+        out.append('**الأعمال التي يعلّم عليها الطفل:**')
+        for d in o['deeds']:
+            out.append(f'- {d["emoji"]} {d["text"]}')
+        if o.get('story'):
+            out.append(f'- زر قصة معتمدة: `{o["story"]}`')
+        out.append('')
+        for n in notes.get(o['id'], []):
+            out.append(('⚠️ يحتاج قرارك: ' if n.get('flag') else 'ملاحظة: ') + n['note'])
+        out.append('')
+        out.append('القرار: ☐ موافق ☐ موافق بتعديل ☐ مرفوض — الملاحظة: ……')
+        out.append('')
+    print('\n'.join(out))
+
+
 def main(key):
     folder = os.path.join(ROOT, 'content/drafts', key)
     out = []
@@ -132,4 +177,4 @@ def main(key):
 
 
 if __name__ == '__main__':
-    stories() if sys.argv[1] == 'stories' else main(sys.argv[1])
+    {'stories': stories, 'occasions': occasions}.get(sys.argv[1], lambda: main(sys.argv[1]))()

@@ -12,6 +12,7 @@ import '../../domain/friday.dart';
 import '../../domain/arabic_digits.dart';
 import 'prayer_card.dart';
 import 'home_shared.dart';
+import '../occasions/occasion_screens.dart';
 import '../ramadan/ramadan_screen.dart';
 import '../review/review_today_screen.dart';
 import '../teen/goal_journal_screens.dart';
@@ -63,6 +64,7 @@ class TeenHome extends StatelessWidget {
               const PrayerTodayCard(),
               if (FridayChallenge.isFriday()) const FridayChallengeCard(),
               const RamadanCard(),
+              const OccasionCard(),
               const ReviewTodayCard(),
               const TeenGrowthCards(),
               FamilyChallengeCard(dark: dark),

@@ -21,6 +21,11 @@ final ramadanStartProvider = FutureProvider<DateTime>((ref) async {
   return Ramadan.effectiveStart(v == null ? null : DateTime.tryParse(v));
 });
 
+/// عدد أيام رمضان هذا (29 أو 30) بتقويم أم القرى وتعديل الأهل للتاريخ الهجري.
+final ramadanLengthProvider = FutureProvider<int>((ref) async =>
+    Ramadan.lengthFor(await ref.watch(ramadanStartProvider.future),
+        offset: await ref.watch(hijriOffsetProvider.future)));
+
 /// سجل كل رمضان بسنته الهجرية (في ٢٠٣٠ يبدأ رمضانان في السنة الميلادية نفسها).
 String _logKey(int childId, DateTime start) {
   final h = HijriDate.of(start.add(const Duration(days: 14)));
@@ -42,10 +47,13 @@ class RamadanCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final start = ref.watch(ramadanStartProvider).valueOrNull;
-    if (start == null || !Ramadan.showCard(start)) {
+    final length = ref.watch(ramadanLengthProvider).valueOrNull;
+    if (start == null ||
+        length == null ||
+        !Ramadan.showCard(start, null, length)) {
       return const SizedBox.shrink();
     }
-    final day = Ramadan.dayOf(start);
+    final day = Ramadan.dayOf(start, null, length);
     final until = Ramadan.daysUntil(start);
     return Padding(
       padding: const EdgeInsets.only(top: 14),
@@ -92,6 +100,7 @@ class RamadanCard extends ConsumerWidget {
 }
 
 String _untilText(int n) => switch (n) {
+      <= 0 => 'انتهى رمضان هذا العام، ونلقاه في العام القادم إن شاء الله',
       1 => 'رمضان غدًا إن شاء الله',
       2 => 'باقي يومان على رمضان',
       <= 10 => 'باقي ${displayDigits(n)} أيام على رمضان',
@@ -125,7 +134,8 @@ class _RamadanScreenState extends ConsumerState<RamadanScreen> {
         : ref.watch(ramadanLogProvider(child.id)).valueOrNull;
     final band = child?.band() ?? AgeBand.atfal;
     final canFast = band == AgeBand.nashia || band == AgeBand.murahiqun;
-    final today = start == null ? null : Ramadan.dayOf(start);
+    final length = ref.watch(ramadanLengthProvider).valueOrNull ?? Ramadan.days;
+    final today = start == null ? null : Ramadan.dayOf(start, null, length);
     final day = _selected ?? today;
     return Scaffold(
       backgroundColor: _night,
@@ -171,6 +181,7 @@ class _RamadanScreenState extends ConsumerState<RamadanScreen> {
                 const SizedBox(height: 20),
                 _MonthGrid(
                   log: log,
+                  length: length,
                   today: today,
                   selected: day,
                   onPick: (d) => setState(() => _selected = d),
@@ -332,12 +343,14 @@ class _FastPicker extends StatelessWidget {
 class _MonthGrid extends StatelessWidget {
   const _MonthGrid({
     required this.log,
+    required this.length,
     required this.today,
     required this.selected,
     required this.onPick,
   });
 
   final RamadanLog log;
+  final int length;
   final int? today;
   final int? selected;
   final ValueChanged<int> onPick;
@@ -350,7 +363,7 @@ class _MonthGrid extends StatelessWidget {
         mainAxisSpacing: 8,
         crossAxisSpacing: 8,
         children: [
-          for (var d = 1; d <= Ramadan.days; d++)
+          for (var d = 1; d <= length; d++)
             _MoonCell(
               day: d,
               deeds: log.on(d).length,

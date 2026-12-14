@@ -14,6 +14,7 @@ import 'home_shared.dart';
 import 'prayer_card.dart';
 import 'play_corner.dart';
 import '../stories/story_screens.dart';
+import '../occasions/occasion_screens.dart';
 import '../ramadan/ramadan_screen.dart';
 import '../review/review_today_screen.dart';
 import 'next_lesson.dart';
@@ -157,6 +158,7 @@ class TweenHome extends StatelessWidget {
                           onTap: () => openNextLesson(context, ref)),
                     ),
               const RamadanCard(),
+              const OccasionCard(),
               const ReviewTodayCard(),
               const StoriesShelf(),
               const PlayCorner(),

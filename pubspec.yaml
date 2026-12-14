@@ -48,6 +48,7 @@ flutter:
     - assets/content/hadith/
     - assets/content/sessions/
     - assets/content/stories/
+    - assets/content/occasions/
     - assets/content/tafsir/
     - assets/audio/
     - assets/sfx/

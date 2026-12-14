@@ -54,7 +54,14 @@ void main() {
     expect(p.lessons, {'a', 'b'});
     expect(p.stories, isEmpty);
     expect(p.sections, isEmpty);
+    expect(p.occasions, isEmpty);
     expect(ContentPause.fromJson(null).isEmpty, isTrue);
+    final o = ContentPause.fromJson({
+      'occasions_off': ['ashura']
+    });
+    expect(o.occasions, {'ashura'});
+    expect(o.isEmpty, isFalse);
+    expect(ContentPause.fromJson(o.toJson()).key, o.key);
     expect(
         ContentPause.fromJson({
           'lessons_off': ['b', 'a']

@@ -31,6 +31,7 @@ import '../../features/onboarding/level_intro_screen.dart';
 import '../../features/onboarding/pin_setup_screen.dart';
 import '../../features/onboarding/ready_screen.dart';
 import '../../features/onboarding/welcome_screen.dart';
+import '../../features/occasions/occasion_screens.dart';
 import '../../features/parent/change_pin_screen.dart';
 import '../../features/parent/child_report_screen.dart';
 import '../../features/parent/parent_dashboard_screen.dart';
@@ -110,6 +111,17 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
           path: '/parent/stories',
           builder: (_, __) => const StoriesScreen(drafts: true)),
+      GoRoute(
+          path: '/occasion/:id',
+          builder: (_, state) =>
+              OccasionScreen(id: state.pathParameters['id']!)),
+      GoRoute(
+          path: '/parent/occasions',
+          builder: (_, __) => const OccasionsReviewScreen()),
+      GoRoute(
+          path: '/parent/occasion/:id',
+          builder: (_, state) =>
+              OccasionScreen(id: state.pathParameters['id']!, preview: true)),
       GoRoute(
           path: '/story/:id',
           builder: (_, state) =>

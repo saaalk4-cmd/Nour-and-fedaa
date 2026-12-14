@@ -29,7 +29,9 @@ import 'quran/quran_player.dart';
 import 'quran/quran_source.dart';
 import 'quran/sqlite_quran_cache.dart';
 import 'repositories/hadith_repository.dart';
+import 'repositories/occasion_repository.dart';
 import 'repositories/story_repository.dart';
+import '../domain/occasions.dart';
 import '../domain/story.dart';
 import 'sync/cloud_store.dart';
 import 'sync/sync_service.dart';
@@ -89,6 +91,8 @@ final pausedStoriesProvider = Provider<Set<String>>((ref) => ref.watch(
     contentPauseProvider.select((a) => a.valueOrNull?.stories ?? const {})));
 final pausedSectionsProvider = Provider<Set<String>>((ref) => ref.watch(
     contentPauseProvider.select((a) => a.valueOrNull?.sections ?? const {})));
+final pausedOccasionsProvider = Provider<Set<String>>((ref) => ref.watch(
+    contentPauseProvider.select((a) => a.valueOrNull?.occasions ?? const {})));
 
 /// الأقسام كما يراها الطفل: ما تركه ولي الأمر ظاهرًا، ناقص ما أوقفه فريق براق.
 final activeSectionStatesProvider =
@@ -196,6 +200,19 @@ final allStoriesProvider = FutureProvider.autoDispose<List<Story>>(
 
 final storyProvider = FutureProvider.autoDispose.family<Story, String>(
   (ref, id) => ref.watch(storyRepositoryProvider).byId(id),
+);
+
+final occasionRepositoryProvider = Provider((_) => OccasionRepository());
+
+/// تعديل الأهل للتاريخ الهجري (يوم قبل أو بعد تقويم أم القرى).
+final hijriOffsetProvider = FutureProvider<int>((ref) async =>
+    OccasionCalendar.parseOffset(await ref
+        .watch(settingsRepositoryProvider)
+        .read(OccasionCalendar.settingKey)));
+
+/// كل المناسبات مع المسودات؛ الأطفال يرون المعتمد فقط (occasion_screens.dart).
+final allOccasionsProvider = FutureProvider<List<Occasion>>(
+  (ref) => ref.watch(occasionRepositoryProvider).all(),
 );
 
 final hadithProvider = FutureProvider.family<Hadith, String>(

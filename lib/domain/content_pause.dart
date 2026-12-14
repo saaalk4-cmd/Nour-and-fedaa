@@ -2,13 +2,15 @@
 /// بلّغ عنه ولي أمر)، من غير تحديث للتطبيق.
 ///
 /// يصل من وثيقة `content/flags` في Firestore، بالشكل:
-/// `{lessons_off: [...], stories_off: [...], sections_off: [...]}`،
+/// `{lessons_off: [...], stories_off: [...], sections_off: [...],
+/// occasions_off: [...]}`،
 /// ويُحفظ على الهاتف فيبقى ساريًا بلا إنترنت. حذف الوثيقة يعيد كل شيء.
 class ContentPause {
   const ContentPause({
     this.lessons = const {},
     this.stories = const {},
     this.sections = const {},
+    this.occasions = const {},
   });
 
   static const none = ContentPause();
@@ -16,12 +18,17 @@ class ContentPause {
   final Set<String> lessons;
   final Set<String> stories;
   final Set<String> sections;
+  final Set<String> occasions;
 
-  bool get isEmpty => lessons.isEmpty && stories.isEmpty && sections.isEmpty;
+  bool get isEmpty =>
+      lessons.isEmpty &&
+      stories.isEmpty &&
+      sections.isEmpty &&
+      occasions.isEmpty;
 
   /// بصمة ثابتة للمقارنة: نفس المحتوى الموقوف = نفس البصمة.
   String get key => [
-        for (final s in [lessons, stories, sections])
+        for (final s in [lessons, stories, sections, occasions])
           (s.toList()..sort()).join(',')
       ].join('|');
 
@@ -40,6 +47,7 @@ class ContentPause {
       lessons: ids('lessons_off'),
       stories: ids('stories_off'),
       sections: ids('sections_off'),
+      occasions: ids('occasions_off'),
     );
   }
 
@@ -47,5 +55,6 @@ class ContentPause {
         'lessons_off': lessons.toList()..sort(),
         'stories_off': stories.toList()..sort(),
         'sections_off': sections.toList()..sort(),
+        'occasions_off': occasions.toList()..sort(),
       };
 }

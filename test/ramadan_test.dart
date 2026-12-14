@@ -54,6 +54,21 @@ void main() {
         Ramadan.expectedStartFor(DateTime(2028, 12, 1)), DateTime(2029, 1, 16));
   });
 
+  test('Eid day is not day 30 when the month has 29 days', () {
+    // رمضان ١٤٤٨ بتقويم أم القرى ٢٩ يومًا: العيد ٩ مارس ٢٠٢٧.
+    expect(Ramadan.lengthFor(start), 29);
+    expect(Ramadan.dayOf(start, DateTime(2027, 3, 8), 29), 29);
+    expect(Ramadan.dayOf(start, DateTime(2027, 3, 9), 29), isNull);
+    expect(Ramadan.showCard(start, DateTime(2027, 3, 9), 29), isFalse);
+    // بلد يتأخر يومًا (تعديل الأهل -1): ٩ مارس هو اليوم ٣٠.
+    expect(Ramadan.lengthFor(start, offset: -1), 30);
+    // أول رمضان بعد يوم من أم القرى: الشهر لا يقل عن ٢٩ يومًا.
+    expect(Ramadan.lengthFor(DateTime(2027, 2, 9)), 29);
+    for (final s in [DateTime(2028, 1, 28), DateTime(2029, 1, 16)]) {
+      expect(Ramadan.lengthFor(s), inInclusiveRange(29, 30));
+    }
+  });
+
   test('a parent shift counts for this year only', () {
     final now = DateTime(2027, 1, 20);
     expect(Ramadan.effectiveStart(null, now), DateTime(2027, 2, 8));

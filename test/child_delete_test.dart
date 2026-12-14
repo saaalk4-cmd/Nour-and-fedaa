@@ -36,6 +36,7 @@ void main() {
           'trace_$id',
           'memory_$id',
           'prayers_$id',
+          'occasions_$id',
           'band_seen_$id',
           'ramadan_log_${id}_2026',
         ];

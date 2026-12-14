@@ -9,8 +9,11 @@ import '../../data/providers.dart';
 import '../../data/recitation/voice.dart';
 import '../../domain/arabic_digits.dart';
 import '../../data/repositories/settings_repository.dart';
+import '../../domain/hijri.dart';
 import '../../domain/lesson.dart';
+import '../../domain/occasions.dart';
 import '../../domain/ramadan.dart';
+import '../occasions/occasion_screens.dart';
 import '../ramadan/ramadan_screen.dart';
 import '../../data/repositories/account_repository.dart';
 import '../../data/repositories/content_catalog.dart';
@@ -162,12 +165,30 @@ class ParentsCornerScreen extends ConsumerWidget {
             onTap: () => _pickRamadanStart(context, ref),
           ),
           ListTile(
+            key: const Key('hijri_offset_tile'),
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.event_note_outlined),
+            title: const Text('التاريخ الهجري للمناسبات'),
+            subtitle: Text(
+                'اليوم: ${OccasionCalendar.today(ref.watch(hijriOffsetProvider).valueOrNull ?? 0)?.label ?? '—'}'),
+            trailing: const Icon(Icons.chevron_left),
+            onTap: () => pickHijriOffset(context, ref),
+          ),
+          ListTile(
             key: const Key('story_drafts_tile'),
             contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.menu_book_outlined),
             title: const Text('القصص ومسوداتها (للمراجع الشرعي)'),
             trailing: const Icon(Icons.chevron_left),
             onTap: () => context.push('/parent/stories'),
+          ),
+          ListTile(
+            key: const Key('occasion_drafts_tile'),
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.celebration_outlined),
+            title: const Text('المناسبات ومسوداتها (للمراجع الشرعي)'),
+            trailing: const Icon(Icons.chevron_left),
+            onTap: () => context.push('/parent/occasions'),
           ),
         ],
       ),
@@ -280,23 +301,7 @@ class _SourceTile extends StatelessWidget {
   }
 }
 
-const _months = [
-  'يناير',
-  'فبراير',
-  'مارس',
-  'أبريل',
-  'مايو',
-  'يونيو',
-  'يوليو',
-  'أغسطس',
-  'سبتمبر',
-  'أكتوبر',
-  'نوفمبر',
-  'ديسمبر',
-];
-
-String _ramadanLabel(DateTime d) =>
-    '${displayDigits(d.day)} ${_months[d.month - 1]} ${displayDigits(d.year)}';
+String _ramadanLabel(DateTime d) => gregorianLabel(d);
 
 /// الموعد المتوقع حسابيًا، ويعدّله الأهل يومًا قبله أو بعده حسب رؤية الهلال في بلدهم.
 Future<void> _pickRamadanStart(BuildContext context, WidgetRef ref) async {

@@ -54,17 +54,28 @@ class Ramadan {
     return s.difference(e).inDays.abs() <= 2 ? s : e;
   }
 
+  /// أقصى عدد لأيام الشهر.
   static const days = 30;
+
+  /// عدد أيام رمضان هذا (29 أو 30): من أوله حتى أول شوّال بتقويم أم القرى
+  /// مع تعديل الأهل للتاريخ الهجري، فلا يُعدّ يوم العيد «اليوم 30 من رمضان».
+  static int lengthFor(DateTime start, {int offset = 0}) {
+    final h = HijriDate.of(start.add(const Duration(days: 14)));
+    final eid = h == null ? null : HijriDate.toGregorian(h.year, 10, 1);
+    if (eid == null) return days;
+    final local = DateTime(eid.year, eid.month, eid.day - offset);
+    return local.difference(_date(start)).inDays.clamp(29, days);
+  }
 
   /// ساعة قابلة للاستبدال في الاختبارات.
   static DateTime Function() now = DateTime.now;
 
   static DateTime _date(DateTime d) => DateTime(d.year, d.month, d.day);
 
-  /// رقم يوم رمضان (1–30) أو null خارجه.
-  static int? dayOf(DateTime start, [DateTime? d]) {
+  /// رقم يوم رمضان (1–[length]) أو null خارجه.
+  static int? dayOf(DateTime start, [DateTime? d, int length = days]) {
     final diff = _date(d ?? now()).difference(_date(start)).inDays;
-    return diff >= 0 && diff < days ? diff + 1 : null;
+    return diff >= 0 && diff < length ? diff + 1 : null;
   }
 
   /// الأيام الباقية حتى أول رمضان (0 أو أقل = بدأ).
@@ -72,9 +83,9 @@ class Ramadan {
       _date(start).difference(_date(d ?? now())).inDays;
 
   /// تظهر بطاقة رمضان قبله بـ30 يومًا وطوال الشهر.
-  static bool showCard(DateTime start, [DateTime? d]) {
+  static bool showCard(DateTime start, [DateTime? d, int length = days]) {
     final until = daysUntil(start, d);
-    return dayOf(start, d) != null || (until > 0 && until <= 30);
+    return dayOf(start, d, length) != null || (until > 0 && until <= 30);
   }
 }
 
