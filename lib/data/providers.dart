@@ -33,6 +33,7 @@ import 'repositories/occasion_repository.dart';
 import 'repositories/story_repository.dart';
 import '../domain/occasions.dart';
 import '../domain/story.dart';
+import '../domain/story_shelf.dart';
 import 'sync/cloud_store.dart';
 import 'sync/sync_service.dart';
 
@@ -191,6 +192,13 @@ final storiesProvider = FutureProvider.autoDispose.family<List<Story>, AgeBand>(
         if (s.visibleFor(band) && !paused.contains(s.id)) s,
     ];
   },
+);
+
+/// القصص التي أتمّها الطفل (للعلامة على غلافها وتقرير ولي الأمر).
+final storyShelfProvider = FutureProvider.autoDispose.family<StoryShelf, int>(
+  (ref, childId) async => StoryShelf.decode(await ref
+      .watch(settingsRepositoryProvider)
+      .read(StoryShelf.key(childId))),
 );
 
 /// كل القصص مع المسودات، لمعاينة المراجع.

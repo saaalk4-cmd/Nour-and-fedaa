@@ -6,10 +6,12 @@ import 'package:buraq/data/lesson_audio.dart';
 import 'package:buraq/data/providers.dart';
 import 'package:buraq/data/quran/quran_player.dart';
 import 'package:buraq/data/quran/quran_source.dart';
+import 'package:buraq/data/repositories/settings_repository.dart';
 import 'package:buraq/domain/age_band.dart';
 import 'package:buraq/domain/lesson.dart';
 import 'package:buraq/data/models/child.dart';
 import 'package:buraq/domain/story.dart';
+import 'package:buraq/domain/story_shelf.dart';
 import 'package:buraq/features/stories/story_screens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -83,6 +85,15 @@ Map<String, dynamic> _json({bool verified = false, List<dynamic>? scenes}) => {
           ],
     };
 
+/// إعدادات في الذاكرة بدل قاعدة البيانات.
+class _MemSettings extends SettingsRepository {
+  final data = <String, String>{};
+  @override
+  Future<String?> read(String key) async => data[key];
+  @override
+  Future<void> write(String key, String value) async => data[key] = value;
+}
+
 /// راوٍ وهمي: يسجّل ما طُلب تشغيله.
 class _Audio implements LessonAudio {
   final played = <String>[];
@@ -148,9 +159,15 @@ Child _kid(int age) => Child(
     birthMonth: 1);
 
 Widget _reader(String id,
-        {required _Audio audio, _Quran? quran, Child? child, Surah? surah}) =>
+        {required _Audio audio,
+        _Quran? quran,
+        Child? child,
+        Surah? surah,
+        _MemSettings? settings}) =>
     ProviderScope(
       overrides: [
+        settingsRepositoryProvider
+            .overrideWithValue(settings ?? _MemSettings()),
         lessonAudioProvider.overrideWithValue(audio),
         if (quran != null) quranPlayerProvider.overrideWithValue(quran),
         selectedChildProvider.overrideWith((_) async => child),
@@ -559,6 +576,81 @@ void main() {
     for (final s in _assetStories()) {
       if (!s.contentVerified) expect(s.narrated, isFalse, reason: s.id);
     }
+  });
+
+  test('the story shelf keeps finished stories, newest last', () {
+    var shelf = const StoryShelf();
+    expect(shelf.has('a'), isFalse);
+    shelf = shelf.add('a').add('b').add('a');
+    expect(shelf.done, ['b', 'a']);
+    expect(shelf.has('a'), isTrue);
+    expect(StoryShelf.decode(shelf.encode()).done, ['b', 'a']);
+    expect(StoryShelf.decode(null).done, isEmpty);
+    expect(StoryShelf.decode('ليس json').done, isEmpty);
+    expect(StoryShelf.decode('{"v":1,"done":["a",3,"","a"]}').done, ['a']);
+    expect(StoryShelf.key(4), 'stories_4');
+  });
+
+  testWidgets('finishing a story puts a check on its cover', (t) async {
+    final settings = _MemSettings();
+    await t.pumpWidget(_reader('s_dove_ant',
+        audio: _Audio(), child: _kid(9), settings: settings));
+    await _settle(t);
+    // نصف القصة لا يكفي.
+    await t.tap(find.byKey(const Key('story_next')));
+    await _settle(t);
+    expect(settings.data, isEmpty);
+    for (var i = 0; i < 3; i++) {
+      await t.tap(find.byKey(const Key('story_next')));
+      await _settle(t);
+    }
+    expect(find.byKey(const Key('story_end')), findsOneWidget);
+    expect(StoryShelf.decode(settings.data['stories_1']).done, ['s_dove_ant']);
+
+    // في القائمة: علامة ✓ على غلافها وحدها.
+    await t.pumpWidget(const SizedBox());
+    await t.pumpWidget(ProviderScope(
+      overrides: [
+        settingsRepositoryProvider.overrideWithValue(settings),
+        selectedChildProvider.overrideWith((_) async => _kid(9)),
+        storiesProvider.overrideWith((_, band) async => [
+              for (final s in _assetStories())
+                if (s.visibleFor(band)) s,
+            ]),
+      ],
+      child: const MaterialApp(
+        home: Directionality(
+            textDirection: TextDirection.rtl, child: StoriesScreen()),
+      ),
+    ));
+    await _settle(t);
+    expect(find.byKey(const Key('story_read_s_dove_ant')), findsOneWidget);
+    expect(find.byKey(const Key('story_read_s_elephant_spring')), findsNothing);
+    expect(find.bySemanticsLabel(RegExp('قرأتها')), findsOneWidget);
+  });
+
+  testWidgets('the reviewer previewing a draft adds nothing to the shelf',
+      (t) async {
+    final settings = _MemSettings();
+    await t.pumpWidget(_reader('s_seerah_5_hijra',
+        audio: _Audio(),
+        child: _kid(9),
+        settings: settings,
+        surah: Surah(number: 9, name: 'التوبة', ayahs: [
+          for (var i = 1; i <= 129; i++)
+            Ayah(number: i, numberInSurah: i, text: 'آية $i', audioUrl: ''),
+        ])));
+    await _settle(t);
+    final pages = _assetStories()
+        .firstWhere((s) => s.id == 's_seerah_5_hijra')
+        .scenes
+        .length;
+    for (var i = 0; i < pages; i++) {
+      await t.tap(find.byKey(const Key('story_next')));
+      await _settle(t);
+    }
+    expect(find.byKey(const Key('story_end')), findsOneWidget);
+    expect(settings.data, isEmpty);
   });
 
   test('word timings follow the text, word by word', () {

@@ -14,6 +14,8 @@ import '../../domain/course_level.dart';
 import '../../domain/course_session.dart';
 import '../../domain/lesson.dart';
 import '../../domain/skills.dart';
+import '../../domain/story.dart';
+import '../../domain/story_shelf.dart';
 import '../home/prayer_card.dart';
 import '../home/sections.dart';
 import 'certificate.dart';
@@ -43,6 +45,8 @@ class ChildReport {
     this.levelsDone = const [],
     this.recentIds = const [],
     this.skills = const [],
+    this.storiesRead = const [],
+    this.storiesTotal = 0,
   });
 
   final Child child;
@@ -75,6 +79,10 @@ class ChildReport {
 
   /// خريطة المهارات: تقدّمه في كل قسم من أقسام فئته.
   final List<SkillStat> skills;
+
+  /// القصص المصوّرة التي أتمّها من قصص فئته، الأحدث آخرًا، ومن كم قصة.
+  final List<Story> storiesRead;
+  final int storiesTotal;
 
   int get weekMinutes => days.fold(0, (s, d) => s + d.$2);
 }
@@ -125,9 +133,19 @@ final childReportProvider =
           total: (await lessons.bySection(sec.id, band)).length,
         ),
   ];
+  final stories = [
+    for (final s in await ref.watch(storyRepositoryProvider).all())
+      if (s.visibleFor(band)) s,
+  ];
+  final shelf = StoryShelf.decode(
+      await ref.watch(settingsRepositoryProvider).read(StoryShelf.key(id)));
   return ChildReport(
     child: child,
     skills: skills,
+    storiesTotal: stories.length,
+    storiesRead: [
+      for (final sid in shelf.done) ...stories.where((s) => s.id == sid),
+    ],
     course: course,
     askAbout: askAbout,
     recentIds: recentIds,
@@ -316,6 +334,7 @@ class ChildReportScreen extends ConsumerWidget {
             ],
           ),
         ),
+        if (r.storiesTotal > 0) _storiesCard(t, r),
         _Card(
           emoji: '💡',
           title: 'نصيحة الأسبوع',
@@ -570,6 +589,53 @@ class _Card extends StatelessWidget {
       ),
     );
   }
+}
+
+/// القصص التي أتمّها، وعبرة آخرها ليتحدّث عنها ولي الأمر مع طفله.
+Widget _storiesCard(TextTheme t, ChildReport r) {
+  final read = r.storiesRead;
+  final last = read.isEmpty ? null : read.last;
+  return _Card(
+    emoji: '📖',
+    title:
+        'القصص المصوّرة: ${displayDigits(read.length)} من ${displayDigits(r.storiesTotal)}',
+    child: Column(
+      key: const Key('report_stories'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (last == null)
+          Text('لم يُتمّ قصة بعد. قصة مع الراوي قبل النوم بداية لطيفة.',
+              style: t.bodyMedium?.copyWith(height: 1.6))
+        else ...[
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: [
+              for (final s in read.reversed)
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFEAF6E6),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Text('✓ ${s.title}', style: t.labelMedium),
+                ),
+            ],
+          ),
+          if (last.lesson case final lesson?) ...[
+            const SizedBox(height: 12),
+            Text('حدّثه عن «${last.title}» واسأله: ماذا تعلّمت منها؟',
+                style: t.bodyMedium?.copyWith(fontWeight: FontWeight.w700)),
+            const SizedBox(height: 4),
+            Text('العبرة: $lesson',
+                key: const Key('report_story_lesson'),
+                style: t.bodyMedium?.copyWith(height: 1.6)),
+          ],
+        ],
+      ],
+    ),
+  );
 }
 
 /// يتيح تثبيت التاريخ في الاختبارات (لنصيحة الأسبوع).

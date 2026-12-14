@@ -17,6 +17,7 @@ import '../../data/quran/quran_player.dart';
 import '../../domain/age_band.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/story.dart';
+import '../../domain/story_shelf.dart';
 
 const _ink = Color(0xFF2C3E6B);
 
@@ -115,8 +116,13 @@ class StoriesScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final band =
-        ref.watch(selectedChildProvider).valueOrNull?.band() ?? AgeBand.atfal;
+    final kid = ref.watch(selectedChildProvider).valueOrNull;
+    final band = kid?.band() ?? AgeBand.atfal;
+    // ما أتمّه الطفل: علامة على غلافه (لا علامات في معاينة المراجع).
+    final shelf = kid == null || drafts
+        ? const StoryShelf()
+        : ref.watch(storyShelfProvider(kid.id)).valueOrNull ??
+            const StoryShelf();
     final stories = drafts
         ? ref.watch(allStoriesProvider)
         : ref.watch(storiesProvider(band));
@@ -147,7 +153,8 @@ class StoriesScreen extends ConsumerWidget {
                 crossAxisSpacing: 14,
                 childAspectRatio: 0.8,
                 children: [
-                  for (final s in list) _StoryCard(story: s),
+                  for (final s in list)
+                    _StoryCard(story: s, read: shelf.has(s.id)),
                 ],
               ),
             ),
@@ -160,9 +167,12 @@ class StoriesScreen extends ConsumerWidget {
 
 /// بطاقة قصة على الرفّ: غلاف كبير فوق، والعنوان وعدد المشاهد تحته.
 class _StoryCard extends StatelessWidget {
-  const _StoryCard({required this.story});
+  const _StoryCard({required this.story, this.read = false});
 
   final Story story;
+
+  /// أتمّها الطفل من قبل.
+  final bool read;
 
   @override
   Widget build(BuildContext context) => Tactile(
@@ -183,6 +193,11 @@ class _StoryCard extends StatelessWidget {
                   if (!story.contentVerified)
                     const PositionedDirectional(
                         top: 6, start: 6, child: _DraftChip()),
+                  if (read)
+                    PositionedDirectional(
+                        top: 6,
+                        end: 6,
+                        child: _ReadMark(key: Key('story_read_${story.id}'))),
                 ],
               ),
             ),
@@ -344,6 +359,32 @@ class _Cover extends StatelessWidget {
   }
 }
 
+/// علامة القصة التي أتمّها الطفل: دائرة خضراء فيها ✓.
+class _ReadMark extends StatelessWidget {
+  const _ReadMark({super.key});
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+        label: 'قرأتها',
+        child: Container(
+          width: 30,
+          height: 30,
+          decoration: BoxDecoration(
+            color: AppColors.leaf,
+            shape: BoxShape.circle,
+            border: Border.all(color: Colors.white, width: 2.5),
+            boxShadow: [
+              BoxShadow(
+                  color: AppColors.navy.withValues(alpha: 0.2),
+                  blurRadius: 4,
+                  offset: const Offset(0, 2)),
+            ],
+          ),
+          child: const Icon(Icons.check_rounded, color: Colors.white, size: 18),
+        ),
+      );
+}
+
 class _DraftChip extends StatelessWidget {
   const _DraftChip();
 
@@ -380,6 +421,9 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
   /// الثامنة؛ والأكبر يقرأ بنفسه، ومعه زر في الأعلى وسماعة على كل رسمة.
   bool? _readAloud;
   bool _started = false;
+
+  /// الطفل الذي يقرأ (null = لا طفل مختار، كمعاينة المراجع).
+  Child? _kid;
   late final LessonAudio _audio;
   late final QuranPlayer _quran;
 
@@ -469,8 +513,20 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
   /// الكلمة الملوّنة في صفحة [page] (-1 = لا شيء).
   int _wordOn(int page) => _speaking == page ? _word : -1;
 
+  /// وصل الطفل لصفحة النهاية: القصة على رفّ «قرأتها» (المعتمدة فقط).
+  Future<void> _finish(Story s) async {
+    final kid = _kid;
+    if (kid == null || !s.contentVerified) return;
+    final settings = ref.read(settingsRepositoryProvider);
+    final key = StoryShelf.key(kid.id);
+    final shelf = StoryShelf.decode(await settings.read(key));
+    await settings.write(key, shelf.add(s.id).encode());
+    if (mounted) ref.invalidate(storyShelfProvider(kid.id));
+  }
+
   void _onPage(Story s, int i) {
     setState(() => _page = i);
+    if (i == s.scenes.length) _finish(s);
     if (_readAloud ?? false) {
       _say(s, i);
     } else {
@@ -517,6 +573,7 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
     }
     final story = ref.watch(storyProvider(widget.storyId));
     final child = ref.watch(selectedChildProvider);
+    _kid = child.valueOrNull;
     final loaded = story.valueOrNull;
     if (loaded != null) _startOnce(loaded, child);
     return Scaffold(
