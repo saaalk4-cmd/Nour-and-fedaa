@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/feedback/sfx.dart';
 import '../../core/theme/app_theme.dart';
@@ -47,6 +48,35 @@ String _levelIcon(BalloonLevel l) => switch (l) {
 /// ارتفاع جسم البالون إلى عرضه، وارتفاعه كله بالخيط.
 const _bodyRatio = 1.18;
 const _fullRatio = 1.62;
+
+/// مدخل «بالونات الحروف» في قسم العربية، تحت «أكتب الحروف».
+class BalloonEntryTile extends StatelessWidget {
+  const BalloonEntryTile({super.key});
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(bottom: 18),
+        child: Tactile(
+          tapKey: const Key('open_balloons_arabic'),
+          color: const Color(0xFFD9488F),
+          onTap: () => context.push('/balloons'),
+          child: const Row(
+            children: [
+              EmojiOrText('🎈', size: 34),
+              SizedBox(width: 12),
+              Expanded(
+                child: Text('أفرقع بالونات الحروف',
+                    style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 21,
+                        fontWeight: FontWeight.w800)),
+              ),
+              Icon(Icons.chevron_left_rounded, color: Colors.white, size: 34),
+            ],
+          ),
+        ),
+      );
+}
 
 /// «بالونات الحروف»: بالونات تصعد في السماء عليها حروف، والطفل يفرقع
 /// بالونات الحرف المطلوب. لا وقت ولا خسارة: ما يطير يأتي غيره.

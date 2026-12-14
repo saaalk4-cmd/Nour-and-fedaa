@@ -409,5 +409,23 @@ void main() {
       await t.pumpAndSettle();
       expect(find.text('balloons page'), findsOneWidget);
     });
+
+    testWidgets('the arabic section opens the balloons too', (t) async {
+      final router = GoRouter(routes: [
+        GoRoute(
+            path: '/',
+            builder: (_, __) =>
+                const Scaffold(body: Center(child: BalloonEntryTile()))),
+        GoRoute(
+            path: '/balloons',
+            builder: (_, __) => const Scaffold(body: Text('balloons page'))),
+      ]);
+      await t.pumpWidget(MaterialApp.router(routerConfig: router));
+      await t.pump();
+      expect(find.text('أفرقع بالونات الحروف'), findsOneWidget);
+      await t.tap(find.byKey(const Key('open_balloons_arabic')));
+      await t.pumpAndSettle();
+      expect(find.text('balloons page'), findsOneWidget);
+    });
   });
 }

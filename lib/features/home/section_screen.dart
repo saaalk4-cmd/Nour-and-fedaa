@@ -12,6 +12,7 @@ import '../../domain/arabic_digits.dart';
 import '../../domain/age_band.dart';
 import '../../domain/lesson.dart';
 import '../qaida/qaida_screens.dart';
+import '../play/balloon_screen.dart';
 import '../trace/trace_screens.dart';
 import 'sections.dart';
 
@@ -207,6 +208,7 @@ class _LessonList extends ConsumerWidget {
           ),
         if (qaida) const QaidaEntryTile(),
         if (qaida) const TraceEntryTile(),
+        if (qaida) const BalloonEntryTile(),
         if (cards)
           Padding(
             padding: const EdgeInsets.only(bottom: 18),
