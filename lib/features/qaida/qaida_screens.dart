@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -5,12 +7,14 @@ import 'package:go_router/go_router.dart';
 import '../../core/feedback/sfx.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
+import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/tactile.dart';
 import '../../data/providers.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/qaida.dart';
 
 const _orange = Color(0xFFD9733B);
+const _orangeLight = Color(0xFFF2A766);
 
 String qaidaKey(int childId) => 'qaida_$childId';
 
@@ -59,36 +63,121 @@ class QaidaScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final p =
         ref.watch(qaidaProgressProvider).valueOrNull ?? const QaidaProgress({});
+    final mastered = QaidaStage.values.where(p.mastered).length;
     return Scaffold(
       backgroundColor: AppColors.cream,
       appBar: AppBar(
-        backgroundColor: _orange,
-        foregroundColor: Colors.white,
+        backgroundColor: Colors.transparent,
+        surfaceTintColor: Colors.transparent,
+        foregroundColor: AppColors.navy,
         title: const Text('القاعدة'),
       ),
       body: ListView(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
         children: [
-          Text(
-            'نتعلّم القراءة خطوة بخطوة. أتقن المرحلة (80% أو أكثر) لتفتح التي بعدها.',
-            style: TextStyle(
-                color: AppColors.navy.withValues(alpha: 0.75),
-                fontSize: 16,
-                height: 1.6,
-                fontWeight: FontWeight.w600),
-          ),
-          const SizedBox(height: 16),
+          _MapHeader(mastered: mastered, total: QaidaStage.values.length),
+          const SizedBox(height: 18),
           for (final s in QaidaStage.values) ...[
             _StageTile(stage: s, progress: p),
-            if (s != QaidaStage.values.last)
-              const Center(
-                  child: Icon(Icons.arrow_downward_rounded,
-                      color: _orange, size: 30)),
+            if (s != QaidaStage.values.last) _PathDots(lit: p.mastered(s)),
           ],
         ],
       ),
     );
   }
+}
+
+class _MapHeader extends StatelessWidget {
+  const _MapHeader({required this.mastered, required this.total});
+
+  final int mastered;
+  final int total;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(
+            begin: Alignment.topRight,
+            end: Alignment.bottomLeft,
+            colors: [_orangeLight, _orange],
+          ),
+          borderRadius: BorderRadius.circular(26),
+          border: Border.all(color: Colors.white, width: 3),
+          boxShadow: [
+            BoxShadow(
+                color: _orange.withValues(alpha: 0.3),
+                blurRadius: 12,
+                offset: const Offset(0, 5)),
+          ],
+        ),
+        child: Row(
+          children: [
+            const Mascot(size: 72, pose: MascotPose.explain),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text('نتعلّم القراءة خطوة بخطوة',
+                      style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 19,
+                          fontWeight: FontWeight.w800)),
+                  const SizedBox(height: 2),
+                  Text('أتقن المرحلة (80% أو أكثر) لتفتح التي بعدها.',
+                      style: TextStyle(
+                          color: Colors.white.withValues(alpha: 0.92),
+                          fontSize: 14.5,
+                          fontWeight: FontWeight.w700)),
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      Expanded(
+                        child:
+                            GlossyBar(value: total == 0 ? 0 : mastered / total),
+                      ),
+                      const SizedBox(width: 8),
+                      Text('${displayDigits(mastered)}/${displayDigits(total)}',
+                          key: const Key('qaida_mastered'),
+                          style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w800)),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      );
+}
+
+/// نقاط الطريق بين مرحلتين: تضيء حين تُتقن المرحلة التي قبلها.
+class _PathDots extends StatelessWidget {
+  const _PathDots({required this.lit});
+
+  final bool lit;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.symmetric(vertical: 6),
+        child: Column(
+          children: [
+            for (var i = 0; i < 3; i++)
+              Container(
+                width: 9,
+                height: 9,
+                margin: const EdgeInsets.symmetric(vertical: 3),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: lit ? AppColors.leaf : _orange.withValues(alpha: 0.3),
+                ),
+              ),
+          ],
+        ),
+      );
 }
 
 class _StageTile extends StatelessWidget {
@@ -102,63 +191,112 @@ class _StageTile extends StatelessWidget {
     final open = progress.unlocked(stage);
     final done = progress.mastered(stage);
     final best = (progress.bestOf(stage) * 100).round();
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6),
-      child: Opacity(
-        opacity: open ? 1 : 0.5,
-        child: Tactile(
-          tapKey: Key('qaida_stage_${stage.name}'),
-          color: open ? Colors.white : const Color(0xFFE9E3D6),
-          gradient: false,
-          border: _orange.withValues(alpha: 0.4),
-          onTap: open ? () => context.push('/qaida/${stage.name}') : null,
-          child: Row(
-            children: [
-              SizedBox(
-                width: 56,
-                child: Text(stage.icon,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(fontSize: 34, color: _orange)),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                        'المرحلة ${displayDigits(stage.index + 1)}: ${stage.title}',
-                        style: const TextStyle(
-                            color: AppColors.navy,
-                            fontSize: 19,
-                            fontWeight: FontWeight.w800)),
-                    const SizedBox(height: 4),
-                    Text(
-                      !open
-                          ? 'أتقن المرحلة السابقة أولًا'
-                          : best == 0
-                              ? 'ابدأ الآن'
-                              : 'أفضل نتيجة: ${displayDigits(best)}%',
-                      key: Key('qaida_status_${stage.name}'),
-                      style: TextStyle(
-                          color: AppColors.navy.withValues(alpha: 0.65),
-                          fontSize: 15,
-                          fontWeight: FontWeight.w600),
-                    ),
-                  ],
-                ),
-              ),
-              Icon(
-                done
-                    ? Icons.verified_rounded
-                    : open
-                        ? Icons.play_circle_fill_rounded
-                        : Icons.lock_rounded,
-                color: done ? const Color(0xFF2E7D32) : _orange,
-                size: 34,
-              ),
-            ],
+    final tone = done
+        ? AppColors.leaf
+        : open
+            ? _orange
+            : const Color(0xFFB9AE9A);
+    return Tactile(
+      tapKey: Key('qaida_stage_${stage.name}'),
+      color: open ? Colors.white : const Color(0xFFEDE6D8),
+      gradient: false,
+      radius: 24,
+      border: done
+          ? AppColors.leaf
+          : open
+              ? _orange.withValues(alpha: 0.45)
+              : const Color(0xFFDCD3C2),
+      padding: const EdgeInsets.fromLTRB(12, 12, 14, 12),
+      onTap: open ? () => context.push('/qaida/${stage.name}') : null,
+      child: Row(
+        children: [
+          Container(
+            width: 64,
+            height: 64,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: open
+                  ? LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [Color.lerp(tone, Colors.white, 0.3)!, tone])
+                  : null,
+              color: open ? null : const Color(0xFFE0D8C8),
+              border: Border.all(color: Colors.white, width: 3),
+              boxShadow: open
+                  ? [
+                      BoxShadow(
+                          color: tone.withValues(alpha: 0.35),
+                          blurRadius: 8,
+                          offset: const Offset(0, 3)),
+                    ]
+                  : null,
+            ),
+            child: open
+                ? EmojiOrText(stage.icon,
+                    size: 30,
+                    style: const TextStyle(
+                        fontSize: 30,
+                        color: Colors.white,
+                        fontWeight: FontWeight.w800))
+                : const Icon(Icons.lock_rounded,
+                    color: Color(0xFF9C917D), size: 28),
           ),
-        ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('المرحلة ${displayDigits(stage.index + 1)}',
+                    style: TextStyle(
+                        color: tone,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w800)),
+                Text(stage.title,
+                    style: TextStyle(
+                        color: AppColors.navy.withValues(alpha: open ? 1 : 0.6),
+                        fontSize: 20,
+                        fontWeight: FontWeight.w800)),
+                if (open && best > 0) ...[
+                  const SizedBox(height: 6),
+                  GlossyBar(
+                      value: best / 100,
+                      height: 9,
+                      color: done ? AppColors.leaf : _orange,
+                      track: const Color(0xFFF1E7D6)),
+                ],
+                const SizedBox(height: 4),
+                Text(
+                  !open
+                      ? 'أتقن المرحلة السابقة أولًا'
+                      : best == 0
+                          ? 'ابدأ الآن'
+                          : 'أفضل نتيجة: ${displayDigits(best)}%',
+                  key: Key('qaida_status_${stage.name}'),
+                  style: TextStyle(
+                      color: AppColors.navy.withValues(alpha: 0.65),
+                      fontSize: 14.5,
+                      fontWeight: FontWeight.w700),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          Icon(
+            done
+                ? Icons.verified_rounded
+                : open
+                    ? Icons.play_circle_fill_rounded
+                    : Icons.lock_outline_rounded,
+            color: done
+                ? const Color(0xFF2E7D32)
+                : open
+                    ? _orange
+                    : const Color(0xFFB9AE9A),
+            size: 36,
+          ),
+        ],
       ),
     );
   }
@@ -178,12 +316,15 @@ class QaidaRoundScreen extends ConsumerStatefulWidget {
 }
 
 class _RoundState extends ConsumerState<QaidaRoundScreen> {
-  late final List<QaidaQuestion> _qs =
-      buildQaidaRound(widget.stage, seed: widget.seed);
+  var _attempt = 0;
+  late List<QaidaQuestion> _qs = _deal();
   int _i = 0;
   int _correct = 0;
   int? _picked;
   bool? _mastered;
+
+  List<QaidaQuestion> _deal() => buildQaidaRound(widget.stage,
+      seed: widget.seed == null ? null : widget.seed! + _attempt);
 
   void _pick(int j) {
     if (_picked != null) return;
@@ -216,106 +357,152 @@ class _RoundState extends ConsumerState<QaidaRoundScreen> {
     if (mounted) setState(() => _mastered = mastered);
   }
 
+  void _retry() => setState(() {
+        _attempt++;
+        _qs = _deal();
+        _i = 0;
+        _correct = 0;
+        _picked = null;
+        _mastered = null;
+      });
+
   @override
   Widget build(BuildContext context) => Scaffold(
         backgroundColor: AppColors.cream,
         appBar: AppBar(
-          backgroundColor: _orange,
-          foregroundColor: Colors.white,
+          backgroundColor: Colors.transparent,
+          surfaceTintColor: Colors.transparent,
+          foregroundColor: AppColors.navy,
           title: Text(widget.stage.title),
         ),
         body: _mastered != null ? _result() : _question(_qs[_i]),
       );
 
   Widget _question(QaidaQuestion q) {
+    final picked = _picked != null;
+    final right = picked && _picked == q.answer;
     return SafeArea(
       child: Column(
         children: [
-          Expanded(
-            child: ListView(
-              key: ValueKey('qaida_page_$_i'),
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 2, 20, 0),
+            child: Row(
               children: [
-                LinearProgressIndicator(
-                  value: (_i + 1) / _qs.length,
-                  minHeight: 8,
-                  borderRadius: BorderRadius.circular(4),
-                  backgroundColor: _orange.withValues(alpha: 0.2),
-                  color: _orange,
+                Expanded(
+                  child: GlossyBar(
+                      value: (_i + (picked ? 1 : 0)) / _qs.length,
+                      color: _orange,
+                      track: const Color(0x26D9733B)),
                 ),
-                const SizedBox(height: 14),
-                Text(q.instruction,
-                    key: const Key('qaida_instruction'),
-                    textAlign: TextAlign.center,
+                const SizedBox(width: 10),
+                Text('${displayDigits(_i + 1)}/${displayDigits(_qs.length)}',
+                    key: const Key('qaida_counter'),
                     style: const TextStyle(
                         color: AppColors.navy,
-                        fontSize: 21,
+                        fontSize: 16,
                         fontWeight: FontWeight.w800)),
-                const SizedBox(height: 10),
-                Container(
-                  padding: const EdgeInsets.symmetric(vertical: 10),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(26),
-                    border: Border.all(
-                        color: _orange.withValues(alpha: 0.4), width: 2),
-                  ),
-                  child: Text(q.prompt,
-                      key: const Key('qaida_prompt'),
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                          fontSize: 64,
-                          height: 1.6,
-                          color: AppColors.navy,
-                          fontWeight: FontWeight.w700)),
-                ),
-                const SizedBox(height: 16),
-                Row(
-                  children: [
-                    for (final (j, o) in q.options.indexed) ...[
-                      if (j > 0) const SizedBox(width: 10),
-                      Expanded(
-                        child: Tactile(
-                          tapKey: Key('qaida_option_$j'),
-                          color: _color(q, j),
-                          gradient: false,
-                          sound: false,
-                          radius: 20,
-                          depth: 5,
-                          border: _orange.withValues(alpha: 0.35),
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 4, vertical: 14),
-                          onTap: () => _pick(j),
-                          child: SizedBox(
-                            width: double.infinity,
-                            child: Text(o,
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                    fontSize: o.length <= 6 ? 40 : 18,
-                                    height: 1.5,
-                                    color: AppColors.navy,
-                                    fontWeight: FontWeight.w700)),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ],
-                ),
               ],
             ),
           ),
-          if (_picked != null)
+          Expanded(
+            child: LayoutBuilder(
+              builder: (context, box) => SingleChildScrollView(
+                key: ValueKey('qaida_page_$_i'),
+                padding: const EdgeInsets.fromLTRB(20, 10, 20, 12),
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                      minHeight: math.max(0, box.maxHeight - 22)),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      _Coach(
+                        pose: !picked
+                            ? MascotPose.point
+                            : right
+                                ? MascotPose.cheer
+                                : MascotPose.think,
+                        good: right,
+                        child: !picked
+                            ? Text(q.instruction,
+                                key: const Key('qaida_instruction'),
+                                style: _coachStyle)
+                            : Text(
+                                right
+                                    ? 'أحسنت!'
+                                    : 'الإجابة الصحيحة باللون الأخضر',
+                                key: const Key('qaida_feedback'),
+                                style: _coachStyle.copyWith(
+                                    color: right
+                                        ? const Color(0xFF2E7D32)
+                                        : AppColors.navy)),
+                      ),
+                      const SizedBox(height: 16),
+                      ConfettiBurst(
+                        key: ValueKey('qaida_ok_${_i}_$right'),
+                        play: right,
+                        count: 26,
+                        child: PopIn(
+                          key: ValueKey('qaida_prompt_$_i'),
+                          child: _PromptCard(text: q.prompt),
+                        ),
+                      ),
+                      const SizedBox(height: 20),
+                      Row(
+                        children: [
+                          for (final (j, o) in q.options.indexed) ...[
+                            if (j > 0) const SizedBox(width: 10),
+                            Expanded(
+                              child: _Option(
+                                index: j,
+                                text: o,
+                                state: !picked
+                                    ? _OptionState.idle
+                                    : j == q.answer
+                                        ? _OptionState.right
+                                        : j == _picked
+                                            ? _OptionState.wrong
+                                            : _OptionState.faded,
+                                onTap: () => _pick(j),
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+          if (picked)
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
-              child: FilledButton(
-                key: const Key('qaida_next'),
-                style: FilledButton.styleFrom(
-                    backgroundColor: _orange,
-                    minimumSize: const Size.fromHeight(56)),
-                onPressed: _next,
-                child: Text(_picked == q.answer ? 'أحسنت! التالي' : 'التالي',
-                    style: const TextStyle(
-                        fontSize: 20, fontWeight: FontWeight.w800)),
+              child: PopIn(
+                child: Tactile(
+                  tapKey: const Key('qaida_next'),
+                  color: right ? AppColors.leaf : _orange,
+                  radius: 22,
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  onTap: _next,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                          _i + 1 == _qs.length
+                              ? 'النتيجة'
+                              : right
+                                  ? 'أحسنت! التالي'
+                                  : 'التالي',
+                          style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 21,
+                              fontWeight: FontWeight.w800)),
+                      const SizedBox(width: 8),
+                      const Icon(Icons.arrow_forward_rounded,
+                          color: Colors.white, size: 26),
+                    ],
+                  ),
+                ),
               ),
             ),
         ],
@@ -323,57 +510,326 @@ class _RoundState extends ConsumerState<QaidaRoundScreen> {
     );
   }
 
-  Color _color(QaidaQuestion q, int j) {
-    if (_picked == null) return Colors.white;
-    if (j == q.answer) return const Color(0xFFC8E6C9);
-    if (j == _picked) return const Color(0xFFFFCDD2);
-    return Colors.white;
-  }
-
   Widget _result() {
     final ok = _mastered!;
-    final last = widget.stage == QaidaStage.values.last;
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Mascot(size: 140, pose: ok ? MascotPose.cheer : MascotPose.think),
-            const SizedBox(height: 12),
-            Text('${displayDigits(_correct)} من ${displayDigits(_qs.length)}',
-                key: const Key('qaida_score'),
+    final i = widget.stage.index;
+    final next =
+        i + 1 < QaidaStage.values.length ? QaidaStage.values[i + 1] : null;
+    final ratio = _qs.isEmpty ? 0.0 : _correct / _qs.length;
+    return ConfettiBurst(
+      play: ok,
+      child: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Mascot(size: 130, pose: ok ? MascotPose.cheer : MascotPose.think),
+              const SizedBox(height: 12),
+              SizedBox(
+                width: 150,
+                height: 150,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    TweenAnimationBuilder<double>(
+                      tween: Tween(begin: 0, end: ratio),
+                      duration: const Duration(milliseconds: 900),
+                      curve: Curves.easeOutCubic,
+                      builder: (_, v, __) => CircularProgressIndicator(
+                        value: v,
+                        strokeWidth: 14,
+                        strokeCap: StrokeCap.round,
+                        backgroundColor: const Color(0xFFEFE4CC),
+                        color: ok ? AppColors.leaf : _orange,
+                      ),
+                    ),
+                    Center(
+                      child: Text(
+                          '${displayDigits(_correct)} من ${displayDigits(_qs.length)}',
+                          key: const Key('qaida_score'),
+                          style: const TextStyle(
+                              color: AppColors.navy,
+                              fontSize: 30,
+                              fontWeight: FontWeight.w900)),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 14),
+              Text(
+                ok
+                    ? next == null
+                        ? 'رائع! أتقنت القاعدة كلها، أصبحت تقرأ الكلمات بنفسك'
+                        : 'أتقنت هذه المرحلة! فُتحت المرحلة التالية'
+                    : 'قربت! حاول مرة أخرى لتصل إلى 80%',
+                key: const Key('qaida_verdict'),
+                textAlign: TextAlign.center,
                 style: const TextStyle(
                     color: AppColors.navy,
-                    fontSize: 34,
-                    fontWeight: FontWeight.w900)),
-            const SizedBox(height: 8),
-            Text(
-              ok
-                  ? last
-                      ? 'رائع! أتقنت القاعدة كلها، أصبحت تقرأ الكلمات بنفسك'
-                      : 'أتقنت هذه المرحلة! فُتحت المرحلة التالية'
-                  : 'قربت! حاول مرة أخرى لتصل إلى 80%',
-              key: const Key('qaida_verdict'),
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                  color: AppColors.navy,
-                  fontSize: 19,
-                  height: 1.6,
-                  fontWeight: FontWeight.w700),
-            ),
-            const SizedBox(height: 18),
-            FilledButton(
-              key: const Key('qaida_done'),
-              style: FilledButton.styleFrom(
-                  backgroundColor: _orange, minimumSize: const Size(200, 54)),
-              onPressed: () => context.pop(),
-              child: const Text('تم',
-                  style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800)),
-            ),
-          ],
+                    fontSize: 19,
+                    height: 1.6,
+                    fontWeight: FontWeight.w800),
+              ),
+              const SizedBox(height: 20),
+              if (!ok)
+                _ResultButton(
+                  tapKey: const Key('qaida_retry'),
+                  label: 'حاول مرة أخرى',
+                  icon: Icons.refresh_rounded,
+                  color: _orange,
+                  onTap: _retry,
+                )
+              else if (next != null)
+                _ResultButton(
+                  tapKey: const Key('qaida_next_stage'),
+                  label: 'المرحلة التالية: ${next.title}',
+                  icon: Icons.arrow_forward_rounded,
+                  color: AppColors.leaf,
+                  onTap: () => context.pushReplacement('/qaida/${next.name}'),
+                ),
+              const SizedBox(height: 10),
+              TextButton(
+                key: const Key('qaida_done'),
+                onPressed: () => context.pop(),
+                child: const Text('العودة إلى المراحل',
+                    style: TextStyle(
+                        color: AppColors.navy,
+                        fontSize: 18,
+                        fontWeight: FontWeight.w800)),
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
+}
+
+const _coachStyle = TextStyle(
+    color: AppColors.navy,
+    fontSize: 19,
+    height: 1.5,
+    fontWeight: FontWeight.w800);
+
+/// الفانوس يشرح المطلوب، ثم يفرح أو يفكّر بعد الإجابة.
+class _Coach extends StatelessWidget {
+  const _Coach({required this.pose, required this.good, required this.child});
+
+  final MascotPose pose;
+  final bool good;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Mascot(key: ValueKey(pose), size: 66, pose: pose),
+          const SizedBox(width: 8),
+          Flexible(
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 250),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+              decoration: BoxDecoration(
+                color: good ? const Color(0xFFE3F6DC) : Colors.white,
+                borderRadius: BorderRadius.circular(18),
+                border: Border.all(
+                    color: good ? AppColors.leaf : const Color(0xFFEFE4CC),
+                    width: 2),
+              ),
+              child: child,
+            ),
+          ),
+        ],
+      );
+}
+
+class _PromptCard extends StatelessWidget {
+  const _PromptCard({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(4),
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(
+            begin: Alignment.topRight,
+            end: Alignment.bottomLeft,
+            colors: [_orangeLight, _orange],
+          ),
+          borderRadius: BorderRadius.circular(32),
+          boxShadow: [
+            BoxShadow(
+                color: _orange.withValues(alpha: 0.28),
+                blurRadius: 16,
+                offset: const Offset(0, 6)),
+          ],
+        ),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(28),
+          ),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(text,
+                key: const Key('qaida_prompt'),
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                    fontSize: 84,
+                    height: 1.5,
+                    color: AppColors.navy,
+                    fontWeight: FontWeight.w700)),
+          ),
+        ),
+      );
+}
+
+enum _OptionState { idle, right, wrong, faded }
+
+class _Option extends StatelessWidget {
+  const _Option({
+    required this.index,
+    required this.text,
+    required this.state,
+    required this.onTap,
+  });
+
+  final int index;
+  final String text;
+  final _OptionState state;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final (fill, edge) = switch (state) {
+      _OptionState.right => (const Color(0xFFDDF3D4), AppColors.leaf),
+      _OptionState.wrong => (const Color(0xFFFFDCD6), const Color(0xFFE0614F)),
+      _OptionState.faded => (const Color(0xFFF7F2E8), const Color(0xFFE8DECB)),
+      _OptionState.idle => (Colors.white, _orange.withValues(alpha: 0.35)),
+    };
+    final short = text.characters.length <= 6;
+    return _Shake(
+      play: state == _OptionState.wrong,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Opacity(
+            opacity: state == _OptionState.faded ? 0.6 : 1,
+            child: Tactile(
+              tapKey: Key('qaida_option_$index'),
+              color: fill,
+              gradient: false,
+              sound: false,
+              radius: 22,
+              depth: 6,
+              border: edge,
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 16),
+              onTap: onTap,
+              child: SizedBox(
+                width: double.infinity,
+                height: short ? 70 : 56,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(text,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                          fontSize: short ? 46 : 22,
+                          height: 1.45,
+                          color: AppColors.navy,
+                          fontWeight: FontWeight.w700)),
+                ),
+              ),
+            ),
+          ),
+          if (state == _OptionState.right || state == _OptionState.wrong)
+            PositionedDirectional(
+              top: -9,
+              end: -6,
+              child: PopIn(
+                child: CircleAvatar(
+                  radius: 15,
+                  backgroundColor: edge,
+                  child: Icon(
+                      state == _OptionState.right
+                          ? Icons.check_rounded
+                          : Icons.close_rounded,
+                      size: 19,
+                      color: Colors.white),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// هزّة خفيفة للإجابة الخاطئة (تُلغى مع «تقليل الحركة»).
+class _Shake extends StatelessWidget {
+  const _Shake({required this.play, required this.child});
+
+  final bool play;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    if (!play || reduce) return child;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 420),
+      builder: (_, v, c) => Transform.translate(
+        offset: Offset(math.sin(v * math.pi * 6) * 7 * (1 - v), 0),
+        child: c,
+      ),
+      child: child,
+    );
+  }
+}
+
+class _ResultButton extends StatelessWidget {
+  const _ResultButton({
+    required this.tapKey,
+    required this.label,
+    required this.icon,
+    required this.color,
+    required this.onTap,
+  });
+
+  final Key tapKey;
+  final String label;
+  final IconData icon;
+  final Color color;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 360),
+        child: Tactile(
+          tapKey: tapKey,
+          color: color,
+          radius: 22,
+          padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 18),
+          onTap: onTap,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Flexible(
+                child: Text(label,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 20,
+                        fontWeight: FontWeight.w800)),
+              ),
+              const SizedBox(width: 8),
+              Icon(icon, color: Colors.white, size: 26),
+            ],
+          ),
+        ),
+      );
 }

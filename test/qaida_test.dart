@@ -148,4 +148,42 @@ void main() {
     expect(QaidaProgress.decode(s.data['qaida_4']).unlocked(QaidaStage.harakat),
         isFalse);
   });
+
+  testWidgets(
+      'the lantern shows the right answer after a miss and cheers a hit',
+      (t) async {
+    final s = _MemSettings();
+    await t.pumpWidget(
+        app(const QaidaRoundScreen(stage: QaidaStage.forms, seed: 3), s));
+    await settle(t);
+    final qs = buildQaidaRound(QaidaStage.forms, seed: 3);
+    expect(find.text('1/8'), findsOneWidget);
+    expect(find.text(qs[0].instruction), findsOneWidget);
+    await t.tap(find.byKey(Key('qaida_option_${(qs[0].answer + 1) % 3}')));
+    await settle(t);
+    expect(find.text('الإجابة الصحيحة باللون الأخضر'), findsOneWidget);
+    expect(find.text('التالي'), findsOneWidget);
+    await t.tap(find.byKey(const Key('qaida_next')));
+    await settle(t);
+    expect(find.text('2/8'), findsOneWidget);
+    await t.tap(find.byKey(Key('qaida_option_${qs[1].answer}')));
+    await settle(t);
+    expect(find.text('أحسنت!'), findsOneWidget);
+    expect(find.text('أحسنت! التالي'), findsOneWidget);
+  });
+
+  testWidgets('after a weak round the child can try again right away',
+      (t) async {
+    final s = _MemSettings();
+    await t.pumpWidget(
+        app(const QaidaRoundScreen(stage: QaidaStage.forms, seed: 3), s));
+    await settle(t);
+    await play(t, right: false);
+    expect(find.byKey(const Key('qaida_next_stage')), findsNothing);
+    await t.tap(find.byKey(const Key('qaida_retry')));
+    await settle(t);
+    expect(find.text('1/8'), findsOneWidget);
+    expect(find.byKey(const Key('qaida_instruction')), findsOneWidget);
+    expect(find.byKey(const Key('qaida_score')), findsNothing);
+  });
 }
