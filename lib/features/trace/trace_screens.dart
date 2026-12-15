@@ -9,6 +9,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/feedback/sfx.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
+import '../../core/widgets/entry_card.dart';
 import '../../core/widgets/speak_button.dart';
 import '../../core/widgets/tactile.dart';
 import '../../data/lesson_audio.dart';
@@ -165,31 +166,43 @@ mixin _TraceStore<T extends ConsumerStatefulWidget> on ConsumerState<T> {
 
 /// مدخل «اكتب الحروف» في قسم العربية.
 class TraceEntryTile extends StatelessWidget {
-  const TraceEntryTile({super.key});
+  const TraceEntryTile({super.key, this.compact = false});
+
+  /// بطاقة صغيرة في صف المداخل (قسم العربية للأطفال والناشئة).
+  final bool compact;
 
   @override
-  Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(bottom: 18),
-        child: Tactile(
+  Widget build(BuildContext context) => compact
+      ? EntryCard(
           tapKey: const Key('open_trace'),
           color: const Color(0xFF3B8BDB),
+          emoji: '✍️',
+          first: 'أكتب',
+          second: 'الحروف',
           onTap: () => context.push('/trace'),
-          child: const Row(
-            children: [
-              Text('✍️', style: TextStyle(fontSize: 34)),
-              SizedBox(width: 12),
-              Expanded(
-                child: Text('أكتب الحروف بإصبعي',
-                    style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 21,
-                        fontWeight: FontWeight.w800)),
-              ),
-              Icon(Icons.chevron_left_rounded, color: Colors.white, size: 34),
-            ],
+        )
+      : Padding(
+          padding: const EdgeInsets.only(bottom: 18),
+          child: Tactile(
+            tapKey: const Key('open_trace'),
+            color: const Color(0xFF3B8BDB),
+            onTap: () => context.push('/trace'),
+            child: const Row(
+              children: [
+                Text('✍️', style: TextStyle(fontSize: 34)),
+                SizedBox(width: 12),
+                Expanded(
+                  child: Text('أكتب الحروف بإصبعي',
+                      style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 21,
+                          fontWeight: FontWeight.w800)),
+                ),
+                Icon(Icons.chevron_left_rounded, color: Colors.white, size: 34),
+              ],
+            ),
           ),
-        ),
-      );
+        );
 }
 
 /// «اكتب الحروف»: الحروف الثمانية والعشرون، وعلى كل حرف نجومه.

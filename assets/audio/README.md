@@ -15,3 +15,4 @@
 - الأذكار والآداب: صوت بشري واضح وبطيء يراجعه المراجع الشرعي.
 - الدرس بلا `audio` يعمل بصوت محاكى (صمت) ويظهر في قسم الوالدين «الصوت: لم يُسجَّل بعد».
 - توقيت الكلمات (`audio_marks`) لتلوين الكلمة مع الصوت: بعد ربط مقاطع جديدة شغّل `python3 tool/lesson_marks.py timings <words.json>` (توقيت ElevenLabs المحفوظ مع التوليد) ثم `estimate` للباقي ثم `check`.
+- جمل «رتّب الجملة» في `assets/audio/sentences/` (مقطع لكل جملة باسمها)، وتوقيتها في `assets/content/sentences.json`: `python3 tool/sentence_audio.py prompts` لنصوص التوليد، ثم `timings <words.json>` بعد التوليد، ثم `check`.

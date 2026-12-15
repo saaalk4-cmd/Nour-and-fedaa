@@ -9,6 +9,7 @@ import '../../features/adhkar/adhkar_cards_screen.dart';
 import '../../features/stories/story_screens.dart';
 import '../../features/trace/trace_screens.dart';
 import '../../features/play/balloon_screen.dart';
+import '../../features/play/sentence_screen.dart';
 import '../../features/play/word_screen.dart';
 import '../../features/play/memory_screen.dart';
 import '../../features/home/prayer_card.dart';
@@ -136,6 +137,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/memory', builder: (_, __) => const MemoryGameScreen()),
       GoRoute(path: '/balloons', builder: (_, __) => const BalloonGameScreen()),
       GoRoute(path: '/words', builder: (_, __) => const WordGameScreen()),
+      GoRoute(
+          path: '/sentences', builder: (_, __) => const SentenceGameScreen()),
       GoRoute(path: '/prayers', builder: (_, __) => const PrayerWeekScreen()),
       GoRoute(
           path: '/trace/:i',

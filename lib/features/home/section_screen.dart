@@ -13,6 +13,7 @@ import '../../domain/age_band.dart';
 import '../../domain/lesson.dart';
 import '../qaida/qaida_screens.dart';
 import '../play/balloon_screen.dart';
+import '../play/sentence_screen.dart';
 import '../trace/trace_screens.dart';
 import 'sections.dart';
 
@@ -61,6 +62,10 @@ class SectionScreen extends ConsumerWidget {
                       qaida: sectionId == SectionIds.arabic &&
                           (child?.band() == AgeBand.atfal ||
                               child?.band() == AgeBand.nashia),
+                      // «رتّب الجملة» لكل من يقرأ، والمراهقون معهم.
+                      sentences: sectionId == SectionIds.arabic &&
+                          !textFree &&
+                          child != null,
                     ),
             ),
           ),
@@ -148,6 +153,7 @@ class _LessonList extends ConsumerWidget {
     this.cards = false,
     this.recite = false,
     this.qaida = false,
+    this.sentences = false,
   });
 
   final List<Lesson> lessons;
@@ -162,6 +168,9 @@ class _LessonList extends ConsumerWidget {
 
   /// قسم العربية (5–11): مدخل مسار «القاعدة».
   final bool qaida;
+
+  /// قسم العربية لمن يقرأ (6–14): مدخل «رتّب الجملة».
+  final bool sentences;
 
   bool _isDone(WidgetRef ref, Lesson l) =>
       childId != null &&
@@ -207,8 +216,25 @@ class _LessonList extends ConsumerWidget {
             ),
           ),
         if (qaida) const QaidaEntryTile(),
-        if (qaida) const TraceEntryTile(),
-        if (qaida) const BalloonEntryTile(),
+        // ألعاب العربية صفّ واحد من بطاقات صغيرة، فتظهر الدروس في أول الشاشة.
+        if (qaida)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 18),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Expanded(child: TraceEntryTile(compact: true)),
+                const SizedBox(width: 10),
+                const Expanded(child: BalloonEntryTile(compact: true)),
+                if (sentences) ...[
+                  const SizedBox(width: 10),
+                  const Expanded(child: SentenceEntryTile(compact: true)),
+                ],
+              ],
+            ),
+          )
+        else if (sentences)
+          const SentenceEntryTile(),
         if (cards)
           Padding(
             padding: const EdgeInsets.only(bottom: 18),

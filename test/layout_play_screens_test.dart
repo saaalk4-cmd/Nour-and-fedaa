@@ -14,9 +14,11 @@ import 'package:buraq/features/home/achievements_screen.dart';
 import 'package:buraq/features/home/garden_screen.dart';
 import 'package:buraq/features/home/home_screen.dart';
 import 'package:buraq/features/home/prayer_card.dart';
+import 'package:buraq/features/home/section_screen.dart';
 import 'package:buraq/features/occasions/occasion_screens.dart';
 import 'package:buraq/features/play/balloon_screen.dart';
 import 'package:buraq/features/play/memory_screen.dart';
+import 'package:buraq/features/play/sentence_screen.dart';
 import 'package:buraq/features/play/word_screen.dart';
 import 'package:buraq/features/qaida/qaida_screens.dart';
 import 'package:buraq/features/ramadan/ramadan_screen.dart';
@@ -88,6 +90,16 @@ void main() {
     'memory': (6, () => const MemoryGameScreen()),
     'words': (6, () => const WordGameScreen(seed: 1)),
     'words hard': (13, () => const WordGameScreen(seed: 1)),
+    'sentences': (7, () => const SentenceGameScreen(seed: 1)),
+    'sentences hard': (13, () => const SentenceGameScreen(seed: 1)),
+    'arabic section': (
+      7,
+      () => const SectionScreen(sectionId: SectionIds.arabic),
+    ),
+    'arabic section teen': (
+      13,
+      () => const SectionScreen(sectionId: SectionIds.arabic),
+    ),
     'prayer week': (9, () => const PrayerWeekScreen()),
     'garden': (6, () => const GardenScreen()),
     'coloring book': (6, () => const ColoringBookScreen()),

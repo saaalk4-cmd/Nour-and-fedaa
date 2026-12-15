@@ -9,6 +9,7 @@ import '../../core/feedback/sfx.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/emoji3d.dart';
+import '../../core/widgets/entry_card.dart';
 import '../../core/widgets/speak_button.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/world_sky.dart';
@@ -51,31 +52,43 @@ const _fullRatio = 1.62;
 
 /// مدخل «بالونات الحروف» في قسم العربية، تحت «أكتب الحروف».
 class BalloonEntryTile extends StatelessWidget {
-  const BalloonEntryTile({super.key});
+  const BalloonEntryTile({super.key, this.compact = false});
+
+  /// بطاقة صغيرة في صف المداخل (قسم العربية للأطفال والناشئة).
+  final bool compact;
 
   @override
-  Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(bottom: 18),
-        child: Tactile(
+  Widget build(BuildContext context) => compact
+      ? EntryCard(
           tapKey: const Key('open_balloons_arabic'),
           color: const Color(0xFFD9488F),
+          emoji: '🎈',
+          first: 'بالونات',
+          second: 'الحروف',
           onTap: () => context.push('/balloons'),
-          child: const Row(
-            children: [
-              EmojiOrText('🎈', size: 34),
-              SizedBox(width: 12),
-              Expanded(
-                child: Text('أفرقع بالونات الحروف',
-                    style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 21,
-                        fontWeight: FontWeight.w800)),
-              ),
-              Icon(Icons.chevron_left_rounded, color: Colors.white, size: 34),
-            ],
+        )
+      : Padding(
+          padding: const EdgeInsets.only(bottom: 18),
+          child: Tactile(
+            tapKey: const Key('open_balloons_arabic'),
+            color: const Color(0xFFD9488F),
+            onTap: () => context.push('/balloons'),
+            child: const Row(
+              children: [
+                EmojiOrText('🎈', size: 34),
+                SizedBox(width: 12),
+                Expanded(
+                  child: Text('أفرقع بالونات الحروف',
+                      style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 21,
+                          fontWeight: FontWeight.w800)),
+                ),
+                Icon(Icons.chevron_left_rounded, color: Colors.white, size: 34),
+              ],
+            ),
           ),
-        ),
-      );
+        );
 }
 
 /// «بالونات الحروف»: بالونات تصعد في السماء عليها حروف، والطفل يفرقع

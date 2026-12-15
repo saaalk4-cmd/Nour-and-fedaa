@@ -23,6 +23,7 @@ const emojiAssets = <String>{
   '1f337',
   '1f338',
   '1f339',
+  '1f33b',
   '1f33c',
   '1f33d',
   '1f33f',
