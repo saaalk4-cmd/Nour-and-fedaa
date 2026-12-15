@@ -17,7 +17,8 @@
         "الفتحة نيابةً عن الكسرة"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_8b1adaba8b89.mp3"
+      "audio": "assets/audio/murahiqun/t_8b1adaba8b89.mp3",
+      "audio_marks": [30, 720, 930, 1410, 1580, 2880, 3510]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "عَلِيٌّ"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_6efb7117cfb5.mp3"
+      "audio": "assets/audio/murahiqun/t_6efb7117cfb5.mp3",
+      "audio_marks": [30, 330, 660, 1210, 1460]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "مَسَاجِدُ"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_5a625737eb04.mp3"
+      "audio": "assets/audio/murahiqun/t_5a625737eb04.mp3",
+      "audio_marks": [30, 1400, 2070, 2970]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "مَصَابِيحُ"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_cb9d3780c9b2.mp3"
+      "audio": "assets/audio/murahiqun/t_cb9d3780c9b2.mp3",
+      "audio_marks": [30, 350, 900, 1650, 1920]
     },
     {
       "type": "reward",

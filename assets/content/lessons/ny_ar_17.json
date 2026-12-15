@@ -17,7 +17,8 @@
         "مُؤَدَّبُونَ"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_d376d9856f3d.mp3"
+      "audio": "assets/audio/nashia/t_d376d9856f3d.mp3",
+      "audio_marks": [30, 1400, 1880, 2440]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "جَمِيلَةً"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_24f38098f2e3.mp3"
+      "audio": "assets/audio/nashia/t_24f38098f2e3.mp3",
+      "audio_marks": [40, 1140, 1780, 2520]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "سَكَنْتُ"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_cba1084c92c5.mp3"
+      "audio": "assets/audio/nashia/t_cba1084c92c5.mp3",
+      "audio_marks": [40, 260, 800, 1410, 1910, 2410]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "جَمِيلٌ"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_0be5b044e292.mp3"
+      "audio": "assets/audio/nashia/t_0be5b044e292.mp3",
+      "audio_marks": [30, 260, 970, 1870, 2420, 3050]
     },
     {
       "type": "reward",

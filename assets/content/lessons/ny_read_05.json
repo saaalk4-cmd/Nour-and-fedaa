@@ -11,7 +11,8 @@
     {
       "type": "read",
       "prompt": "كانت مريم تلعب بالكرة داخل البيت، فاصطدمت الكرة بالمزهرية فانكسرت. خافت مريم كثيرًا، وفكّرت أن تقول إن القطة كسرتها. لكنها ذهبت إلى أمها وقالت: «أنا كسرت المزهرية يا أمي، وأنا آسفة». ابتسمت الأم وقالت: «أشكرك لأنك قلتِ الحقيقة، والآن هيّا نجمع القطع معًا بحذر».",
-      "audio": "assets/audio/nashia/t_86a08522a7e9.mp3"
+      "audio": "assets/audio/nashia/t_86a08522a7e9.mp3",
+      "audio_marks": [70, 430, 810, 1200, 1810, 2160, 3670, 4430, 4990, 5900, 7790, 8230, 8670, 9890, 10570, 10860, 11440, 11790, 12390, 13950, 14500, 14980, 15310, 15760, 17380, 17720, 18220, 19060, 19240, 19920, 20370, 22050, 22820, 23250, 24750, 25390, 25860, 26260, 27420, 27890, 28610, 29140, 29760, 30210]
     },
     {
       "type": "choose",
@@ -22,7 +23,8 @@
         "في المدرسة"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_b2f603329c78.mp3"
+      "audio": "assets/audio/nashia/t_b2f603329c78.mp3",
+      "audio_marks": [0, 290, 615, 1022, 1509]
     },
     {
       "type": "choose",
@@ -33,7 +35,8 @@
         "إن القطة كسرتها"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_650cc24bd08e.mp3"
+      "audio": "assets/audio/nashia/t_650cc24bd08e.mp3",
+      "audio_marks": [0, 406, 987, 1428, 1579, 2043]
     },
     {
       "type": "choose",
@@ -44,7 +47,8 @@
         "لأنها اشترت مزهرية"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_2079e32874b4.mp3"
+      "audio": "assets/audio/nashia/t_2079e32874b4.mp3",
+      "audio_marks": [0, 488, 964, 1358]
     },
     {
       "type": "choose",
@@ -55,7 +59,8 @@
         "خرجتا إلى السوق"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_daa9e90354cf.mp3"
+      "audio": "assets/audio/nashia/t_daa9e90354cf.mp3",
+      "audio_marks": [0, 372, 894, 1207]
     },
     {
       "type": "reward",

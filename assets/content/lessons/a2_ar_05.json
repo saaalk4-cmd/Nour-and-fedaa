@@ -44,7 +44,8 @@
         "خمسة"
       ],
       "answer": 1,
-      "audio": "assets/audio/atfal2/t_f708d2f099c4.mp3"
+      "audio": "assets/audio/atfal2/t_f708d2f099c4.mp3",
+      "audio_marks": [0, 325, 778, 964, 1463]
     },
     {
       "type": "reward",

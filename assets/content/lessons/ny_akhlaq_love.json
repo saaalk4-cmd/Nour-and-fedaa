@@ -21,7 +21,8 @@
         "ما يحبّ لنفسه"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_7f5faf597346.mp3"
+      "audio": "assets/audio/nashia/t_7f5faf597346.mp3",
+      "audio_marks": [160, 390, 850, 1460, 1850, 2270, 2840, 3820, 4010, 4820, 5040, 5400, 5610, 6240, 6430, 6620, 7010]
     },
     {
       "type": "choose",
@@ -32,7 +33,8 @@
         "أتجاهله"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_82c549347244.mp3"
+      "audio": "assets/audio/nashia/t_82c549347244.mp3",
+      "audio_marks": [40, 500, 1240, 3040, 3280, 3680, 4250, 5790, 6410, 6750, 8390, 8620, 9720, 9960]
     },
     {
       "type": "choose",
@@ -43,7 +45,8 @@
         "عبد الله بن عمر"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_52a1b9fcbdcc.mp3"
+      "audio": "assets/audio/nashia/t_52a1b9fcbdcc.mp3",
+      "audio_marks": [0, 279, 464, 1753, 2101, 3309, 3611, 4017, 4226, 5352, 5619, 5968, 6385, 6583]
     },
     {
       "type": "reward",

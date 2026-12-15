@@ -21,7 +21,8 @@
         "التعب"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_6dafea97a2b0.mp3"
+      "audio": "assets/audio/nashia/t_6dafea97a2b0.mp3",
+      "audio_marks": [270, 680, 1300, 1810, 2210, 3110, 4400, 4850, 5680, 5810]
     },
     {
       "type": "choose",
@@ -32,7 +33,8 @@
         "الجنة"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_d0d27e8a747c.mp3"
+      "audio": "assets/audio/nashia/t_d0d27e8a747c.mp3",
+      "audio_marks": [120, 560, 970, 1410, 1760, 2690, 4040, 4280, 5510, 5870]
     },
     {
       "type": "choose",
@@ -43,7 +45,8 @@
         "الجنة"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_bc99c6dd1e96.mp3"
+      "audio": "assets/audio/nashia/t_bc99c6dd1e96.mp3",
+      "audio_marks": [150, 600, 1180, 1630, 1990, 3040, 4370, 4650, 5490, 5730]
     },
     {
       "type": "reward",

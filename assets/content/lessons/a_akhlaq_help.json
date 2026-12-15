@@ -19,7 +19,8 @@
       ],
       "answer": 0,
       "prompt": "🛍️",
-      "audio": "assets/audio/atfal/a_akhlaq_help_0.mp3"
+      "audio": "assets/audio/atfal/a_akhlaq_help_0.mp3",
+      "audio_marks": [40, 360, 820, 1480, 3110, 3500, 5230, 7080, 7290, 7770, 8770, 8980]
     },
     {
       "type": "choose",
@@ -31,7 +32,8 @@
       ],
       "answer": 1,
       "prompt": "🧸",
-      "audio": "assets/audio/atfal/a_akhlaq_help_1.mp3"
+      "audio": "assets/audio/atfal/a_akhlaq_help_1.mp3",
+      "audio_marks": [30, 730, 970, 1460, 1670, 2770, 3160, 4550, 5000, 6260, 6480, 7300, 8160, 8390]
     },
     {
       "type": "choose",
@@ -43,7 +45,8 @@
       ],
       "answer": 2,
       "prompt": "🎨",
-      "audio": "assets/audio/atfal/a_akhlaq_help_2.mp3"
+      "audio": "assets/audio/atfal/a_akhlaq_help_2.mp3",
+      "audio_marks": [10, 620, 1330, 1850, 3320, 3700, 5180, 5650, 6580, 6800, 7800, 8000, 8470]
     },
     {
       "type": "choose",
@@ -55,7 +58,8 @@
       ],
       "answer": 0,
       "prompt": "🧒",
-      "audio": "assets/audio/atfal/a_akhlaq_help_3.mp3"
+      "audio": "assets/audio/atfal/a_akhlaq_help_3.mp3",
+      "audio_marks": [40, 340, 870, 2710, 3060, 4250, 4960, 6020, 6230, 7350, 7600]
     },
     {
       "type": "reward",

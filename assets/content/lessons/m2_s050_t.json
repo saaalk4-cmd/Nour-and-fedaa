@@ -17,7 +17,8 @@
         "بسعر الهواتف"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun2/t_55c2c3701dc1.mp3"
+      "audio": "assets/audio/murahiqun2/t_55c2c3701dc1.mp3",
+      "audio_marks": [0, 488, 1057, 2020]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "ما رأيك لو…؟"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun2/t_452cee60ce38.mp3"
+      "audio": "assets/audio/murahiqun2/t_452cee60ce38.mp3",
+      "audio_marks": [0, 813, 1231]
     },
     {
       "type": "choose",
@@ -40,7 +42,8 @@
       ],
       "answer": 0,
       "prompt": "🎒",
-      "audio": "assets/audio/murahiqun2/t_2487ba405976.mp3"
+      "audio": "assets/audio/murahiqun2/t_2487ba405976.mp3",
+      "audio_marks": [0, 244, 580, 1544, 1800, 2299, 3146, 4249, 5364, 5608, 7001, 7291]
     },
     {
       "type": "choose",
@@ -52,7 +55,8 @@
       ],
       "answer": 1,
       "prompt": "🎒",
-      "audio": "assets/audio/murahiqun2/t_5c2f2c010c86.mp3"
+      "audio": "assets/audio/murahiqun2/t_5c2f2c010c86.mp3",
+      "audio_marks": [40, 300, 630, 1840, 3040, 3290, 3640, 4400, 4590]
     },
     {
       "type": "reward",

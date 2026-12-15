@@ -21,7 +21,8 @@
         "الله أكبر"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_35767fc1bcb1.mp3"
+      "audio": "assets/audio/nashia/t_35767fc1bcb1.mp3",
+      "audio_marks": [40, 400, 800, 1400, 2440, 2980, 3650, 3880, 4390, 5140, 5330, 5690]
     },
     {
       "type": "choose",
@@ -32,7 +33,8 @@
         "يرحمك الله"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_1ce40e74c17f.mp3"
+      "audio": "assets/audio/nashia/t_1ce40e74c17f.mp3",
+      "audio_marks": [70, 550, 800, 1250, 1470, 2620, 3520, 3720, 4070, 4910, 5110, 5660]
     },
     {
       "type": "choose",
@@ -43,7 +45,8 @@
         "جزاك الله خيرًا"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_9eb63643b540.mp3"
+      "audio": "assets/audio/nashia/t_9eb63643b540.mp3",
+      "audio_marks": [70, 330, 760, 2510, 3230, 3680, 4280, 5750, 5940, 6610, 7930, 8150, 8610, 9000]
     },
     {
       "type": "reward",

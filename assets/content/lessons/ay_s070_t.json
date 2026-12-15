@@ -17,7 +17,8 @@
         "المَاءِ"
       ],
       "answer": 1,
-      "audio": "assets/audio/atfal/t_eb4614502388.mp3"
+      "audio": "assets/audio/atfal/t_eb4614502388.mp3",
+      "audio_marks": [20, 570, 840]
     },
     {
       "type": "choose",
@@ -29,7 +30,8 @@
       ],
       "answer": 0,
       "prompt": "🐟",
-      "audio": "assets/audio/atfal/t_86134aca74ba.mp3"
+      "audio": "assets/audio/atfal/t_86134aca74ba.mp3",
+      "audio_marks": [0, 325, 882, 1416]
     },
     {
       "type": "choose",
@@ -41,7 +43,8 @@
       ],
       "answer": 1,
       "prompt": "☝️",
-      "audio": "assets/audio/atfal/a_aqeedah_pillars_4.mp3"
+      "audio": "assets/audio/atfal/a_aqeedah_pillars_4.mp3",
+      "audio_marks": [0, 190, 510, 1080, 1800, 1990, 3240, 4670, 4920, 5580, 6130, 6380, 6800, 7180, 7890, 8670, 9370, 9870, 11000, 11270]
     },
     {
       "type": "choose",
@@ -53,7 +56,8 @@
       ],
       "answer": 0,
       "prompt": "🤲",
-      "audio": "assets/audio/atfal/a_salah_wudu_1.mp3"
+      "audio": "assets/audio/atfal/a_salah_wudu_1.mp3",
+      "audio_marks": [40, 500, 930, 2570, 2990, 4500, 4730, 5120, 6510, 6790, 7230]
     },
     {
       "type": "reward",

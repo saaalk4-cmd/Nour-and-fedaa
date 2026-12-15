@@ -17,7 +17,8 @@
         "لا تأكل"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_bf6919f480a9.mp3"
+      "audio": "assets/audio/murahiqun/t_bf6919f480a9.mp3",
+      "audio_marks": [0, 522, 1869, 2125, 2856, 3100, 3262, 4307, 4563, 4737]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "أصرخ في وجهه"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_a890cb579b29.mp3"
+      "audio": "assets/audio/murahiqun/t_a890cb579b29.mp3",
+      "audio_marks": [0, 755, 2392, 2531, 2937, 3495, 5271, 6757, 7012, 7512, 7976, 9183, 9462, 10031, 10228]
     },
     {
       "type": "choose",
@@ -40,7 +42,8 @@
       ],
       "answer": 0,
       "prompt": "🙏",
-      "audio": "assets/audio/murahiqun/t_5a969361eb1b.mp3"
+      "audio": "assets/audio/murahiqun/t_5a969361eb1b.mp3",
+      "audio_marks": [10, 350, 580, 1040, 1460, 1810, 3700, 4070, 5520, 6840, 7070, 8190, 8400, 9060]
     },
     {
       "type": "choose",
@@ -51,7 +54,8 @@
         "وأسافر"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_44b98c3500db.mp3"
+      "audio": "assets/audio/murahiqun/t_44b98c3500db.mp3",
+      "audio_marks": [40, 450, 780, 1190, 1440, 2940, 3470, 4410, 4640, 5590, 5840]
     },
     {
       "type": "choose",
@@ -62,7 +66,8 @@
         "الحرف"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_5ff82314bfef.mp3"
+      "audio": "assets/audio/murahiqun/t_5ff82314bfef.mp3",
+      "audio_marks": [40, 740, 2050, 2540, 2800]
     },
     {
       "type": "choose",
@@ -73,7 +78,8 @@
         "يَرْغَبُ"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_b4014d490948.mp3"
+      "audio": "assets/audio/murahiqun/t_b4014d490948.mp3",
+      "audio_marks": [40, 970, 1670, 2550, 2790]
     },
     {
       "type": "choose",
@@ -84,7 +90,8 @@
         "متى؟ أو أين؟"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_5f27b4109115.mp3"
+      "audio": "assets/audio/murahiqun/t_5f27b4109115.mp3",
+      "audio_marks": [20, 520, 930, 1180]
     },
     {
       "type": "choose",
@@ -95,7 +102,8 @@
         "اشْتَرَيْتُ"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_09ba08ef948f.mp3"
+      "audio": "assets/audio/murahiqun/t_09ba08ef948f.mp3",
+      "audio_marks": [60, 650, 1440, 2050, 3530]
     },
     {
       "type": "reward",

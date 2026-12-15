@@ -17,7 +17,8 @@
         "سُءِل"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun2/t_96dbad60b756.mp3"
+      "audio": "assets/audio/murahiqun2/t_96dbad60b756.mp3",
+      "audio_marks": [0, 348, 929]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "مؤمن"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun2/t_96dbad60b756.mp3"
+      "audio": "assets/audio/murahiqun2/t_96dbad60b756.mp3",
+      "audio_marks": [0, 348, 929]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "رؤس"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun2/t_96dbad60b756.mp3"
+      "audio": "assets/audio/murahiqun2/t_96dbad60b756.mp3",
+      "audio_marks": [0, 348, 929]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "الفتحة"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun2/t_e4623cf74e2f.mp3"
+      "audio": "assets/audio/murahiqun2/t_e4623cf74e2f.mp3",
+      "audio_marks": [0, 453, 1126, 1416, 2020, 3529, 3866, 4296, 4946]
     },
     {
       "type": "reward",

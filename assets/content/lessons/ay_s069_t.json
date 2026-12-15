@@ -18,7 +18,8 @@
       ],
       "answer": 0,
       "prompt": "🕌",
-      "audio": "assets/audio/atfal/a_aqeedah_pillars_2.mp3"
+      "audio": "assets/audio/atfal/a_aqeedah_pillars_2.mp3",
+      "audio_marks": [50, 330, 680, 920, 1500, 2730, 3150, 4180, 4420, 5350, 5590]
     },
     {
       "type": "choose",
@@ -30,7 +31,8 @@
       ],
       "answer": 2,
       "prompt": "💦",
-      "audio": "assets/audio/atfal/a_salah_wudu_3.mp3"
+      "audio": "assets/audio/atfal/a_salah_wudu_3.mp3",
+      "audio_marks": [30, 430, 900, 2460, 3060, 4620, 4790, 6060, 6250, 6690]
     },
     {
       "type": "choose",
@@ -42,7 +44,8 @@
       ],
       "answer": 1,
       "prompt": "☀️",
-      "audio": "assets/audio/atfal/a_adhkar_sleep_2.mp3"
+      "audio": "assets/audio/atfal/a_adhkar_sleep_2.mp3",
+      "audio_marks": [30, 440, 890, 1230, 3070, 3590, 3960, 5020, 5260, 5790, 6480, 7240, 7880, 8270, 8510, 9830, 10390, 11480, 11690, 12340]
     },
     {
       "type": "choose",
@@ -54,7 +57,8 @@
       ],
       "answer": 1,
       "prompt": "🛏️",
-      "audio": "assets/audio/atfal/a_akhlaq_truth_2.mp3"
+      "audio": "assets/audio/atfal/a_akhlaq_truth_2.mp3",
+      "audio_marks": [0, 660, 1920, 2190, 2860, 4200, 4570, 5900, 6330, 7790, 8200, 9640, 9840, 10540, 11380, 12130, 12360, 12580]
     },
     {
       "type": "choose",
@@ -75,7 +79,8 @@
         "المِلْعَقَةِ"
       ],
       "answer": 1,
-      "audio": "assets/audio/atfal/t_fb4fd27f2ce8.mp3"
+      "audio": "assets/audio/atfal/t_fb4fd27f2ce8.mp3",
+      "audio_marks": [0, 670, 840]
     },
     {
       "type": "reward",

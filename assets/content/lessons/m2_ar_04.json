@@ -11,7 +11,8 @@
     {
       "type": "read",
       "prompt": "ظهر إعلان يقول: «اشرب عصير \"نشاط\" وستصبح الأول في صفك! تسعة من كل عشرة أبطال يشربونه». لم يذكر الإعلان من هم هؤلاء الأبطال، ولا كيف حُسبت النسبة، ولا ما مكوّنات العصير وكمية السكر فيه.",
-      "audio": "assets/audio/murahiqun2/t_c1643e2378df.mp3"
+      "audio": "assets/audio/murahiqun2/t_c1643e2378df.mp3",
+      "audio_marks": [0, 441, 1057, 2055, 2740, 3181, 4400, 5329, 5933, 6142, 7384, 8731, 8998, 9334, 9915, 10565, 12295, 12550, 12945, 13572, 13769, 14013, 14536, 15859, 16219, 16567, 17125, 18321, 18727, 18936, 19679, 20886, 21711, 22268]
     },
     {
       "type": "choose",
@@ -22,7 +23,8 @@
         "إقناعك بشراء العصير"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun2/t_335786cca24d.mp3"
+      "audio": "assets/audio/murahiqun2/t_335786cca24d.mp3",
+      "audio_marks": [0, 209, 546, 1045]
     },
     {
       "type": "choose",
@@ -33,7 +35,8 @@
         "لأنها مكتوبة بالعربية"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun2/t_5258c580e944.mp3"
+      "audio": "assets/audio/murahiqun2/t_5258c580e944.mp3",
+      "audio_marks": [0, 522, 650, 1103, 1800, 2879, 3135, 3460, 3994]
     },
     {
       "type": "choose",
@@ -44,7 +47,8 @@
         "لونه"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun2/t_2bc6af5664af.mp3"
+      "audio": "assets/audio/murahiqun2/t_2bc6af5664af.mp3",
+      "audio_marks": [0, 337, 940, 1544, 2090]
     },
     {
       "type": "choose",
@@ -55,7 +59,8 @@
         "يسأل ويبحث قبل أن يصدّق"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun2/t_35e4d8aed2bc.mp3"
+      "audio": "assets/audio/murahiqun2/t_35e4d8aed2bc.mp3",
+      "audio_marks": [0, 255, 708, 1242, 1858, 2043]
     },
     {
       "type": "reward",

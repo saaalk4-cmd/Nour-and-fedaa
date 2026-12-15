@@ -18,7 +18,8 @@
         "إنّ"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_c47d38a16358.mp3"
+      "audio": "assets/audio/murahiqun/t_c47d38a16358.mp3",
+      "audio_marks": [40, 270, 1350, 1690, 2180, 3060, 3230, 3510]
     },
     {
       "type": "choose",
@@ -29,7 +30,8 @@
         "منصوب"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_e677225efa96.mp3"
+      "audio": "assets/audio/murahiqun/t_e677225efa96.mp3",
+      "audio_marks": [30, 250, 760, 1550, 2010]
     },
     {
       "type": "choose",
@@ -40,7 +42,8 @@
         "ظلّ"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_c3c4ece2d9f4.mp3"
+      "audio": "assets/audio/murahiqun/t_c3c4ece2d9f4.mp3",
+      "audio_marks": [60, 390, 750, 1070, 1340, 1920]
     },
     {
       "type": "choose",
@@ -51,7 +54,8 @@
         "لعلّ"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_620b69c6f7ee.mp3"
+      "audio": "assets/audio/murahiqun/t_620b69c6f7ee.mp3",
+      "audio_marks": [40, 230, 840, 1780, 2400, 3310, 3500, 3860]
     },
     {
       "type": "reward",

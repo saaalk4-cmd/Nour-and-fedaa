@@ -11,7 +11,8 @@
     {
       "type": "read",
       "prompt": "فِي يَوْمِ الرِّيَاضَةِ جَرَى خَالِدٌ مَعَ أَصْحَابِهِ. سَقَطَ صَاحِبُهُ زَيْدٌ، فَوَقَفَ خَالِدٌ وَسَاعَدَهُ عَلَى القِيَامِ، ثُمَّ أَكْمَلَا السِّبَاقَ مَعًا.",
-      "audio": "assets/audio/atfal2/t_62f291dd49c5.mp3"
+      "audio": "assets/audio/atfal2/t_62f291dd49c5.mp3",
+      "audio_marks": [0, 337, 662, 1533, 1939, 2635, 2914, 5283, 5817, 6629, 7639, 8382, 10043, 10995, 11227, 13131, 13549, 14083, 14733]
     },
     {
       "type": "choose",
@@ -22,7 +23,8 @@
         "زيد"
       ],
       "answer": 2,
-      "audio": "assets/audio/atfal2/t_46e9b30dc0bf.mp3"
+      "audio": "assets/audio/atfal2/t_46e9b30dc0bf.mp3",
+      "audio_marks": [0, 279, 743, 836]
     },
     {
       "type": "choose",
@@ -33,7 +35,8 @@
         "أكمل وحده"
       ],
       "answer": 0,
-      "audio": "assets/audio/atfal2/t_0ca49ba91a58.mp3"
+      "audio": "assets/audio/atfal2/t_0ca49ba91a58.mp3",
+      "audio_marks": [0, 395, 789]
     },
     {
       "type": "choose",
@@ -44,7 +47,8 @@
         "لم يكملاه"
       ],
       "answer": 1,
-      "audio": "assets/audio/atfal2/t_4f605a1c3ef8.mp3"
+      "audio": "assets/audio/atfal2/t_4f605a1c3ef8.mp3",
+      "audio_marks": [0, 406, 964]
     },
     {
       "type": "reward",

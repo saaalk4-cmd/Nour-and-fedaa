@@ -17,7 +17,8 @@
         "الواو"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_a37a55a6dd9c.mp3"
+      "audio": "assets/audio/murahiqun/t_a37a55a6dd9c.mp3",
+      "audio_marks": [0, 580, 1050, 1900, 2640]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "الكسرة"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_ecdc5c28396e.mp3"
+      "audio": "assets/audio/murahiqun/t_ecdc5c28396e.mp3",
+      "audio_marks": [30, 590, 1050, 1860, 3080, 3700]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "المُجْتَهِدَيْنِ"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_c01c93ab03cf.mp3"
+      "audio": "assets/audio/murahiqun/t_c01c93ab03cf.mp3",
+      "audio_marks": [20, 420, 1560, 2010]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "المُعَلِّمِينَ"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_236ad186735a.mp3"
+      "audio": "assets/audio/murahiqun/t_236ad186735a.mp3",
+      "audio_marks": [30, 430, 910, 2160, 2750, 3090]
     },
     {
       "type": "reward",

@@ -11,7 +11,8 @@
     {
       "type": "read",
       "prompt": "تحلم هالة أن تصبح طبيبة. في كل مساء تقرأ كتابًا عن جسم الإنسان، وتسأل أمها عن أسماء الأعضاء. وحين مرض أخوها الصغير، جلست بجانبه وقرأت له قصة، وذكّرته بموعد الدواء. قالت لها أمها: «الطبيب الحقيقي لا يعالج الجسد وحده، بل يواسي القلب أيضًا».",
-      "audio": "assets/audio/nashia2/t_4b809249c725.mp3"
+      "audio": "assets/audio/nashia2/t_4b809249c725.mp3",
+      "audio_marks": [70, 540, 1000, 1250, 1760, 3520, 3740, 3980, 4420, 4870, 5450, 5950, 6290, 7420, 7960, 8390, 8630, 9170, 10850, 11230, 11570, 12070, 13370, 13910, 14630, 15260, 15590, 16660, 17390, 17900, 19360, 19750, 20020, 21150, 21750, 22460, 22920, 23440, 23930, 25070, 25280, 25690, 26220]
     },
     {
       "type": "choose",
@@ -22,7 +23,8 @@
         "مهندسة"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia2/t_733e30a3ae27.mp3"
+      "audio": "assets/audio/nashia2/t_733e30a3ae27.mp3",
+      "audio_marks": [0, 360, 824, 1254, 1393]
     },
     {
       "type": "choose",
@@ -33,7 +35,8 @@
         "كتب الطبخ"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia2/t_971f640ea080.mp3"
+      "audio": "assets/audio/nashia2/t_971f640ea080.mp3",
+      "audio_marks": [0, 348, 789, 1091]
     },
     {
       "type": "choose",
@@ -44,7 +47,8 @@
         "قرأت له وذكّرته بالدواء"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia2/t_6e4a31ce4460.mp3"
+      "audio": "assets/audio/nashia2/t_6e4a31ce4460.mp3",
+      "audio_marks": [0, 395, 987]
     },
     {
       "type": "choose",
@@ -55,7 +59,8 @@
         "الدواء غير مهم"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia2/t_ac592f5fc6b8.mp3"
+      "audio": "assets/audio/nashia2/t_ac592f5fc6b8.mp3",
+      "audio_marks": [0, 383, 906, 1289]
     },
     {
       "type": "reward",

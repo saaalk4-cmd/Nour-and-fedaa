@@ -22,7 +22,8 @@
       ],
       "answer": 0,
       "prompt": "❓",
-      "audio": "assets/audio/atfal/a_aqeedah_iman_1.mp3"
+      "audio": "assets/audio/atfal/a_aqeedah_iman_1.mp3",
+      "audio_marks": [40, 260, 570, 870, 1270, 1690, 4590, 5590, 5850, 6610, 6840]
     },
     {
       "type": "choose",
@@ -34,7 +35,8 @@
       ],
       "answer": 2,
       "prompt": "🖐️",
-      "audio": "assets/audio/atfal/a_aqeedah_iman_2.mp3"
+      "audio": "assets/audio/atfal/a_aqeedah_iman_2.mp3",
+      "audio_marks": [70, 280, 810, 1430, 1650, 3370, 4640, 4860, 5960, 6160]
     },
     {
       "type": "choose",
@@ -46,7 +48,8 @@
       ],
       "answer": 0,
       "prompt": "✨",
-      "audio": "assets/audio/atfal/a_aqeedah_iman_3.mp3"
+      "audio": "assets/audio/atfal/a_aqeedah_iman_3.mp3",
+      "audio_marks": [50, 310, 630, 840, 1340, 2570, 3160, 4670, 4920, 5570, 6640, 6840, 7460]
     },
     {
       "type": "choose",
@@ -58,7 +61,8 @@
       ],
       "answer": 1,
       "prompt": "🌅",
-      "audio": "assets/audio/atfal/a_aqeedah_iman_4.mp3"
+      "audio": "assets/audio/atfal/a_aqeedah_iman_4.mp3",
+      "audio_marks": [40, 320, 660, 890, 1420, 2050, 3910, 4560, 5910, 6140, 6790, 7330, 8280, 8500, 9160]
     },
     {
       "type": "reward",

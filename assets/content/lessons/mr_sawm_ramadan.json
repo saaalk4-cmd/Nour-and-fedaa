@@ -21,7 +21,8 @@
         "تعبًا"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_9fc75f495849.mp3"
+      "audio": "assets/audio/murahiqun/t_9fc75f495849.mp3",
+      "audio_marks": [0, 337, 685, 1428, 2229, 3181, 4540, 4772, 5956, 6235]
     },
     {
       "type": "choose",
@@ -32,7 +33,8 @@
         "غُفر له ما تقدّم من ذنبه"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_35b4ae802db1.mp3"
+      "audio": "assets/audio/murahiqun/t_35b4ae802db1.mp3",
+      "audio_marks": [0, 279, 859, 952, 2159, 2519, 3553, 3866, 4191, 5050, 5259, 5724, 6037, 6211, 6873, 7036]
     },
     {
       "type": "choose",
@@ -43,7 +45,8 @@
         "النعمان بن بشير"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_29a3d31e64ec.mp3"
+      "audio": "assets/audio/murahiqun/t_29a3d31e64ec.mp3",
+      "audio_marks": [0, 279, 476, 1916, 2264, 3367, 3646, 4005, 4203, 5283, 5550, 6211, 6420]
     },
     {
       "type": "reward",

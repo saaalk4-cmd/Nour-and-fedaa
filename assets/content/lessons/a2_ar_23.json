@@ -17,7 +17,8 @@
         "هِيَ"
       ],
       "answer": 0,
-      "audio": "assets/audio/atfal2/t_7456318fded1.mp3"
+      "audio": "assets/audio/atfal2/t_7456318fded1.mp3",
+      "audio_marks": [0, 731, 894, 2020]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "هِيَ"
       ],
       "answer": 1,
-      "audio": "assets/audio/atfal2/t_af082ad656b9.mp3"
+      "audio": "assets/audio/atfal2/t_af082ad656b9.mp3",
+      "audio_marks": [0, 592, 789, 1115, 1556]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "هِيَ"
       ],
       "answer": 2,
-      "audio": "assets/audio/atfal2/t_68251b0e406d.mp3"
+      "audio": "assets/audio/atfal2/t_68251b0e406d.mp3",
+      "audio_marks": [0, 697, 987, 1440, 2334]
     },
     {
       "type": "choose",
@@ -51,7 +54,8 @@
       ],
       "answer": 0,
       "prompt": "💗",
-      "audio": "assets/audio/atfal2/t_a6f8e124c3a2.mp3"
+      "audio": "assets/audio/atfal2/t_a6f8e124c3a2.mp3",
+      "audio_marks": [0, 418, 952]
     },
     {
       "type": "reward",

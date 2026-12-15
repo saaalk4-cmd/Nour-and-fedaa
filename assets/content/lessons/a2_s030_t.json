@@ -17,7 +17,8 @@
         "طَالِبَانِ"
       ],
       "answer": 1,
-      "audio": "assets/audio/atfal2/t_91776834ba26.mp3"
+      "audio": "assets/audio/atfal2/t_91776834ba26.mp3",
+      "audio_marks": [0, 755, 906]
     },
     {
       "type": "choose",
@@ -29,7 +30,8 @@
       ],
       "answer": 0,
       "prompt": "🌹🌹",
-      "audio": "assets/audio/atfal2/t_fec0d30c73ae.mp3"
+      "audio": "assets/audio/atfal2/t_fec0d30c73ae.mp3",
+      "audio_marks": [0, 604, 755]
     },
     {
       "type": "choose",
@@ -41,7 +43,8 @@
       ],
       "answer": 0,
       "prompt": "🌍",
-      "audio": "assets/audio/atfal2/t_9f375857eef7.mp3"
+      "audio": "assets/audio/atfal2/t_9f375857eef7.mp3",
+      "audio_marks": [0, 244, 639, 1231, 1753, 2821, 3831, 4145, 4946, 5178]
     },
     {
       "type": "choose",
@@ -53,7 +56,8 @@
       ],
       "answer": 1,
       "prompt": "🌊",
-      "audio": "assets/audio/atfal2/t_ab76115c05d0.mp3"
+      "audio": "assets/audio/atfal2/t_ab76115c05d0.mp3",
+      "audio_marks": [0, 383, 824, 1103, 1509, 1974, 2821, 4029, 4296, 5050, 5770, 6037]
     },
     {
       "type": "reward",

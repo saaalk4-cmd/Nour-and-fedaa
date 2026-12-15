@@ -11,7 +11,8 @@
     {
       "type": "read",
       "prompt": "في المساء اجتمعت العائلة حول المائدة. وضعت الأم الطعام، وصبّ يوسف الماء للجميع، وقرّب الأب الخبز من الجدّ. أكل كل واحد مما أمامه، ولم يترك أحد طعامًا في صحنه. وبعد العشاء حكى الجدّ قصة جميلة عن أيام طفولته في القرية، فضحك الجميع.",
-      "audio": "assets/audio/nashia/t_6c63c8dfbe53.mp3"
+      "audio": "assets/audio/nashia/t_6c63c8dfbe53.mp3",
+      "audio_marks": [60, 210, 1000, 2030, 2730, 3030, 4580, 5060, 5480, 6650, 7070, 7490, 7970, 9390, 9920, 10320, 10830, 11090, 12790, 13220, 13530, 13990, 14380, 15760, 16080, 16530, 16900, 17500, 17710, 19280, 19720, 20910, 21230, 21690, 22090, 22680, 22920, 23330, 24020, 24230, 25530, 26030]
     },
     {
       "type": "choose",
@@ -22,7 +23,8 @@
         "في المساء"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_399c14ef0b2c.mp3"
+      "audio": "assets/audio/nashia/t_399c14ef0b2c.mp3",
+      "audio_marks": [0, 313, 894, 1579, 1846]
     },
     {
       "type": "choose",
@@ -33,7 +35,8 @@
         "غسل الأطباق"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_44a550a5bc20.mp3"
+      "audio": "assets/audio/nashia/t_44a550a5bc20.mp3",
+      "audio_marks": [0, 348, 662]
     },
     {
       "type": "choose",
@@ -44,7 +47,8 @@
         "بقي فيها أرز"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_83b8b2674441.mp3"
+      "audio": "assets/audio/nashia/t_83b8b2674441.mp3",
+      "audio_marks": [0, 453, 894, 998, 1892, 2299]
     },
     {
       "type": "choose",
@@ -55,7 +59,8 @@
         "طفولته في القرية"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_182b6e71f2dc.mp3"
+      "audio": "assets/audio/nashia/t_182b6e71f2dc.mp3",
+      "audio_marks": [0, 221, 569, 1463, 1892, 2322]
     },
     {
       "type": "reward",

@@ -17,7 +17,8 @@
         "مَتَى"
       ],
       "answer": 2,
-      "audio": "assets/audio/atfal2/t_a06e839f7ec7.mp3"
+      "audio": "assets/audio/atfal2/t_a06e839f7ec7.mp3",
+      "audio_marks": [0, 546, 1950, 2566, 2740, 3204]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "مَاذَا"
       ],
       "answer": 0,
-      "audio": "assets/audio/atfal2/t_abea5f0bb7b3.mp3"
+      "audio": "assets/audio/atfal2/t_abea5f0bb7b3.mp3",
+      "audio_marks": [0, 209, 592, 1625, 2148, 2322, 2717]
     },
     {
       "type": "choose",
@@ -40,7 +42,8 @@
       ],
       "answer": 1,
       "prompt": "🍳",
-      "audio": "assets/audio/atfal2/t_1e44126bdda9.mp3"
+      "audio": "assets/audio/atfal2/t_1e44126bdda9.mp3",
+      "audio_marks": [0, 476, 824, 1625]
     },
     {
       "type": "choose",
@@ -52,7 +55,8 @@
       ],
       "answer": 2,
       "prompt": "👀",
-      "audio": "assets/audio/atfal2/t_1ccf7cf78ce6.mp3"
+      "audio": "assets/audio/atfal2/t_1ccf7cf78ce6.mp3",
+      "audio_marks": [0, 418, 801, 1463]
     },
     {
       "type": "reward",

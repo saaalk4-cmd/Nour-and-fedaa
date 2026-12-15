@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/paused_content.dart';
+import '../../core/widgets/read_along_text.dart';
 import '../../core/widgets/speak_button.dart';
 import '../../core/widgets/tactile.dart';
 import '../../data/lesson_audio.dart';
@@ -16,6 +17,7 @@ import '../../data/providers.dart';
 import '../../data/quran/quran_player.dart';
 import '../../domain/age_band.dart';
 import '../../domain/arabic_digits.dart';
+import '../../domain/read_along.dart';
 import '../../domain/story.dart';
 import '../../domain/story_shelf.dart';
 
@@ -675,37 +677,6 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
 }
 
 /// مفتاح «اقرأ لي» في أعلى القصة: ذهبي حين يقرأ الراوي.
-/// نص يقرؤه الراوي: الكلمة التي ينطقها الآن ملوّنة، ليتابعها الطفل بعينه.
-class _ReadAlongText extends StatelessWidget {
-  const _ReadAlongText(this.text,
-      {super.key, required this.word, required this.style});
-
-  final String text;
-  final int word;
-  final TextStyle style;
-
-  static const highlight =
-      TextStyle(color: Color(0xFFB4470B), backgroundColor: Color(0xFFFFE7A3));
-
-  @override
-  Widget build(BuildContext context) {
-    if (word < 0) {
-      return Text(text, textAlign: TextAlign.center, style: style);
-    }
-    final words = readAlongWords(text);
-    return Text.rich(
-      TextSpan(children: [
-        for (var i = 0; i < words.length; i++) ...[
-          if (i > 0) const TextSpan(text: ' '),
-          TextSpan(text: words[i], style: i == word ? highlight : null),
-        ],
-      ]),
-      textAlign: TextAlign.center,
-      style: style,
-    );
-  }
-}
-
 class _ReadAloudToggle extends StatelessWidget {
   const _ReadAloudToggle({required this.on, required this.onTap});
 
@@ -877,7 +848,7 @@ class _SceneView extends StatelessWidget {
                       offset: const Offset(0, 4)),
                 ],
               ),
-              child: _ReadAlongText(scene.narration!,
+              child: ReadAlongText(scene.narration!,
                   key: Key('story_text_$index'),
                   word: word,
                   style: const TextStyle(
@@ -1085,7 +1056,7 @@ class _EndView extends StatelessWidget {
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(22),
               ),
-              child: _ReadAlongText(story.lesson!,
+              child: ReadAlongText(story.lesson!,
                   key: const Key('story_lesson'),
                   word: word,
                   style: const TextStyle(

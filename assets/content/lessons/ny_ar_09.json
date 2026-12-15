@@ -17,7 +17,8 @@
         "شَرِبَ"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_1f180b8d8ec2.mp3"
+      "audio": "assets/audio/nashia/t_1f180b8d8ec2.mp3",
+      "audio_marks": [50, 310, 620]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "نَمْ"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_1f180b8d8ec2.mp3"
+      "audio": "assets/audio/nashia/t_1f180b8d8ec2.mp3",
+      "audio_marks": [50, 310, 620]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "اكْتُبْ"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_84ddd2c9cd9f.mp3"
+      "audio": "assets/audio/nashia/t_84ddd2c9cd9f.mp3",
+      "audio_marks": [30, 1290, 1730, 2430, 3060]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "حدث وانتهى"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_2d77e70411e7.mp3"
+      "audio": "assets/audio/nashia/t_2d77e70411e7.mp3",
+      "audio_marks": [50, 600, 1500, 1950]
     },
     {
       "type": "reward",

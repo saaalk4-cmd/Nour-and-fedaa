@@ -16,7 +16,8 @@
         "الجَوُّ"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_711c9a9c9b6f.mp3"
+      "audio": "assets/audio/nashia/t_711c9a9c9b6f.mp3",
+      "audio_marks": [10, 210, 840, 1020, 1380]
     },
     {
       "type": "choose",
@@ -26,7 +27,8 @@
         "البَحْرُ"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_0792b249eb17.mp3"
+      "audio": "assets/audio/nashia/t_0792b249eb17.mp3",
+      "audio_marks": [50, 290, 880, 1120, 1680]
     },
     {
       "type": "choose",
@@ -37,7 +39,8 @@
         "مُشْرِقَةٍ"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_712aeb27b5a3.mp3"
+      "audio": "assets/audio/nashia/t_712aeb27b5a3.mp3",
+      "audio_marks": [20, 510, 1140, 2390, 3050]
     },
     {
       "type": "choose",
@@ -48,7 +51,8 @@
         "مجروران"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_dc0ad4c3c07b.mp3"
+      "audio": "assets/audio/nashia/t_dc0ad4c3c07b.mp3",
+      "audio_marks": [40, 890]
     },
     {
       "type": "reward",

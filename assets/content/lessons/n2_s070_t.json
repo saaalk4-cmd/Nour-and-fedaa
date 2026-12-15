@@ -17,7 +17,8 @@
         "بالرأي والطعام"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia2/t_bc874584962e.mp3"
+      "audio": "assets/audio/nashia2/t_bc874584962e.mp3",
+      "audio_marks": [0, 430, 882]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "عندما نلتقي"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia2/t_26cbff169a0c.mp3"
+      "audio": "assets/audio/nashia2/t_26cbff169a0c.mp3",
+      "audio_marks": [0, 627, 1765, 2287]
     },
     {
       "type": "choose",
@@ -40,7 +42,8 @@
       ],
       "answer": 0,
       "prompt": "📖",
-      "audio": "assets/audio/nashia2/t_a8b8f45d56d0.mp3"
+      "audio": "assets/audio/nashia2/t_a8b8f45d56d0.mp3",
+      "audio_marks": [20, 310, 770, 1480, 2350, 2770, 3090, 3630, 6230, 6660, 7520, 7730, 8190, 8950, 9150, 9600]
     },
     {
       "type": "choose",
@@ -52,7 +55,8 @@
       ],
       "answer": 1,
       "prompt": "💼",
-      "audio": "assets/audio/nashia2/t_c8a02ac694df.mp3"
+      "audio": "assets/audio/nashia2/t_c8a02ac694df.mp3",
+      "audio_marks": [0, 383, 592, 940, 1451, 2009]
     },
     {
       "type": "reward",

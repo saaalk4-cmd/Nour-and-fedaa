@@ -17,7 +17,8 @@
         "مَدْرَسَهٌ"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_35ff9f89f750.mp3"
+      "audio": "assets/audio/nashia/t_35ff9f89f750.mp3",
+      "audio_marks": [40, 310, 780, 1340]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "بِنْتٌ"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_35ff9f89f750.mp3"
+      "audio": "assets/audio/nashia/t_35ff9f89f750.mp3",
+      "audio_marks": [40, 310, 780, 1340]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "شَجَرَهٌ"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_35ff9f89f750.mp3"
+      "audio": "assets/audio/nashia/t_35ff9f89f750.mp3",
+      "audio_marks": [40, 310, 780, 1340]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "صَوْهٌ"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_35ff9f89f750.mp3"
+      "audio": "assets/audio/nashia/t_35ff9f89f750.mp3",
+      "audio_marks": [40, 310, 780, 1340]
     },
     {
       "type": "reward",

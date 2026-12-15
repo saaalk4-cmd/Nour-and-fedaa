@@ -22,7 +22,8 @@
       ],
       "answer": 1,
       "prompt": "🤲",
-      "audio": "assets/audio/murahiqun/t_ad1881dd98f5.mp3"
+      "audio": "assets/audio/murahiqun/t_ad1881dd98f5.mp3",
+      "audio_marks": [0, 511, 952, 1312, 2833, 3460, 4145, 4389, 4911, 5201, 5840, 6084, 6513, 6792, 7372, 7639, 8092]
     },
     {
       "type": "order",
@@ -43,7 +44,8 @@
       ],
       "answer": 2,
       "prompt": "🌳",
-      "audio": "assets/audio/murahiqun/t_592fe8b9cae8.mp3"
+      "audio": "assets/audio/murahiqun/t_592fe8b9cae8.mp3",
+      "audio_marks": [0, 325, 917, 1126, 1800, 2450, 3437, 4052, 4249, 4853, 5259, 5468, 6618, 7012, 7349, 8406, 8696, 9265, 10205, 10530, 10902, 11111, 11413]
     },
     {
       "type": "reward",

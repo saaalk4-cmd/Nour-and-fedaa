@@ -17,7 +17,8 @@
         "مُعَلِّمُونَ"
       ],
       "answer": 0,
-      "audio": "assets/audio/atfal2/t_313606e350b2.mp3"
+      "audio": "assets/audio/atfal2/t_313606e350b2.mp3",
+      "audio_marks": [0, 755, 894]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "طَالِبَانِ"
       ],
       "answer": 1,
-      "audio": "assets/audio/atfal2/t_91776834ba26.mp3"
+      "audio": "assets/audio/atfal2/t_91776834ba26.mp3",
+      "audio_marks": [0, 755, 906]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "صَغِيرَةٌ"
       ],
       "answer": 2,
-      "audio": "assets/audio/atfal2/t_2ff9bd3199b0.mp3"
+      "audio": "assets/audio/atfal2/t_2ff9bd3199b0.mp3",
+      "audio_marks": [0, 871, 1103]
     },
     {
       "type": "choose",
@@ -51,7 +54,8 @@
       ],
       "answer": 0,
       "prompt": "👧",
-      "audio": "assets/audio/atfal2/t_ac8369d5bcd4.mp3"
+      "audio": "assets/audio/atfal2/t_ac8369d5bcd4.mp3",
+      "audio_marks": [0, 360, 848]
     },
     {
       "type": "reward",

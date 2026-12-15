@@ -17,7 +17,8 @@
         "أن تسكت دائمًا"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia2/t_9c4062205094.mp3"
+      "audio": "assets/audio/nashia2/t_9c4062205094.mp3",
+      "audio_marks": [0, 894]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "العمل معًا"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia2/t_7177108e2b8a.mp3"
+      "audio": "assets/audio/nashia2/t_7177108e2b8a.mp3",
+      "audio_marks": [0, 882]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "الشكوى"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia2/t_a1bc0b3618ce.mp3"
+      "audio": "assets/audio/nashia2/t_a1bc0b3618ce.mp3",
+      "audio_marks": [0, 859]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "المقاطعة"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia2/t_8f80f4428d8d.mp3"
+      "audio": "assets/audio/nashia2/t_8f80f4428d8d.mp3",
+      "audio_marks": [0, 859]
     },
     {
       "type": "reward",

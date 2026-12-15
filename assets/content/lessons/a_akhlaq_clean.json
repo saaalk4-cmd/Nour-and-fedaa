@@ -21,7 +21,8 @@
       ],
       "answer": 0,
       "prompt": "🍽️",
-      "audio": "assets/audio/atfal/a_akhlaq_clean_1.mp3"
+      "audio": "assets/audio/atfal/a_akhlaq_clean_1.mp3",
+      "audio_marks": [50, 350, 710, 1010, 2600, 3090, 4430, 4600, 5000, 6380, 6600]
     },
     {
       "type": "choose",
@@ -33,7 +34,8 @@
       ],
       "answer": 1,
       "prompt": "🧃",
-      "audio": "assets/audio/atfal/a_akhlaq_clean_2.mp3"
+      "audio": "assets/audio/atfal/a_akhlaq_clean_2.mp3",
+      "audio_marks": [30, 690, 1130, 2410, 2730, 3090, 4680, 4970, 6040, 6260, 6480, 6890, 8290, 8570, 9010]
     },
     {
       "type": "choose",
@@ -45,7 +47,8 @@
       ],
       "answer": 2,
       "prompt": "🪥",
-      "audio": "assets/audio/atfal/a_akhlaq_clean_3.mp3"
+      "audio": "assets/audio/atfal/a_akhlaq_clean_3.mp3",
+      "audio_marks": [30, 330, 850, 2800, 3160, 3340, 4920, 5160, 5390, 7110, 7330, 7890]
     },
     {
       "type": "reward",

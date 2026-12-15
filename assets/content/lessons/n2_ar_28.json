@@ -11,7 +11,8 @@
     {
       "type": "read",
       "prompt": "وصلت إلى سليم رسالة من صديقه مازن الذي انتقل إلى مدينة أخرى. كتب مازن عن مدرسته الجديدة، وعن صعوبة الأيام الأولى لأنه لم يكن يعرف أحدًا، ثم كيف دعاه زميل إلى اللعب فصار له أصدقاء. وفي آخر الرسالة كتب: «لن أنساك يا سليم، فالصديق الحقيقي يبقى في القلب مهما بعدت المسافات».",
-      "audio": "assets/audio/nashia2/t_d9c20acaee01.mp3"
+      "audio": "assets/audio/nashia2/t_d9c20acaee01.mp3",
+      "audio_marks": [70, 520, 850, 2040, 2930, 3190, 3780, 4240, 5320, 5900, 6250, 6870, 8630, 9020, 9490, 10100, 10850, 12700, 13030, 13640, 14190, 15440, 16150, 16400, 16730, 17190, 18880, 19190, 19580, 20090, 20910, 21620, 22400, 23170, 23460, 25280, 25590, 25940, 26710, 27820, 28080, 28660, 28840, 30000, 30790, 31490, 31960, 32190, 32760, 33220, 33720]
     },
     {
       "type": "choose",
@@ -22,7 +23,8 @@
         "لأنه لم يكن يعرف أحدًا"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia2/t_9a8ed6f2da2b.mp3"
+      "audio": "assets/audio/nashia2/t_9a8ed6f2da2b.mp3",
+      "audio_marks": [0, 488, 824, 1254, 1892, 2485, 2740]
     },
     {
       "type": "choose",
@@ -33,7 +35,8 @@
         "عاد إلى سليم"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia2/t_64da892772b7.mp3"
+      "audio": "assets/audio/nashia2/t_64da892772b7.mp3",
+      "audio_marks": [0, 406, 720, 1173]
     },
     {
       "type": "choose",
@@ -44,7 +47,8 @@
         "عندما نلتقي"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia2/t_26cbff169a0c.mp3"
+      "audio": "assets/audio/nashia2/t_26cbff169a0c.mp3",
+      "audio_marks": [0, 627, 1765, 2287]
     },
     {
       "type": "choose",
@@ -55,7 +59,8 @@
         "الصداقة الحقيقية تدوم"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia2/t_bd3edf806b59.mp3"
+      "audio": "assets/audio/nashia2/t_bd3edf806b59.mp3",
+      "audio_marks": [0, 174, 755, 1474]
     },
     {
       "type": "reward",

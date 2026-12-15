@@ -22,7 +22,8 @@
       ],
       "answer": 0,
       "prompt": "😌",
-      "audio": "assets/audio/atfal2/t_1a6d30de6b47.mp3"
+      "audio": "assets/audio/atfal2/t_1a6d30de6b47.mp3",
+      "audio_marks": [40, 540, 930, 1370, 3020, 4850, 5050, 6320, 6550, 6780, 7920, 8130, 8340]
     },
     {
       "type": "hadith",
@@ -38,7 +39,8 @@
       ],
       "answer": 1,
       "prompt": "💪",
-      "audio": "assets/audio/atfal2/t_12c0fc28df5b.mp3"
+      "audio": "assets/audio/atfal2/t_12c0fc28df5b.mp3",
+      "audio_marks": [0, 766, 1033, 2752, 3320, 3762, 3889, 5503, 5782, 6293, 6850, 7140, 8092, 8336, 8905, 9451]
     },
     {
       "type": "reward",

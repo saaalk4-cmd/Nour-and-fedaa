@@ -11,7 +11,8 @@
     {
       "type": "read",
       "prompt": "تحب لينا النظافة كثيرًا. كل صباح ترتّب سريرها وتفتح نافذة غرفتها ليدخل الهواء. قبل الأكل تغسل يديها بالماء والصابون، وبعد الأكل تنظّف أسنانها بالفرشاة. وفي يوم الجمعة تساعد أمها في تنظيف البيت، ثم تلبس ملابس نظيفة وتضع كتبها في مكانها.",
-      "audio": "assets/audio/nashia/t_f26e71bc89f0.mp3"
+      "audio": "assets/audio/nashia/t_f26e71bc89f0.mp3",
+      "audio_marks": [80, 490, 940, 1720, 3220, 3510, 4010, 4680, 6070, 6710, 7330, 8040, 8820, 10370, 10720, 11840, 12320, 12810, 13390, 15060, 15500, 16030, 16590, 17370, 18900, 19200, 19490, 20560, 21130, 21590, 21800, 22430, 23610, 23900, 24430, 25050, 26240, 26730, 27370, 27630]
     },
     {
       "type": "choose",
@@ -22,7 +23,8 @@
         "لتنادي صديقتها"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_42f7a1baab16.mp3"
+      "audio": "assets/audio/nashia/t_42f7a1baab16.mp3",
+      "audio_marks": [0, 499, 940, 1231, 1788]
     },
     {
       "type": "choose",
@@ -33,7 +35,8 @@
         "بالماء والصابون"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_c2599b0d83ba.mp3"
+      "audio": "assets/audio/nashia/t_c2599b0d83ba.mp3",
+      "audio_marks": [0, 453, 940, 1231]
     },
     {
       "type": "choose",
@@ -44,7 +47,8 @@
         "في المدرسة"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_eca170f3b385.mp3"
+      "audio": "assets/audio/nashia/t_eca170f3b385.mp3",
+      "audio_marks": [0, 348, 952, 1254]
     },
     {
       "type": "choose",
@@ -55,7 +59,8 @@
         "الاثنين"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_98fe401eb533.mp3"
+      "audio": "assets/audio/nashia/t_98fe401eb533.mp3",
+      "audio_marks": [0, 221, 499, 940, 1683, 2101, 2647, 2821, 3297]
     },
     {
       "type": "reward",

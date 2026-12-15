@@ -17,7 +17,8 @@
         "النُّورِ"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_ab6d6378d500.mp3"
+      "audio": "assets/audio/murahiqun/t_ab6d6378d500.mp3",
+      "audio_marks": [100, 500, 1010, 2350, 2740]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "نَشَاطِهِ"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_e08dcc13aa0a.mp3"
+      "audio": "assets/audio/murahiqun/t_e08dcc13aa0a.mp3",
+      "audio_marks": [40, 750, 1570, 2340, 3350, 3600]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "النشاط"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_be832d5a8f9f.mp3"
+      "audio": "assets/audio/murahiqun/t_be832d5a8f9f.mp3",
+      "audio_marks": [60, 370, 840, 1040, 1650]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "جَاءَ الجُنْدِيُّ"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_14b92d6dc88a.mp3"
+      "audio": "assets/audio/murahiqun/t_14b92d6dc88a.mp3",
+      "audio_marks": [50, 340, 830, 1220]
     },
     {
       "type": "reward",

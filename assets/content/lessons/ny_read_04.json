@@ -11,7 +11,8 @@
     {
       "type": "read",
       "prompt": "زرع أحمد بذرة صغيرة في حديقة البيت. كان يسقيها كل يوم، ولم يرَ شيئًا في الأيام الأولى، لكنه لم ييأس. وبعد أسبوعين ظهرت ورقة خضراء صغيرة، ففرح أحمد كثيرًا. مرّت الشهور وكبرت الشجرة، وصار أحمد يجلس في ظلّها ويقرأ كتبه.",
-      "audio": "assets/audio/nashia/t_137149713356.mp3"
+      "audio": "assets/audio/nashia/t_137149713356.mp3",
+      "audio_marks": [30, 370, 830, 1320, 1890, 2080, 2670, 4420, 4730, 5380, 5620, 6500, 6790, 6970, 7410, 7590, 8100, 9530, 10070, 10380, 11500, 11960, 13170, 13670, 14170, 14750, 16890, 17380, 17880, 19380, 19840, 20420, 20990, 22190, 22600, 23090, 23540, 23770, 24550, 25100]
     },
     {
       "type": "choose",
@@ -22,7 +23,8 @@
         "في الشرفة"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_df37318576aa.mp3"
+      "audio": "assets/audio/nashia/t_df37318576aa.mp3",
+      "audio_marks": [0, 348, 720, 1149]
     },
     {
       "type": "choose",
@@ -33,7 +35,8 @@
         "بعد سنة"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_ee3ff9c63ade.mp3"
+      "audio": "assets/audio/nashia/t_ee3ff9c63ade.mp3",
+      "audio_marks": [0, 383, 789, 1335]
     },
     {
       "type": "choose",
@@ -44,7 +47,8 @@
         "ظلّ يحاول ويصبر"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_33a5ecfa7687.mp3"
+      "audio": "assets/audio/nashia/t_33a5ecfa7687.mp3",
+      "audio_marks": [0, 279, 778, 1405]
     },
     {
       "type": "choose",
@@ -55,7 +59,8 @@
         "يلعب بالكرة"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_91d412346f26.mp3"
+      "audio": "assets/audio/nashia/t_91d412346f26.mp3",
+      "audio_marks": [0, 430, 882, 1324, 1521, 1776, 2368]
     },
     {
       "type": "reward",

@@ -18,7 +18,8 @@
       ],
       "answer": 1,
       "prompt": "🌙",
-      "audio": "assets/audio/nashia2/t_f8295c5d318c.mp3"
+      "audio": "assets/audio/nashia2/t_f8295c5d318c.mp3",
+      "audio_marks": [0, 209, 511, 894, 1358, 1730, 3135, 4145, 4412, 5457, 5735]
     },
     {
       "type": "choose",
@@ -30,7 +31,8 @@
       ],
       "answer": 2,
       "prompt": "🎉",
-      "audio": "assets/audio/nashia2/t_7d7a740bf168.mp3"
+      "audio": "assets/audio/nashia2/t_7d7a740bf168.mp3",
+      "audio_marks": [0, 395, 836, 1126, 2148, 2810, 2961, 4598, 4853, 5259, 5445, 6676, 6989, 7488, 8231, 8719, 9416]
     },
     {
       "type": "choose",
@@ -42,7 +44,8 @@
       ],
       "answer": 0,
       "prompt": "💪",
-      "audio": "assets/audio/nashia2/t_f71d6cd950d3.mp3"
+      "audio": "assets/audio/nashia2/t_f71d6cd950d3.mp3",
+      "audio_marks": [0, 313, 1010, 1649, 2914, 3959, 5329, 5573, 5875, 7012, 7256]
     },
     {
       "type": "choose",
@@ -54,7 +57,8 @@
       ],
       "answer": 0,
       "prompt": "🍲",
-      "audio": "assets/audio/nashia2/t_10739bae05da.mp3"
+      "audio": "assets/audio/nashia2/t_10739bae05da.mp3",
+      "audio_marks": [0, 290, 871, 1672, 2055, 2148, 3413, 3971, 5120, 5817, 7070, 7349, 7837, 9021, 9276, 9729]
     },
     {
       "type": "choose",
@@ -65,7 +69,8 @@
         "يعطي بسخاء"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia2/t_fc64b905f9f1.mp3"
+      "audio": "assets/audio/nashia2/t_fc64b905f9f1.mp3",
+      "audio_marks": [0, 720, 1347, 1939, 2403, 4052, 4481]
     },
     {
       "type": "choose",
@@ -76,7 +81,8 @@
         "جالس"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia2/t_007f9641e5ec.mp3"
+      "audio": "assets/audio/nashia2/t_007f9641e5ec.mp3",
+      "audio_marks": [0, 766, 917]
     },
     {
       "type": "reward",

@@ -18,7 +18,8 @@
       ],
       "answer": 1,
       "prompt": "✨",
-      "audio": "assets/audio/nashia2/t_ef2560802d72.mp3"
+      "audio": "assets/audio/nashia2/t_ef2560802d72.mp3",
+      "audio_marks": [0, 244, 546, 731, 1231, 2450, 2856, 3750, 4029, 4365, 4830, 5016, 6095, 6409, 6920, 7256]
     },
     {
       "type": "choose",
@@ -30,7 +31,8 @@
       ],
       "answer": 0,
       "prompt": "🫀",
-      "audio": "assets/audio/nashia2/t_44403b99e741.mp3"
+      "audio": "assets/audio/nashia2/t_44403b99e741.mp3",
+      "audio_marks": [30, 580, 1060, 1550, 3360, 4220, 4450, 6360, 7040, 8490, 8680, 9960, 10180]
     },
     {
       "type": "choose",
@@ -42,7 +44,8 @@
       ],
       "answer": 1,
       "prompt": "🤝",
-      "audio": "assets/audio/nashia2/t_26765bdb86c9.mp3"
+      "audio": "assets/audio/nashia2/t_26765bdb86c9.mp3",
+      "audio_marks": [0, 360, 836, 1115, 1718, 1916, 3320, 3529, 4957, 5201, 5364, 5851, 6362, 6896, 8115, 8394, 8626]
     },
     {
       "type": "choose",
@@ -54,7 +57,8 @@
       ],
       "answer": 0,
       "prompt": "💪",
-      "audio": "assets/audio/nashia2/t_0dd11b4766b4.mp3"
+      "audio": "assets/audio/nashia2/t_0dd11b4766b4.mp3",
+      "audio_marks": [0, 267, 720, 1254, 1347, 3007, 3239, 3680, 4180, 4458, 5700, 5968, 6177, 6711, 7930, 8208, 8406]
     },
     {
       "type": "choose",
@@ -65,7 +69,8 @@
         "منتصف الليل"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia2/t_c648b26a4de1.mp3"
+      "audio": "assets/audio/nashia2/t_c648b26a4de1.mp3",
+      "audio_marks": [0, 1207, 1800]
     },
     {
       "type": "choose",
@@ -76,7 +81,8 @@
         "ملعب"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia2/t_f9dd5934cea3.mp3"
+      "audio": "assets/audio/nashia2/t_f9dd5934cea3.mp3",
+      "audio_marks": [0, 662, 929]
     },
     {
       "type": "reward",

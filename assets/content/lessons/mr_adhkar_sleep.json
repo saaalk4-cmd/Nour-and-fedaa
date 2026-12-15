@@ -21,7 +21,8 @@
         "باسمك اللهم أموت وأحيا"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_e1843cb8fa28.mp3"
+      "audio": "assets/audio/murahiqun/t_e1843cb8fa28.mp3",
+      "audio_marks": [0, 406, 662, 1126, 2682, 3947, 4400, 4888, 5062, 6525, 7024, 7918, 8185, 8696, 9485, 9776, 10344, 10948, 11447]
     },
     {
       "type": "choose",
@@ -32,7 +33,8 @@
         "هدانا"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_6afcecefcfcf.mp3"
+      "audio": "assets/audio/murahiqun/t_6afcecefcfcf.mp3",
+      "audio_marks": [0, 406, 1498, 2276, 2717, 3274, 4458, 4957, 5166, 6281, 7918, 8197, 9183, 9451]
     },
     {
       "type": "choose",
@@ -43,7 +45,8 @@
         "الرجوع"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_9c33fb3f711e.mp3"
+      "audio": "assets/audio/murahiqun/t_9c33fb3f711e.mp3",
+      "audio_marks": [0, 383, 1045, 2183, 3646, 3901, 5004, 5248]
     },
     {
       "type": "reward",

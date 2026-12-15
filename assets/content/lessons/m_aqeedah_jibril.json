@@ -21,7 +21,8 @@
         "العلم والعمل والصبر"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_bbabebaabe1e.mp3"
+      "audio": "assets/audio/murahiqun/t_bbabebaabe1e.mp3",
+      "audio_marks": [30, 250, 970, 2140, 3110, 3470, 3890, 5760, 6340, 6950, 8220, 8440, 9010, 9520, 10410, 10610, 11070, 11600]
     },
     {
       "type": "choose",
@@ -32,7 +33,8 @@
         "لم يجب"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_f32657c03030.mp3"
+      "audio": "assets/audio/murahiqun/t_f32657c03030.mp3",
+      "audio_marks": [50, 510, 910, 1320, 2840, 3070, 3470, 4840, 5190, 5550, 6660, 6850, 7030, 7640, 8680, 9200, 9420, 10430, 10640, 10880]
     },
     {
       "type": "choose",
@@ -43,7 +45,8 @@
         "يراك"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_713176a5e9f0.mp3"
+      "audio": "assets/audio/murahiqun/t_713176a5e9f0.mp3",
+      "audio_marks": [80, 470, 740, 1130, 1810, 3290, 3760, 4840, 5050, 6160, 6380]
     },
     {
       "type": "choose",
@@ -54,7 +57,8 @@
         "خرجوا"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_e97358403cd6.mp3"
+      "audio": "assets/audio/murahiqun/t_e97358403cd6.mp3",
+      "audio_marks": [60, 260, 590, 1040, 2330, 2640, 2990, 3520, 4750, 5280, 6140, 6340, 7420, 7630]
     },
     {
       "type": "reward",

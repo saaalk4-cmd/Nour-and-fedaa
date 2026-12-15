@@ -17,7 +17,8 @@
         "الحقيبة"
       ],
       "answer": 0,
-      "audio": "assets/audio/atfal2/t_aaf055c219ab.mp3"
+      "audio": "assets/audio/atfal2/t_aaf055c219ab.mp3",
+      "audio_marks": [0, 360, 848]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "ليساعد أمه"
       ],
       "answer": 2,
-      "audio": "assets/audio/atfal2/t_b43830bd92c0.mp3"
+      "audio": "assets/audio/atfal2/t_b43830bd92c0.mp3",
+      "audio_marks": [0, 546, 906, 1300]
     },
     {
       "type": "choose",
@@ -40,7 +42,8 @@
       ],
       "answer": 0,
       "prompt": "📖",
-      "audio": "assets/audio/atfal2/t_149d92126ac4.mp3"
+      "audio": "assets/audio/atfal2/t_149d92126ac4.mp3",
+      "audio_marks": [0, 267, 639, 2461, 3170, 4818, 6560, 6792, 8452, 8742]
     },
     {
       "type": "choose",
@@ -52,7 +55,8 @@
       ],
       "answer": 0,
       "prompt": "✅",
-      "audio": "assets/audio/atfal2/t_9f1d43516268.mp3"
+      "audio": "assets/audio/atfal2/t_9f1d43516268.mp3",
+      "audio_marks": [0, 302, 604, 882, 1649, 1904, 3146, 3413, 3611, 4818, 5074, 5248]
     },
     {
       "type": "reward",

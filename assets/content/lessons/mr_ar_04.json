@@ -17,7 +17,8 @@
         "الفتحة"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_37bdf5ca7ae0.mp3"
+      "audio": "assets/audio/murahiqun/t_37bdf5ca7ae0.mp3",
+      "audio_marks": [50, 620, 1090, 1870, 2600]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "الياء"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_1238020cb21d.mp3"
+      "audio": "assets/audio/murahiqun/t_1238020cb21d.mp3",
+      "audio_marks": [30, 660, 1170, 2030, 2840]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "الكسرة"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_3e348db18fa4.mp3"
+      "audio": "assets/audio/murahiqun/t_3e348db18fa4.mp3",
+      "audio_marks": [30, 220, 630, 1600, 2150]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "مَدَارِسُ"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_42b4674a5ce2.mp3"
+      "audio": "assets/audio/murahiqun/t_42b4674a5ce2.mp3",
+      "audio_marks": [0, 340, 920, 1330, 1870]
     },
     {
       "type": "reward",

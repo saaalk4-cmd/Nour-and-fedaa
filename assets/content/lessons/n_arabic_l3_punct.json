@@ -18,7 +18,8 @@
         "علامة التعجب (!)"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_6093f932e1ac.mp3"
+      "audio": "assets/audio/nashia/t_6093f932e1ac.mp3",
+      "audio_marks": [0, 244, 557, 1057, 1881]
     },
     {
       "type": "choose",
@@ -29,7 +30,8 @@
         "علامة التعجب (!)"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_f728b97c4575.mp3"
+      "audio": "assets/audio/nashia/t_f728b97c4575.mp3",
+      "audio_marks": [0, 430, 1161, 1347, 1730, 1927]
     },
     {
       "type": "choose",
@@ -40,7 +42,8 @@
         "علامة التعجب (!)"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_25bc4747b8cd.mp3"
+      "audio": "assets/audio/nashia/t_25bc4747b8cd.mp3",
+      "audio_marks": [0, 372, 882, 1579, 1823, 2287, 2496]
     },
     {
       "type": "choose",
@@ -51,7 +54,8 @@
         "علامة التعجب (!)"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_596ffb1b5640.mp3"
+      "audio": "assets/audio/nashia/t_596ffb1b5640.mp3",
+      "audio_marks": [0, 650, 917, 1567, 2357]
     },
     {
       "type": "reward",

@@ -22,7 +22,8 @@
         "العمل"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_69eedffb720d.mp3"
+      "audio": "assets/audio/murahiqun/t_69eedffb720d.mp3",
+      "audio_marks": [0, 488, 1161, 1567, 2136, 2577, 3286, 3669, 4435, 5317, 5561, 6351, 6571]
     },
     {
       "type": "choose",
@@ -33,7 +34,8 @@
         "البلاد"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_0e5898bee945.mp3"
+      "audio": "assets/audio/murahiqun/t_0e5898bee945.mp3",
+      "audio_marks": [0, 325, 836, 1486, 2473, 3448, 4122, 4365, 4737, 5166, 6385, 6629, 7616, 7883]
     },
     {
       "type": "choose",
@@ -44,7 +46,8 @@
         "قيمة"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_ad141e823cc5.mp3"
+      "audio": "assets/audio/murahiqun/t_ad141e823cc5.mp3",
+      "audio_marks": [0, 441, 940, 2218, 2949, 3193, 3855, 4122]
     },
     {
       "type": "reward",

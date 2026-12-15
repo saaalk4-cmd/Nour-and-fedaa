@@ -23,7 +23,8 @@
       ],
       "answer": 2,
       "prompt": "📖",
-      "audio": "assets/audio/atfal/t_b74b8091e9f3.mp3"
+      "audio": "assets/audio/atfal/t_b74b8091e9f3.mp3",
+      "audio_marks": [0, 395, 929, 1115, 1579, 2032, 3413, 4423, 4667, 5608, 5909]
     },
     {
       "type": "reward",

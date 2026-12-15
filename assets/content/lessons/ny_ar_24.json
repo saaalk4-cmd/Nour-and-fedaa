@@ -17,7 +17,8 @@
         "قَصِيرٌ"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_22377d5bac88.mp3"
+      "audio": "assets/audio/nashia/t_22377d5bac88.mp3",
+      "audio_marks": [0, 360]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "كَتَبَ"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_aac357701bd2.mp3"
+      "audio": "assets/audio/nashia/t_aac357701bd2.mp3",
+      "audio_marks": [30, 380]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "الشَّجَاعَةُ"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_9c3623ef7c26.mp3"
+      "audio": "assets/audio/nashia/t_9c3623ef7c26.mp3",
+      "audio_marks": [150, 460]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "بَعِيدٌ"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_880a4b582c6e.mp3"
+      "audio": "assets/audio/nashia/t_880a4b582c6e.mp3",
+      "audio_marks": [160, 450]
     },
     {
       "type": "reward",

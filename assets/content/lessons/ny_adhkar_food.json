@@ -21,7 +21,8 @@
         "سمِّ الله"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_ef2615c0da36.mp3"
+      "audio": "assets/audio/nashia/t_ef2615c0da36.mp3",
+      "audio_marks": [10, 410, 730, 1190, 2960, 3640, 4980, 5490, 6510, 6820, 7810, 8030, 8380]
     },
     {
       "type": "choose",
@@ -32,7 +33,8 @@
         "بأيّ يد"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_23f4ccd2c5f4.mp3"
+      "audio": "assets/audio/nashia/t_23f4ccd2c5f4.mp3",
+      "audio_marks": [40, 460, 690, 2060, 3110, 3310, 4440, 4660, 5080]
     },
     {
       "type": "choose",
@@ -43,7 +45,8 @@
         "من أمام غيري"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_172ea7ceca35.mp3"
+      "audio": "assets/audio/nashia/t_172ea7ceca35.mp3",
+      "audio_marks": [40, 250, 540, 990, 1200, 2630, 2870, 4230, 4440, 4740, 6150, 6350, 6590, 7000]
     },
     {
       "type": "reward",

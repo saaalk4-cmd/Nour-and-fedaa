@@ -17,7 +17,8 @@
         "دعي"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun2/t_96dbad60b756.mp3"
+      "audio": "assets/audio/murahiqun2/t_96dbad60b756.mp3",
+      "audio_marks": [0, 348, 929]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "تُنطق تاء عند الوصل"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun2/t_739ee109e0d1.mp3"
+      "audio": "assets/audio/murahiqun2/t_739ee109e0d1.mp3",
+      "audio_marks": [0, 418, 848, 1265]
     },
     {
       "type": "choose",
@@ -40,7 +42,8 @@
       ],
       "answer": 0,
       "prompt": "💎",
-      "audio": "assets/audio/murahiqun2/t_83d3b9b9e022.mp3"
+      "audio": "assets/audio/murahiqun2/t_83d3b9b9e022.mp3",
+      "audio_marks": [0, 302, 685, 987, 1974, 2473, 2949, 3146, 3622, 4957, 6223, 6513, 7570, 7860]
     },
     {
       "type": "choose",
@@ -52,7 +55,8 @@
       ],
       "answer": 1,
       "prompt": "💧",
-      "audio": "assets/audio/murahiqun2/t_450cd30b0fbf.mp3"
+      "audio": "assets/audio/murahiqun2/t_450cd30b0fbf.mp3",
+      "audio_marks": [50, 370, 900, 2320, 3550, 3780, 4680, 4850]
     },
     {
       "type": "reward",

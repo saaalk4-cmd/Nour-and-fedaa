@@ -18,7 +18,8 @@
         "شبه جملة"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_4e0029d8f604.mp3"
+      "audio": "assets/audio/murahiqun/t_4e0029d8f604.mp3",
+      "audio_marks": [150, 530, 1140]
     },
     {
       "type": "choose",
@@ -29,7 +30,8 @@
         "شبه جملة"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_067dcbaaebd6.mp3"
+      "audio": "assets/audio/murahiqun/t_067dcbaaebd6.mp3",
+      "audio_marks": [140, 700, 1530]
     },
     {
       "type": "choose",
@@ -40,7 +42,8 @@
         "فعل"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_845915ca9200.mp3"
+      "audio": "assets/audio/murahiqun/t_845915ca9200.mp3",
+      "audio_marks": [70, 630, 1250, 1690, 1880, 2310]
     },
     {
       "type": "choose",
@@ -51,7 +54,8 @@
         "جملة فعلية"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_516272ecc5f2.mp3"
+      "audio": "assets/audio/murahiqun/t_516272ecc5f2.mp3",
+      "audio_marks": [140, 330, 830]
     },
     {
       "type": "reward",

@@ -18,7 +18,8 @@
       ],
       "answer": 0,
       "prompt": "🌍",
-      "audio": "assets/audio/murahiqun2/t_2a7be6dad1dd.mp3"
+      "audio": "assets/audio/murahiqun2/t_2a7be6dad1dd.mp3",
+      "audio_marks": [0, 255, 650, 1800, 2171, 2647, 3947, 5248, 5573, 6653, 6931]
     },
     {
       "type": "choose",
@@ -30,7 +31,8 @@
       ],
       "answer": 1,
       "prompt": "⛰️",
-      "audio": "assets/audio/murahiqun2/t_5894b627d4ac.mp3"
+      "audio": "assets/audio/murahiqun2/t_5894b627d4ac.mp3",
+      "audio_marks": [0, 1486, 2868, 3135, 4423, 4714]
     },
     {
       "type": "choose",
@@ -42,7 +44,8 @@
       ],
       "answer": 2,
       "prompt": "💭",
-      "audio": "assets/audio/murahiqun2/t_cb24d0f6acbc.mp3"
+      "audio": "assets/audio/murahiqun2/t_cb24d0f6acbc.mp3",
+      "audio_marks": [0, 546, 1045, 1625, 2067, 3564, 5190, 5468, 6002, 7651, 7895, 8858, 9067, 9532, 10205]
     },
     {
       "type": "reward",

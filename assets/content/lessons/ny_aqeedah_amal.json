@@ -17,7 +17,8 @@
         "يتركه"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_df342249e4ca.mp3"
+      "audio": "assets/audio/nashia/t_df342249e4ca.mp3",
+      "audio_marks": [90, 480, 940, 1550, 1980, 2470, 3450, 4530, 4700, 5560, 5730]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "أخبارها"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_cc17d55ccd71.mp3"
+      "audio": "assets/audio/nashia/t_cc17d55ccd71.mp3",
+      "audio_marks": [170, 810, 1830, 3360, 4010, 5590, 5810, 6800, 6960]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "بيوتهم"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_9c9ec668645b.mp3"
+      "audio": "assets/audio/nashia/t_9c9ec668645b.mp3",
+      "audio_marks": [160, 700, 1160, 1640, 2350, 3120, 4150, 5200, 5370, 6360, 6560]
     },
     {
       "type": "reward",

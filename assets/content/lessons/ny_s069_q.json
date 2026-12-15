@@ -23,7 +23,8 @@
       ],
       "answer": 0,
       "prompt": "📖",
-      "audio": "assets/audio/nashia/t_a536f77641d6.mp3"
+      "audio": "assets/audio/nashia/t_a536f77641d6.mp3",
+      "audio_marks": [10, 320, 720, 1170, 1920, 2760, 4030, 4270, 5010, 5210]
     },
     {
       "type": "reward",

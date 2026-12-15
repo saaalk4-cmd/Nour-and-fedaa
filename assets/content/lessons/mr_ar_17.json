@@ -17,7 +17,8 @@
         "خَمْسٌ"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_f00907c58d50.mp3"
+      "audio": "assets/audio/murahiqun/t_f00907c58d50.mp3",
+      "audio_marks": [10, 1070, 1290, 1810, 2480]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "ثَلَاثَ"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_f4e2c7df50ff.mp3"
+      "audio": "assets/audio/murahiqun/t_f4e2c7df50ff.mp3",
+      "audio_marks": [30, 1140, 1700, 2430]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "لا يُذكر معه معدود"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_976403af9eab.mp3"
+      "audio": "assets/audio/murahiqun/t_976403af9eab.mp3",
+      "audio_marks": [40, 930, 1410, 1590, 2290]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "لا يُستعملان"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_7f197152311f.mp3"
+      "audio": "assets/audio/murahiqun/t_7f197152311f.mp3",
+      "audio_marks": [0, 1050, 2000]
     },
     {
       "type": "reward",

@@ -17,7 +17,8 @@
         "سوف"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_9f5e5badca81.mp3"
+      "audio": "assets/audio/murahiqun/t_9f5e5badca81.mp3",
+      "audio_marks": [40, 310, 940, 1340, 2000, 2440]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "المدرسةِ"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_d4bf5c0de521.mp3"
+      "audio": "assets/audio/murahiqun/t_d4bf5c0de521.mp3",
+      "audio_marks": [70, 280, 760, 1660, 2010, 3180, 3340, 3730]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "الفتحة"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_8e085ccf181c.mp3"
+      "audio": "assets/audio/murahiqun/t_8e085ccf181c.mp3",
+      "audio_marks": [30, 240, 830, 1160, 1620]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "من"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_93f56321737d.mp3"
+      "audio": "assets/audio/murahiqun/t_93f56321737d.mp3",
+      "audio_marks": [30, 260, 600, 910, 1170, 1630]
     },
     {
       "type": "choose",
@@ -61,7 +65,8 @@
         "الحقيبةِ"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_37d4443ecbf7.mp3"
+      "audio": "assets/audio/murahiqun/t_37d4443ecbf7.mp3",
+      "audio_marks": [40, 360, 1380, 2230, 2500, 3760, 4010, 4460]
     },
     {
       "type": "reward",

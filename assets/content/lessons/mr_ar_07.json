@@ -17,7 +17,8 @@
         "ساكن دائمًا"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_afdce67c549a.mp3"
+      "audio": "assets/audio/murahiqun/t_afdce67c549a.mp3",
+      "audio_marks": [10, 520, 1200]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "قَلَمٌ"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_aaad514167bc.mp3"
+      "audio": "assets/audio/murahiqun/t_aaad514167bc.mp3",
+      "audio_marks": [20, 340, 880]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "مبنيّ دائمًا"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_f2a95125c640.mp3"
+      "audio": "assets/audio/murahiqun/t_f2a95125c640.mp3",
+      "audio_marks": [10, 590]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "مجرور"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_f15dc38ac144.mp3"
+      "audio": "assets/audio/murahiqun/t_f15dc38ac144.mp3",
+      "audio_marks": [40, 550, 1260, 1490]
     },
     {
       "type": "reward",

@@ -17,7 +17,8 @@
         "فكرتكم فاشلة."
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun2/t_cd0f8bf0606d.mp3"
+      "audio": "assets/audio/murahiqun2/t_cd0f8bf0606d.mp3",
+      "audio_marks": [0, 372, 1358, 1962, 2577]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "أنشر صورته ساخرًا"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun2/t_27bcaad02897.mp3"
+      "audio": "assets/audio/murahiqun2/t_27bcaad02897.mp3",
+      "audio_marks": [0, 406, 1068, 1312, 1869, 2090, 2659, 2995]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "ما رأيك لو…؟"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun2/t_452cee60ce38.mp3"
+      "audio": "assets/audio/murahiqun2/t_452cee60ce38.mp3",
+      "audio_marks": [0, 813, 1231]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "أهاجم الآخر"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun2/t_44a1996cc329.mp3"
+      "audio": "assets/audio/murahiqun2/t_44a1996cc329.mp3",
+      "audio_marks": [0, 418, 882, 1231, 1741, 2380, 2485]
     },
     {
       "type": "reward",

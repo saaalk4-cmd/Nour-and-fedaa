@@ -11,7 +11,8 @@
     {
       "type": "read",
       "prompt": "ذَهَبَتِ الأُسْرَةُ إِلَى البَحْرِ فِي الصَّيْفِ. بَنَى عُمَرُ قَصْرًا مِنَ الرَّمْلِ، وَجَمَعَتْ أُخْتُهُ أَصْدَافًا مُلَوَّنَةً. وَقَبْلَ الرُّجُوعِ نَظَّفُوا المَكَانَ.",
-      "audio": "assets/audio/atfal2/t_14511be9c634.mp3"
+      "audio": "assets/audio/atfal2/t_14511be9c634.mp3",
+      "audio_marks": [0, 627, 1347, 1602, 2183, 2322, 3796, 4284, 4830, 5341, 5584, 7012, 7802, 8475, 9265, 11053, 11598, 12318, 12922]
     },
     {
       "type": "choose",
@@ -22,7 +23,8 @@
         "في الليل"
       ],
       "answer": 1,
-      "audio": "assets/audio/atfal2/t_8b76f2d6fd70.mp3"
+      "audio": "assets/audio/atfal2/t_8b76f2d6fd70.mp3",
+      "audio_marks": [0, 383, 813, 1440, 1637]
     },
     {
       "type": "choose",
@@ -33,7 +35,8 @@
         "قصرًا من الرمل"
       ],
       "answer": 2,
-      "audio": "assets/audio/atfal2/t_f02c06cdd890.mp3"
+      "audio": "assets/audio/atfal2/t_f02c06cdd890.mp3",
+      "audio_marks": [0, 383, 673]
     },
     {
       "type": "choose",
@@ -44,7 +47,8 @@
         "تركوا القمامة"
       ],
       "answer": 0,
-      "audio": "assets/audio/atfal2/t_a3720d508580.mp3"
+      "audio": "assets/audio/atfal2/t_a3720d508580.mp3",
+      "audio_marks": [0, 418, 824, 1115]
     },
     {
       "type": "reward",

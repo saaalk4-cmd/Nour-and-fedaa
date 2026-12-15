@@ -17,7 +17,8 @@
         "المَاءِ"
       ],
       "answer": 2,
-      "audio": "assets/audio/atfal/t_960d6b700464.mp3"
+      "audio": "assets/audio/atfal/t_960d6b700464.mp3",
+      "audio_marks": [20, 1440, 2030, 2290]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "البَيْتِ"
       ],
       "answer": 0,
-      "audio": "assets/audio/atfal/t_31faf4293354.mp3"
+      "audio": "assets/audio/atfal/t_31faf4293354.mp3",
+      "audio_marks": [30, 1650, 2160, 2430]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "المِلْعَقَةِ"
       ],
       "answer": 1,
-      "audio": "assets/audio/atfal/t_fb4fd27f2ce8.mp3"
+      "audio": "assets/audio/atfal/t_fb4fd27f2ce8.mp3",
+      "audio_marks": [0, 670, 840]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "اليُمْنَى"
       ],
       "answer": 2,
-      "audio": "assets/audio/atfal/t_eddeff8e0b54.mp3"
+      "audio": "assets/audio/atfal/t_eddeff8e0b54.mp3",
+      "audio_marks": [10, 700, 1310]
     },
     {
       "type": "reward",

@@ -46,7 +46,8 @@
         "ك"
       ],
       "answer": 2,
-      "audio": "assets/audio/atfal2/t_761724e88ebc.mp3"
+      "audio": "assets/audio/atfal2/t_761724e88ebc.mp3",
+      "audio_marks": [0, 348, 929, 1382, 1649, 2136]
     },
     {
       "type": "reward",

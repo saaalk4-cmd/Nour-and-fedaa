@@ -18,7 +18,8 @@
         "مبتسمًا"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_24204798d7c7.mp3"
+      "audio": "assets/audio/murahiqun/t_24204798d7c7.mp3",
+      "audio_marks": [20, 220, 540, 990, 2220, 2730]
     },
     {
       "type": "choose",
@@ -29,7 +30,8 @@
         "أين؟"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_87191f8471c0.mp3"
+      "audio": "assets/audio/murahiqun/t_87191f8471c0.mp3",
+      "audio_marks": [140, 630, 1070, 1330]
     },
     {
       "type": "choose",
@@ -40,7 +42,8 @@
         "مجرور"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_f85c7b31757b.mp3"
+      "audio": "assets/audio/murahiqun/t_f85c7b31757b.mp3",
+      "audio_marks": [130, 540, 730]
     },
     {
       "type": "choose",
@@ -51,7 +54,8 @@
         "منتصرًا"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_10eadd04687c.mp3"
+      "audio": "assets/audio/murahiqun/t_10eadd04687c.mp3",
+      "audio_marks": [0, 310, 930]
     },
     {
       "type": "reward",

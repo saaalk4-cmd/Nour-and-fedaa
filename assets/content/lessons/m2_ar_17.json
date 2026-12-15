@@ -17,7 +17,8 @@
         "لأنها مشهورة"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun2/t_50f0d3d756ab.mp3"
+      "audio": "assets/audio/murahiqun2/t_50f0d3d756ab.mp3",
+      "audio_marks": [0, 464, 987, 1324, 1614, 2252]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "دليل ومنطق"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun2/t_a0617e3c2226.mp3"
+      "audio": "assets/audio/murahiqun2/t_a0617e3c2226.mp3",
+      "audio_marks": [0, 650, 1382, 1869]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "المقارنة العادلة"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun2/t_d28ebb7334f4.mp3"
+      "audio": "assets/audio/murahiqun2/t_d28ebb7334f4.mp3",
+      "audio_marks": [0, 325, 615, 1103, 1753, 2078, 2299, 3541, 3994]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "لا شيء"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun2/t_aad6ebf3958f.mp3"
+      "audio": "assets/audio/murahiqun2/t_aad6ebf3958f.mp3",
+      "audio_marks": [0, 522, 975, 1289, 1695, 2496]
     },
     {
       "type": "reward",

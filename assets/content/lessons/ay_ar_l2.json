@@ -22,7 +22,8 @@
         "خ"
       ],
       "answer": 1,
-      "audio": "assets/audio/atfal/t_fd0a1e69b292.mp3"
+      "audio": "assets/audio/atfal/t_fd0a1e69b292.mp3",
+      "audio_marks": [0, 360, 708, 1196]
     },
     {
       "type": "listen",
@@ -38,7 +39,8 @@
         "ح"
       ],
       "answer": 2,
-      "audio": "assets/audio/atfal/t_4eac2d0e0ead.mp3"
+      "audio": "assets/audio/atfal/t_4eac2d0e0ead.mp3",
+      "audio_marks": [0, 337, 743, 1289]
     },
     {
       "type": "listen",
@@ -54,7 +56,8 @@
         "ح"
       ],
       "answer": 0,
-      "audio": "assets/audio/atfal/t_f69c8323ebb7.mp3"
+      "audio": "assets/audio/atfal/t_f69c8323ebb7.mp3",
+      "audio_marks": [0, 337, 789, 1300]
     },
     {
       "type": "trace",
@@ -70,7 +73,8 @@
       ],
       "answer": 0,
       "prompt": "🐑",
-      "audio": "assets/audio/atfal/t_93f7e64fcf9a.mp3"
+      "audio": "assets/audio/atfal/t_93f7e64fcf9a.mp3",
+      "audio_marks": [0, 476, 1010, 1486]
     },
     {
       "type": "reward",

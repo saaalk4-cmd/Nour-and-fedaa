@@ -21,7 +21,8 @@
         "يأكل"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_1d9e232a233c.mp3"
+      "audio": "assets/audio/nashia/t_1d9e232a233c.mp3",
+      "audio_marks": [70, 290, 810, 1310, 1600, 2100, 2540, 3190, 4140, 4400, 5400, 5630]
     },
     {
       "type": "choose",
@@ -32,7 +33,8 @@
         "أبو هريرة"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_60d6069e41da.mp3"
+      "audio": "assets/audio/nashia/t_60d6069e41da.mp3",
+      "audio_marks": [50, 300, 590, 910, 2270, 2600, 2820, 3910, 4120, 4480, 4730, 5910, 6130, 6460]
     },
     {
       "type": "reward",

@@ -21,7 +21,8 @@
         "بشجرة كبيرة"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_ad521633e5df.mp3"
+      "audio": "assets/audio/nashia/t_ad521633e5df.mp3",
+      "audio_marks": [50, 630, 1140, 1660, 3500, 4230, 6170, 6620, 7030, 8080, 8620, 9540, 9760, 10250, 11120, 11380, 12080]
     },
     {
       "type": "choose",
@@ -32,7 +33,8 @@
         "عشرًا"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_d4581d31e5d5.mp3"
+      "audio": "assets/audio/nashia/t_d4581d31e5d5.mp3",
+      "audio_marks": [60, 300, 690, 1240, 1440, 1920, 2160, 3420, 4310, 4540, 5400, 5630]
     },
     {
       "type": "choose",
@@ -43,7 +45,8 @@
         "الخطايا"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_53260062e00b.mp3"
+      "audio": "assets/audio/nashia/t_53260062e00b.mp3",
+      "audio_marks": [30, 420, 810, 1180, 1940, 3090, 4430, 4650, 5790, 6030]
     },
     {
       "type": "reward",

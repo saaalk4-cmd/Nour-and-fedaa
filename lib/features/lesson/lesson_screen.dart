@@ -9,15 +9,18 @@ import '../../core/theme/app_theme.dart';
 import '../../core/feedback/sfx.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/paused_content.dart';
+import '../../core/widgets/read_along_text.dart';
 import '../../core/widgets/tactile.dart';
 import '../../data/lesson_audio.dart';
 import '../../data/providers.dart';
+import '../../domain/age_band.dart';
 import '../../domain/course_session.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/badges.dart';
 import '../../domain/co_play.dart';
 import '../../domain/lesson.dart';
 import '../../domain/praise.dart';
+import '../../domain/read_along.dart';
 import 'co_play_card.dart';
 import 'game_steps.dart';
 import 'lesson_backdrop.dart';
@@ -93,6 +96,16 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
   /// أخطاء الطفل في أسئلة الاختيار طول الدرس (بتتسجّل أول مرة يخلّصه بس).
   int _mistakes = 0;
 
+  late final LessonAudio _audio;
+
+  /// القراءة مع الصوت: صوت الخطوة يُقرأ الآن، والكلمة التي ينطقها.
+  bool _saying = false;
+  int _word = -1;
+
+  /// يزيد مع كل مقطع أو إسكات، فلا يُطفئ مقطعٌ قديم انتهى تلوينَ الجديد.
+  int _clipRun = 0;
+  StreamSubscription<Duration>? _progress;
+
   LessonStep get _step => widget.lesson.steps[_index];
 
   bool get _textFree => widget.lesson.textFreeForChild;
@@ -100,10 +113,61 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
   @override
   void initState() {
     super.initState();
+    _audio = ref.read(lessonAudioProvider);
+    if (_audio case final AudioProgress p) {
+      _progress = p.position.listen(_onPosition);
+    }
     _autoPlayQuestion();
   }
 
+  @override
+  void dispose() {
+    _progress?.cancel();
+    if (_saying) _audio.stop();
+    super.dispose();
+  }
+
+  /// يقرأ صوت الخطوة، وتتلوّن الكلمة التي ينطقها والخيار الذي يقرؤه.
+  Future<void> _say(String clip) {
+    final run = ++_clipRun;
+    setState(() {
+      _saying = true;
+      _word = -1;
+    });
+    return _audio.playAsset(clip).then((_) {
+      if (mounted && run == _clipRun) _quiet();
+    });
+  }
+
+  /// يسكت صوت الخطوة ويطفئ التلوين.
+  void _hush() {
+    if (!_saying) return;
+    _clipRun++;
+    _quiet();
+    _audio.stop();
+  }
+
+  void _quiet() {
+    if (!_saying && _word == -1) return;
+    setState(() {
+      _saying = false;
+      _word = -1;
+    });
+  }
+
+  void _onPosition(Duration d) {
+    final marks = _step.audioMarks;
+    if (!mounted || !_saying || marks == null) return;
+    // سبق خفيف: تتلوّن الكلمة مع أول صوتها لا بعده.
+    final w = wordAt(marks, d.inMilliseconds + 80);
+    if (w != _word) setState(() => _word = w);
+  }
+
+  /// الكلمة الملوّنة في السؤال أو القطعة (-1 = لا شيء).
+  int get _leadWord => _saying && _word < _step.leadWords ? _word : -1;
+
   void _next() {
+    _hush();
     if (_index + 1 < widget.lesson.steps.length &&
         widget.lesson.steps[_index + 1].type != StepType.reward) {
       Sfx.play(SfxSound.step);
@@ -122,12 +186,14 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
     _autoPlayQuestion();
   }
 
-  /// البراعم لا يقرؤون: سؤال اللعبة يُقرأ تلقائيًا عند ظهوره.
+  /// البراعم لا يقرؤون، والأطفال (5–7) يتعلمون القراءة: السؤال يُقرأ تلقائيًا
+  /// عند ظهوره، وتتلوّن كلماته وخياراته مع الصوت ليتابعها الطفل بعينه.
   void _autoPlayQuestion() {
     final s = _step;
-    if (_textFree && s.type == StepType.choose && s.audio != null) {
+    final young = _textFree || widget.lesson.band == AgeBand.atfal;
+    if (young && s.type == StepType.choose && s.audio != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) ref.read(lessonAudioProvider).playAsset(s.audio!);
+        if (mounted && identical(_step, s)) _say(s.audio!);
       });
     }
   }
@@ -181,16 +247,15 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
   Future<void> _play() async {
     if (_playing) return;
     setState(() => _playing = true);
-    final audio = ref.read(lessonAudioProvider);
     final stepAudio = _step.audio;
+    final at = _index;
     // صوت الخطوة إن وُجد (درس طويل بعدة مقاطع)، وإلا صوت الدرس.
-    await (stepAudio != null
-        ? audio.playAsset(stepAudio)
-        : audio.play(widget.lesson));
+    await (stepAudio != null ? _say(stepAudio) : _audio.play(widget.lesson));
     if (!mounted) return;
     setState(() {
       _playing = false;
-      _heard = true;
+      // انتقل الطفل قبل أن ينتهي الصوت: لا يُحسب سماعًا للخطوة الجديدة.
+      if (_index == at) _heard = true;
     });
   }
 
@@ -262,8 +327,9 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
               borderRadius: BorderRadius.circular(24),
               border: Border.all(color: AppColors.gold, width: 2),
             ),
-            child: Text(
+            child: ReadAlongText(
               _step.prompt ?? '',
+              word: _leadWord,
               textAlign: TextAlign.start,
               style: const TextStyle(
                   fontSize: 24, height: 1.9, color: AppColors.navy),
@@ -510,7 +576,7 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
                     ),
                   if (!_textFree)
                     _questionBubble(step.question!, t,
-                        mascot: !_solved && _wrong.isEmpty)
+                        mascot: !_solved && _wrong.isEmpty, word: _leadWord)
                   else if (step.audio == null)
                     // لا صوت بعد: السؤال بخط صغير ليقرأه ولي الأمر للطفل.
                     Padding(
@@ -527,8 +593,7 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
                       iconSize: _textFree ? 72 : 44,
                       color: AppColors.navy,
                       icon: const Icon(Icons.volume_up_rounded),
-                      onPressed: () =>
-                          ref.read(lessonAudioProvider).playAsset(step.audio!),
+                      onPressed: () => _say(step.audio!),
                     ),
                   const SizedBox(height: 24),
                   Wrap(
@@ -634,11 +699,15 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
   Widget _optionTile(LessonStep step, int i) {
     final isRight = _solved && i == step.answer;
     final isWrong = _wrong.contains(i);
+    // الخيار الذي يقرؤه الصوت الآن يتوهّج ذهبيًا ليربط الطفل الكلمة بصوتها.
+    final lit = _saying && !_solved && !isWrong && step.optionAt(_word) == i;
     final bg = isRight
         ? const Color(0xFFC6EBB6)
         : isWrong
             ? Colors.grey.shade300
-            : Colors.white;
+            : lit
+                ? const Color(0xFFFFF3CC)
+                : Colors.white;
     final tile = Shake(
       trigger: isWrong ? 1 : 0,
       child: SparkleBurst(
@@ -650,11 +719,18 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
           radius: 24,
           depth: 5,
           padding: EdgeInsets.zero,
-          border: isRight ? AppColors.leaf : null,
+          border: isRight
+              ? AppColors.leaf
+              : lit
+                  ? AppColors.gold
+                  : null,
           gradient: false,
           onTap: _solved || isWrong
               ? null
-              : () => setState(() {
+              : () {
+                  // الطفل اختار: يسكت الصوت قبل نغمة الرد.
+                  _hush();
+                  setState(() {
                     if (i == step.answer) {
                       _solved = true;
                       Sfx.play(SfxSound.correct);
@@ -663,7 +739,8 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
                       _mistakes++;
                       Sfx.play(SfxSound.wrong);
                     }
-                  }),
+                  });
+                },
           child: Container(
             width: _isLong(step) ? 300 : 130,
             height: _isLong(step) ? null : 136,
@@ -689,12 +766,31 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
         ),
       ),
     );
-    if (!isRight) return tile;
+    final glow = AnimatedScale(
+      key: Key('option_glow_$i'),
+      scale: lit ? 1.06 : 1,
+      duration: const Duration(milliseconds: 160),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 160),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(24),
+          boxShadow: [
+            if (lit)
+              BoxShadow(
+                  color: AppColors.gold.withValues(alpha: 0.55),
+                  blurRadius: 18,
+                  spreadRadius: 1),
+          ],
+        ),
+        child: tile,
+      ),
+    );
+    if (!isRight) return glow;
     // الإجابة الصحيحة: شارة ✓ خضراء تقفز على ركنها.
     return Stack(
       clipBehavior: Clip.none,
       children: [
-        tile,
+        glow,
         PositionedDirectional(
           top: -10,
           end: -8,
@@ -723,7 +819,9 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
   }
 
   /// السؤال جوه فقاعة بيضا جنب الفانوس، كأنه هو اللي بيسأل.
-  Widget _questionBubble(String q, TextTheme t, {required bool mascot}) => Row(
+  Widget _questionBubble(String q, TextTheme t,
+          {required bool mascot, int word = -1}) =>
+      Row(
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
           // الفانوس بينزل تحت مع التشجيع لما الطفل يجاوب.
@@ -753,8 +851,10 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
                       offset: const Offset(0, 4)),
                 ],
               ),
-              child:
-                  Text(q, textAlign: TextAlign.center, style: t.headlineSmall),
+              child: ReadAlongText(q,
+                  key: const Key('question_text'),
+                  word: word,
+                  style: t.headlineSmall),
             ),
           ),
         ],

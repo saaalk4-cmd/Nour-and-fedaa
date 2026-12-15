@@ -16,7 +16,8 @@
         "حقيقة"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun2/t_651792de233f.mp3"
+      "audio": "assets/audio/murahiqun2/t_651792de233f.mp3",
+      "audio_marks": [0, 441, 882, 1347]
     },
     {
       "type": "choose",
@@ -27,7 +28,8 @@
         "نصدّقه"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun2/t_b37056f14526.mp3"
+      "audio": "assets/audio/murahiqun2/t_b37056f14526.mp3",
+      "audio_marks": [0, 430, 650, 1103, 1335]
     },
     {
       "type": "choose",
@@ -38,7 +40,8 @@
         "اتباع الكثرة"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun2/t_e5c2a245b994.mp3"
+      "audio": "assets/audio/murahiqun2/t_e5c2a245b994.mp3",
+      "audio_marks": [0, 372, 743, 1300, 2299]
     },
     {
       "type": "choose",
@@ -49,7 +52,8 @@
         "الشهرة"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun2/t_e6b2bf9faebe.mp3"
+      "audio": "assets/audio/murahiqun2/t_e6b2bf9faebe.mp3",
+      "audio_marks": [0, 801, 2183, 2937]
     },
     {
       "type": "reward",

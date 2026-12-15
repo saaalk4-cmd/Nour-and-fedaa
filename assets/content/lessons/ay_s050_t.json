@@ -17,7 +17,8 @@
         "دِيكٌ"
       ],
       "answer": 2,
-      "audio": "assets/audio/atfal/t_4ea03e9fba20.mp3"
+      "audio": "assets/audio/atfal/t_4ea03e9fba20.mp3",
+      "audio_marks": [0, 240, 580, 1160, 1530]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "الألف"
       ],
       "answer": 1,
-      "audio": "assets/audio/atfal/t_b4c215759e8d.mp3"
+      "audio": "assets/audio/atfal/t_b4c215759e8d.mp3",
+      "audio_marks": [30, 480, 870, 1370, 1600]
     },
     {
       "type": "choose",
@@ -40,7 +42,8 @@
       ],
       "answer": 0,
       "prompt": "🥛",
-      "audio": "assets/audio/atfal/a_akhlaq_truth_1.mp3"
+      "audio": "assets/audio/atfal/a_akhlaq_truth_1.mp3",
+      "audio_marks": [60, 520, 970, 2510, 2890, 4650, 5080, 6360, 6570, 7010, 7930, 8170, 8630]
     },
     {
       "type": "choose",
@@ -52,7 +55,8 @@
       ],
       "answer": 0,
       "prompt": "👂",
-      "audio": "assets/audio/atfal/a_akhlaq_respect_2.mp3"
+      "audio": "assets/audio/atfal/a_akhlaq_respect_2.mp3",
+      "audio_marks": [90, 730, 1200, 2820, 3190, 4630, 5080, 6290, 6520, 8120, 8360, 8860]
     },
     {
       "type": "reward",

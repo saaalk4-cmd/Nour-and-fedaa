@@ -18,7 +18,8 @@
       ],
       "answer": 1,
       "prompt": "💭",
-      "audio": "assets/audio/murahiqun2/t_e436f6c25a6e.mp3"
+      "audio": "assets/audio/murahiqun2/t_e436f6c25a6e.mp3",
+      "audio_marks": [0, 766, 2682, 3390, 4957, 5213, 5944, 6060, 7070, 7860, 8707, 8951, 9311]
     },
     {
       "type": "choose",
@@ -30,7 +31,8 @@
       ],
       "answer": 2,
       "prompt": "💭",
-      "audio": "assets/audio/murahiqun2/t_cb24d0f6acbc.mp3"
+      "audio": "assets/audio/murahiqun2/t_cb24d0f6acbc.mp3",
+      "audio_marks": [0, 546, 1045, 1625, 2067, 3564, 5190, 5468, 6002, 7651, 7895, 8858, 9067, 9532, 10205]
     },
     {
       "type": "choose",
@@ -42,7 +44,8 @@
       ],
       "answer": 0,
       "prompt": "😴",
-      "audio": "assets/audio/murahiqun2/t_6bc8651f6ce9.mp3"
+      "audio": "assets/audio/murahiqun2/t_6bc8651f6ce9.mp3",
+      "audio_marks": [0, 627, 2067, 3309, 3553, 4621, 4853]
     },
     {
       "type": "choose",
@@ -54,7 +57,8 @@
       ],
       "answer": 1,
       "prompt": "🤲",
-      "audio": "assets/audio/murahiqun2/t_145fe13d95a4.mp3"
+      "audio": "assets/audio/murahiqun2/t_145fe13d95a4.mp3",
+      "audio_marks": [0, 418, 836, 1393, 3204, 3622, 3808, 5166, 5468, 6118, 7512, 7790, 8081, 8533]
     },
     {
       "type": "choose",
@@ -65,7 +69,8 @@
         "أيمان"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun2/t_96dbad60b756.mp3"
+      "audio": "assets/audio/murahiqun2/t_96dbad60b756.mp3",
+      "audio_marks": [0, 348, 929]
     },
     {
       "type": "choose",
@@ -76,7 +81,8 @@
         "اتباع الكثرة"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun2/t_e5c2a245b994.mp3"
+      "audio": "assets/audio/murahiqun2/t_e5c2a245b994.mp3",
+      "audio_marks": [0, 372, 743, 1300, 2299]
     },
     {
       "type": "reward",

@@ -21,7 +21,8 @@
       ],
       "answer": 0,
       "prompt": "🥛",
-      "audio": "assets/audio/atfal/a_akhlaq_truth_1.mp3"
+      "audio": "assets/audio/atfal/a_akhlaq_truth_1.mp3",
+      "audio_marks": [60, 520, 970, 2510, 2890, 4650, 5080, 6360, 6570, 7010, 7930, 8170, 8630]
     },
     {
       "type": "choose",
@@ -33,7 +34,8 @@
       ],
       "answer": 1,
       "prompt": "🛏️",
-      "audio": "assets/audio/atfal/a_akhlaq_truth_2.mp3"
+      "audio": "assets/audio/atfal/a_akhlaq_truth_2.mp3",
+      "audio_marks": [0, 660, 1920, 2190, 2860, 4200, 4570, 5900, 6330, 7790, 8200, 9640, 9840, 10540, 11380, 12130, 12360, 12580]
     },
     {
       "type": "choose",
@@ -45,7 +47,8 @@
       ],
       "answer": 2,
       "prompt": "🧸",
-      "audio": "assets/audio/atfal/a_akhlaq_truth_3.mp3"
+      "audio": "assets/audio/atfal/a_akhlaq_truth_3.mp3",
+      "audio_marks": [70, 600, 1170, 1790, 2050, 3500, 3890, 5260, 5910, 6700, 6910, 8090, 8300, 8950]
     },
     {
       "type": "reward",

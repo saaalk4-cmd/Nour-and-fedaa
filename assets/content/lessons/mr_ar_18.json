@@ -17,7 +17,8 @@
         "كَاتِبٌ"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_a1d8a6cd5eaa.mp3"
+      "audio": "assets/audio/murahiqun/t_a1d8a6cd5eaa.mp3",
+      "audio_marks": [0, 430, 1190, 1520]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "فَهْمٌ"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_8ab8daa719d4.mp3"
+      "audio": "assets/audio/murahiqun/t_8ab8daa719d4.mp3",
+      "audio_marks": [30, 380, 1110, 1370]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "اسْتِخْدَامٌ"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_4bfbb0885bdc.mp3"
+      "audio": "assets/audio/murahiqun/t_4bfbb0885bdc.mp3",
+      "audio_marks": [40, 480, 1260, 1600]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "مفعول"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_d4ef42369364.mp3"
+      "audio": "assets/audio/murahiqun/t_d4ef42369364.mp3",
+      "audio_marks": [140, 930]
     },
     {
       "type": "reward",

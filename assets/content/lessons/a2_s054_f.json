@@ -22,7 +22,8 @@
       ],
       "answer": 0,
       "prompt": "🏘️",
-      "audio": "assets/audio/atfal2/t_b50e3facfe6c.mp3"
+      "audio": "assets/audio/atfal2/t_b50e3facfe6c.mp3",
+      "audio_marks": [0, 1126, 1405, 2589, 3622, 3889, 4946, 5190]
     },
     {
       "type": "choose",
@@ -34,7 +35,8 @@
       ],
       "answer": 1,
       "prompt": "🤫",
-      "audio": "assets/audio/atfal2/t_d3730ff74e12.mp3"
+      "audio": "assets/audio/atfal2/t_d3730ff74e12.mp3",
+      "audio_marks": [0, 383, 673, 1149, 1625, 2101, 3065, 3715, 4516, 5677, 6803, 7047, 8150, 8394]
     },
     {
       "type": "reward",

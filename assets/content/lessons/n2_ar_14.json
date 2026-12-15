@@ -17,7 +17,8 @@
         "كتب"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia2/t_0fed5602af81.mp3"
+      "audio": "assets/audio/nashia2/t_0fed5602af81.mp3",
+      "audio_marks": [0, 546, 685]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "قارئ"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia2/t_b327579f6600.mp3"
+      "audio": "assets/audio/nashia2/t_b327579f6600.mp3",
+      "audio_marks": [0, 569, 708]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "جالس"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia2/t_007f9641e5ec.mp3"
+      "audio": "assets/audio/nashia2/t_007f9641e5ec.mp3",
+      "audio_marks": [0, 766, 917]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "الماضي"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia2/t_a999ede93207.mp3"
+      "audio": "assets/audio/nashia2/t_a999ede93207.mp3",
+      "audio_marks": [0, 720, 1974, 2485, 2670]
     },
     {
       "type": "reward",

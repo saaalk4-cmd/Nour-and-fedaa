@@ -17,7 +17,8 @@
         "حَضَرَ"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_13a1ca24534c.mp3"
+      "audio": "assets/audio/murahiqun/t_13a1ca24534c.mp3",
+      "audio_marks": [10, 290, 750, 1720, 2230, 3600]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "الطُّلَّابُ"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_05bd93ff1fdf.mp3"
+      "audio": "assets/audio/murahiqun/t_05bd93ff1fdf.mp3",
+      "audio_marks": [50, 460, 1210, 1390, 1940]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "النصب"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_497ac80a4892.mp3"
+      "audio": "assets/audio/murahiqun/t_497ac80a4892.mp3",
+      "audio_marks": [50, 410, 1220, 1930, 2290, 3060, 3470]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "كِتَابٍ"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_1762cbd9980d.mp3"
+      "audio": "assets/audio/murahiqun/t_1762cbd9980d.mp3",
+      "audio_marks": [20, 1270, 1820, 2440, 2870]
     },
     {
       "type": "reward",

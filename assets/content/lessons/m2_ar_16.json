@@ -11,7 +11,8 @@
     {
       "type": "read",
       "prompt": "كتب سامي إلى معلمه: «مرحبا انا مش هعرف اسلم الواجب بكرة». وكتبت ريم: «أستاذي الفاضل، أعتذر عن تأخير الواجب يومًا واحدًا بسبب مرضي، وسأسلّمه بعد غد إن شاء الله. مع الشكر». ردّ المعلم على ريم بالموافقة، وطلب من سامي توضيح السبب.",
-      "audio": "assets/audio/murahiqun2/t_f27a1ea024a6.mp3"
+      "audio": "assets/audio/murahiqun2/t_f27a1ea024a6.mp3",
+      "audio_marks": [80, 610, 1180, 1670, 4310, 4780, 4980, 5150, 5570, 5930, 6380, 8100, 8680, 9970, 10540, 12580, 13210, 13510, 14090, 14640, 15090, 15920, 16420, 17670, 18540, 18910, 19160, 19420, 19750, 21000, 21240, 23280, 23590, 24180, 24480, 24790, 26770, 27220, 27470, 27870, 28570]
     },
     {
       "type": "choose",
@@ -22,7 +23,8 @@
         "لأنها لم تعتذر"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun2/t_a2d697c44377.mp3"
+      "audio": "assets/audio/murahiqun2/t_a2d697c44377.mp3",
+      "audio_marks": [0, 511, 778, 1416, 1695, 2067]
     },
     {
       "type": "choose",
@@ -33,7 +35,8 @@
         "لا شيء"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun2/t_8f4a44a6aee1.mp3"
+      "audio": "assets/audio/murahiqun2/t_8f4a44a6aee1.mp3",
+      "audio_marks": [0, 406, 836, 1416]
     },
     {
       "type": "choose",
@@ -44,7 +47,8 @@
         "الفصحى الواضحة"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun2/t_0add9db7c410.mp3"
+      "audio": "assets/audio/murahiqun2/t_0add9db7c410.mp3",
+      "audio_marks": [0, 325, 1347, 2009, 2740]
     },
     {
       "type": "choose",
@@ -55,7 +59,8 @@
         "المعلم يحب ريم أكثر"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun2/t_4c01f5f057ce.mp3"
+      "audio": "assets/audio/murahiqun2/t_4c01f5f057ce.mp3",
+      "audio_marks": [0, 186, 662]
     },
     {
       "type": "reward",

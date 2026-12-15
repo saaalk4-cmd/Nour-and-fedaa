@@ -17,7 +17,8 @@
         "غَاضِبٌ"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_49545fbd9af2.mp3"
+      "audio": "assets/audio/nashia/t_49545fbd9af2.mp3",
+      "audio_marks": [0, 790]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "جَرِيءٌ"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_2b174a3d3128.mp3"
+      "audio": "assets/audio/nashia/t_2b174a3d3128.mp3",
+      "audio_marks": [40, 980]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "تَوَقَّفَ"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_10351e951210.mp3"
+      "audio": "assets/audio/nashia/t_10351e951210.mp3",
+      "audio_marks": [50, 1020]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "صَغِيرٌ"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_a751fd4b372a.mp3"
+      "audio": "assets/audio/nashia/t_a751fd4b372a.mp3",
+      "audio_marks": [40, 1060]
     },
     {
       "type": "reward",

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -8,7 +10,8 @@ import '../domain/lesson.dart';
 abstract class LessonAudio {
   Future<void> play(Lesson lesson);
 
-  /// يشغّل ملف صوت من assets (مثل صوت سؤال)؛ يكتمل عند انتهائه.
+  /// يشغّل ملف صوت من assets (مثل صوت سؤال)؛ يكتمل عند انتهائه، أو حين
+  /// يُوقَف أو يبدأ مقطع غيره.
   Future<void> playAsset(String path);
   Future<void> stop();
 }
@@ -44,24 +47,43 @@ class AssetLessonAudio implements LessonAudio, AudioProgress {
     await playAsset(path);
   }
 
+  /// المقطع الجاري: يكتمل حين ينتهي، أو يُوقَف، أو يحلّ محله مقطع آخر.
+  Completer<void>? _clip;
+
   @override
   Future<void> playAsset(String path) async {
     if (silent) return;
+    _end();
+    final clip = _clip = Completer<void>();
+    StreamSubscription<void>? done;
     try {
       // AssetSource يتوقع المسار بلا بادئة assets/
       final rel = path.startsWith('assets/') ? path.substring(7) : path;
       await _p.stop();
-      final done = _p.onPlayerComplete.first;
+      if (clip.isCompleted) return;
+      done = _p.onPlayerComplete.listen((_) => _end(clip));
       await _p.play(AssetSource(rel));
-      await done;
+      await clip.future;
     } catch (e) {
       // لا نترك الطفل عالقًا إن تعذّر الصوت.
       debugPrint('lesson audio failed: $e');
+    } finally {
+      await done?.cancel();
+      _end(clip);
     }
   }
 
+  void _end([Completer<void>? which]) {
+    final c = which ?? _clip;
+    if (c != null && !c.isCompleted) c.complete();
+    if (identical(_clip, c)) _clip = null;
+  }
+
   @override
-  Future<void> stop() async => _player?.stop();
+  Future<void> stop() async {
+    _end();
+    await _player?.stop();
+  }
 
   @override
   Stream<Duration> get position =>

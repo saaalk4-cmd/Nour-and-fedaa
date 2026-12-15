@@ -22,7 +22,8 @@
       ],
       "answer": 0,
       "prompt": "🤲",
-      "audio": "assets/audio/atfal/a_salah_wudu_1.mp3"
+      "audio": "assets/audio/atfal/a_salah_wudu_1.mp3",
+      "audio_marks": [40, 500, 930, 2570, 2990, 4500, 4730, 5120, 6510, 6790, 7230]
     },
     {
       "type": "choose",
@@ -34,7 +35,8 @@
       ],
       "answer": 1,
       "prompt": "🙂",
-      "audio": "assets/audio/atfal/a_salah_wudu_2.mp3"
+      "audio": "assets/audio/atfal/a_salah_wudu_2.mp3",
+      "audio_marks": [60, 350, 800, 1540, 2170, 2580, 3010, 3430, 4920, 5970, 6180, 6640, 7630, 7870, 8280]
     },
     {
       "type": "choose",
@@ -46,7 +48,8 @@
       ],
       "answer": 2,
       "prompt": "💦",
-      "audio": "assets/audio/atfal/a_salah_wudu_3.mp3"
+      "audio": "assets/audio/atfal/a_salah_wudu_3.mp3",
+      "audio_marks": [30, 430, 900, 2460, 3060, 4620, 4790, 6060, 6250, 6690]
     },
     {
       "type": "choose",
@@ -58,7 +61,8 @@
       ],
       "answer": 0,
       "prompt": "🦶",
-      "audio": "assets/audio/atfal/a_salah_wudu_4.mp3"
+      "audio": "assets/audio/atfal/a_salah_wudu_4.mp3",
+      "audio_marks": [40, 250, 570, 780, 2260, 3460, 3630, 4530, 4710]
     },
     {
       "type": "reward",

@@ -17,7 +17,8 @@
         "عمر بن الخطاب"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_cab6d14ad8f0.mp3"
+      "audio": "assets/audio/murahiqun/t_cab6d14ad8f0.mp3",
+      "audio_marks": [0, 279, 464, 1927, 2322, 2752, 2949, 3924, 4203, 4540, 5561, 5840, 6200, 6374]
     },
     {
       "type": "choose",
@@ -29,7 +30,8 @@
       ],
       "answer": 2,
       "prompt": "❓",
-      "audio": "assets/audio/murahiqun/t_34043dc4f9c8.mp3"
+      "audio": "assets/audio/murahiqun/t_34043dc4f9c8.mp3",
+      "audio_marks": [20, 260, 600, 960, 1420, 3140, 3350, 4780, 5090, 6210, 6500, 7420, 7650, 8030, 8840, 9290]
     },
     {
       "type": "choose",
@@ -40,7 +42,8 @@
         "بخمس"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_6516e45b38d7.mp3"
+      "audio": "assets/audio/murahiqun/t_6516e45b38d7.mp3",
+      "audio_marks": [0, 441, 2055, 2635, 3019, 3495, 3855, 5016, 5886, 6107, 6618, 7512, 7744]
     },
     {
       "type": "choose",
@@ -51,7 +54,8 @@
         "عشرًا"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_a57b74714a0b.mp3"
+      "audio": "assets/audio/murahiqun/t_a57b74714a0b.mp3",
+      "audio_marks": [0, 302, 882, 1614, 1730, 2276, 2659, 3587, 4574, 4865, 5433, 5666]
     },
     {
       "type": "choose",
@@ -62,7 +66,8 @@
         "الكسرة"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_ecdc5c28396e.mp3"
+      "audio": "assets/audio/murahiqun/t_ecdc5c28396e.mp3",
+      "audio_marks": [30, 590, 1050, 1860, 3080, 3700]
     },
     {
       "type": "choose",
@@ -73,7 +78,8 @@
         "الكسرة"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_3e348db18fa4.mp3"
+      "audio": "assets/audio/murahiqun/t_3e348db18fa4.mp3",
+      "audio_marks": [30, 220, 630, 1600, 2150]
     },
     {
       "type": "choose",
@@ -84,7 +90,8 @@
         "أَخِيكَ"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_4c88fbe2eec4.mp3"
+      "audio": "assets/audio/murahiqun/t_4c88fbe2eec4.mp3",
+      "audio_marks": [20, 510, 1350, 2450, 2990]
     },
     {
       "type": "choose",
@@ -95,7 +102,8 @@
         "الفتحة نيابةً عن الكسرة"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_8b1adaba8b89.mp3"
+      "audio": "assets/audio/murahiqun/t_8b1adaba8b89.mp3",
+      "audio_marks": [30, 720, 930, 1410, 1580, 2880, 3510]
     },
     {
       "type": "reward",

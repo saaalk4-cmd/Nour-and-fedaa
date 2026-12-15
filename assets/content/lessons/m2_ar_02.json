@@ -27,7 +27,8 @@
         "إذا"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun2/t_a329d41069ea.mp3"
+      "audio": "assets/audio/murahiqun2/t_a329d41069ea.mp3",
+      "audio_marks": [0, 360, 859, 1672, 2438, 2543]
     },
     {
       "type": "choose",
@@ -38,7 +39,8 @@
         "كما"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun2/t_50adeaace059.mp3"
+      "audio": "assets/audio/murahiqun2/t_50adeaace059.mp3",
+      "audio_marks": [0, 325, 801, 1591]
     },
     {
       "type": "reward",

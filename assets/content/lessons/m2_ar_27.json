@@ -11,7 +11,8 @@
     {
       "type": "read",
       "prompt": "لاحظ طلاب الصف الثالث المتوسط أن الحديقة العامة في حيّهم مهملة. جمعوا صورًا، وكتبوا تقريرًا قصيرًا فيه المشكلة وثلاثة حلول وتكلفة تقريبية، وأرسلوه بأسلوب مهذب إلى مجلس الحي. وبعد شهر دُعي الطلاب ليشاركوا في يوم تطوعي لتنظيف الحديقة وزراعتها.",
-      "audio": "assets/audio/murahiqun2/t_48cba440e334.mp3"
+      "audio": "assets/audio/murahiqun2/t_48cba440e334.mp3",
+      "audio_marks": [20, 470, 920, 1310, 1910, 2800, 3770, 4570, 5240, 5460, 6030, 8220, 8840, 10080, 10720, 11480, 12440, 12780, 13630, 14350, 14820, 15580, 17180, 18020, 18780, 19310, 19680, 20210, 21880, 22440, 23410, 23880, 24890, 25920, 26200, 26560, 27180, 28460, 29320]
     },
     {
       "type": "choose",
@@ -22,7 +23,8 @@
         "أسلوبه الغاضب"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun2/t_84be35020358.mp3"
+      "audio": "assets/audio/murahiqun2/t_84be35020358.mp3",
+      "audio_marks": [0, 163, 476, 778, 1405]
     },
     {
       "type": "choose",
@@ -33,7 +35,8 @@
         "مجلس الحي"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun2/t_b89cec64b9db.mp3"
+      "audio": "assets/audio/murahiqun2/t_b89cec64b9db.mp3",
+      "audio_marks": [0, 325, 488, 906]
     },
     {
       "type": "choose",
@@ -44,7 +47,8 @@
         "إغلاق الحديقة"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun2/t_c331c5d8b506.mp3"
+      "audio": "assets/audio/murahiqun2/t_c331c5d8b506.mp3",
+      "audio_marks": [0, 406, 813]
     },
     {
       "type": "choose",
@@ -55,7 +59,8 @@
         "الصور وحدها تكفي"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun2/t_62dc6a22e22e.mp3"
+      "audio": "assets/audio/murahiqun2/t_62dc6a22e22e.mp3",
+      "audio_marks": [0, 209]
     },
     {
       "type": "reward",

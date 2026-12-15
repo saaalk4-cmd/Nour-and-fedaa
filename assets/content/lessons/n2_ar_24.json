@@ -17,7 +17,8 @@
         "اسكت!"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia2/t_75761a41e927.mp3"
+      "audio": "assets/audio/nashia2/t_75761a41e927.mp3",
+      "audio_marks": [0, 325, 917, 1428, 2670, 3204, 3367]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "جرّب مرة أخرى، ستعرفها."
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia2/t_a0784aae0b9a.mp3"
+      "audio": "assets/audio/nashia2/t_a0784aae0b9a.mp3",
+      "audio_marks": [0, 801, 1393, 1498, 2949, 3297]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "القلم الآن!"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia2/t_c837fcef891d.mp3"
+      "audio": "assets/audio/nashia2/t_c837fcef891d.mp3",
+      "audio_marks": [0, 313, 789, 1242, 1649]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "لا يهمني."
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia2/t_430a6d8fb19f.mp3"
+      "audio": "assets/audio/nashia2/t_430a6d8fb19f.mp3",
+      "audio_marks": [0, 615, 824, 1184, 2740, 3088]
     },
     {
       "type": "reward",

@@ -27,7 +27,8 @@
         "بسؤال"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia2/t_5b4beb0b5993.mp3"
+      "audio": "assets/audio/nashia2/t_5b4beb0b5993.mp3",
+      "audio_marks": [0, 464, 836, 1556]
     },
     {
       "type": "choose",
@@ -38,7 +39,8 @@
         "الواجب صعب."
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia2/t_9dc1bf8293f6.mp3"
+      "audio": "assets/audio/nashia2/t_9dc1bf8293f6.mp3",
+      "audio_marks": [0, 313, 859, 1683, 2438, 2844]
     },
     {
       "type": "reward",

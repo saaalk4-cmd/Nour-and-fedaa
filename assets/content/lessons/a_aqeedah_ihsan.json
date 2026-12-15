@@ -22,7 +22,8 @@
       ],
       "answer": 0,
       "prompt": "💡",
-      "audio": "assets/audio/atfal/a_aqeedah_ihsan_1.mp3"
+      "audio": "assets/audio/atfal/a_aqeedah_ihsan_1.mp3",
+      "audio_marks": [40, 1240, 1550, 2070, 2540, 4350, 5440, 5690, 6580, 6770]
     },
     {
       "type": "choose",
@@ -34,7 +35,8 @@
       ],
       "answer": 1,
       "prompt": "👁️",
-      "audio": "assets/audio/atfal/t_dc19135e9864.mp3"
+      "audio": "assets/audio/atfal/t_dc19135e9864.mp3",
+      "audio_marks": [130, 470, 720, 1090, 1500, 3350, 4230, 4470, 5160, 5330]
     },
     {
       "type": "choose",
@@ -46,7 +48,8 @@
       ],
       "answer": 2,
       "prompt": "🏠",
-      "audio": "assets/audio/atfal/t_c150c0708bcd.mp3"
+      "audio": "assets/audio/atfal/t_c150c0708bcd.mp3",
+      "audio_marks": [30, 350, 740, 920, 2560, 2790, 3170]
     },
     {
       "type": "reward",

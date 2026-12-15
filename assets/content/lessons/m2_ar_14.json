@@ -17,7 +17,8 @@
         "السؤال"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun2/t_5af9e4253254.mp3"
+      "audio": "assets/audio/murahiqun2/t_5af9e4253254.mp3",
+      "audio_marks": [0, 453, 1242, 1242]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "الكلام المنقول بنصه"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun2/t_ca3d260c6f4b.mp3"
+      "audio": "assets/audio/murahiqun2/t_ca3d260c6f4b.mp3",
+      "audio_marks": [0, 639, 1672, 1800, 2090, 2531]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "التعجب"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun2/t_7915117c5c3e.mp3"
+      "audio": "assets/audio/murahiqun2/t_7915117c5c3e.mp3",
+      "audio_marks": [0, 1672, 2624, 3344, 3843, 4841]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "النتيجة"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun2/t_2a8ddfe29dc9.mp3"
+      "audio": "assets/audio/murahiqun2/t_2a8ddfe29dc9.mp3",
+      "audio_marks": [0, 662, 1509, 1591, 2868, 3170, 3704]
     },
     {
       "type": "reward",

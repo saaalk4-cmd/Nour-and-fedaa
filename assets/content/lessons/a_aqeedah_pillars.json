@@ -22,7 +22,8 @@
       ],
       "answer": 1,
       "prompt": "🖐️",
-      "audio": "assets/audio/atfal/a_aqeedah_pillars_1.mp3"
+      "audio": "assets/audio/atfal/a_aqeedah_pillars_1.mp3",
+      "audio_marks": [0, 390, 690, 1080, 2770, 3810, 4090, 4960, 5200]
     },
     {
       "type": "choose",
@@ -34,7 +35,8 @@
       ],
       "answer": 0,
       "prompt": "🕌",
-      "audio": "assets/audio/atfal/a_aqeedah_pillars_2.mp3"
+      "audio": "assets/audio/atfal/a_aqeedah_pillars_2.mp3",
+      "audio_marks": [50, 330, 680, 920, 1500, 2730, 3150, 4180, 4420, 5350, 5590]
     },
     {
       "type": "choose",
@@ -46,7 +48,8 @@
       ],
       "answer": 2,
       "prompt": "🌙",
-      "audio": "assets/audio/atfal/a_aqeedah_pillars_3.mp3"
+      "audio": "assets/audio/atfal/a_aqeedah_pillars_3.mp3",
+      "audio_marks": [40, 270, 590, 970, 2420, 3430, 3670, 4520, 4720]
     },
     {
       "type": "choose",
@@ -58,7 +61,8 @@
       ],
       "answer": 1,
       "prompt": "☝️",
-      "audio": "assets/audio/atfal/a_aqeedah_pillars_4.mp3"
+      "audio": "assets/audio/atfal/a_aqeedah_pillars_4.mp3",
+      "audio_marks": [0, 190, 510, 1080, 1800, 1990, 3240, 4670, 4920, 5580, 6130, 6380, 6800, 7180, 7890, 8670, 9370, 9870, 11000, 11270]
     },
     {
       "type": "reward",

@@ -17,7 +17,8 @@
         "شهادة أن لا إله إلا الله وأن محمدًا رسول الله"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_92176f733e02.mp3"
+      "audio": "assets/audio/nashia/t_92176f733e02.mp3",
+      "audio_marks": [0, 310, 490, 810, 990, 2240, 3450, 3670, 4000, 5010, 5210, 5780, 6020, 6220, 6570, 6890, 7260, 7580, 8180, 8600]
     },
     {
       "type": "choose",
@@ -29,7 +30,8 @@
       ],
       "answer": 2,
       "prompt": "🔢",
-      "audio": "assets/audio/nashia/t_152dbac0c356.mp3"
+      "audio": "assets/audio/nashia/t_152dbac0c356.mp3",
+      "audio_marks": [70, 370, 1000, 1440, 1700, 2180, 3300, 4840, 5050, 5980, 6210]
     },
     {
       "type": "choose",
@@ -40,7 +42,8 @@
         "أحد"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_472a7eca5660.mp3"
+      "audio": "assets/audio/nashia/t_472a7eca5660.mp3",
+      "audio_marks": [90, 420, 750, 1000, 1540, 2840, 3740, 3950, 4830, 5050]
     },
     {
       "type": "choose",
@@ -51,7 +54,8 @@
         "مئة شهر"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_50dd1f2ce409.mp3"
+      "audio": "assets/audio/nashia/t_50dd1f2ce409.mp3",
+      "audio_marks": [110, 640, 1120, 1450, 1700, 2680, 3060, 3800, 3990, 4330, 5060, 5250, 5620]
     },
     {
       "type": "choose",
@@ -62,7 +66,8 @@
         "حرف"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_435d1102bee9.mp3"
+      "audio": "assets/audio/nashia/t_435d1102bee9.mp3",
+      "audio_marks": [130, 590]
     },
     {
       "type": "choose",
@@ -73,7 +78,8 @@
         "إِلَى"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_7845f7caa485.mp3"
+      "audio": "assets/audio/nashia/t_7845f7caa485.mp3",
+      "audio_marks": [50, 330, 800]
     },
     {
       "type": "choose",
@@ -84,7 +90,8 @@
         "مثنى"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_a38d1a8c5c1f.mp3"
+      "audio": "assets/audio/nashia/t_a38d1a8c5c1f.mp3",
+      "audio_marks": [150, 1220, 1770, 2140, 2650, 2950]
     },
     {
       "type": "choose",
@@ -95,7 +102,8 @@
         "مُسْلِمَانِ"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_cb982957ce4c.mp3"
+      "audio": "assets/audio/nashia/t_cb982957ce4c.mp3",
+      "audio_marks": [30, 570, 1990, 2380, 3060]
     },
     {
       "type": "reward",

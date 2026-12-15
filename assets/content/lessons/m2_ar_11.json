@@ -11,7 +11,8 @@
     {
       "type": "read",
       "prompt": "انتشرت رسالة تقول: «عاجل! المدارس ستغلق شهرًا كاملًا بسبب موجة برد. انشرها لكل أصدقائك». لم تحمل الرسالة اسم جهة رسمية ولا تاريخًا. وبعد ساعات نشرت وزارة التعليم على موقعها أن الخبر غير صحيح.",
-      "audio": "assets/audio/murahiqun2/t_b66bd139e24b.mp3"
+      "audio": "assets/audio/murahiqun2/t_b66bd139e24b.mp3",
+      "audio_marks": [0, 743, 1428, 2682, 4598, 5387, 6084, 6560, 7814, 8475, 9009, 10205, 10902, 11331, 13084, 13351, 13793, 14489, 14791, 15337, 16265, 16671, 18332, 18901, 19481, 20015, 20561, 21211, 21513, 22581, 22929, 23417, 23777]
     },
     {
       "type": "choose",
@@ -22,7 +23,8 @@
         "لا مصدر رسمي ولا تاريخ"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun2/t_be7153fd165e.mp3"
+      "audio": "assets/audio/murahiqun2/t_be7153fd165e.mp3",
+      "audio_marks": [0, 221, 580, 1149, 1393, 1637, 2136, 2659]
     },
     {
       "type": "choose",
@@ -33,7 +35,8 @@
         "حماية الطلاب"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun2/t_efeadadf63f4.mp3"
+      "audio": "assets/audio/murahiqun2/t_efeadadf63f4.mp3",
+      "audio_marks": [0, 604, 1486, 1881, 3053, 3634]
     },
     {
       "type": "choose",
@@ -44,7 +47,8 @@
         "من التعليقات"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun2/t_53117a081a34.mp3"
+      "audio": "assets/audio/murahiqun2/t_53117a081a34.mp3",
+      "audio_marks": [0, 418, 1173, 1370, 1823]
     },
     {
       "type": "choose",
@@ -55,7 +59,8 @@
         "نتحقق منه أولًا"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun2/t_1b37522b66c2.mp3"
+      "audio": "assets/audio/murahiqun2/t_1b37522b66c2.mp3",
+      "audio_marks": [0, 348, 778, 1068, 1730]
     },
     {
       "type": "reward",

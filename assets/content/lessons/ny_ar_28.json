@@ -17,7 +17,8 @@
         "معلّمه"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_a8ffbe884a87.mp3"
+      "audio": "assets/audio/nashia/t_a8ffbe884a87.mp3",
+      "audio_marks": [140, 690, 1210, 1800, 2570, 2880, 3350, 4780, 4970, 5380]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "غسل السيارة"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_f54554a2860f.mp3"
+      "audio": "assets/audio/nashia/t_f54554a2860f.mp3",
+      "audio_marks": [80, 270, 900, 2380, 2620, 2940, 3300]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "لتستيقظ لصلاة الفجر"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_24cbf7d3b75b.mp3"
+      "audio": "assets/audio/nashia/t_24cbf7d3b75b.mp3",
+      "audio_marks": [160, 690, 1220, 2240, 3200, 3890, 5070, 5550, 5950]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "العشاء"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_1b2af9087602.mp3"
+      "audio": "assets/audio/nashia/t_1b2af9087602.mp3",
+      "audio_marks": [70, 270, 870, 2430, 2630, 3190]
     },
     {
       "type": "reward",

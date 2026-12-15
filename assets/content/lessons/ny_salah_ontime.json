@@ -21,7 +21,8 @@
         "الصلاة على وقتها"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_0e49a85ec14d.mp3"
+      "audio": "assets/audio/nashia/t_0e49a85ec14d.mp3",
+      "audio_marks": [40, 300, 740, 1130, 1420, 3150, 3580, 5100, 5280, 5760, 7120, 7340, 7910, 8230]
     },
     {
       "type": "choose",
@@ -32,7 +33,8 @@
         "التجارة"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_0b1008c19b2d.mp3"
+      "audio": "assets/audio/nashia/t_0b1008c19b2d.mp3",
+      "audio_marks": [70, 290, 1180, 1500, 2640, 2860, 3730, 3930]
     },
     {
       "type": "choose",
@@ -43,7 +45,8 @@
         "عشرة"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_0ab069aa2e1c.mp3"
+      "audio": "assets/audio/nashia/t_0ab069aa2e1c.mp3",
+      "audio_marks": [70, 310, 800, 1470, 1680, 3040, 4180, 4400, 5550, 5770]
     },
     {
       "type": "reward",

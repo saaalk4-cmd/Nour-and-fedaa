@@ -17,7 +17,8 @@
         "طَالِبَانِ"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_39702cd7a6f7.mp3"
+      "audio": "assets/audio/nashia/t_39702cd7a6f7.mp3",
+      "audio_marks": [0, 760]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "شَجَرَةٌ"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_05de1d09bd67.mp3"
+      "audio": "assets/audio/nashia/t_05de1d09bd67.mp3",
+      "audio_marks": [40, 370, 890]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "مَرِيضٌ"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_ae99b8cb37f8.mp3"
+      "audio": "assets/audio/nashia/t_ae99b8cb37f8.mp3",
+      "audio_marks": [50, 640]
     },
     {
       "type": "choose",
@@ -49,7 +52,8 @@
         "مذكر"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_e81ae84de22b.mp3"
+      "audio": "assets/audio/nashia/t_e81ae84de22b.mp3",
+      "audio_marks": [140, 1590, 2270, 2590]
     },
     {
       "type": "reward",

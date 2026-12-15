@@ -18,7 +18,8 @@
       ],
       "answer": 1,
       "prompt": "🏠",
-      "audio": "assets/audio/atfal2/t_9c480125b6f9.mp3"
+      "audio": "assets/audio/atfal2/t_9c480125b6f9.mp3",
+      "audio_marks": [0, 348, 755, 1846]
     },
     {
       "type": "choose",
@@ -29,7 +30,8 @@
         "قلم"
       ],
       "answer": 0,
-      "audio": "assets/audio/atfal2/t_7b1b5e801838.mp3"
+      "audio": "assets/audio/atfal2/t_7b1b5e801838.mp3",
+      "audio_marks": [0, 348, 894, 1324]
     },
     {
       "type": "choose",
@@ -41,7 +43,8 @@
       ],
       "answer": 1,
       "prompt": "🧍",
-      "audio": "assets/audio/atfal2/t_373ca9231852.mp3"
+      "audio": "assets/audio/atfal2/t_373ca9231852.mp3",
+      "audio_marks": [0, 395, 824, 1254, 1730, 1904, 3170, 3727, 4876, 5143, 5515, 6014, 6351, 7697, 7999]
     },
     {
       "type": "choose",
@@ -53,7 +56,8 @@
       ],
       "answer": 2,
       "prompt": "📖",
-      "audio": "assets/audio/atfal2/t_cf44bbaf613e.mp3"
+      "audio": "assets/audio/atfal2/t_cf44bbaf613e.mp3",
+      "audio_marks": [0, 255, 569, 1080, 1823, 2264, 3402, 3831, 4853, 5143, 5573, 6513, 6769, 7163]
     },
     {
       "type": "reward",

@@ -17,7 +17,8 @@
         "كتّاب"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia2/t_cb175d5b1344.mp3"
+      "audio": "assets/audio/nashia2/t_cb175d5b1344.mp3",
+      "audio_marks": [0, 383]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "معالم"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia2/t_8dde66dfef7a.mp3"
+      "audio": "assets/audio/nashia2/t_8dde66dfef7a.mp3",
+      "audio_marks": [0, 406]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "مهندسون"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia2/t_5b0c727125d2.mp3"
+      "audio": "assets/audio/nashia2/t_5b0c727125d2.mp3",
+      "audio_marks": [0, 430]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "مشجّر"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia2/t_c317eae622f0.mp3"
+      "audio": "assets/audio/nashia2/t_c317eae622f0.mp3",
+      "audio_marks": [0, 522]
     },
     {
       "type": "reward",

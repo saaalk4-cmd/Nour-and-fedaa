@@ -17,7 +17,8 @@
         "كتب الطبخ"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia2/t_971f640ea080.mp3"
+      "audio": "assets/audio/nashia2/t_971f640ea080.mp3",
+      "audio_marks": [0, 348, 789, 1091]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "بسؤال"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia2/t_5b4beb0b5993.mp3"
+      "audio": "assets/audio/nashia2/t_5b4beb0b5993.mp3",
+      "audio_marks": [0, 464, 836, 1556]
     },
     {
       "type": "choose",
@@ -40,7 +42,8 @@
       ],
       "answer": 0,
       "prompt": "🌟",
-      "audio": "assets/audio/nashia2/t_b76d663fcb3a.mp3"
+      "audio": "assets/audio/nashia2/t_b76d663fcb3a.mp3",
+      "audio_marks": [0, 453, 917, 1393, 2485, 2961, 3541, 3762, 4098, 5062, 5352]
     },
     {
       "type": "choose",
@@ -52,7 +55,8 @@
       ],
       "answer": 1,
       "prompt": "🤲",
-      "audio": "assets/audio/nashia2/t_fe4dd7bfb6d7.mp3"
+      "audio": "assets/audio/nashia2/t_fe4dd7bfb6d7.mp3",
+      "audio_marks": [0, 406, 836, 1289, 2961, 4214, 4447, 5213, 6850, 7129]
     },
     {
       "type": "reward",

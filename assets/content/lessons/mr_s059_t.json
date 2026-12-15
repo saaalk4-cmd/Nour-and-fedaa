@@ -17,7 +17,8 @@
         "ثلاث مرات"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_8f6c1c78aaa4.mp3"
+      "audio": "assets/audio/murahiqun/t_8f6c1c78aaa4.mp3",
+      "audio_marks": [0, 267, 836, 1149, 1591, 1881, 5132, 5677, 7036, 7268, 8684, 8951, 9416]
     },
     {
       "type": "choose",
@@ -29,7 +30,8 @@
       ],
       "answer": 2,
       "prompt": "🧹",
-      "audio": "assets/audio/murahiqun/t_3aa9b7035aaa.mp3"
+      "audio": "assets/audio/murahiqun/t_3aa9b7035aaa.mp3",
+      "audio_marks": [70, 680, 2090, 2790, 3140, 4690, 5080, 6140, 6710, 7350, 8690, 8960, 9510, 10600, 10790, 11350, 11540]
     },
     {
       "type": "choose",
@@ -40,7 +42,8 @@
         "النوم"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_5d0e75a43308.mp3"
+      "audio": "assets/audio/murahiqun/t_5d0e75a43308.mp3",
+      "audio_marks": [0, 731, 1277, 1811, 2252, 2450, 3437, 4168, 5178, 6177, 6409, 7361, 7616]
     },
     {
       "type": "choose",
@@ -52,7 +55,8 @@
       ],
       "answer": 1,
       "prompt": "📰",
-      "audio": "assets/audio/murahiqun/t_87a59b82723c.mp3"
+      "audio": "assets/audio/murahiqun/t_87a59b82723c.mp3",
+      "audio_marks": [60, 680, 1890, 2520, 2870, 3300, 3550, 4190, 5880, 6230, 7640, 8150, 9340, 9540, 10150, 10390, 10950, 11910, 12090, 12490]
     },
     {
       "type": "choose",
@@ -63,7 +67,8 @@
         "جميلًا"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_fd2df64c71a0.mp3"
+      "audio": "assets/audio/murahiqun/t_fd2df64c71a0.mp3",
+      "audio_marks": [40, 250, 1210, 1720, 2150, 3390, 3630, 4030]
     },
     {
       "type": "choose",
@@ -74,7 +79,8 @@
         "ظلّ"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_c3c4ece2d9f4.mp3"
+      "audio": "assets/audio/murahiqun/t_c3c4ece2d9f4.mp3",
+      "audio_marks": [60, 390, 750, 1070, 1340, 1920]
     },
     {
       "type": "choose",
@@ -85,7 +91,8 @@
         "منتصرًا"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_10eadd04687c.mp3"
+      "audio": "assets/audio/murahiqun/t_10eadd04687c.mp3",
+      "audio_marks": [0, 310, 930]
     },
     {
       "type": "choose",
@@ -96,7 +103,8 @@
         "المجتهدُ"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_8ed671bc1517.mp3"
+      "audio": "assets/audio/murahiqun/t_8ed671bc1517.mp3",
+      "audio_marks": [70, 330, 740, 1350, 2240, 2640]
     },
     {
       "type": "reward",

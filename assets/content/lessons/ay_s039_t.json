@@ -18,7 +18,8 @@
       ],
       "answer": 0,
       "prompt": "🍲",
-      "audio": "assets/audio/atfal/t_e4c756116ef9.mp3"
+      "audio": "assets/audio/atfal/t_e4c756116ef9.mp3",
+      "audio_marks": [40, 250, 1080, 2150, 2370, 4150, 4860, 6180, 6860, 8160, 8380, 8890, 10070, 10370, 10930]
     },
     {
       "type": "choose",
@@ -30,7 +31,8 @@
       ],
       "answer": 2,
       "prompt": "🥣",
-      "audio": "assets/audio/atfal/a_adhkar_food_3.mp3"
+      "audio": "assets/audio/atfal/a_adhkar_food_3.mp3",
+      "audio_marks": [40, 220, 470, 850, 1000, 2310, 2570, 3000, 4200, 4380, 4580, 4850, 5940, 6180, 6510]
     },
     {
       "type": "choose",
@@ -42,7 +44,8 @@
       ],
       "answer": 0,
       "prompt": "🤲",
-      "audio": "assets/audio/atfal/t_dfc137c2eb84.mp3"
+      "audio": "assets/audio/atfal/t_dfc137c2eb84.mp3",
+      "audio_marks": [40, 500, 900, 2130, 2670, 3650, 3850, 4180, 5030, 5230, 5760]
     },
     {
       "type": "choose",
@@ -54,7 +57,8 @@
       ],
       "answer": 0,
       "prompt": "🌙",
-      "audio": "assets/audio/atfal/a_adhkar_sleep_1.mp3"
+      "audio": "assets/audio/atfal/a_adhkar_sleep_1.mp3",
+      "audio_marks": [30, 730, 1630, 2270, 4040, 4640, 5160, 5600, 6380, 6630, 7360, 8090, 8450, 8880]
     },
     {
       "type": "choose",
@@ -65,7 +69,8 @@
         "بْ"
       ],
       "answer": 2,
-      "audio": "assets/audio/atfal/t_d31916f1aa0b.mp3"
+      "audio": "assets/audio/atfal/t_d31916f1aa0b.mp3",
+      "audio_marks": [50, 340, 700, 1140]
     },
     {
       "type": "choose",
@@ -76,7 +81,8 @@
         "خُ"
       ],
       "answer": 1,
-      "audio": "assets/audio/atfal/t_7d51bf598ce9.mp3"
+      "audio": "assets/audio/atfal/t_7d51bf598ce9.mp3",
+      "audio_marks": [50, 340, 720, 1160]
     },
     {
       "type": "reward",

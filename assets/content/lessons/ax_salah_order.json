@@ -36,7 +36,8 @@
       ],
       "answer": 1,
       "prompt": "☀️",
-      "audio": "assets/audio/atfal/a_salah_five_3.mp3"
+      "audio": "assets/audio/atfal/a_salah_five_3.mp3",
+      "audio_marks": [30, 230, 840, 1800, 2310, 2990, 3470, 4660, 6020, 6240, 7340, 7570]
     },
     {
       "type": "choose",
@@ -48,7 +49,8 @@
       ],
       "answer": 2,
       "prompt": "🌇",
-      "audio": "assets/audio/atfal/a_salah_five_4.mp3"
+      "audio": "assets/audio/atfal/a_salah_five_4.mp3",
+      "audio_marks": [40, 260, 930, 1300, 2000, 2390, 2870, 4570, 5940, 6240, 7350, 7580]
     },
     {
       "type": "reward",

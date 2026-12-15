@@ -17,7 +17,8 @@
         "لا يكتب رأيه أبدًا"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun2/t_1fd3a62d7df3.mp3"
+      "audio": "assets/audio/murahiqun2/t_1fd3a62d7df3.mp3",
+      "audio_marks": [0, 708]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "نتائج مباراة الأمس: فوز الفريق الأزرق 2-1"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun2/t_0a5024c029bd.mp3"
+      "audio": "assets/audio/murahiqun2/t_0a5024c029bd.mp3",
+      "audio_marks": [0, 325, 789]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "دقة"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun2/t_ba0b52468d08.mp3"
+      "audio": "assets/audio/murahiqun2/t_ba0b52468d08.mp3",
+      "audio_marks": [0, 743, 1115, 1939, 2914, 3181, 3657, 4180]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "نشتم كاتبه"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun2/t_d7cc8ac84276.mp3"
+      "audio": "assets/audio/murahiqun2/t_d7cc8ac84276.mp3",
+      "audio_marks": [0, 372, 1080, 1382, 2009]
     },
     {
       "type": "reward",

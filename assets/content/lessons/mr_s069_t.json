@@ -17,7 +17,8 @@
         "قال"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_ccebf82b2fee.mp3"
+      "audio": "assets/audio/murahiqun/t_ccebf82b2fee.mp3",
+      "audio_marks": [0, 592, 987, 1416, 2136, 2752, 3053, 3390, 3657]
     },
     {
       "type": "choose",
@@ -29,7 +30,8 @@
       ],
       "answer": 2,
       "prompt": "❓",
-      "audio": "assets/audio/murahiqun/t_34043dc4f9c8.mp3"
+      "audio": "assets/audio/murahiqun/t_34043dc4f9c8.mp3",
+      "audio_marks": [20, 260, 600, 960, 1420, 3140, 3350, 4780, 5090, 6210, 6500, 7420, 7650, 8030, 8840, 9290]
     },
     {
       "type": "choose",
@@ -40,7 +42,8 @@
         "تعبًا"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_9fc75f495849.mp3"
+      "audio": "assets/audio/murahiqun/t_9fc75f495849.mp3",
+      "audio_marks": [0, 337, 685, 1428, 2229, 3181, 4540, 4772, 5956, 6235]
     },
     {
       "type": "choose",
@@ -51,7 +54,8 @@
         "أسخر منه"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_d65e8e54aaf6.mp3"
+      "audio": "assets/audio/murahiqun/t_d65e8e54aaf6.mp3",
+      "audio_marks": [0, 639, 1161, 1962, 2171, 2601, 3692, 3808, 4156, 4632, 5944, 7036, 7303, 8348, 8568, 9021]
     },
     {
       "type": "choose",
@@ -62,7 +66,8 @@
         "ثَلَاثَ"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_f4e2c7df50ff.mp3"
+      "audio": "assets/audio/murahiqun/t_f4e2c7df50ff.mp3",
+      "audio_marks": [30, 1140, 1700, 2430]
     },
     {
       "type": "choose",
@@ -73,7 +78,8 @@
         "اسْتِخْدَامٌ"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_4bfbb0885bdc.mp3"
+      "audio": "assets/audio/murahiqun/t_4bfbb0885bdc.mp3",
+      "audio_marks": [40, 480, 1260, 1600]
     },
     {
       "type": "choose",
@@ -84,7 +90,8 @@
         "جَاءَ الجُنْدِيُّ"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_14b92d6dc88a.mp3"
+      "audio": "assets/audio/murahiqun/t_14b92d6dc88a.mp3",
+      "audio_marks": [50, 340, 830, 1220]
     },
     {
       "type": "choose",
@@ -95,7 +102,8 @@
         "عند الغروب"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_40edd2511eab.mp3"
+      "audio": "assets/audio/murahiqun/t_40edd2511eab.mp3",
+      "audio_marks": [150, 900, 1310, 1760, 3880, 4760, 6550, 7040, 7670, 8440, 9150, 9830, 11940, 12250, 12990]
     },
     {
       "type": "reward",

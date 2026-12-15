@@ -22,7 +22,8 @@
       ],
       "answer": 0,
       "prompt": "⌛",
-      "audio": "assets/audio/murahiqun2/t_d320eea614a6.mp3"
+      "audio": "assets/audio/murahiqun2/t_d320eea614a6.mp3",
+      "audio_marks": [0, 197, 952, 2136, 2833, 4226, 4760, 4981, 6165, 6803, 8069, 8336, 8777, 9880, 10124, 10728]
     },
     {
       "type": "choose",
@@ -34,7 +35,8 @@
       ],
       "answer": 1,
       "prompt": "📉",
-      "audio": "assets/audio/murahiqun2/t_b11e5adfee2c.mp3"
+      "audio": "assets/audio/murahiqun2/t_b11e5adfee2c.mp3",
+      "audio_marks": [0, 360, 1335, 2984, 4017, 4284, 5399, 6060, 6281, 6711, 8197, 8406]
     },
     {
       "type": "choose",
@@ -46,7 +48,8 @@
       ],
       "answer": 2,
       "prompt": "📅",
-      "audio": "assets/audio/murahiqun2/t_97ffb8de230c.mp3"
+      "audio": "assets/audio/murahiqun2/t_97ffb8de230c.mp3",
+      "audio_marks": [0, 546, 1138, 2844, 3355, 3727, 4992, 5248, 5921, 6200, 7314, 7570, 8440, 9369, 10240, 11029]
     },
     {
       "type": "reward",

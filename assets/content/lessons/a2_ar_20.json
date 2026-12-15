@@ -11,7 +11,8 @@
     {
       "type": "read",
       "prompt": "ذَهَبَ يُوسُفُ مَعَ أُمِّهِ إِلَى السُّوقِ. اشْتَرَتِ الأُمُّ خُضَارًا وَفَاكِهَةً. حَمَلَ يُوسُفُ الكِيسَ الصَّغِيرَ لِيُسَاعِدَ أُمَّهُ.",
-      "audio": "assets/audio/atfal2/t_de0055ad8092.mp3"
+      "audio": "assets/audio/atfal2/t_de0055ad8092.mp3",
+      "audio_marks": [0, 430, 940, 1184, 1834, 2113, 3460, 4110, 4586, 5294, 7163, 7605, 8046, 8522, 9416, 10252]
     },
     {
       "type": "choose",
@@ -22,7 +23,8 @@
         "إلى البحر"
       ],
       "answer": 0,
-      "audio": "assets/audio/atfal2/t_84f99132438f.mp3"
+      "audio": "assets/audio/atfal2/t_84f99132438f.mp3",
+      "audio_marks": [0, 290, 673, 1057]
     },
     {
       "type": "choose",
@@ -33,7 +35,8 @@
         "كتبًا وأقلامًا"
       ],
       "answer": 1,
-      "audio": "assets/audio/atfal2/t_61607d05c0f8.mp3"
+      "audio": "assets/audio/atfal2/t_61607d05c0f8.mp3",
+      "audio_marks": [0, 325, 755]
     },
     {
       "type": "choose",
@@ -44,7 +47,8 @@
         "ليساعد أمه"
       ],
       "answer": 2,
-      "audio": "assets/audio/atfal2/t_b43830bd92c0.mp3"
+      "audio": "assets/audio/atfal2/t_b43830bd92c0.mp3",
+      "audio_marks": [0, 546, 906, 1300]
     },
     {
       "type": "reward",

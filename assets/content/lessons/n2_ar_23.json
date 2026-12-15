@@ -11,7 +11,8 @@
     {
       "type": "read",
       "prompt": "اختلف فريقان في المدرسة على هدف في مباراة كرة القدم. ارتفعت الأصوات، وكاد اللعب أن يتوقف. تقدّم ياسر وقال: «لنسأل الحَكَم ونرضَ بحكمه، فالمباراة للمتعة». وافق الجميع، وقرّر الحكم إعادة الكرة. استمرّ اللعب، وفي النهاية صافح اللاعبون بعضهم وضحكوا.",
-      "audio": "assets/audio/nashia2/t_9a8ad0054db0.mp3"
+      "audio": "assets/audio/nashia2/t_9a8ad0054db0.mp3",
+      "audio_marks": [30, 580, 1220, 1410, 2710, 3010, 3350, 3970, 4620, 5030, 6630, 7320, 8680, 9090, 9590, 9840, 11660, 12200, 12590, 13950, 14490, 14920, 15300, 16640, 18070, 20320, 20700, 22020, 22610, 23170, 23870, 25530, 26440, 28410, 28610, 29200, 29540, 30210, 30980]
     },
     {
       "type": "choose",
@@ -22,7 +23,8 @@
         "على الملعب"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia2/t_a0c719833160.mp3"
+      "audio": "assets/audio/nashia2/t_a0c719833160.mp3",
+      "audio_marks": [0, 360, 662, 1057, 1579]
     },
     {
       "type": "choose",
@@ -33,7 +35,8 @@
         "أن يبدأ الشجار"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia2/t_dca2543a760d.mp3"
+      "audio": "assets/audio/nashia2/t_dca2543a760d.mp3",
+      "audio_marks": [0, 337, 848]
     },
     {
       "type": "choose",
@@ -44,7 +47,8 @@
         "نقبل قراره"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia2/t_d23f1821e5a0.mp3"
+      "audio": "assets/audio/nashia2/t_d23f1821e5a0.mp3",
+      "audio_marks": [0, 557, 1324]
     },
     {
       "type": "choose",
@@ -55,7 +59,8 @@
         "الفوز أهم من الأصحاب"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia2/t_897e202a00a8.mp3"
+      "audio": "assets/audio/nashia2/t_897e202a00a8.mp3",
+      "audio_marks": [0, 372, 1022, 1207]
     },
     {
       "type": "reward",

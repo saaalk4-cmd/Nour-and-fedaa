@@ -17,7 +17,8 @@
         "هدى"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun2/t_96dbad60b756.mp3"
+      "audio": "assets/audio/murahiqun2/t_96dbad60b756.mp3",
+      "audio_marks": [0, 348, 929]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "دعي"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun2/t_96dbad60b756.mp3"
+      "audio": "assets/audio/murahiqun2/t_96dbad60b756.mp3",
+      "audio_marks": [0, 348, 929]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "مستشفي"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun2/t_96dbad60b756.mp3"
+      "audio": "assets/audio/murahiqun2/t_96dbad60b756.mp3",
+      "audio_marks": [0, 348, 929]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "قائمة"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun2/t_d195ab677164.mp3"
+      "audio": "assets/audio/murahiqun2/t_d195ab677164.mp3",
+      "audio_marks": [0, 406, 917, 1091, 2171, 2682, 3982]
     },
     {
       "type": "reward",

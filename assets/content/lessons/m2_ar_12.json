@@ -17,7 +17,8 @@
         "لا علاقة له بالمحتوى"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun2/t_95330ac766d7.mp3"
+      "audio": "assets/audio/murahiqun2/t_95330ac766d7.mp3",
+      "audio_marks": [0, 615, 1207]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "الظل"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun2/t_01e38356a988.mp3"
+      "audio": "assets/audio/murahiqun2/t_01e38356a988.mp3",
+      "audio_marks": [0, 813, 1219, 2032, 2786, 3553, 4145, 4656, 6107, 6676]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "دعم الفكرة الرئيسة"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun2/t_dc04595d670c.mp3"
+      "audio": "assets/audio/murahiqun2/t_dc04595d670c.mp3",
+      "audio_marks": [0, 813, 906, 1544]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "يضيف آراء جديدة"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun2/t_29b084d06d7b.mp3"
+      "audio": "assets/audio/murahiqun2/t_29b084d06d7b.mp3",
+      "audio_marks": [0, 848]
     },
     {
       "type": "reward",

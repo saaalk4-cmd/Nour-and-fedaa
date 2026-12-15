@@ -17,7 +17,8 @@
         "بِنْتٌ"
       ],
       "answer": 1,
-      "audio": "assets/audio/atfal2/t_9c27868e22c2.mp3"
+      "audio": "assets/audio/atfal2/t_9c27868e22c2.mp3",
+      "audio_marks": [20, 350, 890, 1460, 2430, 3200]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "مَدْرَسَةٌ"
       ],
       "answer": 2,
-      "audio": "assets/audio/atfal2/t_9c27868e22c2.mp3"
+      "audio": "assets/audio/atfal2/t_9c27868e22c2.mp3",
+      "audio_marks": [20, 350, 890, 1460, 2430, 3200]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "حُوتٌ"
       ],
       "answer": 0,
-      "audio": "assets/audio/atfal2/t_9c27868e22c2.mp3"
+      "audio": "assets/audio/atfal2/t_9c27868e22c2.mp3",
+      "audio_marks": [20, 350, 890, 1460, 2430, 3200]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "سَبْتٌ"
       ],
       "answer": 1,
-      "audio": "assets/audio/atfal2/t_9c27868e22c2.mp3"
+      "audio": "assets/audio/atfal2/t_9c27868e22c2.mp3",
+      "audio_marks": [20, 350, 890, 1460, 2430, 3200]
     },
     {
       "type": "reward",

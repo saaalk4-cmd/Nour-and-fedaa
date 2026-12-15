@@ -17,7 +17,8 @@
         "مُجْتَهِدُونَ"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_b968cbf46c3e.mp3"
+      "audio": "assets/audio/nashia/t_b968cbf46c3e.mp3",
+      "audio_marks": [30, 1350, 2030, 2670]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "صَغِيرَانِ"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_babf494598bb.mp3"
+      "audio": "assets/audio/nashia/t_babf494598bb.mp3",
+      "audio_marks": [20, 1140, 1650, 2340]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "عَالِيَاتٌ"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_abfb14b3c99d.mp3"
+      "audio": "assets/audio/nashia/t_abfb14b3c99d.mp3",
+      "audio_marks": [20, 1250, 1500, 2350, 3020]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "التذكير والتأنيث والعدد"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_87d76a0f52ea.mp3"
+      "audio": "assets/audio/nashia/t_87d76a0f52ea.mp3",
+      "audio_marks": [90, 630, 1240, 1960]
     },
     {
       "type": "reward",

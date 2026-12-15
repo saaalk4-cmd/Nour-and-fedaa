@@ -17,7 +17,8 @@
         "فيها أطول كلمة"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun2/t_63cb4fa47509.mp3"
+      "audio": "assets/audio/murahiqun2/t_63cb4fa47509.mp3",
+      "audio_marks": [0, 766, 1811, 1927, 2624, 2856]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "الكرة مستديرة."
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun2/t_4a6561ab812c.mp3"
+      "audio": "assets/audio/murahiqun2/t_4a6561ab812c.mp3",
+      "audio_marks": [0, 337, 871, 1393, 1985, 2682, 2891]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "أحب لون السماء الأزرق."
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun2/t_6b1b08332510.mp3"
+      "audio": "assets/audio/murahiqun2/t_6b1b08332510.mp3",
+      "audio_marks": [0, 372, 929, 1173, 1718, 2485, 2682, 3239]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "تكرّر العنوان"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun2/t_ae0b14c9df4a.mp3"
+      "audio": "assets/audio/murahiqun2/t_ae0b14c9df4a.mp3",
+      "audio_marks": [0, 244, 778, 1219]
     },
     {
       "type": "reward",

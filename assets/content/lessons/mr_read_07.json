@@ -11,7 +11,8 @@
     {
       "type": "read",
       "prompt": "طلبت المعلّمة من كل مجموعة أن تصنع نموذجًا للمجموعة الشمسية. في مجموعة ليلى كان كل طالب يريد أن يعمل وحده، فضاع يومان في الجدال. ثم اقترحت ليلى أن يأخذ كل واحد مهمّة: واحد يقيس، وآخر يلوّن، وثالث يكتب البطاقات. انتهى النموذج قبل الموعد بيوم، وحين أثنت المعلّمة على ليلى قالت: «النجاح للمجموعة كلها، لا لي وحدي».",
-      "audio": "assets/audio/murahiqun/t_4ff25be78ac5.mp3"
+      "audio": "assets/audio/murahiqun/t_4ff25be78ac5.mp3",
+      "audio_marks": [90, 560, 1390, 1700, 1940, 2690, 2980, 3460, 4350, 5250, 6750, 6970, 7680, 8570, 8910, 9200, 9650, 10070, 10330, 10780, 11990, 12430, 12910, 13120, 14870, 15140, 15890, 16650, 16930, 17410, 17680, 18110, 19310, 19830, 20840, 21360, 22920, 23470, 24000, 25660, 26150, 26870, 27190, 27720, 28980, 29350, 29810, 30610, 30890, 31260, 32410, 32960, 33930, 34700, 34920, 35150]
     },
     {
       "type": "choose",
@@ -22,7 +23,8 @@
         "خريطة للمدينة"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_36dc993ab332.mp3"
+      "audio": "assets/audio/murahiqun/t_36dc993ab332.mp3",
+      "audio_marks": [0, 395, 824, 1649, 1834]
     },
     {
       "type": "choose",
@@ -33,7 +35,8 @@
         "لأن الألوان نفدت"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_00db7a861eed.mp3"
+      "audio": "assets/audio/murahiqun/t_00db7a861eed.mp3",
+      "audio_marks": [0, 476, 743]
     },
     {
       "type": "choose",
@@ -44,7 +47,8 @@
         "أن يأخذ كل واحد مهمّة"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_acb1b8166407.mp3"
+      "audio": "assets/audio/murahiqun/t_acb1b8166407.mp3",
+      "audio_marks": [0, 360, 917]
     },
     {
       "type": "choose",
@@ -55,7 +59,8 @@
         "لم يساعدني أحد"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_81c878a34cad.mp3"
+      "audio": "assets/audio/murahiqun/t_81c878a34cad.mp3",
+      "audio_marks": [0, 499, 917, 1776, 2136, 2624, 3030]
     },
     {
       "type": "reward",

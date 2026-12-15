@@ -16,7 +16,8 @@
         "قمرية"
       ],
       "answer": 1,
-      "audio": "assets/audio/atfal/t_985687d149ec.mp3"
+      "audio": "assets/audio/atfal/t_985687d149ec.mp3",
+      "audio_marks": [140, 1200]
     },
     {
       "type": "choose",
@@ -38,7 +39,8 @@
       ],
       "answer": 0,
       "prompt": "🕋",
-      "audio": "assets/audio/atfal/t_0554d96952b1.mp3"
+      "audio": "assets/audio/atfal/t_0554d96952b1.mp3",
+      "audio_marks": [60, 370, 680, 1290, 1490, 2660, 3000, 3980, 4210, 4550, 5470, 5720, 6070]
     },
     {
       "type": "choose",
@@ -50,7 +52,8 @@
       ],
       "answer": 0,
       "prompt": "👥",
-      "audio": "assets/audio/atfal/t_1a942af64a9f.mp3"
+      "audio": "assets/audio/atfal/t_1a942af64a9f.mp3",
+      "audio_marks": [30, 670, 1830, 2260, 3450, 3680, 4110, 4590, 5660, 6110, 7270, 7460, 7880, 8830, 9000, 9160]
     },
     {
       "type": "reward",

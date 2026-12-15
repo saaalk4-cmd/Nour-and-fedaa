@@ -9,6 +9,7 @@ import 'package:buraq/data/quran/quran_source.dart';
 import 'package:buraq/data/repositories/settings_repository.dart';
 import 'package:buraq/domain/age_band.dart';
 import 'package:buraq/domain/lesson.dart';
+import 'package:buraq/domain/read_along.dart';
 import 'package:buraq/data/models/child.dart';
 import 'package:buraq/domain/story.dart';
 import 'package:buraq/domain/story_shelf.dart';

@@ -17,7 +17,8 @@
         "الكتب"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia2/t_61ea40bc6aab.mp3"
+      "audio": "assets/audio/nashia2/t_61ea40bc6aab.mp3",
+      "audio_marks": [0, 406, 801]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "أرى أن القراءة أجمل هواية."
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia2/t_7b0bbb7d4b91.mp3"
+      "audio": "assets/audio/nashia2/t_7b0bbb7d4b91.mp3",
+      "audio_marks": [0, 372, 906, 1289, 1579]
     },
     {
       "type": "choose",
@@ -40,7 +42,8 @@
       ],
       "answer": 1,
       "prompt": "✨",
-      "audio": "assets/audio/nashia2/t_ef2560802d72.mp3"
+      "audio": "assets/audio/nashia2/t_ef2560802d72.mp3",
+      "audio_marks": [0, 244, 546, 731, 1231, 2450, 2856, 3750, 4029, 4365, 4830, 5016, 6095, 6409, 6920, 7256]
     },
     {
       "type": "choose",
@@ -52,7 +55,8 @@
       ],
       "answer": 0,
       "prompt": "🫀",
-      "audio": "assets/audio/nashia2/t_44403b99e741.mp3"
+      "audio": "assets/audio/nashia2/t_44403b99e741.mp3",
+      "audio_marks": [30, 580, 1060, 1550, 3360, 4220, 4450, 6360, 7040, 8490, 8680, 9960, 10180]
     },
     {
       "type": "reward",

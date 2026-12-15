@@ -17,7 +17,8 @@
         "الدرسَ"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_2c779706b462.mp3"
+      "audio": "assets/audio/murahiqun/t_2c779706b462.mp3",
+      "audio_marks": [90, 300, 1480, 1860, 2540, 3590, 3820]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "القصةَ"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_25ac7684abfc.mp3"
+      "audio": "assets/audio/murahiqun/t_25ac7684abfc.mp3",
+      "audio_marks": [40, 310, 1400, 1830, 2390, 3560, 3700, 4320]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "لا يوجد"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_b4b3d2b71a68.mp3"
+      "audio": "assets/audio/murahiqun/t_b4b3d2b71a68.mp3",
+      "audio_marks": [30, 270, 1100, 1450, 2740, 2920]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "الكسرة"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_39c129334ece.mp3"
+      "audio": "assets/audio/murahiqun/t_39c129334ece.mp3",
+      "audio_marks": [20, 240, 840, 1210, 1790]
     },
     {
       "type": "choose",
@@ -61,7 +65,8 @@
         "السكون"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_bc4c7f13fbea.mp3"
+      "audio": "assets/audio/murahiqun/t_bc4c7f13fbea.mp3",
+      "audio_marks": [20, 250, 870, 1250, 1990, 2250]
     },
     {
       "type": "reward",

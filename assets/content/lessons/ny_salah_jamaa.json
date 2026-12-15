@@ -21,7 +21,8 @@
         "بخمس"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_507f14d344dc.mp3"
+      "audio": "assets/audio/nashia/t_507f14d344dc.mp3",
+      "audio_marks": [0, 530, 2110, 2650, 3180, 3700, 4140, 5800, 6350, 7600, 7890, 8730, 9050]
     },
     {
       "type": "choose",
@@ -32,7 +33,8 @@
         "في المسجد"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_68919b6c1ab1.mp3"
+      "audio": "assets/audio/nashia/t_68919b6c1ab1.mp3",
+      "audio_marks": [60, 1200, 1430, 1800, 3040, 3300, 4450, 4620, 5610, 5800, 5990]
     },
     {
       "type": "choose",
@@ -43,7 +45,8 @@
         "عبد الله بن عمر"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_52a1b9fcbdcc.mp3"
+      "audio": "assets/audio/nashia/t_52a1b9fcbdcc.mp3",
+      "audio_marks": [0, 279, 464, 1753, 2101, 3309, 3611, 4017, 4226, 5352, 5619, 5968, 6385, 6583]
     },
     {
       "type": "reward",

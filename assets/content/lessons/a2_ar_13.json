@@ -43,7 +43,8 @@
       ],
       "answer": 2,
       "prompt": "🐱",
-      "audio": "assets/audio/atfal2/t_319423f8e06e.mp3"
+      "audio": "assets/audio/atfal2/t_319423f8e06e.mp3",
+      "audio_marks": [0, 337, 882, 975]
     },
     {
       "type": "reward",

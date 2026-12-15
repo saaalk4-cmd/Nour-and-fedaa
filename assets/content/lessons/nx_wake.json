@@ -22,7 +22,8 @@
       ],
       "answer": 0,
       "prompt": "🌅",
-      "audio": "assets/audio/nashia/t_a48d6c11023e.mp3"
+      "audio": "assets/audio/nashia/t_a48d6c11023e.mp3",
+      "audio_marks": [30, 420, 730, 1180, 2850, 3250, 4260, 4600, 4840, 6080, 6590, 6980, 7350, 7970, 8360, 8600, 9260, 10460, 11680, 11900, 12480, 12970, 13840, 14010, 14520]
     },
     {
       "type": "choose",
@@ -34,7 +35,8 @@
       ],
       "answer": 0,
       "prompt": "🛏️",
-      "audio": "assets/audio/nashia/t_de6d265411e4.mp3"
+      "audio": "assets/audio/nashia/t_de6d265411e4.mp3",
+      "audio_marks": [0, 464, 755, 1625, 2078, 2496, 2775, 4319, 4899, 5352, 6548, 6769, 7314, 8371, 8615, 9311]
     },
     {
       "type": "reward",

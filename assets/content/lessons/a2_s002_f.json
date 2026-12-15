@@ -42,7 +42,8 @@
       ],
       "answer": 1,
       "prompt": "🔢",
-      "audio": "assets/audio/atfal2/t_e1eeda0b13f1.mp3"
+      "audio": "assets/audio/atfal2/t_e1eeda0b13f1.mp3",
+      "audio_marks": [0, 279, 1138, 1567, 2218, 2450, 3448, 3553, 5120, 5933, 6188, 6606, 7349, 7581, 8011]
     },
     {
       "type": "reward",

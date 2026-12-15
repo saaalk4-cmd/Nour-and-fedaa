@@ -18,7 +18,8 @@
       ],
       "answer": 1,
       "prompt": "🛏️",
-      "audio": "assets/audio/atfal/a_akhlaq_truth_2.mp3"
+      "audio": "assets/audio/atfal/a_akhlaq_truth_2.mp3",
+      "audio_marks": [0, 660, 1920, 2190, 2860, 4200, 4570, 5900, 6330, 7790, 8200, 9640, 9840, 10540, 11380, 12130, 12360, 12580]
     },
     {
       "type": "choose",
@@ -30,7 +31,8 @@
       ],
       "answer": 2,
       "prompt": "👜",
-      "audio": "assets/audio/atfal/a_akhlaq_respect_3.mp3"
+      "audio": "assets/audio/atfal/a_akhlaq_respect_3.mp3",
+      "audio_marks": [10, 770, 1740, 2570, 3910, 4330, 5520, 6680, 6900, 7430, 8430, 8720]
     },
     {
       "type": "choose",
@@ -42,7 +44,8 @@
       ],
       "answer": 0,
       "prompt": "🧒",
-      "audio": "assets/audio/atfal/a_akhlaq_help_3.mp3"
+      "audio": "assets/audio/atfal/a_akhlaq_help_3.mp3",
+      "audio_marks": [40, 340, 870, 2710, 3060, 4250, 4960, 6020, 6230, 7350, 7600]
     },
     {
       "type": "choose",
@@ -54,7 +57,8 @@
       ],
       "answer": 1,
       "prompt": "🎁",
-      "audio": "assets/audio/atfal/t_ef5c91133bfe.mp3"
+      "audio": "assets/audio/atfal/t_ef5c91133bfe.mp3",
+      "audio_marks": [10, 710, 1350, 2560, 2930, 4030, 4250, 5360, 5550, 6020, 6170, 7170, 7380, 7940]
     },
     {
       "type": "choose",
@@ -65,7 +69,8 @@
         "نَمِرٌ"
       ],
       "answer": 0,
-      "audio": "assets/audio/atfal/t_a5057acf6c03.mp3"
+      "audio": "assets/audio/atfal/t_a5057acf6c03.mp3",
+      "audio_marks": [50, 270, 580, 1100, 1440]
     },
     {
       "type": "choose",
@@ -76,7 +81,8 @@
         "سُوقٌ"
       ],
       "answer": 2,
-      "audio": "assets/audio/atfal/t_e5dc4b581e35.mp3"
+      "audio": "assets/audio/atfal/t_e5dc4b581e35.mp3",
+      "audio_marks": [20, 240, 540, 1060, 1400]
     },
     {
       "type": "reward",

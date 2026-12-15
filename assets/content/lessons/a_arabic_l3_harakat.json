@@ -54,7 +54,8 @@
         "بِ"
       ],
       "answer": 0,
-      "audio": "assets/audio/atfal/a_arabic_l3_harakat_3.mp3"
+      "audio": "assets/audio/atfal/a_arabic_l3_harakat_3.mp3",
+      "audio_marks": [60, 380, 780, 1280, 2290, 3190, 3530, 4300, 4610]
     },
     {
       "type": "reward",

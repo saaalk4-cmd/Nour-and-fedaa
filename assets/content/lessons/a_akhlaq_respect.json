@@ -21,7 +21,8 @@
       ],
       "answer": 1,
       "prompt": "🪑",
-      "audio": "assets/audio/atfal/a_akhlaq_respect_1.mp3"
+      "audio": "assets/audio/atfal/a_akhlaq_respect_1.mp3",
+      "audio_marks": [30, 430, 910, 1600, 1920, 2360, 4020, 4430, 6270, 6670, 7990, 8250, 8760, 9710, 9950]
     },
     {
       "type": "choose",
@@ -33,7 +34,8 @@
       ],
       "answer": 0,
       "prompt": "👂",
-      "audio": "assets/audio/atfal/a_akhlaq_respect_2.mp3"
+      "audio": "assets/audio/atfal/a_akhlaq_respect_2.mp3",
+      "audio_marks": [90, 730, 1200, 2820, 3190, 4630, 5080, 6290, 6520, 8120, 8360, 8860]
     },
     {
       "type": "choose",
@@ -45,7 +47,8 @@
       ],
       "answer": 2,
       "prompt": "👜",
-      "audio": "assets/audio/atfal/a_akhlaq_respect_3.mp3"
+      "audio": "assets/audio/atfal/a_akhlaq_respect_3.mp3",
+      "audio_marks": [10, 770, 1740, 2570, 3910, 4330, 5520, 6680, 6900, 7430, 8430, 8720]
     },
     {
       "type": "reward",

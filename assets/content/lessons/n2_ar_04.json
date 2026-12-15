@@ -27,7 +27,8 @@
         "لأن"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia2/t_4675a9bfec7f.mp3"
+      "audio": "assets/audio/nashia2/t_4675a9bfec7f.mp3",
+      "audio_marks": [0, 337, 964, 1416, 1672, 1916, 2519, 2821, 3146, 3611]
     },
     {
       "type": "choose",
@@ -38,7 +39,8 @@
         "لذلك فرحنا."
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia2/t_007253a73bf8.mp3"
+      "audio": "assets/audio/nashia2/t_007253a73bf8.mp3",
+      "audio_marks": [0, 325, 813, 1370, 2020, 2624, 2786]
     },
     {
       "type": "reward",

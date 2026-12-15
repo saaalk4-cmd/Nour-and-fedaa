@@ -21,7 +21,8 @@
         "يعرفه"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_d05e624708a8.mp3"
+      "audio": "assets/audio/murahiqun/t_d05e624708a8.mp3",
+      "audio_marks": [0, 766, 1033, 1997, 2334, 2728, 3077, 4214, 5224, 5480, 6084, 6293]
     },
     {
       "type": "choose",
@@ -32,7 +33,8 @@
         "أسخر منه"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_d65e8e54aaf6.mp3"
+      "audio": "assets/audio/murahiqun/t_d65e8e54aaf6.mp3",
+      "audio_marks": [0, 639, 1161, 1962, 2171, 2601, 3692, 3808, 4156, 4632, 5944, 7036, 7303, 8348, 8568, 9021]
     },
     {
       "type": "choose",
@@ -43,7 +45,8 @@
         "عبد الله بن عمر"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_b5f936650c72.mp3"
+      "audio": "assets/audio/murahiqun/t_b5f936650c72.mp3",
+      "audio_marks": [0, 255, 453, 1695, 2125, 2322, 3379, 3634, 3994, 4168, 5399, 5642, 5956, 6316, 6536]
     },
     {
       "type": "reward",

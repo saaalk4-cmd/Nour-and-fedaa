@@ -17,7 +17,8 @@
         "اشْتَرَيْتُ"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_09ba08ef948f.mp3"
+      "audio": "assets/audio/murahiqun/t_09ba08ef948f.mp3",
+      "audio_marks": [60, 650, 1440, 2050, 3530]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "زَادَ"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_1ae018a32158.mp3"
+      "audio": "assets/audio/murahiqun/t_1ae018a32158.mp3",
+      "audio_marks": [90, 330, 950, 1730, 2780]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "الإبهام"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_7ba44eeebae5.mp3"
+      "audio": "assets/audio/murahiqun/t_7ba44eeebae5.mp3",
+      "audio_marks": [30, 840]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "الجزم"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_6ab7e05fed8b.mp3"
+      "audio": "assets/audio/murahiqun/t_6ab7e05fed8b.mp3",
+      "audio_marks": [70, 400, 1080, 1280]
     },
     {
       "type": "reward",

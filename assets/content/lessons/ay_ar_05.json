@@ -17,7 +17,8 @@
         "صِ"
       ],
       "answer": 1,
-      "audio": "assets/audio/atfal/t_922bc6cb0c3d.mp3"
+      "audio": "assets/audio/atfal/t_922bc6cb0c3d.mp3",
+      "audio_marks": [60, 390, 800, 1300]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "ضُ"
       ],
       "answer": 2,
-      "audio": "assets/audio/atfal/t_922bc6cb0c3d.mp3"
+      "audio": "assets/audio/atfal/t_922bc6cb0c3d.mp3",
+      "audio_marks": [60, 390, 800, 1300]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "طِ"
       ],
       "answer": 0,
-      "audio": "assets/audio/atfal/t_922bc6cb0c3d.mp3"
+      "audio": "assets/audio/atfal/t_922bc6cb0c3d.mp3",
+      "audio_marks": [60, 390, 800, 1300]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "ظِ"
       ],
       "answer": 1,
-      "audio": "assets/audio/atfal/t_922bc6cb0c3d.mp3"
+      "audio": "assets/audio/atfal/t_922bc6cb0c3d.mp3",
+      "audio_marks": [60, 390, 800, 1300]
     },
     {
       "type": "choose",
@@ -62,7 +66,8 @@
       ],
       "answer": 0,
       "prompt": "صُ",
-      "audio": "assets/audio/atfal/t_7f8ffdd105be.mp3"
+      "audio": "assets/audio/atfal/t_7f8ffdd105be.mp3",
+      "audio_marks": [30, 220, 870, 1170, 1620]
     },
     {
       "type": "reward",

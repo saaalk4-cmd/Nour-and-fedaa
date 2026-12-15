@@ -17,7 +17,8 @@
         "غُفر له ما تقدّم من ذنبه"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_35b4ae802db1.mp3"
+      "audio": "assets/audio/murahiqun/t_35b4ae802db1.mp3",
+      "audio_marks": [0, 279, 859, 952, 2159, 2519, 3553, 3866, 4191, 5050, 5259, 5724, 6037, 6211, 6873, 7036]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "عبد الله بن عمر"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_52a1b9fcbdcc.mp3"
+      "audio": "assets/audio/murahiqun/t_52a1b9fcbdcc.mp3",
+      "audio_marks": [0, 279, 464, 1753, 2101, 3309, 3611, 4017, 4226, 5352, 5619, 5968, 6385, 6583]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "لا حول ولا قوة إلا بالله"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_dd3b50a465e6.mp3"
+      "audio": "assets/audio/murahiqun/t_dd3b50a465e6.mp3",
+      "audio_marks": [40, 210, 690, 1380, 1560, 2960, 3610, 4070, 5260, 5530, 5940, 6860, 7130, 7390, 7780, 8130, 8560, 8950]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "الطريق"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_106383dc6fb0.mp3"
+      "audio": "assets/audio/murahiqun/t_106383dc6fb0.mp3",
+      "audio_marks": [0, 1393, 3135, 4528, 4841, 6049, 6351]
     },
     {
       "type": "choose",
@@ -61,7 +65,8 @@
         "سوف"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_9f5e5badca81.mp3"
+      "audio": "assets/audio/murahiqun/t_9f5e5badca81.mp3",
+      "audio_marks": [40, 310, 940, 1340, 2000, 2440]
     },
     {
       "type": "choose",
@@ -72,7 +77,8 @@
         "مبنيّ دائمًا"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_f2a95125c640.mp3"
+      "audio": "assets/audio/murahiqun/t_f2a95125c640.mp3",
+      "audio_marks": [10, 590]
     },
     {
       "type": "choose",
@@ -83,7 +89,8 @@
         "ممنوعة من الصرف"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_842a52427af9.mp3"
+      "audio": "assets/audio/murahiqun/t_842a52427af9.mp3",
+      "audio_marks": [30, 860]
     },
     {
       "type": "choose",
@@ -94,7 +101,8 @@
         "الدَّرْسُ"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_91f207206d3a.mp3"
+      "audio": "assets/audio/murahiqun/t_91f207206d3a.mp3",
+      "audio_marks": [90, 390, 830, 1720, 2170]
     },
     {
       "type": "reward",

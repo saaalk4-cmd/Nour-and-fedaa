@@ -17,7 +17,8 @@
         "لا يوجد"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_1a96beced9cb.mp3"
+      "audio": "assets/audio/murahiqun/t_1a96beced9cb.mp3",
+      "audio_marks": [10, 210, 1080, 1740, 2820, 2990]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "لا يوجد"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_7632716263f4.mp3"
+      "audio": "assets/audio/murahiqun/t_7632716263f4.mp3",
+      "audio_marks": [40, 240, 840, 1710, 2460, 2660]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "مرفوعان"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_5dfefa87ba02.mp3"
+      "audio": "assets/audio/murahiqun/t_5dfefa87ba02.mp3",
+      "audio_marks": [20, 240, 760, 1570, 2560]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "حرف جر"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_c116fe43e0c4.mp3"
+      "audio": "assets/audio/murahiqun/t_c116fe43e0c4.mp3",
+      "audio_marks": [40, 650, 1300, 1760, 1970, 2450]
     },
     {
       "type": "choose",
@@ -61,7 +65,8 @@
         "اليومَ"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_186a69fad5a1.mp3"
+      "audio": "assets/audio/murahiqun/t_186a69fad5a1.mp3",
+      "audio_marks": [30, 250, 1020, 1570, 2090, 2870, 3080]
     },
     {
       "type": "reward",

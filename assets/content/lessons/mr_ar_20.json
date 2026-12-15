@@ -17,7 +17,8 @@
         "عند الغروب"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_40edd2511eab.mp3"
+      "audio": "assets/audio/murahiqun/t_40edd2511eab.mp3",
+      "audio_marks": [150, 900, 1310, 1760, 3880, 4760, 6550, 7040, 7670, 8440, 9150, 9830, 11940, 12250, 12990]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "راجع دروسه"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_f35221e6f002.mp3"
+      "audio": "assets/audio/murahiqun/t_f35221e6f002.mp3",
+      "audio_marks": [70, 240, 570, 1740, 2140, 2510, 2870]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "حتى المساء"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_b5f0750555e7.mp3"
+      "audio": "assets/audio/murahiqun/t_b5f0750555e7.mp3",
+      "audio_marks": [70, 230, 540, 1820, 2140, 2450, 2870]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "أمر"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_700f189c8fbd.mp3"
+      "audio": "assets/audio/murahiqun/t_700f189c8fbd.mp3",
+      "audio_marks": [170, 960]
     },
     {
       "type": "reward",

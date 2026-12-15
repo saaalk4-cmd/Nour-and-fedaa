@@ -18,7 +18,8 @@
         "كتبَ"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_000f68ac0a29.mp3"
+      "audio": "assets/audio/murahiqun/t_000f68ac0a29.mp3",
+      "audio_marks": [50, 310, 620, 840, 1460]
     },
     {
       "type": "choose",
@@ -29,7 +30,8 @@
         "الواو"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_fbd44ff968e0.mp3"
+      "audio": "assets/audio/murahiqun/t_fbd44ff968e0.mp3",
+      "audio_marks": [0, 520, 830, 1430]
     },
     {
       "type": "choose",
@@ -40,7 +42,8 @@
         "يتأخرونَا"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_0dc48e1db819.mp3"
+      "audio": "assets/audio/murahiqun/t_0dc48e1db819.mp3",
+      "audio_marks": [60, 680, 940]
     },
     {
       "type": "choose",
@@ -51,7 +54,8 @@
         "حذف النون"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_9bc2c3827a25.mp3"
+      "audio": "assets/audio/murahiqun/t_9bc2c3827a25.mp3",
+      "audio_marks": [30, 710, 1330]
     },
     {
       "type": "reward",

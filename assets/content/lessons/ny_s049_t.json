@@ -17,7 +17,8 @@
         "ما نهى الله عنه"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_21d53527d49c.mp3"
+      "audio": "assets/audio/nashia/t_21d53527d49c.mp3",
+      "audio_marks": [180, 940, 1200, 1570, 2520, 3520, 3780, 4790, 4950, 5110, 5380, 5710]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "ضيفه"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_ec99b6e7367a.mp3"
+      "audio": "assets/audio/nashia/t_ec99b6e7367a.mp3",
+      "audio_marks": [110, 810, 1830, 2580, 2760, 3480, 3700]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "التعب"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_6dafea97a2b0.mp3"
+      "audio": "assets/audio/nashia/t_6dafea97a2b0.mp3",
+      "audio_marks": [270, 680, 1300, 1810, 2210, 3110, 4400, 4850, 5680, 5810]
     },
     {
       "type": "choose",
@@ -51,7 +54,8 @@
       ],
       "answer": 0,
       "prompt": "🪙",
-      "audio": "assets/audio/nashia/t_bfae71959a0a.mp3"
+      "audio": "assets/audio/nashia/t_bfae71959a0a.mp3",
+      "audio_marks": [10, 400, 800, 1170, 1490, 1600, 2830, 3340, 5980, 6340, 7580, 7790, 8390, 9450, 9670, 10230, 10540]
     },
     {
       "type": "choose",
@@ -62,7 +66,8 @@
         "جَمِيلَةً"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_24f38098f2e3.mp3"
+      "audio": "assets/audio/nashia/t_24f38098f2e3.mp3",
+      "audio_marks": [40, 1140, 1780, 2520]
     },
     {
       "type": "choose",
@@ -73,7 +78,8 @@
         "عَالِيَاتٌ"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_abfb14b3c99d.mp3"
+      "audio": "assets/audio/nashia/t_abfb14b3c99d.mp3",
+      "audio_marks": [20, 1250, 1500, 2350, 3020]
     },
     {
       "type": "choose",
@@ -84,7 +90,8 @@
         "عَلَى"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_456aa228e270.mp3"
+      "audio": "assets/audio/nashia/t_456aa228e270.mp3",
+      "audio_marks": [30, 1240, 1600, 2900, 3620]
     },
     {
       "type": "choose",
@@ -95,7 +102,8 @@
         "منصوبًا"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_093f5177bf06.mp3"
+      "audio": "assets/audio/nashia/t_093f5177bf06.mp3",
+      "audio_marks": [20, 550, 980, 1410, 1860]
     },
     {
       "type": "reward",

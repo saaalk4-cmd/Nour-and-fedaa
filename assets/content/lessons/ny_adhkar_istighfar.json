@@ -21,7 +21,8 @@
         "عشر مرات"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_32eaa776f69a.mp3"
+      "audio": "assets/audio/nashia/t_32eaa776f69a.mp3",
+      "audio_marks": [80, 300, 650, 960, 1370, 2920, 3580, 3760, 5240, 5650, 5850, 6330, 7560, 7810, 8230, 9280, 9520, 9890]
     },
     {
       "type": "choose",
@@ -32,7 +33,8 @@
         "أذكره"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_c2c86e95568f.mp3"
+      "audio": "assets/audio/nashia/t_c2c86e95568f.mp3",
+      "audio_marks": [150, 470, 1260, 1620, 2370, 3580, 3770, 4170, 5340, 5530]
     },
     {
       "type": "choose",
@@ -43,7 +45,8 @@
         "أبو هريرة"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_7cd5a1c399ab.mp3"
+      "audio": "assets/audio/nashia/t_7cd5a1c399ab.mp3",
+      "audio_marks": [50, 250, 480, 2040, 3610, 3790, 4110, 4320, 5220, 5420, 5710]
     },
     {
       "type": "reward",

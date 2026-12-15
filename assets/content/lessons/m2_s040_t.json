@@ -17,7 +17,8 @@
         "تأخرتُ لأسباب لها أسباب."
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun2/t_039abfcde466.mp3"
+      "audio": "assets/audio/murahiqun2/t_039abfcde466.mp3",
+      "audio_marks": [0, 348, 987]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "الفصحى الواضحة"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun2/t_0add9db7c410.mp3"
+      "audio": "assets/audio/murahiqun2/t_0add9db7c410.mp3",
+      "audio_marks": [0, 325, 1347, 2009, 2740]
     },
     {
       "type": "choose",
@@ -40,7 +42,8 @@
       ],
       "answer": 0,
       "prompt": "🛑",
-      "audio": "assets/audio/murahiqun2/t_ee831f9f8e67.mp3"
+      "audio": "assets/audio/murahiqun2/t_ee831f9f8e67.mp3",
+      "audio_marks": [0, 255, 813, 1289, 1544, 2032, 2519, 2728, 4818, 5259, 6084, 6339, 6745, 7303, 7523, 7930]
     },
     {
       "type": "choose",
@@ -52,7 +55,8 @@
       ],
       "answer": 1,
       "prompt": "📱",
-      "audio": "assets/audio/murahiqun2/t_e9dbb9baefd6.mp3"
+      "audio": "assets/audio/murahiqun2/t_e9dbb9baefd6.mp3",
+      "audio_marks": [0, 662, 1289, 2055, 2415, 3483, 4342, 5851, 6571, 6943, 7303, 8661, 8975, 9613, 10159, 10995, 11285, 11459, 11796]
     },
     {
       "type": "reward",

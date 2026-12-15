@@ -19,7 +19,8 @@
       ],
       "answer": 0,
       "prompt": "🌍",
-      "audio": "assets/audio/atfal/a_aqeedah_tawhid_0.mp3"
+      "audio": "assets/audio/atfal/a_aqeedah_tawhid_0.mp3",
+      "audio_marks": [10, 280, 900, 1390, 1660, 2920, 3930, 4240, 5320, 5590]
     },
     {
       "type": "choose",
@@ -31,7 +32,8 @@
       ],
       "answer": 1,
       "prompt": "☝️",
-      "audio": "assets/audio/atfal/a_aqeedah_tawhid_1.mp3"
+      "audio": "assets/audio/atfal/a_aqeedah_tawhid_1.mp3",
+      "audio_marks": [30, 410, 870, 1120, 2590, 3590, 3810, 4280, 4660, 4880]
     },
     {
       "type": "choose",
@@ -43,7 +45,8 @@
       ],
       "answer": 2,
       "prompt": "🌙",
-      "audio": "assets/audio/atfal/a_aqeedah_tawhid_2.mp3"
+      "audio": "assets/audio/atfal/a_aqeedah_tawhid_2.mp3",
+      "audio_marks": [30, 280, 2070, 3710, 3930, 5130, 5360, 5860]
     },
     {
       "type": "reward",

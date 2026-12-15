@@ -17,7 +17,8 @@
         "بأيّ يد"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_23f4ccd2c5f4.mp3"
+      "audio": "assets/audio/nashia/t_23f4ccd2c5f4.mp3",
+      "audio_marks": [40, 460, 690, 2060, 3110, 3310, 4440, 4660, 5080]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "النشور"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_c9cfbfe6de72.mp3"
+      "audio": "assets/audio/nashia/t_c9cfbfe6de72.mp3",
+      "audio_marks": [990, 1000, 1610, 2770, 4180, 4400, 5440, 5680]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "الله أكبر"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_35767fc1bcb1.mp3"
+      "audio": "assets/audio/nashia/t_35767fc1bcb1.mp3",
+      "audio_marks": [40, 400, 800, 1400, 2440, 2980, 3650, 3880, 4390, 5140, 5330, 5690]
     },
     {
       "type": "choose",
@@ -51,7 +54,8 @@
       ],
       "answer": 1,
       "prompt": "⚖️",
-      "audio": "assets/audio/nashia/t_28fcd0e45e77.mp3"
+      "audio": "assets/audio/nashia/t_28fcd0e45e77.mp3",
+      "audio_marks": [60, 950, 2070, 3560, 3730, 4700, 5040]
     },
     {
       "type": "choose",
@@ -62,7 +66,8 @@
         "نَمْ"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_1f180b8d8ec2.mp3"
+      "audio": "assets/audio/nashia/t_1f180b8d8ec2.mp3",
+      "audio_marks": [50, 310, 620]
     },
     {
       "type": "choose",
@@ -73,7 +78,8 @@
         "يَشْرَبُ"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_8767dfaa5194.mp3"
+      "audio": "assets/audio/nashia/t_8767dfaa5194.mp3",
+      "audio_marks": [40, 1450, 1900, 2970, 3810]
     },
     {
       "type": "choose",
@@ -84,7 +90,8 @@
         "وصف شيء"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_d708bef8941c.mp3"
+      "audio": "assets/audio/nashia/t_d708bef8941c.mp3",
+      "audio_marks": [50, 760, 1120, 1620]
     },
     {
       "type": "choose",
@@ -95,7 +102,8 @@
         "ماضٍ"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_bd886e455d83.mp3"
+      "audio": "assets/audio/nashia/t_bd886e455d83.mp3",
+      "audio_marks": [110, 830]
     },
     {
       "type": "reward",

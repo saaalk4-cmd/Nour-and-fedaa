@@ -17,7 +17,8 @@
         "وَقَفْتُ"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_d12d2d935fee.mp3"
+      "audio": "assets/audio/murahiqun/t_d12d2d935fee.mp3",
+      "audio_marks": [80, 360, 1000, 1880, 3160, 3860]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "سبب الفعل"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_b3b37650a0ef.mp3"
+      "audio": "assets/audio/murahiqun/t_b3b37650a0ef.mp3",
+      "audio_marks": [40, 740, 1350]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "يَرْغَبُ"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_b4014d490948.mp3"
+      "audio": "assets/audio/murahiqun/t_b4014d490948.mp3",
+      "audio_marks": [40, 970, 1670, 2550, 2790]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "الجزم"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_7115575fc4c3.mp3"
+      "audio": "assets/audio/murahiqun/t_7115575fc4c3.mp3",
+      "audio_marks": [50, 400, 1060]
     },
     {
       "type": "reward",

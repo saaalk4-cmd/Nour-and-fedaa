@@ -31,7 +31,8 @@
       ],
       "answer": 0,
       "prompt": "🌳",
-      "audio": "assets/audio/murahiqun/t_f5484f809287.mp3"
+      "audio": "assets/audio/murahiqun/t_f5484f809287.mp3",
+      "audio_marks": [0, 418, 813, 1045, 1591, 1927, 2392, 3971, 4400, 4644, 5306, 5619, 7059, 7349, 7779, 8591, 8858, 9033]
     },
     {
       "type": "reward",

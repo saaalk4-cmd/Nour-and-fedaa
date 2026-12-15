@@ -28,7 +28,8 @@
       ],
       "answer": 1,
       "prompt": "📖",
-      "audio": "assets/audio/murahiqun/t_04c2d6f227e1.mp3"
+      "audio": "assets/audio/murahiqun/t_04c2d6f227e1.mp3",
+      "audio_marks": [0, 569, 720, 1277, 1614, 2415, 2670, 3553, 3831]
     },
     {
       "type": "reward",

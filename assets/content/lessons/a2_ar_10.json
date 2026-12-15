@@ -17,7 +17,8 @@
         "بَيْتٌ"
       ],
       "answer": 2,
-      "audio": "assets/audio/atfal2/t_7efaacd74486.mp3"
+      "audio": "assets/audio/atfal2/t_7efaacd74486.mp3",
+      "audio_marks": [50, 360, 890, 1420, 2130, 2860]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "بَطَّةٌ"
       ],
       "answer": 0,
-      "audio": "assets/audio/atfal2/t_7efaacd74486.mp3"
+      "audio": "assets/audio/atfal2/t_7efaacd74486.mp3",
+      "audio_marks": [50, 360, 890, 1420, 2130, 2860]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "نَحْلَةٌ"
       ],
       "answer": 1,
-      "audio": "assets/audio/atfal2/t_7efaacd74486.mp3"
+      "audio": "assets/audio/atfal2/t_7efaacd74486.mp3",
+      "audio_marks": [50, 360, 890, 1420, 2130, 2860]
     },
     {
       "type": "choose",
@@ -51,7 +54,8 @@
       ],
       "answer": 2,
       "prompt": "🌳",
-      "audio": "assets/audio/atfal2/t_a645b0e04862.mp3"
+      "audio": "assets/audio/atfal2/t_a645b0e04862.mp3",
+      "audio_marks": [0, 418, 906, 1347, 1823]
     },
     {
       "type": "reward",

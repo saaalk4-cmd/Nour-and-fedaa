@@ -11,7 +11,8 @@
     {
       "type": "read",
       "prompt": "انتشرت صورة لشلال ضخم وسط الصحراء مع عبارة: «اكتشاف مذهل اليوم!». بحث أحد الطلاب عن الصورة، فوجد أنها منشورة قبل خمس سنوات في موقع للتصميم، وأنها مركّبة من صورتين. لم يكن هناك أي اكتشاف.",
-      "audio": "assets/audio/murahiqun2/t_df7abb4aad35.mp3"
+      "audio": "assets/audio/murahiqun2/t_df7abb4aad35.mp3",
+      "audio_marks": [0, 673, 1173, 1881, 2357, 2752, 3982, 4423, 5306, 6235, 6780, 8034, 8475, 8812, 9369, 9532, 11134, 11703, 12144, 12875, 13305, 13688, 14733, 15047, 15569, 16858, 17485, 18228, 18425, 19876, 20108, 20376, 20759, 20956]
     },
     {
       "type": "choose",
@@ -22,7 +23,8 @@
         "سأل صديقًا واحدًا"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun2/t_530f00fbd0b9.mp3"
+      "audio": "assets/audio/murahiqun2/t_530f00fbd0b9.mp3",
+      "audio_marks": [0, 395, 789, 1324, 1892]
     },
     {
       "type": "choose",
@@ -33,7 +35,8 @@
         "أنها قديمة ومركّبة"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun2/t_048fe8202612.mp3"
+      "audio": "assets/audio/murahiqun2/t_048fe8202612.mp3",
+      "audio_marks": [0, 406]
     },
     {
       "type": "choose",
@@ -44,7 +47,8 @@
         "أنها بلا ألوان"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun2/t_1f7d5e780d7d.mp3"
+      "audio": "assets/audio/murahiqun2/t_1f7d5e780d7d.mp3",
+      "audio_marks": [0, 163, 511, 836, 1474]
     },
     {
       "type": "choose",
@@ -55,7 +59,8 @@
         "لا نشاهد الصور"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun2/t_4beb2dbb2169.mp3"
+      "audio": "assets/audio/murahiqun2/t_4beb2dbb2169.mp3",
+      "audio_marks": [0]
     },
     {
       "type": "reward",

@@ -17,7 +17,8 @@
         "حَضَرَ المُعَلِّمُ"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_200c2bc055b5.mp3"
+      "audio": "assets/audio/nashia/t_200c2bc055b5.mp3",
+      "audio_marks": [20, 370, 970]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "حرف جر"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_db7fc187d22f.mp3"
+      "audio": "assets/audio/nashia/t_db7fc187d22f.mp3",
+      "audio_marks": [80, 610, 1310, 2120]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "القَفَصُ وَاسِعٌ"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_200c2bc055b5.mp3"
+      "audio": "assets/audio/nashia/t_200c2bc055b5.mp3",
+      "audio_marks": [20, 370, 970]
     },
     {
       "type": "choose",
@@ -49,7 +52,8 @@
         "فعلية"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_0d359935e428.mp3"
+      "audio": "assets/audio/nashia/t_0d359935e428.mp3",
+      "audio_marks": [110, 470, 1050]
     },
     {
       "type": "reward",

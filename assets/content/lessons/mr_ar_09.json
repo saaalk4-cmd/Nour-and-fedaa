@@ -17,7 +17,8 @@
         "الدَّرْسُ"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_91f207206d3a.mp3"
+      "audio": "assets/audio/murahiqun/t_91f207206d3a.mp3",
+      "audio_marks": [90, 390, 830, 1720, 2170]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "الأمر"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_994baefa4e5c.mp3"
+      "audio": "assets/audio/murahiqun/t_994baefa4e5c.mp3",
+      "audio_marks": [40, 650, 920, 1390, 2800, 3450]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "الجر"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_70bee45c3606.mp3"
+      "audio": "assets/audio/murahiqun/t_70bee45c3606.mp3",
+      "audio_marks": [120, 460, 870]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "شُرِحَ"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_4447274cac88.mp3"
+      "audio": "assets/audio/murahiqun/t_4447274cac88.mp3",
+      "audio_marks": [50, 670, 1510, 1780]
     },
     {
       "type": "reward",

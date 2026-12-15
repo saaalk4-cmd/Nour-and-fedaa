@@ -17,7 +17,8 @@
         "غُ"
       ],
       "answer": 0,
-      "audio": "assets/audio/atfal/t_be8c27b85417.mp3"
+      "audio": "assets/audio/atfal/t_be8c27b85417.mp3",
+      "audio_marks": [60, 380, 770, 1240]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "مِ"
       ],
       "answer": 2,
-      "audio": "assets/audio/atfal/t_be8c27b85417.mp3"
+      "audio": "assets/audio/atfal/t_be8c27b85417.mp3",
+      "audio_marks": [60, 380, 770, 1240]
     },
     {
       "type": "choose",
@@ -40,7 +42,8 @@
       ],
       "answer": 0,
       "prompt": "🦶",
-      "audio": "assets/audio/atfal/a_salah_wudu_4.mp3"
+      "audio": "assets/audio/atfal/a_salah_wudu_4.mp3",
+      "audio_marks": [40, 250, 570, 780, 2260, 3460, 3630, 4530, 4710]
     },
     {
       "type": "choose",
@@ -52,7 +55,8 @@
       ],
       "answer": 1,
       "prompt": "🧃",
-      "audio": "assets/audio/atfal/a_akhlaq_clean_2.mp3"
+      "audio": "assets/audio/atfal/a_akhlaq_clean_2.mp3",
+      "audio_marks": [30, 690, 1130, 2410, 2730, 3090, 4680, 4970, 6040, 6260, 6480, 6890, 8290, 8570, 9010]
     },
     {
       "type": "reward",

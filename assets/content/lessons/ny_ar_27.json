@@ -17,7 +17,8 @@
         "إلى السوق"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_494bba31e93d.mp3"
+      "audio": "assets/audio/nashia/t_494bba31e93d.mp3",
+      "audio_marks": [160, 540, 1050, 1620, 2210, 3130, 4160, 4450, 4750, 5080]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "خبزًا"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_0994c7eca7c2.mp3"
+      "audio": "assets/audio/nashia/t_0994c7eca7c2.mp3",
+      "audio_marks": [150, 520, 1030, 1370, 2000, 2620, 4140, 4480]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "كل أسبوع"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_27e81ee4dfc3.mp3"
+      "audio": "assets/audio/nashia/t_27e81ee4dfc3.mp3",
+      "audio_marks": [170, 740, 1420, 2190, 2590, 3750, 4100]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "الزهور"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_cece09426d89.mp3"
+      "audio": "assets/audio/nashia/t_cece09426d89.mp3",
+      "audio_marks": [180, 670, 1290, 1980, 2340, 3880, 4250]
     },
     {
       "type": "reward",

@@ -17,7 +17,8 @@
         "بعد العصر"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia2/t_38c92d2e5d04.mp3"
+      "audio": "assets/audio/nashia2/t_38c92d2e5d04.mp3",
+      "audio_marks": [0, 940, 1242]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "منتصف الليل"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia2/t_c648b26a4de1.mp3"
+      "audio": "assets/audio/nashia2/t_c648b26a4de1.mp3",
+      "audio_marks": [0, 1207, 1800]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "ما يوضع عليه الطعام"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia2/t_fd6989d11b9a.mp3"
+      "audio": "assets/audio/nashia2/t_fd6989d11b9a.mp3",
+      "audio_marks": [0, 1277]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "تعبان"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia2/t_47236b32c619.mp3"
+      "audio": "assets/audio/nashia2/t_47236b32c619.mp3",
+      "audio_marks": [0, 685]
     },
     {
       "type": "reward",

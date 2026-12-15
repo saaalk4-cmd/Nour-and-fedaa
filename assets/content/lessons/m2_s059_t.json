@@ -18,7 +18,8 @@
       ],
       "answer": 1,
       "prompt": "🏘️",
-      "audio": "assets/audio/murahiqun2/t_f9d5ec43d41a.mp3"
+      "audio": "assets/audio/murahiqun2/t_f9d5ec43d41a.mp3",
+      "audio_marks": [30, 280, 790, 1270, 1650, 3540, 4330, 5750, 6030, 6460, 7710, 8860, 9830, 11710, 11960]
     },
     {
       "type": "choose",
@@ -30,7 +31,8 @@
       ],
       "answer": 2,
       "prompt": "♻️",
-      "audio": "assets/audio/murahiqun2/t_0ddbea66f7dc.mp3"
+      "audio": "assets/audio/murahiqun2/t_0ddbea66f7dc.mp3",
+      "audio_marks": [0, 1207, 1683, 2310, 3564, 3971, 5224, 5538, 5875, 6374, 7303, 7570, 7767, 8417, 9056]
     },
     {
       "type": "choose",
@@ -42,7 +44,8 @@
       ],
       "answer": 0,
       "prompt": "⌛",
-      "audio": "assets/audio/murahiqun2/t_d320eea614a6.mp3"
+      "audio": "assets/audio/murahiqun2/t_d320eea614a6.mp3",
+      "audio_marks": [0, 197, 952, 2136, 2833, 4226, 4760, 4981, 6165, 6803, 8069, 8336, 8777, 9880, 10124, 10728]
     },
     {
       "type": "choose",
@@ -54,7 +57,8 @@
       ],
       "answer": 0,
       "prompt": "🫀",
-      "audio": "assets/audio/murahiqun2/t_1d056adade1a.mp3"
+      "audio": "assets/audio/murahiqun2/t_1d056adade1a.mp3",
+      "audio_marks": [0, 766, 929, 1695, 2926, 3193, 3669, 4029, 5132, 5689, 6037, 6432, 7593, 7872, 8464, 9265, 9567]
     },
     {
       "type": "choose",
@@ -65,7 +69,8 @@
         "أنها قديمة ومركّبة"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun2/t_048fe8202612.mp3"
+      "audio": "assets/audio/murahiqun2/t_048fe8202612.mp3",
+      "audio_marks": [0, 406]
     },
     {
       "type": "choose",
@@ -76,7 +81,8 @@
         "ننشرها"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun2/t_1ebbeab2a9bf.mp3"
+      "audio": "assets/audio/murahiqun2/t_1ebbeab2a9bf.mp3",
+      "audio_marks": [0, 743, 1358, 1533, 2043, 2635, 2972]
     },
     {
       "type": "reward",

@@ -17,7 +17,8 @@
         "البَابُ"
       ],
       "answer": 1,
-      "audio": "assets/audio/atfal/t_63bd861b999e.mp3"
+      "audio": "assets/audio/atfal/t_63bd861b999e.mp3",
+      "audio_marks": [40, 320, 830, 1340, 1530, 2100]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "النُّورُ"
       ],
       "answer": 2,
-      "audio": "assets/audio/atfal/t_63bd861b999e.mp3"
+      "audio": "assets/audio/atfal/t_63bd861b999e.mp3",
+      "audio_marks": [40, 320, 830, 1340, 1530, 2100]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "العِنَبُ"
       ],
       "answer": 0,
-      "audio": "assets/audio/atfal/t_63bd861b999e.mp3"
+      "audio": "assets/audio/atfal/t_63bd861b999e.mp3",
+      "audio_marks": [40, 320, 830, 1340, 1530, 2100]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "المَاءُ"
       ],
       "answer": 1,
-      "audio": "assets/audio/atfal/t_63bd861b999e.mp3"
+      "audio": "assets/audio/atfal/t_63bd861b999e.mp3",
+      "audio_marks": [40, 320, 830, 1340, 1530, 2100]
     },
     {
       "type": "reward",

@@ -32,7 +32,8 @@
         "قلم"
       ],
       "answer": 0,
-      "audio": "assets/audio/atfal2/t_7b1b5e801838.mp3"
+      "audio": "assets/audio/atfal2/t_7b1b5e801838.mp3",
+      "audio_marks": [0, 348, 894, 1324]
     },
     {
       "type": "reward",

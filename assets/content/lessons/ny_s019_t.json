@@ -17,7 +17,8 @@
         "أبو هريرة"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_60d6069e41da.mp3"
+      "audio": "assets/audio/nashia/t_60d6069e41da.mp3",
+      "audio_marks": [50, 300, 590, 910, 2270, 2600, 2820, 3910, 4120, 4480, 4730, 5910, 6130, 6460]
     },
     {
       "type": "choose",
@@ -29,7 +30,8 @@
       ],
       "answer": 1,
       "prompt": "💪",
-      "audio": "assets/audio/nashia/t_29b2bf48da58.mp3"
+      "audio": "assets/audio/nashia/t_29b2bf48da58.mp3",
+      "audio_marks": [30, 320, 620, 940, 2530, 2840, 4650, 4940, 5300, 7150, 7340, 7670]
     },
     {
       "type": "choose",
@@ -40,7 +42,8 @@
         "الصلاة على وقتها"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_0e49a85ec14d.mp3"
+      "audio": "assets/audio/nashia/t_0e49a85ec14d.mp3",
+      "audio_marks": [40, 300, 740, 1130, 1420, 3150, 3580, 5100, 5280, 5760, 7120, 7340, 7910, 8230]
     },
     {
       "type": "choose",
@@ -51,7 +54,8 @@
         "عشرًا"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_d4581d31e5d5.mp3"
+      "audio": "assets/audio/nashia/t_d4581d31e5d5.mp3",
+      "audio_marks": [60, 300, 690, 1240, 1440, 1920, 2160, 3420, 4310, 4540, 5400, 5630]
     },
     {
       "type": "choose",
@@ -62,7 +66,8 @@
         "شَجَرَةٌ"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_05de1d09bd67.mp3"
+      "audio": "assets/audio/nashia/t_05de1d09bd67.mp3",
+      "audio_marks": [40, 370, 890]
     },
     {
       "type": "choose",
@@ -73,7 +78,8 @@
         "هُمْ"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_9b0999169062.mp3"
+      "audio": "assets/audio/nashia/t_9b0999169062.mp3",
+      "audio_marks": [40, 1440, 1690, 2330, 2770]
     },
     {
       "type": "choose",
@@ -84,7 +90,8 @@
         "هُنَّ"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_6766a6cd1eca.mp3"
+      "audio": "assets/audio/nashia/t_6766a6cd1eca.mp3",
+      "audio_marks": [50, 680, 2020]
     },
     {
       "type": "choose",
@@ -95,7 +102,8 @@
         "هَؤُلَاءِ"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_6b9369b33d01.mp3"
+      "audio": "assets/audio/nashia/t_6b9369b33d01.mp3",
+      "audio_marks": [30, 1230, 1480, 2100]
     },
     {
       "type": "reward",

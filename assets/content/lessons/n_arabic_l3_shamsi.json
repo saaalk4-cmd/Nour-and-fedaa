@@ -18,7 +18,8 @@
       ],
       "answer": 0,
       "prompt": "☀️",
-      "audio": "assets/audio/nashia/t_1a1de14e43ec.mp3"
+      "audio": "assets/audio/nashia/t_1a1de14e43ec.mp3",
+      "audio_marks": [0, 221, 1161]
     },
     {
       "type": "choose",
@@ -29,7 +30,8 @@
       ],
       "answer": 1,
       "prompt": "🌙",
-      "audio": "assets/audio/nashia/t_ee29b0b1f9ab.mp3"
+      "audio": "assets/audio/nashia/t_ee29b0b1f9ab.mp3",
+      "audio_marks": [0, 209, 1265]
     },
     {
       "type": "choose",
@@ -40,7 +42,8 @@
         "البيت"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_62d14897c73e.mp3"
+      "audio": "assets/audio/nashia/t_62d14897c73e.mp3",
+      "audio_marks": [0, 325, 813, 1265]
     },
     {
       "type": "choose",
@@ -51,7 +54,8 @@
         "القلم"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_cb43de48c9a7.mp3"
+      "audio": "assets/audio/nashia/t_cb43de48c9a7.mp3",
+      "audio_marks": [0, 325, 871, 1347]
     },
     {
       "type": "reward",

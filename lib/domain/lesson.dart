@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'age_band.dart';
+import 'read_along.dart';
 
 enum StepType {
   listen,
@@ -37,6 +38,7 @@ class LessonStep {
     this.repeatEach = 1,
     this.hadith,
     this.audio,
+    this.audioMarks,
     this.pairs = const [],
     this.items = const [],
     this.pictures = const [],
@@ -69,6 +71,30 @@ class LessonStep {
 
   /// خطوة choose: صوت يقرأ السؤال وخياراته (زر سماعة). ترخيصه هو audio_license للدرس.
   final String? audio;
+
+  /// بداية كل كلمة منطوقة في [audio] بالمللي ثانية: كلمات السؤال (أو القطعة)،
+  /// ثم كلمات الخيارات بترتيبها إن نطقها الصوت («…، أو …»)، لتلوين ما يُقرأ الآن.
+  final List<int>? audioMarks;
+
+  /// عدد كلمات السؤال (أو القطعة) في أول الصوت.
+  int get leadWords =>
+      readAlongWords((type == StepType.read ? prompt : question) ?? '').length;
+
+  /// الخيار الذي يقرؤه الصوت عند الكلمة [word]، و«أو» بعده تبقى له حتى يبدأ
+  /// التالي (-1 في السؤال، أو إن لم تُنطق الخيارات).
+  int optionAt(int word) {
+    final lead = leadWords;
+    if (audioMarks == null || audioMarks!.length == lead || word < lead) {
+      return -1;
+    }
+    var end = lead;
+    for (var i = 0; i < options.length; i++) {
+      end +=
+          readAlongWords(options[i]).length + (i + 1 < options.length ? 1 : 0);
+      if (word < end) return i;
+    }
+    return options.length - 1;
+  }
 
   /// خطوة match: أزواج [يمين، يسار] يوصّلها الطفل.
   final List<(String, String)> pairs;
@@ -144,6 +170,22 @@ class LessonStep {
     if (type == StepType.hadith && j['hadith'] is! String) {
       throw const FormatException('خطوة حديث بلا معرّف');
     }
+    final audio = j['audio'] as String?;
+    // ما قد ينطقه الصوت: السؤال وحده، أو السؤال ثم الخيارات بينها «أو».
+    final lead = type == StepType.read
+        ? j['prompt'] as String?
+        : type == StepType.choose
+            ? j['question'] as String?
+            : null;
+    final leadWords = lead == null ? 0 : readAlongWords(lead).length;
+    final marks = parseMarks(j['audio_marks'], audio: audio, counts: {
+      if (lead != null) leadWords,
+      if (type == StepType.choose)
+        leadWords +
+            options.fold<int>(0, (n, o) => n + readAlongWords(o).length) +
+            options.length -
+            1,
+    });
     return LessonStep(
       type,
       times: (j['times'] as int?) ?? 0,
@@ -156,7 +198,8 @@ class LessonStep {
       surah: surah,
       repeatEach: (j['repeat_each'] as int?) ?? 1,
       hadith: j['hadith'] as String?,
-      audio: j['audio'] as String?,
+      audio: audio,
+      audioMarks: marks,
       pairs: pairs,
       items: items,
       pictures: pictures,

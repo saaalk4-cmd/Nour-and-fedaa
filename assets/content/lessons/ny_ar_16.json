@@ -16,7 +16,8 @@
         "فَازَ"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_23bfdb18c7f5.mp3"
+      "audio": "assets/audio/nashia/t_23bfdb18c7f5.mp3",
+      "audio_marks": [30, 210, 1050, 1330, 2110]
     },
     {
       "type": "choose",
@@ -27,7 +28,8 @@
         "القِصَّةَ"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_d8307bdd5ff1.mp3"
+      "audio": "assets/audio/nashia/t_d8307bdd5ff1.mp3",
+      "audio_marks": [10, 280, 1010, 1570, 2190, 2760]
     },
     {
       "type": "choose",
@@ -38,7 +40,8 @@
         "يَزْرَعُ"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_a5316f3f24be.mp3"
+      "audio": "assets/audio/nashia/t_a5316f3f24be.mp3",
+      "audio_marks": [0, 250, 830, 1490, 2010, 2780]
     },
     {
       "type": "choose",
@@ -49,7 +52,8 @@
         "مجرور"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_413584995e5a.mp3"
+      "audio": "assets/audio/nashia/t_413584995e5a.mp3",
+      "audio_marks": [40, 700]
     },
     {
       "type": "reward",

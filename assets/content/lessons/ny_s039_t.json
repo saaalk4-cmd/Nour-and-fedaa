@@ -17,7 +17,8 @@
         "أخبارها"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_cc17d55ccd71.mp3"
+      "audio": "assets/audio/nashia/t_cc17d55ccd71.mp3",
+      "audio_marks": [170, 810, 1830, 3360, 4010, 5590, 5810, 6800, 6960]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "عبد الله بن عمر"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_52a1b9fcbdcc.mp3"
+      "audio": "assets/audio/nashia/t_52a1b9fcbdcc.mp3",
+      "audio_marks": [0, 279, 464, 1753, 2101, 3309, 3611, 4017, 4226, 5352, 5619, 5968, 6385, 6583]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "سبحان الله وبحمده"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_ed4cf54fa364.mp3"
+      "audio": "assets/audio/nashia/t_ed4cf54fa364.mp3",
+      "audio_marks": [30, 230, 710, 910, 2580, 3040, 4180, 4330, 4780, 5680, 5940, 6540, 6960]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "أذكره"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_c2c86e95568f.mp3"
+      "audio": "assets/audio/nashia/t_c2c86e95568f.mp3",
+      "audio_marks": [150, 470, 1260, 1620, 2370, 3580, 3770, 4170, 5340, 5530]
     },
     {
       "type": "choose",
@@ -61,7 +65,8 @@
         "حرف جر"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_f8b9604e6d0e.mp3"
+      "audio": "assets/audio/nashia/t_f8b9604e6d0e.mp3",
+      "audio_marks": [80, 570, 1220, 1920]
     },
     {
       "type": "choose",
@@ -72,7 +77,8 @@
         "مُشْرِقَةٍ"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_712aeb27b5a3.mp3"
+      "audio": "assets/audio/nashia/t_712aeb27b5a3.mp3",
+      "audio_marks": [20, 510, 1140, 2390, 3050]
     },
     {
       "type": "choose",
@@ -82,7 +88,8 @@
         "فعلية"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_0d359935e428.mp3"
+      "audio": "assets/audio/nashia/t_0d359935e428.mp3",
+      "audio_marks": [110, 470, 1050]
     },
     {
       "type": "choose",
@@ -92,7 +99,8 @@
         "فَازَ"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_23bfdb18c7f5.mp3"
+      "audio": "assets/audio/nashia/t_23bfdb18c7f5.mp3",
+      "audio_marks": [30, 210, 1050, 1330, 2110]
     },
     {
       "type": "reward",

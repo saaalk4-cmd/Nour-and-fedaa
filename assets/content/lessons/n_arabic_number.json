@@ -17,7 +17,8 @@
         "قلمٌ"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_fda4452a82f7.mp3"
+      "audio": "assets/audio/nashia/t_fda4452a82f7.mp3",
+      "audio_marks": [0, 221, 685]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "كُتُب"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_ae17d80c9e64.mp3"
+      "audio": "assets/audio/nashia/t_ae17d80c9e64.mp3",
+      "audio_marks": [0, 244, 569]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "تعليم"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_8732581ba558.mp3"
+      "audio": "assets/audio/nashia/t_8732581ba558.mp3",
+      "audio_marks": [0, 255, 592]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "بنيّة"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_5e146f4ee96e.mp3"
+      "audio": "assets/audio/nashia/t_5e146f4ee96e.mp3",
+      "audio_marks": [0, 221, 592]
     },
     {
       "type": "choose",
@@ -61,7 +65,8 @@
         "شاجر"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_dcc05fe477a6.mp3"
+      "audio": "assets/audio/nashia/t_dcc05fe477a6.mp3",
+      "audio_marks": [0, 279, 592]
     },
     {
       "type": "reward",

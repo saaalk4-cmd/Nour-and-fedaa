@@ -279,9 +279,12 @@ void chooseTests() {
       child: MaterialApp.router(routerConfig: router),
     ));
     await tester.pumpAndSettle();
+    // الأطفال (5–7): السؤال يُقرأ وحده أول ما يظهر، والسماعة تعيده.
+    expect(audio.played, ['assets/audio/atfal/qa_0.mp3']);
     await tester.tap(find.byKey(const Key('question_audio')));
     await tester.pump();
-    expect(audio.played, ['assets/audio/atfal/qa_0.mp3']);
+    expect(audio.played,
+        ['assets/audio/atfal/qa_0.mp3', 'assets/audio/atfal/qa_0.mp3']);
   });
 
   testWidgets(

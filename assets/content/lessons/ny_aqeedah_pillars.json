@@ -21,7 +21,8 @@
         "سبع"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_d23961ecece6.mp3"
+      "audio": "assets/audio/nashia/t_d23961ecece6.mp3",
+      "audio_marks": [10, 330, 1080, 3220, 4160, 4490, 5210, 5440]
     },
     {
       "type": "choose",
@@ -32,7 +33,8 @@
         "شهادة أن لا إله إلا الله وأن محمدًا رسول الله"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_92176f733e02.mp3"
+      "audio": "assets/audio/nashia/t_92176f733e02.mp3",
+      "audio_marks": [0, 310, 490, 810, 990, 2240, 3450, 3670, 4000, 5010, 5210, 5780, 6020, 6220, 6570, 6890, 7260, 7580, 8180, 8600]
     },
     {
       "type": "choose",
@@ -43,7 +45,8 @@
         "التجارة"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_6c429cae6fa6.mp3"
+      "audio": "assets/audio/nashia/t_6c429cae6fa6.mp3",
+      "audio_marks": [60, 300, 600, 800, 1270, 1850, 2020, 3470, 3970, 5400, 5640, 6640, 6830]
     },
     {
       "type": "choose",
@@ -54,7 +57,8 @@
         "يوم عرفة"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_f6cf0ee168d2.mp3"
+      "audio": "assets/audio/nashia/t_f6cf0ee168d2.mp3",
+      "audio_marks": [50, 620, 1520, 1790, 2610, 4100, 4360, 5850, 6040, 7120, 7330, 7640]
     },
     {
       "type": "reward",

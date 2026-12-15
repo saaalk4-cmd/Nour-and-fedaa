@@ -21,7 +21,8 @@
         "لا حول ولا قوة إلا بالله"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_dd3b50a465e6.mp3"
+      "audio": "assets/audio/murahiqun/t_dd3b50a465e6.mp3",
+      "audio_marks": [40, 210, 690, 1380, 1560, 2960, 3610, 4070, 5260, 5530, 5940, 6860, 7130, 7390, 7780, 8130, 8560, 8950]
     },
     {
       "type": "choose",
@@ -32,7 +33,8 @@
         "مرة واحدة"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_76063d69b73a.mp3"
+      "audio": "assets/audio/murahiqun/t_76063d69b73a.mp3",
+      "audio_marks": [60, 320, 740, 960, 2000, 2470, 3510, 3700, 4180, 4990, 5220, 5650]
     },
     {
       "type": "choose",
@@ -43,7 +45,8 @@
         "حُطّت خطاياه وإن كانت مثل زبد البحر"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_a02b5d7d3a08.mp3"
+      "audio": "assets/audio/murahiqun/t_a02b5d7d3a08.mp3",
+      "audio_marks": [40, 260, 740, 1130, 1360, 3310, 3840, 5250, 5460, 5890, 7000, 7220, 7790, 9040, 9430, 9980, 10710, 11200]
     },
     {
       "type": "reward",

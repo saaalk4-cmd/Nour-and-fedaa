@@ -17,7 +17,8 @@
         "كِتَابَانِ"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_19ba76ed6d19.mp3"
+      "audio": "assets/audio/nashia/t_19ba76ed6d19.mp3",
+      "audio_marks": [0, 570]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "وِلَادَةٌ"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_a459971917ad.mp3"
+      "audio": "assets/audio/nashia/t_a459971917ad.mp3",
+      "audio_marks": [0, 450]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "مثنى"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_c5038d59dea5.mp3"
+      "audio": "assets/audio/nashia/t_c5038d59dea5.mp3",
+      "audio_marks": [160, 1760, 2300, 2570, 3060, 3340]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "مثنى"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_a38d1a8c5c1f.mp3"
+      "audio": "assets/audio/nashia/t_a38d1a8c5c1f.mp3",
+      "audio_marks": [150, 1220, 1770, 2140, 2650, 2950]
     },
     {
       "type": "reward",

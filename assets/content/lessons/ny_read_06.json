@@ -11,7 +11,8 @@
     {
       "type": "read",
       "prompt": "العمّ صالح جارنا الكبير في السن، يسكن وحده في الطابق الأول. رأى خالد وصديقه العمّ صالح يحمل أكياسًا ثقيلة من السوق، فأسرعا وحملا الأكياس عنه حتى باب بيته. شكرهما العمّ صالح ودعا لهما. ومنذ ذلك اليوم صار خالد يزوره كل أسبوع ويسأله: «هل تحتاج شيئًا يا عمّ؟»",
-      "audio": "assets/audio/nashia/t_efa95804c0bf.mp3"
+      "audio": "assets/audio/nashia/t_efa95804c0bf.mp3",
+      "audio_marks": [40, 460, 860, 1950, 2490, 2660, 3650, 4110, 4520, 4710, 5350, 6990, 7330, 8170, 8860, 9320, 9760, 10840, 11500, 12100, 12350, 13800, 14450, 14940, 15590, 15930, 16330, 16640, 18200, 18900, 19390, 19940, 20370, 21830, 22350, 22850, 23960, 24360, 24970, 25560, 25950, 26580, 28830, 29090, 29680, 30110, 30250]
     },
     {
       "type": "choose",
@@ -22,7 +23,8 @@
         "في الطابق الأول"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_b5153a09b1f6.mp3"
+      "audio": "assets/audio/nashia/t_b5153a09b1f6.mp3",
+      "audio_marks": [0, 313, 697, 1091]
     },
     {
       "type": "choose",
@@ -33,7 +35,8 @@
         "كرة"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_bf3b533a0b13.mp3"
+      "audio": "assets/audio/nashia/t_bf3b533a0b13.mp3",
+      "audio_marks": [0, 395, 650, 1068, 1486]
     },
     {
       "type": "choose",
@@ -44,7 +47,8 @@
         "ذهبا إلى الملعب"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_07c073c54a3f.mp3"
+      "audio": "assets/audio/nashia/t_07c073c54a3f.mp3",
+      "audio_marks": [0, 395, 766, 1138]
     },
     {
       "type": "choose",
@@ -55,7 +59,8 @@
         "كل أسبوع"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_9495856ad4b2.mp3"
+      "audio": "assets/audio/nashia/t_9495856ad4b2.mp3",
+      "audio_marks": [0, 244, 755, 1254, 1683, 2171, 2612]
     },
     {
       "type": "reward",

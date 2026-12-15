@@ -22,7 +22,8 @@
         "غ"
       ],
       "answer": 2,
-      "audio": "assets/audio/atfal/t_89aec2bf4ac0.mp3"
+      "audio": "assets/audio/atfal/t_89aec2bf4ac0.mp3",
+      "audio_marks": [0, 348, 731, 1324]
     },
     {
       "type": "listen",
@@ -38,7 +39,8 @@
         "ه"
       ],
       "answer": 0,
-      "audio": "assets/audio/atfal/t_287ef6327d4f.mp3"
+      "audio": "assets/audio/atfal/t_287ef6327d4f.mp3",
+      "audio_marks": [0, 302, 720, 1289]
     },
     {
       "type": "listen",
@@ -54,7 +56,8 @@
         "ق"
       ],
       "answer": 1,
-      "audio": "assets/audio/atfal/t_eea37e05e816.mp3"
+      "audio": "assets/audio/atfal/t_eea37e05e816.mp3",
+      "audio_marks": [0, 383, 766, 1335]
     },
     {
       "type": "trace",
@@ -70,7 +73,8 @@
       ],
       "answer": 1,
       "prompt": "☁️",
-      "audio": "assets/audio/atfal/t_e10002820575.mp3"
+      "audio": "assets/audio/atfal/t_e10002820575.mp3",
+      "audio_marks": [0, 488, 1010, 1521]
     },
     {
       "type": "reward",

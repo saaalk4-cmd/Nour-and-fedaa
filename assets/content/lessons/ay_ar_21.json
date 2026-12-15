@@ -17,7 +17,8 @@
         "النُّورُ"
       ],
       "answer": 0,
-      "audio": "assets/audio/atfal/t_260b70ff754b.mp3"
+      "audio": "assets/audio/atfal/t_260b70ff754b.mp3",
+      "audio_marks": [60, 440, 1050, 1760, 2850]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "السَّمَكُ"
       ],
       "answer": 1,
-      "audio": "assets/audio/atfal/t_260b70ff754b.mp3"
+      "audio": "assets/audio/atfal/t_260b70ff754b.mp3",
+      "audio_marks": [60, 440, 1050, 1760, 2850]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "البَيْتُ"
       ],
       "answer": 2,
-      "audio": "assets/audio/atfal/t_260b70ff754b.mp3"
+      "audio": "assets/audio/atfal/t_260b70ff754b.mp3",
+      "audio_marks": [60, 440, 1050, 1760, 2850]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "الرَّجُلُ"
       ],
       "answer": 0,
-      "audio": "assets/audio/atfal/t_260b70ff754b.mp3"
+      "audio": "assets/audio/atfal/t_260b70ff754b.mp3",
+      "audio_marks": [60, 440, 1050, 1760, 2850]
     },
     {
       "type": "reward",

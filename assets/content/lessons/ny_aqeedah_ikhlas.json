@@ -22,7 +22,8 @@
         "أحد"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_53bfd663c3f1.mp3"
+      "audio": "assets/audio/nashia/t_53bfd663c3f1.mp3",
+      "audio_marks": [100, 300, 460, 790, 1650, 2960, 3230, 4310, 4590]
     },
     {
       "type": "choose",
@@ -33,7 +34,8 @@
         "كفوًا"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_218de906b2a8.mp3"
+      "audio": "assets/audio/nashia/t_218de906b2a8.mp3",
+      "audio_marks": [140, 430, 1060, 1970, 2150, 2870, 3080]
     },
     {
       "type": "choose",
@@ -44,7 +46,8 @@
         "يأكل"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_2091ebb1e0d4.mp3"
+      "audio": "assets/audio/nashia/t_2091ebb1e0d4.mp3",
+      "audio_marks": [170, 470, 870, 1270, 2340, 3280, 3540, 4480, 4760]
     },
     {
       "type": "choose",
@@ -55,7 +58,8 @@
         "أحد"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_472a7eca5660.mp3"
+      "audio": "assets/audio/nashia/t_472a7eca5660.mp3",
+      "audio_marks": [90, 420, 750, 1000, 1540, 2840, 3740, 3950, 4830, 5050]
     },
     {
       "type": "reward",

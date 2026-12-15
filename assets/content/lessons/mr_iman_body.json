@@ -21,7 +21,8 @@
         "بالجسد"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_f0c28e043e19.mp3"
+      "audio": "assets/audio/murahiqun/t_f0c28e043e19.mp3",
+      "audio_marks": [0, 499, 894, 1358, 3123, 3889, 4075, 6258, 7361, 7616, 8719, 8975]
     },
     {
       "type": "choose",
@@ -32,7 +33,8 @@
         "الراحة"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_cb824f4f5c8e.mp3"
+      "audio": "assets/audio/murahiqun/t_cb824f4f5c8e.mp3",
+      "audio_marks": [0, 395, 1300, 2171, 2810, 3170, 3680, 4284, 5190, 5677, 6664, 6920, 7488, 7755]
     },
     {
       "type": "choose",
@@ -43,7 +45,8 @@
         "عبد الله بن عمر"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_c3b847021913.mp3"
+      "audio": "assets/audio/murahiqun/t_c3b847021913.mp3",
+      "audio_marks": [0, 267, 464, 1985, 2426, 2635, 3936, 4214, 4923, 5132, 6339, 6594, 6931, 7384, 7593]
     },
     {
       "type": "reward",

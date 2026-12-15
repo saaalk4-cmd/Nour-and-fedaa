@@ -21,7 +21,8 @@
         "العمل"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_c0daa7529ef4.mp3"
+      "audio": "assets/audio/murahiqun/t_c0daa7529ef4.mp3",
+      "audio_marks": [0, 546, 1196, 1985, 2206, 2879, 3100]
     },
     {
       "type": "choose",
@@ -32,7 +33,8 @@
         "الحديث"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_33f6499815a3.mp3"
+      "audio": "assets/audio/murahiqun/t_33f6499815a3.mp3",
+      "audio_marks": [0, 488, 882, 1474, 2577, 3634, 3878, 4853, 5085]
     },
     {
       "type": "choose",
@@ -43,7 +45,8 @@
         "غرباء"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_5b9efd69688d.mp3"
+      "audio": "assets/audio/murahiqun/t_5b9efd69688d.mp3",
+      "audio_marks": [0, 789, 1324, 1846, 2972, 4191, 4470, 5445, 5700]
     },
     {
       "type": "reward",

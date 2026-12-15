@@ -17,7 +17,8 @@
         "موقع وزارة الصحة أو طبيب مختص"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun2/t_15d2acd1c8bc.mp3"
+      "audio": "assets/audio/murahiqun2/t_15d2acd1c8bc.mp3",
+      "audio_marks": [0, 325, 882, 1579, 2438]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "العنوان المثير"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun2/t_abba78dae615.mp3"
+      "audio": "assets/audio/murahiqun2/t_abba78dae615.mp3",
+      "audio_marks": [0, 267, 789, 1312]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "ننشرها"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun2/t_1ebbeab2a9bf.mp3"
+      "audio": "assets/audio/murahiqun2/t_1ebbeab2a9bf.mp3",
+      "audio_marks": [0, 743, 1358, 1533, 2043, 2635, 2972]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "الإعلان يريد أن يبيع لك شيئًا"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun2/t_ec7bb35511e1.mp3"
+      "audio": "assets/audio/murahiqun2/t_ec7bb35511e1.mp3",
+      "audio_marks": [0, 174, 673, 940, 1451]
     },
     {
       "type": "reward",

@@ -17,7 +17,8 @@
         "الناس"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_f3d933d9a744.mp3"
+      "audio": "assets/audio/nashia/t_f3d933d9a744.mp3",
+      "audio_marks": [10, 190, 630, 1910, 2480, 3210, 3780, 4220, 4730, 6010, 7270, 7440, 8540, 8840]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "مئة شهر"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_50dd1f2ce409.mp3"
+      "audio": "assets/audio/nashia/t_50dd1f2ce409.mp3",
+      "audio_marks": [110, 640, 1120, 1450, 1700, 2680, 3060, 3800, 3990, 4330, 5060, 5250, 5620]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "الفجر"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_1b37a05e4834.mp3"
+      "audio": "assets/audio/nashia/t_1b37a05e4834.mp3",
+      "audio_marks": [100, 570, 790, 1210, 1730, 2680, 3970, 4230, 5180, 5390]
     },
     {
       "type": "reward",

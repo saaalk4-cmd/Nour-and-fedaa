@@ -11,7 +11,8 @@
     {
       "type": "read",
       "prompt": "نَزَلَ المَطَرُ فِي الشِّتَاءِ. لَبِسَتْ مَرْيَمُ المِعْطَفَ وَأَخَذَتِ المِظَلَّةَ. رَأَتْ قَوْسَ قُزَحَ فِي السَّمَاءِ بَعْدَ المَطَرِ.",
-      "audio": "assets/audio/atfal2/t_29932c3f6447.mp3"
+      "audio": "assets/audio/atfal2/t_29932c3f6447.mp3",
+      "audio_marks": [0, 476, 1010, 1115, 2415, 2984, 3437, 4528, 5306, 7361, 7755, 8197, 8638, 8766, 9358, 9671]
     },
     {
       "type": "choose",
@@ -22,7 +23,8 @@
         "الشتاء"
       ],
       "answer": 2,
-      "audio": "assets/audio/atfal2/t_23b7a97373c7.mp3"
+      "audio": "assets/audio/atfal2/t_23b7a97373c7.mp3",
+      "audio_marks": [0, 221, 499, 1057, 1405]
     },
     {
       "type": "choose",
@@ -33,7 +35,8 @@
         "الحقيبة"
       ],
       "answer": 0,
-      "audio": "assets/audio/atfal2/t_aaf055c219ab.mp3"
+      "audio": "assets/audio/atfal2/t_aaf055c219ab.mp3",
+      "audio_marks": [0, 360, 848]
     },
     {
       "type": "choose",
@@ -44,7 +47,8 @@
         "النجوم"
       ],
       "answer": 1,
-      "audio": "assets/audio/atfal2/t_2f8a5ff0ba10.mp3"
+      "audio": "assets/audio/atfal2/t_2f8a5ff0ba10.mp3",
+      "audio_marks": [0, 406, 778, 1057]
     },
     {
       "type": "reward",

@@ -18,7 +18,8 @@
       ],
       "answer": 1,
       "prompt": "🕌",
-      "audio": "assets/audio/atfal/t_0f76f38f9a6b.mp3"
+      "audio": "assets/audio/atfal/t_0f76f38f9a6b.mp3",
+      "audio_marks": [30, 770, 1000, 2530, 3840, 4070, 5090, 5300]
     },
     {
       "type": "choose",
@@ -30,7 +31,8 @@
       ],
       "answer": 0,
       "prompt": "👥",
-      "audio": "assets/audio/atfal/t_1a942af64a9f.mp3"
+      "audio": "assets/audio/atfal/t_1a942af64a9f.mp3",
+      "audio_marks": [30, 670, 1830, 2260, 3450, 3680, 4110, 4590, 5660, 6110, 7270, 7460, 7880, 8830, 9000, 9160]
     },
     {
       "type": "choose",
@@ -42,7 +44,8 @@
       ],
       "answer": 1,
       "prompt": "🤧",
-      "audio": "assets/audio/atfal/a_adhkar_sneeze_1.mp3"
+      "audio": "assets/audio/atfal/a_adhkar_sneeze_1.mp3",
+      "audio_marks": [40, 440, 850, 1100, 2220, 2820, 3740, 3970, 4490, 5310, 5540, 6200]
     },
     {
       "type": "choose",
@@ -54,7 +57,8 @@
       ],
       "answer": 1,
       "prompt": "🍞",
-      "audio": "assets/audio/atfal/t_9d94104d4752.mp3"
+      "audio": "assets/audio/atfal/t_9d94104d4752.mp3",
+      "audio_marks": [40, 610, 970, 1580, 2230, 3900, 4260, 4700, 6230, 6770, 7010, 7960, 8160, 8690, 9000, 9780, 10040]
     },
     {
       "type": "choose",
@@ -65,7 +69,8 @@
         "السَّمَكُ"
       ],
       "answer": 1,
-      "audio": "assets/audio/atfal/t_260b70ff754b.mp3"
+      "audio": "assets/audio/atfal/t_260b70ff754b.mp3",
+      "audio_marks": [60, 440, 1050, 1760, 2850]
     },
     {
       "type": "choose",
@@ -76,7 +81,8 @@
         "العِنَبُ"
       ],
       "answer": 0,
-      "audio": "assets/audio/atfal/t_63bd861b999e.mp3"
+      "audio": "assets/audio/atfal/t_63bd861b999e.mp3",
+      "audio_marks": [40, 320, 830, 1340, 1530, 2100]
     },
     {
       "type": "reward",

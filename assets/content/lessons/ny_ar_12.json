@@ -17,7 +17,8 @@
         "ماضٍ"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_bd886e455d83.mp3"
+      "audio": "assets/audio/nashia/t_bd886e455d83.mp3",
+      "audio_marks": [110, 830]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "ماضٍ"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_8209ae394b62.mp3"
+      "audio": "assets/audio/nashia/t_8209ae394b62.mp3",
+      "audio_marks": [140, 730]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "مضارع"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_6dff4f41ef27.mp3"
+      "audio": "assets/audio/nashia/t_6dff4f41ef27.mp3",
+      "audio_marks": [150, 800]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "يَسْمَعُ"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_4eaedcdf8d42.mp3"
+      "audio": "assets/audio/nashia/t_4eaedcdf8d42.mp3",
+      "audio_marks": [50, 780, 1050]
     },
     {
       "type": "reward",

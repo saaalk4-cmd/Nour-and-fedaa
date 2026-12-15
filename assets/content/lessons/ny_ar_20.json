@@ -17,7 +17,8 @@
         "منصوبًا"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_093f5177bf06.mp3"
+      "audio": "assets/audio/nashia/t_093f5177bf06.mp3",
+      "audio_marks": [20, 550, 980, 1410, 1860]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "الغُصْنِ"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_c59c82cd39d5.mp3"
+      "audio": "assets/audio/nashia/t_c59c82cd39d5.mp3",
+      "audio_marks": [30, 1450, 1870, 2810, 3190]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "سافرنا"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_de0f3ab0a24d.mp3"
+      "audio": "assets/audio/nashia/t_de0f3ab0a24d.mp3",
+      "audio_marks": [30, 280, 710, 1150, 1860, 2600]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "الطِّفْلُ نَائِمٌ"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_bb96077dfccd.mp3"
+      "audio": "assets/audio/nashia/t_bb96077dfccd.mp3",
+      "audio_marks": [40, 360, 910, 1350, 1740]
     },
     {
       "type": "reward",

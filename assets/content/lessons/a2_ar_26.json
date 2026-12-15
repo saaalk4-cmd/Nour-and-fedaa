@@ -11,7 +11,8 @@
     {
       "type": "read",
       "prompt": "زَرَعَ الجَدُّ شَجَرَةً صَغِيرَةً. سَقَاهَا كُلَّ يَوْمٍ، فَكَبِرَتْ وَصَارَ لَهَا ظِلٌّ وَثَمَرٌ. الآنَ يَجْلِسُ الأَحْفَادُ فِي ظِلِّهَا وَيَأْكُلُونَ مِنْ ثَمَرِهَا.",
-      "audio": "assets/audio/atfal2/t_cda03147fe36.mp3"
+      "audio": "assets/audio/atfal2/t_cda03147fe36.mp3",
+      "audio_marks": [0, 441, 1567, 2334, 4412, 5097, 5492, 6653, 7848, 8452, 8824, 9300, 10890, 11424, 11889, 12585, 12771, 13711, 14698, 14919]
     },
     {
       "type": "choose",
@@ -22,7 +23,8 @@
         "الأحفاد"
       ],
       "answer": 0,
-      "audio": "assets/audio/atfal2/t_e8f618c51489.mp3"
+      "audio": "assets/audio/atfal2/t_e8f618c51489.mp3",
+      "audio_marks": [0, 279, 569]
     },
     {
       "type": "choose",
@@ -33,7 +35,8 @@
         "نسيها"
       ],
       "answer": 1,
-      "audio": "assets/audio/atfal2/t_de509d5faaf5.mp3"
+      "audio": "assets/audio/atfal2/t_de509d5faaf5.mp3",
+      "audio_marks": [0, 406, 720, 1126, 1405]
     },
     {
       "type": "choose",
@@ -44,7 +47,8 @@
         "يجلسون في ظلها"
       ],
       "answer": 2,
-      "audio": "assets/audio/atfal2/t_7a42bb59b6fe.mp3"
+      "audio": "assets/audio/atfal2/t_7a42bb59b6fe.mp3",
+      "audio_marks": [0, 360, 720, 1277]
     },
     {
       "type": "reward",

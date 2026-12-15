@@ -22,7 +22,8 @@
       ],
       "answer": 0,
       "prompt": "🤐",
-      "audio": "assets/audio/murahiqun/t_819421120f34.mp3"
+      "audio": "assets/audio/murahiqun/t_819421120f34.mp3",
+      "audio_marks": [0, 604, 917, 1277, 2392, 2914, 3402, 4005, 4226, 4423, 4830, 5468, 6803, 7187, 7721, 8452, 9102, 9392, 10217, 10484]
     },
     {
       "type": "reward",

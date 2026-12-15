@@ -27,7 +27,8 @@
         "لا نضعه"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun2/t_14edd55f534b.mp3"
+      "audio": "assets/audio/murahiqun2/t_14edd55f534b.mp3",
+      "audio_marks": [0, 348, 755, 1277, 1997, 2450]
     },
     {
       "type": "choose",
@@ -38,7 +39,8 @@
         "تكرر المقدمة حرفيًا"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun2/t_d2b031a62a72.mp3"
+      "audio": "assets/audio/murahiqun2/t_d2b031a62a72.mp3",
+      "audio_marks": [0, 348, 778, 1474]
     },
     {
       "type": "reward",

@@ -17,7 +17,8 @@
         "أتجاهله"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_82c549347244.mp3"
+      "audio": "assets/audio/nashia/t_82c549347244.mp3",
+      "audio_marks": [40, 500, 1240, 3040, 3280, 3680, 4250, 5790, 6410, 6750, 8390, 8620, 9720, 9960]
     },
     {
       "type": "choose",
@@ -29,7 +30,8 @@
       ],
       "answer": 2,
       "prompt": "🛍️",
-      "audio": "assets/audio/nashia/t_d45b0045d2f9.mp3"
+      "audio": "assets/audio/nashia/t_d45b0045d2f9.mp3",
+      "audio_marks": [0, 560, 1170, 1710, 3400, 3800, 5240, 6530, 6760, 8050, 8280, 9010, 9240]
     },
     {
       "type": "choose",
@@ -41,7 +43,8 @@
       ],
       "answer": 1,
       "prompt": "🗣️",
-      "audio": "assets/audio/nashia/t_d21043a7847d.mp3"
+      "audio": "assets/audio/nashia/t_d21043a7847d.mp3",
+      "audio_marks": [20, 220, 890, 2330, 2730, 4260, 4710, 6120, 6320, 6780, 7260, 7460, 9380, 9600, 10270, 10590]
     },
     {
       "type": "choose",
@@ -53,7 +56,8 @@
       ],
       "answer": 0,
       "prompt": "🤝",
-      "audio": "assets/audio/nashia/t_bf3296d5c349.mp3"
+      "audio": "assets/audio/nashia/t_bf3296d5c349.mp3",
+      "audio_marks": [0, 511, 1231, 2926, 3262, 4632, 5271, 5759, 6734, 7001, 7546, 8789, 9056, 9555]
     },
     {
       "type": "choose",
@@ -64,7 +68,8 @@
         "الَّذِينَ"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_07d7dd4b3665.mp3"
+      "audio": "assets/audio/nashia/t_07d7dd4b3665.mp3",
+      "audio_marks": [40, 1530, 2060, 3070, 4090]
     },
     {
       "type": "choose",
@@ -75,7 +80,8 @@
         "كَمْ"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_117e584de410.mp3"
+      "audio": "assets/audio/nashia/t_117e584de410.mp3",
+      "audio_marks": [20, 1360, 1610]
     },
     {
       "type": "choose",
@@ -86,7 +92,8 @@
         "صَغِيرٌ"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_a751fd4b372a.mp3"
+      "audio": "assets/audio/nashia/t_a751fd4b372a.mp3",
+      "audio_marks": [40, 1060]
     },
     {
       "type": "choose",
@@ -97,7 +104,8 @@
         "قَصِيرٌ"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_22377d5bac88.mp3"
+      "audio": "assets/audio/nashia/t_22377d5bac88.mp3",
+      "audio_marks": [0, 360]
     },
     {
       "type": "reward",

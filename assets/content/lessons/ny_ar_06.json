@@ -17,7 +17,8 @@
         "أَنَا"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_14312693323a.mp3"
+      "audio": "assets/audio/nashia/t_14312693323a.mp3",
+      "audio_marks": [20, 840, 1770, 2380]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "أَنَا"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_9d3926baa3e8.mp3"
+      "audio": "assets/audio/nashia/t_9d3926baa3e8.mp3",
+      "audio_marks": [30, 1580, 1900, 3300, 3550, 4280, 4520]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "هُمْ"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_9b0999169062.mp3"
+      "audio": "assets/audio/nashia/t_9b0999169062.mp3",
+      "audio_marks": [40, 1440, 1690, 2330, 2770]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "أَنْتَ"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_ee401cfd1127.mp3"
+      "audio": "assets/audio/nashia/t_ee401cfd1127.mp3",
+      "audio_marks": [30, 1190, 1700, 2970, 3220, 4190]
     },
     {
       "type": "reward",

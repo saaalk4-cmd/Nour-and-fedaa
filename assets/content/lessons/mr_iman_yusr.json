@@ -21,7 +21,8 @@
         "صعب"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_76f74b1b115f.mp3"
+      "audio": "assets/audio/murahiqun/t_76f74b1b115f.mp3",
+      "audio_marks": [0, 557, 1196, 1672, 2403, 2647, 3123, 3367]
     },
     {
       "type": "choose",
@@ -32,7 +33,8 @@
         "غلبه"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_8f02e8a7b72c.mp3"
+      "audio": "assets/audio/murahiqun/t_8f02e8a7b72c.mp3",
+      "audio_marks": [0, 511, 1033, 1428, 1892, 2519, 3576, 4458, 4690, 5364, 5584]
     },
     {
       "type": "choose",
@@ -43,7 +45,8 @@
         "ارجعوا"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_e2e9dd785bb4.mp3"
+      "audio": "assets/audio/murahiqun/t_e2e9dd785bb4.mp3",
+      "audio_marks": [0, 917, 1811, 3030, 3936, 4180, 4946, 5166]
     },
     {
       "type": "reward",

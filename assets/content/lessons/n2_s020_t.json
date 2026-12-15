@@ -17,7 +17,8 @@
         "تبرّع بها الأهالي"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia2/t_541cf2f8ec11.mp3"
+      "audio": "assets/audio/nashia2/t_541cf2f8ec11.mp3",
+      "audio_marks": [0, 267, 639, 1057]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "أو"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia2/t_db1e86abea22.mp3"
+      "audio": "assets/audio/nashia2/t_db1e86abea22.mp3",
+      "audio_marks": [0, 580, 673, 1300, 2159, 2612]
     },
     {
       "type": "choose",
@@ -40,7 +42,8 @@
       ],
       "answer": 0,
       "prompt": "📖",
-      "audio": "assets/audio/nashia2/t_abf5429171ef.mp3"
+      "audio": "assets/audio/nashia2/t_abf5429171ef.mp3",
+      "audio_marks": [30, 410, 720, 1160, 2840, 3490, 3860, 4060, 4510, 5810, 6060, 6580, 7030, 7450, 8550, 8780, 9230, 10290, 10510]
     },
     {
       "type": "choose",
@@ -52,7 +55,8 @@
       ],
       "answer": 1,
       "prompt": "🤝",
-      "audio": "assets/audio/nashia2/t_400d97bff052.mp3"
+      "audio": "assets/audio/nashia2/t_400d97bff052.mp3",
+      "audio_marks": [0, 280, 740, 2540, 2860, 3770, 5680, 6590, 6800, 7880, 8130]
     },
     {
       "type": "reward",

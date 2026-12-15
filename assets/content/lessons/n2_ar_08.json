@@ -17,7 +17,8 @@
         "لذلك"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia2/t_d76dc25632e2.mp3"
+      "audio": "assets/audio/nashia2/t_d76dc25632e2.mp3",
+      "audio_marks": [0, 708, 1277, 2067]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "ثم"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia2/t_6644b85b8fb5.mp3"
+      "audio": "assets/audio/nashia2/t_6644b85b8fb5.mp3",
+      "audio_marks": [0, 615, 1161, 1730, 2322]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "أو"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia2/t_db1e86abea22.mp3"
+      "audio": "assets/audio/nashia2/t_db1e86abea22.mp3",
+      "audio_marks": [0, 580, 673, 1300, 2159, 2612]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "أم"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia2/t_614ede34063f.mp3"
+      "audio": "assets/audio/nashia2/t_614ede34063f.mp3",
+      "audio_marks": [0, 267, 708, 1382, 4586]
     },
     {
       "type": "reward",

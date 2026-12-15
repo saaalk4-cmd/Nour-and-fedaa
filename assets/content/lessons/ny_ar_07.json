@@ -17,7 +17,8 @@
         "هُمْ"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_c38c170ffc57.mp3"
+      "audio": "assets/audio/nashia/t_c38c170ffc57.mp3",
+      "audio_marks": [20, 740, 1470, 2360, 2490, 3600, 4190]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "هُمْ"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_f08bd4a771dc.mp3"
+      "audio": "assets/audio/nashia/t_f08bd4a771dc.mp3",
+      "audio_marks": [40, 520, 1090, 1750, 1840, 2680, 3060]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "هُمْ"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_bc895e9f9281.mp3"
+      "audio": "assets/audio/nashia/t_bc895e9f9281.mp3",
+      "audio_marks": [50, 1470, 2640, 2800, 6070]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "هُنَّ"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_6766a6cd1eca.mp3"
+      "audio": "assets/audio/nashia/t_6766a6cd1eca.mp3",
+      "audio_marks": [50, 680, 2020]
     },
     {
       "type": "reward",

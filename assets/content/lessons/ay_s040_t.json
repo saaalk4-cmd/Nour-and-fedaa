@@ -17,7 +17,8 @@
         "رً"
       ],
       "answer": 2,
-      "audio": "assets/audio/atfal/t_6c8ebf18507e.mp3"
+      "audio": "assets/audio/atfal/t_6c8ebf18507e.mp3",
+      "audio_marks": [40, 310, 630, 1030, 1520]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "وَلَدًا"
       ],
       "answer": 0,
-      "audio": "assets/audio/atfal/t_ddf5b835b317.mp3"
+      "audio": "assets/audio/atfal/t_ddf5b835b317.mp3",
+      "audio_marks": [30, 380, 980, 1580, 2560]
     },
     {
       "type": "choose",
@@ -40,7 +42,8 @@
       ],
       "answer": 0,
       "prompt": "🍲",
-      "audio": "assets/audio/atfal/t_e4c756116ef9.mp3"
+      "audio": "assets/audio/atfal/t_e4c756116ef9.mp3",
+      "audio_marks": [40, 250, 1080, 2150, 2370, 4150, 4860, 6180, 6860, 8160, 8380, 8890, 10070, 10370, 10930]
     },
     {
       "type": "choose",
@@ -52,7 +55,8 @@
       ],
       "answer": 1,
       "prompt": "✋",
-      "audio": "assets/audio/atfal/a_adhkar_food_2.mp3"
+      "audio": "assets/audio/atfal/a_adhkar_food_2.mp3",
+      "audio_marks": [40, 470, 700, 2320, 3190, 3400, 4260, 4450]
     },
     {
       "type": "reward",

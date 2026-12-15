@@ -17,7 +17,8 @@
         "مدرست"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun2/t_96dbad60b756.mp3"
+      "audio": "assets/audio/murahiqun2/t_96dbad60b756.mp3",
+      "audio_marks": [0, 348, 929]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "كتابت (أي: كتاب الولد)"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun2/t_96dbad60b756.mp3"
+      "audio": "assets/audio/murahiqun2/t_96dbad60b756.mp3",
+      "audio_marks": [0, 348, 929]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "تُنطق تاء عند الوصل"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun2/t_739ee109e0d1.mp3"
+      "audio": "assets/audio/murahiqun2/t_739ee109e0d1.mp3",
+      "audio_marks": [0, 418, 848, 1265]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "تاء مفتوحة"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun2/t_7029ea362b22.mp3"
+      "audio": "assets/audio/murahiqun2/t_7029ea362b22.mp3",
+      "audio_marks": [0, 557]
     },
     {
       "type": "reward",

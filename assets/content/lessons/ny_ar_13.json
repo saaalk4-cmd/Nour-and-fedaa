@@ -17,7 +17,8 @@
         "نَامَ الطِّفْلُ"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_7e55b55d5764.mp3"
+      "audio": "assets/audio/nashia/t_7e55b55d5764.mp3",
+      "audio_marks": [30, 350, 890]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "حرف جر"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_f8b9604e6d0e.mp3"
+      "audio": "assets/audio/nashia/t_f8b9604e6d0e.mp3",
+      "audio_marks": [80, 570, 1220, 1920]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "الوَرْدُ جَمِيلٌ"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_7e55b55d5764.mp3"
+      "audio": "assets/audio/nashia/t_7e55b55d5764.mp3",
+      "audio_marks": [30, 350, 890]
     },
     {
       "type": "choose",
@@ -49,7 +52,8 @@
         "اسمية"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_3d24d6f36a0e.mp3"
+      "audio": "assets/audio/nashia/t_3d24d6f36a0e.mp3",
+      "audio_marks": [140, 760, 1420]
     },
     {
       "type": "reward",

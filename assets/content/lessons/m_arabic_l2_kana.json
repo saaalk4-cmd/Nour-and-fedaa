@@ -18,7 +18,8 @@
         "مفعولها"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_6648784ed357.mp3"
+      "audio": "assets/audio/murahiqun/t_6648784ed357.mp3",
+      "audio_marks": [80, 410, 900, 1680, 2870, 3980, 4600, 5150]
     },
     {
       "type": "choose",
@@ -29,7 +30,8 @@
         "جميلًا"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_fd2df64c71a0.mp3"
+      "audio": "assets/audio/murahiqun/t_fd2df64c71a0.mp3",
+      "audio_marks": [40, 250, 1210, 1720, 2150, 3390, 3630, 4030]
     },
     {
       "type": "choose",
@@ -40,7 +42,8 @@
         "ليت"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_99b0ee8b678b.mp3"
+      "audio": "assets/audio/murahiqun/t_99b0ee8b678b.mp3",
+      "audio_marks": [60, 380, 720, 1030, 1290, 1840]
     },
     {
       "type": "choose",
@@ -51,7 +54,8 @@
         "أصبح"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_e6d9bf989ec2.mp3"
+      "audio": "assets/audio/murahiqun/t_e6d9bf989ec2.mp3",
+      "audio_marks": [20, 240, 1210, 1830, 2450, 3830, 4110, 4520]
     },
     {
       "type": "reward",

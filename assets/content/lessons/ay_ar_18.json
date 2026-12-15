@@ -17,7 +17,8 @@
         "نَارٌ"
       ],
       "answer": 0,
-      "audio": "assets/audio/atfal/t_e5dc4b581e35.mp3"
+      "audio": "assets/audio/atfal/t_e5dc4b581e35.mp3",
+      "audio_marks": [20, 240, 540, 1060, 1400]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "فَمٌ"
       ],
       "answer": 1,
-      "audio": "assets/audio/atfal/t_e5dc4b581e35.mp3"
+      "audio": "assets/audio/atfal/t_e5dc4b581e35.mp3",
+      "audio_marks": [20, 240, 540, 1060, 1400]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "سُوقٌ"
       ],
       "answer": 2,
-      "audio": "assets/audio/atfal/t_e5dc4b581e35.mp3"
+      "audio": "assets/audio/atfal/t_e5dc4b581e35.mp3",
+      "audio_marks": [20, 240, 540, 1060, 1400]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "دَارٌ"
       ],
       "answer": 0,
-      "audio": "assets/audio/atfal/t_e5dc4b581e35.mp3"
+      "audio": "assets/audio/atfal/t_e5dc4b581e35.mp3",
+      "audio_marks": [20, 240, 540, 1060, 1400]
     },
     {
       "type": "reward",

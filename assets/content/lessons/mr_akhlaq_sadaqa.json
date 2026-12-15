@@ -21,7 +21,8 @@
         "صدقة"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_1253176fd31e.mp3"
+      "audio": "assets/audio/murahiqun/t_1253176fd31e.mp3",
+      "audio_marks": [0, 824, 1498, 2485, 3495, 3796, 4714, 4957]
     },
     {
       "type": "choose",
@@ -32,7 +33,8 @@
         "نفسه"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_ac87a56affd9.mp3"
+      "audio": "assets/audio/murahiqun/t_ac87a56affd9.mp3",
+      "audio_marks": [0, 743, 1196, 1533, 2531, 3913, 4180, 5248, 5515]
     },
     {
       "type": "choose",
@@ -43,7 +45,8 @@
         "الملعب"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_65957ebf5c0d.mp3"
+      "audio": "assets/audio/murahiqun/t_65957ebf5c0d.mp3",
+      "audio_marks": [0, 615, 1231, 1927, 2310, 3262, 4261, 4516, 5445, 5712]
     },
     {
       "type": "reward",

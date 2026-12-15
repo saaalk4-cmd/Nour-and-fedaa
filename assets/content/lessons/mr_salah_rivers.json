@@ -21,7 +21,8 @@
         "بنهر بباب أحدنا يغتسل فيه"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_1f0233451af9.mp3"
+      "audio": "assets/audio/murahiqun/t_1f0233451af9.mp3",
+      "audio_marks": [0, 546, 929, 1382, 2961, 3553, 5387, 6002, 7256, 7535, 8220, 9323, 9578, 10066, 10542, 11355, 12144]
     },
     {
       "type": "choose",
@@ -32,7 +33,8 @@
         "عشرًا"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_a57b74714a0b.mp3"
+      "audio": "assets/audio/murahiqun/t_a57b74714a0b.mp3",
+      "audio_marks": [0, 302, 882, 1614, 1730, 2276, 2659, 3587, 4574, 4865, 5433, 5666]
     },
     {
       "type": "choose",
@@ -43,7 +45,8 @@
         "الأموال"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_6b56c0a40fc6.mp3"
+      "audio": "assets/audio/murahiqun/t_6b56c0a40fc6.mp3",
+      "audio_marks": [0, 395, 755, 1184, 1869, 3506, 4748, 5016, 6223, 6478]
     },
     {
       "type": "reward",

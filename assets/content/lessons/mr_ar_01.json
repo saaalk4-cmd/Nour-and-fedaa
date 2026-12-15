@@ -17,7 +17,8 @@
         "الكسرة"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_3a97bd28f34f.mp3"
+      "audio": "assets/audio/murahiqun/t_3a97bd28f34f.mp3",
+      "audio_marks": [0, 590, 1080]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "السكون"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_6a5a07382141.mp3"
+      "audio": "assets/audio/murahiqun/t_6a5a07382141.mp3",
+      "audio_marks": [0, 550, 1020]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "الكسرة"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_99c2f4324423.mp3"
+      "audio": "assets/audio/murahiqun/t_99c2f4324423.mp3",
+      "audio_marks": [0, 710, 1170]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "الفتحة"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_4fe1490a1451.mp3"
+      "audio": "assets/audio/murahiqun/t_4fe1490a1451.mp3",
+      "audio_marks": [0, 600, 1090]
     },
     {
       "type": "reward",

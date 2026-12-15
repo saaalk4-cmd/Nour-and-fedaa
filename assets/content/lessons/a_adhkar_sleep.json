@@ -22,7 +22,8 @@
       ],
       "answer": 0,
       "prompt": "🌙",
-      "audio": "assets/audio/atfal/a_adhkar_sleep_1.mp3"
+      "audio": "assets/audio/atfal/a_adhkar_sleep_1.mp3",
+      "audio_marks": [30, 730, 1630, 2270, 4040, 4640, 5160, 5600, 6380, 6630, 7360, 8090, 8450, 8880]
     },
     {
       "type": "choose",
@@ -34,7 +35,8 @@
       ],
       "answer": 1,
       "prompt": "☀️",
-      "audio": "assets/audio/atfal/a_adhkar_sleep_2.mp3"
+      "audio": "assets/audio/atfal/a_adhkar_sleep_2.mp3",
+      "audio_marks": [30, 440, 890, 1230, 3070, 3590, 3960, 5020, 5260, 5790, 6480, 7240, 7880, 8270, 8510, 9830, 10390, 11480, 11690, 12340]
     },
     {
       "type": "reward",

@@ -21,7 +21,8 @@
         "الصُّرَعة"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_0c9263856310.mp3"
+      "audio": "assets/audio/murahiqun/t_0c9263856310.mp3",
+      "audio_marks": [0, 499, 1138, 2241, 3170, 3425, 4191, 4435]
     },
     {
       "type": "choose",
@@ -32,7 +33,8 @@
         "النوم"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_bb38019d5c68.mp3"
+      "audio": "assets/audio/murahiqun/t_bb38019d5c68.mp3",
+      "audio_marks": [0, 511, 1765, 2264, 2694, 3193, 3646, 4946, 6211, 6455, 7512, 7767]
     },
     {
       "type": "choose",
@@ -43,7 +45,8 @@
         "أصرخ في وجهه"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_a890cb579b29.mp3"
+      "audio": "assets/audio/murahiqun/t_a890cb579b29.mp3",
+      "audio_marks": [0, 755, 2392, 2531, 2937, 3495, 5271, 6757, 7012, 7512, 7976, 9183, 9462, 10031, 10228]
     },
     {
       "type": "reward",

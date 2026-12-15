@@ -18,7 +18,8 @@
         "أمر"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_b49121c737af.mp3"
+      "audio": "assets/audio/nashia/t_b49121c737af.mp3",
+      "audio_marks": [0, 639]
     },
     {
       "type": "choose",
@@ -29,7 +30,8 @@
         "أمر"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_de23f6e2f56d.mp3"
+      "audio": "assets/audio/nashia/t_de23f6e2f56d.mp3",
+      "audio_marks": [0, 650]
     },
     {
       "type": "choose",
@@ -40,7 +42,8 @@
         "أمر"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_2e64ebc7c43f.mp3"
+      "audio": "assets/audio/nashia/t_2e64ebc7c43f.mp3",
+      "audio_marks": [0, 755]
     },
     {
       "type": "choose",
@@ -51,7 +54,8 @@
         "اِذْهَبْ"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_0b7c994cb71b.mp3"
+      "audio": "assets/audio/nashia/t_0b7c994cb71b.mp3",
+      "audio_marks": [0, 313, 789, 1219, 1474, 1939]
     },
     {
       "type": "reward",

@@ -1,36 +1,11 @@
 import 'dart:convert';
 
 import 'age_band.dart';
-
-/// كلمات النص كما يقرؤها الراوي: كل ما بين المسافات كلمة.
-List<String> readAlongWords(String text) => text.trim().split(RegExp(r'\s+'));
-
-/// الكلمة التي ينطقها الراوي عند [ms] من بداية المقطع (-1 قبل أول كلمة).
-int wordAt(List<int> marks, int ms) {
-  var i = -1;
-  while (i + 1 < marks.length && marks[i + 1] <= ms) {
-    i++;
-  }
-  return i;
-}
+import 'read_along.dart';
 
 /// توقيت بداية كل كلمة من [text] في صوت الراوي (بالمللي ثانية).
-List<int>? _marks(Object? raw, {String? audio, String? text}) {
-  if (raw == null) return null;
-  final marks = [for (final m in raw as List<dynamic>) m as int];
-  if (audio == null || text == null) {
-    throw const FormatException('توقيت كلمات بلا صوت أو بلا نص');
-  }
-  if (marks.length != readAlongWords(text).length) {
-    throw const FormatException('عدد التوقيتات لا يطابق كلمات النص');
-  }
-  for (var i = 1; i < marks.length; i++) {
-    if (marks[i] < marks[i - 1]) {
-      throw const FormatException('توقيت الكلمات غير مرتّب');
-    }
-  }
-  return marks;
-}
+List<int>? _marks(Object? raw, {String? audio, String? text}) => parseMarks(raw,
+    audio: audio, counts: {if (text != null) readAlongWords(text).length});
 
 /// آيات تُعرض في المشهد بالمرجع فقط؛ النص يُجلب من مصدر القرآن المرخّص.
 class AyahRef {

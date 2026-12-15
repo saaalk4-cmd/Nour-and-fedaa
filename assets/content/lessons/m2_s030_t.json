@@ -17,7 +17,8 @@
         "حماية الطلاب"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun2/t_efeadadf63f4.mp3"
+      "audio": "assets/audio/murahiqun2/t_efeadadf63f4.mp3",
+      "audio_marks": [0, 604, 1486, 1881, 3053, 3634]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "دعم الفكرة الرئيسة"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun2/t_dc04595d670c.mp3"
+      "audio": "assets/audio/murahiqun2/t_dc04595d670c.mp3",
+      "audio_marks": [0, 813, 906, 1544]
     },
     {
       "type": "choose",
@@ -40,7 +42,8 @@
       ],
       "answer": 0,
       "prompt": "🔎",
-      "audio": "assets/audio/murahiqun2/t_089f60590592.mp3"
+      "audio": "assets/audio/murahiqun2/t_089f60590592.mp3",
+      "audio_marks": [0, 221, 731, 1300, 2589, 4110, 4412, 5724, 5991]
     },
     {
       "type": "choose",
@@ -52,7 +55,8 @@
       ],
       "answer": 1,
       "prompt": "🚫",
-      "audio": "assets/audio/murahiqun2/t_965353ef6e8f.mp3"
+      "audio": "assets/audio/murahiqun2/t_965353ef6e8f.mp3",
+      "audio_marks": [0, 430, 685, 1579, 2043, 3286, 3622, 4969, 5480, 7129, 7396, 8057, 8928, 9671, 10066, 10286, 11297, 11575, 12272]
     },
     {
       "type": "reward",

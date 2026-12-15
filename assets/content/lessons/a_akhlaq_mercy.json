@@ -21,7 +21,8 @@
       ],
       "answer": 0,
       "prompt": "🐱",
-      "audio": "assets/audio/atfal/a_akhlaq_mercy_1.mp3"
+      "audio": "assets/audio/atfal/a_akhlaq_mercy_1.mp3",
+      "audio_marks": [20, 580, 1190, 2560, 2950, 3940, 4950, 5160, 6140, 6380, 7120]
     },
     {
       "type": "choose",
@@ -33,7 +34,8 @@
       ],
       "answer": 0,
       "prompt": "🐦",
-      "audio": "assets/audio/atfal/a_akhlaq_mercy_2.mp3"
+      "audio": "assets/audio/atfal/a_akhlaq_mercy_2.mp3",
+      "audio_marks": [0, 670, 1230, 2010, 2360, 3670, 4030, 5120, 5580, 6270, 7330, 7520, 8080, 8990, 9250, 9760]
     },
     {
       "type": "choose",
@@ -45,7 +47,8 @@
       ],
       "answer": 1,
       "prompt": "🐶",
-      "audio": "assets/audio/atfal/a_akhlaq_mercy_3.mp3"
+      "audio": "assets/audio/atfal/a_akhlaq_mercy_3.mp3",
+      "audio_marks": [70, 420, 990, 2300, 3420, 3630, 4130, 4890, 5110]
     },
     {
       "type": "reward",

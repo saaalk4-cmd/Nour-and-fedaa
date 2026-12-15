@@ -17,7 +17,8 @@
         "يَجْلِسُ"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_9a179ccd1a51.mp3"
+      "audio": "assets/audio/nashia/t_9a179ccd1a51.mp3",
+      "audio_marks": [40, 340, 700]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "اكْتُبْ"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_9a179ccd1a51.mp3"
+      "audio": "assets/audio/nashia/t_9a179ccd1a51.mp3",
+      "audio_marks": [40, 340, 700]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "مَفْتُوحٌ"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_b60f17fc2144.mp3"
+      "audio": "assets/audio/nashia/t_b60f17fc2144.mp3",
+      "audio_marks": [50, 590, 860]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "وصف شيء"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_d708bef8941c.mp3"
+      "audio": "assets/audio/nashia/t_d708bef8941c.mp3",
+      "audio_marks": [50, 760, 1120, 1620]
     },
     {
       "type": "reward",

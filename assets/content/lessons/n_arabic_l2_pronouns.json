@@ -18,7 +18,8 @@
         "أنتم"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_0a094f86c1ee.mp3"
+      "audio": "assets/audio/nashia/t_0a094f86c1ee.mp3",
+      "audio_marks": [0, 731, 882, 1498, 2171]
     },
     {
       "type": "choose",
@@ -29,7 +30,8 @@
         "أنا"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_20ee83458531.mp3"
+      "audio": "assets/audio/nashia/t_20ee83458531.mp3",
+      "audio_marks": [0, 476, 1091, 1858]
     },
     {
       "type": "choose",
@@ -40,7 +42,8 @@
         "هي"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_26c65b13e9e5.mp3"
+      "audio": "assets/audio/nashia/t_26c65b13e9e5.mp3",
+      "audio_marks": [0, 534, 1057, 1219, 2055, 2995]
     },
     {
       "type": "choose",
@@ -51,7 +54,8 @@
         "هو"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_bef1ea5f73b0.mp3"
+      "audio": "assets/audio/nashia/t_bef1ea5f73b0.mp3",
+      "audio_marks": [0, 476, 1207]
     },
     {
       "type": "reward",

@@ -17,7 +17,8 @@
         "صَبَاحًا"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_18365193d749.mp3"
+      "audio": "assets/audio/murahiqun/t_18365193d749.mp3",
+      "audio_marks": [80, 340, 980, 1890]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "حال"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_23e086bb1d34.mp3"
+      "audio": "assets/audio/murahiqun/t_23e086bb1d34.mp3",
+      "audio_marks": [150, 1230]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "جَلَسْتُ"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_2b7d6e8d9c93.mp3"
+      "audio": "assets/audio/murahiqun/t_2b7d6e8d9c93.mp3",
+      "audio_marks": [80, 260, 710, 1090, 2190, 2570]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "متى؟ أو أين؟"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_5f27b4109115.mp3"
+      "audio": "assets/audio/murahiqun/t_5f27b4109115.mp3",
+      "audio_marks": [20, 520, 930, 1180]
     },
     {
       "type": "reward",

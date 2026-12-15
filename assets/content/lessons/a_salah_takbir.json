@@ -22,7 +22,8 @@
       ],
       "answer": 0,
       "prompt": "🙌",
-      "audio": "assets/audio/atfal/a_salah_takbir_1.mp3"
+      "audio": "assets/audio/atfal/a_salah_takbir_1.mp3",
+      "audio_marks": [30, 440, 770, 1240, 2950, 3940, 4270, 4680, 5010, 6520, 6960, 7960, 8150, 8690, 9650, 9840, 10180]
     },
     {
       "type": "choose",
@@ -34,7 +35,8 @@
       ],
       "answer": 1,
       "prompt": "🙇",
-      "audio": "assets/audio/atfal/a_salah_takbir_2.mp3"
+      "audio": "assets/audio/atfal/a_salah_takbir_2.mp3",
+      "audio_marks": [20, 490, 880, 1190, 2360, 2930, 3900, 4140, 4540, 5460, 5690, 6200]
     },
     {
       "type": "choose",
@@ -46,7 +48,8 @@
       ],
       "answer": 2,
       "prompt": "⬆️",
-      "audio": "assets/audio/atfal/a_salah_takbir_3.mp3"
+      "audio": "assets/audio/atfal/a_salah_takbir_3.mp3",
+      "audio_marks": [40, 460, 880, 1230, 1690, 1960, 3650, 4060, 5200, 5430, 6570, 6760, 7100, 7450, 7790]
     },
     {
       "type": "choose",
@@ -58,7 +61,8 @@
       ],
       "answer": 0,
       "prompt": "🧍",
-      "audio": "assets/audio/atfal/a_salah_takbir_4.mp3"
+      "audio": "assets/audio/atfal/a_salah_takbir_4.mp3",
+      "audio_marks": [50, 320, 740, 1040, 2370, 2840, 3120, 4240, 4430, 4980, 5840, 6030, 6370]
     },
     {
       "type": "reward",

@@ -18,7 +18,8 @@
         "كم"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_8c94ca8aa0ba.mp3"
+      "audio": "assets/audio/nashia/t_8c94ca8aa0ba.mp3",
+      "audio_marks": [0, 522, 685, 1149]
     },
     {
       "type": "choose",
@@ -29,7 +30,8 @@
         "متى"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_d2f721af3682.mp3"
+      "audio": "assets/audio/nashia/t_d2f721af3682.mp3",
+      "audio_marks": [0, 615, 813, 1347]
     },
     {
       "type": "choose",
@@ -40,7 +42,8 @@
         "أين"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_08a827d33751.mp3"
+      "audio": "assets/audio/nashia/t_08a827d33751.mp3",
+      "audio_marks": [0, 592, 766, 1254]
     },
     {
       "type": "choose",
@@ -51,7 +54,8 @@
         "أين"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_f20ae2b79a03.mp3"
+      "audio": "assets/audio/nashia/t_f20ae2b79a03.mp3",
+      "audio_marks": [0, 453, 639, 1149, 1927]
     },
     {
       "type": "reward",

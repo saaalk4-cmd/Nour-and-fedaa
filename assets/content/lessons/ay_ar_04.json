@@ -17,7 +17,8 @@
         "كِتَابٌ"
       ],
       "answer": 0,
-      "audio": "assets/audio/atfal/t_fb0fa74a09e1.mp3"
+      "audio": "assets/audio/atfal/t_fb0fa74a09e1.mp3",
+      "audio_marks": [60, 370, 900, 1160, 1810]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "ذِهْنٌ"
       ],
       "answer": 1,
-      "audio": "assets/audio/atfal/t_fb0fa74a09e1.mp3"
+      "audio": "assets/audio/atfal/t_fb0fa74a09e1.mp3",
+      "audio_marks": [60, 370, 900, 1160, 1810]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "جَلَسَ"
       ],
       "answer": 2,
-      "audio": "assets/audio/atfal/t_fb0fa74a09e1.mp3"
+      "audio": "assets/audio/atfal/t_fb0fa74a09e1.mp3",
+      "audio_marks": [60, 370, 900, 1160, 1810]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "فِيلٌ"
       ],
       "answer": 0,
-      "audio": "assets/audio/atfal/t_fb0fa74a09e1.mp3"
+      "audio": "assets/audio/atfal/t_fb0fa74a09e1.mp3",
+      "audio_marks": [60, 370, 900, 1160, 1810]
     },
     {
       "type": "reward",

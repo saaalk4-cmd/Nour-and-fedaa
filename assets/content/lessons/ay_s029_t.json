@@ -18,7 +18,8 @@
       ],
       "answer": 1,
       "prompt": "🙂",
-      "audio": "assets/audio/atfal/a_salah_wudu_2.mp3"
+      "audio": "assets/audio/atfal/a_salah_wudu_2.mp3",
+      "audio_marks": [60, 350, 800, 1540, 2170, 2580, 3010, 3430, 4920, 5970, 6180, 6640, 7630, 7870, 8280]
     },
     {
       "type": "choose",
@@ -30,7 +31,8 @@
       ],
       "answer": 2,
       "prompt": "🪥",
-      "audio": "assets/audio/atfal/a_akhlaq_clean_3.mp3"
+      "audio": "assets/audio/atfal/a_akhlaq_clean_3.mp3",
+      "audio_marks": [30, 330, 850, 2800, 3160, 3340, 4920, 5160, 5390, 7110, 7330, 7890]
     },
     {
       "type": "choose",
@@ -42,7 +44,8 @@
       ],
       "answer": 0,
       "prompt": "🧍",
-      "audio": "assets/audio/atfal/a_salah_takbir_4.mp3"
+      "audio": "assets/audio/atfal/a_salah_takbir_4.mp3",
+      "audio_marks": [50, 320, 740, 1040, 2370, 2840, 3120, 4240, 4430, 4980, 5840, 6030, 6370]
     },
     {
       "type": "choose",
@@ -54,7 +57,8 @@
       ],
       "answer": 1,
       "prompt": "🌙",
-      "audio": "assets/audio/atfal/a_salah_rakat_5.mp3"
+      "audio": "assets/audio/atfal/a_salah_rakat_5.mp3",
+      "audio_marks": [60, 280, 760, 950, 1400, 2830, 4010, 4230, 5050, 5320]
     },
     {
       "type": "choose",
@@ -65,7 +69,8 @@
         "بِ"
       ],
       "answer": 0,
-      "audio": "assets/audio/atfal/t_6e054f7f4543.mp3"
+      "audio": "assets/audio/atfal/t_6e054f7f4543.mp3",
+      "audio_marks": [40, 330, 690, 1130]
     },
     {
       "type": "choose",
@@ -76,7 +81,8 @@
         "ضُ"
       ],
       "answer": 2,
-      "audio": "assets/audio/atfal/t_922bc6cb0c3d.mp3"
+      "audio": "assets/audio/atfal/t_922bc6cb0c3d.mp3",
+      "audio_marks": [60, 390, 800, 1300]
     },
     {
       "type": "reward",

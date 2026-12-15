@@ -17,7 +17,8 @@
         "تلخّص فكرة الفقرة"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun2/t_a9eab5ada756.mp3"
+      "audio": "assets/audio/murahiqun2/t_a9eab5ada756.mp3",
+      "audio_marks": [0, 557]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "لأنّ"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun2/t_6fc407e76db2.mp3"
+      "audio": "assets/audio/murahiqun2/t_6fc407e76db2.mp3",
+      "audio_marks": [0, 546, 1556, 2125, 2461, 2926, 3599, 3994]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "نكتب التحية"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun2/t_0175ead5ea3d.mp3"
+      "audio": "assets/audio/murahiqun2/t_0175ead5ea3d.mp3",
+      "audio_marks": [0, 186]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "الفكرة لا الشخص"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun2/t_71e679999265.mp3"
+      "audio": "assets/audio/murahiqun2/t_71e679999265.mp3",
+      "audio_marks": [0, 197, 1312]
     },
     {
       "type": "reward",

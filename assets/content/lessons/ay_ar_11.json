@@ -17,7 +17,8 @@
         "حُ"
       ],
       "answer": 0,
-      "audio": "assets/audio/atfal/t_7d51bf598ce9.mp3"
+      "audio": "assets/audio/atfal/t_7d51bf598ce9.mp3",
+      "audio_marks": [50, 340, 720, 1160]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "خُ"
       ],
       "answer": 1,
-      "audio": "assets/audio/atfal/t_7d51bf598ce9.mp3"
+      "audio": "assets/audio/atfal/t_7d51bf598ce9.mp3",
+      "audio_marks": [50, 340, 720, 1160]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "دّ"
       ],
       "answer": 2,
-      "audio": "assets/audio/atfal/t_7d51bf598ce9.mp3"
+      "audio": "assets/audio/atfal/t_7d51bf598ce9.mp3",
+      "audio_marks": [50, 340, 720, 1160]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "ذُ"
       ],
       "answer": 0,
-      "audio": "assets/audio/atfal/t_7d51bf598ce9.mp3"
+      "audio": "assets/audio/atfal/t_7d51bf598ce9.mp3",
+      "audio_marks": [50, 340, 720, 1160]
     },
     {
       "type": "choose",
@@ -62,7 +66,8 @@
       ],
       "answer": 2,
       "prompt": "حّ",
-      "audio": "assets/audio/atfal/t_6ee2c654c247.mp3"
+      "audio": "assets/audio/atfal/t_6ee2c654c247.mp3",
+      "audio_marks": [40, 230, 890, 1170, 1690]
     },
     {
       "type": "reward",

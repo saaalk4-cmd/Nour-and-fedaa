@@ -17,7 +17,8 @@
         "الَّذِي"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_3c3511e60bfc.mp3"
+      "audio": "assets/audio/nashia/t_3c3511e60bfc.mp3",
+      "audio_marks": [50, 1350, 1780, 2380, 3360]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "الَّذِينَ"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_07d7dd4b3665.mp3"
+      "audio": "assets/audio/nashia/t_07d7dd4b3665.mp3",
+      "audio_marks": [40, 1530, 2060, 3070, 4090]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "الَّتِي"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_937e568d94ed.mp3"
+      "audio": "assets/audio/nashia/t_937e568d94ed.mp3",
+      "audio_marks": [30, 1400, 1940, 2990, 3440]
     },
     {
       "type": "choose",
@@ -49,7 +52,8 @@
         "المذكر"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_656fe461ee68.mp3"
+      "audio": "assets/audio/nashia/t_656fe461ee68.mp3",
+      "audio_marks": [100, 600]
     },
     {
       "type": "reward",

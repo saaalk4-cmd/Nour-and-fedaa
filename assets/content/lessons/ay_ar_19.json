@@ -17,7 +17,8 @@
         "فَمٌ"
       ],
       "answer": 1,
-      "audio": "assets/audio/atfal/t_4ea03e9fba20.mp3"
+      "audio": "assets/audio/atfal/t_4ea03e9fba20.mp3",
+      "audio_marks": [0, 240, 580, 1160, 1530]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "دِيكٌ"
       ],
       "answer": 2,
-      "audio": "assets/audio/atfal/t_4ea03e9fba20.mp3"
+      "audio": "assets/audio/atfal/t_4ea03e9fba20.mp3",
+      "audio_marks": [0, 240, 580, 1160, 1530]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "تَاجٌ"
       ],
       "answer": 0,
-      "audio": "assets/audio/atfal/t_4ea03e9fba20.mp3"
+      "audio": "assets/audio/atfal/t_4ea03e9fba20.mp3",
+      "audio_marks": [0, 240, 580, 1160, 1530]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "طُولٌ"
       ],
       "answer": 1,
-      "audio": "assets/audio/atfal/t_4ea03e9fba20.mp3"
+      "audio": "assets/audio/atfal/t_4ea03e9fba20.mp3",
+      "audio_marks": [0, 240, 580, 1160, 1530]
     },
     {
       "type": "reward",

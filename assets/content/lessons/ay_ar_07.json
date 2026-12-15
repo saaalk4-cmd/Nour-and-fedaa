@@ -17,7 +17,8 @@
         "كِ"
       ],
       "answer": 0,
-      "audio": "assets/audio/atfal/t_6e054f7f4543.mp3"
+      "audio": "assets/audio/atfal/t_6e054f7f4543.mp3",
+      "audio_marks": [40, 330, 690, 1130]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "لِ"
       ],
       "answer": 1,
-      "audio": "assets/audio/atfal/t_922bc6cb0c3d.mp3"
+      "audio": "assets/audio/atfal/t_922bc6cb0c3d.mp3",
+      "audio_marks": [60, 390, 800, 1300]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "مِ"
       ],
       "answer": 2,
-      "audio": "assets/audio/atfal/t_be8c27b85417.mp3"
+      "audio": "assets/audio/atfal/t_be8c27b85417.mp3",
+      "audio_marks": [60, 380, 770, 1240]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "نِ"
       ],
       "answer": 0,
-      "audio": "assets/audio/atfal/t_6e054f7f4543.mp3"
+      "audio": "assets/audio/atfal/t_6e054f7f4543.mp3",
+      "audio_marks": [40, 330, 690, 1130]
     },
     {
       "type": "choose",
@@ -62,7 +66,8 @@
       ],
       "answer": 2,
       "prompt": "كِ",
-      "audio": "assets/audio/atfal/t_eae6ecbc4ac3.mp3"
+      "audio": "assets/audio/atfal/t_eae6ecbc4ac3.mp3",
+      "audio_marks": [30, 220, 870, 1160, 1710]
     },
     {
       "type": "reward",

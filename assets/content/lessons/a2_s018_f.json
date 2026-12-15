@@ -35,7 +35,8 @@
       ],
       "answer": 1,
       "prompt": "🖐️",
-      "audio": "assets/audio/atfal2/t_4c83e036ed17.mp3"
+      "audio": "assets/audio/atfal2/t_4c83e036ed17.mp3",
+      "audio_marks": [0, 313, 801, 1277, 1741, 1846, 2287, 3762, 4783, 5108, 5979, 6258]
     },
     {
       "type": "reward",

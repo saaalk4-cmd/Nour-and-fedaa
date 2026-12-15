@@ -17,7 +17,8 @@
         "أُمٌّ"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_2e2a31899f02.mp3"
+      "audio": "assets/audio/murahiqun/t_2e2a31899f02.mp3",
+      "audio_marks": [60, 360, 860, 1110, 1790]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "الواو"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_707a486545f5.mp3"
+      "audio": "assets/audio/murahiqun/t_707a486545f5.mp3",
+      "audio_marks": [80, 620, 1400, 2130]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "أَبَاكَ"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_236ad186735a.mp3"
+      "audio": "assets/audio/murahiqun/t_236ad186735a.mp3",
+      "audio_marks": [30, 430, 910, 2160, 2750, 3090]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "أَخِيكَ"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_4c88fbe2eec4.mp3"
+      "audio": "assets/audio/murahiqun/t_4c88fbe2eec4.mp3",
+      "audio_marks": [20, 510, 1350, 2450, 2990]
     },
     {
       "type": "reward",

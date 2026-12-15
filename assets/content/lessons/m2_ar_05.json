@@ -17,7 +17,8 @@
         "اسلام"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun2/t_96dbad60b756.mp3"
+      "audio": "assets/audio/murahiqun2/t_96dbad60b756.mp3",
+      "audio_marks": [0, 348, 929]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "أستغفار"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun2/t_96dbad60b756.mp3"
+      "audio": "assets/audio/murahiqun2/t_96dbad60b756.mp3",
+      "audio_marks": [0, 348, 929]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "أخلاق"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun2/t_96dbad60b756.mp3"
+      "audio": "assets/audio/murahiqun2/t_96dbad60b756.mp3",
+      "audio_marks": [0, 348, 929]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "متوسطة"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun2/t_746390ddd6f1.mp3"
+      "audio": "assets/audio/murahiqun2/t_746390ddd6f1.mp3",
+      "audio_marks": [0, 522, 1741]
     },
     {
       "type": "reward",

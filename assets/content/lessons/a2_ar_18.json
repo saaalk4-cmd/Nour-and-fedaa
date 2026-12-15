@@ -11,7 +11,8 @@
     {
       "type": "read",
       "prompt": "فِي الصَّبَاحِ وَقَفَ عُصْفُورٌ صَغِيرٌ عَلَى النَّافِذَةِ. وَضَعَتْ لَهُ لَيْلَى حَبَّاتِ قَمْحٍ وَمَاءً. أَكَلَ العُصْفُورُ وَشَرِبَ، ثُمَّ طَارَ فَرْحَانَ.",
-      "audio": "assets/audio/atfal2/t_365ccb9b526f.mp3"
+      "audio": "assets/audio/atfal2/t_365ccb9b526f.mp3",
+      "audio_marks": [0, 209, 1347, 1834, 2810, 3576, 3820, 5480, 6060, 6432, 6896, 7674, 8220, 9776, 10182, 10844, 11912, 12388, 12794]
     },
     {
       "type": "choose",
@@ -22,7 +23,8 @@
         "على الشجرة"
       ],
       "answer": 1,
-      "audio": "assets/audio/atfal2/t_73ec96b95e0a.mp3"
+      "audio": "assets/audio/atfal2/t_73ec96b95e0a.mp3",
+      "audio_marks": [0, 395, 731]
     },
     {
       "type": "choose",
@@ -33,7 +35,8 @@
         "قمحًا وماءً"
       ],
       "answer": 2,
-      "audio": "assets/audio/atfal2/t_682663ad0d53.mp3"
+      "audio": "assets/audio/atfal2/t_682663ad0d53.mp3",
+      "audio_marks": [0, 383, 871, 1149]
     },
     {
       "type": "choose",
@@ -44,7 +47,8 @@
         "خائف"
       ],
       "answer": 0,
-      "audio": "assets/audio/atfal2/t_d720750c693b.mp3"
+      "audio": "assets/audio/atfal2/t_d720750c693b.mp3",
+      "audio_marks": [0, 464, 801]
     },
     {
       "type": "reward",

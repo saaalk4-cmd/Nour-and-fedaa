@@ -17,7 +17,8 @@
         "أسخر منه"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_d65e8e54aaf6.mp3"
+      "audio": "assets/audio/murahiqun/t_d65e8e54aaf6.mp3",
+      "audio_marks": [0, 639, 1161, 1962, 2171, 2601, 3692, 3808, 4156, 4632, 5944, 7036, 7303, 8348, 8568, 9021]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "عبد الله بن عمر"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_c3b847021913.mp3"
+      "audio": "assets/audio/murahiqun/t_c3b847021913.mp3",
+      "audio_marks": [0, 267, 464, 1985, 2426, 2635, 3936, 4214, 4923, 5132, 6339, 6594, 6931, 7384, 7593]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "صدقة"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_1253176fd31e.mp3"
+      "audio": "assets/audio/murahiqun/t_1253176fd31e.mp3",
+      "audio_marks": [0, 824, 1498, 2485, 3495, 3796, 4714, 4957]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "الحديث"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_33f6499815a3.mp3"
+      "audio": "assets/audio/murahiqun/t_33f6499815a3.mp3",
+      "audio_marks": [0, 488, 882, 1474, 2577, 3634, 3878, 4853, 5085]
     },
     {
       "type": "choose",
@@ -61,7 +65,8 @@
         "يَفْشَلَ"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_11688e8c31cd.mp3"
+      "audio": "assets/audio/murahiqun/t_11688e8c31cd.mp3",
+      "audio_marks": [20, 1280, 1640, 2400]
     },
     {
       "type": "choose",
@@ -72,7 +77,8 @@
         "زائدة"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_8cf179db623b.mp3"
+      "audio": "assets/audio/murahiqun/t_8cf179db623b.mp3",
+      "audio_marks": [140, 320, 1190, 1740]
     },
     {
       "type": "choose",
@@ -83,7 +89,8 @@
         "حذف النون"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_9bc2c3827a25.mp3"
+      "audio": "assets/audio/murahiqun/t_9bc2c3827a25.mp3",
+      "audio_marks": [30, 710, 1330]
     },
     {
       "type": "choose",
@@ -94,7 +101,8 @@
         "حَضَرَ"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_13a1ca24534c.mp3"
+      "audio": "assets/audio/murahiqun/t_13a1ca24534c.mp3",
+      "audio_marks": [10, 290, 750, 1720, 2230, 3600]
     },
     {
       "type": "reward",

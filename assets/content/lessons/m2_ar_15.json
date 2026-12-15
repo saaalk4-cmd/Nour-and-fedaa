@@ -17,7 +17,8 @@
         "قرأ الطالب الكتاب."
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun2/t_e0b62a3c9717.mp3"
+      "audio": "assets/audio/murahiqun2/t_e0b62a3c9717.mp3",
+      "audio_marks": [0, 534, 1184, 2229, 2821, 3576, 4284]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "تأخرتُ لأسباب لها أسباب."
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun2/t_039abfcde466.mp3"
+      "audio": "assets/audio/murahiqun2/t_039abfcde466.mp3",
+      "audio_marks": [0, 348, 987]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "الترقيم"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun2/t_28642dc40c62.mp3"
+      "audio": "assets/audio/murahiqun2/t_28642dc40c62.mp3",
+      "audio_marks": [0, 174, 859, 1567]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "عاد"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun2/t_30bfc431a4ae.mp3"
+      "audio": "assets/audio/murahiqun2/t_30bfc431a4ae.mp3",
+      "audio_marks": [0, 546, 998, 1823, 2264, 3088]
     },
     {
       "type": "reward",

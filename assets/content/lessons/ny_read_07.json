@@ -11,7 +11,8 @@
     {
       "type": "read",
       "prompt": "في مدرستنا مكتبة كبيرة فيها قصص ومجلات وكتب عن الحيوانات والفضاء. استعارت هدى كتابًا عن النجوم، ووعدت أمينة المكتبة أن تعيده بعد أسبوع. قرأت هدى الكتاب كل ليلة وحافظت عليه نظيفًا، ثم أعادته في موعده تمامًا. فرحت أمينة المكتبة وقالت: «أنتِ قارئة أمينة يا هدى».",
-      "audio": "assets/audio/nashia/t_c75a5bef23df.mp3"
+      "audio": "assets/audio/nashia/t_c75a5bef23df.mp3",
+      "audio_marks": [50, 290, 1280, 2460, 3170, 3690, 4160, 4910, 5460, 5810, 6740, 8400, 9150, 9460, 10350, 10590, 11570, 12110, 12750, 13550, 14190, 14770, 15150, 16610, 17080, 17380, 17940, 18170, 19110, 19730, 20160, 21490, 21730, 22410, 22610, 23170, 24510, 24910, 25430, 26180, 27370, 27740, 28370, 28990, 29170]
     },
     {
       "type": "choose",
@@ -22,7 +23,8 @@
         "الطيور"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_f57373720e45.mp3"
+      "audio": "assets/audio/nashia/t_f57373720e45.mp3",
+      "audio_marks": [0, 232, 557, 1010, 1730, 2403, 2659, 3483]
     },
     {
       "type": "choose",
@@ -33,7 +35,8 @@
         "بعد يوم"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_53045e9bc88e.mp3"
+      "audio": "assets/audio/nashia/t_53045e9bc88e.mp3",
+      "audio_marks": [0, 360, 882, 1254, 1440, 1892]
     },
     {
       "type": "choose",
@@ -44,7 +47,8 @@
         "أبقته نظيفًا"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_ccef6ad4b155.mp3"
+      "audio": "assets/audio/nashia/t_ccef6ad4b155.mp3",
+      "audio_marks": [0, 418, 894, 1231, 1393]
     },
     {
       "type": "choose",
@@ -55,7 +59,8 @@
         "لأنها استعارت كتابين"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_f73da98edb2b.mp3"
+      "audio": "assets/audio/nashia/t_f73da98edb2b.mp3",
+      "audio_marks": [0, 522, 894, 1451, 2868, 3228, 3587]
     },
     {
       "type": "reward",

@@ -18,7 +18,8 @@
       ],
       "answer": 1,
       "prompt": "🍎🍌✏️",
-      "audio": "assets/audio/nashia2/t_ab0f8cf984d7.mp3"
+      "audio": "assets/audio/nashia2/t_ab0f8cf984d7.mp3",
+      "audio_marks": [0, 313, 836, 987, 1533]
     },
     {
       "type": "choose",
@@ -29,7 +30,8 @@
         "كرسي"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia2/t_ab0f8cf984d7.mp3"
+      "audio": "assets/audio/nashia2/t_ab0f8cf984d7.mp3",
+      "audio_marks": [0, 313, 836, 987, 1533]
     },
     {
       "type": "choose",
@@ -40,7 +42,8 @@
         "الشتاء"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia2/t_ab0f8cf984d7.mp3"
+      "audio": "assets/audio/nashia2/t_ab0f8cf984d7.mp3",
+      "audio_marks": [0, 313, 836, 987, 1533]
     },
     {
       "type": "choose",
@@ -51,7 +54,8 @@
         "أزرق"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia2/t_ab0f8cf984d7.mp3"
+      "audio": "assets/audio/nashia2/t_ab0f8cf984d7.mp3",
+      "audio_marks": [0, 313, 836, 987, 1533]
     },
     {
       "type": "reward",

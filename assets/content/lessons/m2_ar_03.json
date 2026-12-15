@@ -17,7 +17,8 @@
         "لأنّ"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun2/t_a976e1871189.mp3"
+      "audio": "assets/audio/murahiqun2/t_a976e1871189.mp3",
+      "audio_marks": [0, 522, 1196, 1834, 2101, 2554, 2740, 3344, 3750]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "لذا"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun2/t_e8aa93067e8b.mp3"
+      "audio": "assets/audio/murahiqun2/t_e8aa93067e8b.mp3",
+      "audio_marks": [0, 592, 1265, 2020, 2635, 3146, 3634]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "ثمّ"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun2/t_df698c287a18.mp3"
+      "audio": "assets/audio/murahiqun2/t_df698c287a18.mp3",
+      "audio_marks": [0, 313, 615, 1196, 2043, 2647, 2752]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "لأنّ"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun2/t_07e6e72b1185.mp3"
+      "audio": "assets/audio/murahiqun2/t_07e6e72b1185.mp3",
+      "audio_marks": [0, 476, 1393, 2241, 3541, 4238]
     },
     {
       "type": "reward",

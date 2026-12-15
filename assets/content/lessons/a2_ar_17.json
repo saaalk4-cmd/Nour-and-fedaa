@@ -11,7 +11,8 @@
     {
       "type": "read",
       "prompt": "ذَهَبَ سَامِي إِلَى الحَدِيقَةِ مَعَ أَبِيهِ. رَأَى وُرُودًا حَمْرَاءَ وَشَجَرَةً كَبِيرَةً. جَلَسَ تَحْتَ الشَّجَرَةِ وَأَكَلَ تُفَّاحَةً.",
-      "audio": "assets/audio/atfal2/t_75ce6868f749.mp3"
+      "audio": "assets/audio/atfal2/t_75ce6868f749.mp3",
+      "audio_marks": [0, 511, 1265, 1591, 2485, 2763, 4644, 5027, 5596, 6200, 6978, 8510, 8998, 9323, 10344, 11076]
     },
     {
       "type": "choose",
@@ -22,7 +23,8 @@
         "مع جدّه"
       ],
       "answer": 0,
-      "audio": "assets/audio/atfal2/t_74b26aa1db5a.mp3"
+      "audio": "assets/audio/atfal2/t_74b26aa1db5a.mp3",
+      "audio_marks": [0, 279, 453, 836]
     },
     {
       "type": "choose",
@@ -33,7 +35,8 @@
         "بيضاء"
       ],
       "answer": 1,
-      "audio": "assets/audio/atfal2/t_9e37eeb21a90.mp3"
+      "audio": "assets/audio/atfal2/t_9e37eeb21a90.mp3",
+      "audio_marks": [0, 279, 557]
     },
     {
       "type": "choose",
@@ -44,7 +47,8 @@
         "تفاحة"
       ],
       "answer": 2,
-      "audio": "assets/audio/atfal2/t_825ee756df39.mp3"
+      "audio": "assets/audio/atfal2/t_825ee756df39.mp3",
+      "audio_marks": [0, 406, 871]
     },
     {
       "type": "reward",

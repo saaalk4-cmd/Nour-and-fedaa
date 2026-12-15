@@ -17,7 +17,8 @@
         "استمع"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia2/t_f1a1e30474cd.mp3"
+      "audio": "assets/audio/nashia2/t_f1a1e30474cd.mp3",
+      "audio_marks": [0, 569]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "يرفع"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia2/t_0aaee1589923.mp3"
+      "audio": "assets/audio/nashia2/t_0aaee1589923.mp3",
+      "audio_marks": [0, 534]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "الخوف"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia2/t_36ea860e262c.mp3"
+      "audio": "assets/audio/nashia2/t_36ea860e262c.mp3",
+      "audio_marks": [0, 557]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "خبّاز"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia2/t_122b00d76da9.mp3"
+      "audio": "assets/audio/nashia2/t_122b00d76da9.mp3",
+      "audio_marks": [0, 325, 755]
     },
     {
       "type": "reward",

@@ -11,7 +11,8 @@
     {
       "type": "read",
       "prompt": "استيقظ عمر مبكرًا مع صوت الأذان. غسل وجهه ويديه، ثم ساعد أمه في تحضير الفطور. وضع الأطباق على المائدة، وجلس مع أسرته يأكلون معًا. وبعد الفطور حمل حقيبته وذهب إلى المدرسة مع أخته الصغيرة سلمى، وكان يمسك يدها وهما يعبران الشارع.",
-      "audio": "assets/audio/nashia/t_3424dff0ce2d.mp3"
+      "audio": "assets/audio/nashia/t_3424dff0ce2d.mp3",
+      "audio_marks": [40, 700, 1080, 1740, 2320, 2690, 4400, 4830, 5330, 6910, 7180, 7650, 8040, 8280, 8910, 11080, 11390, 12070, 12380, 13530, 14010, 14290, 14930, 15640, 16890, 17310, 17910, 18840, 19520, 19940, 20250, 20990, 21210, 21710, 22420, 24040, 24470, 24980, 25420, 25920, 26590]
     },
     {
       "type": "choose",
@@ -22,7 +23,8 @@
         "ليلًا"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_cdbe1aa77f03.mp3"
+      "audio": "assets/audio/nashia/t_cdbe1aa77f03.mp3",
+      "audio_marks": [0, 313, 964]
     },
     {
       "type": "choose",
@@ -33,7 +35,8 @@
         "ترتيب المكتبة"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_1a8c23ba76dd.mp3"
+      "audio": "assets/audio/nashia/t_1a8c23ba76dd.mp3",
+      "audio_marks": [0, 511, 952, 1277]
     },
     {
       "type": "choose",
@@ -44,7 +47,8 @@
         "أخته سلمى"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_e87b3d822a14.mp3"
+      "audio": "assets/audio/nashia/t_e87b3d822a14.mp3",
+      "audio_marks": [0, 325, 546, 940, 1312, 1498]
     },
     {
       "type": "choose",
@@ -55,7 +59,8 @@
         "ليشتري حلوى"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_4106b621263a.mp3"
+      "audio": "assets/audio/nashia/t_4106b621263a.mp3",
+      "audio_marks": [0, 557, 824, 1219, 1730, 1974]
     },
     {
       "type": "reward",

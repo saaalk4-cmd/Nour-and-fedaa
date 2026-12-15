@@ -17,7 +17,8 @@
         "كبير"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_afd7e0791e50.mp3"
+      "audio": "assets/audio/nashia/t_afd7e0791e50.mp3",
+      "audio_marks": [0, 337, 673]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "خفيف"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_c9bedf4d12e5.mp3"
+      "audio": "assets/audio/nashia/t_c9bedf4d12e5.mp3",
+      "audio_marks": [0, 255, 511]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "ليل"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia/t_f842d246be46.mp3"
+      "audio": "assets/audio/nashia/t_f842d246be46.mp3",
+      "audio_marks": [0, 313, 697]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "ساخن"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia/t_112f10155eb7.mp3"
+      "audio": "assets/audio/nashia/t_112f10155eb7.mp3",
+      "audio_marks": [0, 290, 604]
     },
     {
       "type": "choose",
@@ -61,7 +65,8 @@
         "جميل"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia/t_ad56c8022feb.mp3"
+      "audio": "assets/audio/nashia/t_ad56c8022feb.mp3",
+      "audio_marks": [0, 313, 580]
     },
     {
       "type": "reward",

@@ -11,7 +11,8 @@
     {
       "type": "read",
       "prompt": "كان في القرية بئر قديمة يشرب منها الناس. وفي سنة قلّ فيها المطر جفّ ماؤها، فحزن الأهالي. اجتمع الشباب وحفروا البئر أعمق، وساعدهم الكبار بالرأي والطعام. وبعد أيام من التعب ظهر الماء من جديد، فكبّر الناس وفرحوا، واتفقوا على أن يحافظوا على الماء ولا يسرفوا فيه.",
-      "audio": "assets/audio/nashia2/t_3902e834a455.mp3"
+      "audio": "assets/audio/nashia2/t_3902e834a455.mp3",
+      "audio_marks": [20, 320, 510, 1120, 1490, 2470, 3060, 3540, 5030, 5330, 5730, 6080, 6490, 6990, 7330, 8440, 8940, 10750, 11300, 11870, 13040, 13530, 14810, 15550, 16120, 16700, 18210, 18630, 19020, 19250, 19780, 20360, 20830, 21080, 22290, 22900, 23400, 24580, 25310, 25640, 25900, 26590, 26920, 27440, 27740, 28350]
     },
     {
       "type": "choose",
@@ -22,7 +23,8 @@
         "لأنها انكسرت"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia2/t_110e2137138e.mp3"
+      "audio": "assets/audio/nashia2/t_110e2137138e.mp3",
+      "audio_marks": [0, 522, 952]
     },
     {
       "type": "choose",
@@ -33,7 +35,8 @@
         "بالرأي والطعام"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia2/t_bc874584962e.mp3"
+      "audio": "assets/audio/nashia2/t_bc874584962e.mp3",
+      "audio_marks": [0, 430, 882]
     },
     {
       "type": "choose",
@@ -44,7 +47,8 @@
         "لا يحفروا"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia2/t_efd54fc7c2ce.mp3"
+      "audio": "assets/audio/nashia2/t_efd54fc7c2ce.mp3",
+      "audio_marks": [0, 499, 1010]
     },
     {
       "type": "choose",
@@ -55,7 +59,8 @@
         "الحفر عمل سهل"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia2/t_337a323ecd2f.mp3"
+      "audio": "assets/audio/nashia2/t_337a323ecd2f.mp3",
+      "audio_marks": [0, 186, 685, 848]
     },
     {
       "type": "reward",

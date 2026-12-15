@@ -21,7 +21,8 @@
         "ثلاث مرات"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_7bc5923c56e1.mp3"
+      "audio": "assets/audio/murahiqun/t_7bc5923c56e1.mp3",
+      "audio_marks": [80, 330, 620, 1030, 2560, 3220, 3410, 4510, 4900, 5080, 5540, 6410, 6640, 7030, 7980, 8210, 8640]
     },
     {
       "type": "choose",
@@ -32,7 +33,8 @@
         "وأسافر"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_44b98c3500db.mp3"
+      "audio": "assets/audio/murahiqun/t_44b98c3500db.mp3",
+      "audio_marks": [40, 450, 780, 1190, 1440, 2940, 3470, 4410, 4640, 5590, 5840]
     },
     {
       "type": "choose",
@@ -43,7 +45,8 @@
         "الاستغفار في رمضان فقط"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_e4a309148c47.mp3"
+      "audio": "assets/audio/murahiqun/t_e4a309148c47.mp3",
+      "audio_marks": [40, 240, 560, 1270, 1500, 3450, 4210, 5030, 6530, 6690, 7340, 7530, 8370, 8640, 9830, 10040, 10860, 11060, 11560]
     },
     {
       "type": "reward",

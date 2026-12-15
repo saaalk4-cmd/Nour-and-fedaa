@@ -21,7 +21,8 @@
         "علّمني الكتابة"
       ],
       "answer": 0,
-      "audio": "assets/audio/murahiqun/t_7ce78a39e7c8.mp3"
+      "audio": "assets/audio/murahiqun/t_7ce78a39e7c8.mp3",
+      "audio_marks": [0, 406, 731, 1149, 1335, 1823, 3959, 5178, 5433, 6745, 7001, 7500]
     },
     {
       "type": "choose",
@@ -32,7 +33,8 @@
         "لا تأكل"
       ],
       "answer": 1,
-      "audio": "assets/audio/murahiqun/t_bf6919f480a9.mp3"
+      "audio": "assets/audio/murahiqun/t_bf6919f480a9.mp3",
+      "audio_marks": [0, 522, 1869, 2125, 2856, 3100, 3262, 4307, 4563, 4737]
     },
     {
       "type": "choose",
@@ -43,7 +45,8 @@
         "مرارًا"
       ],
       "answer": 2,
-      "audio": "assets/audio/murahiqun/t_d3ce9863d156.mp3"
+      "audio": "assets/audio/murahiqun/t_d3ce9863d156.mp3",
+      "audio_marks": [0, 279, 906, 1335, 1858, 3146, 3657, 4574, 4830, 5027, 5828, 6072]
     },
     {
       "type": "reward",

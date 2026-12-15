@@ -17,7 +17,8 @@
         "خبّاز"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia2/t_24dbf4685b3c.mp3"
+      "audio": "assets/audio/nashia2/t_24dbf4685b3c.mp3",
+      "audio_marks": [0, 255, 604]
     },
     {
       "type": "choose",
@@ -28,7 +29,8 @@
         "خبّاز"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia2/t_122b00d76da9.mp3"
+      "audio": "assets/audio/nashia2/t_122b00d76da9.mp3",
+      "audio_marks": [0, 325, 755]
     },
     {
       "type": "choose",
@@ -39,7 +41,8 @@
         "ملعب"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia2/t_f9dd5934cea3.mp3"
+      "audio": "assets/audio/nashia2/t_f9dd5934cea3.mp3",
+      "audio_marks": [0, 662, 929]
     },
     {
       "type": "choose",
@@ -50,7 +53,8 @@
         "مطعم"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia2/t_8f42673cc955.mp3"
+      "audio": "assets/audio/nashia2/t_8f42673cc955.mp3",
+      "audio_marks": [0, 488, 871]
     },
     {
       "type": "reward",

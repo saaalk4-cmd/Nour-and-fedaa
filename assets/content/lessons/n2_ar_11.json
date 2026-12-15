@@ -11,7 +11,8 @@
     {
       "type": "read",
       "prompt": "كانت قطرة الماء تعيش في البحر. وفي يوم حارّ سخّنتها الشمس فصعدت إلى السماء بخارًا، واجتمعت مع قطرات أخرى فصارت سحابة. وحين بردت السحابة نزلت القطرات مطرًا على جبل عالٍ، ثم جرت في نهر طويل حتى عادت إلى البحر من جديد. وهكذا تدور رحلة الماء بلا توقف.",
-      "audio": "assets/audio/nashia2/t_427fbc8b81ae.mp3"
+      "audio": "assets/audio/nashia2/t_427fbc8b81ae.mp3",
+      "audio_marks": [80, 550, 1030, 1470, 1880, 2060, 3530, 3810, 4090, 4480, 5210, 6380, 6990, 7350, 7910, 9120, 9920, 10190, 10760, 11790, 12370, 13730, 14150, 14650, 15380, 15880, 16640, 17170, 17520, 17910, 19090, 19360, 19740, 19970, 20400, 21260, 21680, 22170, 22500, 22990, 23240, 25180, 25620, 25980, 26410, 26790, 27060]
     },
     {
       "type": "choose",
@@ -22,7 +23,8 @@
         "صعدت بخارًا"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia2/t_a06a8095a85d.mp3"
+      "audio": "assets/audio/nashia2/t_a06a8095a85d.mp3",
+      "audio_marks": [0, 372, 755, 1486, 1834, 2601]
     },
     {
       "type": "choose",
@@ -33,7 +35,8 @@
         "من الرمل"
       ],
       "answer": 0,
-      "audio": "assets/audio/nashia2/t_3c93c6374e66.mp3"
+      "audio": "assets/audio/nashia2/t_3c93c6374e66.mp3",
+      "audio_marks": [0, 348, 1022, 1695, 1788]
     },
     {
       "type": "choose",
@@ -44,7 +47,8 @@
         "على البيوت"
       ],
       "answer": 1,
-      "audio": "assets/audio/nashia2/t_286201bcba05.mp3"
+      "audio": "assets/audio/nashia2/t_286201bcba05.mp3",
+      "audio_marks": [0, 313, 673]
     },
     {
       "type": "choose",
@@ -55,7 +59,8 @@
         "دورة الماء في الطبيعة"
       ],
       "answer": 2,
-      "audio": "assets/audio/nashia2/t_24ffa789d482.mp3"
+      "audio": "assets/audio/nashia2/t_24ffa789d482.mp3",
+      "audio_marks": [0, 186, 673, 1138, 1707]
     },
     {
       "type": "reward",
