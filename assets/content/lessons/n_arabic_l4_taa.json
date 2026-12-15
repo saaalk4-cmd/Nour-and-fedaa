@@ -1,0 +1,66 @@
+{
+  "id": "n_arabic_l4_taa",
+  "title": "التاء المربوطة والمفتوحة",
+  "icon": "✏️",
+  "section": "arabic",
+  "band": "nashia",
+  "level": 4,
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "اختر الكتابة الصحيحة:",
+      "options": [
+        "مدرست",
+        "مدرسة",
+        "مدرسه"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_ee6f2081bd6d.mp3",
+      "audio_marks": [0, 441, 1138]
+    },
+    {
+      "type": "choose",
+      "question": "جمع «سيارة» يُكتب:",
+      "options": [
+        "سياراة",
+        "سيارات",
+        "سياراه"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_80e74d5a1e68.mp3",
+      "audio_marks": [0, 406, 1382]
+    },
+    {
+      "type": "choose",
+      "question": "آخر حرف في «كتبَتْ»:",
+      "options": [
+        "تاء مربوطة",
+        "تاء مفتوحة",
+        "هاء"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_4df28dd3ab06.mp3",
+      "audio_marks": [0, 534, 975, 1103]
+    },
+    {
+      "type": "choose",
+      "question": "عند الوقف على «شجرة» ننطق آخرها:",
+      "options": [
+        "هاءً",
+        "تاءً",
+        "ألفًا"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_c15d32931283.mp3",
+      "audio_marks": [0, 279, 720, 940, 2136, 2740]
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

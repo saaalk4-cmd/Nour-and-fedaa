@@ -1,0 +1,66 @@
+{
+  "id": "n_arabic_l4_mawsul",
+  "title": "الأسماء الموصولة",
+  "icon": "🔗",
+  "section": "arabic",
+  "band": "nashia",
+  "level": 4,
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "جاء الولدُ ___ فاز.",
+      "options": [
+        "الذي",
+        "التي",
+        "الذين"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_44a0fced5cfc.mp3",
+      "audio_marks": [0, 418, 1242, 1637]
+    },
+    {
+      "type": "choose",
+      "question": "نجحت البنتُ ___ اجتهدت.",
+      "options": [
+        "الذين",
+        "التي",
+        "الذي"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_163367c0014b.mp3",
+      "audio_marks": [0, 604, 1277, 1707]
+    },
+    {
+      "type": "choose",
+      "question": "شكرتُ الأصدقاءَ ___ ساعدوني.",
+      "options": [
+        "التي",
+        "الذي",
+        "الذين"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_98d17236c373.mp3",
+      "audio_marks": [0, 627, 1498, 2647]
+    },
+    {
+      "type": "choose",
+      "question": "فاز الفريقان ___ تدرّبا كثيرًا.",
+      "options": [
+        "اللتان",
+        "اللذان",
+        "الذي"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_feebaed9a9c6.mp3",
+      "audio_marks": [0, 395, 1277, 2101, 2844]
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

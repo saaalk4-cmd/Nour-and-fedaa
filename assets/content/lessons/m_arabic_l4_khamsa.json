@@ -1,0 +1,66 @@
+{
+  "id": "m_arabic_l4_khamsa",
+  "title": "الأسماء الخمسة",
+  "icon": "🖐️",
+  "section": "arabic",
+  "band": "murahiqun",
+  "level": 4,
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "أيّها من الأسماء الخمسة؟",
+      "options": [
+        "أمّ",
+        "أبو",
+        "ولد"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_e7f28d5d2aec.mp3",
+      "audio_marks": [0, 441, 615, 1173]
+    },
+    {
+      "type": "choose",
+      "question": "جاء ___ خالدٍ.",
+      "options": [
+        "أخو",
+        "أخا",
+        "أخي"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_d44a5a02ce98.mp3",
+      "audio_marks": [0, 615, 998]
+    },
+    {
+      "type": "choose",
+      "question": "رأيتُ ___ خالدٍ.",
+      "options": [
+        "أبو",
+        "أبي",
+        "أبا"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_161c9683d730.mp3",
+      "audio_marks": [0, 824, 1498]
+    },
+    {
+      "type": "choose",
+      "question": "سلّمتُ على ___ خالدٍ.",
+      "options": [
+        "أخا",
+        "أخي",
+        "أخو"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_263fe4579697.mp3",
+      "audio_marks": [0, 615, 1057, 1753]
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

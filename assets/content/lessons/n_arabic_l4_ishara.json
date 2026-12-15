@@ -1,0 +1,66 @@
+{
+  "id": "n_arabic_l4_ishara",
+  "title": "أسماء الإشارة",
+  "icon": "👉",
+  "section": "arabic",
+  "band": "nashia",
+  "level": 4,
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "___ قلمٌ جديد.",
+      "options": [
+        "هذه",
+        "هذا",
+        "هؤلاء"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_e2f0570bc965.mp3",
+      "audio_marks": [0, 302, 778]
+    },
+    {
+      "type": "choose",
+      "question": "___ حديقةٌ جميلة.",
+      "options": [
+        "هذا",
+        "هذان",
+        "هذه"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_43cecb7184b5.mp3",
+      "audio_marks": [0, 592, 1347]
+    },
+    {
+      "type": "choose",
+      "question": "___ البنتان مجتهدتان.",
+      "options": [
+        "هاتان",
+        "هذان",
+        "هؤلاء"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_393116ef4c8f.mp3",
+      "audio_marks": [0, 267, 894]
+    },
+    {
+      "type": "choose",
+      "question": "نشير إلى المفرد المذكّر البعيد بـ:",
+      "options": [
+        "هذا",
+        "ذلك",
+        "تلك"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_4879dcf43f21.mp3",
+      "audio_marks": [0, 569, 731, 1265, 1881, 2450]
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

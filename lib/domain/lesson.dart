@@ -244,7 +244,8 @@ class Lesson {
 
   bool get hasAudio => audio != null;
 
-  /// مستوى الدرس داخل مساره (1–3)، يُقارن بنتيجة اختبار المستوى.
+  /// مستوى الدرس داخل مساره (1–[kMaxLessonLevel])، يُقارن بنتيجة اختبار المستوى.
+  /// المستوى 4 («عربيتي المتقدمة») لا يبدأ منه اختبار المستوى: يصله الطفل بعد الثالث.
   final int level;
 
   /// مسار اختبار المستوى الذي يتبعه قسم الدرس (null = قسم بلا اختبار).
@@ -317,8 +318,13 @@ class Lesson {
       Lesson.fromJson(jsonDecode(s) as Map<String, dynamic>);
 }
 
+/// أعلى مستوى لدرس. اختبار المستوى يبدأ بالطفل من 3 على الأكثر (kMaxStartLevel).
+const kMaxLessonLevel = 4;
+
 int _level(Object? v) {
   final l = (v as int?) ?? 1;
-  if (l < 1 || l > 3) throw FormatException('مستوى الدرس خارج 1–3: $l');
+  if (l < 1 || l > kMaxLessonLevel) {
+    throw FormatException('مستوى الدرس خارج 1–$kMaxLessonLevel: $l');
+  }
   return l;
 }

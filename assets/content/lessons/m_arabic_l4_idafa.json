@@ -1,0 +1,66 @@
+{
+  "id": "m_arabic_l4_idafa",
+  "title": "الإضافة",
+  "icon": "🧩",
+  "section": "arabic",
+  "band": "murahiqun",
+  "level": 4,
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "في «كتابُ الطالبِ جديدٌ» المضاف إليه:",
+      "options": [
+        "كتابُ",
+        "الطالبِ",
+        "جديدٌ"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_de7a3a18ffff.mp3",
+      "audio_marks": [0, 186, 673, 1277, 2136, 2786]
+    },
+    {
+      "type": "choose",
+      "question": "المضاف إليه دائمًا:",
+      "options": [
+        "مرفوع",
+        "منصوب",
+        "مجرور"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_f258c0cad3fa.mp3",
+      "audio_marks": [0, 731, 1126]
+    },
+    {
+      "type": "choose",
+      "question": "قرأتُ قصةَ ___",
+      "options": [
+        "الأسدُ",
+        "الأسدِ",
+        "الأسدَ"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_bbcc1275c53e.mp3",
+      "audio_marks": [0, 580, 1149]
+    },
+    {
+      "type": "choose",
+      "question": "يُحذف من المضاف:",
+      "options": [
+        "«أل» والتنوين",
+        "الحركة",
+        "حرفه الأخير"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_15bdaa5ce6fa.mp3",
+      "audio_marks": [0, 720, 882]
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

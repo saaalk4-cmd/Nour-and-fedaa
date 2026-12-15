@@ -105,9 +105,37 @@ void moreContentTests() {
       expect(ls.where((l) => l.level == 1).length, 3, reason: b.name);
       expect(ls.where((l) => l.level == 2).length, 3, reason: b.name);
       expect(ls.where((l) => l.level == 3).length, 3, reason: b.name);
+      expect(ls.where((l) => l.level == 4).length, 3, reason: b.name);
       // الترتيب: كل مستوى بعد الذي قبله.
       final levels = [for (final l in ls) l.level];
       expect(levels, [...levels]..sort(), reason: b.name);
+    }
+  });
+
+  test('advanced Arabic (level 4): educational, correct answers, voiced',
+      () async {
+    final want = {
+      'n_arabic_l4_ishara': ['هذا', 'هذه', 'هاتان', 'ذلك'],
+      'n_arabic_l4_mawsul': ['الذي', 'التي', 'الذين', 'اللذان'],
+      'n_arabic_l4_taa': ['مدرسة', 'سيارات', 'تاء مفتوحة', 'هاءً'],
+      'm_arabic_l4_idafa': ['الطالبِ', 'مجرور', 'الأسدِ', '«أل» والتنوين'],
+      'm_arabic_l4_tashbih': ['الجنديُّ', 'المرآةِ', 'أداة التشبيه', 'الجمال'],
+      'm_arabic_l4_khamsa': ['أبو', 'أخو', 'أبا', 'أخي'],
+    };
+    for (final e in want.entries) {
+      final l = await repo.byId(e.key);
+      expect(l.level, 4, reason: e.key);
+      expect(l.section, 'arabic', reason: e.key);
+      expect(l.sourceType, 'educational', reason: e.key);
+      final qs = _chooses(l).toList();
+      expect([for (final s in qs) s.options[s.answer]], e.value, reason: e.key);
+      for (final s in qs) {
+        expect(s.options.toSet().length, s.options.length, reason: e.key);
+        // السؤال وحده يُنطق (درس قراءة)، والتوقيت يطابق كلماته.
+        expect(s.audio, isNotNull, reason: '${e.key}: ${s.question}');
+        expect(s.audioMarks?.length, s.leadWords,
+            reason: '${e.key}: ${s.question}');
+      }
     }
   });
 

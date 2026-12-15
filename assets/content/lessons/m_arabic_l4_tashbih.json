@@ -1,0 +1,66 @@
+{
+  "id": "m_arabic_l4_tashbih",
+  "title": "التشبيه",
+  "icon": "🪞",
+  "section": "arabic",
+  "band": "murahiqun",
+  "level": 4,
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "في «الجنديُّ كالأسدِ في الشجاعة» المشبّه:",
+      "options": [
+        "الأسدِ",
+        "الجنديُّ",
+        "الشجاعة"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_78ab9e204fec.mp3",
+      "audio_marks": [0, 186, 906, 1579, 1683, 2473]
+    },
+    {
+      "type": "choose",
+      "question": "في «الماءُ كالمرآةِ في الصفاء» المشبّه به:",
+      "options": [
+        "المرآةِ",
+        "الماءُ",
+        "الصفاء"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_3828ca9cf18c.mp3",
+      "audio_marks": [0, 209, 755, 1509, 1602, 2426, 3228]
+    },
+    {
+      "type": "choose",
+      "question": "الكاف في «كالأسدِ»:",
+      "options": [
+        "وجه الشبه",
+        "المشبّه",
+        "أداة التشبيه"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_2a668ac7346d.mp3",
+      "audio_marks": [0, 650, 789]
+    },
+    {
+      "type": "choose",
+      "question": "في «الطفلُ كالوردةِ في الجمال» وجه الشبه:",
+      "options": [
+        "الطفلُ",
+        "الجمال",
+        "الوردةِ"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_b0a17051c665.mp3",
+      "audio_marks": [0, 197, 766, 1440, 1544, 2543, 2949]
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}
