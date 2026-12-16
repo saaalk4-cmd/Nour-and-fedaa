@@ -21,6 +21,7 @@ import '../../domain/co_play.dart';
 import '../../domain/lesson.dart';
 import '../../domain/praise.dart';
 import '../../domain/read_along.dart';
+import 'ayah_steps.dart';
 import 'co_play_card.dart';
 import 'game_steps.dart';
 import 'lesson_backdrop.dart';
@@ -389,6 +390,11 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
         );
       case StepType.hadith:
         return HadithStepView(step: _step, next: _nextButton());
+      case StepType.ayah:
+        return AyahStepView(
+            key: ValueKey('step_ayah_$_index'),
+            step: _step,
+            next: _nextButton());
       case StepType.match:
         return MatchStepView(
           key: ValueKey('step_match_$_index'),
@@ -565,6 +571,13 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
               padding: const EdgeInsets.fromLTRB(24, 24, 24, 16),
               child: Column(
                 children: [
+                  // سؤال على آية: الآية من المصدر وكلماتها الملوّنة فوق السؤال.
+                  if (step.ayah > 0)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 16),
+                      child: AyahCard(
+                          key: ValueKey('choose_ayah_$_index'), step: step),
+                    ),
                   if (step.prompt != null)
                     PopIn(
                       child: EmojiOrText(step.prompt!,

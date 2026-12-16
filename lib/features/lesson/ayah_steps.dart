@@ -1,0 +1,256 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/theme/app_theme.dart';
+import '../../core/widgets/celebration.dart';
+import '../../core/widgets/emoji3d.dart';
+import '../../data/providers.dart';
+import '../../data/quran/quran_player.dart';
+import '../../data/quran/quran_source.dart';
+import '../../domain/arabic_digits.dart';
+import '../../domain/ayah_words.dart';
+import '../../domain/lesson.dart';
+
+/// لون كلمات المثال في دروس التجويد: أخضر غامق على خلفية نعناعية.
+const kAyahMarkColor = Color(0xFF17694A);
+const kAyahMarkBackground = Color(0xFFCFEFDD);
+
+/// الكلمات الملوّنة كما تظهر في الآية (لقارئ الشاشة والاختبارات).
+List<String> markedWords(String ayah, List<int> words) => [
+      for (final t in ayahTokens(ayah))
+        if (t.word != null && words.contains(t.word)) t.text
+    ];
+
+/// بطاقة آية بالمرجع: اسم السورة ورقم الآية، ونصها من المصدر بخط المصحف،
+/// وكلمات المثال ملوّنة، وزر يسمّع تلاوتها. في خطوة الآية وفوق سؤال الاختيار.
+class AyahCard extends ConsumerStatefulWidget {
+  const AyahCard({super.key, required this.step});
+
+  final LessonStep step;
+
+  @override
+  ConsumerState<AyahCard> createState() => _AyahCardState();
+}
+
+class _AyahCardState extends ConsumerState<AyahCard> {
+  bool _playing = false;
+  late final QuranPlayer _player;
+
+  @override
+  void initState() {
+    super.initState();
+    _player = ref.read(quranPlayerProvider);
+  }
+
+  @override
+  void dispose() {
+    if (_playing) _player.stop();
+    super.dispose();
+  }
+
+  Future<void> _play(Ayah a) async {
+    if (_playing) return;
+    setState(() => _playing = true);
+    await _player.playAll([a.audioUrl], repeatEach: widget.step.repeatEach);
+    if (mounted) setState(() => _playing = false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final async = ref.watch(surahProvider(widget.step.surah));
+    return async.when(
+      loading: () => const SizedBox(
+          height: 140, child: Center(child: CircularProgressIndicator())),
+      error: (_, __) => _box(
+        Column(
+          key: const Key('ayah_error'),
+          children: [
+            const EmojiOrText('📶', size: 48),
+            const Padding(
+              padding: EdgeInsets.all(8),
+              child: Text('تعذّر تحميل الآية، تأكد من الاتصال بالإنترنت',
+                  textAlign: TextAlign.center),
+            ),
+            IconButton.filled(
+              key: const Key('ayah_retry'),
+              tooltip: 'حاول مرة أخرى',
+              iconSize: 32,
+              onPressed: () => ref.invalidate(surahProvider(widget.step.surah)),
+              icon: const Icon(Icons.refresh),
+            ),
+          ],
+        ),
+      ),
+      data: (s) {
+        final n = widget.step.ayah;
+        if (n < 1 || n > s.ayahs.length) {
+          return _box(const Text('تعذّر عرض الآية',
+              key: Key('ayah_error'), textAlign: TextAlign.center));
+        }
+        return _card(context, s, s.ayahs[n - 1]);
+      },
+    );
+  }
+
+  Widget _box(Widget child) => Container(
+        key: const Key('ayah_card'),
+        width: double.infinity,
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(24),
+          border: Border.all(color: AppColors.gold, width: 2),
+          boxShadow: [
+            BoxShadow(
+                color: AppColors.navy.withValues(alpha: 0.08),
+                blurRadius: 10,
+                offset: const Offset(0, 4)),
+          ],
+        ),
+        child: child,
+      );
+
+  Widget _card(BuildContext context, Surah s, Ayah a) {
+    final marked = markedWords(a.text, widget.step.words);
+    return _box(Column(
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Text('${s.name} · الآية ${displayDigits(a.numberInSurah)}',
+                  key: const Key('ayah_ref'),
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      color: AppColors.navy, fontWeight: FontWeight.w700)),
+            ),
+            Material(
+              color: _playing ? AppColors.gold : AppColors.terracotta,
+              shape: const CircleBorder(),
+              child: InkWell(
+                key: const Key('ayah_play'),
+                customBorder: const CircleBorder(),
+                onTap: () => _play(a),
+                child: Tooltip(
+                  message: 'اسمع الآية',
+                  child: SizedBox(
+                    width: 56,
+                    height: 56,
+                    child: Icon(
+                        _playing ? Icons.graphic_eq : Icons.play_arrow_rounded,
+                        size: 36,
+                        color: Colors.white),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 6),
+        Semantics(
+          hint: 'الكلمات الملوّنة: ${marked.join(' ')}',
+          child: Text.rich(
+            ayahSpan(a, widget.step.words),
+            key: const Key('ayah_text'),
+            textAlign: TextAlign.center,
+          ),
+        ),
+      ],
+    ));
+  }
+}
+
+/// نص الآية بخط المصحف ورقمها، وكلمات [words] ملوّنة. المسافة بين كلمتين
+/// ملوّنتين متتاليتين تتلوّن معهما فيظهر المثال قطعة واحدة.
+TextSpan ayahSpan(Ayah a, List<int> words) {
+  const base = TextStyle(
+      fontFamily: 'AmiriQuran',
+      fontSize: 30,
+      height: 2.1,
+      color: AppColors.navy);
+  const mark =
+      TextStyle(color: kAyahMarkColor, backgroundColor: kAyahMarkBackground);
+  final tokens = ayahTokens(a.text);
+  bool on(int i) =>
+      i >= 0 &&
+      i < tokens.length &&
+      tokens[i].word != null &&
+      words.contains(tokens[i].word);
+  return TextSpan(style: base, children: [
+    for (var i = 0; i < tokens.length; i++) ...[
+      if (i > 0) TextSpan(text: ' ', style: on(i - 1) && on(i) ? mark : null),
+      TextSpan(text: tokens[i].text, style: on(i) ? mark : null),
+    ],
+    // مسافة لا تنكسر: رقم الآية لا ينزل وحده في سطر.
+    TextSpan(text: ' ﴿${displayDigits(a.numberInSurah)}﴾'),
+  ]);
+}
+
+/// خطوة آية: البطاقة، وتحتها شرح الحكم مع الفانوس، ومصدر النص والتلاوة.
+/// «التالي» ظاهر من الأول: الطفل يقدر يقرأ الشرح من غير ما يسمع (أو بلا إنترنت).
+class AyahStepView extends StatelessWidget {
+  const AyahStepView({super.key, required this.step, required this.next});
+
+  final LessonStep step;
+  final Widget next;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    return SafeArea(
+      child: Column(
+        children: [
+          Expanded(
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
+              children: [
+                AyahCard(step: step),
+                const SizedBox(height: 16),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    const Mascot(size: 64, pose: MascotPose.explain),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 16, vertical: 12),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: const BorderRadiusDirectional.only(
+                            topStart: Radius.circular(22),
+                            topEnd: Radius.circular(22),
+                            bottomEnd: Radius.circular(22),
+                            bottomStart: Radius.circular(6),
+                          ).resolve(Directionality.of(context)),
+                          boxShadow: [
+                            BoxShadow(
+                                color: AppColors.navy.withValues(alpha: 0.08),
+                                blurRadius: 10,
+                                offset: const Offset(0, 4)),
+                          ],
+                        ),
+                        child: Text(step.prompt!,
+                            key: const Key('ayah_explain'),
+                            style: t.titleLarge
+                                ?.copyWith(color: AppColors.navy, height: 1.6)),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                Text('$kQuranTextAttribution\n$kQuranAudioAttribution',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                        fontSize: 12,
+                        color: AppColors.navy.withValues(alpha: 0.6))),
+              ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
+            child: Center(child: SizedBox(height: 72, child: next)),
+          ),
+        ],
+      ),
+    );
+  }
+}

@@ -21,6 +21,11 @@ enum StepType {
 
   /// قطعة قراءة ([LessonStep.prompt] هو النص)، تتقري أو تتسمع، وبعدها أسئلة الفهم.
   read,
+
+  /// آية بالمرجع ([LessonStep.surah] و[LessonStep.ayah]) من المصدر نفسه، بكلمات
+  /// ملوّنة ([LessonStep.words]) وتلاوتها، وتحتها الشرح ([LessonStep.prompt]).
+  /// لدروس التجويد: المثال من المصحف لا يُكتب يدويًا.
+  ayah,
 }
 
 /// خطوة في الدرس: استماع، ترديد، اختيار، أو مكافأة.
@@ -45,9 +50,17 @@ class LessonStep {
     this.cards = const [],
     this.count = 0,
     this.tip,
+    this.ayah = 0,
+    this.words = const [],
   });
 
   final StepType type;
+
+  /// خطوة ayah، أو choose على آية: رقم الآية في [surah] (0 = بلا آية)،
+  /// وأرقام الكلمات الملوّنة من 0 بترتيبها في الآية (بلا علامات الوقف، انظر
+  /// ayahTokens). يتحقق منها tool/tajweed_check.py على نص المصدر.
+  final int ayah;
+  final List<int> words;
 
   /// عدد مرات الترديد (لخطوة repeat).
   final int times;
@@ -175,6 +188,28 @@ class LessonStep {
     if (type == StepType.hadith && j['hadith'] is! String) {
       throw const FormatException('خطوة حديث بلا معرّف');
     }
+    final ayah = (j['ayah'] as int?) ?? 0;
+    final words = ((j['words'] as List<dynamic>?) ?? const []).cast<int>();
+    if (type == StepType.ayah || ayah != 0 || words.isNotEmpty) {
+      if (type != StepType.ayah && type != StepType.choose) {
+        throw const FormatException('مرجع الآية لخطوة آية أو اختيار فقط');
+      }
+      if (surah < 1 || surah > 114 || ayah < 1 || ayah > 286) {
+        throw const FormatException('مرجع آية غير صالح');
+      }
+      var last = -1;
+      for (final w in words) {
+        if (w <= last) {
+          throw const FormatException('الكلمات الملوّنة بترتيبها وبلا تكرار');
+        }
+        last = w;
+      }
+      if (words.isEmpty) throw const FormatException('آية بلا كلمات ملوّنة');
+    }
+    if (type == StepType.ayah &&
+        (j['prompt'] is! String || (j['prompt'] as String).trim().isEmpty)) {
+      throw const FormatException('خطوة آية بلا شرح');
+    }
     final tip = j['tip'] as String?;
     if (tip != null && (type != StepType.choose || tip.trim().isEmpty)) {
       throw const FormatException('سطر القاعدة لخطوة اختيار فقط، وبنص');
@@ -215,6 +250,8 @@ class LessonStep {
       cards: cards,
       count: count,
       tip: tip,
+      ayah: ayah,
+      words: words,
     );
   }
 }
