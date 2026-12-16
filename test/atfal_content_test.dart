@@ -152,6 +152,9 @@ void moreContentTests() {
         expect(s.audio, isNotNull, reason: '${e.key}: ${s.question}');
         expect(s.audioMarks?.length, s.leadWords,
             reason: '${e.key}: ${s.question}');
+        // سطر القاعدة بعد الإجابة: قصير يتسع للوحة الرد على الهاتف.
+        expect(s.tip, isNotNull, reason: '${e.key}: ${s.question}');
+        expect(s.tip!.length, lessThanOrEqualTo(90), reason: s.tip);
       }
     }
     // الدروس الثلاثة الأولى ثم ما أضيف بعدها (l4b)، فتأتي الاستعارة بعد

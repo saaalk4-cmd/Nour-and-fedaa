@@ -616,8 +616,10 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
   }
 
   /// لوحة الرد تطلع من تحت وتفضل ظاهرة مهما طالت الخيارات: بعد الصح الفانوس
-  /// يفرح وزر «التالي» قدّام الطفل، وبعد الخطأ يفكّر معه (تشجيع بلا لوم).
+  /// يفرح وزر «التالي» قدّام الطفل ومعه سطر القاعدة إن وُجد، وبعد الخطأ يفكّر
+  /// معه (تشجيع بلا لوم).
   Widget _feedbackPanel(TextTheme t) {
+    final tip = _textFree ? null : _step.tip;
     final Widget? panel = _solved
         ? _panel(
             key: const Key('well_done'),
@@ -631,6 +633,7 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
                         color: shade(AppColors.leaf, -0.2),
                         fontWeight: FontWeight.w800)),
             action: _nextButton(compact: true),
+            tip: tip == null ? null : _tipLine(tip, t),
           )
         : _wrong.isNotEmpty
             ? _panel(
@@ -668,6 +671,7 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
     required MascotPose pose,
     required Widget label,
     Widget? action,
+    Widget? tip,
   }) =>
       Container(
         key: key,
@@ -684,14 +688,47 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
                 offset: const Offset(0, -4)),
           ],
         ),
-        child: Row(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
           children: [
-            Mascot(size: 64, pose: pose),
+            Row(
+              children: [
+                Mascot(size: 64, pose: pose),
+                const SizedBox(width: 8),
+                Expanded(
+                    child: Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: label)),
+                if (action != null) action,
+              ],
+            ),
+            if (tip != null) tip,
+          ],
+        ),
+      );
+
+  /// سطر القاعدة تحت «أحسنت!»: لماذا هذه هي الإجابة (بعرض اللوحة كلها).
+  Widget _tipLine(String tip, TextTheme t) => Container(
+        key: const Key('choose_tip'),
+        width: double.infinity,
+        margin: const EdgeInsets.only(top: 8),
+        padding: const EdgeInsetsDirectional.fromSTEB(10, 8, 12, 8),
+        decoration: BoxDecoration(
+          color: Colors.white.withValues(alpha: 0.8),
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const ExcludeSemantics(child: EmojiOrText('💡', size: 20)),
             const SizedBox(width: 8),
             Expanded(
-                child: Align(
-                    alignment: AlignmentDirectional.centerStart, child: label)),
-            if (action != null) action,
+              child: Text(tip,
+                  style: t.titleMedium?.copyWith(
+                      color: AppColors.navy,
+                      height: 1.45,
+                      fontWeight: FontWeight.w600)),
+            ),
           ],
         ),
       );

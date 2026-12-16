@@ -18,6 +18,7 @@
         "ولد"
       ],
       "answer": 1,
+      "tip": "الأسماء الخمسة: أبو، وأخو، وحمو، وفو، وذو.",
       "audio": "assets/audio/murahiqun/t_e7f28d5d2aec.mp3",
       "audio_marks": [0, 441, 615, 1173]
     },
@@ -30,6 +31,7 @@
         "أخي"
       ],
       "answer": 0,
+      "tip": "الأسماء الخمسة تُرفع بالواو: جاء أخو خالدٍ (فاعل).",
       "audio": "assets/audio/murahiqun/t_d44a5a02ce98.mp3",
       "audio_marks": [0, 615, 998]
     },
@@ -42,6 +44,7 @@
         "أبا"
       ],
       "answer": 2,
+      "tip": "وتُنصب بالألف: رأيتُ أبا خالدٍ (مفعول به).",
       "audio": "assets/audio/murahiqun/t_161c9683d730.mp3",
       "audio_marks": [0, 824, 1498]
     },
@@ -54,6 +57,7 @@
         "أخو"
       ],
       "answer": 1,
+      "tip": "وتُجرّ بالياء: سلّمتُ على أخي خالدٍ (بعد حرف الجر).",
       "audio": "assets/audio/murahiqun/t_263fe4579697.mp3",
       "audio_marks": [0, 615, 1057, 1753]
     },

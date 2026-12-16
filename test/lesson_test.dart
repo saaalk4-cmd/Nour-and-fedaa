@@ -418,6 +418,91 @@ void chooseTests() {
     expect(find.byKey(const Key('finish_button')), findsOneWidget);
   });
 
+  testWidgets('the rule line shows under «أحسنت!» only after the right answer',
+      (tester) async {
+    const tip = '«أمسِ» يدلّ على الماضي، فننفي بـ«لم» ونجزم الفعل: لم أذهبْ.';
+    final lesson = Lesson.fromJson({
+      'id': 'tp',
+      'title': 'أدوات النفي',
+      'band': 'nashia',
+      'source_type': 'educational',
+      'steps': [
+        {
+          'type': 'choose',
+          'question': '___ أذهبْ إلى السوق أمسِ.',
+          'options': ['لن', 'لم', 'لا'],
+          'answer': 1,
+          'tip': tip,
+        },
+        {'type': 'reward', 'stars': 3},
+      ],
+    });
+    final router = GoRouter(routes: [
+      GoRoute(
+          path: '/', builder: (_, __) => const LessonScreen(lessonId: 'tp')),
+    ]);
+    await tester.pumpWidget(ProviderScope(
+      overrides: [lessonProvider('tp').overrideWith((_) async => lesson)],
+      child: MaterialApp.router(routerConfig: router),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('choose_tip')), findsNothing);
+
+    // الخطأ لا يكشف القاعدة (فيها الإجابة).
+    await tester.tap(find.byKey(const Key('option_0')));
+    await tester.pump();
+    expect(find.text('حاول مرة أخرى'), findsOneWidget);
+    expect(find.byKey(const Key('choose_tip')), findsNothing);
+
+    await tester.tap(find.byKey(const Key('option_1')));
+    await tester.pumpAndSettle();
+    expect(
+        find.descendant(
+            of: find.byKey(const Key('well_done')),
+            matching: find.byKey(const Key('choose_tip'))),
+        findsOneWidget);
+    expect(find.text(tip), findsOneWidget);
+    // اللوحة ما زالت فيها «التالي»، ولا تخرج عن الشاشة.
+    expect(find.byKey(const Key('next_button')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    // السؤال التالي (المكافأة) بلا قاعدة.
+    await tester.tap(find.byKey(const Key('next_button')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('choose_tip')), findsNothing);
+  });
+
+  test('a rule line belongs to a choose step and has text', () {
+    Map<String, dynamic> lesson(Map<String, dynamic> s) => {
+          'id': 'x',
+          'title': 'x',
+          'band': 'nashia',
+          'source_type': 'educational',
+          'steps': [s],
+        };
+    final ok = Lesson.fromJson(lesson({
+      'type': 'choose',
+      'question': 'q',
+      'options': ['a', 'b'],
+      'answer': 0,
+      'tip': 'لأن…',
+    }));
+    expect(ok.steps.single.tip, 'لأن…');
+    expect(
+        () => Lesson.fromJson(lesson({
+              'type': 'choose',
+              'question': 'q',
+              'options': ['a', 'b'],
+              'answer': 0,
+              'tip': '  ',
+            })),
+        throwsFormatException);
+    expect(
+        () => Lesson.fromJson(
+            lesson({'type': 'reward', 'stars': 3, 'tip': 'لأن…'})),
+        throwsFormatException);
+  });
+
   test('choose step validation', () {
     Map<String, dynamic> step(Map<String, dynamic> extra) => {
           'id': 'x',

@@ -18,6 +18,7 @@
         "جديدٌ"
       ],
       "answer": 1,
+      "tip": "«كتابُ» مضاف، و«الطالبِ» مضاف إليه مجرور بالكسرة.",
       "audio": "assets/audio/murahiqun/t_de7a3a18ffff.mp3",
       "audio_marks": [0, 186, 673, 1277, 2136, 2786]
     },
@@ -30,6 +31,7 @@
         "مجرور"
       ],
       "answer": 2,
+      "tip": "المضاف إليه مجرور دائمًا، أما المضاف فإعرابه بحسب موقعه في الجملة.",
       "audio": "assets/audio/murahiqun/t_f258c0cad3fa.mp3",
       "audio_marks": [0, 731, 1126]
     },
@@ -42,6 +44,7 @@
         "الأسدَ"
       ],
       "answer": 1,
+      "tip": "«الأسدِ» مضاف إليه بعد «قصةَ»، فهو مجرور بالكسرة.",
       "audio": "assets/audio/murahiqun/t_bbcc1275c53e.mp3",
       "audio_marks": [0, 580, 1149]
     },
@@ -54,6 +57,7 @@
         "حرفه الأخير"
       ],
       "answer": 0,
+      "tip": "لا نقول «الكتابُ الطالبِ» ولا «كتابٌ الطالبِ»، بل «كتابُ الطالبِ».",
       "audio": "assets/audio/murahiqun/t_15bdaa5ce6fa.mp3",
       "audio_marks": [0, 720, 882]
     },

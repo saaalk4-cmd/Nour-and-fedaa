@@ -44,6 +44,7 @@ class LessonStep {
     this.pictures = const [],
     this.cards = const [],
     this.count = 0,
+    this.tip,
   });
 
   final StepType type;
@@ -75,6 +76,10 @@ class LessonStep {
   /// بداية كل كلمة منطوقة في [audio] بالمللي ثانية: كلمات السؤال (أو القطعة)،
   /// ثم كلمات الخيارات بترتيبها إن نطقها الصوت («…، أو …»)، لتلوين ما يُقرأ الآن.
   final List<int>? audioMarks;
+
+  /// خطوة choose: سطر القاعدة الذي يظهر بعد الإجابة الصحيحة (لماذا هي الصحيحة).
+  /// نص فقط بلا صوت، لمن يقرؤون (لا يُعرض لمن لا نص لهم).
+  final String? tip;
 
   /// عدد كلمات السؤال (أو القطعة) في أول الصوت.
   int get leadWords =>
@@ -170,6 +175,10 @@ class LessonStep {
     if (type == StepType.hadith && j['hadith'] is! String) {
       throw const FormatException('خطوة حديث بلا معرّف');
     }
+    final tip = j['tip'] as String?;
+    if (tip != null && (type != StepType.choose || tip.trim().isEmpty)) {
+      throw const FormatException('سطر القاعدة لخطوة اختيار فقط، وبنص');
+    }
     final audio = j['audio'] as String?;
     // ما قد ينطقه الصوت: السؤال وحده، أو السؤال ثم الخيارات بينها «أو».
     final lead = type == StepType.read
@@ -205,6 +214,7 @@ class LessonStep {
       pictures: pictures,
       cards: cards,
       count: count,
+      tip: tip,
     );
   }
 }
