@@ -105,7 +105,8 @@ void moreContentTests() {
       expect(ls.where((l) => l.level == 1).length, 3, reason: b.name);
       expect(ls.where((l) => l.level == 2).length, 3, reason: b.name);
       expect(ls.where((l) => l.level == 3).length, 3, reason: b.name);
-      expect(ls.where((l) => l.level == 4).length, 3, reason: b.name);
+      // «عربيتي المتقدمة»: ستة دروس (ثلاثة أولى ثم ثلاثة بعدها).
+      expect(ls.where((l) => l.level == 4).length, 6, reason: b.name);
       // الترتيب: كل مستوى بعد الذي قبله.
       final levels = [for (final l in ls) l.level];
       expect(levels, [...levels]..sort(), reason: b.name);
@@ -121,6 +122,22 @@ void moreContentTests() {
       'm_arabic_l4_idafa': ['الطالبِ', 'مجرور', 'الأسدِ', '«أل» والتنوين'],
       'm_arabic_l4_tashbih': ['الجنديُّ', 'المرآةِ', 'أداة التشبيه', 'الجمال'],
       'm_arabic_l4_khamsa': ['أبو', 'أخو', 'أبا', 'أخي'],
+      'n_arabic_l4_hamza': ['ابن', 'أكل', 'أمّ', 'انطلق'],
+      'n_arabic_l4_nafy': ['لم', 'لن', 'ليس', 'الماضي'],
+      'n_arabic_l4_zarf': ['تحتَ', 'مساءً', 'فوقَ', 'صباحًا'],
+      'm_arabic_l4_istiara': [
+        'المشبّه أو المشبّه به',
+        'رجلٌ شجاع',
+        'إنسانٍ يبتسم',
+        'بكت السماءُ',
+      ],
+      'm_arabic_l4_taajjub': [
+        'الحديقةَ',
+        'أوسعَ',
+        'الثمرَ',
+        'ما أحسنَ السماءَ!'
+      ],
+      'm_arabic_l4_majhul': ['فُتِحَ', 'الزجاجُ', 'الدرسُ', 'يُكتَبُ'],
     };
     for (final e in want.entries) {
       final l = await repo.byId(e.key);

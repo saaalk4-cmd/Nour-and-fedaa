@@ -1,0 +1,66 @@
+{
+  "id": "n_arabic_l4_zarf",
+  "title": "ظرف الزمان والمكان",
+  "icon": "🧭",
+  "section": "arabic",
+  "band": "nashia",
+  "level": 4,
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "ظرف المكان في «جلستُ تحتَ الشجرةِ»:",
+      "options": [
+        "جلستُ",
+        "تحتَ",
+        "الشجرةِ"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_815b5990758f.mp3",
+      "audio_marks": [0, 406, 1428, 1683, 2310, 2624]
+    },
+    {
+      "type": "choose",
+      "question": "ظرف الزمان في «عاد أبي مساءً»:",
+      "options": [
+        "مساءً",
+        "عاد",
+        "أبي"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_1f6920d87fbe.mp3",
+      "audio_marks": [0, 430, 1219, 1451, 1823, 2090]
+    },
+    {
+      "type": "choose",
+      "question": "أيّها ظرف مكان؟",
+      "options": [
+        "ليلًا",
+        "غدًا",
+        "فوقَ"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_6cb6a848a0f2.mp3",
+      "audio_marks": [0, 476, 848]
+    },
+    {
+      "type": "choose",
+      "question": "أكمل بظرف زمان: نذهب إلى المدرسة ___.",
+      "options": [
+        "أمامَ",
+        "صباحًا",
+        "تحتَ"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_fa599cc36c61.mp3",
+      "audio_marks": [0, 499, 964, 2055, 2635, 2833, 3599]
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

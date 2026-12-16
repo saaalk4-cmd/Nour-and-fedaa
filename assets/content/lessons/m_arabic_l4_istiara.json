@@ -1,0 +1,66 @@
+{
+  "id": "m_arabic_l4_istiara",
+  "title": "الاستعارة",
+  "icon": "🌸",
+  "section": "arabic",
+  "band": "murahiqun",
+  "level": 4,
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "الاستعارة تشبيهٌ حُذف منه:",
+      "options": [
+        "المشبّه أو المشبّه به",
+        "الأداة وحدها",
+        "وجه الشبه وحده"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_ba2d04150204.mp3",
+      "audio_marks": [0, 1416, 2090, 2566]
+    },
+    {
+      "type": "choose",
+      "question": "في «رأيتُ أسدًا يُلقي كلمةً في الحفل» المقصود بالأسد:",
+      "options": [
+        "حيوانٌ مفترس",
+        "رجلٌ شجاع",
+        "تمثالُ أسدٍ"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_f40ef8b00d58.mp3",
+      "audio_marks": [0, 197, 697, 1149, 1683, 2310, 2426, 3576, 4249]
+    },
+    {
+      "type": "choose",
+      "question": "في «تبسّمت الأزهارُ» شُبّهت الأزهارُ بـ:",
+      "options": [
+        "ماءٍ يجري",
+        "شمسٍ تشرق",
+        "إنسانٍ يبتسم"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_800ce368264f.mp3",
+      "audio_marks": [0, 232, 975, 2357, 2984, 3622]
+    },
+    {
+      "type": "choose",
+      "question": "أيُّ جملةٍ فيها استعارة؟",
+      "options": [
+        "السماءُ كالبحرِ",
+        "بكت السماءُ",
+        "السماءُ صافيةٌ"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_9268fbdba40e.mp3",
+      "audio_marks": [0, 337, 906, 1219]
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

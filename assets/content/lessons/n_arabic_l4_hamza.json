@@ -1,0 +1,66 @@
+{
+  "id": "n_arabic_l4_hamza",
+  "title": "همزة القطع والوصل",
+  "icon": "✒️",
+  "section": "arabic",
+  "band": "nashia",
+  "level": 4,
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "اختر الكتابة الصحيحة: جاء ___ عمّي.",
+      "options": [
+        "إبن",
+        "ابن",
+        "أبن"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_ca8d0788ce32.mp3",
+      "audio_marks": [0, 476, 1138, 2694, 3193, 4017]
+    },
+    {
+      "type": "choose",
+      "question": "اختر الكتابة الصحيحة: ___ الولدُ التفاحةَ.",
+      "options": [
+        "اكل",
+        "إكل",
+        "أكل"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_698861e377df.mp3",
+      "audio_marks": [0, 488, 1161, 2368, 3088, 3738]
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كلمة تبدأ بهمزة قطع؟",
+      "options": [
+        "أمّ",
+        "اسم",
+        "استمع"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_1dececfee6a8.mp3",
+      "audio_marks": [0, 313, 859, 1335, 1916]
+    },
+    {
+      "type": "choose",
+      "question": "أيّ كلمة تبدأ بهمزة وصل؟",
+      "options": [
+        "أخذ",
+        "انطلق",
+        "إلى"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_dc08314084f3.mp3",
+      "audio_marks": [0, 325, 824, 1277, 1881]
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

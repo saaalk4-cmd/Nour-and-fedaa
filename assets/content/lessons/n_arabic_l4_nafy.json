@@ -1,0 +1,66 @@
+{
+  "id": "n_arabic_l4_nafy",
+  "title": "أدوات النفي",
+  "icon": "🚫",
+  "section": "arabic",
+  "band": "nashia",
+  "level": 4,
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "___ أذهبْ إلى السوق أمسِ.",
+      "options": [
+        "لن",
+        "لم",
+        "لا"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_61c9c20b32d7.mp3",
+      "audio_marks": [0, 279, 685, 848, 1277]
+    },
+    {
+      "type": "choose",
+      "question": "___ أتأخّرَ عن موعدي غدًا.",
+      "options": [
+        "لن",
+        "لم",
+        "ما"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/nashia/t_eaa46042f264.mp3",
+      "audio_marks": [0, 464, 1219, 1405, 1904]
+    },
+    {
+      "type": "choose",
+      "question": "___ الجوُّ باردًا اليومَ.",
+      "options": [
+        "لم",
+        "لن",
+        "ليس"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/nashia/t_a0f4117aa651.mp3",
+      "audio_marks": [0, 569, 1149, 1660]
+    },
+    {
+      "type": "choose",
+      "question": "«لم» تنفي حدوث الفعل في:",
+      "options": [
+        "المستقبل",
+        "الماضي",
+        "الحاضر"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/nashia/t_4f2f36fe2e0a.mp3",
+      "audio_marks": [0, 882, 1358, 1788, 2241]
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}

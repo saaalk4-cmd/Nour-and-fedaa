@@ -1,0 +1,66 @@
+{
+  "id": "m_arabic_l4_taajjub",
+  "title": "التعجّب",
+  "icon": "✨",
+  "section": "arabic",
+  "band": "murahiqun",
+  "level": 4,
+  "source_type": "educational",
+  "source_note": "محتوى تعليمي لغوي. بلا محتوى ديني.",
+  "content_verified": false,
+  "steps": [
+    {
+      "type": "choose",
+      "question": "ما أجملَ ___!",
+      "options": [
+        "الحديقةُ",
+        "الحديقةَ",
+        "الحديقةِ"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_ee7c70ec8065.mp3",
+      "audio_marks": [0, 325, 964]
+    },
+    {
+      "type": "choose",
+      "question": "ما ___ البحرَ!",
+      "options": [
+        "أوسعَ",
+        "أوسعُ",
+        "واسعٌ"
+      ],
+      "answer": 0,
+      "audio": "assets/audio/murahiqun/t_c015e1650198.mp3",
+      "audio_marks": [0, 720, 1591]
+    },
+    {
+      "type": "choose",
+      "question": "المتعجَّب منه في «ما أطيبَ الثمرَ!»:",
+      "options": [
+        "ما",
+        "أطيبَ",
+        "الثمرَ"
+      ],
+      "answer": 2,
+      "audio": "assets/audio/murahiqun/t_dabfad2d1f4c.mp3",
+      "audio_marks": [0, 964, 1289, 1637, 2020, 2461]
+    },
+    {
+      "type": "choose",
+      "question": "للتعجّب من جمال السماء نقول:",
+      "options": [
+        "ما أحسنُ السماءِ؟",
+        "ما أحسنَ السماءَ!",
+        "ما أحسنَ السماءُ"
+      ],
+      "answer": 1,
+      "audio": "assets/audio/murahiqun/t_c1d795251607.mp3",
+      "audio_marks": [0, 871, 1033, 1416, 2485]
+    },
+    {
+      "type": "reward",
+      "stars": 3
+    }
+  ],
+  "audio_license": "مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة."
+}
