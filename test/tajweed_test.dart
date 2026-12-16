@@ -1,11 +1,16 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:buraq/data/models/child.dart';
 import 'package:buraq/data/providers.dart';
 import 'package:buraq/data/quran/quran_player.dart';
 import 'package:buraq/data/quran/quran_source.dart';
+import 'package:buraq/data/repositories/settings_repository.dart';
+import 'package:buraq/domain/age_band.dart';
 import 'package:buraq/domain/ayah_words.dart';
 import 'package:buraq/domain/lesson.dart';
+import 'package:buraq/features/home/section_screen.dart';
+import 'package:buraq/features/home/sections.dart';
 import 'package:buraq/features/lesson/ayah_steps.dart';
 import 'package:buraq/features/lesson/lesson_screen.dart';
 import 'package:flutter/material.dart';
@@ -321,6 +326,115 @@ void main() {
       await t.pumpAndSettle();
       expect(find.byKey(const Key('ayah_error')), findsNothing);
       expect(find.byKey(const Key('ayah_text')), findsOneWidget);
+    });
+  });
+
+  group('tajweed entry in the quran section', () {
+    Lesson lessonFor(String section, AgeBand band, String id) =>
+        Lesson.fromJson({
+          'id': id,
+          'title': 'درس $id',
+          'icon': '📖',
+          'section': section,
+          'band': band.name,
+          'source_type': 'educational',
+          'steps': [
+            {'type': 'listen'}
+          ],
+        });
+    Child kid(int age) => Child(
+        id: 3,
+        nickname: 'نور',
+        avatar: 'star',
+        birthYear: DateTime.now().year - age,
+        birthMonth: 1);
+
+    Future<void> showQuran(WidgetTester t, int age,
+        {required int tajweed}) async {
+      final band = bandForAge(age);
+      final router = GoRouter(routes: [
+        GoRoute(
+            path: '/',
+            builder: (_, __) =>
+                const SectionScreen(sectionId: SectionIds.quran)),
+        GoRoute(
+            path: '/section/:id',
+            builder: (_, s) =>
+                Scaffold(body: Text('section ${s.pathParameters['id']}'))),
+      ]);
+      await t.pumpWidget(ProviderScope(
+        key: ValueKey('$age-$tajweed'),
+        overrides: [
+          selectedChildProvider.overrideWith((_) async => kid(age)),
+          sectionLessonsProvider((section: SectionIds.quran, band: band))
+              .overrideWith(
+                  (_) async => [lessonFor(SectionIds.quran, band, 'q_$age')]),
+          sectionLessonsProvider((section: SectionIds.tajweed, band: band))
+              .overrideWith((_) async => [
+                    for (var i = 1; i <= tajweed; i++)
+                      lessonFor(SectionIds.tajweed, band, 'tj_$i'),
+                  ]),
+        ],
+        child: MaterialApp.router(routerConfig: router),
+      ));
+      await t.pumpAndSettle();
+    }
+
+    test('a sub-section: found by its id, never a tile on the homes', () {
+      expect(findSection(SectionIds.tajweed)?.title, 'أحكام التجويد');
+      expect(appSections.map((s) => s.id), isNot(contains(SectionIds.tajweed)));
+      expect(SectionIds.all, isNot(contains(SectionIds.tajweed)));
+      expect([
+        for (final n in [1, 2, 3, 10, 11]) lessonCountLabel(n)
+      ], [
+        'درس واحد',
+        'درسان',
+        '3 دروس',
+        '10 دروس',
+        '11 درسًا'
+      ]);
+    });
+
+    testWidgets('ages 8 to 14 see it once its lessons are in the app',
+        (t) async {
+      for (final age in [7, 10, 13]) {
+        await showQuran(t, age, tajweed: 10);
+        final tile = find.byKey(const Key('open_tajweed'));
+        if (bandForAge(age) == AgeBand.atfal) {
+          expect(tile, findsNothing, reason: 'age $age');
+          continue;
+        }
+        expect(tile, findsOneWidget, reason: 'age $age');
+        expect(find.text('10 دروس'), findsOneWidget);
+        expect(find.text('درس q_$age'), findsOneWidget);
+        await t.tap(tile);
+        await t.pumpAndSettle();
+        expect(find.text('section tajweed'), findsOneWidget);
+      }
+    });
+
+    testWidgets('no approved lessons yet, no tile', (t) async {
+      await showQuran(t, 10, tajweed: 0);
+      expect(find.byKey(const Key('open_tajweed')), findsNothing);
+      expect(find.text('درس q_10'), findsOneWidget);
+    });
+
+    testWidgets('its own screen: its title on top and its lessons', (t) async {
+      final band = bandForAge(12);
+      await t.pumpWidget(ProviderScope(
+        overrides: [
+          selectedChildProvider.overrideWith((_) async => kid(12)),
+          sectionLessonsProvider((section: SectionIds.tajweed, band: band))
+              .overrideWith(
+                  (_) async => [lessonFor(SectionIds.tajweed, band, 'tj_1')]),
+        ],
+        child: const MaterialApp(
+            home: SectionScreen(sectionId: SectionIds.tajweed)),
+      ));
+      await t.pumpAndSettle();
+      expect(find.text('أحكام التجويد'), findsOneWidget);
+      expect(find.text('درس tj_1'), findsOneWidget);
+      expect(find.text('قريبًا إن شاء الله'), findsNothing);
     });
   });
 }

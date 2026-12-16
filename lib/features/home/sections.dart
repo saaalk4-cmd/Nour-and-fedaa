@@ -59,8 +59,15 @@ const toddlerTiles = <AppSection>[
   AppSection('t_akhlaq', '🌿', 'أخلاقي', Color(0xFFDDEBCF), icon: 'akhlaq'),
 ];
 
+/// أقسام فرعية تُفتح من داخل قسم آخر، فلا تظهر بلاطاتها في الرئيسيات.
+/// لونها لون الكلمات الملوّنة في خطوة الآية.
+const subSections = <AppSection>[
+  AppSection(SectionIds.tajweed, '🎙️', 'أحكام التجويد', Color(0xFF17694A),
+      icon: 'quran'),
+];
+
 AppSection? findSection(String id) {
-  for (final s in [...appSections, ...toddlerTiles]) {
+  for (final s in [...appSections, ...toddlerTiles, ...subSections]) {
     if (s.id == id) return s;
   }
   return null;

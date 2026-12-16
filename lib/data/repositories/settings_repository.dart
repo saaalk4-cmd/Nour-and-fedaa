@@ -18,6 +18,10 @@ class SectionIds {
 
   static const all = [quran, prayer, aqeedah, arabic, adhkar, akhlaq];
 
+  /// «أحكام التجويد»: قسم فرعي يُفتح من داخل «قرآني» للناشئة والمراهقين،
+  /// فليس في [all] ولا في الرئيسيات ولا في إيقاف الأقسام (يتبع «قرآني»).
+  static const tajweed = 'tajweed';
+
   /// أقسام تُبنى في مراحل لاحقة.
   static const comingSoon = <String>{};
 }

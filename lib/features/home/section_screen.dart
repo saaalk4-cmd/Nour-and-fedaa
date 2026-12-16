@@ -60,6 +60,12 @@ class SectionScreen extends ConsumerWidget {
                       color: head,
                       cards: sectionId == SectionIds.adhkar && !textFree,
                       recite: sectionId == SectionIds.quran && !textFree,
+                      // «أحكام التجويد» للناشئة والمراهقين (8–14).
+                      tajweedBand: sectionId == SectionIds.quran &&
+                              (child?.band() == AgeBand.nashia ||
+                                  child?.band() == AgeBand.murahiqun)
+                          ? child?.band()
+                          : null,
                       qaida: sectionId == SectionIds.arabic &&
                           (child?.band() == AgeBand.atfal ||
                               child?.band() == AgeBand.nashia),
@@ -157,6 +163,7 @@ class _LessonList extends ConsumerWidget {
     this.color,
     this.cards = false,
     this.recite = false,
+    this.tajweedBand,
     this.qaida = false,
     this.sentences = false,
     this.wordSearch = false,
@@ -171,6 +178,9 @@ class _LessonList extends ConsumerWidget {
 
   /// قسم القرآن: مدخل «سمّعني» أعلى القائمة.
   final bool recite;
+
+  /// قسم القرآن (8–14): فئة الطفل لمدخل «أحكام التجويد»، وnull لغيرهم.
+  final AgeBand? tajweedBand;
 
   /// قسم العربية (5–11): مدخل مسار «القاعدة».
   final bool qaida;
@@ -224,6 +234,7 @@ class _LessonList extends ConsumerWidget {
               ),
             ),
           ),
+        if (tajweedBand != null) TajweedEntryTile(band: tajweedBand!),
         if (qaida) const QaidaEntryTile(),
         // ألعاب العربية صفّ واحد من بطاقات صغيرة، فتظهر الدروس في أول الشاشة.
         if (qaida)
@@ -285,6 +296,67 @@ class _LessonList extends ConsumerWidget {
                   ),
           ),
       ],
+    );
+  }
+}
+
+/// «درس واحد»، «درسان»، «3 دروس»… «11 درسًا».
+String lessonCountLabel(int n) => switch (n) {
+      1 => 'درس واحد',
+      2 => 'درسان',
+      >= 3 && <= 10 => '${displayDigits(n)} دروس',
+      _ => '${displayDigits(n)} درسًا',
+    };
+
+/// مدخل «أحكام التجويد» في قسم «قرآني» (8–14). لا يظهر إلا حين توجد دروسه
+/// في التطبيق، أي بعد أن يعتمدها المراجع الشرعي، فيفتح قسمها.
+class TajweedEntryTile extends ConsumerWidget {
+  const TajweedEntryTile({super.key, required this.band});
+
+  final AgeBand band;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final lessons = ref
+            .watch(sectionLessonsProvider(
+                (section: SectionIds.tajweed, band: band)))
+            .valueOrNull ??
+        const <Lesson>[];
+    final s = findSection(SectionIds.tajweed);
+    if (lessons.isEmpty || s == null) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 18),
+      child: Tactile(
+        tapKey: const Key('open_tajweed'),
+        color: s.color,
+        onTap: () => context.push('/section/${SectionIds.tajweed}'),
+        child: Row(
+          children: [
+            ExcludeSemantics(child: EmojiOrText(s.emoji, size: 40)),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(s.title,
+                      style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 22,
+                          fontWeight: FontWeight.w800)),
+                  Text(lessonCountLabel(lessons.length),
+                      key: const Key('tajweed_count'),
+                      style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600)),
+                ],
+              ),
+            ),
+            const Icon(Icons.chevron_left_rounded,
+                color: Colors.white, size: 34),
+          ],
+        ),
+      ),
     );
   }
 }

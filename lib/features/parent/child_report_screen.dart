@@ -135,7 +135,10 @@ final childReportProvider =
       : courseProgress(sessions, {for (final (id, _) in done) id});
   final band = child.band();
   final skills = <SkillStat>[
-    for (final sec in band == AgeBand.buraem ? toddlerTiles : appSections)
+    // الأقسام الفرعية (أحكام التجويد) لا تظهر حتى توجد دروسها (total > 0).
+    for (final sec in band == AgeBand.buraem
+        ? toddlerTiles
+        : [...appSections, ...subSections])
       if (!sec.soon)
         SkillStat(
           id: sec.id,
