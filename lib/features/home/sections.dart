@@ -10,6 +10,7 @@ class AppSection {
     this.color, {
     this.soon = false,
     this.icon,
+    this.parent,
     Color? tile,
   }) : tile = tile ?? color;
 
@@ -26,6 +27,9 @@ class AppSection {
 
   /// لون بلاطة القسم الزاهي في «عالمي» (لكل قسم لونه يعرفه الطفل به).
   final Color tile;
+
+  /// القسم الذي يُفتح منه هذا القسم الفرعي (انظر [subSections]).
+  final String? parent;
 
   String? get iconAsset => icon == null ? null : 'assets/brand/icons/$icon.png';
 }
@@ -59,12 +63,21 @@ const toddlerTiles = <AppSection>[
   AppSection('t_akhlaq', '🌿', 'أخلاقي', Color(0xFFDDEBCF), icon: 'akhlaq'),
 ];
 
-/// أقسام فرعية تُفتح من داخل قسم آخر، فلا تظهر بلاطاتها في الرئيسيات.
-/// لونها لون الكلمات الملوّنة في خطوة الآية.
+/// أقسام فرعية للناشئة والمراهقين (8–14) تُفتح من داخل قسمها [AppSection.parent]،
+/// فلا تظهر بلاطاتها في الرئيسيات، ويظهر مدخلها حين تدخل دروسها المعتمدة.
 const subSections = <AppSection>[
+  // لونها لون الكلمات الملوّنة في خطوة الآية.
   AppSection(SectionIds.tajweed, '🎙️', 'أحكام التجويد', Color(0xFF17694A),
-      icon: 'quran'),
+      icon: 'quran', parent: SectionIds.quran),
+  AppSection(SectionIds.fiqh, '🧭', 'فقه عباداتي', Color(0xFF2C5F8D),
+      icon: 'prayer', parent: SectionIds.prayer),
 ];
+
+/// الأقسام الفرعية التي تُفتح من داخل القسم [parent].
+List<AppSection> subSectionsOf(String parent) => [
+      for (final s in subSections)
+        if (s.parent == parent) s
+    ];
 
 AppSection? findSection(String id) {
   for (final s in [...appSections, ...toddlerTiles, ...subSections]) {

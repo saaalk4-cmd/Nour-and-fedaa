@@ -24,7 +24,8 @@ enum StepType {
 
   /// آية بالمرجع ([LessonStep.surah] و[LessonStep.ayah]) من المصدر نفسه، بكلمات
   /// ملوّنة ([LessonStep.words]) وتلاوتها، وتحتها الشرح ([LessonStep.prompt]).
-  /// لدروس التجويد: المثال من المصحف لا يُكتب يدويًا.
+  /// لدروس التجويد (المثال) والفقه (الدليل، وقد يكون مقطعًا [LessonStep.span]):
+  /// النص من المصحف لا يُكتب يدويًا.
   ayah,
 }
 
@@ -52,6 +53,7 @@ class LessonStep {
     this.tip,
     this.ayah = 0,
     this.words = const [],
+    this.span,
   });
 
   final StepType type;
@@ -61,6 +63,11 @@ class LessonStep {
   /// ayahTokens). يتحقق منها tool/tajweed_check.py على نص المصدر.
   final int ayah;
   final List<int> words;
+
+  /// مقطع من آية طويلة: رقما أول كلمة وآخر كلمة معروضتين (من 0، شاملتين)،
+  /// فتظهر الكلمات بينهما وحدها و«…» مكان المحذوف، كما تُذكر الآية دليلًا في
+  /// كتب الفقه. null = الآية كاملة. الكلمات الملوّنة داخل المقطع.
+  final (int, int)? span;
 
   /// عدد مرات الترديد (لخطوة repeat).
   final int times;
@@ -206,6 +213,21 @@ class LessonStep {
       }
       if (words.isEmpty) throw const FormatException('آية بلا كلمات ملوّنة');
     }
+    final rawSpan = j['span'];
+    (int, int)? span;
+    if (rawSpan != null) {
+      if (ayah == 0 ||
+          rawSpan is! List ||
+          rawSpan.length != 2 ||
+          rawSpan.any((x) => x is! int)) {
+        throw const FormatException('مقطع الآية: رقما كلمتين على آية');
+      }
+      final from = rawSpan[0] as int, to = rawSpan[1] as int;
+      if (from < 0 || to < from || words.any((w) => w < from || w > to)) {
+        throw const FormatException('الكلمات الملوّنة خارج مقطع الآية');
+      }
+      span = (from, to);
+    }
     if (type == StepType.ayah &&
         (j['prompt'] is! String || (j['prompt'] as String).trim().isEmpty)) {
       throw const FormatException('خطوة آية بلا شرح');
@@ -252,6 +274,7 @@ class LessonStep {
       tip: tip,
       ayah: ayah,
       words: words,
+      span: span,
     );
   }
 }

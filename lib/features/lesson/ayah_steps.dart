@@ -117,7 +117,10 @@ class _AyahCardState extends ConsumerState<AyahCard> {
         Row(
           children: [
             Expanded(
-              child: Text('${s.name} · الآية ${displayDigits(a.numberInSurah)}',
+              // المقطع يُذكر «من الآية» كما في كتب الفقه.
+              child: Text(
+                  '${s.name} · ${widget.step.span == null ? '' : 'من '}'
+                  'الآية ${displayDigits(a.numberInSurah)}',
                   key: const Key('ayah_ref'),
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       color: AppColors.navy, fontWeight: FontWeight.w700)),
@@ -148,7 +151,7 @@ class _AyahCardState extends ConsumerState<AyahCard> {
         Semantics(
           hint: 'الكلمات الملوّنة: ${marked.join(' ')}',
           child: Text.rich(
-            ayahSpan(a, widget.step.words),
+            ayahSpan(a, widget.step.words, span: widget.step.span),
             key: const Key('ayah_text'),
             textAlign: TextAlign.center,
           ),
@@ -160,7 +163,11 @@ class _AyahCardState extends ConsumerState<AyahCard> {
 
 /// نص الآية بخط المصحف ورقمها، وكلمات [words] ملوّنة. المسافة بين كلمتين
 /// ملوّنتين متتاليتين تتلوّن معهما فيظهر المثال قطعة واحدة.
-TextSpan ayahSpan(Ayah a, List<int> words) {
+///
+/// [span]: مقطع من الآية (أول كلمة وآخرها) يُعرض وحده، و«…» مكان المحذوف،
+/// ولا يُكتب رقم الآية إلا إذا وصل المقطع إلى آخرها. علامات الوقف بعد آخر
+/// كلمة في المقطع تبقى معها.
+TextSpan ayahSpan(Ayah a, List<int> words, {(int, int)? span}) {
   const base = TextStyle(
       fontFamily: 'AmiriQuran',
       fontSize: 30,
@@ -168,19 +175,39 @@ TextSpan ayahSpan(Ayah a, List<int> words) {
       color: AppColors.navy);
   const mark =
       TextStyle(color: kAyahMarkColor, backgroundColor: kAyahMarkBackground);
-  final tokens = ayahTokens(a.text);
+  final all = ayahTokens(a.text);
+  var tokens = all;
+  var cutStart = false, cutEnd = false;
+  if (span != null) {
+    final (from, to) = span;
+    final start = all.indexWhere((t) => t.word == from);
+    final stop = all.indexWhere((t) => t.word == to);
+    if (start >= 0 && stop >= start) {
+      var end = stop + 1;
+      while (end < all.length && all[end].word == null) {
+        end++;
+      }
+      tokens = all.sublist(from == 0 ? 0 : start, end);
+      cutStart = from > 0;
+      cutEnd = all.skip(end).any((t) => t.word != null);
+    }
+  }
   bool on(int i) =>
       i >= 0 &&
       i < tokens.length &&
       tokens[i].word != null &&
       words.contains(tokens[i].word);
+  // مسافات لا تنكسر: «…» ورقم الآية لا ينزل أيٌّ منهما وحده في سطر.
   return TextSpan(style: base, children: [
+    if (cutStart) const TextSpan(text: '…\u00A0'),
     for (var i = 0; i < tokens.length; i++) ...[
       if (i > 0) TextSpan(text: ' ', style: on(i - 1) && on(i) ? mark : null),
       TextSpan(text: tokens[i].text, style: on(i) ? mark : null),
     ],
-    // مسافة لا تنكسر: رقم الآية لا ينزل وحده في سطر.
-    TextSpan(text: ' ﴿${displayDigits(a.numberInSurah)}﴾'),
+    if (cutEnd)
+      const TextSpan(text: '\u00A0…')
+    else
+      TextSpan(text: '\u00A0﴿${displayDigits(a.numberInSurah)}﴾'),
   ]);
 }
 

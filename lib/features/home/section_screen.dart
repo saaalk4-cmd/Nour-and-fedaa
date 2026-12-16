@@ -60,12 +60,15 @@ class SectionScreen extends ConsumerWidget {
                       color: head,
                       cards: sectionId == SectionIds.adhkar && !textFree,
                       recite: sectionId == SectionIds.quran && !textFree,
-                      // «أحكام التجويد» للناشئة والمراهقين (8–14).
-                      tajweedBand: sectionId == SectionIds.quran &&
-                              (child?.band() == AgeBand.nashia ||
-                                  child?.band() == AgeBand.murahiqun)
+                      // الأقسام الفرعية للناشئة والمراهقين (8–14):
+                      // «أحكام التجويد» في «قرآني»، و«فقه عباداتي» في «صلاتي».
+                      subBand: child?.band() == AgeBand.nashia ||
+                              child?.band() == AgeBand.murahiqun
                           ? child?.band()
                           : null,
+                      subIds: [
+                        for (final sub in subSectionsOf(sectionId)) sub.id
+                      ],
                       qaida: sectionId == SectionIds.arabic &&
                           (child?.band() == AgeBand.atfal ||
                               child?.band() == AgeBand.nashia),
@@ -163,7 +166,8 @@ class _LessonList extends ConsumerWidget {
     this.color,
     this.cards = false,
     this.recite = false,
-    this.tajweedBand,
+    this.subBand,
+    this.subIds = const [],
     this.qaida = false,
     this.sentences = false,
     this.wordSearch = false,
@@ -179,8 +183,11 @@ class _LessonList extends ConsumerWidget {
   /// قسم القرآن: مدخل «سمّعني» أعلى القائمة.
   final bool recite;
 
-  /// قسم القرآن (8–14): فئة الطفل لمدخل «أحكام التجويد»، وnull لغيرهم.
-  final AgeBand? tajweedBand;
+  /// فئة الطفل (8–14) لمداخل الأقسام الفرعية [subIds]، وnull لغيرهم.
+  final AgeBand? subBand;
+
+  /// الأقسام الفرعية التي تُفتح من هذا القسم (انظر subSectionsOf).
+  final List<String> subIds;
 
   /// قسم العربية (5–11): مدخل مسار «القاعدة».
   final bool qaida;
@@ -234,7 +241,8 @@ class _LessonList extends ConsumerWidget {
               ),
             ),
           ),
-        if (tajweedBand != null) TajweedEntryTile(band: tajweedBand!),
+        if (subBand != null)
+          for (final id in subIds) SubSectionEntryTile(id: id, band: subBand!),
         if (qaida) const QaidaEntryTile(),
         // ألعاب العربية صفّ واحد من بطاقات صغيرة، فتظهر الدروس في أول الشاشة.
         if (qaida)
@@ -308,28 +316,29 @@ String lessonCountLabel(int n) => switch (n) {
       _ => '${displayDigits(n)} درسًا',
     };
 
-/// مدخل «أحكام التجويد» في قسم «قرآني» (8–14). لا يظهر إلا حين توجد دروسه
-/// في التطبيق، أي بعد أن يعتمدها المراجع الشرعي، فيفتح قسمها.
-class TajweedEntryTile extends ConsumerWidget {
-  const TajweedEntryTile({super.key, required this.band});
+/// مدخل قسم فرعي داخل قسمه (8–14): «أحكام التجويد» في «قرآني»، و«فقه عباداتي»
+/// في «صلاتي». لا يظهر إلا حين توجد دروسه في التطبيق، أي بعد أن يعتمدها المراجع
+/// الشرعي، فيفتح قسمه.
+class SubSectionEntryTile extends ConsumerWidget {
+  const SubSectionEntryTile({super.key, required this.id, required this.band});
 
+  final String id;
   final AgeBand band;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final lessons = ref
-            .watch(sectionLessonsProvider(
-                (section: SectionIds.tajweed, band: band)))
+            .watch(sectionLessonsProvider((section: id, band: band)))
             .valueOrNull ??
         const <Lesson>[];
-    final s = findSection(SectionIds.tajweed);
+    final s = findSection(id);
     if (lessons.isEmpty || s == null) return const SizedBox.shrink();
     return Padding(
       padding: const EdgeInsets.only(bottom: 18),
       child: Tactile(
-        tapKey: const Key('open_tajweed'),
+        tapKey: Key('open_$id'),
         color: s.color,
-        onTap: () => context.push('/section/${SectionIds.tajweed}'),
+        onTap: () => context.push('/section/$id'),
         child: Row(
           children: [
             ExcludeSemantics(child: EmojiOrText(s.emoji, size: 40)),
@@ -344,7 +353,7 @@ class TajweedEntryTile extends ConsumerWidget {
                           fontSize: 22,
                           fontWeight: FontWeight.w800)),
                   Text(lessonCountLabel(lessons.length),
-                      key: const Key('tajweed_count'),
+                      key: Key('${id}_count'),
                       style: const TextStyle(
                           color: Colors.white,
                           fontSize: 15,
