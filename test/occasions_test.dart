@@ -30,16 +30,18 @@ List<Map<String, dynamic>> _raw() => (jsonDecode(
         as List<dynamic>)
     .cast<Map<String, dynamic>>();
 
-List<Occasion> _drafts() => [for (final j in _raw()) Occasion.fromJson(j)];
+/// مناسبات التطبيق كما هي (اعتمدها المراجع الشرعي: ورقة المراجعة 10).
+List<Occasion> _all() => [for (final j in _raw()) Occasion.fromJson(j)];
 
-/// نفس المناسبات كأن المراجع وافق عليها (لاختبار ما يراه الطفل بعد الموافقة).
-List<Occasion> _approved() => [
+/// نفس المناسبات كأنها مسودات لم يوافق عليها المراجع بعد (لاختبار أن
+/// المسودات لا تصل للطفل).
+List<Occasion> _drafts() => [
       for (final j in _raw())
-        Occasion.fromJson({...j, 'content_verified': true}),
+        Occasion.fromJson({...j, 'content_verified': false}),
     ];
 
 Occasion? _on(DateTime d, {int offset = 0}) =>
-    OccasionCalendar.active(_drafts(), OccasionCalendar.today(offset, d));
+    OccasionCalendar.active(_all(), OccasionCalendar.today(offset, d));
 
 Child _kid(int age) => Child(
     id: 7,
@@ -51,7 +53,7 @@ Child _kid(int age) => Child(
 void main() {
   group('occasions data', () {
     test('every occasion is complete and its hadith are saved in the app', () {
-      final all = _drafts();
+      final all = _all();
       expect(all.map((o) => o.id).toSet(),
           {'eid_fitr', 'dhul_hijjah_10', 'arafah', 'eid_adha', 'ashura'});
       for (final o in all) {
@@ -71,18 +73,31 @@ void main() {
       }
     });
 
+    test('the reviewer approved every occasion (review sheet 10)', () {
+      for (final o in _all()) {
+        expect(o.contentVerified, isTrue, reason: o.id);
+        expect(o.sourceNote, contains('ورقة المراجعة 10'), reason: o.id);
+        expect(o.sourceNote, isNot(contains('مسودة')), reason: o.id);
+      }
+    });
+
     test('drafts stay hidden from every child until the reviewer approves', () {
       for (final o in _drafts()) {
         for (final b in AgeBand.values) {
-          expect(o.visibleFor(b), o.contentVerified && o.bands.contains(b));
+          expect(o.visibleFor(b), isFalse, reason: '${o.id} ${b.name}');
         }
       }
-      expect(_approved().first.visibleFor(AgeBand.atfal), isTrue);
-      expect(_approved().first.visibleFor(AgeBand.buraem), isFalse);
+      for (final o in _all()) {
+        for (final b in AgeBand.values) {
+          expect(o.visibleFor(b), o.bands.contains(b), reason: o.id);
+        }
+      }
+      expect(_all().first.visibleFor(AgeBand.atfal), isTrue);
+      expect(_all().first.visibleFor(AgeBand.buraem), isFalse);
     });
 
     test('occasions never overlap in the Hijri year', () {
-      final all = _drafts();
+      final all = _all();
       for (var m = 1; m <= 12; m++) {
         for (var d = 1; d <= 30; d++) {
           final h = HijriDate(1448, m, d);
@@ -151,7 +166,7 @@ void main() {
       expect(_on(DateTime(2027, 3, 10), offset: -1)!.id, 'eid_fitr');
       expect(_on(DateTime(2027, 5, 14), offset: 1)!.id, 'arafah');
 
-      final fitr = _drafts().first;
+      final fitr = _all().first;
       final d = fitr.datesIn(1448)!;
       expect((d.first, d.last), (DateTime(2027, 3, 9), DateTime(2027, 3, 11)));
       final late = fitr.datesIn(1448, offset: -1)!;
@@ -269,12 +284,12 @@ void main() {
     }
 
     testWidgets('drafts never reach the home, even on Eid', (t) async {
-      await pump(t);
+      await pump(t, occasions: _drafts());
       expect(find.byKey(const Key('occasion_card')), findsNothing);
     });
 
     testWidgets('a child cannot open a draft by its link', (t) async {
-      await pump(t, start: '/occasion/eid_fitr');
+      await pump(t, start: '/occasion/eid_fitr', occasions: _drafts());
       await settle(t, find.byKey(const Key('occasion_unavailable')));
       expect(find.byKey(const Key('occasion_unavailable')), findsOneWidget);
       expect(find.byKey(const Key('occasion_intro')), findsNothing);
@@ -282,7 +297,8 @@ void main() {
 
     testWidgets('after approval: the Eid card opens the page and deeds stay',
         (t) async {
-      final s = await pump(t, occasions: _approved());
+      // ملفات التطبيق نفسها، بلا بدائل: المناسبات معتمدة فتصل للطفل.
+      final s = await pump(t);
       await settle(t, find.byKey(const Key('occasion_card')));
       expect(find.byKey(const Key('occasion_card')), findsOneWidget);
       expect(find.text('عيد الفطر'), findsOneWidget);
@@ -313,7 +329,7 @@ void main() {
 
     testWidgets('the card is for 5 and up, and a paused occasion hides',
         (t) async {
-      await pump(t, age: 3, occasions: _approved());
+      await pump(t, age: 3, occasions: _all());
       expect(find.byKey(const Key('occasion_card')), findsNothing);
 
       await t.pumpWidget(const SizedBox());
@@ -321,13 +337,13 @@ void main() {
         ..data[ContentPauseRepository.key] = jsonEncode({
           'occasions_off': ['eid_fitr']
         });
-      await pump(t, occasions: _approved(), settings: s);
+      await pump(t, occasions: _all(), settings: s);
       expect(find.byKey(const Key('occasion_card')), findsNothing);
     });
 
     testWidgets('Ashura links its approved story for the child', (t) async {
       OccasionCalendar.now = () => DateTime(2027, 6, 15, 9);
-      await pump(t, occasions: _approved());
+      await pump(t, occasions: _all());
       await settle(t, find.byKey(const Key('occasion_card')));
       expect(find.text('يوم عاشوراء'), findsOneWidget);
       expect(find.text('اليوم · 10 محرّم'), findsOneWidget);
@@ -368,7 +384,7 @@ void main() {
       expect(find.text('offset -1'), findsOneWidget);
     });
 
-    testWidgets('the reviewer sees every draft with its coming dates',
+    testWidgets('the reviewer sees every occasion with its coming dates',
         (t) async {
       OccasionCalendar.now = () => DateTime(2026, 12, 14, 10);
       final s = await pump(t, start: '/parent/occasions');
@@ -382,7 +398,8 @@ void main() {
       ]) {
         expect(find.byKey(Key('occasion_status_$id')), findsOneWidget);
       }
-      expect(find.text('مسودة'), findsNWidgets(5));
+      expect(find.text('معتمدة'), findsNWidgets(5));
+      expect(find.text('مسودة'), findsNothing);
       expect(find.text('1–3 شوّال 1448: 9 مارس 2027 – 11 مارس 2027'),
           findsOneWidget);
       expect(find.text('9 ذو الحجة 1448: 15 مايو 2027'), findsOneWidget);
@@ -391,12 +408,24 @@ void main() {
 
       await tap(t, 'review_occasion_arafah');
       expect(find.byKey(const Key('occasion_preview_note')), findsOneWidget);
+      expect(find.textContaining('معاينة المراجع: معتمدة'), findsOneWidget);
       expect(
           find.byKey(const Key('occasion_hadith_muslim_1162')), findsOneWidget);
       expect(find.text('9 ذو الحجة'), findsOneWidget);
       await tap(t, 'occasion_deed_0');
       expect(find.text('1 من 4'), findsOneWidget);
       expect(s.data[OccasionLog.key(7)], isNull, reason: 'preview only');
+    });
+
+    testWidgets('a new draft is marked as a draft for the reviewer', (t) async {
+      OccasionCalendar.now = () => DateTime(2026, 12, 14, 10);
+      final mixed = [_drafts().first, ..._all().skip(1)];
+      await pump(t, start: '/parent/occasions', occasions: mixed);
+      await settle(t, find.byKey(const Key('occasion_status_ashura')));
+      expect(find.text('مسودة'), findsOneWidget);
+      expect(find.text('معتمدة'), findsNWidgets(4));
+      await tap(t, 'review_occasion_eid_fitr');
+      expect(find.textContaining('معاينة المراجع: مسودة'), findsOneWidget);
     });
   });
 }

@@ -12,6 +12,9 @@
 السرد بالمللي ثانية)، و"end_audio_marks" لكلمات العبرة (بعد «انتهت القصة.»).
 لا يُربط توقيت مقطع إلا إذا طابقت كلماته النص كلمةً كلمة.
 
+«ﷺ» في النص يُنطق كاملًا «صلّى الله عليه وسلّم» كباقي أصوات التطبيق: نص التوليد
+يكتبها كاملة، وتوقيت كلماتها الأربع يصير بداية كلمة «ﷺ» الواحدة في النص.
+
 CLI:
   python3 tool/link_story_audio.py              ← يربط ويطبع ما رُبط
   python3 tool/link_story_audio.py texts        ← سطور path|text للمقاطع الناقصة (للتوليد)
@@ -22,6 +25,14 @@ import glob, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIC = ("مولَّد بـ ElevenLabs (صوت «Abu Hassan»، الخطة المجانية) — "
        "التطبيق مجاني بلا إعلانات (استخدام غير تجاري)، والصوت منسوب لـElevenLabs في قسم الوالدين. يلزم ترقية الخطة قبل أي ميزة مدفوعة.")
+
+
+SALLA = 'صلّى الله عليه وسلّم'
+
+
+def spoken(text):
+    """نص التوليد: النص نفسه و«ﷺ» فيه مكتوبة كاملة."""
+    return text.replace('ﷺ', SALLA)
 
 
 def clips(d):
@@ -70,11 +81,14 @@ def link():
             s['audio'] = p
         out = {}
         for k, v in d.items():
-            if k in ('end_audio', 'audio_license'):
+            if k in ('end_audio', 'end_audio_marks', 'audio_license'):
                 continue
             out[k] = v
             if k == 'lesson':
+                # بترتيب ثابت، فلا يتغيّر ملف قصة مربوطة من قبل.
                 out['end_audio'] = cs[-1][0]
+                if 'end_audio_marks' in d:
+                    out['end_audio_marks'] = d['end_audio_marks']
                 out['audio_license'] = d.get('audio_license', LIC)
         write(f, out)
         linked.append(d['id'])
@@ -82,11 +96,16 @@ def link():
 
 
 def starts(words, path, text):
-    """بدايات كلمات النص في المقطع، أو None إن لم تطابق كلماته النص."""
+    """بدايات كلمات النص في المقطع، أو None إن لم تطابق كلماته النص المنطوق.
+    كلمات «صلّى الله عليه وسلّم» الأربع تُحسب بداية لكلمة «ﷺ» الواحدة."""
     got = words.get(path)
-    if not got or [w for w, _, _ in got] != text.split():
+    if not got or [w for w, _, _ in got] != spoken(text).split():
         return None
-    return [int(st) for _, st, _ in got]
+    out, i = [], 0
+    for tok in text.split():
+        out.append(int(got[i][1]))
+        i += len(spoken(tok).split())
+    return out
 
 
 def marks(path):
@@ -121,7 +140,7 @@ def texts():
             continue
         for p, t in clips(d):
             if not os.path.exists(os.path.join(ROOT, p)):
-                print(f'{p}|{t}')
+                print(f'{p}|{spoken(t)}')
 
 
 if __name__ == '__main__':

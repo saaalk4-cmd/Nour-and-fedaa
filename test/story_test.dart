@@ -67,6 +67,27 @@ List<Story> _assetStories() => [
           Story.fromJsonString(File(f.path).readAsStringSync()),
     ];
 
+/// قصة من الملفات كأنها مسودة لم يوافق عليها المراجع بعد، بلا صوت (كما تكون
+/// المسودات)، لاختبار معاينة المراجع بعد أن صارت قصص التطبيق كلها معتمدة.
+Story _asDraft(String id) {
+  final j =
+      jsonDecode(File('assets/content/stories/$id.json').readAsStringSync())
+          as Map<String, dynamic>;
+  for (final k in ['end_audio', 'end_audio_marks', 'audio_license']) {
+    j.remove(k);
+  }
+  for (final sc in (j['scenes'] as List).cast<Map<String, dynamic>>()) {
+    sc.remove('audio');
+    sc.remove('audio_marks');
+  }
+  return Story.fromJson({...j, 'content_verified': false});
+}
+
+/// قصص الملفات، وواحدة منها مسودة.
+List<Story> _withDraft(String id) => [
+      for (final s in _assetStories()) s.id == id ? _asDraft(id) : s,
+    ];
+
 Map<String, dynamic> _json({bool verified = false, List<dynamic>? scenes}) => {
       'id': 'x',
       'title': 'قصة',
@@ -164,7 +185,8 @@ Widget _reader(String id,
         _Quran? quran,
         Child? child,
         Surah? surah,
-        _MemSettings? settings}) =>
+        _MemSettings? settings,
+        Story? story}) =>
     ProviderScope(
       overrides: [
         settingsRepositoryProvider
@@ -173,8 +195,8 @@ Widget _reader(String id,
         if (quran != null) quranPlayerProvider.overrideWithValue(quran),
         selectedChildProvider.overrideWith((_) async => child),
         if (surah != null) surahProvider.overrideWith((_, __) async => surah),
-        storyProvider.overrideWith(
-            (_, id) async => _assetStories().firstWhere((s) => s.id == id)),
+        storyProvider.overrideWith((_, id) async =>
+            story ?? _assetStories().firstWhere((s) => s.id == id)),
       ],
       child: MaterialApp(
         home: Directionality(
@@ -215,8 +237,7 @@ void main() {
     }
   });
 
-  test('Seerah stories stay hidden drafts until the reviewer approves them',
-      () {
+  test('Seerah stories are valid, sourced and approved by the reviewer', () {
     final stories = [
       for (final s in _assetStories())
         if (s.sourceType == 'seerah') s,
@@ -230,14 +251,15 @@ void main() {
       's_seerah_6_fath',
       's_seerah_7_khuluq',
     ]);
-    // أساس كل مشهد بلا آيات (وما يحتاج قرار المراجع) لورقة المراجعة 9.
+    // أساس كل مشهد بلا آيات (وما احتاج قرار المراجع) من ورقة المراجعة 9.
     final notes =
         jsonDecode(File('content/drafts/stories/notes.json').readAsStringSync())
             as Map<String, dynamic>;
     for (final s in stories) {
-      expect(s.contentVerified, isFalse,
-          reason: '${s.id}: لا تُعتمد قصة إلا بموافقة المراجع');
-      expect(s.sourceNote, endsWith('مسودة بانتظار المراجع الشرعي.'));
+      // وافق عليها المراجع الشرعي كما هي (ورقة المراجعة 9، 16 ديسمبر 2026).
+      expect(s.contentVerified, isTrue, reason: s.id);
+      expect(s.sourceNote, contains('ورقة المراجعة 9'), reason: s.id);
+      expect(s.sourceNote, isNot(contains('مسودة')), reason: s.id);
       expect(s.bands, {AgeBand.atfal, AgeBand.nashia}, reason: s.id);
       expect(s.scenes.any((sc) => sc.ayah != null), isTrue, reason: s.id);
       final basis = notes[s.id] as Map<String, dynamic>? ?? const {};
@@ -351,17 +373,27 @@ void main() {
       await c.read(storiesProvider(AgeBand.murahiqun).future);
       await c.read(allStoriesProvider.future);
     });
+    const seerah = [
+      's_seerah_1_fil',
+      's_seerah_2_yatim',
+      's_seerah_3_iqra',
+      's_seerah_4_isra',
+      's_seerah_5_hijra',
+      's_seerah_6_fath',
+      's_seerah_7_khuluq',
+    ];
     expect(kids.read().value!.map((s) => s.id), [
       's_dove_ant',
       's_elephant_spring',
       's_ibrahim',
       's_musa_baby',
       's_nuh',
+      // قصص السيرة السبع، بعد موافقة المراجع (ورقة المراجعة 9).
+      ...seerah,
       's_tortoise_rabbit',
       's_yunus',
     ]);
     expect(teens.read().value, isEmpty);
-    // ومعها مسودات السيرة السبع، للمعاينة في ركن الأهل فقط.
     expect(all.read().value!.length, 14);
   });
 
@@ -417,7 +449,7 @@ void main() {
       ),
     ));
     await _settle(t);
-    expect(find.text('قصص مصوّرة (7)'), findsOneWidget);
+    expect(find.text('قصص مصوّرة (14)'), findsOneWidget);
     expect(
         find.descendant(
             of: find.byKey(const Key('stories_fan')),
@@ -433,8 +465,9 @@ void main() {
     ));
     await _settle(t);
     expect(find.text('قصص مصوّرة'), findsOneWidget);
-    // القائمة بقت أطول من الشاشة (القصص المرسومة وقصص الأنبياء): ننزل لكل قصة.
-    // القصص المرسومة غلافها أول مشهد، وقصص الأنبياء بلا رسوم فغلافها أيقونة.
+    // القائمة أطول من الشاشة (القصص المرسومة وقصص الأنبياء والسيرة): ننزل لكل
+    // قصة. القصص المرسومة غلافها أول مشهد، وقصص الأنبياء والسيرة بلا رسوم
+    // فغلافها أيقونة.
     const drawn = {'s_dove_ant', 's_elephant_spring', 's_tortoise_rabbit'};
     for (final id in [
       's_dove_ant',
@@ -442,6 +475,16 @@ void main() {
       's_ibrahim',
       's_musa_baby',
       's_nuh',
+      for (final n in [
+        '1_fil',
+        '2_yatim',
+        '3_iqra',
+        '4_isra',
+        '5_hijra',
+        '6_fath',
+        '7_khuluq'
+      ])
+        's_seerah_$n',
       's_tortoise_rabbit',
       's_yunus',
     ]) {
@@ -456,17 +499,19 @@ void main() {
     }
   });
 
-  testWidgets('the reviewer previews a Seerah draft, marked as a draft',
+  testWidgets('the reviewer previews a draft story, marked as a draft',
       (t) async {
     Surah fake(int n, int count) => Surah(number: n, name: 'سورة $n', ayahs: [
           for (var i = 1; i <= count; i++)
             Ayah(number: i, numberInSurah: i, text: 'آية $n:$i', audioUrl: ''),
         ]);
+    // قصص التطبيق كلها معتمدة الآن: نعاين قصة الهجرة كأنها مسودة جديدة.
+    final stories = _withDraft('s_seerah_5_hijra');
     final overrides = [
-      allStoriesProvider.overrideWith((_) async => _assetStories()),
+      allStoriesProvider.overrideWith((_) async => stories),
       surahProvider.overrideWith((_, n) async => fake(n, _ayahCounts[n]!)),
-      storyProvider.overrideWith(
-          (_, id) async => _assetStories().firstWhere((s) => s.id == id)),
+      storyProvider
+          .overrideWith((_, id) async => stories.firstWhere((s) => s.id == id)),
     ];
     await t.pumpWidget(ProviderScope(
       overrides: overrides,
@@ -558,8 +603,21 @@ void main() {
       for (final s in _assetStories())
         if (s.contentVerified) s,
     ];
-    expect(approved, hasLength(7));
+    expect(approved, hasLength(14));
+    // قصص سيرة معتمدة تنتظر رصيد ElevenLabs الجديد (12 يناير 2027) لصوت
+    // راويها، وتُقرأ حتى ذلك الحين بلا راوٍ. تُحذف من هنا حين يُربط صوتها.
+    const waitingForVoice = {
+      's_seerah_3_iqra',
+      's_seerah_4_isra',
+      's_seerah_5_hijra',
+      's_seerah_6_fath',
+      's_seerah_7_khuluq',
+    };
     for (final s in approved) {
+      if (waitingForVoice.contains(s.id)) {
+        expect(s.narrated, isFalse, reason: s.id);
+        continue;
+      }
       expect(s.narrated, isTrue, reason: s.id);
       expect(s.audioLicense, contains('ElevenLabs'), reason: s.id);
       for (final (i, sc) in s.scenes.indexed) {
@@ -637,6 +695,7 @@ void main() {
         audio: _Audio(),
         child: _kid(9),
         settings: settings,
+        story: _asDraft('s_seerah_5_hijra'),
         surah: Surah(number: 9, name: 'التوبة', ayahs: [
           for (var i = 1; i <= 129; i++)
             Ayah(number: i, numberInSurah: i, text: 'آية $i', audioUrl: ''),

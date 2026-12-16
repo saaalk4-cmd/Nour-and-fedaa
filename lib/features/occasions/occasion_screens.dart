@@ -290,7 +290,8 @@ class _OccasionScreenState extends ConsumerState<OccasionScreen> {
                       ),
                       child: Text(
                         o.contentVerified
-                            ? 'معاينة المراجع: معتمدة، وتظهر للأطفال في أيامها.'
+                            ? 'معاينة المراجع: معتمدة، وتظهر للأطفال في أيامها. '
+                                'العلامات هنا لا تُحفظ.'
                             : 'معاينة المراجع: مسودة لا تظهر للأطفال حتى يوافق '
                                 'المراجع الشرعي. العلامات هنا لا تُحفظ.',
                         style: const TextStyle(fontSize: 15, height: 1.6),
