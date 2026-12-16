@@ -1,0 +1,136 @@
+import 'age_band.dart';
+import 'arabic_digits.dart';
+import 'balloon_game.dart';
+import 'letter_trace.dart';
+import 'qaida.dart';
+import 'sentence_builder.dart';
+import 'word_builder.dart';
+
+/// تقدّم الطفل في لعبة من ألعاب العربية كما يراه ولي الأمر في التقرير.
+/// يُقرأ من سجلات الألعاب المحفوظة على الجهاز، بلا بيانات جديدة.
+class GameStat {
+  const GameStat({
+    required this.id,
+    required this.emoji,
+    required this.title,
+    required this.where,
+    required this.played,
+    this.levels = const [],
+    this.progress,
+  });
+
+  final String id;
+  final String emoji;
+  final String title;
+
+  /// أين يجدها الطفل، لنصيحة ولي الأمر.
+  final String where;
+
+  /// لعبها مرة على الأقل.
+  final bool played;
+
+  /// أفضل نجوم كل مستوى بالترتيب (سهل، متوسط، صعب)، و0 لما لم يلعبه.
+  /// فارغة للألعاب بلا مستويات.
+  final List<int> levels;
+
+  /// تقدّمه في الألعاب بلا مستويات («كتب 12 من 28 حرفًا»).
+  final String? progress;
+}
+
+/// أسماء المستويات في النصيحة («المستوى السهل»).
+const _levelNames = ['السهل', 'المتوسط', 'الصعب'];
+
+/// ألعاب العربية التي تظهر للطفل في فئته، وتقدّمه في كل منها، من سجلاتها
+/// المحفوظة (نص كل سجل كما في الإعدادات، أو null).
+List<GameStat> arabicGameStats(
+  AgeBand band, {
+  String? trace,
+  String? balloons,
+  String? words,
+  String? sentences,
+  String? qaida,
+}) {
+  // «ركّب اسم الصورة» و«رتّب الجملة» لمن يقرأ، والقاعدة للأطفال والناشئة،
+  // كما في ركن اللعب وقسم «عربيتي».
+  final reader = band != AgeBand.buraem;
+  final t = TraceBook.decode(trace);
+  final b = BalloonBook.decode(balloons);
+  final w = WordBook.decode(words);
+  final s = SentenceBook.decode(sentences);
+  final q = QaidaProgress.decode(qaida);
+  final mastered = QaidaStage.values.where(q.mastered).length;
+  final now = QaidaStage.values.where((x) => !q.mastered(x)).firstOrNull;
+  return [
+    if (band == AgeBand.atfal || band == AgeBand.nashia)
+      GameStat(
+        id: 'qaida',
+        emoji: '📘',
+        title: 'القاعدة: أقرأ خطوة بخطوة',
+        where: 'قسم «عربيتي»',
+        played: q.best.values.any((v) => v > 0),
+        progress: now == null
+            ? 'أتقن المراحل الثلاث'
+            : 'أتقن ${displayDigits(mastered)} من ${displayDigits(QaidaStage.values.length)} مراحل، والآن: ${now.title}',
+      ),
+    GameStat(
+      id: 'trace',
+      emoji: '✏️',
+      title: 'اكتب الحروف',
+      where: 'ركن اللعب',
+      played: t.done > 0,
+      progress:
+          'كتب ${displayDigits(t.done)} من ${displayDigits(arabicLetters.length)} حرفًا',
+    ),
+    GameStat(
+      id: 'balloons',
+      emoji: '🎈',
+      title: 'بالونات الحروف',
+      where: 'ركن اللعب',
+      played: b.best.isNotEmpty,
+      levels: [for (final l in BalloonLevel.values) b.starsOf(l)],
+    ),
+    if (reader)
+      GameStat(
+        id: 'words',
+        emoji: '🦆',
+        title: 'ركّب اسم الصورة',
+        where: 'ركن اللعب (بطاقة «كلمات»)',
+        played: w.best.isNotEmpty,
+        levels: [for (final l in WordLevel.values) w.starsOf(l)],
+      ),
+    if (reader)
+      GameStat(
+        id: 'sentences',
+        emoji: '🧩',
+        title: 'رتّب الجملة',
+        where: 'قسم «عربيتي»',
+        played: s.best.isNotEmpty,
+        levels: [for (final l in SentenceLevel.values) s.starsOf(l)],
+      ),
+  ];
+}
+
+/// نصيحة واحدة لولي الأمر: لعبة يبدأ بها إن لم يلعب شيئًا، أو مستوى أعلى
+/// بعد أن أتقن ما قبله بثلاث نجوم. null إن لم يكن عندنا ما نقترحه.
+String? gamesTip(AgeBand band, List<GameStat> games) {
+  if (games.isEmpty) return null;
+  if (!games.any((g) => g.played)) {
+    // بداية تناسب العمر: يسمع الحرف ويفرقعه، أو يركّب اسم صورة، أو يرتّب جملة.
+    final first = switch (band) {
+      AgeBand.buraem => 'balloons',
+      AgeBand.atfal => 'words',
+      AgeBand.nashia || AgeBand.murahiqun => 'sentences',
+    };
+    final g = games.where((g) => g.id == first).firstOrNull ?? games.first;
+    return 'لم يجرّب ألعاب العربية بعد. «${g.title}» في ${g.where} بداية لطيفة.';
+  }
+  for (final g in games) {
+    for (var i = 0; i + 1 < g.levels.length; i++) {
+      if (g.levels[i] == 3 && g.levels[i + 1] == 0) {
+        return 'أتقن «${g.title}» في المستوى ${_levelNames[i]} بثلاث نجوم: '
+            'شجّعه يجرّب المستوى ${_levelNames[i + 1]}.';
+      }
+    }
+  }
+  return null;
+}

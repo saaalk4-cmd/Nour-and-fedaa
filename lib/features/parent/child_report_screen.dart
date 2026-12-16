@@ -10,14 +10,20 @@ import '../../data/providers.dart';
 import '../../domain/age_band.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/badges.dart';
+import '../../domain/balloon_game.dart';
 import '../../domain/course_level.dart';
 import '../../domain/course_session.dart';
+import '../../domain/game_report.dart';
 import '../../domain/lesson.dart';
+import '../../domain/letter_trace.dart';
+import '../../domain/sentence_builder.dart';
 import '../../domain/skills.dart';
 import '../../domain/story.dart';
 import '../../domain/story_shelf.dart';
+import '../../domain/word_builder.dart';
 import '../home/prayer_card.dart';
 import '../home/sections.dart';
+import '../qaida/qaida_screens.dart' show qaidaKey;
 import 'certificate.dart';
 import 'report_problem.dart';
 import 'trial_summary_button.dart';
@@ -47,6 +53,7 @@ class ChildReport {
     this.skills = const [],
     this.storiesRead = const [],
     this.storiesTotal = 0,
+    this.games = const [],
   });
 
   final Child child;
@@ -83,6 +90,9 @@ class ChildReport {
   /// القصص المصوّرة التي أتمّها من قصص فئته، الأحدث آخرًا، ومن كم قصة.
   final List<Story> storiesRead;
   final int storiesTotal;
+
+  /// ألعاب العربية التي تظهر له في فئته، وأفضل نجومه في كل مستوى.
+  final List<GameStat> games;
 
   int get weekMinutes => days.fold(0, (s, d) => s + d.$2);
 }
@@ -137,11 +147,20 @@ final childReportProvider =
     for (final s in await ref.watch(storyRepositoryProvider).all())
       if (s.visibleFor(band)) s,
   ];
-  final shelf = StoryShelf.decode(
-      await ref.watch(settingsRepositoryProvider).read(StoryShelf.key(id)));
+  final settings = ref.watch(settingsRepositoryProvider);
+  final shelf = StoryShelf.decode(await settings.read(StoryShelf.key(id)));
+  final games = arabicGameStats(
+    band,
+    trace: await settings.read(TraceBook.key(id)),
+    balloons: await settings.read(BalloonBook.key(id)),
+    words: await settings.read(WordBook.key(id)),
+    sentences: await settings.read(SentenceBook.key(id)),
+    qaida: await settings.read(qaidaKey(id)),
+  );
   return ChildReport(
     child: child,
     skills: skills,
+    games: games,
     storiesTotal: stories.length,
     storiesRead: [
       for (final sid in shelf.done) ...stories.where((s) => s.id == sid),
@@ -335,6 +354,7 @@ class ChildReportScreen extends ConsumerWidget {
           ),
         ),
         if (r.storiesTotal > 0) _storiesCard(t, r),
+        if (r.games.isNotEmpty) _gamesCard(t, r),
         _Card(
           emoji: '💡',
           title: 'نصيحة الأسبوع',
@@ -636,6 +656,115 @@ Widget _storiesCard(TextTheme t, ChildReport r) {
       ],
     ),
   );
+}
+
+/// ألعاب العربية: أين وصل في كل لعبة، ونصيحة واحدة لما يجرّبه بعدها.
+Widget _gamesCard(TextTheme t, ChildReport r) {
+  final tip = gamesTip(r.child.band(), r.games);
+  return _Card(
+    emoji: '🎈',
+    title: 'العربية باللعب',
+    child: Column(
+      key: const Key('report_games'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (final g in r.games) _GameRow(game: g),
+        if (tip != null) ...[
+          const SizedBox(height: 8),
+          Text(tip,
+              key: const Key('report_games_tip'),
+              style: t.bodyMedium
+                  ?.copyWith(fontWeight: FontWeight.w700, height: 1.6)),
+        ],
+      ],
+    ),
+  );
+}
+
+class _GameRow extends StatelessWidget {
+  const _GameRow({required this.game});
+
+  final GameStat game;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    final g = game;
+    return Padding(
+      key: Key('report_game_${g.id}'),
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            width: 34,
+            child: Center(child: EmojiOrText(g.emoji, size: 24)),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(g.title, style: t.titleSmall),
+                const SizedBox(height: 4),
+                if (!g.played)
+                  Text('لم يجرّبها بعد',
+                      style: t.bodySmall?.copyWith(
+                          color: AppColors.navy.withValues(alpha: 0.6)))
+                else if (g.levels.isNotEmpty)
+                  Wrap(
+                    spacing: 10,
+                    runSpacing: 4,
+                    children: [
+                      for (final (i, s) in g.levels.indexed)
+                        _LevelStars(level: i, stars: s),
+                    ],
+                  )
+                else
+                  Text(g.progress ?? '', style: t.bodyMedium),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// نجوم مستوى واحد: رمزه (نبتة، فرع، شجرة كما في الألعاب) وثلاث نجوم.
+class _LevelStars extends StatelessWidget {
+  const _LevelStars({required this.level, required this.stars});
+
+  final int level;
+  final int stars;
+
+  static const _icons = ['🌱', '🌿', '🌳'];
+  static const _names = ['سهل', 'متوسط', 'صعب'];
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+        container: true,
+        label: stars == 0
+            ? '${_names[level]}: لم يلعبه'
+            : '${_names[level]}: ${displayDigits(stars)} من ${displayDigits(3)} نجوم',
+        excludeSemantics: true,
+        child: Opacity(
+          opacity: stars == 0 ? 0.45 : 1,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              EmojiOrText(_icons[level], size: 14),
+              const SizedBox(width: 2),
+              for (var k = 1; k <= 3; k++)
+                Icon(Icons.star_rounded,
+                    size: 15,
+                    color: k <= stars
+                        ? AppColors.gold
+                        : AppColors.navy.withValues(alpha: 0.18)),
+            ],
+          ),
+        ),
+      );
 }
 
 /// يتيح تثبيت التاريخ في الاختبارات (لنصيحة الأسبوع).

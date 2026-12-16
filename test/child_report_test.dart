@@ -7,6 +7,10 @@ import 'package:buraq/data/repositories/child_repository.dart';
 import 'package:buraq/data/repositories/progress_repository.dart';
 import 'package:buraq/data/repositories/settings_repository.dart';
 import 'package:buraq/data/repositories/usage_repository.dart';
+import 'package:buraq/domain/age_band.dart';
+import 'package:buraq/domain/game_report.dart';
+import 'package:buraq/domain/letter_trace.dart';
+import 'package:buraq/domain/sentence_builder.dart';
 import 'package:buraq/domain/story.dart';
 import 'package:buraq/domain/story_shelf.dart';
 import 'package:buraq/features/parent/child_report_screen.dart';
@@ -90,6 +94,89 @@ void main() {
     final r = await c.read(childReportProvider(id).future);
     expect(r.storiesRead.map((s) => s.id), ['s_dove_ant', 's_elephant_spring']);
     expect(r.storiesTotal, greaterThanOrEqualTo(3));
+  });
+
+  test('report reads the Arabic games from the child\'s saved books', () async {
+    final id = await ChildRepository().add(ChildDraft(
+        nickname: 'نجمة',
+        avatar: 'star',
+        birthYear: DateTime.now().year - 6,
+        birthMonth: 1));
+    final settings = SettingsRepository();
+    await settings.write(SentenceBook.key(id),
+        const SentenceBook({SentenceLevel.easy: 3}).encode());
+    await settings.write(
+        TraceBook.key(id), const TraceBook({'ب': 2, 'ت': 3, 'ث': 1}).encode());
+    final c = ProviderContainer();
+    addTearDown(c.dispose);
+    final r = await c.read(childReportProvider(id).future);
+    expect(r.games.map((g) => g.id),
+        ['qaida', 'trace', 'balloons', 'words', 'sentences']);
+    expect(r.games.firstWhere((g) => g.id == 'sentences').levels, [3, 0, 0]);
+    expect(r.games.firstWhere((g) => g.id == 'trace').progress,
+        'كتب 3 من 28 حرفًا');
+    expect(r.games.firstWhere((g) => g.id == 'words').played, isFalse);
+  });
+
+  testWidgets('the report shows each Arabic game and one next step', (t) async {
+    final semantics = t.ensureSemantics();
+    final today = DateTime.now();
+    final kid = Child(
+        id: 1,
+        nickname: 'نجمة',
+        avatar: 'star',
+        birthYear: today.year - 6,
+        birthMonth: 1);
+    Widget screen(List<GameStat> games) => ProviderScope(
+          overrides: [
+            childReportProvider(1).overrideWith((_) async => ChildReport(
+                  child: kid,
+                  days: [
+                    for (var i = 6; i >= 0; i--)
+                      (today.subtract(Duration(days: i)), 0)
+                  ],
+                  bySection: const {},
+                  recent: const [],
+                  badges: const [],
+                  games: games,
+                )),
+          ],
+          child: const MaterialApp(
+            home: Directionality(
+                textDirection: TextDirection.rtl,
+                child: ChildReportScreen(childId: 1)),
+          ),
+        );
+    t.view.physicalSize = const Size(800, 5000);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(screen(arabicGameStats(AgeBand.atfal,
+        sentences: const SentenceBook({SentenceLevel.easy: 3}).encode(),
+        trace: const TraceBook({'ب': 2}).encode())));
+    await t.pumpAndSettle();
+    expect(find.text('العربية باللعب'), findsOneWidget);
+    for (final id in ['qaida', 'trace', 'balloons', 'words', 'sentences']) {
+      expect(find.byKey(Key('report_game_$id')), findsOneWidget, reason: id);
+    }
+    expect(find.text('كتب 1 من 28 حرفًا'), findsOneWidget);
+    // القاعدة والبالونات والكلمات لم يلعبها.
+    expect(find.text('لم يجرّبها بعد'), findsNWidgets(3));
+    // نجوم كل مستوى يقرؤها قارئ الشاشة.
+    expect(find.bySemanticsLabel('سهل: 3 من 3 نجوم'), findsOneWidget);
+    expect(find.bySemanticsLabel('متوسط: لم يلعبه'), findsOneWidget);
+    expect(
+        t.widget<Text>(find.byKey(const Key('report_games_tip'))).data,
+        'أتقن «رتّب الجملة» في المستوى السهل بثلاث نجوم: '
+        'شجّعه يجرّب المستوى المتوسط.');
+
+    // لم يلعب شيئًا: بداية تناسب عمره.
+    await t.pumpWidget(const SizedBox());
+    await t.pumpWidget(screen(arabicGameStats(AgeBand.atfal)));
+    await t.pumpAndSettle();
+    expect(find.text('لم يجرّبها بعد'), findsNWidgets(5));
+    expect(t.widget<Text>(find.byKey(const Key('report_games_tip'))).data,
+        contains('«ركّب اسم الصورة»'));
+    semantics.dispose();
   });
 
   testWidgets('the report shows finished stories and a lesson to talk about',
