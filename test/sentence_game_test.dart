@@ -612,9 +612,12 @@ void main() {
         }
         expect(tileFinder, findsOneWidget, reason: 'age $age');
         if (band == AgeBand.murahiqun) {
-          // المراهقون: لا «قاعدة» ولا ألعاب حروف، فالمدخل صف عريض.
-          expect(find.text('أرتّب كلمات الجملة'), findsOneWidget);
+          // المراهقون: لا «قاعدة» ولا ألعاب حروف، فالمدخل بطاقة بجانب
+          // «الكلمات المخفية».
+          expect(find.text('رتّب\nالجملة'), findsOneWidget);
           expect(find.byKey(const Key('open_trace')), findsNothing);
+          expect(t.getRect(find.byKey(const Key('open_wordsearch'))).top,
+              t.getRect(tileFinder).top);
         } else {
           // الأطفال والناشئة: بطاقة صغيرة بجانب «أكتب الحروف» و«بالونات الحروف»،
           // والدرس الأول ظاهر في الشاشة تحتها.

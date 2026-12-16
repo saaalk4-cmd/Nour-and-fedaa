@@ -21,6 +21,7 @@ import '../../domain/skills.dart';
 import '../../domain/story.dart';
 import '../../domain/story_shelf.dart';
 import '../../domain/word_builder.dart';
+import '../../domain/word_search.dart';
 import '../home/prayer_card.dart';
 import '../home/sections.dart';
 import '../qaida/qaida_screens.dart' show qaidaKey;
@@ -155,6 +156,7 @@ final childReportProvider =
     balloons: await settings.read(BalloonBook.key(id)),
     words: await settings.read(WordBook.key(id)),
     sentences: await settings.read(SentenceBook.key(id)),
+    wordSearch: await settings.read(WordSearchBook.key(id)),
     qaida: await settings.read(qaidaKey(id)),
   );
   return ChildReport(

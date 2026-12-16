@@ -38,6 +38,7 @@ void main() {
           'balloons_$id',
           'words_$id',
           'sentences_$id',
+          'wordsearch_$id',
           'stories_$id',
           'prayers_$id',
           'occasions_$id',

@@ -5,6 +5,7 @@ import 'letter_trace.dart';
 import 'qaida.dart';
 import 'sentence_builder.dart';
 import 'word_builder.dart';
+import 'word_search.dart';
 
 /// تقدّم الطفل في لعبة من ألعاب العربية كما يراه ولي الأمر في التقرير.
 /// يُقرأ من سجلات الألعاب المحفوظة على الجهاز، بلا بيانات جديدة.
@@ -48,15 +49,18 @@ List<GameStat> arabicGameStats(
   String? balloons,
   String? words,
   String? sentences,
+  String? wordSearch,
   String? qaida,
 }) {
   // «ركّب اسم الصورة» و«رتّب الجملة» لمن يقرأ، والقاعدة للأطفال والناشئة،
-  // كما في ركن اللعب وقسم «عربيتي».
+  // و«الكلمات المخفية» للناشئة والمراهقين، كما في ركن اللعب وقسم «عربيتي».
   final reader = band != AgeBand.buraem;
+  final older = band == AgeBand.nashia || band == AgeBand.murahiqun;
   final t = TraceBook.decode(trace);
   final b = BalloonBook.decode(balloons);
   final w = WordBook.decode(words);
   final s = SentenceBook.decode(sentences);
+  final ws = WordSearchBook.decode(wordSearch);
   final q = QaidaProgress.decode(qaida);
   final mastered = QaidaStage.values.where(q.mastered).length;
   final now = QaidaStage.values.where((x) => !q.mastered(x)).firstOrNull;
@@ -106,6 +110,15 @@ List<GameStat> arabicGameStats(
         where: 'قسم «عربيتي»',
         played: s.best.isNotEmpty,
         levels: [for (final l in SentenceLevel.values) s.starsOf(l)],
+      ),
+    if (older)
+      GameStat(
+        id: 'wordsearch',
+        emoji: '🔎',
+        title: 'الكلمات المخفية',
+        where: 'قسم «عربيتي»',
+        played: ws.best.isNotEmpty,
+        levels: [for (final l in SearchLevel.values) ws.starsOf(l)],
       ),
   ];
 }

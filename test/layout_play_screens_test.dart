@@ -20,6 +20,7 @@ import 'package:buraq/features/play/balloon_screen.dart';
 import 'package:buraq/features/play/memory_screen.dart';
 import 'package:buraq/features/play/sentence_screen.dart';
 import 'package:buraq/features/play/word_screen.dart';
+import 'package:buraq/features/play/word_search_screen.dart';
 import 'package:buraq/features/qaida/qaida_screens.dart';
 import 'package:buraq/features/ramadan/ramadan_screen.dart';
 import 'package:buraq/features/recite/recite_screen.dart';
@@ -92,8 +93,14 @@ void main() {
     'words hard': (13, () => const WordGameScreen(seed: 1)),
     'sentences': (7, () => const SentenceGameScreen(seed: 1)),
     'sentences hard': (13, () => const SentenceGameScreen(seed: 1)),
+    'word search': (9, () => const WordSearchScreen(seed: 1)),
+    'word search teen': (13, () => const WordSearchScreen(seed: 1)),
     'arabic section': (
       7,
+      () => const SectionScreen(sectionId: SectionIds.arabic),
+    ),
+    'arabic section tween': (
+      10,
       () => const SectionScreen(sectionId: SectionIds.arabic),
     ),
     'arabic section teen': (

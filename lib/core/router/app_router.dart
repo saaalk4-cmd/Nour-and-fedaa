@@ -11,6 +11,7 @@ import '../../features/trace/trace_screens.dart';
 import '../../features/play/balloon_screen.dart';
 import '../../features/play/sentence_screen.dart';
 import '../../features/play/word_screen.dart';
+import '../../features/play/word_search_screen.dart';
 import '../../features/play/memory_screen.dart';
 import '../../features/home/prayer_card.dart';
 import '../../features/recite/recite_screen.dart';
@@ -139,6 +140,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/words', builder: (_, __) => const WordGameScreen()),
       GoRoute(
           path: '/sentences', builder: (_, __) => const SentenceGameScreen()),
+      GoRoute(
+          path: '/word-search', builder: (_, __) => const WordSearchScreen()),
       GoRoute(path: '/prayers', builder: (_, __) => const PrayerWeekScreen()),
       GoRoute(
           path: '/trace/:i',

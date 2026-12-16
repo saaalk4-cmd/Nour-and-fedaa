@@ -14,6 +14,7 @@ import '../../domain/lesson.dart';
 import '../qaida/qaida_screens.dart';
 import '../play/balloon_screen.dart';
 import '../play/sentence_screen.dart';
+import '../play/word_search_screen.dart';
 import '../trace/trace_screens.dart';
 import 'sections.dart';
 
@@ -66,6 +67,10 @@ class SectionScreen extends ConsumerWidget {
                       sentences: sectionId == SectionIds.arabic &&
                           !textFree &&
                           child != null,
+                      // «الكلمات المخفية» للناشئة والمراهقين.
+                      wordSearch: sectionId == SectionIds.arabic &&
+                          (child?.band() == AgeBand.nashia ||
+                              child?.band() == AgeBand.murahiqun),
                     ),
             ),
           ),
@@ -154,6 +159,7 @@ class _LessonList extends ConsumerWidget {
     this.recite = false,
     this.qaida = false,
     this.sentences = false,
+    this.wordSearch = false,
   });
 
   final List<Lesson> lessons;
@@ -171,6 +177,9 @@ class _LessonList extends ConsumerWidget {
 
   /// قسم العربية لمن يقرأ (6–14): مدخل «رتّب الجملة».
   final bool sentences;
+
+  /// قسم العربية للناشئة والمراهقين (8–14): مدخل «الكلمات المخفية».
+  final bool wordSearch;
 
   bool _isDone(WidgetRef ref, Lesson l) =>
       childId != null &&
@@ -218,23 +227,21 @@ class _LessonList extends ConsumerWidget {
         if (qaida) const QaidaEntryTile(),
         // ألعاب العربية صفّ واحد من بطاقات صغيرة، فتظهر الدروس في أول الشاشة.
         if (qaida)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 18),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Expanded(child: TraceEntryTile(compact: true)),
-                const SizedBox(width: 10),
-                const Expanded(child: BalloonEntryTile(compact: true)),
-                if (sentences) ...[
-                  const SizedBox(width: 10),
-                  const Expanded(child: SentenceEntryTile(compact: true)),
-                ],
-              ],
-            ),
-          )
+          _GamesRow(tiles: [
+            const TraceEntryTile(compact: true),
+            const BalloonEntryTile(compact: true),
+            if (sentences) const SentenceEntryTile(compact: true),
+            if (wordSearch) const WordSearchEntryTile(compact: true),
+          ])
+        else if (sentences && wordSearch)
+          const _GamesRow(tiles: [
+            SentenceEntryTile(compact: true),
+            WordSearchEntryTile(compact: true),
+          ])
         else if (sentences)
-          const SentenceEntryTile(),
+          const SentenceEntryTile()
+        else if (wordSearch)
+          const WordSearchEntryTile(),
         if (cards)
           Padding(
             padding: const EdgeInsets.only(bottom: 18),
@@ -390,4 +397,41 @@ class _IconTile extends StatelessWidget {
       ),
     );
   }
+}
+
+/// مداخل ألعاب العربية صفًّا واحدًا من بطاقات صغيرة. أربع بطاقات تضيق على
+/// الهاتف الصغير جدًّا (أقل من 72 لكل بطاقة)، فتصير صفّين من اثنتين.
+class _GamesRow extends StatelessWidget {
+  const _GamesRow({required this.tiles});
+
+  final List<Widget> tiles;
+
+  static const _gap = 10.0;
+
+  Widget _row(List<Widget> ws) => Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (var i = 0; i < ws.length; i++) ...[
+            if (i > 0) const SizedBox(width: _gap),
+            Expanded(child: ws[i]),
+          ],
+        ],
+      );
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(bottom: 18),
+        child: LayoutBuilder(builder: (context, box) {
+          final n = tiles.length;
+          final each = (box.maxWidth - _gap * (n - 1)) / n;
+          if (n < 4 || each >= 72) return _row(tiles);
+          return Column(
+            children: [
+              _row(tiles.sublist(0, 2)),
+              const SizedBox(height: _gap),
+              _row(tiles.sublist(2)),
+            ],
+          );
+        }),
+      );
 }

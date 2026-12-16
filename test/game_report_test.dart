@@ -5,6 +5,7 @@ import 'package:buraq/domain/letter_trace.dart';
 import 'package:buraq/domain/qaida.dart';
 import 'package:buraq/domain/sentence_builder.dart';
 import 'package:buraq/domain/word_builder.dart';
+import 'package:buraq/domain/word_search.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 GameStat _of(List<GameStat> games, String id) =>
@@ -15,12 +16,14 @@ void main() {
     List<String> ids(AgeBand b) => [for (final g in arabicGameStats(b)) g.id];
     // البراعم: ألعاب ركن اللعب بلا قراءة.
     expect(ids(AgeBand.buraem), ['trace', 'balloons']);
-    // القاعدة للأطفال والناشئة، والكلمات والجمل لكل من يقرأ.
+    // القاعدة للأطفال والناشئة، والكلمات والجمل لكل من يقرأ، والكلمات المخفية
+    // للناشئة والمراهقين.
     expect(ids(AgeBand.atfal),
         ['qaida', 'trace', 'balloons', 'words', 'sentences']);
     expect(ids(AgeBand.nashia),
-        ['qaida', 'trace', 'balloons', 'words', 'sentences']);
-    expect(ids(AgeBand.murahiqun), ['trace', 'balloons', 'words', 'sentences']);
+        ['qaida', 'trace', 'balloons', 'words', 'sentences', 'wordsearch']);
+    expect(ids(AgeBand.murahiqun),
+        ['trace', 'balloons', 'words', 'sentences', 'wordsearch']);
     for (final g in arabicGameStats(AgeBand.atfal)) {
       expect(g.played, isFalse, reason: g.id);
     }
@@ -58,6 +61,13 @@ void main() {
     // سجل تالف يُقرأ «لم يلعبها».
     expect(_of(arabicGameStats(AgeBand.nashia, words: '{'), 'words').played,
         isFalse);
+    final search = _of(
+        arabicGameStats(AgeBand.murahiqun,
+            wordSearch: const WordSearchBook({SearchLevel.medium: 3}).encode()),
+        'wordsearch');
+    expect(search.played, isTrue);
+    expect(search.levels, [0, 3, 0]);
+    expect(search.where, 'قسم «عربيتي»');
   });
 
   test('one tip: a first game by age, then the next level', () {
