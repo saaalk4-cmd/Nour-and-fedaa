@@ -122,22 +122,22 @@ void moreContentTests() {
       'm_arabic_l4_idafa': ['الطالبِ', 'مجرور', 'الأسدِ', '«أل» والتنوين'],
       'm_arabic_l4_tashbih': ['الجنديُّ', 'المرآةِ', 'أداة التشبيه', 'الجمال'],
       'm_arabic_l4_khamsa': ['أبو', 'أخو', 'أبا', 'أخي'],
-      'n_arabic_l4_hamza': ['ابن', 'أكل', 'أمّ', 'انطلق'],
-      'n_arabic_l4_nafy': ['لم', 'لن', 'ليس', 'الماضي'],
-      'n_arabic_l4_zarf': ['تحتَ', 'مساءً', 'فوقَ', 'صباحًا'],
-      'm_arabic_l4_istiara': [
+      'n_arabic_l4b_hamza': ['ابن', 'أكل', 'أمّ', 'انطلق'],
+      'n_arabic_l4b_nafy': ['لم', 'لن', 'ليس', 'الماضي'],
+      'n_arabic_l4b_zarf': ['تحتَ', 'مساءً', 'فوقَ', 'صباحًا'],
+      'm_arabic_l4b_istiara': [
         'المشبّه أو المشبّه به',
         'رجلٌ شجاع',
         'إنسانٍ يبتسم',
         'بكت السماءُ',
       ],
-      'm_arabic_l4_taajjub': [
+      'm_arabic_l4b_taajjub': [
         'الحديقةَ',
         'أوسعَ',
         'الثمرَ',
         'ما أحسنَ السماءَ!'
       ],
-      'm_arabic_l4_majhul': ['فُتِحَ', 'الزجاجُ', 'الدرسُ', 'يُكتَبُ'],
+      'm_arabic_l4b_majhul': ['فُتِحَ', 'الزجاجُ', 'الدرسُ', 'يُكتَبُ'],
     };
     for (final e in want.entries) {
       final l = await repo.byId(e.key);
@@ -154,6 +154,20 @@ void moreContentTests() {
             reason: '${e.key}: ${s.question}');
       }
     }
+    // الدروس الثلاثة الأولى ثم ما أضيف بعدها (l4b)، فتأتي الاستعارة بعد
+    // التشبيه الذي تُبنى عليه، في القسم وفي «الدرس التالي».
+    final m4 = [
+      for (final l in await repo.bySection('arabic', AgeBand.murahiqun))
+        if (l.level == 4) l.id
+    ];
+    expect(m4, [
+      'm_arabic_l4_idafa',
+      'm_arabic_l4_khamsa',
+      'm_arabic_l4_tashbih',
+      'm_arabic_l4b_istiara',
+      'm_arabic_l4b_majhul',
+      'm_arabic_l4b_taajjub',
+    ]);
   });
 
   test('atfal Arabic level 3: harakat and word building, correct answers',
