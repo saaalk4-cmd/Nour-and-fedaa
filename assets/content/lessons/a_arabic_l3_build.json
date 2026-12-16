@@ -18,6 +18,7 @@
         "نار"
       ],
       "answer": 0,
+      "tip": "«باب» و«بيت» تبدآن بالباء، والفرق في الحرف الثاني: الألف.",
       "prompt": "🚪",
       "audio": "assets/audio/atfal/a_arabic_l3_build_0.mp3"
     },
@@ -30,6 +31,7 @@
         "قمر"
       ],
       "answer": 1,
+      "tip": "«قلم» و«قمر» تبدآن بالقاف، والفرق في الحرف الثاني: اللام.",
       "prompt": "✏️",
       "audio": "assets/audio/atfal/a_arabic_l3_build_1.mp3"
     },
@@ -42,6 +44,7 @@
         "شمس"
       ],
       "answer": 2,
+      "tip": "«شمس» و«شمع» تبدآن بالشين والميم، والفرق في الحرف الأخير: السين.",
       "prompt": "☀️",
       "audio": "assets/audio/atfal/a_arabic_l3_build_2.mp3"
     },
@@ -54,6 +57,7 @@
         "برد"
       ],
       "answer": 0,
+      "tip": "«ورد» و«ولد» تبدآن بالواو، والفرق في الحرف الثاني: الراء.",
       "prompt": "🌹",
       "audio": "assets/audio/atfal/a_arabic_l3_build_3.mp3"
     },

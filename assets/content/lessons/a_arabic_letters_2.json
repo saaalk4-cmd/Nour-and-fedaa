@@ -27,6 +27,7 @@
         "حصان"
       ],
       "answer": 1,
+      "tip": "«جمل» تبدأ بحرف «ج».",
       "audio": "assets/audio/atfal/a_arabic_letters_2_1.mp3"
     },
     {
@@ -44,6 +45,7 @@
         "حصان"
       ],
       "answer": 2,
+      "tip": "«حصان» تبدأ بحرف «ح».",
       "audio": "assets/audio/atfal/a_arabic_letters_2_2.mp3"
     },
     {
@@ -61,6 +63,7 @@
         "دب"
       ],
       "answer": 0,
+      "tip": "«خروف» تبدأ بحرف «خ».",
       "audio": "assets/audio/atfal/a_arabic_letters_2_3.mp3"
     },
     {
@@ -78,6 +81,7 @@
         "حصان"
       ],
       "answer": 1,
+      "tip": "«دب» تبدأ بحرف «د».",
       "audio": "assets/audio/atfal/a_arabic_letters_2_4.mp3"
     },
     {

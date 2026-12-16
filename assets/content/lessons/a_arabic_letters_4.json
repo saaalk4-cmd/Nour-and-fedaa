@@ -27,6 +27,7 @@
         "ضفدع"
       ],
       "answer": 0,
+      "tip": "«شمس» تبدأ بحرف «ش».",
       "audio": "assets/audio/atfal/a_arabic_letters_4_1.mp3"
     },
     {
@@ -44,6 +45,7 @@
         "شمس"
       ],
       "answer": 1,
+      "tip": "«صاروخ» تبدأ بحرف «ص».",
       "audio": "assets/audio/atfal/a_arabic_letters_4_2.mp3"
     },
     {
@@ -61,6 +63,7 @@
         "ضفدع"
       ],
       "answer": 2,
+      "tip": "«ضفدع» تبدأ بحرف «ض».",
       "audio": "assets/audio/atfal/a_arabic_letters_4_3.mp3"
     },
     {
@@ -78,6 +81,7 @@
         "ضفدع"
       ],
       "answer": 0,
+      "tip": "«طائرة» تبدأ بحرف «ط».",
       "audio": "assets/audio/atfal/a_arabic_letters_4_4.mp3"
     },
     {

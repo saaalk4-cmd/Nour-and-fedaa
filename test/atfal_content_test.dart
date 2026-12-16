@@ -190,6 +190,50 @@ void moreContentTests() {
       expect(s.options[s.answer], letters, reason: s.question);
     }
   });
+
+  test('every Arabic question explains its answer with a 💡 line', () async {
+    var n = 0;
+    for (final band in [AgeBand.atfal, AgeBand.nashia, AgeBand.murahiqun]) {
+      for (final l in await repo.bySection('arabic', band)) {
+        for (final s in _chooses(l)) {
+          // سطر القاعدة بعد «أحسنت!»: قصير يتسع للوحة الرد، وأقصر للصغار.
+          expect(s.tip, isNotNull, reason: '${l.id}: ${s.question}');
+          expect(
+              s.tip!.length, lessThanOrEqualTo(band == AgeBand.atfal ? 70 : 90),
+              reason: s.tip);
+          n++;
+        }
+      }
+    }
+    // المستويات الأربعة كلها: 56 سؤالًا للأطفال، و64 للناشئة، و63 للمراهقين.
+    expect(n, 183);
+  });
+
+  test('a 💡 line names the right picture and spells the word', () async {
+    final letters = await repo.byId('a_arabic_letters_1');
+    expect([
+      for (final s in _chooses(letters)) s.tip
+    ], [
+      '«أرنب» تبدأ بحرف «أ».',
+      '«بطة» تبدأ بحرف «ب».',
+      '«تفاحة» تبدأ بحرف «ت».',
+      '«ثعلب» تبدأ بحرف «ث».',
+    ]);
+    for (final id in [
+      'a_arabic_words_1',
+      'a_arabic_words_2',
+      'a_arabic_words_3',
+      'a_arabic_words_4'
+    ]) {
+      for (final s in _chooses(await repo.byId(id))) {
+        final word = RegExp('«(.+?)»').firstMatch(s.question!)!.group(1)!;
+        // حروف الكلمة متفرقة، ثم الحرف المطلوب (الأول أو الأخير).
+        expect(s.tip, contains(word.split('').join(' ')), reason: s.question);
+        expect(s.tip, endsWith('«${s.options[s.answer]}».'),
+            reason: s.question);
+      }
+    }
+  });
 }
 
 void olderAkhlaqTests() {

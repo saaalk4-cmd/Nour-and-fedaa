@@ -27,6 +27,7 @@
         "تفاحة"
       ],
       "answer": 0,
+      "tip": "«أرنب» تبدأ بحرف «أ».",
       "audio": "assets/audio/atfal/a_arabic_letters_1_1.mp3"
     },
     {
@@ -44,6 +45,7 @@
         "أرنب"
       ],
       "answer": 1,
+      "tip": "«بطة» تبدأ بحرف «ب».",
       "audio": "assets/audio/atfal/a_arabic_letters_1_2.mp3"
     },
     {
@@ -61,6 +63,7 @@
         "تفاحة"
       ],
       "answer": 2,
+      "tip": "«تفاحة» تبدأ بحرف «ت».",
       "audio": "assets/audio/atfal/a_arabic_letters_1_3.mp3"
     },
     {
@@ -78,6 +81,7 @@
         "تفاحة"
       ],
       "answer": 0,
+      "tip": "«ثعلب» تبدأ بحرف «ث».",
       "audio": "assets/audio/atfal/a_arabic_letters_1_4.mp3"
     },
     {

@@ -18,6 +18,7 @@
         "أمر"
       ],
       "answer": 0,
+      "tip": "«كَتَبَ» عمل انتهى قبل وقت الكلام، فهو فعل ماضٍ.",
       "audio": "assets/audio/nashia/t_b49121c737af.mp3",
       "audio_marks": [0, 639]
     },
@@ -30,6 +31,7 @@
         "أمر"
       ],
       "answer": 1,
+      "tip": "«يَلْعَبُ» يحدث الآن، والمضارع يبدأ بأحد أحرف «أنيت».",
       "audio": "assets/audio/nashia/t_de23f6e2f56d.mp3",
       "audio_marks": [0, 650]
     },
@@ -42,6 +44,7 @@
         "أمر"
       ],
       "answer": 2,
+      "tip": "«اُكْتُبْ» نطلب به عمل شيء، فهو فعل أمر.",
       "audio": "assets/audio/nashia/t_2e64ebc7c43f.mp3",
       "audio_marks": [0, 755]
     },
@@ -54,6 +57,7 @@
         "اِذْهَبْ"
       ],
       "answer": 0,
+      "tip": "«ذَهَبَ» ماضٍ، و«يَذْهَبُ» مضارع، و«اِذْهَبْ» أمر.",
       "audio": "assets/audio/nashia/t_0b7c994cb71b.mp3",
       "audio_marks": [0, 313, 789, 1219, 1474, 1939]
     },

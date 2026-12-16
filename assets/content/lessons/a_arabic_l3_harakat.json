@@ -18,6 +18,7 @@
         "كسرة"
       ],
       "answer": 0,
+      "tip": "الفتحة خطّ صغير فوق الحرف: بَ كما في أول «بَطّة».",
       "prompt": "بَ",
       "audio": "assets/audio/atfal/a_arabic_l3_harakat_0.mp3"
     },
@@ -30,6 +31,7 @@
         "فتحة"
       ],
       "answer": 1,
+      "tip": "الضمة واو صغيرة فوق الحرف: بُ كما في أول «بُرتقالة».",
       "prompt": "بُ",
       "audio": "assets/audio/atfal/a_arabic_l3_harakat_1.mp3"
     },
@@ -42,6 +44,7 @@
         "كسرة"
       ],
       "answer": 2,
+      "tip": "الكسرة خطّ صغير تحت الحرف: بِ كما في أول «بِنت».",
       "prompt": "بِ",
       "audio": "assets/audio/atfal/a_arabic_l3_harakat_2.mp3"
     },
@@ -54,6 +57,7 @@
         "بِ"
       ],
       "answer": 0,
+      "tip": "السكون دائرة صغيرة فوق الحرف: بْ، فلا حركة عليه.",
       "audio": "assets/audio/atfal/a_arabic_l3_harakat_3.mp3",
       "audio_marks": [60, 380, 780, 1280, 2290, 3190, 3530, 4300, 4610]
     },

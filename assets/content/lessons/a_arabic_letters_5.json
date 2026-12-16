@@ -27,6 +27,7 @@
         "عنب"
       ],
       "answer": 1,
+      "tip": "«ظرف» تبدأ بحرف «ظ».",
       "audio": "assets/audio/atfal/a_arabic_letters_5_1.mp3"
     },
     {
@@ -44,6 +45,7 @@
         "عنب"
       ],
       "answer": 2,
+      "tip": "«عنب» تبدأ بحرف «ع».",
       "audio": "assets/audio/atfal/a_arabic_letters_5_2.mp3"
     },
     {
@@ -61,6 +63,7 @@
         "فيل"
       ],
       "answer": 0,
+      "tip": "«غيمة» تبدأ بحرف «غ».",
       "audio": "assets/audio/atfal/a_arabic_letters_5_3.mp3"
     },
     {
@@ -78,6 +81,7 @@
         "عنب"
       ],
       "answer": 1,
+      "tip": "«فيل» تبدأ بحرف «ف».",
       "audio": "assets/audio/atfal/a_arabic_letters_5_4.mp3"
     },
     {

@@ -20,6 +20,7 @@
         "خ"
       ],
       "answer": 0,
+      "tip": "حروف «باب»: ب ا ب، وأوّلها «ب».",
       "prompt": "باب",
       "audio": "assets/audio/atfal/a_arabic_words_1_1.mp3"
     },
@@ -32,6 +33,7 @@
         "ز"
       ],
       "answer": 1,
+      "tip": "حروف «بيت»: ب ي ت، وأوّلها «ب».",
       "prompt": "بيت",
       "audio": "assets/audio/atfal/a_arabic_words_1_2.mp3"
     },
@@ -44,6 +46,7 @@
         "ق"
       ],
       "answer": 2,
+      "tip": "حروف «قلم»: ق ل م، وأوّلها «ق».",
       "prompt": "قلم",
       "audio": "assets/audio/atfal/a_arabic_words_1_3.mp3"
     },
@@ -56,6 +59,7 @@
         "ز"
       ],
       "answer": 0,
+      "tip": "حروف «شمس»: ش م س، وأوّلها «ش».",
       "prompt": "شمس",
       "audio": "assets/audio/atfal/a_arabic_words_1_4.mp3"
     },
@@ -68,6 +72,7 @@
         "ح"
       ],
       "answer": 1,
+      "tip": "حروف «كتاب»: ك ت ا ب، وأوّلها «ك».",
       "prompt": "كتاب",
       "audio": "assets/audio/atfal/a_arabic_words_1_5.mp3"
     },

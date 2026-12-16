@@ -27,6 +27,7 @@
         "وردة"
       ],
       "answer": 0,
+      "tip": "«نحلة» تبدأ بحرف «ن».",
       "audio": "assets/audio/atfal/a_arabic_letters_7_1.mp3"
     },
     {
@@ -44,6 +45,7 @@
         "نحلة"
       ],
       "answer": 1,
+      "tip": "«هدية» تبدأ بحرف «هـ».",
       "audio": "assets/audio/atfal/a_arabic_letters_7_2.mp3"
     },
     {
@@ -61,6 +63,7 @@
         "وردة"
       ],
       "answer": 2,
+      "tip": "«وردة» تبدأ بحرف «و».",
       "audio": "assets/audio/atfal/a_arabic_letters_7_3.mp3"
     },
     {
@@ -78,6 +81,7 @@
         "وردة"
       ],
       "answer": 0,
+      "tip": "«يد» تبدأ بحرف «ي».",
       "audio": "assets/audio/atfal/a_arabic_letters_7_4.mp3"
     },
     {

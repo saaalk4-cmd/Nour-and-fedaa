@@ -27,6 +27,7 @@
         "ذرة"
       ],
       "answer": 2,
+      "tip": "«ذرة» تبدأ بحرف «ذ».",
       "audio": "assets/audio/atfal/a_arabic_letters_3_1.mp3"
     },
     {
@@ -44,6 +45,7 @@
         "زرافة"
       ],
       "answer": 0,
+      "tip": "«ريشة» تبدأ بحرف «ر».",
       "audio": "assets/audio/atfal/a_arabic_letters_3_2.mp3"
     },
     {
@@ -61,6 +63,7 @@
         "ريشة"
       ],
       "answer": 1,
+      "tip": "«زرافة» تبدأ بحرف «ز».",
       "audio": "assets/audio/atfal/a_arabic_letters_3_3.mp3"
     },
     {
@@ -78,6 +81,7 @@
         "سمكة"
       ],
       "answer": 2,
+      "tip": "«سمكة» تبدأ بحرف «س».",
       "audio": "assets/audio/atfal/a_arabic_letters_3_4.mp3"
     },
     {

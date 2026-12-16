@@ -27,6 +27,7 @@
         "قمر"
       ],
       "answer": 2,
+      "tip": "«قمر» تبدأ بحرف «ق».",
       "audio": "assets/audio/atfal/a_arabic_letters_6_1.mp3"
     },
     {
@@ -44,6 +45,7 @@
         "ليمون"
       ],
       "answer": 0,
+      "tip": "«كرة» تبدأ بحرف «ك».",
       "audio": "assets/audio/atfal/a_arabic_letters_6_2.mp3"
     },
     {
@@ -61,6 +63,7 @@
         "كرة"
       ],
       "answer": 1,
+      "tip": "«ليمون» تبدأ بحرف «ل».",
       "audio": "assets/audio/atfal/a_arabic_letters_6_3.mp3"
     },
     {
@@ -78,6 +81,7 @@
         "موز"
       ],
       "answer": 2,
+      "tip": "«موز» تبدأ بحرف «م».",
       "audio": "assets/audio/atfal/a_arabic_letters_6_4.mp3"
     },
     {

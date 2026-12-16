@@ -20,6 +20,7 @@
         "ف"
       ],
       "answer": 0,
+      "tip": "حروف «باب»: ب ا ب، وآخرها «ب».",
       "prompt": "باب",
       "audio": "assets/audio/atfal/a_arabic_words_3_1.mp3"
     },
@@ -32,6 +33,7 @@
         "ل"
       ],
       "answer": 1,
+      "tip": "حروف «بيت»: ب ي ت، وآخرها «ت».",
       "prompt": "بيت",
       "audio": "assets/audio/atfal/a_arabic_words_3_2.mp3"
     },
@@ -44,6 +46,7 @@
         "م"
       ],
       "answer": 2,
+      "tip": "حروف «قلم»: ق ل م، وآخرها «م».",
       "prompt": "قلم",
       "audio": "assets/audio/atfal/a_arabic_words_3_3.mp3"
     },
@@ -56,6 +59,7 @@
         "د"
       ],
       "answer": 0,
+      "tip": "حروف «شمس»: ش م س، وآخرها «س».",
       "prompt": "شمس",
       "audio": "assets/audio/atfal/a_arabic_words_3_4.mp3"
     },
@@ -68,6 +72,7 @@
         "ك"
       ],
       "answer": 1,
+      "tip": "حروف «ولد»: و ل د، وآخرها «د».",
       "prompt": "ولد",
       "audio": "assets/audio/atfal/a_arabic_words_3_5.mp3"
     },
