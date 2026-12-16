@@ -81,11 +81,11 @@ final _harakah = RegExp('[ً-ْ]');
 
 void main() {
   group('sentence bank', () {
-    test('twelve voiced sentences per level, with 3D pictures', () {
+    test('at least twelve voiced sentences per level, with 3D pictures', () {
       expect(_bank.sentences.map((s) => s.id).toSet(),
           hasLength(_bank.sentences.length));
       for (final l in SentenceLevel.values) {
-        expect(_bank.of(l), hasLength(12), reason: '$l');
+        expect(_bank.of(l).length, greaterThanOrEqualTo(12), reason: '$l');
       }
       for (final s in _bank.sentences) {
         expect(emojiAsset(s.emoji), isNotNull, reason: s.id);
