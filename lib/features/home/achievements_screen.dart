@@ -7,12 +7,20 @@ import '../../core/widgets/celebration.dart';
 import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/world_sky.dart';
+import '../qaida/qaida_screens.dart' show qaidaKey;
 import 'garden_screen.dart';
 import '../../data/providers.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/badges.dart';
+import '../../domain/balloon_game.dart';
+import '../../domain/game_report.dart';
 import '../../domain/lesson.dart';
+import '../../domain/letter_trace.dart';
+import '../../domain/memory_game.dart';
+import '../../domain/sentence_builder.dart';
 import '../../domain/streak.dart';
+import '../../domain/word_builder.dart';
+import '../../domain/word_search.dart';
 
 /// ما يفخر به الطفل بالكلمات لا بالأرقام فقط: السور والأحاديث والوحدات.
 /// الهوية («أنا أعرف 12 سورة») أقوى من أي دافع لحظي على الاستمرار.
@@ -25,6 +33,7 @@ class Achievements {
     this.units = const [],
     this.otherLessons = 0,
     this.earned = const {},
+    this.games = const [],
   });
 
   final int stars;
@@ -38,6 +47,9 @@ class Achievements {
   final List<String> units;
   final int otherLessons;
   final Set<String> earned;
+
+  /// الألعاب التي لعبها وأفضل نجومه فيها، من سجلاتها على الجهاز.
+  final List<GameStat> games;
 }
 
 final achievementsProvider =
@@ -77,6 +89,17 @@ final achievementsProvider =
     for (final (_, at) in done)
       if (at != null) at
   ];
+  final settings = ref.watch(settingsRepositoryProvider);
+  final id = child.id;
+  final games = playedGames(
+    trace: await settings.read(TraceBook.key(id)),
+    balloons: await settings.read(BalloonBook.key(id)),
+    words: await settings.read(WordBook.key(id)),
+    sentences: await settings.read(SentenceBook.key(id)),
+    wordSearch: await settings.read(WordSearchBook.key(id)),
+    qaida: await settings.read(qaidaKey(id)),
+    memory: await settings.read(MemoryBook.key(id)),
+  );
   return Achievements(
     stars: child.stars,
     streak: streakDays(dates, DateTime.now()),
@@ -85,6 +108,7 @@ final achievementsProvider =
     units: units,
     otherLessons: other,
     earned: (await ref.watch(badgeRepositoryProvider).earned(child.id)).toSet(),
+    games: games,
   );
 });
 
@@ -245,6 +269,15 @@ class AchievementsScreen extends ConsumerWidget {
                       style:
                           const TextStyle(color: AppColors.navy, fontSize: 16)),
                 ),
+              if (a.games.isNotEmpty)
+                _Card(
+                  key: const Key('achievements_games'),
+                  title: '🧩 ألعابي (${displayDigits(a.games.length)})',
+                  accent: const Color(0xFFEE9530),
+                  child: Column(
+                    children: [for (final g in a.games) _GameRow(g)],
+                  ),
+                ),
               _Card(
                 title: 'الشارات',
                 accent: const Color(0xFF8662CF),
@@ -383,6 +416,141 @@ class _Chips extends StatelessWidget {
               backgroundColor: color,
               side: BorderSide.none,
             ),
+        ],
+      );
+}
+
+/// لعبة لعبها الطفل: رمزها واسمها، ثم أفضل نجومه في كل مستوى بعلامات
+/// المستويات نفسها في الألعاب (🌱 🌿 🌳)، أو شريط ما أتمّه في الألعاب بلا
+/// مستويات.
+class _GameRow extends StatelessWidget {
+  const _GameRow(this.game);
+
+  final GameStat game;
+
+  static const _icons = ['🌱', '🌿', '🌳'];
+  static const _names = ['السهل', 'المتوسط', 'الصعب'];
+
+  List<int> get _levels => game.levels.take(_icons.length).toList();
+
+  /// ما يقرؤه قارئ الشاشة عن اللعبة كلها في جملة واحدة.
+  String get _spoken {
+    if (_levels.isNotEmpty) {
+      final parts = [
+        for (var i = 0; i < _levels.length; i++)
+          'المستوى ${_names[i]} ${_starsWords(_levels[i])}',
+      ];
+      return '${game.title}: ${parts.join('، ')}';
+    }
+    if (game case GameStat(:final done?, :final total?)) {
+      return '${game.title}: ${displayDigits(done)} من ${displayDigits(total)}';
+    }
+    return game.title;
+  }
+
+  static String _starsWords(int n) => switch (n) {
+        <= 0 => 'لم تلعبه بعد',
+        1 => 'نجمة واحدة',
+        2 => 'نجمتان',
+        _ => '${displayDigits(n)} نجوم',
+      };
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+        label: _spoken,
+        excludeSemantics: true,
+        child: Padding(
+          key: Key('my_game_${game.id}'),
+          padding: const EdgeInsets.symmetric(vertical: 6),
+          child: Row(
+            children: [
+              EmojiOrText(game.emoji, size: 30),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(game.title,
+                        style: const TextStyle(
+                            color: AppColors.navy,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w800)),
+                    const SizedBox(height: 4),
+                    // المستويات الثلاثة في سطر واحد دائمًا، تصغر قليلًا على
+                    // أضيق الهواتف بدل أن ينزل مستوى وحده لسطر ثانٍ.
+                    if (_levels.isNotEmpty)
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: AlignmentDirectional.centerStart,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            for (var i = 0; i < _levels.length; i++) ...[
+                              if (i > 0) const SizedBox(width: 10),
+                              _LevelStars(icon: _icons[i], stars: _levels[i]),
+                            ],
+                          ],
+                        ),
+                      )
+                    else if (game case GameStat(:final done?, :final total?)
+                        when total > 0)
+                      _Progress(done: done, total: total),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+}
+
+/// علامة المستوى وثلاث نجوم: الذهبية ما ناله، والباهتة ما بقي.
+class _LevelStars extends StatelessWidget {
+  const _LevelStars({required this.icon, required this.stars});
+
+  final String icon;
+  final int stars;
+
+  @override
+  Widget build(BuildContext context) => Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Opacity(
+              opacity: stars > 0 ? 1 : 0.45,
+              child: EmojiOrText(icon, size: 16)),
+          const SizedBox(width: 2),
+          for (var k = 0; k < 3; k++)
+            Icon(Icons.star_rounded,
+                size: 17,
+                color: k < stars ? AppColors.gold : const Color(0xFFE2DCCF)),
+        ],
+      );
+}
+
+/// شريط ما أتمّه («12/28») في الألعاب بلا مستويات.
+class _Progress extends StatelessWidget {
+  const _Progress({required this.done, required this.total});
+
+  final int done, total;
+
+  @override
+  Widget build(BuildContext context) => Row(
+        children: [
+          Expanded(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(6),
+              child: LinearProgressIndicator(
+                value: (done / total).clamp(0.0, 1.0),
+                minHeight: 10,
+                color: const Color(0xFF55AE3F),
+                backgroundColor: const Color(0xFFE9E4DA),
+              ),
+            ),
+          ),
+          const SizedBox(width: 8),
+          Text('${displayDigits(done)}/${displayDigits(total)}',
+              style: const TextStyle(
+                  color: AppColors.navy, fontWeight: FontWeight.w800)),
         ],
       );
 }

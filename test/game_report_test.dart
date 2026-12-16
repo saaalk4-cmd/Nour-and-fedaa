@@ -2,6 +2,7 @@ import 'package:buraq/domain/age_band.dart';
 import 'package:buraq/domain/balloon_game.dart';
 import 'package:buraq/domain/game_report.dart';
 import 'package:buraq/domain/letter_trace.dart';
+import 'package:buraq/domain/memory_game.dart';
 import 'package:buraq/domain/qaida.dart';
 import 'package:buraq/domain/sentence_builder.dart';
 import 'package:buraq/domain/word_builder.dart';
@@ -43,12 +44,14 @@ void main() {
     final trace = _of(games, 'trace');
     expect(trace.played, isTrue);
     expect(trace.progress, 'كتب 2 من 28 حرفًا');
+    expect((trace.done, trace.total), (2, 28));
     expect(_of(games, 'balloons').levels, [2, 0, 0]);
     expect(_of(games, 'words').levels, [3, 0, 1]);
     expect(_of(games, 'sentences').levels, [0, 2, 0]);
     final qaida = _of(games, 'qaida');
     expect(qaida.played, isTrue);
     expect(qaida.progress, 'أتقن 1 من 3 مراحل، والآن: الحركات');
+    expect((qaida.done, qaida.total), (1, 3));
     expect(
         _of(
                 arabicGameStats(AgeBand.atfal,
@@ -68,6 +71,30 @@ void main() {
     expect(search.played, isTrue);
     expect(search.levels, [0, 3, 0]);
     expect(search.where, 'قسم «عربيتي»');
+  });
+
+  test('the child sees only the games they played, memory game last', () {
+    expect(playedGames(), isEmpty);
+    final games = playedGames(
+      trace: const TraceBook({'ب': 3}).encode(),
+      wordSearch: const WordSearchBook({SearchLevel.easy: 3}).encode(),
+      memory:
+          const MemoryBook({MemoryLevel.easy: 2, MemoryLevel.hard: 1}).encode(),
+      // لم يلعب الجمل: سجل فارغ أو تالف لا يظهر.
+      sentences: '{',
+    );
+    expect([for (final g in games) g.id], ['trace', 'wordsearch', 'memory']);
+    expect(_of(games, 'memory').levels, [2, 0, 1]);
+    expect(_of(games, 'wordsearch').levels, [3, 0, 0]);
+    // ما لعبه في فئة سابقة يبقى له: القاعدة بعد الثانية عشرة.
+    expect(
+        playedGames(
+                qaida: const QaidaProgress({QaidaStage.forms: 0.9}).encode())
+            .map((g) => g.id),
+        ['qaida']);
+    // وبلا فئة تظهر كل ألعاب العربية.
+    expect([for (final g in arabicGameStats(null)) g.id],
+        ['qaida', 'trace', 'balloons', 'words', 'sentences', 'wordsearch']);
   });
 
   test('one tip: a first game by age, then the next level', () {

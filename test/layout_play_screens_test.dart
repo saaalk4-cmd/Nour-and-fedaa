@@ -6,6 +6,7 @@ import 'package:buraq/data/models/child.dart';
 import 'package:buraq/data/providers.dart';
 import 'package:buraq/data/quran/quran_source.dart';
 import 'package:buraq/data/repositories/settings_repository.dart';
+import 'package:buraq/domain/game_report.dart';
 import 'package:buraq/domain/garden_world.dart';
 import 'package:buraq/domain/occasions.dart';
 import 'package:buraq/domain/prayer_log.dart';
@@ -170,7 +171,31 @@ void main() {
                 hadiths: ['أدب العطاس', 'الكلمتان'],
                 units: ['أنا مسلم'],
                 otherLessons: 17,
-                earned: {'first_lesson', 'five_lessons', 'first_session'})),
+                earned: {'first_lesson', 'five_lessons', 'first_session'},
+                games: [
+                  GameStat(
+                      id: 'qaida',
+                      emoji: '📘',
+                      title: 'القاعدة: أقرأ خطوة بخطوة',
+                      where: '',
+                      played: true,
+                      done: 1,
+                      total: 3),
+                  GameStat(
+                      id: 'wordsearch',
+                      emoji: '🔎',
+                      title: 'الكلمات المخفية',
+                      where: '',
+                      played: true,
+                      levels: [3, 2, 1]),
+                  GameStat(
+                      id: 'memory',
+                      emoji: '🌻',
+                      title: 'لعبة الذاكرة',
+                      where: '',
+                      played: true,
+                      levels: [3, 0, 0]),
+                ])),
           ],
           child: MaterialApp.router(
             theme: AppTheme.light(),

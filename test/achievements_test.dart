@@ -1,8 +1,19 @@
+import 'dart:io';
+
 import 'package:buraq/core/theme/app_theme.dart';
+import 'package:buraq/data/db/app_database.dart';
+import 'package:buraq/data/models/child.dart';
+import 'package:buraq/data/providers.dart';
+import 'package:buraq/data/repositories/child_repository.dart';
+import 'package:buraq/data/repositories/settings_repository.dart';
+import 'package:buraq/domain/game_report.dart';
+import 'package:buraq/domain/memory_game.dart';
+import 'package:buraq/domain/word_search.dart';
 import 'package:buraq/features/home/achievements_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 Future<void> _show(WidgetTester t, Achievements a) async {
   t.view.physicalSize = const Size(1080, 2400);
@@ -51,5 +62,88 @@ void main() {
     expect(find.byKey(const Key('badge_locked_full_course')), findsOneWidget);
     expect(find.text('2/8'), findsOneWidget);
     expect(find.byKey(const Key('achievements_empty')), findsNothing);
+    // لم يلعب شيئًا: لا بطاقة ألعاب.
+    expect(find.byKey(const Key('achievements_games')), findsNothing);
+  });
+
+  testWidgets('the games card shows the stars of each level and progress',
+      (t) async {
+    final semantics = t.ensureSemantics();
+    await _show(
+        t,
+        const Achievements(games: [
+          GameStat(
+              id: 'wordsearch',
+              emoji: '🔎',
+              title: 'الكلمات المخفية',
+              where: '',
+              played: true,
+              levels: [3, 2, 0]),
+          GameStat(
+              id: 'trace',
+              emoji: '✏️',
+              title: 'اكتب الحروف',
+              where: '',
+              played: true,
+              done: 12,
+              total: 28),
+        ]));
+    final card = find.byKey(const Key('achievements_games'));
+    await t.scrollUntilVisible(card, 200,
+        scrollable: find.byType(Scrollable).first);
+    expect(find.text('🧩 ألعابي (2)'), findsOneWidget);
+    // نجوم ذهبية بعدد ما ناله في كل مستوى: 3 + 2.
+    final stars = find.descendant(
+        of: find.byKey(const Key('my_game_wordsearch')),
+        matching: find.byIcon(Icons.star_rounded));
+    expect(stars, findsNWidgets(9));
+    final gold = t
+        .widgetList<Icon>(stars)
+        .where((i) => i.color == AppColors.gold)
+        .length;
+    expect(gold, 5);
+    expect(
+        find.descendant(
+            of: find.byKey(const Key('my_game_trace')),
+            matching: find.text('12/28')),
+        findsOneWidget);
+    // قارئ الشاشة يقرأ كل لعبة في جملة واحدة.
+    expect(
+        find.bySemanticsLabel('الكلمات المخفية: المستوى السهل 3 نجوم، '
+            'المستوى المتوسط نجمتان، المستوى الصعب لم تلعبه بعد'),
+        findsOneWidget);
+    expect(find.bySemanticsLabel('اكتب الحروف: 12 من 28'), findsOneWidget);
+    semantics.dispose();
+  });
+
+  group('from the saved game books', () {
+    setUpAll(() {
+      sqfliteFfiInit();
+      databaseFactory = databaseFactoryFfi;
+    });
+    setUp(() async {
+      await AppDatabase.instance.close();
+      await databaseFactory.setDatabasesPath(
+          Directory.systemTemp.createTempSync('buraq_test').path);
+    });
+
+    test('achievements list the games the child played', () async {
+      final id = await ChildRepository().add(ChildDraft(
+          nickname: 'نجمة',
+          avatar: 'star',
+          birthYear: DateTime.now().year - 10,
+          birthMonth: 1));
+      final settings = SettingsRepository();
+      await settings.write(WordSearchBook.key(id),
+          const WordSearchBook({SearchLevel.easy: 3}).encode());
+      await settings.write(MemoryBook.key(id),
+          const MemoryBook({MemoryLevel.medium: 2}).encode());
+      final c = ProviderContainer(
+          overrides: [selectedChildIdProvider.overrideWith((_) => id)]);
+      addTearDown(c.dispose);
+      final a = await c.read(achievementsProvider.future);
+      expect([for (final g in a.games) g.id], ['wordsearch', 'memory']);
+      expect(a.games.last.levels, [0, 2, 0]);
+    });
   });
 }

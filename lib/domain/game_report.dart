@@ -2,6 +2,7 @@ import 'age_band.dart';
 import 'arabic_digits.dart';
 import 'balloon_game.dart';
 import 'letter_trace.dart';
+import 'memory_game.dart';
 import 'qaida.dart';
 import 'sentence_builder.dart';
 import 'word_builder.dart';
@@ -18,6 +19,8 @@ class GameStat {
     required this.played,
     this.levels = const [],
     this.progress,
+    this.done,
+    this.total,
   });
 
   final String id;
@@ -36,15 +39,19 @@ class GameStat {
 
   /// تقدّمه في الألعاب بلا مستويات («كتب 12 من 28 حرفًا»).
   final String? progress;
+
+  /// التقدّم نفسه بالأرقام (12 من 28)، لشريط الطفل في «إنجازاتي».
+  final int? done;
+  final int? total;
 }
 
 /// أسماء المستويات في النصيحة («المستوى السهل»).
 const _levelNames = ['السهل', 'المتوسط', 'الصعب'];
 
 /// ألعاب العربية التي تظهر للطفل في فئته، وتقدّمه في كل منها، من سجلاتها
-/// المحفوظة (نص كل سجل كما في الإعدادات، أو null).
+/// المحفوظة (نص كل سجل كما في الإعدادات، أو null). وبلا فئة: كل الألعاب.
 List<GameStat> arabicGameStats(
-  AgeBand band, {
+  AgeBand? band, {
   String? trace,
   String? balloons,
   String? words,
@@ -54,8 +61,9 @@ List<GameStat> arabicGameStats(
 }) {
   // «ركّب اسم الصورة» و«رتّب الجملة» لمن يقرأ، والقاعدة للأطفال والناشئة،
   // و«الكلمات المخفية» للناشئة والمراهقين، كما في ركن اللعب وقسم «عربيتي».
-  final reader = band != AgeBand.buraem;
-  final older = band == AgeBand.nashia || band == AgeBand.murahiqun;
+  bool shows(Set<AgeBand> bands) => band == null || bands.contains(band);
+  final reader = shows({AgeBand.atfal, AgeBand.nashia, AgeBand.murahiqun});
+  final older = shows({AgeBand.nashia, AgeBand.murahiqun});
   final t = TraceBook.decode(trace);
   final b = BalloonBook.decode(balloons);
   final w = WordBook.decode(words);
@@ -65,13 +73,15 @@ List<GameStat> arabicGameStats(
   final mastered = QaidaStage.values.where(q.mastered).length;
   final now = QaidaStage.values.where((x) => !q.mastered(x)).firstOrNull;
   return [
-    if (band == AgeBand.atfal || band == AgeBand.nashia)
+    if (shows({AgeBand.atfal, AgeBand.nashia}))
       GameStat(
         id: 'qaida',
         emoji: '📘',
         title: 'القاعدة: أقرأ خطوة بخطوة',
         where: 'قسم «عربيتي»',
         played: q.best.values.any((v) => v > 0),
+        done: mastered,
+        total: QaidaStage.values.length,
         progress: now == null
             ? 'أتقن المراحل الثلاث'
             : 'أتقن ${displayDigits(mastered)} من ${displayDigits(QaidaStage.values.length)} مراحل، والآن: ${now.title}',
@@ -82,6 +92,8 @@ List<GameStat> arabicGameStats(
       title: 'اكتب الحروف',
       where: 'ركن اللعب',
       played: t.done > 0,
+      done: t.done,
+      total: arabicLetters.length,
       progress:
           'كتب ${displayDigits(t.done)} من ${displayDigits(arabicLetters.length)} حرفًا',
     ),
@@ -119,6 +131,41 @@ List<GameStat> arabicGameStats(
         where: 'قسم «عربيتي»',
         played: ws.best.isNotEmpty,
         levels: [for (final l in SearchLevel.values) ws.starsOf(l)],
+      ),
+  ];
+}
+
+/// ما لعبه الطفل كما يراه هو في «إنجازاتي»: ألعاب العربية ثم لعبة الذاكرة،
+/// ما لعبه منها فقط، بأفضل نجومه في كل مستوى. بلا مقارنة. وبلا تقييد بفئته
+/// الآن: قاعدة أتقنها قبل الثانية عشرة تبقى من إنجازاته بعدها.
+List<GameStat> playedGames({
+  String? trace,
+  String? balloons,
+  String? words,
+  String? sentences,
+  String? wordSearch,
+  String? qaida,
+  String? memory,
+}) {
+  final m = MemoryBook.decode(memory);
+  return [
+    for (final g in arabicGameStats(null,
+        trace: trace,
+        balloons: balloons,
+        words: words,
+        sentences: sentences,
+        wordSearch: wordSearch,
+        qaida: qaida))
+      if (g.played) g,
+    if (m.best.isNotEmpty)
+      GameStat(
+        id: 'memory',
+        // صورها من رسوم الحديقة، وعبّاد الشمس واحدة منها.
+        emoji: '🌻',
+        title: 'لعبة الذاكرة',
+        where: 'ركن اللعب',
+        played: true,
+        levels: [for (final l in MemoryLevel.values) m.starsOf(l)],
       ),
   ];
 }
