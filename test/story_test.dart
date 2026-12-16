@@ -57,7 +57,11 @@ bool _personOrHand(String emoji) => emoji.runes.any((r) =>
     (r >= 0x270A && r <= 0x270D) ||
     const {0x261D, 0x26F9, 0x1F4AA, 0x1F5E3, 0x1F6A3, 0x1F6C0, 0x1F6CC}
         .contains(r) ||
-    const {0x1F90C, 0x1F90F}.contains(r));
+    const {0x1F90C, 0x1F90F}.contains(r) ||
+    // أشياء بوجوه (الشمس والقمر والريح ورجل الثلج والقرع والأقنعة): الوجه على
+    // غلاف قصة صحابي يوهم أنه هو. (صنم 🗿 في قصة إبراهيم شيء من القصة.)
+    (r >= 0x1F31A && r <= 0x1F31E) ||
+    const {0x1F32C, 0x2603, 0x26C4, 0x1F383, 0x1F3AD}.contains(r));
 
 List<Story> _assetStories() => [
       for (final f
@@ -343,7 +347,11 @@ void main() {
     expect(_personOrHand('🤲'), isTrue);
     expect(_personOrHand('👦'), isTrue);
     expect(_personOrHand('👋🏽'), isTrue);
+    expect(_personOrHand('🌞'), isTrue);
+    expect(_personOrHand('🌝'), isTrue);
     expect(_personOrHand('🕋'), isFalse);
+    expect(_personOrHand('☀️'), isFalse);
+    expect(_personOrHand('🌙'), isFalse);
     for (final s in _assetStories()) {
       expect({'quran', 'seerah', 'educational'}, contains(s.sourceType),
           reason: s.id);
@@ -416,6 +424,29 @@ void main() {
         throwsFormatException);
     expect(() => AyahRef.fromJson({'surah': 115, 'from': 1}),
         throwsFormatException);
+  });
+
+  test('every story sits in its shelf section', () {
+    for (final s in _assetStories()) {
+      // الصحابة بحقل collection في ملفاتها، والباقي من نوع المصدر.
+      final expected = s.id.startsWith('s_sahaba_')
+          ? StoryCollection.sahaba
+          : switch (s.sourceType) {
+              'quran' => StoryCollection.anbiya,
+              'seerah' => StoryCollection.seerah,
+              _ => StoryCollection.tales,
+            };
+      expect(s.collection, expected, reason: s.id);
+    }
+    expect(Story.fromJson(_json()).collection, StoryCollection.anbiya);
+    expect(Story.fromJson({..._json(), 'collection': 'tales'}).collection,
+        StoryCollection.tales);
+    expect(() => Story.fromJson({..._json(), 'collection': 'sahabah'}),
+        throwsFormatException);
+    // رموز الأقسام أشياء وطبيعة، كرموز القصص.
+    for (final c in StoryCollection.values) {
+      expect(_personOrHand(c.icon), isFalse, reason: c.name);
+    }
   });
 
   testWidgets('children see every approved story for their band', (t) async {
@@ -522,38 +553,54 @@ void main() {
     ));
     await _settle(t);
     expect(find.text('قصص مصوّرة'), findsOneWidget);
-    // القائمة أطول من الشاشة (القصص المرسومة وقصص الأنبياء والسيرة): ننزل لكل
-    // قصة. القصص المرسومة غلافها أول مشهد، وقصص الأنبياء والسيرة بلا رسوم
-    // فغلافها أيقونة.
+    // القائمة أطول من الشاشة: ننزل قسمًا قسمًا وقصة قصة بالترتيب، فلو جاء
+    // قسم أو قصة قبل مكانها لا يجدها النزول. القصص المرسومة غلافها أول مشهد،
+    // وقصص الأنبياء والسيرة بلا رسوم فغلافها أيقونة.
     const drawn = {'s_dove_ant', 's_elephant_spring', 's_tortoise_rabbit'};
-    for (final id in [
-      's_dove_ant',
-      's_elephant_spring',
-      's_ibrahim',
-      's_musa_baby',
-      's_nuh',
-      for (final n in [
-        '1_fil',
-        '2_yatim',
-        '3_iqra',
-        '4_isra',
-        '5_hijra',
-        '6_fath',
-        '7_khuluq'
-      ])
-        's_seerah_$n',
-      's_tortoise_rabbit',
-      's_yunus',
-    ]) {
-      final tile = find.byKey(Key('story_$id'));
-      await t.scrollUntilVisible(tile, 120);
-      expect(tile, findsOneWidget);
-      expect(find.byKey(Key('story_cover_$id')),
-          drawn.contains(id) ? findsOneWidget : findsNothing);
-      // كلها معتمدة: مفيش شارة «مسودة» على أي قصة في قائمة الأطفال.
-      expect(find.descendant(of: tile, matching: find.text('مسودة')),
-          findsNothing);
+    final sections = {
+      StoryCollection.anbiya: ['s_ibrahim', 's_musa_baby', 's_nuh', 's_yunus'],
+      // قصص السيرة السبع، ولا قسم للصحابة: مسوداتهم لا تصل للأطفال.
+      StoryCollection.seerah: [
+        for (final n in [
+          '1_fil',
+          '2_yatim',
+          '3_iqra',
+          '4_isra',
+          '5_hijra',
+          '6_fath',
+          '7_khuluq'
+        ])
+          's_seerah_$n',
+      ],
+      StoryCollection.tales: [
+        's_dove_ant',
+        's_elephant_spring',
+        's_tortoise_rabbit'
+      ],
+    };
+    for (final MapEntry(key: section, value: ids) in sections.entries) {
+      final header = find.byKey(Key('story_group_${section.name}'));
+      await t.scrollUntilVisible(header, 120);
+      expect(find.descendant(of: header, matching: find.text(section.label)),
+          findsOneWidget);
+      expect(
+          t
+              .widget<Text>(
+                  find.byKey(Key('story_group_count_${section.name}')))
+              .data,
+          '${ids.length}');
+      for (final id in ids) {
+        final tile = find.byKey(Key('story_$id'));
+        await t.scrollUntilVisible(tile, 120);
+        expect(tile, findsOneWidget);
+        expect(find.byKey(Key('story_cover_$id')),
+            drawn.contains(id) ? findsOneWidget : findsNothing);
+        // كلها معتمدة: مفيش شارة «مسودة» على أي قصة في قائمة الأطفال.
+        expect(find.descendant(of: tile, matching: find.text('مسودة')),
+            findsNothing);
+      }
     }
+    expect(find.byKey(const Key('story_group_sahaba')), findsNothing);
   });
 
   testWidgets('the reviewer previews a draft story, marked as a draft',
@@ -583,6 +630,17 @@ void main() {
     await t.scrollUntilVisible(tile, 120);
     expect(find.descendant(of: tile, matching: find.text('مسودة')),
         findsOneWidget);
+    // مسودات «قصص الصحابة» في قسمها بعد السيرة، والمراجع يراها كلها.
+    final sahaba = find.byKey(const Key('story_group_sahaba'));
+    await t.scrollUntilVisible(sahaba, 120);
+    expect(
+        t.widget<Text>(find.byKey(const Key('story_group_count_sahaba'))).data,
+        '8');
+    final fatima = find.byKey(const Key('story_s_sahaba_8_fatima'));
+    await t.scrollUntilVisible(fatima, 120);
+    expect(find.descendant(of: fatima, matching: find.text('مسودة')),
+        findsOneWidget);
+    await t.scrollUntilVisible(find.byKey(const Key('story_group_tales')), 120);
 
     await t.pumpWidget(ProviderScope(
       overrides: overrides,
@@ -740,6 +798,9 @@ void main() {
       ),
     ));
     await _settle(t);
+    // الحكايات آخر الأقسام: ننزل إليها.
+    await t.scrollUntilVisible(
+        find.byKey(const Key('story_s_elephant_spring')), 120);
     expect(find.byKey(const Key('story_read_s_dove_ant')), findsOneWidget);
     expect(find.byKey(const Key('story_read_s_elephant_spring')), findsNothing);
     expect(find.bySemanticsLabel(RegExp('قرأتها')), findsOneWidget);

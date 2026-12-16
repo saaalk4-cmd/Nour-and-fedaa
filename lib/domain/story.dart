@@ -66,6 +66,34 @@ class StoryScene {
   }
 }
 
+/// أقسام رفّ القصص، بترتيب ظهورها في شاشة القصص.
+enum StoryCollection {
+  anbiya('قصص الأنبياء', '🌟'),
+  seerah('من السيرة', '🐪'),
+  sahaba('قصص الصحابة', '🌴'),
+  tales('حكايات', '🐢');
+
+  const StoryCollection(this.label, this.icon);
+
+  final String label;
+  final String icon;
+
+  /// القسم من الحقل `collection` إن وُجد، وإلا من نوع المصدر: قصص القرآن
+  /// في التطبيق كلها عن الأنبياء عليهم السلام، والسيرة سيرة، والباقي حكايات.
+  /// قصة قرآنية ليست عن نبي تحتاج حقل `collection` يسمّي قسمها.
+  static StoryCollection of(String? name, String sourceType) {
+    if (name != null) {
+      return values.firstWhere((c) => c.name == name,
+          orElse: () => throw FormatException('قسم قصة غير معروف: $name'));
+    }
+    return switch (sourceType) {
+      'quran' => anbiya,
+      'seerah' => seerah,
+      _ => tales,
+    };
+  }
+}
+
 /// قصة مصوّرة. لا تظهر للأطفال إلا بعد موافقة المراجع الشرعي.
 class Story {
   const Story({
@@ -77,6 +105,7 @@ class Story {
     required this.sourceNote,
     required this.contentVerified,
     required this.scenes,
+    this.collection = StoryCollection.tales,
     this.lesson,
     this.endAudio,
     this.endAudioMarks,
@@ -91,6 +120,9 @@ class Story {
   final String sourceNote;
   final bool contentVerified;
   final List<StoryScene> scenes;
+
+  /// قسمها على رفّ القصص.
+  final StoryCollection collection;
 
   /// العبرة في سطر واحد، تُعرض في آخر القصة.
   final String? lesson;
@@ -145,6 +177,7 @@ class Story {
       sourceNote: note,
       contentVerified: j['content_verified'] as bool? ?? false,
       scenes: scenes,
+      collection: StoryCollection.of(j['collection'] as String?, source),
       lesson: j['lesson'] as String?,
       endAudio: endAudio,
       endAudioMarks: _marks(j['end_audio_marks'],

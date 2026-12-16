@@ -134,37 +134,99 @@ class StoriesScreen extends ConsumerWidget {
       body: stories.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('تعذّر تحميل القصص\n$e')),
-        data: (list) => CustomScrollView(
-          slivers: [
-            if (drafts)
-              const SliverPadding(
-                padding: EdgeInsets.fromLTRB(20, 16, 20, 0),
-                sliver: SliverToBoxAdapter(
-                  child: Text(
-                    'المسودات لا تظهر للأطفال حتى يوافق المراجع الشرعي عليها. '
-                    'نص الآيات يُعرض من المصحف بالمرجع، والسرد هو ما يحتاج المراجعة.',
-                    style: TextStyle(fontSize: 15, height: 1.6),
+        data: (list) {
+          // أقسام الرفّ بترتيبها، وكل قسم بقصصه بترتيب ملفاتها.
+          final groups = [
+            for (final c in StoryCollection.values)
+              (
+                c,
+                [
+                  for (final s in list)
+                    if (s.collection == c) s
+                ]
+              ),
+          ].where((g) => g.$2.isNotEmpty);
+          return CustomScrollView(
+            slivers: [
+              if (drafts)
+                const SliverPadding(
+                  padding: EdgeInsets.fromLTRB(20, 16, 20, 0),
+                  sliver: SliverToBoxAdapter(
+                    child: Text(
+                      'المسودات لا تظهر للأطفال حتى يوافق المراجع الشرعي عليها. '
+                      'نص الآيات يُعرض من المصحف بالمرجع، والسرد هو ما يحتاج المراجعة.',
+                      style: TextStyle(fontSize: 15, height: 1.6),
+                    ),
                   ),
                 ),
-              ),
-            SliverPadding(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
-              sliver: SliverGrid.count(
-                crossAxisCount: 2,
-                mainAxisSpacing: 16,
-                crossAxisSpacing: 14,
-                childAspectRatio: 0.8,
-                children: [
-                  for (final s in list)
-                    _StoryCard(story: s, read: shelf.has(s.id)),
-                ],
-              ),
-            ),
-          ],
-        ),
+              for (final (c, group) in groups) ...[
+                SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
+                  sliver: SliverToBoxAdapter(
+                      child: _GroupHeader(collection: c, count: group.length)),
+                ),
+                SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+                  sliver: SliverGrid.count(
+                    crossAxisCount: 2,
+                    mainAxisSpacing: 16,
+                    crossAxisSpacing: 14,
+                    childAspectRatio: 0.8,
+                    children: [
+                      for (final s in group)
+                        _StoryCard(story: s, read: shelf.has(s.id)),
+                    ],
+                  ),
+                ),
+              ],
+              const SliverToBoxAdapter(child: SizedBox(height: 24)),
+            ],
+          );
+        },
       ),
     );
   }
+}
+
+/// عنوان قسم على رفّ القصص: رمزه واسمه وعدد قصصه.
+class _GroupHeader extends StatelessWidget {
+  const _GroupHeader({required this.collection, required this.count});
+
+  final StoryCollection collection;
+  final int count;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+        header: true,
+        child: Row(
+          key: Key('story_group_${collection.name}'),
+          children: [
+            EmojiOrText(collection.icon, size: 30),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(collection.label,
+                  style: const TextStyle(
+                      color: AppColors.navy,
+                      fontSize: 21,
+                      fontWeight: FontWeight.w800)),
+            ),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 3),
+              decoration: BoxDecoration(
+                color: AppColors.navy.withValues(alpha: 0.08),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Text(displayDigits(count),
+                  key: Key('story_group_count_${collection.name}'),
+                  semanticsLabel: 'عدد القصص ${displayDigits(count)}',
+                  style: TextStyle(
+                      color: AppColors.navy.withValues(alpha: 0.75),
+                      fontSize: 15,
+                      fontWeight: FontWeight.w800)),
+            ),
+          ],
+        ),
+      );
 }
 
 /// بطاقة قصة على الرفّ: غلاف كبير فوق، والعنوان وعدد المشاهد تحته.

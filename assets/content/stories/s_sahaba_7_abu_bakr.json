@@ -1,12 +1,13 @@
 {
   "id": "s_sahaba_7_abu_bakr",
   "title": "أبو بكر وأعمال يوم واحد",
-  "icon": "🌞",
+  "icon": "☀️",
   "bands": [
     "atfal",
     "nashia"
   ],
   "source_type": "seerah",
+  "collection": "sahaba",
   "source_note": "صحيح مسلم (1028) بالمعنى، ونصّه محفوظ في التطبيق. السرد والعبرة مسودة بانتظار المراجع الشرعي.",
   "content_verified": false,
   "lesson": "نملأ يومنا بالأعمال الصالحة، ونسارع إلى الخير.",
