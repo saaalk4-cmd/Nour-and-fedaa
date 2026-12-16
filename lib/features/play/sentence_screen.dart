@@ -117,6 +117,9 @@ class _SentenceState extends ConsumerState<SentenceGameScreen> {
   /// يزيد مع كل مقطع أو إسكات، فلا يُطفئ مقطعٌ قديم انتهى تلوينَ الجديد.
   int _clipRun = 0;
 
+  /// على الشاشة الصغيرة تنزل الصفحة بعد الحل حتى تظهر الجملة والقاعدة.
+  final _scroll = ScrollController();
+
   @override
   void initState() {
     super.initState();
@@ -130,7 +133,29 @@ class _SentenceState extends ConsumerState<SentenceGameScreen> {
   void dispose() {
     _progress?.cancel();
     if (_saying) _audio.stop();
+    _scroll.dispose();
     super.dispose();
+  }
+
+  /// بعد اكتمال الجملة: ما تحت الشاشة (الترتيب الأول والقاعدة) يصعد إليها.
+  void _reveal() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_scroll.hasClients) return;
+      final end = _scroll.position.maxScrollExtent;
+      if (end <= _scroll.offset) return;
+      if (MediaQuery.of(context).disableAnimations) {
+        _scroll.jumpTo(end);
+      } else {
+        _scroll.animateTo(end,
+            duration: const Duration(milliseconds: 450),
+            curve: Curves.easeOutCubic);
+      }
+    });
+  }
+
+  /// جملة جديدة تبدأ من أعلى الصفحة وصورتها ظاهرة.
+  void _toTop() {
+    if (_scroll.hasClients) _scroll.jumpTo(0);
   }
 
   void _load(int childId) {
@@ -191,6 +216,7 @@ class _SentenceState extends ConsumerState<SentenceGameScreen> {
   void _start(SentenceBank bank, SentenceLevel l) {
     Sfx.play(SfxSound.step);
     _hush();
+    _toTop();
     setState(() {
       _round = _deal(bank, l, avoid: {...?_round?.sentences.map((s) => s.id)});
       _shakes.clear();
@@ -200,6 +226,7 @@ class _SentenceState extends ConsumerState<SentenceGameScreen> {
   void _next() {
     Sfx.play(SfxSound.step);
     _hush();
+    _toTop();
     setState(() {
       _round?.next();
       _shakes.clear();
@@ -220,6 +247,7 @@ class _SentenceState extends ConsumerState<SentenceGameScreen> {
       case SentenceTap.sentence:
         Sfx.play(SfxSound.correct);
         _say(r.current);
+        _reveal();
         if (r.done) {
           Sfx.play(SfxSound.cheer);
           if (childId != null) {
@@ -309,6 +337,7 @@ class _SentenceState extends ConsumerState<SentenceGameScreen> {
               Expanded(
                 child: LayoutBuilder(
                   builder: (context, box) => SingleChildScrollView(
+                    controller: _scroll,
                     padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
                     child: ConstrainedBox(
                       constraints:

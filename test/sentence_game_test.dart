@@ -81,11 +81,12 @@ final _harakah = RegExp('[ً-ْ]');
 
 void main() {
   group('sentence bank', () {
-    test('at least twelve voiced sentences per level, with 3D pictures', () {
+    test('every level has as many voiced sentences, with 3D pictures', () {
       expect(_bank.sentences.map((s) => s.id).toSet(),
           hasLength(_bank.sentences.length));
+      // ٢٤ جملة لكل مستوى: خمس في الدور، فتتغيّر الجمل من دور لدور.
       for (final l in SentenceLevel.values) {
-        expect(_bank.of(l).length, greaterThanOrEqualTo(12), reason: '$l');
+        expect(_bank.of(l), hasLength(24), reason: '$l');
       }
       for (final s in _bank.sentences) {
         expect(emojiAsset(s.emoji), isNotNull, reason: s.id);
@@ -335,8 +336,9 @@ void main() {
   group('sentence screen', () {
     late _Audio audio;
 
-    Future<_MemSettings> open(WidgetTester t, {required int age}) async {
-      t.view.physicalSize = const Size(1080, 2340);
+    Future<_MemSettings> open(WidgetTester t,
+        {required int age, Size size = const Size(1080, 2340)}) async {
+      t.view.physicalSize = size;
       t.view.devicePixelRatio = 3;
       addTearDown(t.view.reset);
       final k = _kid(age: age);
@@ -524,6 +526,47 @@ void main() {
       }
       expect(sentences, hasLength(5));
       expect(find.byKey(const Key('sentence_harder')), findsNothing);
+      await t.pump(const Duration(milliseconds: 500));
+    });
+
+    testWidgets('on a small phone the answer and its rule scroll into view',
+        (t) async {
+      // 360×640: الجملة الصعبة بترتيبها الآخر وقاعدتها أطول من الشاشة.
+      await open(t, age: 13, size: const Size(1080, 1920));
+      final n = slots();
+      final cards = [
+        for (var j = 0; j < 8; j++)
+          if (find.byKey(Key('sentence_tile_$j')).evaluate().isNotEmpty)
+            t
+                .widget<Text>(find.descendant(
+                    of: find.byKey(Key('sentence_tile_$j')),
+                    matching: find.byType(Text)))
+                .data!,
+      ];
+      final s = _bank.of(SentenceLevel.hard).firstWhere((s) =>
+          s.words.length == n &&
+          withoutHarakat(s.tileWords.join(' ')) == cards.join(' '));
+      final order = s.alts.isEmpty ? s.words : s.orders[1];
+      for (final w in order) {
+        await tapTile(t, s.tileWords.indexOf(w));
+      }
+      final scroll = t.state<ScrollableState>(find.descendant(
+          of: find.byType(SingleChildScrollView),
+          matching: find.byType(Scrollable)));
+      expect(scroll.position.maxScrollExtent, greaterThan(0));
+      for (var i = 0; i < 6; i++) {
+        await t.pump(const Duration(milliseconds: 100));
+      }
+      // نزلت الصفحة: القاعدة كاملة فوق زر «الجملة التالية».
+      expect(scroll.position.pixels, scroll.position.maxScrollExtent);
+      final tip = t.getRect(find.byKey(const Key('sentence_tip')));
+      final next = t.getRect(find.byKey(const Key('sentence_next')));
+      expect(tip.bottom, lessThanOrEqualTo(next.top));
+      expect(tip.top, greaterThan(0));
+      // والجملة التالية تبدأ من أعلى الصفحة.
+      await t.tap(find.byKey(const Key('sentence_next')));
+      await t.pump(const Duration(milliseconds: 100));
+      expect(scroll.position.pixels, 0);
       await t.pump(const Duration(milliseconds: 500));
     });
 
