@@ -16,7 +16,9 @@ content/drafts/stories/notes.json، مع تعليم ما يحتاج قرار ا�
 import importlib.util, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-STORY_TAIL = ' نص الآيات يُعرض من المصحف بالمرجع. السرد والعبرة مسودة بانتظار المراجع الشرعي.'
+# ذيل مصدر المسودة (في القصص التي فيها آيات يسبقه سطر المصحف)، لا يُطبع في الورقة.
+STORY_TAILS = (' نص الآيات يُعرض من المصحف بالمرجع. السرد والعبرة مسودة بانتظار المراجع الشرعي.',
+               ' السرد والعبرة مسودة بانتظار المراجع الشرعي.')
 
 
 def _hadith_quote(hid):
@@ -49,8 +51,12 @@ def stories():
         i += 1
         story_notes = notes.get(d['id'], {})
         shown = {}  # التفسير الميسّر يجمع آيات متتالية في نص واحد؛ لا نكرره في القصة نفسها.
+        quoted = {}  # وكذلك نص الحديث: يُطبع مرة في أول مشهد يستند إليه.
+        source = d['source_note']
+        for tail in STORY_TAILS:
+            source = source.replace(tail, '')
         out.append(f'### {i}. {d["title"]} {d["icon"]}')
-        out.append(f'`{d["id"]}` · المصدر: {d["source_note"].replace(STORY_TAIL, "")}')
+        out.append(f'`{d["id"]}` · المصدر: {source}')
         out.append(f'العبرة في آخر القصة: {d["lesson"]}')
         out.append('')
         for k, sc in enumerate(d['scenes'], 1):
@@ -82,8 +88,12 @@ def stories():
                     out.append(f'   ⚠️ يحتاج قرارك: {note["note"]}')
                 else:
                     out.append(f'   الأساس: {note["note"]}')
-                if note.get('hadith'):
-                    out.append('   ' + _hadith_quote(note['hadith']))
+                if hid := note.get('hadith'):
+                    if hid in quoted:
+                        out.append(f'   نص الحديث في المشهد {quoted[hid]}.')
+                    else:
+                        quoted[hid] = k
+                        out.append('   ' + _hadith_quote(hid))
             elif not ref:
                 raise SystemExit(f'{d["id"]} مشهد {k}: بلا آيات ولا أساس في notes.json')
         out.append('')

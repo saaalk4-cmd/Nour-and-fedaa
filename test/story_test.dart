@@ -240,7 +240,7 @@ void main() {
   test('Seerah stories are valid, sourced and approved by the reviewer', () {
     final stories = [
       for (final s in _assetStories())
-        if (s.sourceType == 'seerah') s,
+        if (s.id.startsWith('s_seerah_')) s,
     ];
     expect(stories.map((s) => s.id), [
       's_seerah_1_fil',
@@ -278,6 +278,62 @@ void main() {
         if (n['hadith'] case final String id) {
           expect(File('assets/content/hadith/$id.json').existsSync(), isTrue,
               reason: id);
+        }
+      }
+    }
+  });
+
+  test('companions stories are sourced drafts waiting for the reviewer', () {
+    final stories = [
+      for (final s in _assetStories())
+        if (s.id.startsWith('s_sahaba_')) s,
+    ];
+    expect(stories.map((s) => s.id), [
+      's_sahaba_1_anas',
+      's_sahaba_2_ibn_abbas',
+      's_sahaba_3_nakhla',
+      's_sahaba_4_daif',
+      's_sahaba_5_bilal',
+      's_sahaba_6_huraira',
+      's_sahaba_7_abu_bakr',
+      's_sahaba_8_fatima',
+    ]);
+    // أساس كل مشهد لورقة المراجعة 11: حديث محفوظ في التطبيق، أو علامة لقرار المراجع.
+    final notes =
+        jsonDecode(File('content/drafts/stories/notes.json').readAsStringSync())
+            as Map<String, dynamic>;
+    for (final s in stories) {
+      // مسودات حتى يوافق المراجع الشرعي: لا تصل لأي طفل، ولا صوت لها بعد.
+      expect(s.contentVerified, isFalse, reason: s.id);
+      expect(s.sourceType, 'seerah', reason: s.id);
+      expect(s.sourceNote, contains('مسودة بانتظار المراجع الشرعي'),
+          reason: s.id);
+      expect(s.bands, {AgeBand.atfal, AgeBand.nashia}, reason: s.id);
+      expect(s.narrated, isFalse, reason: s.id);
+      for (final band in AgeBand.values) {
+        expect(s.visibleFor(band), isFalse, reason: '${s.id}: ${band.name}');
+      }
+      final basis = notes[s.id] as Map<String, dynamic>;
+      for (final (i, sc) in s.scenes.indexed) {
+        // قرار المراجع في ورقة 9: السرد كلام غير مباشر.
+        expect(sc.narration ?? '', isNot(contains(':')), reason: s.id);
+        expect(basis['${i + 1}'], isNotNull,
+            reason: '${s.id} مشهد ${i + 1}: بلا أساس');
+        if (sc.ayah case final a?) {
+          expect(a.to, lessThanOrEqualTo(_ayahCounts[a.surah]!),
+              reason: '${s.id}: ${a.surah}:${a.to}');
+        }
+      }
+      expect(basis.keys, hasLength(s.scenes.length), reason: s.id);
+      for (final n in basis.values.cast<Map<String, dynamic>>()) {
+        if (n['hadith'] case final String id) {
+          final h = jsonDecode(
+                  File('assets/content/hadith/$id.json').readAsStringSync())
+              as Map<String, dynamic>;
+          // البخاري ومسلم فقط، بنص محفوظ في التطبيق.
+          expect({'صحيح البخاري', 'صحيح مسلم'}, contains(h['collection']),
+              reason: id);
+          expect(h['text_source'], contains('قصص الصحابة'), reason: id);
         }
       }
     }
@@ -394,7 +450,8 @@ void main() {
       's_yunus',
     ]);
     expect(teens.read().value, isEmpty);
-    expect(all.read().value!.length, 14);
+    // ومعها مسودات «قصص الصحابة» الثماني (ورقة المراجعة 11) للمراجع فقط.
+    expect(all.read().value!.length, 22);
   });
 
   testWidgets('a drawn tale shows its pictures and ends with its lesson',
