@@ -287,7 +287,7 @@ void main() {
     }
   });
 
-  test('companions stories are sourced drafts waiting for the reviewer', () {
+  test('companions stories are sourced and approved by the reviewer', () {
     final stories = [
       for (final s in _assetStories())
         if (s.id.startsWith('s_sahaba_')) s,
@@ -307,15 +307,16 @@ void main() {
         jsonDecode(File('content/drafts/stories/notes.json').readAsStringSync())
             as Map<String, dynamic>;
     for (final s in stories) {
-      // مسودات حتى يوافق المراجع الشرعي: لا تصل لأي طفل، ولا صوت لها بعد.
-      expect(s.contentVerified, isFalse, reason: s.id);
+      // وافق عليها المراجع الشرعي كما هي (ورقة المراجعة 11، 18 ديسمبر 2026):
+      // تصل للأطفال والناشئة وحدهم.
+      expect(s.contentVerified, isTrue, reason: s.id);
       expect(s.sourceType, 'seerah', reason: s.id);
-      expect(s.sourceNote, contains('مسودة بانتظار المراجع الشرعي'),
-          reason: s.id);
+      expect(s.sourceNote, contains('ورقة المراجعة 11'), reason: s.id);
+      expect(s.sourceNote, isNot(contains('مسودة')), reason: s.id);
       expect(s.bands, {AgeBand.atfal, AgeBand.nashia}, reason: s.id);
-      expect(s.narrated, isFalse, reason: s.id);
       for (final band in AgeBand.values) {
-        expect(s.visibleFor(band), isFalse, reason: '${s.id}: ${band.name}');
+        expect(s.visibleFor(band), s.bands.contains(band),
+            reason: '${s.id}: ${band.name}');
       }
       final basis = notes[s.id] as Map<String, dynamic>;
       for (final (i, sc) in s.scenes.indexed) {
@@ -475,13 +476,25 @@ void main() {
       's_ibrahim',
       's_musa_baby',
       's_nuh',
+      // قصص الصحابة الثماني (ورقة المراجعة 11).
+      for (final n in [
+        '1_anas',
+        '2_ibn_abbas',
+        '3_nakhla',
+        '4_daif',
+        '5_bilal',
+        '6_huraira',
+        '7_abu_bakr',
+        '8_fatima'
+      ])
+        's_sahaba_$n',
       // قصص السيرة السبع، بعد موافقة المراجع (ورقة المراجعة 9).
       ...seerah,
       's_tortoise_rabbit',
       's_yunus',
     ]);
     expect(teens.read().value, isEmpty);
-    // ومعها مسودات «قصص الصحابة» الثماني (ورقة المراجعة 11) للمراجع فقط.
+    // كل قصص التطبيق معتمدة الآن، فالمراجع لا يرى غير ما يراه الأطفال.
     expect(all.read().value!.length, 22);
   });
 
@@ -537,7 +550,7 @@ void main() {
       ),
     ));
     await _settle(t);
-    expect(find.text('قصص مصوّرة (14)'), findsOneWidget);
+    expect(find.text('قصص مصوّرة (22)'), findsOneWidget);
     expect(
         find.descendant(
             of: find.byKey(const Key('stories_fan')),
@@ -555,11 +568,11 @@ void main() {
     expect(find.text('قصص مصوّرة'), findsOneWidget);
     // القائمة أطول من الشاشة: ننزل قسمًا قسمًا وقصة قصة بالترتيب، فلو جاء
     // قسم أو قصة قبل مكانها لا يجدها النزول. القصص المرسومة غلافها أول مشهد،
-    // وقصص الأنبياء والسيرة بلا رسوم فغلافها أيقونة.
+    // وقصص الأنبياء والسيرة والصحابة بلا رسوم فغلافها أيقونة.
     const drawn = {'s_dove_ant', 's_elephant_spring', 's_tortoise_rabbit'};
     final sections = {
       StoryCollection.anbiya: ['s_ibrahim', 's_musa_baby', 's_nuh', 's_yunus'],
-      // قصص السيرة السبع، ولا قسم للصحابة: مسوداتهم لا تصل للأطفال.
+      // قصص السيرة السبع، ثم قصص الصحابة الثماني في قسمها.
       StoryCollection.seerah: [
         for (final n in [
           '1_fil',
@@ -571,6 +584,19 @@ void main() {
           '7_khuluq'
         ])
           's_seerah_$n',
+      ],
+      StoryCollection.sahaba: [
+        for (final n in [
+          '1_anas',
+          '2_ibn_abbas',
+          '3_nakhla',
+          '4_daif',
+          '5_bilal',
+          '6_huraira',
+          '7_abu_bakr',
+          '8_fatima'
+        ])
+          's_sahaba_$n',
       ],
       StoryCollection.tales: [
         's_dove_ant',
@@ -600,7 +626,6 @@ void main() {
             findsNothing);
       }
     }
-    expect(find.byKey(const Key('story_group_sahaba')), findsNothing);
   });
 
   testWidgets('the reviewer previews a draft story, marked as a draft',
@@ -630,7 +655,7 @@ void main() {
     await t.scrollUntilVisible(tile, 120);
     expect(find.descendant(of: tile, matching: find.text('مسودة')),
         findsOneWidget);
-    // مسودات «قصص الصحابة» في قسمها بعد السيرة، والمراجع يراها كلها.
+    // «قصص الصحابة» في قسمها بعد السيرة، معتمدة بلا شارة «مسودة».
     final sahaba = find.byKey(const Key('story_group_sahaba'));
     await t.scrollUntilVisible(sahaba, 120);
     expect(
@@ -639,7 +664,7 @@ void main() {
     final fatima = find.byKey(const Key('story_s_sahaba_8_fatima'));
     await t.scrollUntilVisible(fatima, 120);
     expect(find.descendant(of: fatima, matching: find.text('مسودة')),
-        findsOneWidget);
+        findsNothing);
     await t.scrollUntilVisible(find.byKey(const Key('story_group_tales')), 120);
 
     await t.pumpWidget(ProviderScope(
@@ -718,15 +743,23 @@ void main() {
       for (final s in _assetStories())
         if (s.contentVerified) s,
     ];
-    expect(approved, hasLength(14));
-    // قصص سيرة معتمدة تنتظر رصيد ElevenLabs الجديد (12 يناير 2027) لصوت
-    // راويها، وتُقرأ حتى ذلك الحين بلا راوٍ. تُحذف من هنا حين يُربط صوتها.
+    expect(approved, hasLength(22));
+    // قصص سيرة وصحابة معتمدة تنتظر رصيد ElevenLabs الجديد (12 يناير 2027)
+    // لصوت راويها، وتُقرأ حتى ذلك الحين بلا راوٍ. تُحذف من هنا حين يُربط صوتها.
     const waitingForVoice = {
       's_seerah_3_iqra',
       's_seerah_4_isra',
       's_seerah_5_hijra',
       's_seerah_6_fath',
       's_seerah_7_khuluq',
+      's_sahaba_1_anas',
+      's_sahaba_2_ibn_abbas',
+      's_sahaba_3_nakhla',
+      's_sahaba_4_daif',
+      's_sahaba_5_bilal',
+      's_sahaba_6_huraira',
+      's_sahaba_7_abu_bakr',
+      's_sahaba_8_fatima',
     };
     for (final s in approved) {
       if (waitingForVoice.contains(s.id)) {

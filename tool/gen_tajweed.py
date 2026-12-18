@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""يولّد مسودات دروس «أحكام التجويد» في content/drafts/tajweed:
+"""يولّد دروس «أحكام التجويد» في assets/content/lessons:
 
     python3 -I tool/gen_tajweed.py
 
@@ -8,15 +8,18 @@
 نفسه، ولا يُكتب نص قرآني هنا. الشرح لا يعيد كتابة كلمات الآية: يقول «الكلمة
 الملوّنة» ويسمّي الحروف بأسمائها. كل مثال يذكر حكمه في "rule"، وتتحقق منه
 tool/tajweed_check.py على نص المصحف.
+وافق عليها المراجع الشرعي كما هي (ورقة المراجعة 12، 18 ديسمبر 2026)، فأي تغيير
+في الشرح أو الأسئلة يُعرض عليه قبل أن يصل للأطفال.
 """
 import json, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, 'content/drafts/tajweed')
+OUT = os.path.join(ROOT, 'assets/content/lessons')
 
 SOURCE = ('أحكام التجويد لرواية حفص عن عاصم كما تُدرَّس للمبتدئين (تحفة الأطفال للجمزوري، '
           'والمقدمة الجزرية لابن الجزري). الأمثلة آيات تُعرض من المصحف بالمرجع (Tanzil عبر '
-          'AlQuran Cloud) بتلاوة الشيخ محمد أيوب. الشرح والأسئلة مسودة بانتظار المراجع الشرعي.')
+          'AlQuran Cloud) بتلاوة الشيخ محمد أيوب. الشرح والأسئلة روجعت شرعيًا ووُوفق عليها '
+          '(ورقة المراجعة 12، 18 ديسمبر 2026، بتأكيد صاحب المشروع).')
 
 NOON_Q = 'ما حكم النون الساكنة في الكلمتين الملوّنتين؟'
 TANWEEN_Q = 'ما حكم التنوين في الكلمتين الملوّنتين؟'
@@ -211,12 +214,12 @@ def main():
                 'band': band,
                 'source_type': 'scholars',
                 'source_note': SOURCE,
-                'content_verified': False,
+                'content_verified': True,
                 'steps': steps,
             }
             with open(os.path.join(OUT, d['id'] + '.json'), 'w', encoding='utf-8') as f:
                 f.write(json.dumps(d, ensure_ascii=False, indent=2) + '\n')
-    print(f'{2 * len(LESSONS)} مسودة في {os.path.relpath(OUT, ROOT)}')
+    print(f'{2 * len(LESSONS)} درسًا في {os.path.relpath(OUT, ROOT)}')
 
 
 if __name__ == '__main__':

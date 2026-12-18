@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""يولّد مسودات دروس «فقه عباداتي» (الفقه الميسّر) في content/drafts/fiqh:
+"""يولّد دروس «فقه عباداتي» (الفقه الميسّر) في assets/content/lessons:
 
     python3 -I tool/gen_fiqh.py
 
 عشرة دروس في الطهارة والصلاة والصيام والزكاة، الدرس نفسه للناشئة (fq_n_XX)
 وللمراهقين (fq_m_XX) بنص واحد. نقتصر على الأحكام المتفق عليها، ولا ندخل في
 المسائل الخلافية (كمقدار مسح الرأس، وترتيب أعمال الوضوء ووجوبه، وصفة التيمم).
+وافق عليها المراجع الشرعي كما هي (ورقة المراجعة 13، 18 ديسمبر 2026)، فأي تغيير
+في الشرح أو الأسئلة يُعرض عليه قبل أن يصل للأطفال.
 
 الأدلة:
 - آيات بالمرجع (سورة، آية، أرقام الكلمات الملوّنة "words")، وقد تُعرض مقطعًا
@@ -18,12 +20,13 @@
 import json, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, 'content/drafts/fiqh')
+OUT = os.path.join(ROOT, 'assets/content/lessons')
 
 SOURCE = ('أحكام متفق عليها في فقه العبادات كما تُدرَّس للمبتدئين (ويُرجع في مواضع الإجماع إلى '
           'كتاب «الإجماع» لابن المنذر)، بلا مسائل خلافية. الأدلة آيات تُعرض من المصحف بالمرجع '
           '(Tanzil عبر AlQuran Cloud) بتلاوة الشيخ محمد أيوب، ومعانيها من التفسير الميسّر، وأحاديث '
-          'من صحيح البخاري من assets/content/hadith. الشرح والأسئلة مسودة بانتظار المراجع الشرعي.')
+          'من صحيح البخاري من assets/content/hadith. الشرح والأسئلة روجعت شرعيًا ووُوفق عليها '
+          '(ورقة المراجعة 13، 18 ديسمبر 2026، بتأكيد صاحب المشروع).')
 
 
 def R(a, b):
@@ -283,12 +286,12 @@ def main():
                 'band': band,
                 'source_type': 'scholars',
                 'source_note': SOURCE,
-                'content_verified': False,
+                'content_verified': True,
                 'steps': steps,
             }
             with open(os.path.join(OUT, d['id'] + '.json'), 'w', encoding='utf-8') as f:
                 f.write(json.dumps(d, ensure_ascii=False, indent=2) + '\n')
-    print(f'{2 * len(LESSONS)} مسودة في {os.path.relpath(OUT, ROOT)}')
+    print(f'{2 * len(LESSONS)} درسًا في {os.path.relpath(OUT, ROOT)}')
 
 
 if __name__ == '__main__':

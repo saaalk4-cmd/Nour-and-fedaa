@@ -19,7 +19,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 /// دروس «أحكام التجويد»: خطوة الآية بالمرجع وكلماتها الملوّنة، والسؤال على آية،
-/// والمسودات (content/drafts/tajweed) التي ينتظرها المراجع الشرعي.
+/// ودروسها العشرة التي اعتمدها المراجع الشرعي (ورقة المراجعة 12).
 List<Map<String, dynamic>> _fixture(int n) =>
     ((jsonDecode(File('test/fixtures/alquran_surah_$n.json').readAsStringSync())
             as Map<String, dynamic>)['data'] as List)
@@ -167,31 +167,32 @@ void main() {
     });
   });
 
-  group('tajweed drafts', () {
-    final files = Directory('content/drafts/tajweed')
+  group('tajweed lessons', () {
+    final files = Directory('assets/content/lessons')
         .listSync()
         .whereType<File>()
-        .where((f) => f.path.endsWith('.json'))
+        .where((f) =>
+            f.uri.pathSegments.last.startsWith('tj_') &&
+            f.path.endsWith('.json'))
         .toList()
       ..sort((a, b) => a.path.compareTo(b.path));
     Map<String, dynamic> read(File f) =>
         jsonDecode(f.readAsStringSync()) as Map<String, dynamic>;
 
-    test('ten hidden drafts per band, each a valid lesson', () {
+    test('ten approved lessons per band, each a valid lesson', () {
       expect(files, hasLength(20));
       final bands = <String, int>{};
       for (final f in files) {
         final j = read(f);
         final l = Lesson.fromJsonString(f.readAsStringSync());
-        expect(j['content_verified'], isFalse, reason: f.path);
+        // وافق عليها المراجع الشرعي كما هي (ورقة المراجعة 12، 18 ديسمبر 2026).
+        expect(j['content_verified'], isTrue, reason: f.path);
         expect(l.section, 'tajweed');
         expect(l.sourceType, 'scholars');
-        expect(l.sourceNote, contains('مسودة'));
+        expect(l.sourceNote, contains('ورقة المراجعة 12'));
+        expect(l.sourceNote, isNot(contains('مسودة')));
         expect(l.steps.last.type, StepType.reward);
         bands[l.band.name] = (bands[l.band.name] ?? 0) + 1;
-        // المسودة لا تُشحن في التطبيق حتى يعتمدها المراجع.
-        expect(
-            File('assets/content/lessons/${l.id}.json').existsSync(), isFalse);
         for (final s in (j['steps'] as List).cast<Map<String, dynamic>>()) {
           if (s.containsKey('ayah')) {
             expect(s['rule'], isA<String>(), reason: '${l.id} $s');

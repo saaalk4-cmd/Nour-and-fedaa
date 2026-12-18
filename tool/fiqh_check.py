@@ -6,7 +6,7 @@
     python3 -I tool/fiqh_check.py show     # كل خطوة، والكلمات الملوّنة من المصحف
     python3 -I tool/fiqh_check.py sheet    # Markdown لورقة المراجعة (مع التفسير الميسّر)
 
-الدروس: content/drafts/fiqh/*.json (مسودات) و assets/content/lessons/fq_*.json.
+الدروس: assets/content/lessons/fq_*.json، ومسودات جديدة إن وُجدت في content/drafts/fiqh.
 في كل خطوة على آية (ayah، أو choose على آية) تتحقق الأداة أن:
   1) الآية موجودة، وأرقام "words" متتالية داخل كلماتها كما يعدّها التطبيق
      (lib/domain/ayah_words.dart، والعدّ نفسه في tool/tajweed_check.py)؛

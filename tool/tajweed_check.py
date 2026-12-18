@@ -6,7 +6,7 @@
     python3 -I tool/tajweed_check.py sheet      # Markdown لورقة المراجعة
     python3 -I tool/tajweed_check.py find ikhfa # أمثلة حكم من جزء عمّ والفاتحة
 
-الدروس: content/drafts/tajweed/*.json (مسودات) و assets/content/lessons/tj_*.json.
+الدروس: assets/content/lessons/tj_*.json، ومسودات جديدة إن وُجدت في content/drafts/tajweed.
 كل خطوة فيها آية (ayah، أو choose على آية) تذكر الحكم في "rule"، فتتحقق الأداة أن:
   1) أرقام "words" داخل كلمات الآية كما يعدّها التطبيق (lib/domain/ayah_words.dart:
      النص يُقسم على المسافات، وعلامات الوقف ليست كلمات، والبسملة تُحذف من أول آية
