@@ -5,6 +5,7 @@ import 'package:buraq/data/models/child.dart';
 import 'package:buraq/data/providers.dart';
 import 'package:buraq/data/quran/quran_player.dart';
 import 'package:buraq/data/quran/quran_source.dart';
+import 'package:buraq/data/repositories/lesson_repository.dart';
 import 'package:buraq/data/repositories/settings_repository.dart';
 import 'package:buraq/domain/age_band.dart';
 import 'package:buraq/domain/lesson.dart';
@@ -159,37 +160,42 @@ void main() {
     });
   });
 
-  group('«وقفات تدبّر»: drafts waiting for review sheet 15', () {
-    final drafts = Directory('content/drafts/tadabbur')
+  group('«وقفات تدبّر»: lessons approved in review sheet 15', () {
+    final files = Directory('assets/content/lessons')
         .listSync()
         .whereType<File>()
-        .where((f) => f.path.endsWith('.json'))
+        .where((f) =>
+            f.uri.pathSegments.last.startsWith('td_') &&
+            f.path.endsWith('.json'))
         .toList()
       ..sort((a, b) => a.path.compareTo(b.path));
     Map<String, dynamic> read(File f) =>
         jsonDecode(f.readAsStringSync()) as Map<String, dynamic>;
 
-    test('ten hidden drafts per band, outside the app, each a valid lesson',
+    test('ten approved lessons per band, no drafts left, each a valid lesson',
         () {
-      final ids = [for (final f in drafts) read(f)['id']];
+      final ids = [for (final f in files) read(f)['id']];
       expect(ids, [
         for (final p in ['m', 'n'])
           for (var i = 1; i <= 10; i++)
             'td_${p}_${i.toString().padLeft(2, '0')}',
       ]);
+      // انتقلت من content/drafts/tadabbur بعد موافقة المراجع، فلا مسودة باقية.
+      final left = Directory('content/drafts/tadabbur');
+      expect(
+          left.existsSync() &&
+              left.listSync().any((f) => f.path.endsWith('.json')),
+          isFalse);
       final quranMarks = RegExp('[ٱۖ-ۭ]');
-      for (final f in drafts) {
+      for (final f in files) {
         final j = read(f);
         final l = Lesson.fromJsonString(f.readAsStringSync());
-        // مسودة لم يراجعها الشيخ بعد: لا تصل للأطفال، ولا ملف لها في التطبيق.
-        expect(j['content_verified'], isFalse, reason: l.id);
-        expect(
-            File('assets/content/lessons/${l.id}.json').existsSync(), isFalse,
-            reason: l.id);
+        // وافق عليها المراجع الشرعي كما هي (ورقة المراجعة 15، 23 ديسمبر 2026).
+        expect(j['content_verified'], isTrue, reason: l.id);
         expect(l.section, SectionIds.tadabbur);
         expect(l.level, 1);
         expect(l.sourceType, 'scholars');
-        expect(l.sourceNote, contains('مسودة'));
+        expect(l.sourceNote, isNot(contains('مسودة')));
         expect(l.sourceNote, contains('ورقة المراجعة 15'));
         expect(l.sourceNote, contains('التفسير الميسّر'));
         expect(l.steps.last.type, StepType.reward);
@@ -233,8 +239,8 @@ void main() {
       }
     });
 
-    test('the same draft for 8-11 and 12-14', () {
-      for (final f in drafts.where((f) => f.path.contains('td_n_'))) {
+    test('the same lesson for 8-11 and 12-14', () {
+      for (final f in files.where((f) => f.path.contains('td_n_'))) {
         final n = read(f);
         final m = read(File(f.path.replaceFirst('td_n_', 'td_m_')));
         expect(m['band'], 'murahiqun');
@@ -246,7 +252,7 @@ void main() {
 
     test('the right answer is not always the first option', () {
       final at = <int, int>{};
-      for (final f in drafts.where((f) => f.path.contains('td_n_'))) {
+      for (final f in files.where((f) => f.path.contains('td_n_'))) {
         for (final s in Lesson.fromJsonString(f.readAsStringSync())
             .steps
             .where((s) => s.type == StepType.choose)) {
@@ -256,6 +262,27 @@ void main() {
       final total = at.values.fold<int>(0, (a, b) => a + b);
       expect(at.keys.toSet(), {0, 1, 2});
       expect(at[0]! * 2, lessThan(total), reason: '$at');
+    });
+
+    test('the app lists them in «وقفات تدبّر» for 8-14 only', () async {
+      final repo = LessonRepository();
+      for (final (band, p) in [
+        (AgeBand.nashia, 'n'),
+        (AgeBand.murahiqun, 'm'),
+      ]) {
+        final ls = await repo.bySection(SectionIds.tadabbur, band);
+        expect([
+          for (final l in ls) l.id
+        ], [
+          for (var i = 1; i <= 10; i++)
+            'td_${p}_${i.toString().padLeft(2, '0')}',
+        ]);
+        expect(ls.first.title, 'سورة الفاتحة');
+        expect(ls.last.title, 'سورة الضحى');
+      }
+      for (final band in [AgeBand.buraem, AgeBand.atfal]) {
+        expect(await repo.bySection(SectionIds.tadabbur, band), isEmpty);
+      }
     });
   });
 

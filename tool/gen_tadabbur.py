@@ -15,9 +15,10 @@
   (لا تُعرض في التطبيق).
 ثم أسئلة فهم من التفسير الميسّر، ولعبة توصيل أو ترتيب، وسؤال عمل من حياة الطفل.
 
-DRAFTS (01–10): الفاتحة، والفلق والناس، والإخلاص، والماعون، والهمزة، والعصر،
-والتكاثر، والزلزلة، والشرح، والضحى. مسودات مخفية في content/drafts/tadabbur
-بانتظار ورقة المراجعة 15، فلا تصل للأطفال قبل موافقة المراجع الشرعي.
+LESSONS (01–10): الفاتحة، والفلق والناس، والإخلاص، والماعون، والهمزة، والعصر،
+والتكاثر، والزلزلة، والشرح، والضحى. وافق عليها المراجع الشرعي كما هي (ورقة المراجعة
+15، 23 ديسمبر 2026)، وتُكتب في assets/content/lessons، فأي تغيير في الشرح أو الأسئلة
+يُعرض عليه قبل أن يصل للأطفال.
 
 موضع الإجابة الصحيحة بين الخيارات يُحسب من نص السؤال (placed في gen_fiqh.py).
 """
@@ -27,12 +28,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gen_fiqh import R, REWARD, ask, match, order, placed, read  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DRAFTS_OUT = os.path.join(ROOT, 'content/drafts/tadabbur')
+OUT = os.path.join(ROOT, 'assets/content/lessons')
 
 EVIDENCE = ('آيات من سور قصيرة تُعرض من المصحف بالمرجع (Tanzil عبر AlQuran Cloud) بتلاوة الشيخ '
             'محمد أيوب، ومعنى كل آية من «التفسير الميسّر» (مجمع الملك فهد لطباعة المصحف الشريف) '
             'كما هو في assets/content/tafsir، والشرح لا يزيد عليه. ')
-DRAFT_SOURCE = EVIDENCE + 'الشرح والأسئلة مسودة بانتظار المراجع الشرعي (ورقة المراجعة 15).'
+SOURCE = EVIDENCE + ('الشرح والأسئلة روجعت شرعيًا ووُوفق عليها (ورقة المراجعة 15، 23 ديسمبر 2026، '
+                     'بتأكيد صاحب المشروع).')
 
 
 def ayah(s, n, words, check, prompt):
@@ -41,7 +43,8 @@ def ayah(s, n, words, check, prompt):
             'prompt': prompt, 'meaning': True}
 
 
-DRAFTS = [
+# وافق عليها المراجع كما هي (ورقة المراجعة 15، 23 ديسمبر 2026).
+LESSONS = [
     ('01', 'سورة الفاتحة', 'نقرؤها في كل ركعة', '📖', [
         read('نقرأ سورة الفاتحة في كل ركعة من صلاتنا، فما أجمل أن نفهم ما نقوله لربنا! نقف في '
              'هذا الدرس مع ثلاث آيات منها، ونقرأ معنى كل آية من «التفسير الميسّر».'),
@@ -285,8 +288,8 @@ def write(out, lessons, level, source, verified):
 
 
 def main():
-    write(DRAFTS_OUT, DRAFTS, 1, DRAFT_SOURCE, False)
-    print(f'{2 * len(DRAFTS)} مسودة في {os.path.relpath(DRAFTS_OUT, ROOT)}')
+    write(OUT, LESSONS, 1, SOURCE, True)
+    print(f'{2 * len(LESSONS)} درسًا في {os.path.relpath(OUT, ROOT)}')
 
 
 if __name__ == '__main__':
