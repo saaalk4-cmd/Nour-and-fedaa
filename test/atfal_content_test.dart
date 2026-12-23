@@ -105,16 +105,29 @@ void moreContentTests() {
       expect(ls.where((l) => l.level == 1).length, 3, reason: b.name);
       expect(ls.where((l) => l.level == 2).length, 3, reason: b.name);
       expect(ls.where((l) => l.level == 3).length, 3, reason: b.name);
-      // «عربيتي المتقدمة»: ستة دروس (ثلاثة أولى ثم ثلاثة بعدها).
-      expect(ls.where((l) => l.level == 4).length, 6, reason: b.name);
+      // «عربيتي المتقدمة»: عشرة دروس (ثلاثة أولى، ثم ثلاثة، ثم أربعة).
+      expect(ls.where((l) => l.level == 4).length, 10, reason: b.name);
       // الترتيب: كل مستوى بعد الذي قبله.
       final levels = [for (final l in ls) l.level];
       expect(levels, [...levels]..sort(), reason: b.name);
     }
   });
 
-  test('advanced Arabic (level 4): educational, correct answers, voiced',
-      () async {
+  test(
+      'advanced Arabic (level 4): educational, correct answers, voiced '
+      'or waiting for voice', () async {
+    // الدروس الأربعة الأخيرة لكل فئة (l4c) نصّ بلا صوت حتى يتجدد رصيد
+    // ElevenLabs (12 يناير 2027)، ثم تُنطق كباقي المستوى وتخرج من هنا.
+    const waitingForVoice = {
+      'n_arabic_l4c_alif',
+      'n_arabic_l4c_atf',
+      'n_arabic_l4c_muradif',
+      'n_arabic_l4c_tanween',
+      'm_arabic_l4c_ajlihi',
+      'm_arabic_l4c_kinaya',
+      'm_arabic_l4c_nida',
+      'm_arabic_l4c_tamyiz',
+    };
     final want = {
       'n_arabic_l4_ishara': ['هذا', 'هذه', 'هاتان', 'ذلك'],
       'n_arabic_l4_mawsul': ['الذي', 'التي', 'الذين', 'اللذان'],
@@ -138,7 +151,26 @@ void moreContentTests() {
         'ما أحسنَ السماءَ!'
       ],
       'm_arabic_l4b_majhul': ['فُتِحَ', 'الزجاجُ', 'الدرسُ', 'يُكتَبُ'],
+      'n_arabic_l4c_alif': ['رمى', 'دعا', 'مشى', 'علا'],
+      'n_arabic_l4c_atf': [
+        'جاء الاثنان',
+        'بعد وصوله مباشرة',
+        'ثمّ',
+        'أو',
+      ],
+      'n_arabic_l4c_muradif': ['معناها واحد', 'القلب', 'الليث', 'المطر'],
+      'n_arabic_l4c_tanween': ['تُنطق ولا تُكتب', 'قلمًا', 'شجرةً', 'سماءً'],
+      'm_arabic_l4c_ajlihi': ['استعدادًا', 'لماذا؟', 'إكرامًا', 'مفعول لأجله'],
+      'm_arabic_l4c_kinaya': [
+        'الأمانة',
+        'الكرم',
+        'شهرته',
+        'المعنى الحقيقي أيضًا',
+      ],
+      'm_arabic_l4c_nida': ['يا', 'خالدُ', 'طالبَ', 'يا أيّها الطالبُ'],
+      'm_arabic_l4c_tamyiz': ['قماشًا', 'ماءً', 'طالبًا', 'حال'],
     };
+    expect(waitingForVoice.difference(want.keys.toSet()), isEmpty);
     for (final e in want.entries) {
       final l = await repo.byId(e.key);
       expect(l.level, 4, reason: e.key);
@@ -148,17 +180,22 @@ void moreContentTests() {
       expect([for (final s in qs) s.options[s.answer]], e.value, reason: e.key);
       for (final s in qs) {
         expect(s.options.toSet().length, s.options.length, reason: e.key);
-        // السؤال وحده يُنطق (درس قراءة)، والتوقيت يطابق كلماته.
-        expect(s.audio, isNotNull, reason: '${e.key}: ${s.question}');
-        expect(s.audioMarks?.length, s.leadWords,
-            reason: '${e.key}: ${s.question}');
+        if (waitingForVoice.contains(e.key)) {
+          expect(s.audio, isNull, reason: '${e.key}: ${s.question}');
+          expect(s.audioMarks, isNull, reason: '${e.key}: ${s.question}');
+        } else {
+          // السؤال وحده يُنطق (درس قراءة)، والتوقيت يطابق كلماته.
+          expect(s.audio, isNotNull, reason: '${e.key}: ${s.question}');
+          expect(s.audioMarks?.length, s.leadWords,
+              reason: '${e.key}: ${s.question}');
+        }
         // سطر القاعدة بعد الإجابة: قصير يتسع للوحة الرد على الهاتف.
         expect(s.tip, isNotNull, reason: '${e.key}: ${s.question}');
         expect(s.tip!.length, lessThanOrEqualTo(90), reason: s.tip);
       }
     }
-    // الدروس الثلاثة الأولى ثم ما أضيف بعدها (l4b)، فتأتي الاستعارة بعد
-    // التشبيه الذي تُبنى عليه، في القسم وفي «الدرس التالي».
+    // الدروس الثلاثة الأولى ثم ما أضيف بعدها (l4b ثم l4c)، فتأتي الاستعارة
+    // ثم الكناية بعد التشبيه الذي تُبنى عليه، في القسم وفي «الدرس التالي».
     final m4 = [
       for (final l in await repo.bySection('arabic', AgeBand.murahiqun))
         if (l.level == 4) l.id
@@ -170,6 +207,26 @@ void moreContentTests() {
       'm_arabic_l4b_istiara',
       'm_arabic_l4b_majhul',
       'm_arabic_l4b_taajjub',
+      'm_arabic_l4c_ajlihi',
+      'm_arabic_l4c_kinaya',
+      'm_arabic_l4c_nida',
+      'm_arabic_l4c_tamyiz',
+    ]);
+    final n4 = [
+      for (final l in await repo.bySection('arabic', AgeBand.nashia))
+        if (l.level == 4) l.id
+    ];
+    expect(n4, [
+      'n_arabic_l4_ishara',
+      'n_arabic_l4_mawsul',
+      'n_arabic_l4_taa',
+      'n_arabic_l4b_hamza',
+      'n_arabic_l4b_nafy',
+      'n_arabic_l4b_zarf',
+      'n_arabic_l4c_alif',
+      'n_arabic_l4c_atf',
+      'n_arabic_l4c_muradif',
+      'n_arabic_l4c_tanween',
     ]);
   });
 
@@ -205,8 +262,8 @@ void moreContentTests() {
         }
       }
     }
-    // المستويات الأربعة كلها: 56 سؤالًا للأطفال، و64 للناشئة، و63 للمراهقين.
-    expect(n, 183);
+    // المستويات الأربعة كلها: 56 سؤالًا للأطفال، و80 للناشئة، و79 للمراهقين.
+    expect(n, 215);
   });
 
   test('a 💡 line names the right picture and spells the word', () async {
