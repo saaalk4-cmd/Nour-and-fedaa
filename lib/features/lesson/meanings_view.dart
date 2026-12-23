@@ -101,3 +101,65 @@ class AyahMeaning extends ConsumerWidget {
     );
   }
 }
+
+/// عنوان معنى الآية: «معناها» لآية واحدة، أو الآيات التي يشرحها المعنى معًا.
+String meaningTitle(int first, int last) => first == last
+    ? 'معناها في التفسير الميسّر'
+    : last - first == 1
+        ? 'معنى الآيتين ${displayDigits(first)} و${displayDigits(last)} في التفسير الميسّر'
+        : 'معنى الآيات ${displayDigits(first)}–${displayDigits(last)} في التفسير الميسّر';
+
+/// معنى الآية تحت شرحها في دروس التدبّر: نص التفسير الميسّر كما في مصدره،
+/// وعنوان يذكر الآيات التي يشرحها معًا، والمصدر تحته.
+class TafsirMeaningCard extends ConsumerWidget {
+  const TafsirMeaningCard({super.key, required this.surah, required this.ayah});
+
+  final int surah;
+  final int ayah;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final m = ref.watch(meaningsProvider(surah)).valueOrNull;
+    final text = m?.of(ayah);
+    if (m == null || text == null) return const SizedBox.shrink();
+    final (first, last) = m.groupOf(ayah);
+    return Container(
+      key: const Key('tafsir_meaning'),
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF5F0FF),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: const Color(0xFFD9CCF5), width: 1.5),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const EmojiOrText('📘', size: 24),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(meaningTitle(first, last),
+                    key: const Key('tafsir_meaning_title'),
+                    style: const TextStyle(
+                        color: AppColors.navy,
+                        fontSize: 17,
+                        fontWeight: FontWeight.w800)),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(text,
+              key: const Key('tafsir_meaning_text'),
+              style: const TextStyle(
+                  color: AppColors.navy, fontSize: 17, height: 1.8)),
+          const SizedBox(height: 4),
+          Text(m.source,
+              style: TextStyle(
+                  color: AppColors.navy.withValues(alpha: 0.55), fontSize: 12)),
+        ],
+      ),
+    );
+  }
+}

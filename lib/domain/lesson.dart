@@ -24,8 +24,8 @@ enum StepType {
 
   /// آية بالمرجع ([LessonStep.surah] و[LessonStep.ayah]) من المصدر نفسه، بكلمات
   /// ملوّنة ([LessonStep.words]) وتلاوتها، وتحتها الشرح ([LessonStep.prompt]).
-  /// لدروس التجويد (المثال) والفقه (الدليل، وقد يكون مقطعًا [LessonStep.span]):
-  /// النص من المصحف لا يُكتب يدويًا.
+  /// لدروس التجويد (المثال) والفقه (الدليل، وقد يكون مقطعًا [LessonStep.span])
+  /// والتدبّر (ومعها معنى الآية [LessonStep.meaning]): النص من المصحف لا يُكتب يدويًا.
   ayah,
 }
 
@@ -54,6 +54,7 @@ class LessonStep {
     this.ayah = 0,
     this.words = const [],
     this.span,
+    this.meaning = false,
   });
 
   final StepType type;
@@ -68,6 +69,10 @@ class LessonStep {
   /// فتظهر الكلمات بينهما وحدها و«…» مكان المحذوف، كما تُذكر الآية دليلًا في
   /// كتب الفقه. null = الآية كاملة. الكلمات الملوّنة داخل المقطع.
   final (int, int)? span;
+
+  /// خطوة ayah في دروس التدبّر: يظهر تحت الشرح معنى الآية من «التفسير الميسّر»
+  /// كما هو في assets/content/tafsir (لسور المنهج)، بمصدره. لا يُكتب المعنى هنا.
+  final bool meaning;
 
   /// عدد مرات الترديد (لخطوة repeat).
   final int times;
@@ -232,6 +237,10 @@ class LessonStep {
         (j['prompt'] is! String || (j['prompt'] as String).trim().isEmpty)) {
       throw const FormatException('خطوة آية بلا شرح');
     }
+    final meaning = j['meaning'];
+    if (meaning != null && (meaning is! bool || type != StepType.ayah)) {
+      throw const FormatException('معنى الآية لخطوة آية فقط (true أو false)');
+    }
     final tip = j['tip'] as String?;
     if (tip != null && (type != StepType.choose || tip.trim().isEmpty)) {
       throw const FormatException('سطر القاعدة لخطوة اختيار فقط، وبنص');
@@ -275,6 +284,7 @@ class LessonStep {
       ayah: ayah,
       words: words,
       span: span,
+      meaning: meaning == true,
     );
   }
 }

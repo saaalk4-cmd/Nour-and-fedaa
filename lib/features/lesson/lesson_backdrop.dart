@@ -24,13 +24,14 @@ Color sectionAccent(String? section) {
 String lessonArt({String? section, String? sourceType}) {
   final s = (section ?? '').replaceFirst('t_', '');
   switch (s) {
-    case 'quran' || 'listen':
+    // الأقسام الفرعية برسمة القسم الذي تتبعه: التجويد والتدبّر في «قرآني».
+    case 'quran' || 'listen' || 'tajweed' || 'tadabbur':
       return 'quran';
     case 'arabic' || 'letters':
       return 'arabic';
     case 'akhlaq' || 'adab':
       return 'akhlaq';
-    case 'prayer' || 'salah':
+    case 'prayer' || 'salah' || 'fiqh':
       return 'prayer';
     case 'adhkar' || 'ramadan':
       return 'adhkar';

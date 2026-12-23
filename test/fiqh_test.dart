@@ -334,7 +334,7 @@ void main() {
       expect(
           subSectionsOf(SectionIds.prayer).map((s) => s.id), [SectionIds.fiqh]);
       expect(subSectionsOf(SectionIds.quran).map((s) => s.id),
-          [SectionIds.tajweed]);
+          [SectionIds.tajweed, SectionIds.tadabbur]);
       expect(subSectionsOf(SectionIds.arabic), isEmpty);
     });
 

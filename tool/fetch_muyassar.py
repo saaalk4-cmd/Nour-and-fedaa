@@ -14,9 +14,14 @@ OUT = os.path.join(ROOT, 'assets', 'content', 'tafsir')
 API = 'https://api.alquran.cloud/v1/surah/{n}/editions/quran-uthmani,ar.muyassar'
 
 
-# خطوات الحفظ وحدها تعرض المعاني؛ أما الآية دليلًا أو مثالًا (ayah، أو choose
-# على آية في التجويد والفقه) فلا تحتاج تفسير سورتها كلها.
+# خطوات الحفظ تعرض المعاني، وخطوة الآية التي تعرض معناها ("meaning" في دروس
+# التدبّر)؛ أما الآية دليلًا أو مثالًا (ayah، أو choose على آية في التجويد والفقه)
+# فلا تحتاج تفسير سورتها كلها.
 MEMORIZE = ('surah', 'order')
+
+
+def shows_meaning(st):
+    return st.get('type') in MEMORIZE or (st.get('type') == 'ayah' and st.get('meaning') is True)
 
 
 def curriculum_surahs():
@@ -24,7 +29,7 @@ def curriculum_surahs():
     for f in glob.glob(os.path.join(ROOT, 'assets', 'content', 'lessons', '*.json')):
         with open(f, encoding='utf-8') as fh:
             for st in json.load(fh)['steps']:
-                if st.get('surah') and st.get('type') in MEMORIZE:
+                if st.get('surah') and shows_meaning(st):
                     s.add(st['surah'])
     return sorted(s)
 

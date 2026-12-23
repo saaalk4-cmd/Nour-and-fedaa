@@ -17,6 +17,21 @@ class SurahMeanings {
   String? of(int ayah) =>
       ayah >= 1 && ayah <= meanings.length ? meanings[ayah - 1] : null;
 
+  /// أول آية وآخر آية يشرحها معنى [ayah]: التفسير الميسّر يشرح آيات متتالية
+  /// معًا أحيانًا، فيتكرر النص نفسه لكل منها كما في المصدر.
+  (int, int) groupOf(int ayah) {
+    final text = of(ayah);
+    if (text == null) return (ayah, ayah);
+    var first = ayah, last = ayah;
+    while (first > 1 && meanings[first - 2] == text) {
+      first--;
+    }
+    while (last < meanings.length && meanings[last] == text) {
+      last++;
+    }
+    return (first, last);
+  }
+
   factory SurahMeanings.fromJson(Map<String, dynamic> j) {
     final m = (j['meanings'] as List<dynamic>? ?? const []).cast<String>();
     final source = j['source'] as String?;

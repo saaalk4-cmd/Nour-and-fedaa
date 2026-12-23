@@ -375,6 +375,9 @@ void main() {
                     for (var i = 1; i <= tajweed; i++)
                       lessonFor(SectionIds.tajweed, band, 'tj_$i'),
                   ]),
+          // «وقفات تدبّر» مدخل آخر في «قرآني»، يُختبر في tadabbur_test.
+          sectionLessonsProvider((section: SectionIds.tadabbur, band: band))
+              .overrideWith((_) async => const <Lesson>[]),
         ],
         child: MaterialApp.router(routerConfig: router),
       ));

@@ -61,7 +61,7 @@ class SectionScreen extends ConsumerWidget {
                       cards: sectionId == SectionIds.adhkar && !textFree,
                       recite: sectionId == SectionIds.quran && !textFree,
                       // الأقسام الفرعية للناشئة والمراهقين (8–14):
-                      // «أحكام التجويد» في «قرآني»، و«فقه عباداتي» في «صلاتي».
+                      // «أحكام التجويد» و«وقفات تدبّر» في «قرآني»، و«فقه عباداتي» في «صلاتي».
                       subBand: child?.band() == AgeBand.nashia ||
                               child?.band() == AgeBand.murahiqun
                           ? child?.band()
@@ -316,9 +316,9 @@ String lessonCountLabel(int n) => switch (n) {
       _ => '${displayDigits(n)} درسًا',
     };
 
-/// مدخل قسم فرعي داخل قسمه (8–14): «أحكام التجويد» في «قرآني»، و«فقه عباداتي»
-/// في «صلاتي». لا يظهر إلا حين توجد دروسه في التطبيق، أي بعد أن يعتمدها المراجع
-/// الشرعي، فيفتح قسمه.
+/// مدخل قسم فرعي داخل قسمه (8–14): «أحكام التجويد» و«وقفات تدبّر» في «قرآني»،
+/// و«فقه عباداتي» في «صلاتي». لا يظهر إلا حين توجد دروسه في التطبيق، أي بعد أن
+/// يعتمدها المراجع الشرعي، فيفتح قسمه.
 class SubSectionEntryTile extends ConsumerWidget {
   const SubSectionEntryTile({super.key, required this.id, required this.band});
 

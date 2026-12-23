@@ -57,9 +57,12 @@ void main() {
     for (final f in Directory('assets/content/lessons').listSync()) {
       final j = jsonDecode(File(f.path).readAsStringSync());
       for (final st in j['steps'] as List) {
-        // سور الحفظ (خطوة السورة ولعبة ترتيب آياتها)؛ الآية دليلًا أو مثالًا
-        // في التجويد والفقه لا تحتاج تفسير سورتها كلها.
-        if ((st['type'] == 'surah' || st['type'] == 'order') &&
+        // سور الحفظ (خطوة السورة ولعبة ترتيب آياتها)، والآية التي يظهر معناها
+        // تحتها في دروس التدبّر؛ الآية دليلًا أو مثالًا في التجويد والفقه لا
+        // تحتاج تفسير سورتها كلها.
+        if ((st['type'] == 'surah' ||
+                st['type'] == 'order' ||
+                (st['type'] == 'ayah' && st['meaning'] == true)) &&
             st['surah'] is int &&
             st['surah'] > 0) {
           used.add(st['surah']);

@@ -10,6 +10,7 @@ import '../../data/quran/quran_source.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/ayah_words.dart';
 import '../../domain/lesson.dart';
+import 'meanings_view.dart';
 
 /// لون كلمات المثال في دروس التجويد: أخضر غامق على خلفية نعناعية.
 const kAyahMarkColor = Color(0xFF17694A);
@@ -211,7 +212,8 @@ TextSpan ayahSpan(Ayah a, List<int> words, {(int, int)? span}) {
   ]);
 }
 
-/// خطوة آية: البطاقة، وتحتها شرح الحكم مع الفانوس، ومصدر النص والتلاوة.
+/// خطوة آية: البطاقة، وتحتها شرح الحكم مع الفانوس، ومعنى الآية من التفسير
+/// الميسّر في دروس التدبّر ([LessonStep.meaning])، ومصدر النص والتلاوة.
 /// «التالي» ظاهر من الأول: الطفل يقدر يقرأ الشرح من غير ما يسمع (أو بلا إنترنت).
 class AyahStepView extends StatelessWidget {
   const AyahStepView({super.key, required this.step, required this.next});
@@ -263,6 +265,10 @@ class AyahStepView extends StatelessWidget {
                     ),
                   ],
                 ),
+                if (step.meaning) ...[
+                  const SizedBox(height: 14),
+                  TafsirMeaningCard(surah: step.surah, ayah: step.ayah),
+                ],
                 const SizedBox(height: 16),
                 Text('$kQuranTextAttribution\n$kQuranAudioAttribution',
                     textAlign: TextAlign.center,
