@@ -5,6 +5,7 @@
     python3 -I tool/fiqh_check.py          # check: يفشل عند أي خطأ
     python3 -I tool/fiqh_check.py show     # كل خطوة، والكلمات الملوّنة من المصحف
     python3 -I tool/fiqh_check.py sheet    # Markdown لورقة المراجعة (مع التفسير الميسّر)
+    python3 -I tool/fiqh_check.py sheet drafts   # الورقة للمسودات وحدها
 
 الدروس: assets/content/lessons/fq_*.json، ومسودات جديدة إن وُجدت في content/drafts/fiqh.
 في كل خطوة على آية (ayah، أو choose على آية) تتحقق الأداة أن:
@@ -143,9 +144,11 @@ def muyassar(s, n):
     return data['text'].strip()
 
 
-def sheet():
+def sheet(drafts_only=False):
     seen = set()
-    for _, d in lessons():
+    for path, d in lessons():
+        if drafts_only and 'drafts' not in path:
+            continue
         key = d['id'].split('_', 2)[-1]
         if key in seen:  # الدرس نفسه للناشئة والمراهقين: يُطبع مرة
             continue
@@ -221,7 +224,7 @@ def main():
     if mode == 'show':
         print('\n'.join(out))
     elif mode == 'sheet':
-        sheet()
+        sheet(drafts_only='drafts' in sys.argv[2:])
     for e in errs:
         print('✗', e)
     print(f'{len(ids)} درس، {n_steps} خطوة على آية، {len(errs)} خطأ')
