@@ -18,7 +18,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 /// «فقه عباداتي»: مقطع الآية دليلًا (span)، ودروس الأحكام المتفق عليها التي
-/// اعتمدها المراجع الشرعي (ورقة المراجعة 13)، ومدخلها في «صلاتي».
+/// اعتمدها المراجع الشرعي (ورقتا المراجعة 13 و14)، ومدخلها في «صلاتي».
 List<Map<String, dynamic>> _fixture(int n) =>
     ((jsonDecode(File('test/fixtures/alquran_surah_$n.json').readAsStringSync())
             as Map<String, dynamic>)['data'] as List)
@@ -179,17 +179,23 @@ void main() {
     Map<String, dynamic> read(File f) =>
         jsonDecode(f.readAsStringSync()) as Map<String, dynamic>;
 
-    test('ten approved lessons per band, each a valid lesson', () {
-      expect(files, hasLength(20));
+    test('twenty approved lessons per band, each a valid lesson', () {
+      expect(files, hasLength(40));
       final bands = <String, int>{};
       for (final f in files) {
         final j = read(f);
         final l = Lesson.fromJsonString(f.readAsStringSync());
-        // وافق عليها المراجع الشرعي كما هي (ورقة المراجعة 13، 18 ديسمبر 2026).
+        // وافق عليها المراجع الشرعي كما هي: الدروس 1–10 في ورقة المراجعة 13
+        // (18 ديسمبر 2026)، و«فقه عباداتي 2» (11–20) في ورقة المراجعة 14
+        // (23 ديسمبر 2026) بالمستوى الثاني.
+        final second = int.parse(l.id.split('_').last) > 10;
         expect(j['content_verified'], isTrue, reason: f.path);
         expect(l.section, SectionIds.fiqh);
+        expect(l.level, second ? 2 : 1, reason: l.id);
         expect(l.sourceType, 'scholars');
-        expect(l.sourceNote, contains('ورقة المراجعة 13'));
+        expect(l.sourceNote,
+            contains(second ? 'ورقة المراجعة 14' : 'ورقة المراجعة 13'),
+            reason: l.id);
         expect(l.sourceNote, isNot(contains('مسودة')));
         expect(l.sourceNote, contains('متفق عليها'));
         expect(l.steps.last.type, StepType.reward);
@@ -206,7 +212,7 @@ void main() {
               reason: '${l.id} ${s.hadith}');
         }
       }
-      expect(bands, {'nashia': 10, 'murahiqun': 10});
+      expect(bands, {'nashia': 20, 'murahiqun': 20});
     });
 
     test('the same lesson for 8-10 and 11-14', () {
@@ -238,6 +244,9 @@ void main() {
             expect(quranMarks.hasMatch(text), isFalse,
                 reason: '${l.id}: $text');
           }
+          if (s.tip != null) {
+            expect(s.tip!.length, lessThanOrEqualTo(90), reason: s.tip);
+          }
           // آية الوضوء (المائدة 6) طويلة: تُعرض مقطعًا دائمًا.
           if (s.surah == 5 && s.ayah == 6) {
             expect(s.span, isNotNull, reason: l.id);
@@ -245,93 +254,8 @@ void main() {
         }
       }
     });
-  });
-
-  group('«فقه عباداتي 2»: drafts waiting for review sheet 14', () {
-    final drafts = Directory('content/drafts/fiqh')
-        .listSync()
-        .whereType<File>()
-        .where((f) => f.path.endsWith('.json'))
-        .toList()
-      ..sort((a, b) => a.path.compareTo(b.path));
-    Map<String, dynamic> read(File f) =>
-        jsonDecode(f.readAsStringSync()) as Map<String, dynamic>;
-
-    test('ten hidden drafts per band, outside the app, each a valid lesson',
-        () {
-      final ids = [for (final f in drafts) read(f)['id']];
-      expect(ids, [
-        for (final p in ['m', 'n'])
-          for (var i = 11; i <= 20; i++) 'fq_${p}_$i',
-      ]);
-      for (final f in drafts) {
-        final j = read(f);
-        final l = Lesson.fromJsonString(f.readAsStringSync());
-        // مسودة لم يراجعها الشيخ بعد: لا تصل للأطفال، ولا ملف لها في التطبيق.
-        expect(j['content_verified'], isFalse, reason: l.id);
-        expect(
-            File('assets/content/lessons/${l.id}.json').existsSync(), isFalse,
-            reason: l.id);
-        expect(l.section, SectionIds.fiqh);
-        expect(l.level, 2);
-        expect(l.sourceType, 'scholars');
-        expect(l.sourceNote, contains('مسودة'));
-        expect(l.sourceNote, contains('ورقة المراجعة 14'));
-        expect(l.sourceNote, contains('متفق عليها'));
-        expect(l.steps.last.type, StepType.reward);
-        expect(l.steps.where((s) => s.ayah > 0), isNotEmpty, reason: l.id);
-        for (final s in (j['steps'] as List).cast<Map<String, dynamic>>()) {
-          if (s.containsKey('ayah')) {
-            expect(s['check'], isA<List>(), reason: '${l.id} $s');
-          }
-        }
-        for (final s in l.steps.where((s) => s.type == StepType.hadith)) {
-          expect(File('assets/content/hadith/${s.hadith}.json').existsSync(),
-              isTrue,
-              reason: '${l.id} ${s.hadith}');
-        }
-        final quranMarks = RegExp('[ٱۖ-ۭ]');
-        for (final s in l.steps) {
-          for (final text in [
-            s.prompt,
-            s.question,
-            ...s.options,
-            ...s.items,
-            for (final p in s.pairs) ...[p.$1, p.$2],
-            s.tip,
-          ]) {
-            if (text == null) continue;
-            expect(quranMarks.hasMatch(text), isFalse,
-                reason: '${l.id}: $text');
-          }
-          if (s.tip != null) {
-            expect(s.tip!.length, lessThanOrEqualTo(90), reason: s.tip);
-          }
-        }
-      }
-    });
-
-    test('the same draft for 8-10 and 11-14', () {
-      for (final f in drafts.where((f) => f.path.contains('fq_n_'))) {
-        final n = read(f);
-        final m = read(File(f.path.replaceFirst('fq_n_', 'fq_m_')));
-        expect(m['band'], 'murahiqun');
-        for (final k in n.keys.where((k) => k != 'id' && k != 'band')) {
-          expect(jsonEncode(m[k]), jsonEncode(n[k]), reason: '${n['id']} $k');
-        }
-      }
-    });
 
     test('the right answer is not always the first option', () {
-      final files = [
-        ...drafts,
-        ...Directory('assets/content/lessons')
-            .listSync()
-            .whereType<File>()
-            .where((f) =>
-                f.uri.pathSegments.last.startsWith('fq_n_') &&
-                f.path.endsWith('.json')),
-      ];
       final at = <int, int>{};
       for (final f in files.where((f) => f.path.contains('fq_n_'))) {
         for (final s in Lesson.fromJsonString(f.readAsStringSync())
