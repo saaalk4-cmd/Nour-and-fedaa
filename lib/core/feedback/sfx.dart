@@ -37,12 +37,18 @@ class Sfx {
 
   static final _players = <SfxSound, AudioPlayer>{};
 
+  /// تُسمع مع غيرها. من يطلب الصوت على أندرويد يُسكت القارئ والراوي نهائيًا، ولا
+  /// يعلم التطبيق، فينتظر الطفل نهاية لا تأتي.
+  static final _mix = AudioContext(
+      android: const AudioContextAndroid(audioFocus: AndroidAudioFocus.none));
+
   static Future<void> play(SfxSound s) async {
     if (silent || !enabled) return;
     _haptic(s);
     try {
       final p = _players[s] ??= quietPlayer()
         ..setPlayerMode(PlayerMode.lowLatency)
+        ..setAudioContext(_mix)
         ..setReleaseMode(ReleaseMode.stop);
       await p.stop();
       await p.play(AssetSource(s.asset), volume: s.volume);

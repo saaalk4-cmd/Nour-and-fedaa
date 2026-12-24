@@ -35,6 +35,26 @@ void main() {
     expect(phone.asked, 0);
   });
 
+  test('touching buttons never silences the reciter', () async {
+    final phone = FakePhoneAudio();
+    Sfx.silent = false;
+    addTearDown(() => Sfx.silent = true);
+    var ended = false;
+    unawaited(AudioQuranPlayer()
+        .playAll(['https://x/1.mp3']).then((_) => ended = true));
+    await real();
+    final reciter = phone.players.single;
+    expect(phone.sounding, {reciter});
+    for (final s in SfxSound.values) {
+      await Sfx.play(s);
+    }
+    expect(phone.sounding, contains(reciter));
+    expect(phone.sounding.length, 1 + SfxSound.values.length);
+    phone.finish(reciter);
+    await real();
+    expect(ended, isTrue);
+  });
+
   test('a recitation asks for no frames, playing or not', () async {
     final phone = FakePhoneAudio();
     final ayahs = <int>[];

@@ -3,8 +3,11 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// هاتف وهمي تحت مشغّل الصوت الحقيقي (audioplayers): يجهّز كل مقطع فورًا ويبدأه،
-/// والاختبار ينهيه أو يعطّله. ويعدّ ما يُطلب منه.
+/// هاتف أندرويد وهمي تحت مشغّل الصوت الحقيقي (audioplayers): يجهّز كل مقطع فورًا
+/// ويبدأه، والاختبار ينهيه أو يعطّله.
+///
+/// وكأندرويد (WrappedPlayer.kt): من طلب الصوت (audio focus) سكت من كان معه، ولا
+/// يُبلَّغ التطبيق، ولا ينتهي مقطعٌ سكت.
 class FakePhoneAudio {
   FakePhoneAudio() {
     _answer('xyz.luan/audioplayers.global', (_) => null);
@@ -16,6 +19,15 @@ class FakePhoneAudio {
         case 'create':
           players.add(id);
           _answer('$_events$id', (_) => null);
+        case 'setAudioContext':
+          _mixes[id] = (call.arguments as Map)['audioFocus'] == 0;
+        case 'resume':
+          if (!(_mixes[id] ?? false)) {
+            sounding.removeWhere((other) => !(_mixes[other] ?? false));
+          }
+          sounding.add(id);
+        case 'pause' || 'stop' || 'release' || 'dispose':
+          sounding.remove(id);
         case 'setSourceUrl':
           _send(
               id,
@@ -44,12 +56,22 @@ class FakePhoneAudio {
   /// كل مشغّل أنشأه التطبيق، بترتيبها.
   final players = <String>[];
 
+  /// ما يُسمع الآن.
+  final sounding = <String>{};
+
+  /// من لا يطلب الصوت لنفسه: يُسمع مع غيره. (مشغّلات اللمس تبقى بين الاختبارات.)
+  static final _mixes = <String, bool>{};
+
   /// كم مرة سُئل الهاتف: أين وصل المقطع؟
   int asked = 0;
 
-  /// انتهى مقطع آخر مشغّل. الأصوات القصيرة (SoundPool) لا يعلن أندرويد نهايتها.
-  void finish() => _send(players.last,
-      _codec.encodeSuccessEnvelope({'event': 'audio.onComplete'}));
+  /// وصل [player] (آخر مشغّل) إلى آخر مقطعه، إن كان يُسمع. الأصوات القصيرة
+  /// (SoundPool) لا يعلن أندرويد نهايتها.
+  void finish([String? player]) {
+    final id = player ?? players.last;
+    if (!sounding.remove(id)) return;
+    _send(id, _codec.encodeSuccessEnvelope({'event': 'audio.onComplete'}));
+  }
 
   void fail() => _send(players.last,
       _codec.encodeErrorEnvelope(code: 'AndroidAudioError', message: 'broke'));
