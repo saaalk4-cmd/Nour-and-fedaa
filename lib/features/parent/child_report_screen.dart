@@ -296,7 +296,7 @@ class ChildReportScreen extends ConsumerWidget {
                     key: const Key('report_course_level'), style: t.bodyMedium),
                 const SizedBox(height: 4),
                 Text(
-                  'أنهى ${displayDigits(r.course!.completed)} من ${displayDigits(r.course!.total)} حصة',
+                  'الحصص المكتملة: ${displayDigits(r.course!.completed)} من ${displayDigits(r.course!.total)}',
                   key: const Key('report_course_progress'),
                   style: t.titleMedium,
                 ),
@@ -348,7 +348,7 @@ class ChildReportScreen extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                  'تقدّمه في كل قسم من أقسام سنّه. المهارة الأضعف يقترحها التطبيق أولًا.',
+                  'التقدّم في أقسام هذا السن. والمهارة الأضعف يقترحها التطبيق أولًا.',
                   style: t.bodySmall),
               const SizedBox(height: 10),
               if (r.skills.isEmpty)
@@ -652,13 +652,13 @@ Widget _hifzCard(
         ),
         const SizedBox(height: 10),
         if (now.isNotEmpty)
-          Text('يتدرّب الآن على: ${now.take(4).map((l) => l.name).join('، ')}',
+          Text('التدريب الآن على: ${now.take(4).map((l) => l.name).join('، ')}',
               key: const Key('report_hifz_now'),
               style: t.titleSmall?.copyWith(height: 1.6)),
         Text(
             toddler
-                ? 'اسمع منه السورة غيبًا ثم ضع ختمها، فيجدها منوّرة في «سماء حفظي» حين يكبر.'
-                : 'اسمع منه السورة غيبًا ثم ضع ختمها، فيراه على فانوسها في «سماء حفظي».',
+                ? 'اسمع السورة من طفلك غيبًا ثم ضع ختمها، فيجدها منوّرة في «سماء حفظي» حين يكبر.'
+                : 'اسمع السورة من طفلك غيبًا ثم ضع ختمها، فيراه على فانوسها في «سماء حفظي».',
             style: t.bodyMedium?.copyWith(height: 1.6)),
         const SizedBox(height: 10),
         OutlinedButton.icon(
@@ -689,7 +689,7 @@ Widget _storiesCard(TextTheme t, ChildReport r) {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (last == null)
-          Text('لم يُتمّ قصة بعد. قصة مع الراوي قبل النوم بداية لطيفة.',
+          Text('لم تكتمل قصة بعد. قصة مع الراوي قبل النوم بداية لطيفة.',
               style: t.bodyMedium?.copyWith(height: 1.6))
         else ...[
           Wrap(
@@ -710,7 +710,7 @@ Widget _storiesCard(TextTheme t, ChildReport r) {
           ),
           if (last.lesson case final lesson?) ...[
             const SizedBox(height: 12),
-            Text('حدّثه عن «${last.title}» واسأله: ماذا تعلّمت منها؟',
+            Text('تحدّثا عن «${last.title}»، واسأل طفلك: ماذا تعلّمت منها؟',
                 style: t.bodyMedium?.copyWith(fontWeight: FontWeight.w700)),
             const SizedBox(height: 4),
             Text('العبرة: $lesson',
@@ -773,7 +773,7 @@ class _GameRow extends StatelessWidget {
                 Text(g.title, style: t.titleSmall),
                 const SizedBox(height: 4),
                 if (!g.played)
-                  Text('لم يجرّبها بعد',
+                  Text('لم تُجرَّب بعد',
                       style: t.bodySmall?.copyWith(
                           color: AppColors.navy.withValues(alpha: 0.6)))
                 else if (g.levels.isNotEmpty)
@@ -810,7 +810,7 @@ class _LevelStars extends StatelessWidget {
   Widget build(BuildContext context) => Semantics(
         container: true,
         label: stars == 0
-            ? '${_names[level]}: لم يلعبه'
+            ? '${_names[level]}: لم يُلعب بعد'
             : '${_names[level]}: ${displayDigits(stars)} من ${displayDigits(3)} نجوم',
         excludeSemantics: true,
         child: Opacity(

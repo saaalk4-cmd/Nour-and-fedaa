@@ -114,7 +114,7 @@ void main() {
         ['qaida', 'trace', 'balloons', 'words', 'sentences']);
     expect(r.games.firstWhere((g) => g.id == 'sentences').levels, [3, 0, 0]);
     expect(r.games.firstWhere((g) => g.id == 'trace').progress,
-        'كتب 3 من 28 حرفًا');
+        'الحروف المكتوبة: 3 من 28');
     expect(r.games.firstWhere((g) => g.id == 'words').played, isFalse);
   });
 
@@ -158,22 +158,22 @@ void main() {
     for (final id in ['qaida', 'trace', 'balloons', 'words', 'sentences']) {
       expect(find.byKey(Key('report_game_$id')), findsOneWidget, reason: id);
     }
-    expect(find.text('كتب 1 من 28 حرفًا'), findsOneWidget);
+    expect(find.text('الحروف المكتوبة: 1 من 28'), findsOneWidget);
     // القاعدة والبالونات والكلمات لم يلعبها.
-    expect(find.text('لم يجرّبها بعد'), findsNWidgets(3));
+    expect(find.text('لم تُجرَّب بعد'), findsNWidgets(3));
     // نجوم كل مستوى يقرؤها قارئ الشاشة.
     expect(find.bySemanticsLabel('سهل: 3 من 3 نجوم'), findsOneWidget);
-    expect(find.bySemanticsLabel('متوسط: لم يلعبه'), findsOneWidget);
+    expect(find.bySemanticsLabel('متوسط: لم يُلعب بعد'), findsOneWidget);
     expect(
         t.widget<Text>(find.byKey(const Key('report_games_tip'))).data,
-        'أتقن «رتّب الجملة» في المستوى السهل بثلاث نجوم: '
-        'شجّعه على تجربة المستوى المتوسط.');
+        'ثلاث نجوم في المستوى السهل من «رتّب الجملة»! '
+        'شجّع طفلك على تجربة المستوى المتوسط.');
 
     // لم يلعب شيئًا: بداية تناسب عمره.
     await t.pumpWidget(const SizedBox());
     await t.pumpWidget(screen(arabicGameStats(AgeBand.atfal)));
     await t.pumpAndSettle();
-    expect(find.text('لم يجرّبها بعد'), findsNWidgets(5));
+    expect(find.text('لم تُجرَّب بعد'), findsNWidgets(5));
     expect(t.widget<Text>(find.byKey(const Key('report_games_tip'))).data,
         contains('«ركّب اسم الصورة»'));
     semantics.dispose();

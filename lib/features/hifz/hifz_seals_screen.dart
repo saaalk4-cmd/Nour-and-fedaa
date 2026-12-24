@@ -6,7 +6,6 @@ import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
 import '../../data/models/child.dart';
 import '../../data/providers.dart';
-import '../../domain/arabic_count.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/hifz_sky.dart';
 import '../parent/certificate.dart';
@@ -110,7 +109,7 @@ class _Intro extends StatelessWidget {
         children: [
           Text(
               'اسمع السورة من ${kid?.nickname ?? 'طفلك'} غيبًا، ثم ضع ختمها. '
-              'اختم أيضًا ما حفظه قبل التطبيق. الحكم لك وحدك: '
+              'اختم أيضًا ما حُفظ قبل التطبيق. الحكم لك وحدك: '
               'التطبيق يحسب أيام التدريب ولا يختم.',
               style: t.bodyMedium?.copyWith(height: 1.7)),
           const SizedBox(height: 10),
@@ -191,8 +190,8 @@ class _SealRow extends StatelessWidget {
                     l.sealed
                         ? 'خُتمت في ${shortDate(l.sealedOn!)}'
                         : l.days > 0
-                            ? 'تدرّب عليها ${dayCount(l.days)}'
-                                '${l.midway ? '، وأتمّ ${partsOf(l)}' : ''}'
+                            ? 'أيام التدريب: ${displayDigits(l.days)}'
+                                '${l.midway ? '، والمقاطع المكتملة: ${displayDigits(l.done.length)} من ${displayDigits(l.parts)}' : ''}'
                             : ayahCount(l.ayahs),
                     style: t.bodySmall?.copyWith(
                         color: l.sealed

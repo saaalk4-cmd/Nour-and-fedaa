@@ -20,10 +20,10 @@ void main() {
   });
 
   test('skill level labels', () {
-    expect(skillLevelLabel(_s('a', 0, 4)), 'لم يبدأ بعد');
-    expect(skillLevelLabel(_s('a', 1, 4)), 'بدأ فيها');
-    expect(skillLevelLabel(_s('a', 2, 4)), 'يتقدّم جيدًا');
-    expect(skillLevelLabel(_s('a', 4, 4)), 'أتمّها');
+    expect(skillLevelLabel(_s('a', 0, 4)), 'لم تبدأ بعد');
+    expect(skillLevelLabel(_s('a', 1, 4)), 'في البداية');
+    expect(skillLevelLabel(_s('a', 2, 4)), 'تقدّم جيد');
+    expect(skillLevelLabel(_s('a', 4, 4)), 'مكتملة');
   });
 
   test('weekly tip changes by week and fits the age', () {
@@ -80,7 +80,7 @@ void main() {
             of: find.byKey(const Key('skill_prayer')),
             matching: find.byKey(const Key('skill_focus'))),
         findsOneWidget);
-    expect(find.text('يتقدّم جيدًا (3 من 6)'), findsOneWidget);
+    expect(find.text('تقدّم جيد (3 من 6)'), findsOneWidget);
     expect(find.text(weeklyTip(AgeBand.nashia, DateTime(2026, 12, 6))),
         findsOneWidget);
   });

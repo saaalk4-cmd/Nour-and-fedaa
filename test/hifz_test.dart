@@ -1334,7 +1334,7 @@ void main() {
       final w = _World(days: {112: 3});
       await _open(t, w, '/parent/hifz/1');
       expect(_text(t, 'seals_count'), 'ختمت 0 من 38 سورة');
-      expect(find.text('تدرّب عليها 3 أيام'), findsOneWidget);
+      expect(find.text('أيام التدريب: 3'), findsOneWidget);
       await _tap(t, 'seal_1');
       await _tap(t, 'seal_114');
       expect(w.hifz.sealed.keys, [1, 114]);
@@ -1413,7 +1413,7 @@ void main() {
       expect(find.text('الفاتحة وجزء عمّ: خُتمت 1 من 38 سورة'), findsOneWidget);
       // الأقرب إلى الختم أولًا.
       expect(_text(t, 'report_hifz_now'),
-          'يتدرّب الآن على: الفلق، المسد، الإخلاص');
+          'التدريب الآن على: الفلق، المسد، الإخلاص');
       await _tap(t, 'open_seals');
       expect(w.at, '/parent/hifz/1');
     });

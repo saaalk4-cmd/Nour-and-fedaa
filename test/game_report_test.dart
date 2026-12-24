@@ -43,14 +43,14 @@ void main() {
     );
     final trace = _of(games, 'trace');
     expect(trace.played, isTrue);
-    expect(trace.progress, 'كتب 2 من 28 حرفًا');
+    expect(trace.progress, 'الحروف المكتوبة: 2 من 28');
     expect((trace.done, trace.total), (2, 28));
     expect(_of(games, 'balloons').levels, [2, 0, 0]);
     expect(_of(games, 'words').levels, [3, 0, 1]);
     expect(_of(games, 'sentences').levels, [0, 2, 0]);
     final qaida = _of(games, 'qaida');
     expect(qaida.played, isTrue);
-    expect(qaida.progress, 'أتقن 1 من 3 مراحل، والآن: الحركات');
+    expect(qaida.progress, 'المراحل المتقنة: 1 من 3، والآن: الحركات');
     expect((qaida.done, qaida.total), (1, 3));
     expect(
         _of(
@@ -60,7 +60,7 @@ void main() {
                     }).encode()),
                 'qaida')
             .progress,
-        'أتقن المراحل الثلاث');
+        'اكتملت المراحل الثلاث');
     // سجل تالف يُقرأ «لم يلعبها».
     expect(_of(arabicGameStats(AgeBand.nashia, words: '{'), 'words').played,
         isFalse);
@@ -103,13 +103,13 @@ void main() {
     expect(gamesTip(AgeBand.atfal, arabicGameStats(AgeBand.atfal)),
         contains('«ركّب اسم الصورة»'));
     expect(gamesTip(AgeBand.murahiqun, arabicGameStats(AgeBand.murahiqun)),
-        'لم يجرّب ألعاب العربية بعد. «رتّب الجملة» في قسم «عربيتي» بداية لطيفة.');
+        'لم تُجرَّب ألعاب العربية بعد. «رتّب الجملة» في قسم «عربيتي» بداية لطيفة.');
 
     // ثلاث نجوم في السهل ولم يجرّب المتوسط: نقترحه.
     final easyDone = arabicGameStats(AgeBand.atfal,
         sentences: const SentenceBook({SentenceLevel.easy: 3}).encode());
     expect(gamesTip(AgeBand.atfal, easyDone),
-        'أتقن «رتّب الجملة» في المستوى السهل بثلاث نجوم: شجّعه على تجربة المستوى المتوسط.');
+        'ثلاث نجوم في المستوى السهل من «رتّب الجملة»! شجّع طفلك على تجربة المستوى المتوسط.');
 
     // نجمتان فقط، أو جرّب المستوى التالي: لا نصيحة.
     for (final book in [

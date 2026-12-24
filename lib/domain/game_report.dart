@@ -37,7 +37,7 @@ class GameStat {
   /// فارغة للألعاب بلا مستويات.
   final List<int> levels;
 
-  /// تقدّمه في الألعاب بلا مستويات («كتب 12 من 28 حرفًا»).
+  /// تقدّمه في الألعاب بلا مستويات («الحروف المكتوبة: 12 من 28»).
   final String? progress;
 
   /// التقدّم نفسه بالأرقام (12 من 28)، لشريط الطفل في «إنجازاتي».
@@ -83,8 +83,8 @@ List<GameStat> arabicGameStats(
         done: mastered,
         total: QaidaStage.values.length,
         progress: now == null
-            ? 'أتقن المراحل الثلاث'
-            : 'أتقن ${displayDigits(mastered)} من ${displayDigits(QaidaStage.values.length)} مراحل، والآن: ${now.title}',
+            ? 'اكتملت المراحل الثلاث'
+            : 'المراحل المتقنة: ${displayDigits(mastered)} من ${displayDigits(QaidaStage.values.length)}، والآن: ${now.title}',
       ),
     GameStat(
       id: 'trace',
@@ -95,7 +95,7 @@ List<GameStat> arabicGameStats(
       done: t.done,
       total: arabicLetters.length,
       progress:
-          'كتب ${displayDigits(t.done)} من ${displayDigits(arabicLetters.length)} حرفًا',
+          'الحروف المكتوبة: ${displayDigits(t.done)} من ${displayDigits(arabicLetters.length)}',
     ),
     GameStat(
       id: 'balloons',
@@ -182,13 +182,13 @@ String? gamesTip(AgeBand band, List<GameStat> games) {
       AgeBand.nashia || AgeBand.murahiqun => 'sentences',
     };
     final g = games.where((g) => g.id == first).firstOrNull ?? games.first;
-    return 'لم يجرّب ألعاب العربية بعد. «${g.title}» في ${g.where} بداية لطيفة.';
+    return 'لم تُجرَّب ألعاب العربية بعد. «${g.title}» في ${g.where} بداية لطيفة.';
   }
   for (final g in games) {
     for (var i = 0; i + 1 < g.levels.length; i++) {
       if (g.levels[i] == 3 && g.levels[i + 1] == 0) {
-        return 'أتقن «${g.title}» في المستوى ${_levelNames[i]} بثلاث نجوم: '
-            'شجّعه على تجربة المستوى ${_levelNames[i + 1]}.';
+        return 'ثلاث نجوم في المستوى ${_levelNames[i]} من «${g.title}»! '
+            'شجّع طفلك على تجربة المستوى ${_levelNames[i + 1]}.';
       }
     }
   }

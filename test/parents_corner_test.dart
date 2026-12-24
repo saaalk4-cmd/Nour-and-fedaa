@@ -65,6 +65,7 @@ void main() {
             isNot(
                 matches(RegExp(r'assets/|tool/|\.py|\.json|content/|[a-z]_'))),
             reason: e.title);
+        expect(s, isNot(contains('صاحب المشروع')), reason: e.title);
         expect(s, isNotEmpty, reason: e.title);
         // «تمت المراجعة» و«تحتاج مراجعة» لا تجتمعان على بطاقة واحدة.
         if (e.verified) {
@@ -130,6 +131,8 @@ void main() {
         'مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها.');
     expect(forParents('من درس «صلواتي الخمس» المتوافق عليه (a_salah_five).'),
         'من درس «صلواتي الخمس» المتوافق عليه.');
+    expect(forParents('الترخيص مؤكَّد بقرار صاحب المشروع (27 نوفمبر 2026).'),
+        'الترخيص مؤكَّد بقرار فريق براق (27 نوفمبر 2026).');
   });
 
   test('the summary counts what was reviewed and what is left', () {

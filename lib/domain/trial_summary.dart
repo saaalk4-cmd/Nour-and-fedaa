@@ -50,10 +50,10 @@ class TrialSummary {
       'أيام نشاط آخر 7 أيام: $activeDays7',
       'أيام نشاط آخر 30 يومًا: $activeDays30',
       'دقائق آخر 7 أيام: $minutes7',
-      'حصص أتمّها: $sessionsDone (منها $sessions7 في آخر 7 أيام)',
+      'حصص مكتملة: $sessionsDone (منها $sessions7 في آخر 7 أيام)',
       'مراجعات آخر الوحدة: $unitChecksPassed من $unitChecks من أول مرة',
-      'دروس أتمّها: $lessonsDone',
-      'عاد بعد شهر: ${returnedAfterMonth ? 'نعم' : 'لا'}',
+      'دروس مكتملة: $lessonsDone',
+      'العودة بعد شهر: ${returnedAfterMonth ? 'نعم' : 'لا'}',
       '(بلا اسم الطفل ولا أي بيانات شخصية)',
     ];
     return lines.join('\n');

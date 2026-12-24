@@ -46,11 +46,13 @@ final _tools = RegExp(r'\s*\S+ tool/[\w/.]+');
 final _lessonIds = RegExp(r': [a-z]\w*_\w+(?:، [a-z]\w*_\w+)*|'
     r' \([a-z]\w*_\w+\)');
 
-/// المصدر كما يُكتب لولي الأمر: بلا أسماء ملفات المشروع وأدواته، ولا رموز الدروس.
+/// المصدر كما يُكتب لولي الأمر: بلا أسماء ملفات المشروع وأدواته، ولا رموز
+/// الدروس، وبالاسم الذي تعرفنا به الأسرة.
 String forParents(String sourceNote) => sourceNote
     .replaceAll(_filePaths, '')
     .replaceAll(_tools, '')
     .replaceAll(_lessonIds, '')
+    .replaceAll('صاحب المشروع', 'فريق براق')
     .trim();
 
 /// كم درسًا روجع، وما الباقي بالضبط، محسوبًا من السجل نفسه.

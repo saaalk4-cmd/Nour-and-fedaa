@@ -78,11 +78,30 @@ void main() {
     ], isEmpty);
   });
 
-  test('no one is shown the words of a programmer', () {
-    final arabic = RegExp('[ء-ي]');
+  test('what parents read of their child suits a girl too', () {
+    // فعل أو ضمير لغائب مذكّر بلا «طفلك» معه يصف البنت وصف الولد.
+    final report = RegExp('child_report_screen|hifz_seals_screen|'
+        'domain/(skills|game_report|trial_summary)');
+    final him = RegExp(
+        '(?<![ء-ي])(أنهى|أتقن|أتمّ|أتمّها|يُتمّ|كتب \\\$|بدأ فيها|'
+        'لم يبدأ|يتقدّم|يتدرّب|تدرّب|يجرّب|يجرّبها|يلعبه|عاد|تقدّمه|سنّه|حفظه|'
+        'منه|بجانبه|أمامه|اسأله|حدّثه|شجّعه|شاركه|ناقشه|دعه|يخطئ|يحفظ|ملّ|'
+        'تعثّر|أنجزها|تعلّمه)(?![ء-ي])');
     expect([
       for (final (at, text) in _words())
-        if (arabic.hasMatch(text) &&
+        if (report.hasMatch(at) && !text.contains('طفلك'))
+          if (him.firstMatch(text) case final m?) '$at: ${m[0]} في $text'
+    ], isEmpty);
+  });
+
+  test('no one is shown the words of a programmer', () {
+    final arabic = RegExp('[ء-ي]');
+    // [forParents] فيه الاسم ليستبدله، وسجل المصادر نفسه في parents_corner_test.
+    const swapped = "'صاحب المشروع'";
+    expect([
+      for (final (at, text) in _words())
+        if (text != swapped &&
+            arabic.hasMatch(text) &&
             RegExp(r'\$e\b|Firebase|في المشروع|صاحب المشروع').hasMatch(text))
           '$at: $text'
     ], isEmpty);
