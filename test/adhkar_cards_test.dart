@@ -1,3 +1,8 @@
+import 'dart:io';
+
+import 'package:buraq/core/theme/app_theme.dart';
+import 'package:buraq/core/widgets/more_below.dart';
+import 'package:buraq/data/providers.dart';
 import 'package:buraq/domain/adhkar_card.dart';
 import 'package:buraq/domain/hadith.dart';
 import 'package:buraq/domain/lesson.dart';
@@ -5,6 +10,8 @@ import 'package:buraq/features/adhkar/adhkar_cards_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'helpers/app_font.dart';
 
 Lesson _lesson(String id, String hadith, {bool verified = true}) =>
     Lesson.fromJson({
@@ -29,6 +36,8 @@ Hadith _h(String id, String matn) => Hadith(
     url: 'https://sunnah.com/bukhari:1');
 
 void main() {
+  setUpAll(loadAppFont);
+
   test('only the quoted words are taken, verbatim', () {
     expect(AdhkarCard.quotedPhrases('قال: «أ ب» ثم قال «ج»'), ['أ ب', 'ج']);
     expect(AdhkarCard.quotedPhrases('بلا اقتباس'), isEmpty);
@@ -53,6 +62,75 @@ void main() {
     expect(cards.single.phrases, ['ذكر']);
     expect(cards.single.audio, 'assets/audio/adhkar/h1.mp3');
   });
+
+  /// بطاقات التطبيق نفسها، من ملفات الدروس والأحاديث مباشرة.
+  List<AdhkarCard> realCards() {
+    String read(String path) => File(path).readAsStringSync();
+    final lessons = [
+      for (final f in Directory('assets/content/lessons').listSync())
+        if (f is File && f.path.endsWith('.json'))
+          Lesson.fromJsonString(f.readAsStringSync()),
+    ].where((l) => l.section == 'adhkar').toList();
+    return AdhkarCard.build(lessons, {
+      for (final l in lessons)
+        for (final s in l.steps)
+          if (s.hadith case final id?)
+            id: Hadith.fromJsonString(read('assets/content/hadith/$id.json')),
+    });
+  }
+
+  for (final (name, size) in [
+    ('the smallest phone', const Size(360, 592)),
+    ('a usual phone', const Size(393, 780)),
+    ('a tablet', const Size(600, 960)),
+  ]) {
+    testWidgets('on $name each dhikr is as big as its card allows', (t) async {
+      t.view.devicePixelRatio = 1;
+      t.view.physicalSize = size;
+      addTearDown(t.view.reset);
+      final cards = realCards();
+      expect(cards.length, greaterThan(4));
+      for (final c in cards) {
+        await t.pumpWidget(ProviderScope(
+          key: UniqueKey(),
+          overrides: [
+            selectedChildProvider.overrideWith((_) async => null),
+            adhkarCardsProvider.overrideWith((_, __) async => [c]),
+          ],
+          child: MaterialApp(
+            theme: AppTheme.light(),
+            home: const Directionality(
+                textDirection: TextDirection.rtl, child: AdhkarCardsScreen()),
+          ),
+        ));
+        await t.pumpAndSettle();
+        final page = t
+            .state<ScrollableState>(find
+                .descendant(
+                    of: find.byType(MoreBelow),
+                    matching: find.byType(Scrollable))
+                .first)
+            .position;
+        final font = t.widget<Text>(find.text('«${c.phrases.first}»')).style!;
+        final more = find.byKey(const Key('more_below'));
+        if (page.maxScrollExtent == 0) {
+          expect(more, findsNothing, reason: c.title);
+        } else {
+          // لا يُمرَّر إلا ما لم يتسع له المكان بأصغر خط، وعليه سهم.
+          expect(font.fontSize, 23, reason: c.title);
+          expect(more, findsOneWidget, reason: c.title);
+          for (var i = 0; i < 9 && more.evaluate().isNotEmpty; i++) {
+            await t.tap(more);
+            await t.pumpAndSettle();
+          }
+        }
+        final ref = t.getRect(find.byKey(const Key('adhkar_ref_0')));
+        expect(ref.bottom,
+            lessThan(t.getRect(find.byKey(const Key('adhkar_card_0'))).bottom),
+            reason: c.title);
+      }
+    });
+  }
 
   testWidgets('the screen shows the approved adhkar and swipes between them',
       (t) async {

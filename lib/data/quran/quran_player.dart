@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
 
 import 'ayah_audio_cache.dart';
 
 /// يتلو قائمة آيات بالترتيب، مع تكرار كل آية [repeatEach] مرة (للحفظ).
+/// يكتمل [playAll] بانتهاء التلاوة، أو حين تُوقَف أو تبدأ تلاوة غيرها.
 abstract class QuranPlayer {
   Future<void> playAll(
     List<String> urls, {
@@ -14,7 +17,7 @@ abstract class QuranPlayer {
 }
 
 class AudioQuranPlayer implements QuranPlayer {
-  AudioQuranPlayer({this.cache});
+  AudioQuranPlayer({this.cache, AudioPlayer? player}) : _player = player;
 
   /// إن وُجدت الآية محفوظة على الهاتف تُشغَّل منه بلا إنترنت.
   final AyahAudioCache? cache;
@@ -23,6 +26,14 @@ class AudioQuranPlayer implements QuranPlayer {
   /// رقم التشغيل الحالي: كل تشغيل أو إيقاف جديد يُنهي ما قبله، فلا تتداخل
   /// تلاوتان إن بدأ الطفل التلاوة من جديد قبل أن تنتهي.
   int _run = 0;
+
+  /// المشغّل لا يعلن انتهاء مقطع أُوقف، فهذا يُنهي انتظاره.
+  Completer<void>? _halt;
+
+  void _halted() {
+    final h = _halt;
+    if (h != null && !h.isCompleted) h.complete();
+  }
 
   AudioPlayer get _p => _player ??= AudioPlayer();
 
@@ -33,6 +44,8 @@ class AudioQuranPlayer implements QuranPlayer {
     void Function(int index)? onAyah,
   }) async {
     final run = ++_run;
+    _halted();
+    final halt = _halt = Completer<void>();
     for (var i = 0; i < urls.length; i++) {
       for (var r = 0; r < repeatEach; r++) {
         if (run != _run) return;
@@ -43,7 +56,7 @@ class AudioQuranPlayer implements QuranPlayer {
           if (run != _run) return;
           await _p.play(
               src.startsWith('http') ? UrlSource(src) : DeviceFileSource(src));
-          await done;
+          await Future.any([done, halt.future]);
         } catch (e) {
           debugPrint('ayah audio failed: $e');
           return;
@@ -55,6 +68,7 @@ class AudioQuranPlayer implements QuranPlayer {
   @override
   Future<void> stop() async {
     _run++;
+    _halted();
     await _player?.stop();
   }
 }

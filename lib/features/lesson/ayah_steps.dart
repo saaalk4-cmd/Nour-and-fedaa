@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/emoji3d.dart';
+import '../../core/widgets/more_below.dart';
 import '../../data/providers.dart';
 import '../../data/quran/quran_player.dart';
 import '../../data/quran/quran_source.dart';
@@ -51,7 +52,8 @@ class _AyahCardState extends ConsumerState<AyahCard> {
   }
 
   Future<void> _play(Ayah a) async {
-    if (_playing) return;
+    // لمسة ثانية توقف التلاوة، ويكتمل بها [QuranPlayer.playAll] الجاري.
+    if (_playing) return _player.stop();
     setState(() => _playing = true);
     await _player.playAll([a.audioUrl], repeatEach: widget.step.repeatEach);
     if (mounted) setState(() => _playing = false);
@@ -135,12 +137,14 @@ class _AyahCardState extends ConsumerState<AyahCard> {
                 customBorder: const CircleBorder(),
                 onTap: () => _play(a),
                 child: Tooltip(
-                  message: 'اسمع الآية',
+                  message: _playing ? 'أوقف التلاوة' : 'اسمع الآية',
                   child: SizedBox(
                     width: 56,
                     height: 56,
                     child: Icon(
-                        _playing ? Icons.graphic_eq : Icons.play_arrow_rounded,
+                        _playing
+                            ? Icons.stop_rounded
+                            : Icons.play_arrow_rounded,
                         size: 36,
                         color: Colors.white),
                   ),
@@ -229,11 +233,12 @@ class AyahStepView extends StatelessWidget {
       child: Column(
         children: [
           Expanded(
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
+            child: MoreBelow(
+                child: ListView(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
               children: [
                 AyahCard(step: step),
-                const SizedBox(height: 16),
+                const SizedBox(height: 14),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
@@ -273,7 +278,7 @@ class AyahStepView extends StatelessWidget {
                 const SizedBox(height: 16),
                 const QuranCredit(),
               ],
-            ),
+            )),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),

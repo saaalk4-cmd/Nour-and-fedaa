@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import '../../core/widgets/emoji3d.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -5,7 +7,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
+import '../../core/widgets/more_below.dart';
 import '../../core/widgets/tactile.dart';
+import '../../core/widgets/text_fit.dart';
 import '../../data/lesson_audio.dart';
 import '../../data/providers.dart';
 import '../../domain/adhkar_card.dart';
@@ -129,6 +133,72 @@ class _CardState extends ConsumerState<_Card> {
     if (mounted) setState(() => _playing = false);
   }
 
+  static const _pad = 18.0;
+  static const _intro = TextStyle(fontSize: 17, fontWeight: FontWeight.w700);
+  static const _source = TextStyle(fontSize: 15, fontWeight: FontWeight.w600);
+  static TextStyle _dhikr(double size) => TextStyle(
+      fontSize: size,
+      height: 1.9,
+      color: AppColors.navy,
+      fontWeight: FontWeight.w700);
+
+  /// كلام الذكر في وسط البطاقة بأكبر خط يظهر به كله، والطويل يُمرَّر.
+  Widget _words(BuildContext context, BoxConstraints box) {
+    final c = widget.card;
+    const intro = 'قال رسول الله ﷺ:';
+    final source = 'عن ${c.narrator} • ${c.reference}';
+    final width = box.maxWidth - 2 * _pad;
+    double height(double size) =>
+        2 * _pad +
+        textHeight(context, intro, _intro, width) +
+        10 +
+        [
+          for (final p in c.phrases)
+            textHeight(context, '«$p»', _dhikr(size), width - 32) + 28 + 12
+        ].fold(0.0, (a, b) => a + b) +
+        4 +
+        textHeight(context, source, _source, width);
+    final size = [38.0, 34.0, 30.0, 27.0, 25.0, 23.0]
+        .firstWhere((s) => height(s) <= box.maxHeight, orElse: () => 23);
+    return MoreBelow(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(_pad),
+        child: ConstrainedBox(
+          constraints:
+              BoxConstraints(minHeight: max(0, box.maxHeight - 2 * _pad)),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(intro,
+                  style: _intro.copyWith(
+                      color: AppColors.navy.withValues(alpha: 0.7))),
+              const SizedBox(height: 10),
+              for (final p in c.phrases)
+                Container(
+                  margin: const EdgeInsets.only(bottom: 12),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFF1EEFA),
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Text('«$p»',
+                      textAlign: TextAlign.center, style: _dhikr(size)),
+                ),
+              const SizedBox(height: 4),
+              Text(source,
+                  key: Key('adhkar_ref_${widget.index}'),
+                  textAlign: TextAlign.center,
+                  style: _source.copyWith(
+                      color: AppColors.navy.withValues(alpha: 0.6))),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final c = widget.card;
@@ -171,46 +241,7 @@ class _CardState extends ConsumerState<_Card> {
               ],
             ),
           ),
-          Expanded(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text('قال رسول الله ﷺ:',
-                      style: TextStyle(
-                          color: AppColors.navy.withValues(alpha: 0.7),
-                          fontSize: 17,
-                          fontWeight: FontWeight.w700)),
-                  const SizedBox(height: 10),
-                  for (final p in c.phrases)
-                    Container(
-                      margin: const EdgeInsets.only(bottom: 12),
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFF1EEFA),
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: Text('«$p»',
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                              fontSize: 25,
-                              height: 1.9,
-                              color: AppColors.navy,
-                              fontWeight: FontWeight.w700)),
-                    ),
-                  const SizedBox(height: 4),
-                  Text('عن ${c.narrator} • ${c.reference}',
-                      key: Key('adhkar_ref_${widget.index}'),
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                          color: AppColors.navy.withValues(alpha: 0.6),
-                          fontSize: 15,
-                          fontWeight: FontWeight.w600)),
-                ],
-              ),
-            ),
-          ),
+          Expanded(child: LayoutBuilder(builder: _words)),
           if (c.audio != null)
             Padding(
               padding: const EdgeInsets.only(bottom: 16),

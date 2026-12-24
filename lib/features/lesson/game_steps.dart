@@ -9,7 +9,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/feedback/sfx.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
+import '../../core/widgets/more_below.dart';
 import '../../core/widgets/tactile.dart';
+import '../../core/widgets/text_fit.dart';
 import '../../data/providers.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/lesson.dart';
@@ -43,62 +45,78 @@ class _GameFrame extends StatelessWidget {
     required this.title,
     required this.textFree,
     required this.solved,
-    required this.child,
+    required this.board,
     this.next,
   });
 
   final String? title;
   final bool textFree;
   final bool solved;
-  final Widget child;
+
+  /// ساحة اللعب، ومعها العرض والارتفاع الباقيان لها على الشاشة قبل التمرير.
+  final Widget Function(BuildContext context, Size room) board;
   final Widget? next;
+
+  static const _titleStyle = TextStyle(
+      color: AppColors.navy, fontSize: 24, fontWeight: FontWeight.w800);
 
   @override
   Widget build(BuildContext context) => SafeArea(
-        child: Column(
-          children: [
-            Expanded(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (!textFree && title != null) ...[
-                      Text(title!,
-                          textAlign: TextAlign.center,
+        child: LayoutBuilder(builder: (context, area) {
+          final title = textFree ? null : this.title;
+          final small = area.maxHeight < 560;
+          final pad = small ? 10.0 : 16.0;
+          final width = area.maxWidth - 40;
+          final head = title == null
+              ? 0.0
+              : textHeight(context, title, _titleStyle, width) + pad;
+          return Column(
+            children: [
+              Expanded(
+                child: MoreBelow(
+                  show: !solved,
+                  child: SingleChildScrollView(
+                    padding: EdgeInsets.fromLTRB(20, pad, 20, 16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        if (title != null) ...[
+                          Text(title,
+                              textAlign: TextAlign.center, style: _titleStyle),
+                          SizedBox(height: pad),
+                        ],
+                        board(context,
+                            Size(width, area.maxHeight - head - pad - 16)),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              if (solved)
+                PopIn(
+                  child: Row(
+                    key: const Key('game_done'),
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Mascot(size: 72, pose: MascotPose.clap),
+                      const SizedBox(width: 8),
+                      Text(textFree ? '⭐' : 'أحسنت!',
                           style: const TextStyle(
-                              color: AppColors.navy,
-                              fontSize: 24,
+                              color: AppColors.leaf,
+                              fontSize: 28,
                               fontWeight: FontWeight.w800)),
-                      const SizedBox(height: 16),
                     ],
-                    child,
-                  ],
+                  ),
                 ),
-              ),
-            ),
-            if (solved)
-              PopIn(
-                child: Row(
-                  key: const Key('game_done'),
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Mascot(size: 72, pose: MascotPose.clap),
-                    const SizedBox(width: 8),
-                    Text(textFree ? '⭐' : 'أحسنت!',
-                        style: const TextStyle(
-                            color: AppColors.leaf,
-                            fontSize: 28,
-                            fontWeight: FontWeight.w800)),
-                  ],
+              // قبل الحل تأخذ الساحة الشاشة كلها، فلا يُحجز مكان زر لم يظهر.
+              if (next != null)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(24, 4, 24, 16),
+                  child: SizedBox(height: 72, child: next),
                 ),
-              ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(24, 4, 24, 16),
-              child: SizedBox(height: 72, child: next),
-            ),
-          ],
-        ),
+            ],
+          );
+        }),
       );
 }
 
@@ -110,6 +128,7 @@ Widget _tile(
   required VoidCallback? onTap,
   Color? border,
   double size = 34,
+  double padding = 12,
   String? font,
 }) =>
     Tactile(
@@ -120,7 +139,7 @@ Widget _tile(
       depth: 5,
       sound: false,
       border: border,
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+      padding: EdgeInsets.symmetric(horizontal: 10, vertical: padding),
       onTap: onTap,
       child: Center(
         child: EmojiOrText(text,
@@ -200,47 +219,62 @@ class _MatchStepViewState extends State<MatchStepView> {
       textFree: widget.textFree,
       solved: _done.length == pairs.length,
       next: widget.next,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(
-            child: Column(children: [
-              for (var i = 0; i < pairs.length; i++)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: _tile(
-                    pairs[i].$1,
-                    key: Key('match_a_$i'),
-                    color: colorFor(i, left: true),
-                    border: _picked == i ? AppColors.gold : null,
-                    onTap: () => _pickLeft(i),
-                  ),
-                ),
-            ]),
-          ),
-          const SizedBox(width: 18),
-          Expanded(
-            child: Column(children: [
-              for (final j in _rightOrder)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: Shake(
-                    trigger: _wrongRight == j ? _wrongTick : 0,
+      board: (context, room) {
+        final tight = room.height < pairs.length * 100;
+        final gap = tight ? 8.0 : 12.0;
+        final pad = tight ? 8.0 : 12.0;
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Column(children: [
+                for (var i = 0; i < pairs.length; i++)
+                  Padding(
+                    padding: EdgeInsets.only(bottom: gap),
                     child: _tile(
-                      pairs[j].$2,
-                      key: Key('match_b_$j'),
-                      color: colorFor(j, left: false),
-                      size: pairs[j].$2.characters.length > 3 ? 22 : 34,
-                      onTap: () => _pickRight(j),
+                      pairs[i].$1,
+                      key: Key('match_a_$i'),
+                      color: colorFor(i, left: true),
+                      border: _picked == i ? AppColors.gold : null,
+                      size: _size(pairs[i].$1),
+                      padding: pad,
+                      onTap: () => _pickLeft(i),
                     ),
                   ),
-                ),
-            ]),
-          ),
-        ],
-      ),
+              ]),
+            ),
+            const SizedBox(width: 18),
+            Expanded(
+              child: Column(children: [
+                for (final j in _rightOrder)
+                  Padding(
+                    padding: EdgeInsets.only(bottom: gap),
+                    child: Shake(
+                      trigger: _wrongRight == j ? _wrongTick : 0,
+                      child: _tile(
+                        pairs[j].$2,
+                        key: Key('match_b_$j'),
+                        color: colorFor(j, left: false),
+                        size: _size(pairs[j].$2),
+                        padding: pad,
+                        onTap: () => _pickRight(j),
+                      ),
+                    ),
+                  ),
+              ]),
+            ),
+          ],
+        );
+      },
     );
   }
+
+  /// الرمز والحرف كبيران، والكلمة أصغر، والعبارة بمقاس يتسع لها نصف الشاشة.
+  static double _size(String s) => switch (s.characters.length) {
+        <= 3 => 34,
+        <= 8 => 28,
+        _ => 22,
+      };
 }
 
 // ───────────────────────────── الترتيب
@@ -330,12 +364,19 @@ class _OrderGameState extends State<_OrderGame> {
   int _wrongTick = 0;
   int? _wrong;
 
+  /// العناصر المتبقية، لتبقى ظاهرة كلما نزلت من تحت الخانات التي تمتلئ.
+  final _left = GlobalKey();
+
   void _tap(int i) {
     if (i < _placed) return;
     if (i == _placed) {
       Sfx.play(SfxSound.correct);
       setState(() => _placed++);
-      if (_placed == widget.items.length) widget.onSolved();
+      if (_placed == widget.items.length) {
+        widget.onSolved();
+      } else if (_left.currentContext case final left?) {
+        keepOnScreen(left);
+      }
     } else {
       Sfx.play(SfxSound.wrong);
       setState(() {
@@ -377,202 +418,265 @@ class _OrderGameState extends State<_OrderGame> {
 
   /// لعبة الصور: خانات مرقّمة فوق، والبطاقات المخلوطة تحت. مكان البطاقة اللي
   /// اتحطت بيفضل فاضي، فالباقي ما يتحركش من تحت صباع الطفل.
-  Widget _pictureBoard() => LayoutBuilder(builder: (context, c) {
-        final items = widget.items;
-        final w = min(150.0, (c.maxWidth - 20) / 3);
-        final h = widget.textFree ? w : w * 1.2;
-        // تلات بطاقات في السطر دايمًا، حتى على التابلت، فالسطور متوازنة.
-        return Center(
-            child: SizedBox(
-          width: 3 * w + 20,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Wrap(
-                alignment: WrapAlignment.center,
-                spacing: 10,
-                runSpacing: 10,
-                children: [
-                  for (var i = 0; i < items.length; i++)
-                    Container(
-                      key: Key('order_slot_$i'),
-                      width: w,
-                      height: h,
-                      decoration: BoxDecoration(
-                        color: i < _placed
-                            ? const Color(0xFFDDF2D6)
-                            : AppColors.navy.withValues(alpha: 0.04),
-                        borderRadius: BorderRadius.circular(20),
-                        border: Border.all(
-                            color: i < _placed
-                                ? AppColors.leaf
-                                : AppColors.navy.withValues(alpha: 0.25),
-                            width: 2),
-                      ),
-                      child: i < _placed
-                          ? Stack(children: [
-                              Positioned.fill(child: PopIn(child: _face(i, w))),
-                              PositionedDirectional(
-                                top: 4,
-                                start: 4,
-                                child: IconBubble(
-                                  color: AppColors.leaf,
-                                  size: 26,
-                                  child: Text(displayDigits(i + 1),
-                                      style: const TextStyle(
-                                          color: Colors.white,
-                                          fontSize: 13,
-                                          fontWeight: FontWeight.w800)),
-                                ),
-                              ),
-                            ])
-                          : Center(
-                              child: Text(displayDigits(i + 1),
-                                  style: TextStyle(
-                                      color:
-                                          AppColors.navy.withValues(alpha: 0.3),
-                                      fontSize: w * 0.4,
-                                      fontWeight: FontWeight.w900)),
-                            ),
-                    ),
-                ],
-              ),
-              const SizedBox(height: 18),
-              Wrap(
-                alignment: WrapAlignment.center,
-                spacing: 10,
-                runSpacing: 10,
-                children: [
-                  for (final i in _pool)
-                    SizedBox(
-                      width: w,
-                      height: h,
-                      child: i < _placed
-                          ? DecoratedBox(
-                              decoration: BoxDecoration(
-                                color: AppColors.navy.withValues(alpha: 0.05),
-                                borderRadius: BorderRadius.circular(20),
-                              ),
-                            )
-                          : Shake(
-                              trigger: _wrong == i ? _wrongTick : 0,
-                              child: Tactile(
-                                tapKey: Key('order_item_$i'),
-                                color: Colors.white,
-                                gradient: false,
-                                radius: 20,
-                                depth: 5,
-                                sound: false,
-                                padding: EdgeInsets.zero,
-                                onTap: () => _tap(i),
-                                child: SizedBox(
-                                    width: w,
-                                    height: h - 5,
-                                    child: _face(i, w)),
-                              ),
-                            ),
-                    ),
-                ],
-              ),
-            ],
-          ),
-        ));
-      });
-
-  @override
-  Widget build(BuildContext context) {
+  Widget _pictureBoard(Size room) {
     final items = widget.items;
-    if (widget.pictures.isNotEmpty) {
-      return _GameFrame(
-        title: widget.title,
-        textFree: widget.textFree,
-        solved: _placed == items.length,
-        next: widget.next,
-        child: _pictureBoard(),
-      );
-    }
-    final font = widget.quran ? 'AmiriQuran' : null;
-    final size =
-        widget.quran ? 22.0 : (items.first.characters.length > 3 ? 22.0 : 34.0);
-    return _GameFrame(
-      title: widget.title,
-      textFree: widget.textFree,
-      solved: _placed == items.length,
-      next: widget.next,
+    final ratio = widget.textFree ? 1.0 : 1.2;
+    // صفوف الخانات وصفوف البطاقات معًا على الشاشة، ما بقيت البطاقة سهلة اللمس.
+    final rows = 2 * (items.length / 3).ceil();
+    final fits = ((room.height - 18) / rows - 10) / ratio;
+    final w = min(min(150.0, (room.width - 20) / 3), max(84.0, fits));
+    final h = w * ratio;
+    // تلات بطاقات في السطر دايمًا، حتى على التابلت، فالسطور متوازنة.
+    return Center(
+        child: SizedBox(
+      width: 3 * w + 20,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // الخانات
-          for (var i = 0; i < items.length; i++)
-            Container(
-              key: Key('order_slot_$i'),
-              margin: const EdgeInsets.only(bottom: 10),
-              constraints: const BoxConstraints(minHeight: 56),
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-              decoration: BoxDecoration(
-                color:
-                    i < _placed ? const Color(0xFFDDF2D6) : Colors.transparent,
-                borderRadius: BorderRadius.circular(18),
-                border: Border.all(
-                    color: i < _placed
-                        ? AppColors.leaf
-                        : AppColors.navy.withValues(alpha: 0.25),
-                    width: 2),
-              ),
-              child: Row(children: [
-                IconBubble(
-                  color: i < _placed ? AppColors.leaf : AppColors.navy,
-                  size: 34,
-                  child: Text(displayDigits(i + 1),
-                      style: const TextStyle(
-                          color: Colors.white, fontWeight: FontWeight.w800)),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: i < _placed
-                      ? PopIn(
-                          child: Text(items[i],
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                  fontFamily: font,
-                                  fontSize: size,
-                                  height: widget.quran ? 1.9 : 1.2,
-                                  color: AppColors.navy,
-                                  fontWeight: FontWeight.w700)),
-                        )
-                      : const SizedBox.shrink(),
-                ),
-              ]),
-            ),
-          const SizedBox(height: 14),
-          // العناصر المتبقية
           Wrap(
             alignment: WrapAlignment.center,
             spacing: 10,
             runSpacing: 10,
             children: [
-              for (final i in _pool)
-                if (i >= _placed)
-                  Shake(
-                    trigger: _wrong == i ? _wrongTick : 0,
-                    child: ConstrainedBox(
-                      // الحروف والرموز القصيرة بلاطات صغيرة متجاورة.
-                      constraints: items[i].characters.length <= 3
-                          ? const BoxConstraints.tightFor(width: 88)
-                          : BoxConstraints(
-                              minWidth: 90, maxWidth: widget.quran ? 600 : 260),
-                      child: _tile(items[i],
-                          key: Key('order_item_$i'),
-                          color: Colors.white,
-                          size: size,
-                          font: font,
-                          onTap: () => _tap(i)),
-                    ),
+              for (var i = 0; i < items.length; i++)
+                Container(
+                  key: Key('order_slot_$i'),
+                  width: w,
+                  height: h,
+                  decoration: BoxDecoration(
+                    color: i < _placed
+                        ? const Color(0xFFDDF2D6)
+                        : AppColors.navy.withValues(alpha: 0.04),
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(
+                        color: i < _placed
+                            ? AppColors.leaf
+                            : AppColors.navy.withValues(alpha: 0.25),
+                        width: 2),
                   ),
+                  child: i < _placed
+                      ? Stack(children: [
+                          Positioned.fill(child: PopIn(child: _face(i, w))),
+                          PositionedDirectional(
+                            top: 4,
+                            start: 4,
+                            child: IconBubble(
+                              color: AppColors.leaf,
+                              size: 26,
+                              child: Text(displayDigits(i + 1),
+                                  style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w800)),
+                            ),
+                          ),
+                        ])
+                      : Center(
+                          child: Text(displayDigits(i + 1),
+                              style: TextStyle(
+                                  color: AppColors.navy.withValues(alpha: 0.3),
+                                  fontSize: w * 0.4,
+                                  fontWeight: FontWeight.w900)),
+                        ),
+                ),
+            ],
+          ),
+          const SizedBox(height: 18),
+          Wrap(
+            key: _left,
+            alignment: WrapAlignment.center,
+            spacing: 10,
+            runSpacing: 10,
+            children: [
+              for (final i in _pool)
+                SizedBox(
+                  width: w,
+                  height: h,
+                  child: i < _placed
+                      ? DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: AppColors.navy.withValues(alpha: 0.05),
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                        )
+                      : Shake(
+                          trigger: _wrong == i ? _wrongTick : 0,
+                          child: Tactile(
+                            tapKey: Key('order_item_$i'),
+                            color: Colors.white,
+                            gradient: false,
+                            radius: 20,
+                            depth: 5,
+                            sound: false,
+                            padding: EdgeInsets.zero,
+                            onTap: () => _tap(i),
+                            child: SizedBox(
+                                width: w, height: h - 5, child: _face(i, w)),
+                          ),
+                        ),
+                ),
             ],
           ),
         ],
       ),
+    ));
+  }
+
+  @override
+  Widget build(BuildContext context) => _GameFrame(
+        title: widget.title,
+        textFree: widget.textFree,
+        solved: _placed == widget.items.length,
+        next: widget.next,
+        board: (context, room) => widget.pictures.isNotEmpty
+            ? _pictureBoard(room)
+            : _textBoard(context, room),
+      );
+
+  TextStyle _style(double size) => TextStyle(
+      fontFamily: widget.quran ? 'AmiriQuran' : null,
+      fontSize: size,
+      height: widget.quran ? 1.9 : 1.2,
+      color: AppColors.navy,
+      fontWeight: FontWeight.w800);
+
+  /// أوسع عرض لبطاقة العنصر الطويل، والحروف والرموز القصيرة بلاطات متجاورة.
+  double get _widest => widget.quran ? 600 : 260;
+  static bool _short(String s) => s.characters.length <= 3;
+
+  /// ارتفاع العناصر كلها تحت الخانات في أول اللعبة.
+  double _poolHeight(BuildContext context, double width, TextStyle style,
+      {required double pad, required double space}) {
+    final around = 8 + space; // إطار البطاقة وحافتها، والمسافة بعدها
+    var h = 0.0;
+    var short = 0;
+    for (final s in widget.items) {
+      if (_short(s)) {
+        short++;
+      } else {
+        h += textHeight(context, s, style, min(width, _widest) - 23) +
+            2 * pad +
+            around;
+      }
+    }
+    final perRow = max(1, (width + 10) ~/ 98);
+    return h +
+        (short / perRow).ceil() * (style.fontSize! * 1.3 + 2 * pad + around);
+  }
+
+  /// خانات مرقّمة فوق، والعناصر المخلوطة تحت. وإن لم تتسع الشاشة لها كلها تظهر
+  /// الخانة الجارية وحدها والباقية أرقام صغيرة، فتبقى العناصر أمام الطفل.
+  Widget _textBoard(BuildContext context, Size room) {
+    final items = widget.items;
+    final big = !widget.quran && _short(items.first);
+    bool fits(double top, double size, double pad, double space) =>
+        top +
+            _poolHeight(context, room.width, _style(size),
+                pad: pad, space: space) <=
+        room.height;
+    final roomy = fits(items.length * 66 + 14, big ? 34 : 22, 12, 10);
+    final style = _style(big ? 34 : (roomy ? 22 : 20));
+    final (pad, space) = roomy
+        ? (12.0, 10.0)
+        : fits(90, style.fontSize!, 6, 10)
+            ? (6.0, 10.0)
+            : (4.0, 7.0);
+    final waiting = roomy ? items.length : min(_placed + 1, items.length);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        // الخانات
+        for (var i = 0; i < waiting; i++) _slot(i, style, roomy: roomy),
+        if (waiting < items.length)
+          Padding(
+            padding: const EdgeInsets.only(top: 2),
+            child: Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 10,
+              runSpacing: 6,
+              children: [
+                for (var i = waiting; i < items.length; i++)
+                  Opacity(
+                    key: Key('order_slot_$i'),
+                    opacity: 0.55,
+                    child: _number(i, AppColors.navy, 26),
+                  ),
+              ],
+            ),
+          ),
+        SizedBox(height: roomy ? 14 : 10),
+        // العناصر المتبقية
+        Wrap(
+          key: _left,
+          alignment: WrapAlignment.center,
+          spacing: 10,
+          runSpacing: space,
+          children: [
+            for (final i in _pool)
+              if (i >= _placed)
+                Shake(
+                  trigger: _wrong == i ? _wrongTick : 0,
+                  child: ConstrainedBox(
+                    constraints: _short(items[i])
+                        ? const BoxConstraints.tightFor(width: 88)
+                        : BoxConstraints(minWidth: 90, maxWidth: _widest),
+                    child: _tile(items[i],
+                        key: Key('order_item_$i'),
+                        color: Colors.white,
+                        size: style.fontSize!,
+                        font: style.fontFamily,
+                        padding: pad,
+                        onTap: () => _tap(i)),
+                  ),
+                ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _number(int i, Color color, double size) => IconBubble(
+        color: color,
+        size: size,
+        child: Text(displayDigits(i + 1),
+            style: const TextStyle(
+                color: Colors.white, fontWeight: FontWeight.w800)),
+      );
+
+  /// خانة بعرض الشاشة: خضراء بعد أن تمتلئ، وذهبية حين يأتي دورها.
+  Widget _slot(int i, TextStyle style, {required bool roomy}) {
+    final done = i < _placed;
+    return Container(
+      key: Key('order_slot_$i'),
+      margin: EdgeInsets.only(bottom: roomy ? 10 : 6),
+      constraints: BoxConstraints(minHeight: roomy ? 56 : 46),
+      padding: EdgeInsets.symmetric(horizontal: 12, vertical: roomy ? 8 : 3),
+      decoration: BoxDecoration(
+        color: done
+            ? const Color(0xFFDDF2D6)
+            : Colors.white.withValues(alpha: i == _placed ? 0.6 : 0),
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(
+            color: done
+                ? AppColors.leaf
+                : i == _placed
+                    ? AppColors.gold
+                    : AppColors.navy.withValues(alpha: 0.25),
+            width: 2),
+      ),
+      child: Row(children: [
+        _number(i, done ? AppColors.leaf : AppColors.navy, roomy ? 34 : 30),
+        const SizedBox(width: 10),
+        Expanded(
+          child: done
+              ? PopIn(
+                  child: Text(widget.items[i],
+                      textAlign: TextAlign.center,
+                      style: style.copyWith(fontWeight: FontWeight.w700)),
+                )
+              : const SizedBox.shrink(),
+        ),
+      ]),
     );
   }
 }
@@ -645,7 +749,7 @@ class _MemoryStepViewState extends State<MemoryStepView> {
       textFree: widget.textFree,
       solved: _matched.length == _deck.length,
       next: widget.next,
-      child: GridView.count(
+      board: (_, __) => GridView.count(
         crossAxisCount: cols,
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
@@ -853,9 +957,11 @@ class _TraceStepViewState extends State<TraceStepView> {
       textFree: widget.textFree,
       solved: _solved,
       next: widget.next,
-      child: Column(children: [
-        LayoutBuilder(builder: (context, box) {
-          final side = min(box.maxWidth, 340.0);
+      board: (context, room) => Column(children: [
+        Builder(builder: (context) {
+          // اللوحة كلها على الشاشة ومعها زر المسح، فلا يُمرَّر أثناء الرسم.
+          final side =
+              min(min(room.width, 340.0), max(200.0, room.height - 60));
           if (_side != side) {
             _side = side;
             WidgetsBinding.instance

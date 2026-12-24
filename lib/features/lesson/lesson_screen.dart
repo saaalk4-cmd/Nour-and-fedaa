@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/feedback/sfx.dart';
 import '../../core/widgets/celebration.dart';
+import '../../core/widgets/more_below.dart';
 import '../../core/widgets/paused_content.dart';
 import '../../core/widgets/read_along_text.dart';
 import '../../core/widgets/tactile.dart';
@@ -22,6 +23,7 @@ import '../../domain/lesson.dart';
 import '../../domain/praise.dart';
 import '../../domain/read_along.dart';
 import 'ayah_steps.dart';
+import 'choose_layout.dart';
 import 'co_play_card.dart';
 import 'game_steps.dart';
 import 'lesson_backdrop.dart';
@@ -57,9 +59,7 @@ class LessonScreen extends ConsumerWidget {
             title: lesson.maybeWhen(
               data: (l) => l.textFreeForChild
                   ? const SizedBox.shrink()
-                  : Text(l.subtitle == null
-                      ? l.title
-                      : '${l.title} – ${l.subtitle}'),
+                  : _LessonTitle(l.title, l.subtitle),
               orElse: () => const SizedBox.shrink(),
             ),
           ),
@@ -71,6 +71,32 @@ class LessonScreen extends ConsumerWidget {
           ),
         ));
   }
+}
+
+/// عنوان الدرس وتحته سطره الثاني بخط أصغر؛ يصغر الطويل بدل أن يُقطع بـ«…».
+class _LessonTitle extends StatelessWidget {
+  const _LessonTitle(this.title, this.subtitle);
+
+  final String title;
+  final String? subtitle;
+
+  @override
+  Widget build(BuildContext context) => Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          FittedBox(fit: BoxFit.scaleDown, child: Text(title)),
+          if (subtitle case final s?)
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(s,
+                  style: TextStyle(
+                      fontSize: 14,
+                      height: 1.2,
+                      color: AppColors.navy.withValues(alpha: 0.75),
+                      fontWeight: FontWeight.w600)),
+            ),
+        ],
+      );
 }
 
 class _LessonRunner extends ConsumerStatefulWidget {
@@ -246,7 +272,12 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
   }
 
   Future<void> _play() async {
-    if (_playing) return;
+    if (_playing) {
+      // القطعة طويلة و«التالي» ظاهر من الأول، فلمسة ثانية تُسكت الراوي. أما
+      // «استمع» و«ردّد» فيُسمعان إلى آخرهما.
+      if (_step.type == StepType.read) _hush();
+      return;
+    }
     setState(() => _playing = true);
     final stepAudio = _step.audio;
     final at = _index;
@@ -318,35 +349,7 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
           next: _heard ? _nextButton() : null,
         );
       case StepType.read:
-        return _page(
-          emoji: '📖',
-          hero: Container(
-            key: const Key('read_passage'),
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(24),
-              border: Border.all(color: AppColors.gold, width: 2),
-            ),
-            child: ReadAlongText(
-              _step.prompt ?? '',
-              word: _leadWord,
-              textAlign: TextAlign.start,
-              style: const TextStyle(
-                  fontSize: 24, height: 1.9, color: AppColors.navy),
-            ),
-          ),
-          caption: 'اقرأ القطعة جيدًا، ثم أجب عن الأسئلة',
-          button: _step.audio == null
-              ? null
-              : _bigButton(
-                  key: const Key('listen_button'),
-                  icon: _playing ? Icons.graphic_eq : Icons.play_arrow_rounded,
-                  onTap: _play,
-                ),
-          // الطفل يقدر يقرأ من غير ما يسمع، فـ«التالي» ظاهر من الأول.
-          next: _nextButton(),
-        );
+        return _read();
       case StepType.repeat:
         final times = _step.times;
         return _page(
@@ -528,6 +531,8 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
         ],
       );
 
+  /// صفحة بلا كلام طويل (استمع، ردّد، المكافأة): على الشاشة القصيرة تصغر كلها
+  /// معًا فلا يختفي زرها تحت الشاشة.
   Widget _page({
     required String emoji,
     Widget? hero,
@@ -537,95 +542,227 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
     Widget? next,
   }) =>
       SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                hero ?? EmojiOrText(emoji, size: 96),
-                const SizedBox(height: 24),
-                if (progress != null) ...[progress, const SizedBox(height: 24)],
-                if (caption != null) ...[
-                  Text(caption,
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.headlineMedium),
-                  const SizedBox(height: 24),
-                ],
-                if (button != null) ...[button, const SizedBox(height: 32)],
-                SizedBox(height: 72, child: next),
-              ],
+        child: LayoutBuilder(
+          builder: (context, box) => Center(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: SizedBox(
+                width: box.maxWidth,
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      hero ?? EmojiOrText(emoji, size: 96),
+                      const SizedBox(height: 24),
+                      if (progress != null) ...[
+                        progress,
+                        const SizedBox(height: 24)
+                      ],
+                      if (caption != null) ...[
+                        Text(caption,
+                            textAlign: TextAlign.center,
+                            style: Theme.of(context).textTheme.headlineMedium),
+                        const SizedBox(height: 24),
+                      ],
+                      if (button != null) ...[
+                        button,
+                        const SizedBox(height: 32)
+                      ],
+                      SizedBox(height: 72, child: next),
+                    ],
+                  ),
+                ),
+              ),
             ),
           ),
         ),
       );
 
-  /// سؤال اختيار: الخطأ يُعلَّم بلطف ويُعاد المحاولة بلا خصم، والصحيح يفتح «التالي».
+  /// قطعة قراءة: الفانوس يطلب قراءتها، وفوقه زر يسمّعها، و«التالي» ثابت أسفل
+  /// الشاشة من الأول (الطفل يقدر يقرأ من غير ما يسمع).
+  Widget _read() => SafeArea(
+        child: Column(
+          children: [
+            Expanded(
+              child: MoreBelow(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      _questionBubble(
+                        'اقرأ القطعة جيدًا، ثم أجب عن الأسئلة',
+                        Theme.of(context).textTheme.titleLarge,
+                        mascot: true,
+                        speaker: _step.audio == null
+                            ? null
+                            : Tactile(
+                                tapKey: const Key('listen_button'),
+                                color: AppColors.terracotta,
+                                radius: 30,
+                                depth: 4,
+                                padding: const EdgeInsets.all(6),
+                                onTap: _play,
+                                child: Icon(
+                                    _playing
+                                        ? Icons.stop_rounded
+                                        : Icons.play_arrow_rounded,
+                                    color: Colors.white,
+                                    size: 32),
+                              ),
+                      ),
+                      const SizedBox(height: 14),
+                      Container(
+                        key: const Key('read_passage'),
+                        padding: const EdgeInsets.all(20),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(24),
+                          border: Border.all(color: AppColors.gold, width: 2),
+                        ),
+                        child: ReadAlongText(
+                          _step.prompt ?? '',
+                          word: _leadWord,
+                          textAlign: TextAlign.start,
+                          style: const TextStyle(
+                              fontSize: 24, height: 1.9, color: AppColors.navy),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
+              child: Center(child: SizedBox(height: 72, child: _nextButton())),
+            ),
+          ],
+        ),
+      );
+
+  /// مقاسات السؤال الحالي، تُحسب مرة لكل سؤال ومقاس شاشة.
+  ChooseLayout? _fit;
+  Object? _fitFor;
+
+  ChooseLayout _fitTo(BuildContext context, LessonStep step, Size area) {
+    final key = (_index, area, MediaQuery.textScalerOf(context));
+    if (_fitFor != key) {
+      _fitFor = key;
+      _fit = ChooseLayout.fit(context, step, area,
+          long: _isLong(step),
+          textFree: _textFree,
+          question: Theme.of(context).textTheme.headlineSmall);
+    }
+    return _fit!;
+  }
+
+  /// سؤال اختيار: الخطأ يُعلَّم بلطف ويُعاد المحاولة بلا خصم، والصحيح يفتح
+  /// «التالي». والمقاسات على قدّ الشاشة ([ChooseLayout]) فتظهر الاختيارات كلها.
   Widget _choose(LessonStep step) {
     final t = Theme.of(context).textTheme;
     return SafeArea(
-      child: Column(
-        children: [
-          Expanded(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(24, 24, 24, 16),
-              child: Column(
-                children: [
-                  // سؤال على آية: الآية من المصدر وكلماتها الملوّنة فوق السؤال.
-                  if (step.ayah > 0)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 16),
-                      child: AyahCard(
-                          key: ValueKey('choose_ayah_$_index'), step: step),
-                    ),
-                  if (step.prompt != null)
-                    PopIn(
-                      child: EmojiOrText(step.prompt!,
-                          key: const Key('choose_prompt'),
-                          size: 110,
-                          style: const TextStyle(
-                              fontWeight: FontWeight.w800,
-                              color: AppColors.navy)),
-                    ),
-                  if (!_textFree)
-                    _questionBubble(step.question!, t,
-                        mascot: !_solved && _wrong.isEmpty, word: _leadWord)
-                  else if (step.audio == null)
-                    // لا صوت بعد: السؤال بخط صغير ليقرأه ولي الأمر للطفل.
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 8),
-                      child: Text('👨‍👩‍👧 ${step.question!}',
-                          key: const Key('parent_reads_question'),
-                          textAlign: TextAlign.center,
-                          style: t.titleSmall?.copyWith(color: Colors.black54)),
-                    ),
-                  if (step.audio != null)
-                    IconButton(
-                      key: const Key('question_audio'),
-                      tooltip: 'اسمع السؤال',
-                      iconSize: _textFree ? 72 : 44,
-                      color: AppColors.navy,
-                      icon: const Icon(Icons.volume_up_rounded),
-                      onPressed: () => _say(step.audio!),
-                    ),
-                  const SizedBox(height: 24),
-                  Wrap(
-                    alignment: WrapAlignment.center,
-                    spacing: 16,
-                    runSpacing: 16,
+      child: LayoutBuilder(builder: (context, area) {
+        final fit = _fitTo(context, step, area.biggest);
+        final width = area.maxWidth - fit.padding.horizontal;
+        return Column(
+          children: [
+            Expanded(
+              child: MoreBelow(
+                show: !_solved,
+                child: SingleChildScrollView(
+                  padding: fit.padding,
+                  child: Column(
                     children: [
-                      for (var i = 0; i < step.options.length; i++)
-                        _optionTile(step, i),
+                      // سؤال على آية: الآية من المصدر وكلماتها الملوّنة فوق السؤال.
+                      if (step.ayah > 0)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 16),
+                          child: AyahCard(
+                              key: ValueKey('choose_ayah_$_index'), step: step),
+                        ),
+                      if (_textFree)
+                        ..._toddlerQuestion(step, t, fit)
+                      else ...[
+                        if (step.prompt != null) _prompt(step, fit),
+                        _questionBubble(
+                          step.question!,
+                          t.headlineSmall?.copyWith(fontSize: fit.questionSize),
+                          mascot: !_solved && _wrong.isEmpty,
+                          word: _leadWord,
+                          speaker: step.audio == null
+                              ? null
+                              : _questionAudio(step, size: 36),
+                        ),
+                      ],
+                      SizedBox(height: fit.gap),
+                      Builder(
+                        builder: (all) => Wrap(
+                          alignment: WrapAlignment.center,
+                          spacing: fit.spacing,
+                          runSpacing: fit.spacing,
+                          children: [
+                            for (var i = 0; i < step.options.length; i++)
+                              Builder(
+                                builder: (tile) => _optionTile(step, i, fit,
+                                    short: fit.shortWidth(width),
+                                    tile: tile,
+                                    all: all),
+                              ),
+                          ],
+                        ),
+                      ),
                     ],
                   ),
-                ],
+                ),
               ),
             ),
-          ),
-          _feedbackPanel(t),
+            _feedbackPanel(t),
+          ],
+        );
+      }),
+    );
+  }
+
+  Widget _prompt(LessonStep step, ChooseLayout fit) => PopIn(
+        child: EmojiOrText(step.prompt!,
+            key: const Key('choose_prompt'),
+            size: fit.picture,
+            style: ChooseLayout.pictureStyle.copyWith(color: AppColors.navy)),
+      );
+
+  Widget _questionAudio(LessonStep step, {required double size}) => IconButton(
+        key: const Key('question_audio'),
+        tooltip: 'اسمع السؤال',
+        iconSize: size,
+        color: AppColors.navy,
+        icon: const Icon(Icons.volume_up_rounded),
+        onPressed: () => _say(step.audio!),
+      );
+
+  /// لمن لا يقرؤون: صورة السؤال وبجانبها زر كبير يسمّعه.
+  List<Widget> _toddlerQuestion(
+      LessonStep step, TextTheme t, ChooseLayout fit) {
+    final audio = step.audio != null;
+    return [
+      Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          if (audio) _questionAudio(step, size: 72),
+          if (step.prompt != null) Flexible(child: _prompt(step, fit)),
         ],
       ),
-    );
+      // لا صوت بعد: السؤال بخط صغير ليقرأه ولي الأمر للطفل.
+      if (!audio)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: Text('👨‍👩‍👧 ${step.question!}',
+              key: const Key('parent_reads_question'),
+              textAlign: TextAlign.center,
+              style: t.titleSmall?.copyWith(color: Colors.black54)),
+        ),
+    ];
   }
 
   /// لوحة الرد تطلع من تحت وتفضل ظاهرة مهما طالت الخيارات: بعد الصح الفانوس
@@ -746,7 +883,14 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
         ),
       );
 
-  Widget _optionTile(LessonStep step, int i) {
+  /// [short] عرض البلاطة القصيرة، و[tile] موضع هذا الاختيار و[all] موضع
+  /// الاختيارات كلها على الصفحة (يبقيان حين تتبدّل البلاطة بعد الإجابة).
+  Widget _optionTile(LessonStep step, int i, ChooseLayout fit,
+      {required double short,
+      required BuildContext tile,
+      required BuildContext all}) {
+    final long = _isLong(step);
+    final labels = step.optionLabels.isNotEmpty && !_textFree;
     final isRight = _solved && i == step.answer;
     final isWrong = _wrong.contains(i);
     // الخيار الذي يقرؤه الصوت الآن يتوهّج ذهبيًا ليربط الطفل الكلمة بصوتها.
@@ -758,7 +902,21 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
             : lit
                 ? const Color(0xFFFFF3CC)
                 : Colors.white;
-    final tile = Shake(
+    final content = Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 10),
+          child: _optionText(step.options[i], fit, long: long, labels: labels),
+        ),
+        if (labels)
+          Text(step.optionLabels[i],
+              textAlign: TextAlign.center,
+              style:
+                  const TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
+      ],
+    );
+    final button = Shake(
       trigger: isWrong ? 1 : 0,
       child: SparkleBurst(
         active: isRight,
@@ -767,7 +925,7 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
           sound: false,
           color: bg,
           radius: 24,
-          depth: 5,
+          depth: ChooseLayout.depth,
           padding: EdgeInsets.zero,
           border: isRight
               ? AppColors.leaf
@@ -780,8 +938,9 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
               : () {
                   // الطفل اختار: يسكت الصوت قبل نغمة الرد.
                   _hush();
+                  final right = i == step.answer;
                   setState(() {
-                    if (i == step.answer) {
+                    if (right) {
                       _solved = true;
                       Sfx.play(SfxSound.correct);
                     } else {
@@ -790,28 +949,24 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
                       Sfx.play(SfxSound.wrong);
                     }
                   });
+                  // لوحة الرد تأخذ من أسفل الشاشة: بعد الخطأ تبقى
+                  // الاختيارات ظاهرة فوقها، وبعد الصواب الصحيحُ بعلامته.
+                  keepOnScreen(right ? tile : all);
                 },
           child: Container(
-            width: _isLong(step) ? 300 : 130,
-            height: _isLong(step) ? null : 136,
+            width: long ? ChooseLayout.longWidth : short,
+            height: long ? null : fit.shortHeight,
             constraints:
-                _isLong(step) ? const BoxConstraints(minHeight: 92) : null,
-            padding: _isLong(step)
-                ? const EdgeInsets.symmetric(vertical: 12)
+                long ? BoxConstraints(minHeight: fit.longHeight) : null,
+            padding: long
+                ? EdgeInsets.symmetric(vertical: fit.longPadding)
                 : EdgeInsets.zero,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 10),
-                  child: _optionText(step.options[i], long: _isLong(step)),
-                ),
-                if (step.optionLabels.isNotEmpty && !_textFree)
-                  Text(step.optionLabels[i],
-                      style: const TextStyle(
-                          fontSize: 22, fontWeight: FontWeight.w700)),
-              ],
-            ),
+            // البلاطة القصيرة ثابتة المقاس: ما كبّره خط الجهاز يصغر حتى تسعه.
+            child: long
+                ? content
+                : FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: SizedBox(width: short, child: content)),
           ),
         ),
       ),
@@ -832,7 +987,7 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
                   spreadRadius: 1),
           ],
         ),
-        child: tile,
+        child: button,
       ),
     );
     if (!isRight) return glow;
@@ -868,19 +1023,30 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
     );
   }
 
-  /// السؤال جوه فقاعة بيضا جنب الفانوس، كأنه هو اللي بيسأل.
-  Widget _questionBubble(String q, TextTheme t,
-          {required bool mascot, int word = -1}) =>
+  /// السؤال جوه فقاعة بيضا جنب الفانوس، كأنه هو اللي بيسأل، وفوقه زر السماع.
+  Widget _questionBubble(String q, TextStyle? style,
+          {required bool mascot, int word = -1, Widget? speaker}) =>
       Row(
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
-          // الفانوس بينزل تحت مع التشجيع لما الطفل يجاوب.
-          SizedBox(
-            width: 64,
-            height: 64,
-            child: mascot
-                ? const Mascot(size: 64, pose: MascotPose.explain)
-                : null,
+          Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (speaker != null)
+                SizedBox(
+                    height: ChooseLayout.speaker,
+                    child:
+                        Align(alignment: Alignment.topCenter, child: speaker)),
+              // الفانوس بينزل تحت مع التشجيع لما الطفل يجاوب.
+              SizedBox(
+                width: ChooseLayout.mascot,
+                height: ChooseLayout.mascot,
+                child: mascot
+                    ? const Mascot(
+                        size: ChooseLayout.mascot, pose: MascotPose.explain)
+                    : null,
+              ),
+            ],
           ),
           const SizedBox(width: 6),
           Expanded(
@@ -902,9 +1068,7 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
                 ],
               ),
               child: ReadAlongText(q,
-                  key: const Key('question_text'),
-                  word: word,
-                  style: t.headlineSmall),
+                  key: const Key('question_text'), word: word, style: style),
             ),
           ),
         ],
@@ -914,24 +1078,22 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
   static bool _isLong(LessonStep step) =>
       step.options.any((o) => o.runes.length > 8);
 
-  static Widget _optionText(String o, {required bool long}) {
-    final n = o.runes.length;
-    if (!long && n <= 2) {
+  static Widget _optionText(String o, ChooseLayout fit,
+      {required bool long, required bool labels}) {
+    if (long) {
+      return Text(o, textAlign: TextAlign.center, style: fit.longStyle);
+    }
+    if (o.runes.length <= 2) {
       return EmojiOrText(o,
-          size: 52, style: const TextStyle(fontWeight: FontWeight.w700));
+          size: fit.emojiSize(labels: labels),
+          style: const TextStyle(fontWeight: FontWeight.w700));
     }
-    if (!long) {
-      return FittedBox(
-        fit: BoxFit.scaleDown,
-        child: Text(o,
-            style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w700)),
-      );
-    }
-    return Text(o,
-        textAlign: TextAlign.center,
-        maxLines: 3,
-        overflow: TextOverflow.ellipsis,
-        style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700));
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Text(o,
+          style:
+              TextStyle(fontSize: fit.shortSize, fontWeight: FontWeight.w700)),
+    );
   }
 }
 
