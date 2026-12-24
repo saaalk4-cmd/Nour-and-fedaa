@@ -8,12 +8,10 @@
 # نسخة الرحلة تُبنى قبل تشغيل الهاتف لا بجانبه: البناء يأخذ المعالج كله، فيتجمّد
 # الهاتف وهو يُثبّتها.
 #
-# اللقطات والسجلات في build/phone. ومن البيئة، لتجربة هاتف بإعداد آخر:
-#   GPU       طريقة الرسم (emulator -gpu)، وhost ترسم على شاشة وهمية (Xvfb)
-#   FLAGS     خيارات أخرى للمحاكي
-#   EMULATOR  قناة نسخة المحاكي: 0 المستقرة، 3 أحدث ما ينشره Google
-#   DRIVE     خيارات أخرى لـflutter drive
-#   SHOTS     اللقطات: phone من أندرويد نفسه، console من المحاكي، none بلا لقطات
+# اللقطات والسجلات في build/phone. وGPU في البيئة طريقة الرسم (emulator -gpu)،
+# وhost ترسم على شاشة وهمية (Xvfb). محاكي أندرويد 11 وما بعده يقع هو نفسه
+# بطريقته المعتادة إن رسم التطبيق بـOpenGL ES، فيُشغَّل بـhost أو يرسم التطبيق
+# بـVulkan (walk-vulkan.apk).
 set -euo pipefail
 
 APP=com.buraq.buraq
@@ -33,27 +31,21 @@ start() {
   [ "$api" -ge 30 ] || kind=default
   local image="system-images;android-$api;$kind;x86_64"
   sudo chmod a+rw /dev/kvm
-  (yes || true) | sdkmanager --install platform-tools "$image" > "$OUT/sdk.log"
-  (yes || true) | sdkmanager --channel="${EMULATOR:-0}" --install emulator >> "$OUT/sdk.log"
+  (yes || true) | sdkmanager --install platform-tools emulator "$image" > "$OUT/sdk.log"
   # نسخة المحاكي من ملفه: «emulator -version» يطلب مكتبة صوت ليست على الخادم.
   echo "المحاكي $(sed -n 's/^Pkg.Revision *= *//p' "$ANDROID_HOME/emulator/source.properties")"
   echo no | avdmanager create avd --force --name phone --package "$image"
   printf '%s\n' "hw.lcd.width=${size%x*}" "hw.lcd.height=${size#*x}" \
     "hw.lcd.density=$dpi" hw.ramSize=3072 disk.dataPartition.size=4G \
     >> "$ANDROID_AVD_HOME/phone.avd/config.ini"
-  # إن مات المحاكي نفسه بقيت صورة ذاكرته، فيُعرف أين مات (story).
-  sudo sysctl -q kernel.core_pattern=/tmp/phone.core
-  ulimit -c unlimited
   local x=""
   [ "${GPU:-}" != host ] || x="xvfb-run -a"
   # shellcheck disable=SC2016,SC2086
   nohup $x bash -c 'emulator "$@"; echo "انتهى المحاكي برقم $?"' _ \
     -avd phone -no-window -no-audio -no-boot-anim -no-snapshot \
-    -gpu "${GPU:-swiftshader_indirect}" ${FLAGS:-} > "$OUT/emulator.log" 2>&1 &
+    -gpu "${GPU:-swiftshader_indirect}" > "$OUT/emulator.log" 2>&1 &
   timeout 420 adb wait-for-device
   timeout 420 adb shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
-  # أندرويد القديم لا يقطع الإنترنت إلا لمن معه كل الصلاحيات.
-  [ "$api" -ge 30 ] || { adb root && adb wait-for-device; }
   # أزرار الرجوع والرئيسية الثلاثة تأخذ من أسفل الشاشة أكثر من الإيماءات.
   [ "$api" -lt 30 ] ||
     phone cmd overlay enable com.android.internal.systemui.navbar.threebutton
@@ -110,11 +102,10 @@ open() {
 walk() {
   trap 'story walk' EXIT
   adb logcat -c
-  # ما يطلبه الاختبار من خارج التطبيق: لقطة، أو إذن، أو قطع الإنترنت.
+  # ما يطلبه الاختبار من خارج التطبيق: لقطة، أو إذن، أو زر الرئيسية…
   python3 tool/ci/phone_hands.py 8765 "$OUT" &
   adb reverse tcp:8765 tcp:8765
-  # shellcheck disable=SC2086
-  timeout -k 20 900 flutter drive -d emulator-5554 ${DRIVE:-} \
+  timeout -k 20 1200 flutter drive -d emulator-5554 \
     --driver=test_driver/integration_test.dart --use-application-binary="$1"
 }
 
@@ -126,12 +117,6 @@ story() {
   grep -iE 'renderer|vulkan|gles|angle|crash|abort|fatal' "$OUT/emulator.log" | head -20 || true
   tail -15 "$OUT/emulator.log" || true
   pgrep -a qemu-system | cut -c1-60 || echo 'المحاكي توقف'
-  if [ -f /tmp/phone.core ]; then
-    command -v gdb > /dev/null || sudo apt-get install -y -qq gdb > /dev/null
-    timeout 180 gdb -batch -ex 'bt 40' -ex 'x/3i $rip' \
-      "$ANDROID_HOME/emulator/qemu/linux-x86_64/qemu-system-x86_64-headless" \
-      /tmp/phone.core 2>&1 | grep -E '^#|=>|terminated' | cut -c1-240 || true
-  fi
   free -m
   ls -l "$OUT"
 }

@@ -15,7 +15,7 @@ on:
         type: boolean
         default: false
       phones:
-        description: "الهواتف التجريبية بدل الهاتفين المعتادين (JSON، انظر job phone)"
+        description: "هواتف تجريبية بدل المعتادة (JSON، انظر job phone)"
         type: string
         default: ""
 
@@ -155,7 +155,7 @@ jobs:
         if: always()
         run: rm -f android/key.properties "$RUNNER_TEMP/upload.jks"
 
-  # نسخة الرحلة، تُبنى مرة واحدة للهاتفين.
+  # نسخة الرحلة، تُبنى مرة واحدة لكل الهواتف.
   walk-app:
     if: ${{ !inputs.make_signing_key }}
     runs-on: ubuntu-latest
@@ -178,11 +178,11 @@ jobs:
           path: walk*.apk
           retention-days: 1
 
-  # رحلة أسرة جديدة على هاتفين حقيقيَّي النظام: قديم بشاشة صغيرة وبلا خدمات
-  # Google، وحديث. بالإضافات الحقيقية كلها (الملفات والصوت والإنترنت)، وبحساب
-  # محلي فلا يُنشأ شيء في Firebase. اللقطات في ملف phone-….
-  # في inputs.phones هواتف غيرهما، ولكل هاتف إن لزم apk وgpu وflags وemulator
-  # وdrive وshots (انظر tool/ci/phone.sh).
+  # رحلة أسرة جديدة على هواتف بأندرويد حقيقي: قديم بشاشة صغيرة وبلا خدمات
+  # Google، وحديثان، أحدهما يرسم التطبيق عليه بـOpenGL ES والآخر بـVulkan.
+  # بالإضافات الحقيقية كلها (الملفات والصوت والإنترنت)، وبحساب محلي فلا يُنشأ
+  # شيء في Firebase. اللقطات في ملف phone-….
+  # في inputs.phones هواتف غيرها، ولكل هاتف إن لزم apk وgpu (tool/ci/phone.sh).
   phone:
     needs: walk-app
     runs-on: ubuntu-latest
@@ -193,16 +193,13 @@ jobs:
         phone: >-
           ${{ fromJSON(inputs.phones || '[
           {"api": 24, "size": "720x1280", "dpi": 320},
-          {"api": 36, "size": "1080x2400", "dpi": 420}]') }}
+          {"api": 34, "size": "1080x2400", "dpi": 420, "gpu": "host"},
+          {"api": 36, "size": "1080x2400", "dpi": 420, "apk": "walk-vulkan.apk"}]') }}
     env:
       API: ${{ matrix.phone.api }}
       SIZE: ${{ matrix.phone.size }}
       DPI: ${{ matrix.phone.dpi }}
       GPU: ${{ matrix.phone.gpu }}
-      FLAGS: ${{ matrix.phone.flags }}
-      EMULATOR: ${{ matrix.phone.emulator }}
-      DRIVE: ${{ matrix.phone.drive }}
-      SHOTS: ${{ matrix.phone.shots }}
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/flutter-android
@@ -228,7 +225,9 @@ jobs:
       matrix:
         include:
           - { api: 24, size: 720x1280, dpi: 320 }
-          - { api: 36, size: 1080x2400, dpi: 420 }
+          - { api: 36, size: 1080x2400, dpi: 420, gpu: host }
+    env:
+      GPU: ${{ matrix.gpu }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4

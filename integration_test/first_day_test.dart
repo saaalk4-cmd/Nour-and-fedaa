@@ -2,10 +2,12 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:buraq/app.dart';
+import 'package:buraq/core/feedback/sfx.dart';
 import 'package:buraq/core/router/app_router.dart';
 import 'package:buraq/core/widgets/pin_entry.dart';
 import 'package:buraq/data/models/child.dart';
 import 'package:buraq/data/providers.dart';
+import 'package:buraq/features/lesson/ayah_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -23,11 +25,11 @@ Future<void> wait(WidgetTester t, int ms) async {
 }
 
 /// يطلب من `tool/ci/phone_hands.py` ما لا يستطيعه التطبيق: لقطة للشاشة كلها،
-/// أو إذن الميكروفون، أو قطع الإنترنت. وينتظر حتى يتم.
-Future<void> outside(String what) async {
+/// أو قطع الإنترنت، أو زر الرئيسية… وينتظر حتى يتم.
+Future<void> outside(String what, {int seconds = 70}) async {
   final res = await http
       .get(Uri.parse('http://127.0.0.1:8765/$what'))
-      .timeout(const Duration(seconds: 70));
+      .timeout(Duration(seconds: seconds));
   debugPrint('BURAQ $what: ${res.body}');
   expect(res.statusCode, 200, reason: '$what: ${res.body}');
 }
@@ -175,20 +177,32 @@ void main() {
       note(path);
     }
 
-    // «اسمع وردّد»: سورة الإخلاص كلها، ثم الفانوس المنوّر.
-    Future<void> hearIkhlas(String name) async {
+    // «اسمع وردّد»: سورة الإخلاص كلها، ثم الفانوس المنوّر. وفي وسطها ما يحدث في
+    // كل بيت. تعيد كم ثانية استغرقت.
+    final done = find.byKey(const Key('practice_done'));
+    Future<int> hearIkhlas(String name,
+        {int times = 1, required Future<void> Function() meanwhile}) async {
       router.go('/home');
       await wait(t, 800);
       unawaited(router.push('/hifz/112'));
-      await tap(t, find.byKey(const Key('practice_times_1')));
+      await tap(t, find.byKey(Key('practice_times_$times')));
       await seen(t, find.byKey(const Key('ayahs')));
       await tap(t, find.byKey(const Key('surah_play')));
+      await until(t, 'سُمع القارئ',
+          () => t.widget<AyahText>(find.byType(AyahText)).current != null);
+      final since = Stopwatch()..start();
       await shot(t, name);
-      await seen(t, find.byKey(const Key('practice_done')), seconds: 120);
+      await meanwhile();
+      await wait(t, 500);
+      expect(done, findsNothing, reason: 'انتهت السورة قبل أوانها');
+      await seen(t, done, seconds: 120);
       note(name);
+      return since.elapsed.inSeconds;
     }
 
-    await hearIkhlas('recitation');
+    // لمس الطفل زرًا له صوت: يكمل القارئ معه.
+    final length =
+        await hearIkhlas('recitation', meanwhile: () => Sfx.play(SfxSound.tap));
     final ikhlas = await app.read(quranSourceProvider).surah(112);
     expect(await app.read(ayahAudioCacheProvider).hasAll(ikhlas.recitation),
         isTrue,
@@ -196,9 +210,22 @@ void main() {
 
     await outside('offline');
     await until(t, 'انقطع الإنترنت', () async => !await online());
-    await hearIkhlas('recitation_offline');
+    // خرج الأهل من التطبيق أطول من السورة: تنتظرهم، ولا تكمل وحدها.
+    await hearIkhlas('recitation_offline',
+        meanwhile: () => outside('away/${length + 5}'));
     final sky = await app.read(hifzRepositoryProvider).sky(child);
     expect(sky.bySurah(112)!.days, 1, reason: 'لم يُحسب يوم التدريب');
+
+    // هاتف يطفئ شاشته بعد 15 ثانية، والطفل يسمع ويردّد ولا يلمسها.
+    await outside('impatient');
+    await hearIkhlas('repeating',
+        times: 3, meanwhile: () => outside('awake/40'));
+
+    // زر الرجوع في أندرويد يعود إلى الشاشة السابقة.
+    await outside('back');
+    await until(
+        t, 'رجع إلى الرئيسية', () => find.byType(AyahText).evaluate().isEmpty);
+    await seen(t, find.text('الرئيسية'));
 
     // «سمّعني»: يسجّل الطفل تلاوته ويسمع نفسه.
     await outside('mic');
@@ -213,6 +240,15 @@ void main() {
         () => find.byIcon(Icons.graphic_eq).evaluate().isEmpty);
     await shot(t, 'recorded');
     note('recite');
+
+    // هاتف تُرك مفتوحًا: تنطفئ شاشته وحدها، ويعود التطبيق معها كما كان.
+    router.go('/home');
+    await seen(t, find.text('الرئيسية'));
+    await outside('asleep', seconds: 300);
+    await wait(t, 1000);
+    await tap(t, find.text('دروسي'));
+    await shot(t, 'awake_again');
+    note('awake_again');
 
     expect(problems, isEmpty);
     // وقت اليوم يُحسب، فالحد اليومي الذي يضعه الأهل يعمل على هذا الهاتف.
