@@ -372,7 +372,8 @@ class _RemindersSection extends ConsumerWidget {
       children: [
         Text('التذكير', style: Theme.of(context).textTheme.titleLarge),
         const SizedBox(height: 4),
-        const Text('يصلك أنت لا طفلك، ولا يصل في يوم أتمّ فيه طفلك درسه'),
+        const Text('يصلك أنت لا طفلك، ولا يصل في يوم أتمّ فيه طفلك درسه. '
+            'وقد يؤخّره الهاتف إلى نحو ساعة ليوفّر بطاريته.'),
         SwitchListTile(
           key: const Key('reminder_daily'),
           contentPadding: EdgeInsets.zero,

@@ -17,8 +17,18 @@ export ANDROID_AVD_HOME="$HOME/.android/avd"
 export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
 mkdir -p "$OUT" "$ANDROID_AVD_HOME"
 
-# adb يقرأ من الدخل، فيأكل بقية السطور إن لم يُغلق عنه.
-phone() { adb shell "$@" < /dev/null; }
+# adb يقرأ من الدخل، فيأكل بقية السطور إن لم يُغلق عنه. وأندرويد 8 وما قبله
+# يقطع الأمر أحيانًا بلا رد (255)، فيُعاد.
+phone() {
+  local code
+  for _ in 1 2 3; do
+    code=0
+    adb shell "$@" < /dev/null || code=$?
+    [ $code = 255 ] || return $code
+    sleep 1
+  done
+  return $code
+}
 shot() { adb exec-out screencap -p < /dev/null > "$OUT/$1.png"; }
 fail() { echo "::error::$1"; exit 1; }
 

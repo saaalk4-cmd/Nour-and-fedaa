@@ -13,7 +13,8 @@ nothing is guessed:
     /impatient      from now on the screen goes off after 15 seconds
     /awake/40       watch the screen for 40 seconds: it must stay on
     /asleep         wait until the screen goes off by itself, then wake the phone
-    /reminder/17    move the clock to 5 pm: the parents' reminder must appear
+    /reminder/17    move the clock to 5 pm: the parents' reminder must appear,
+                    or when the hour is over where Android may hold it back
     /finished/passed    the test's own verdict, and the exit code here
 
 When the walk has passed, Android is restarted: the reminders still to come must
@@ -47,8 +48,21 @@ def adb(*args: str) -> bytes:
                           capture_output=True, timeout=60).stdout
 
 
-def phone(command: str) -> str:
-    return adb('shell', command).decode(errors='replace').strip()
+def phone(command: str, twice: bool = True) -> str:
+    """Run a command on the phone.
+
+    Android 8 and older now and then end one without a word (adb says 255), and
+    it is run again. Not if doing it [twice] matters: it was most likely done.
+    """
+    for left in (2, 1, 0):
+        try:
+            return adb('shell', command).decode(errors='replace').strip()
+        except subprocess.CalledProcessError as e:
+            if e.returncode != 255 or not left:
+                raise
+            if not twice:
+                return ''
+            time.sleep(1)
 
 
 def until(what: str, seconds: int, happened) -> float:
@@ -63,7 +77,10 @@ def until(what: str, seconds: int, happened) -> float:
 
 def shot(name: str) -> str:
     png = OUT / f'{name}.png'
-    png.write_bytes(adb('exec-out', 'screencap', '-p'))
+    for _ in range(3):
+        if picture := adb('exec-out', 'screencap', '-p'):
+            break
+    png.write_bytes(picture)
     return f'{png.stat().st_size // 1024} KB'
 
 
@@ -123,13 +140,24 @@ def interface() -> tuple[str, int]:
 
 def reminder(hour: int) -> str:
     plans, before = planned(), interface()
-    print(*plans[:1])
+    first, *_ = plans or ['nothing']
+    print(first)
+    if f' {hour}:00:00' not in first:
+        raise RuntimeError(f'not planned for {hour}:00: {first}')
     if note := shown():
         raise RuntimeError(f'something was already shown: {note}')
     now = datetime.strptime(phone('date +%Y%m%d%H%M%S'), '%Y%m%d%H%M%S')
     due = now.replace(hour=hour, minute=0, second=1)
     if due <= now:
         due += timedelta(days=1)
+    # From Android 12 on it may come late, unless the parent gives a special
+    # permission. Here nothing else wakes the phone, so it comes at the very end.
+    late = timedelta(**{unit: int(n or 0) for unit, n in re.search(
+        r'window=\+?(?:(?P<hours>\d+)h)?(?:(?P<minutes>\d+)m)?'
+        r'(?:(?P<seconds>\d+)s)?', first).groupdict().items()})
+    if late > timedelta(hours=1):
+        raise RuntimeError(f'Android may hold it back for {late}')
+    due += late
     phone('settings put global auto_time 0')
     phone(f'su 0 date {due:%m%d%H%M%Y.%S}')
     took = until('the reminder appears', 120, shown)
@@ -144,7 +172,8 @@ def reminder(hour: int) -> str:
         raise RuntimeError('the phone\'s own interface crashed:\n'
                            + phone('logcat -b crash -d')[-1500:])
     phone('cmd statusbar collapse || true')
-    return f'{len(plans)} planned, shown after {took:.0f} s'
+    return (f'{len(plans)} planned, at most {late} late, '
+            f'shown after {took:.0f} s')
 
 
 def restart() -> str:
@@ -171,7 +200,7 @@ DEEDS = {
     if API >= 33 else 'no need before Android 13',
     'offline': lambda: phone(f'{ROOT}svc wifi disable 2>&1;'
                              f'{ROOT}svc data disable 2>&1'),
-    'back': lambda: phone('input keyevent KEYCODE_BACK'),
+    'back': lambda: phone('input keyevent KEYCODE_BACK', twice=False),
     'away': lambda seconds: away(int(seconds)),
     'impatient': lambda: phone('settings put system screen_off_timeout 15000;'
                                'svc power stayon false'),

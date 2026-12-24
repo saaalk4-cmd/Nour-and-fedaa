@@ -162,6 +162,8 @@ void main() {
     }
 
     await settle();
+    // أندرويد 12 وما بعده لا يعد بالدقيقة، فلا نعد بها نحن.
+    expect(find.textContaining('قد يؤخّره الهاتف إلى نحو ساعة'), findsOne);
     expect(find.byKey(const Key('reminder_hour_18')), findsNothing);
     await t.tap(find.byKey(const Key('reminder_daily')));
     await settle();
