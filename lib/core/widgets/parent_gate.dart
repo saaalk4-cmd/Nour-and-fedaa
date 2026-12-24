@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -19,11 +20,17 @@ Future<bool> askParentPin(
   return ok == true;
 }
 
-/// يفتح رابطًا خارجيًا بعد رمز ولي الأمر.
+/// يفتح رابط مصدر بعد رمز ولي الأمر.
 Future<void> openExternalForParent(
     BuildContext context, WidgetRef ref, String url) async {
   if (!await askParentPin(context, ref)) return;
-  await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+  try {
+    await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+  } on PlatformException {
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+        content: Text('لا يوجد على هذا الهاتف متصفح يفتح المصدر.')));
+  }
 }
 
 class _GateDialog extends StatefulWidget {
