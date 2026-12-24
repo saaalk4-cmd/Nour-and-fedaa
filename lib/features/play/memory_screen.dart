@@ -177,32 +177,33 @@ class _MemoryState extends ConsumerState<MemoryGameScreen> {
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   child: LayoutBuilder(builder: (context, box) {
-                    final cols = r.level.columns;
-                    final rows = (r.cards.length / cols).ceil();
                     const gap = 10.0;
-                    // أكبر بطاقة تتسع لها الشاشة بنسبة 4:5.
-                    final w = min((box.maxWidth - gap * (cols - 1)) / cols,
-                        ((box.maxHeight - gap * (rows - 1)) / rows) * 0.8);
+                    final (:cols, :w) =
+                        _memoryGrid(r.level, box.biggest, gap: gap);
                     return Center(
-                      child: Wrap(
-                        spacing: gap,
-                        runSpacing: gap,
-                        alignment: WrapAlignment.center,
-                        children: [
-                          for (var i = 0; i < r.cards.length; i++)
-                            SizedBox(
-                              width: w,
-                              height: w / 0.8,
-                              child: _FlipCard(
-                                key: Key('memory_card_$i'),
-                                face: r.cards[i],
-                                up: r.isUp(i),
-                                matched: r.matched.contains(i),
-                                glow: _justMatched.contains(i),
-                                onTap: () => _tap(i, child?.id),
+                      // بعرض الأعمدة تمامًا، فلا يصعد كارت من الصف التالي.
+                      child: SizedBox(
+                        width: cols * w + (cols - 1) * gap + 0.1,
+                        child: Wrap(
+                          spacing: gap,
+                          runSpacing: gap,
+                          alignment: WrapAlignment.center,
+                          children: [
+                            for (var i = 0; i < r.cards.length; i++)
+                              SizedBox(
+                                width: w,
+                                height: w / 0.8,
+                                child: _FlipCard(
+                                  key: Key('memory_card_$i'),
+                                  face: r.cards[i],
+                                  up: r.isUp(i),
+                                  matched: r.matched.contains(i),
+                                  glow: _justMatched.contains(i),
+                                  onTap: () => _tap(i, child?.id),
+                                ),
                               ),
-                            ),
-                        ],
+                          ],
+                        ),
                       ),
                     );
                   }),
@@ -229,6 +230,25 @@ class _MemoryState extends ConsumerState<MemoryGameScreen> {
       ),
     );
   }
+}
+
+/// أكبر بطاقة (بنسبة 4:5) تتسع لها [area]، وعدد الأعمدة. الأعمدة أعمدة المستوى
+/// ما لم يكبّر غيرُها البطاقات بوضوح (التابلت بالعرض)، والصفوف كاملة دائمًا.
+({int cols, double w}) _memoryGrid(MemoryLevel level, Size area,
+    {required double gap}) {
+  double width(int cols) {
+    final rows = level.cards ~/ cols;
+    return max(
+        0,
+        min((area.width - gap * (cols - 1)) / cols,
+            (area.height - gap * (rows - 1)) / rows * 0.8));
+  }
+
+  var best = level.columns;
+  for (var c = 2; c <= level.cards; c++) {
+    if (level.cards % c == 0 && width(c) > width(best) * 1.15) best = c;
+  }
+  return (cols: best, w: width(best));
 }
 
 class _LevelChip extends StatelessWidget {

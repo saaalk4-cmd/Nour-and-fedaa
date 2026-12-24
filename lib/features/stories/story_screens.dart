@@ -862,64 +862,93 @@ class _SceneView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      key: Key('story_scene_$index'),
-      padding: const EdgeInsets.fromLTRB(20, 8, 20, 8),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Stack(
-            // passthrough: اللوحة تملأ العرض كما في العمود (لا تنكمش على محتواها).
-            fit: StackFit.passthrough,
-            clipBehavior: Clip.none,
-            children: [
-              _picture(),
-              if (onSpeak != null)
-                PositionedDirectional(
-                  end: 10,
-                  bottom: 10,
-                  child: SpeakButton(
-                    key: Key('story_speak_$index'),
-                    label: 'اسمع الراوي',
-                    size: 26,
-                    onTap: onSpeak!,
-                  ),
-                ),
+    final picture = Stack(
+      // passthrough: اللوحة تملأ العرض كما في العمود (لا تنكمش على محتواها).
+      fit: StackFit.passthrough,
+      clipBehavior: Clip.none,
+      children: [
+        _picture(),
+        if (onSpeak != null)
+          PositionedDirectional(
+            end: 10,
+            bottom: 10,
+            child: SpeakButton(
+              key: Key('story_speak_$index'),
+              label: 'اسمع الراوي',
+              size: 26,
+              onTap: onSpeak!,
+            ),
+          ),
+      ],
+    );
+    final words = [
+      if (scene.narration != null)
+        // السرد على ورقة بيضاء كصفحة كتاب.
+        Container(
+          padding: const EdgeInsets.fromLTRB(18, 14, 18, 16),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(24),
+            border: Border.all(color: const Color(0xFFEFE4CC)),
+            boxShadow: [
+              BoxShadow(
+                  color: AppColors.navy.withValues(alpha: 0.06),
+                  blurRadius: 10,
+                  offset: const Offset(0, 4)),
             ],
           ),
-          if (scene.narration != null) ...[
-            const SizedBox(height: 16),
-            // السرد على ورقة بيضاء كصفحة كتاب.
-            Container(
-              padding: const EdgeInsets.fromLTRB(18, 14, 18, 16),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(24),
-                border: Border.all(color: const Color(0xFFEFE4CC)),
-                boxShadow: [
-                  BoxShadow(
-                      color: AppColors.navy.withValues(alpha: 0.06),
-                      blurRadius: 10,
-                      offset: const Offset(0, 4)),
-                ],
+          child: ReadAlongText(scene.narration!,
+              key: Key('story_text_$index'),
+              word: word,
+              style: const TextStyle(
+                  color: _ink,
+                  fontSize: 22,
+                  height: 1.7,
+                  fontWeight: FontWeight.w700)),
+        ),
+      if (scene.narration != null && scene.ayah != null)
+        const SizedBox(height: 16),
+      if (scene.ayah != null) _AyahBox(ref: scene.ayah!, onRecite: onRecite),
+    ];
+    return LayoutBuilder(builder: (context, box) {
+      // تابلت صغير بالعرض: الصورة بجانب الكلام كصفحتي كتاب، فلا يختفي تحتها.
+      if (words.isNotEmpty && box.maxWidth > 520 && box.maxHeight < 460) {
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Padding(
+                    padding: const EdgeInsets.only(top: 8), child: picture),
               ),
-              child: ReadAlongText(scene.narration!,
-                  key: Key('story_text_$index'),
-                  word: word,
-                  style: const TextStyle(
-                      color: _ink,
-                      fontSize: 22,
-                      height: 1.7,
-                      fontWeight: FontWeight.w700)),
-            ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: SingleChildScrollView(
+                  key: Key('story_scene_$index'),
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: words),
+                ),
+              ),
+            ],
+          ),
+        );
+      }
+      return SingleChildScrollView(
+        key: Key('story_scene_$index'),
+        padding: const EdgeInsets.fromLTRB(20, 8, 20, 8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            picture,
+            if (words.isNotEmpty) const SizedBox(height: 16),
+            ...words,
           ],
-          if (scene.ayah != null) ...[
-            const SizedBox(height: 16),
-            _AyahBox(ref: scene.ayah!, onRecite: onRecite),
-          ],
-        ],
-      ),
-    );
+        ),
+      );
+    });
   }
 
   Widget _picture() {

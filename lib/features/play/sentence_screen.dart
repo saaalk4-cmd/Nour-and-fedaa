@@ -21,6 +21,7 @@ import '../../domain/arabic_digits.dart';
 import '../../domain/read_along.dart';
 import '../../domain/sentence_builder.dart';
 import '../lesson/game_steps.dart';
+import 'picture_beside.dart';
 
 /// جمل «رتّب الجملة» من ملف المحتوى.
 final sentenceBankProvider = FutureProvider<SentenceBank>((ref) async =>
@@ -342,19 +343,19 @@ class _SentenceState extends ConsumerState<SentenceGameScreen> {
                     child: ConstrainedBox(
                       constraints:
                           BoxConstraints(minHeight: max(0, box.maxHeight - 20)),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
+                      child: PictureBeside(
+                        area: box.biggest,
+                        picture: _Picture(
+                          key: ValueKey('sentence_pic_${r.index}'),
+                          emoji: r.current.emoji,
+                          small: !r.level.voweled,
+                          // قبل الحل يُسمع في السهل وحده: في غيره يكشف الإجابة.
+                          onSpeak: !done && r.level.voweled
+                              ? () => _say(r.current)
+                              : null,
+                        ),
+                        gap: 12,
                         children: [
-                          _Picture(
-                            key: ValueKey('sentence_pic_${r.index}'),
-                            emoji: r.current.emoji,
-                            small: !r.level.voweled,
-                            // قبل الحل يُسمع في السهل وحده: في غيره يكشف الإجابة.
-                            onSpeak: !done && r.level.voweled
-                                ? () => _say(r.current)
-                                : null,
-                          ),
-                          const SizedBox(height: 12),
                           if (!done || other) _Slots(round: r),
                           if (done) ...[
                             if (other)

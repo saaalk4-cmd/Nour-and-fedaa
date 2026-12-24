@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:buraq/core/theme/app_theme.dart';
+import 'package:buraq/core/widgets/phone_width.dart';
 import 'package:buraq/data/models/child.dart';
 import 'package:buraq/data/providers.dart';
 import 'package:buraq/data/quran/quran_source.dart';
@@ -127,6 +128,8 @@ void main() {
     ('small phone', 360.0, 640.0, 1.0),
     ('small phone, large text', 360.0, 640.0, 1.3),
     ('largest text', 390.0, 844.0, 1.5),
+    // تابلت 7 بوصة رخيص بالعرض: أقصر شاشة يعمل عليها التطبيق.
+    ('small tablet sideways', 1024.0, 552.0, 1.0),
   ]) {
     for (final e in screens.entries) {
       testWidgets('$label, ${e.key}: no overflow', (t) async {
@@ -205,7 +208,8 @@ void main() {
               data: MediaQuery.of(c)
                   .copyWith(textScaler: TextScaler.linear(scale)),
               child: Directionality(
-                  textDirection: TextDirection.rtl, child: child!),
+                  textDirection: TextDirection.rtl,
+                  child: PhoneWidth(child: child!)),
             ),
           ),
         ));

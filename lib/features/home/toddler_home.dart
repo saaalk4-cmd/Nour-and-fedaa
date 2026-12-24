@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import '../../core/widgets/emoji3d.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -17,6 +19,7 @@ import 'home_shared.dart';
 import 'sections.dart';
 
 /// رئيسية البراعم (2–4): بلاطات كبيرة بأيقونات وكلمات قليلة، بلا شريط تبويب.
+/// تملأ الشاشة حين تتسع، وتُمرَّر حين تقصر: البلاطات لا تنكمش أبدًا.
 class ToddlerHome extends StatelessWidget {
   const ToddlerHome({super.key, required this.child});
 
@@ -33,44 +36,44 @@ class ToddlerHome extends StatelessWidget {
             alignment: Alignment.bottomCenter,
             excludeFromSemantics: true,
             errorBuilder: (_, __, ___) => const SizedBox.shrink()),
-        SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
-            child: Column(
-              children: [
-                Row(
-                  children: [
-                    const BrandMark(width: 70),
-                    const Spacer(),
-                    const ParentLockButton(),
-                  ],
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const GreetingMascot(size: 76),
-                    const SizedBox(width: 6),
-                    Flexible(
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 16, vertical: 8),
-                        decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.9),
-                          borderRadius: BorderRadius.circular(24),
-                          boxShadow: [
-                            BoxShadow(
-                                color: AppColors.navy.withValues(alpha: 0.08),
-                                blurRadius: 10,
-                                offset: const Offset(0, 4)),
-                          ],
-                        ),
-                        child: Row(mainAxisSize: MainAxisSize.min, children: [
-                          EmojiOrText(child.avatarEmoji, size: 30),
-                          const SizedBox(width: 8),
-                          Flexible(
+        _FillOrScroll(
+          child: Column(
+            children: [
+              Row(
+                children: [
+                  const BrandMark(width: 70),
+                  const Spacer(),
+                  const ParentLockButton(),
+                ],
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const GreetingMascot(size: 76),
+                  const SizedBox(width: 6),
+                  Flexible(
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 8),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.9),
+                        borderRadius: BorderRadius.circular(24),
+                        boxShadow: [
+                          BoxShadow(
+                              color: AppColors.navy.withValues(alpha: 0.08),
+                              blurRadius: 10,
+                              offset: const Offset(0, 4)),
+                        ],
+                      ),
+                      child: Row(mainAxisSize: MainAxisSize.min, children: [
+                        EmojiOrText(child.avatarEmoji, size: 30),
+                        const SizedBox(width: 8),
+                        Flexible(
+                          // الاسم يصغر على الهاتف الصغير ولا يُقصّ.
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
                             child: Text(
                               'أهلًا يا ${child.nickname}',
-                              overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
                                 color: AppColors.navy,
                                 fontSize: 28,
@@ -78,57 +81,98 @@ class ToddlerHome extends StatelessWidget {
                               ),
                             ),
                           ),
-                          const SizedBox(width: 6),
-                          // الصغار لا يقرؤون: الشمس أو القمر تقول الوقت.
-                          EmojiOrText(DayPart.now.emoji, size: 26),
-                        ]),
-                      ),
+                        ),
+                        const SizedBox(width: 6),
+                        // الصغار لا يقرؤون: الشمس أو القمر تقول الوقت.
+                        EmojiOrText(DayPart.now.emoji, size: 26),
+                      ]),
                     ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                // أهم زر للصغار فوق: حصة اليوم، وكل درس فيها زهرة تتفتّح.
-                const _TodaySessionButton(),
-                const _ReviewButton(),
-                Expanded(
-                  child: LayoutBuilder(
-                    builder: (context, box) {
-                      // ثلاثة صفوف تتسع للمساحة المتاحة بلا قص أو تمرير.
-                      const gap = 14.0;
-                      final tileW = (box.maxWidth - gap) / 2;
-                      final tileH = (box.maxHeight - 2 * gap) / 3;
-                      return GridView.count(
-                        physics: const NeverScrollableScrollPhysics(),
-                        crossAxisCount: 2,
-                        mainAxisSpacing: gap,
-                        crossAxisSpacing: gap,
-                        childAspectRatio: tileW / tileH,
-                        children: [
-                          for (final t in toddlerTiles)
-                            SectionCard(
-                              emoji: t.emoji,
-                              title: t.title,
-                              color: t.color,
-                              soon: t.soon,
-                              iconAsset: t.iconAsset,
-                              emojiSize: t.emoji.length > 2 ? 30 : 34,
-                              titleSize: 22,
-                              onTap: () => context.push('/section/${t.id}'),
-                            ),
-                        ],
-                      );
-                    },
                   ),
-                ),
-                const SizedBox(height: 10),
-                const DailyRoutineStrip(),
-                PlayCorner(stars: child.stars, words: false),
-              ],
-            ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              // أهم زر للصغار فوق: حصة اليوم، وكل درس فيها زهرة تتفتّح.
+              const _TodaySessionButton(),
+              const _ReviewButton(),
+              const Expanded(child: _SectionTiles()),
+              const SizedBox(height: 10),
+              const DailyRoutineStrip(),
+              PlayCorner(stars: child.stars, words: false),
+            ],
           ),
         ),
       ]),
     );
+  }
+}
+
+/// يملأ الشاشة بمحتوى [child]، فإن قصرت عنه مُرِّر. و[Expanded] داخله يأخذ ما
+/// زاد من الطول ولا ينقص عن مقاسه الطبيعي.
+class _FillOrScroll extends StatelessWidget {
+  const _FillOrScroll({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final pad = MediaQuery.paddingOf(context) +
+        const EdgeInsets.fromLTRB(20, 8, 20, 16);
+    return LayoutBuilder(
+      builder: (context, box) => SingleChildScrollView(
+        key: const Key('toddler_scroll'),
+        padding: pad,
+        child: ConstrainedBox(
+          constraints:
+              BoxConstraints(minHeight: max(0, box.maxHeight - pad.vertical)),
+          child: IntrinsicHeight(child: child),
+        ),
+      ),
+    );
+  }
+}
+
+/// أقسام البراعم الستة: صفّان في كل صف ثلاث بلاطات، فتظهر كلها مع ركن اللعب
+/// على الهاتف، وتكبر أيقوناتها على التابلت.
+class _SectionTiles extends StatelessWidget {
+  const _SectionTiles();
+
+  static const _perRow = 3;
+
+  @override
+  Widget build(BuildContext context) {
+    final big = MediaQuery.sizeOf(context).width >= 520;
+    Widget tile(AppSection t) {
+      final word = t.emoji.length > 2; // «أ ب ت» تُكتب ولا تُرسم
+      return SectionCard(
+        key: Key('toddler_tile_${t.id}'),
+        emoji: t.emoji,
+        title: t.title,
+        color: t.color,
+        soon: t.soon,
+        iconAsset: t.iconAsset,
+        emojiSize: big ? (word ? 44 : 42) : (word ? 30 : 29),
+        titleSize: big ? 24 : 16,
+        onTap: () => context.push('/section/${t.id}'),
+      );
+    }
+
+    return Column(children: [
+      for (var i = 0; i < toddlerTiles.length; i += _perRow) ...[
+        if (i > 0) const SizedBox(height: 12),
+        Expanded(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final (j, t)
+                  in toddlerTiles.skip(i).take(_perRow).indexed) ...[
+                if (j > 0) const SizedBox(width: 10),
+                Expanded(child: tile(t)),
+              ],
+            ],
+          ),
+        ),
+      ],
+    ]);
   }
 }
 

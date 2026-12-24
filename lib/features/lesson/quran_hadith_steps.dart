@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_theme.dart';
 import 'meanings_view.dart';
+import 'quran_credit.dart';
 import '../../core/widgets/parent_gate.dart';
 import '../../data/providers.dart';
 import '../../data/quran/quran_player.dart';
@@ -186,11 +187,7 @@ class _SurahStepViewState extends ConsumerState<SurahStepView> {
                       highlight: (_current ?? -1) >= 0 ? _current! + 1 : null),
                 ],
                 const SizedBox(height: 16),
-                Text('$kQuranTextAttribution\n$kQuranAudioAttribution',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                        fontSize: 12,
-                        color: AppColors.navy.withValues(alpha: 0.6))),
+                const QuranCredit(),
               ],
             ),
           ),

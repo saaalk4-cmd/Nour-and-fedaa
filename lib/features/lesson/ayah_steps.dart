@@ -11,6 +11,7 @@ import '../../domain/arabic_digits.dart';
 import '../../domain/ayah_words.dart';
 import '../../domain/lesson.dart';
 import 'meanings_view.dart';
+import 'quran_credit.dart';
 
 /// لون كلمات المثال في دروس التجويد: أخضر غامق على خلفية نعناعية.
 const kAyahMarkColor = Color(0xFF17694A);
@@ -270,11 +271,7 @@ class AyahStepView extends StatelessWidget {
                   TafsirMeaningCard(surah: step.surah, ayah: step.ayah),
                 ],
                 const SizedBox(height: 16),
-                Text('$kQuranTextAttribution\n$kQuranAudioAttribution',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                        fontSize: 12,
-                        color: AppColors.navy.withValues(alpha: 0.6))),
+                const QuranCredit(),
               ],
             ),
           ),

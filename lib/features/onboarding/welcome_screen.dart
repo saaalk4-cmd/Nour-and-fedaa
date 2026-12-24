@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -9,6 +11,7 @@ import '../../core/widgets/tactile.dart';
 import 'onboarding_scaffold.dart';
 
 /// أول ما يراه الأهل: سماء الليل، والفانوس يلوّح، وأقسام الرحلة تطفو حوله.
+/// وزر «ابدأ» ثابت أسفلها، فلا يختفي على الهاتف الصغير أو مع الخط الكبير.
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
 
@@ -19,38 +22,44 @@ class WelcomeScreen extends StatelessWidget {
     return Scaffold(
       body: NightSky(
         child: SafeArea(
-          // على الموبايلات الصغيرة أو الخط الكبير الشاشة بتتمرّر بدل ما تتقص.
-          child: LayoutBuilder(
-            builder: (context, box) => SingleChildScrollView(
-              child: ConstrainedBox(
-                constraints: BoxConstraints(minHeight: box.maxHeight),
-                child: IntrinsicHeight(
-                  child: Padding(
-                    padding: const EdgeInsets.all(28),
+          child: Column(children: [
+            Expanded(
+              // ما فوق الزر يُمرَّر حين تقصر الشاشة، ويصغر الفانوس قبل ذلك.
+              child: LayoutBuilder(builder: (context, box) {
+                final short = box.maxHeight < 560;
+                final pad = EdgeInsets.fromLTRB(
+                    28, short ? 12 : 28, 28, short ? 8 : 20);
+                return SingleChildScrollView(
+                  padding: pad,
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                        minHeight: max(0, box.maxHeight - pad.vertical)),
                     child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Spacer(flex: 2),
-                        const BrandMark(width: 130),
-                        const SizedBox(height: 12),
-                        const Mascot(size: 170, interactive: true),
-                        const SizedBox(height: 18),
-                        const Text(
+                        BrandMark(width: short ? 96 : 130),
+                        SizedBox(height: short ? 6 : 12),
+                        Mascot(size: short ? 104 : 170, interactive: true),
+                        SizedBox(height: short ? 6 : 18),
+                        Text(
                           'أهلًا بك في براق',
+                          textAlign: TextAlign.center,
                           style: TextStyle(
                             color: AppColors.cream,
-                            fontSize: 38,
+                            fontSize: short ? 32 : 38,
                             fontWeight: FontWeight.w800,
                           ),
                         ),
-                        const SizedBox(height: 10),
+                        SizedBox(height: short ? 2 : 10),
                         Text(
                           'رحلة تعلّم من سنتين إلى 14 سنة',
+                          textAlign: TextAlign.center,
                           style: TextStyle(
                             color: AppColors.cream.withValues(alpha: 0.8),
                             fontSize: 19,
                           ),
                         ),
-                        const SizedBox(height: 26),
+                        SizedBox(height: short ? 12 : 26),
                         Wrap(
                           alignment: WrapAlignment.center,
                           spacing: 6,
@@ -62,7 +71,7 @@ class WelcomeScreen extends StatelessWidget {
                               ),
                           ],
                         ),
-                        const SizedBox(height: 22),
+                        SizedBox(height: short ? 12 : 22),
                         Wrap(
                           alignment: WrapAlignment.center,
                           spacing: 8,
@@ -90,31 +99,35 @@ class WelcomeScreen extends StatelessWidget {
                                       children: [
                                         EmojiOrText(e, size: 18),
                                         const SizedBox(width: 6),
-                                        Text(t,
-                                            style: const TextStyle(
-                                                color: AppColors.cream,
-                                                fontSize: 15,
-                                                fontWeight: FontWeight.w700)),
+                                        Flexible(
+                                          child: Text(t,
+                                              style: const TextStyle(
+                                                  color: AppColors.cream,
+                                                  fontSize: 15,
+                                                  fontWeight: FontWeight.w700)),
+                                        ),
                                       ]),
                                 ),
                               ),
                           ],
                         ),
-                        const Spacer(flex: 3),
-                        SizedBox(
-                          width: double.infinity,
-                          child: GoldButton(
-                            label: 'ابدأ',
-                            onPressed: () => context.go('/onboarding/account'),
-                          ),
-                        ),
                       ],
                     ),
                   ),
+                );
+              }),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(28, 4, 28, 24),
+              child: SizedBox(
+                width: double.infinity,
+                child: GoldButton(
+                  label: 'ابدأ',
+                  onPressed: () => context.go('/onboarding/account'),
                 ),
               ),
             ),
-          ),
+          ]),
         ),
       ),
     );

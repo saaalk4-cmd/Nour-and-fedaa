@@ -192,11 +192,12 @@ class _DaySkyPainter extends CustomPainter {
         o.translate(-8, -9), 12, Paint()..color = const Color(0xFFFFE89A));
   }
 
+  /// هلال أول الشهر كما يُرى بعد المغرب: المضيء منه جهة الشمس (أسفل اليمين).
   void _crescent(Canvas c, Offset o, double r) {
     final moon = Path()..addOval(Rect.fromCircle(center: o, radius: r));
     final bite = Path()
       ..addOval(Rect.fromCircle(
-          center: o.translate(r * 0.45, -r * 0.2), radius: r * 0.9));
+          center: o.translate(-r * 0.45, -r * 0.2), radius: r * 0.9));
     c.drawPath(Path.combine(PathOperation.difference, moon, bite),
         Paint()..color = const Color(0xFFFFE3A3));
   }

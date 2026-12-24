@@ -1,4 +1,5 @@
 import 'package:buraq/core/theme/app_theme.dart';
+import 'package:buraq/core/widgets/phone_width.dart';
 import 'package:buraq/data/models/child.dart';
 import 'package:buraq/data/providers.dart';
 import 'package:buraq/features/onboarding/add_child_screen.dart';
@@ -8,6 +9,8 @@ import 'package:buraq/features/onboarding/onboarding_scaffold.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'helpers/app_font.dart';
 
 Future<void> _pump(WidgetTester t, Widget home, {ChildDraft? draft}) async {
   t.view.physicalSize = const Size(1080, 2200);
@@ -30,12 +33,46 @@ GoldButton _next(WidgetTester t) =>
     t.widget<GoldButton>(find.widgetWithText(GoldButton, 'التالي'));
 
 void main() {
+  setUpAll(loadAppFont);
+
   testWidgets('welcome screen greets and offers to start', (t) async {
     await _pump(t, const WelcomeScreen());
     expect(find.text('أهلًا بك في براق'), findsOneWidget);
     expect(find.text('رحلة تعلّم من سنتين إلى 14 سنة'), findsOneWidget);
     expect(find.text('ابدأ'), findsOneWidget);
   });
+
+  // أول شاشة بعد التثبيت: زر البدء ظاهر بلا تمرير مهما قصرت الشاشة.
+  for (final (label, w, h, scale) in [
+    ('smallest phone', 320.0, 568.0, 1.0),
+    ('small phone with bars', 360.0, 592.0, 1.0),
+    ('small phone, large text', 360.0, 640.0, 1.5),
+    ('sideways small tablet', 1024.0, 552.0, 1.0),
+  ]) {
+    testWidgets('$label: the start button is on the welcome screen', (t) async {
+      t.view.physicalSize = Size(w * 2, h * 2);
+      t.view.devicePixelRatio = 2;
+      addTearDown(t.view.reset);
+      await t.pumpWidget(MaterialApp(
+        theme: AppTheme.light(),
+        builder: (c, child) => MediaQuery(
+          data: MediaQuery.of(c).copyWith(textScaler: TextScaler.linear(scale)),
+          child: Directionality(
+              textDirection: TextDirection.rtl,
+              child: PhoneWidth(child: child!)),
+        ),
+        home: const WelcomeScreen(),
+      ));
+      await t.pump(const Duration(seconds: 2));
+      expect(t.takeException(), isNull);
+      final start = t.getRect(find.widgetWithText(GoldButton, 'ابدأ'));
+      expect(start.bottom, lessThanOrEqualTo(h - 16));
+      expect(start.height, greaterThan(50));
+      // والعنوان ظاهر فوقه بلا تمرير.
+      expect(
+          t.getRect(find.text('أهلًا بك في براق')).bottom, lessThan(start.top));
+    });
+  }
 
   group('add child', () {
     testWidgets('next is disabled until everything is filled', (t) async {

@@ -39,8 +39,10 @@ class BuraqApp extends ConsumerWidget {
                 ? TextScaler.linear(mq.textScaler.scale(1) * 1.15)
                 : mq.textScaler,
           ),
-          child:
-              UsageTracker(child: PhoneWidth(child: child ?? const SizedBox())),
+          child: PortraitPhones(
+            child: UsageTracker(
+                child: PhoneWidth(child: child ?? const SizedBox())),
+          ),
         );
       },
       routerConfig: ref.watch(routerProvider),

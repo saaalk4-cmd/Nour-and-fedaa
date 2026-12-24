@@ -31,9 +31,6 @@ final dailyRoutineProvider =
   return out;
 });
 
-/// أقل ارتفاع شاشة يظهر فيه الشريط.
-const minRoutineHeight = 720.0;
-
 /// شريط صور يومي من الشمس إلى القمر؛ كل صورة تفتح درسها.
 class DailyRoutineStrip extends ConsumerWidget {
   const DailyRoutineStrip({super.key});
@@ -41,10 +38,7 @@ class DailyRoutineStrip extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final list = ref.watch(dailyRoutineProvider).valueOrNull ?? const [];
-    // على الشاشات القصيرة نترك المساحة لبلاطات الأقسام.
-    if (list.isEmpty || MediaQuery.sizeOf(context).height < minRoutineHeight) {
-      return const SizedBox.shrink();
-    }
+    if (list.isEmpty) return const SizedBox.shrink();
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: Container(

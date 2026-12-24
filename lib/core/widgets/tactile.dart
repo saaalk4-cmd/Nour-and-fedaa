@@ -178,6 +178,14 @@ class NightSky extends StatefulWidget {
   /// يُطفأ في الاختبارات لأن التلألؤ لا ينتهي.
   static bool animate = true;
 
+  /// تدرّج السماء، ويستعمله أيضًا جانبا الشاشة على التابلت (PhoneWidth).
+  static const gradient = LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [Color(0xFF1C2A5E), AppColors.navy, Color(0xFF0A1024)],
+    stops: [0, 0.45, 1],
+  );
+
   @override
   State<NightSky> createState() => _NightSkyState();
 }
@@ -205,27 +213,17 @@ class _NightSkyState extends State<NightSky>
   @override
   Widget build(BuildContext context) => Stack(
         children: [
-          Positioned.fill(
+          const Positioned.fill(
             child: DecoratedBox(
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    Color(0xFF1C2A5E),
-                    AppColors.navy,
-                    Color(0xFF0A1024)
-                  ],
-                  stops: [0, 0.45, 1],
-                ),
-              ),
+              decoration: BoxDecoration(gradient: NightSky.gradient),
             ),
           ),
           Positioned.fill(
             child: RepaintBoundary(
               child: AnimatedBuilder(
                 animation: _c,
-                builder: (_, __) => CustomPaint(painter: _SkyPainter(_c.value)),
+                builder: (_, __) =>
+                    CustomPaint(painter: NightSkyPainter(_c.value)),
               ),
             ),
           ),
@@ -234,8 +232,9 @@ class _NightSkyState extends State<NightSky>
       );
 }
 
-class _SkyPainter extends CustomPainter {
-  _SkyPainter(this.t);
+/// النجوم وزخرفة النجمة الثمانية. [t] موضع التلألؤ في دورته (0..1).
+class NightSkyPainter extends CustomPainter {
+  const NightSkyPainter(this.t);
   final double t;
 
   static final _stars = () {
@@ -287,7 +286,7 @@ class _SkyPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_SkyPainter old) => old.t != t;
+  bool shouldRepaint(NightSkyPainter old) => old.t != t;
 }
 
 /// كبسولة زجاجية صغيرة (عدّاد النجوم، الأيام المتتالية…).

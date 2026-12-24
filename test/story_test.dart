@@ -1270,6 +1270,9 @@ void main() {
   });
 
   testWidgets('a prophet story recites its verse with the reciter', (t) async {
+    t.view.physicalSize = const Size(824, 1830); // هاتف 412×915
+    t.view.devicePixelRatio = 2;
+    addTearDown(t.view.reset);
     final fake = Surah(number: 37, name: 'الصافات', ayahs: [
       for (var i = 1; i <= 182; i++)
         Ayah(number: i, numberInSurah: i, text: 'آية $i', audioUrl: 'u$i'),
@@ -1279,8 +1282,8 @@ void main() {
         audio: audio, quran: quran, child: _kid(6), surah: fake));
     await _settle(t);
     expect(audio.played, ['assets/audio/stories/s_yunus_1.mp3']);
-    // لوحة المشهد بلا رسمة تملأ عرض الصفحة (800 ناقص الحشو 20 من كل جانب).
-    expect(t.getSize(find.byKey(const Key('story_panel_0'))).width, 760);
+    // لوحة المشهد بلا رسمة تملأ عرض الصفحة (412 ناقص الحشو 20 من كل جانب).
+    expect(t.getSize(find.byKey(const Key('story_panel_0'))).width, 372);
     final stops = audio.stops;
     await t.ensureVisible(find.byKey(const Key('story_ayah_play')));
     await t.tap(find.byKey(const Key('story_ayah_play')));

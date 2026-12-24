@@ -15,6 +15,7 @@ import '../../domain/age_band.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/word_builder.dart';
 import '../lesson/game_steps.dart';
+import 'picture_beside.dart';
 
 /// المستوى المناسب لعمر الطفل أول مرة.
 WordLevel wordLevelFor(AgeBand? band) => switch (band) {
@@ -203,15 +204,14 @@ class _WordState extends ConsumerState<WordGameScreen> {
                     child: ConstrainedBox(
                       constraints:
                           BoxConstraints(minHeight: max(0, box.maxHeight - 20)),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
+                      child: PictureBeside(
+                        area: box.biggest,
+                        picture: _Picture(
+                          key: ValueKey('word_pic_${r.index}'),
+                          word: r.current,
+                          onSpeak: () => _say(r.current),
+                        ),
                         children: [
-                          _Picture(
-                            key: ValueKey('word_pic_${r.index}'),
-                            word: r.current,
-                            onSpeak: () => _say(r.current),
-                          ),
-                          const SizedBox(height: 16),
                           if (r.wordDone)
                             _Solved(word: r.current)
                           else

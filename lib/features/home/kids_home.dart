@@ -94,6 +94,7 @@ class KidsHome extends StatelessWidget {
               const RamadanCard(),
               const OccasionCard(),
               const StoriesShelf(),
+              const SizedBox(height: 14),
               Consumer(
                 builder: (context, ref, _) {
                   final next = ref.watch(nextLessonProvider).valueOrNull;

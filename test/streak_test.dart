@@ -1,6 +1,4 @@
-import 'package:buraq/core/widgets/phone_width.dart';
 import 'package:buraq/domain/streak.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -60,26 +58,5 @@ void main() {
     final c = [d(27, 9), d(27, 15), d(26)];
     expect(streakDays(c, now), 2);
     expect(lessonsOn(c, now), 2);
-  });
-
-  testWidgets('tablet: content is centered at phone width', (t) async {
-    t.view.physicalSize = const Size(1600, 2400);
-    t.view.devicePixelRatio = 2.0; // 800x1200 منطقي
-    addTearDown(t.view.reset);
-    await t.pumpWidget(const MaterialApp(
-      home: PhoneWidth(child: SizedBox.expand(key: Key('content'))),
-    ));
-    expect(t.getSize(find.byKey(const Key('content'))).width, 600);
-  });
-
-  testWidgets('phone: content uses the full width', (t) async {
-    t.view.physicalSize = const Size(1080, 2340);
-    t.view.devicePixelRatio = 2.75;
-    addTearDown(t.view.reset);
-    await t.pumpWidget(const MaterialApp(
-      home: PhoneWidth(child: SizedBox.expand(key: Key('content'))),
-    ));
-    expect(t.getSize(find.byKey(const Key('content'))).width,
-        closeTo(1080 / 2.75, 0.5));
   });
 }
