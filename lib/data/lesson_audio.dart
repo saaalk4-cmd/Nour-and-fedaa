@@ -4,6 +4,7 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/feedback/one_voice.dart';
 import '../domain/lesson.dart';
 
 /// تشغيل صوت الدرس؛ يكتمل الـFuture عند انتهاء الصوت.
@@ -23,7 +24,7 @@ abstract class AudioProgress {
 }
 
 /// إن كان للدرس ملف صوت يُشغَّل من assets، وإلا يُحاكى بانتظار قصير (لا صوت مرخّص بعد).
-class AssetLessonAudio implements LessonAudio, AudioProgress {
+class AssetLessonAudio implements LessonAudio, AudioProgress, LongSound {
   AssetLessonAudio({
     AudioPlayer? player,
     this.fallbackDuration = const Duration(seconds: 2),
@@ -65,11 +66,13 @@ class AssetLessonAudio implements LessonAudio, AudioProgress {
     if (silent) return;
     _end();
     final clip = _clip = Completer<void>();
+    OneVoice.start(this);
     StreamSubscription<void>? done;
     try {
       // AssetSource يتوقع المسار بلا بادئة assets/
       final rel = path.startsWith('assets/') ? path.substring(7) : path;
       await _p.stop();
+      await OneVoice.ready(clip);
       if (clip.isCompleted) return;
       done = _p.onPlayerComplete.listen((_) => _end(clip), onError: (Object e) {
         debugPrint('lesson audio broke: $e');
@@ -90,8 +93,16 @@ class AssetLessonAudio implements LessonAudio, AudioProgress {
   void _end([Completer<void>? which]) {
     final c = which ?? _clip;
     if (c != null && !c.isCompleted) c.complete();
-    if (identical(_clip, c)) _clip = null;
+    if (c == null || !identical(_clip, c)) return;
+    _clip = null;
+    OneVoice.end(this);
   }
+
+  @override
+  void pause() => _player?.pause().ignore();
+
+  @override
+  void resume() => _player?.resume().ignore();
 
   @override
   Future<void> stop() async {

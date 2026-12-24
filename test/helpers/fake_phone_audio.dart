@@ -7,7 +7,8 @@ import 'package:flutter_test/flutter_test.dart';
 /// ويبدأه، والاختبار ينهيه أو يعطّله.
 ///
 /// وكأندرويد (WrappedPlayer.kt): من طلب الصوت (audio focus) سكت من كان معه، ولا
-/// يُبلَّغ التطبيق، ولا ينتهي مقطعٌ سكت.
+/// يُبلَّغ التطبيق، ولا ينتهي مقطعٌ سكت. ومن أُوقف أو انتهى لا يكمل، ومن وقف
+/// مؤقتًا يكمل. والميكروفون (record) كذلك.
 class FakePhoneAudio {
   FakePhoneAudio() {
     _answer('xyz.luan/audioplayers.global', (_) => null);
@@ -21,20 +22,40 @@ class FakePhoneAudio {
           _answer('$_events$id', (_) => null);
         case 'setAudioContext':
           _mixes[id] = (call.arguments as Map)['audioFocus'] == 0;
-        case 'resume':
+        case 'resume' when _loaded.contains(id):
           if (!(_mixes[id] ?? false)) {
             sounding.removeWhere((other) => !(_mixes[other] ?? false));
           }
           sounding.add(id);
-        case 'pause' || 'stop' || 'release' || 'dispose':
+        case 'pause':
           sounding.remove(id);
+        case 'stop' || 'release' || 'dispose':
+          sounding.remove(id);
+          _loaded.remove(id);
         case 'setSourceUrl':
+          opened.add((call.arguments as Map)['url'] as String);
+          sounding.remove(id);
+          _loaded.add(id);
           _send(
               id,
               _codec.encodeSuccessEnvelope(
                   {'event': 'audio.onPrepared', 'value': true}));
         case 'getCurrentPosition':
           return asked++ * 10;
+      }
+      return null;
+    });
+    _answer('com.llfbandit.record/messages', (call) {
+      switch (call.method) {
+        case 'create':
+          final id = (call.arguments as Map)['recorderId'] as String;
+          _answer('com.llfbandit.record/events/$id', (_) => null);
+        case 'start' when micBusy:
+          throw PlatformException(code: 'record');
+        case 'start' || 'resume':
+          recording = true;
+        case 'pause' || 'stop' || 'dispose':
+          recording = false;
       }
       return null;
     });
@@ -59,6 +80,18 @@ class FakePhoneAudio {
   /// ما يُسمع الآن.
   final sounding = <String>{};
 
+  /// كل مقطع فُتح، بترتيبها.
+  final opened = <String>[];
+
+  /// الميكروفون عند تطبيق آخر (مكالمة مثلًا)، فلا يبدأ التسجيل.
+  bool micBusy = false;
+
+  /// الميكروفون يسجّل الآن.
+  bool recording = false;
+
+  /// من عنده مقطع جاهز ليكمله.
+  final _loaded = <String>{};
+
   /// من لا يطلب الصوت لنفسه: يُسمع مع غيره. (مشغّلات اللمس تبقى بين الاختبارات.)
   static final _mixes = <String, bool>{};
 
@@ -70,6 +103,7 @@ class FakePhoneAudio {
   void finish([String? player]) {
     final id = player ?? players.last;
     if (!sounding.remove(id)) return;
+    _loaded.remove(id);
     _send(id, _codec.encodeSuccessEnvelope({'event': 'audio.onComplete'}));
   }
 

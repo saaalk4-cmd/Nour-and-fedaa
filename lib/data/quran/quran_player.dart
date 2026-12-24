@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
 
+import '../../core/feedback/one_voice.dart';
 import '../../core/feedback/quiet_player.dart';
 import 'ayah_audio_cache.dart';
 
@@ -19,7 +20,7 @@ abstract class QuranPlayer {
   Future<void> stop();
 }
 
-class AudioQuranPlayer implements QuranPlayer {
+class AudioQuranPlayer implements QuranPlayer, LongSound {
   AudioQuranPlayer({this.cache, this.onFailed, AudioPlayer? player})
       : _player = player;
 
@@ -53,6 +54,7 @@ class AudioQuranPlayer implements QuranPlayer {
     final run = ++_run;
     _halted();
     final halt = _halt = Completer<void>();
+    OneVoice.start(this);
     for (var i = 0; i < urls.length; i++) {
       for (var r = 0; r < repeatEach; r++) {
         if (run != _run) return;
@@ -62,6 +64,7 @@ class AudioQuranPlayer implements QuranPlayer {
             cache?.ready(urls[i]) ?? Future.value(urls[i]),
             halt.future.then((_) => ''),
           ]);
+          await OneVoice.ready(halt);
           if (run != _run) return;
           // قد يصل خطأ الهاتف بعد أن نيأس من الآية، فلا ينتظره أحد.
           final done = _p.onPlayerComplete.first..ignore();
@@ -73,11 +76,14 @@ class AudioQuranPlayer implements QuranPlayer {
           await Future.any([done, halt.future]);
         } catch (e) {
           debugPrint('ayah audio failed: $e');
-          if (run == _run) onFailed?.call();
+          if (run != _run) return;
+          OneVoice.end(this);
+          onFailed?.call();
           return;
         }
       }
     }
+    if (run == _run) OneVoice.end(this);
   }
 
   Future<void> _start(int run, String url, String src) async {
@@ -93,9 +99,16 @@ class AudioQuranPlayer implements QuranPlayer {
   }
 
   @override
+  void pause() => _player?.pause().ignore();
+
+  @override
+  void resume() => _player?.resume().ignore();
+
+  @override
   Future<void> stop() async {
     _run++;
     _halted();
+    OneVoice.end(this);
     await _player?.stop();
   }
 }

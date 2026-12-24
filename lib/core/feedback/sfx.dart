@@ -2,6 +2,7 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
+import 'one_voice.dart';
 import 'quiet_player.dart';
 
 /// أصوات التفاعل القصيرة واهتزاز خفيف: كل لمسة لها ردّ.
@@ -43,7 +44,7 @@ class Sfx {
       android: const AudioContextAndroid(audioFocus: AndroidAudioFocus.none));
 
   static Future<void> play(SfxSound s) async {
-    if (silent || !enabled) return;
+    if (silent || !enabled || OneVoice.away) return;
     _haptic(s);
     try {
       final p = _players[s] ??= quietPlayer()

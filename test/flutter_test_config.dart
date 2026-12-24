@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:buraq/core/feedback/sfx.dart';
 import 'package:buraq/core/widgets/celebration.dart';
+import 'package:buraq/core/widgets/stay_awake.dart';
 import 'package:buraq/core/widgets/tactile.dart';
 import 'package:buraq/core/widgets/world_sky.dart';
 import 'package:buraq/data/lesson_audio.dart';
@@ -18,6 +19,7 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   Breathing.animate = false;
   Sfx.silent = true;
   AssetLessonAudio.silent = true;
+  StayAwake.lamp = (_) async {};
   GameShuffle.enabled = false;
   // يوم ثابت غير الجمعة، فلا تتغيّر الرئيسية حسب يوم تشغيل الاختبارات.
   FridayChallenge.now = () => DateTime(2026, 12, 5);

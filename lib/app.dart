@@ -6,6 +6,7 @@ import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'core/widgets/phone_width.dart';
 import 'core/widgets/recitation_notice.dart';
+import 'core/widgets/stay_awake.dart';
 import 'core/widgets/usage_tracker.dart';
 
 /// إعدادات الراحة من ركن الوالدين، تُقرأ عند التشغيل وتتغير فورًا.
@@ -41,9 +42,11 @@ class BuraqApp extends ConsumerWidget {
                 : mq.textScaler,
           ),
           child: PortraitPhones(
-            child: UsageTracker(
-              child: RecitationNotice(
-                child: PhoneWidth(child: child ?? const SizedBox()),
+            child: StayAwake(
+              child: UsageTracker(
+                child: RecitationNotice(
+                  child: PhoneWidth(child: child ?? const SizedBox()),
+                ),
               ),
             ),
           ),
