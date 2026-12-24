@@ -179,7 +179,7 @@ class _Days extends StatelessWidget {
       container: true,
       label: left.isEmpty
           ? 'اكتمل نور الفانوس'
-          : 'باقي $left حتى يكتمل نور الفانوس',
+          : 'بقي $left حتى يكتمل نور الفانوس',
       child: ExcludeSemantics(
         child: Container(
           padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
@@ -234,7 +234,7 @@ class _Days extends StatelessWidget {
               Text(
                 left.isEmpty
                     ? 'اكتمل نور الفانوس! سمّعها غيبًا لأهلك.'
-                    : 'باقي $left حتى يكتمل نور الفانوس',
+                    : 'بقي $left حتى يكتمل نور الفانوس',
                 key: const Key('sheet_days'),
                 textAlign: TextAlign.center,
                 style: const TextStyle(

@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:math';
 
+import 'arabic_count.dart';
 import 'arabic_digits.dart';
 
 /// فهرس سور الحفظ (assets/content/surah_index.json): اسم كل سورة، والسور التي
@@ -230,14 +231,6 @@ List<(int, int)> surahParts(int ayahs, {int size = 5}) {
   }
   return out;
 }
-
-/// «يومًا واحدًا / يومين / 3 أيام / 11 يومًا».
-String dayCount(int n) => switch (n) {
-      1 => 'يومًا واحدًا',
-      2 => 'يومين',
-      >= 3 && <= 10 => '${displayDigits(n)} أيام',
-      _ => '${displayDigits(n)} يومًا',
-    };
 
 /// عدد مقاطع سورة طويلة: «مقطعين»، «8 مقاطع» (لا تزيد على تسعة).
 String partCount(int n) => n == 2 ? 'مقطعين' : '${displayDigits(n)} مقاطع';

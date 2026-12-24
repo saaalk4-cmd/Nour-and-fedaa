@@ -31,8 +31,8 @@ enum CertificateKind {
 
   /// نص المشاركة مع صورة الشهادة.
   String message(String nickname, String title) => switch (this) {
-        unit => '$nickname أتمّ وحدة «$title» في براق $emoji',
-        level => '$nickname أتمّ مستوى «$title» في براق $emoji',
+        unit => 'مبارك لـ$nickname إتمام وحدة «$title»! شهادة من براق $emoji',
+        level => 'مبارك لـ$nickname إتمام مستوى «$title»! شهادة من براق $emoji',
         surah => 'مبارك لـ$nickname حفظ سورة $title! شهادة من براق $emoji',
         juz => 'مبارك لـ$nickname حفظ $title! شهادة من براق $emoji',
       };

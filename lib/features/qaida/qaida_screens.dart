@@ -564,7 +564,7 @@ class _RoundState extends ConsumerState<QaidaRoundScreen> {
                     ? next == null
                         ? 'رائع! أتقنت القاعدة كلها، أصبحت تقرأ الكلمات بنفسك'
                         : 'أتقنت هذه المرحلة! فُتحت المرحلة التالية'
-                    : 'قربت! حاول مرة أخرى لتصل إلى 80%',
+                    : 'اقتربت! حاول مرة أخرى لتصل إلى 80%',
                 key: const Key('qaida_verdict'),
                 textAlign: TextAlign.center,
                 style: const TextStyle(

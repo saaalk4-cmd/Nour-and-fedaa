@@ -73,7 +73,7 @@ class GraduationScreen extends ConsumerWidget {
                           fontSize: 34,
                           fontWeight: FontWeight.w800)),
                   const SizedBox(height: 12),
-                  Text('أصبحت من ${band.label} (${band.rangeLabel})',
+                  Text('أصبحت من ${band.genitive} (${band.rangeLabel})',
                       key: const Key('graduation_band'),
                       textAlign: TextAlign.center,
                       style: const TextStyle(

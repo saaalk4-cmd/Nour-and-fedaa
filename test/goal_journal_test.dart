@@ -40,7 +40,7 @@ void main() {
             null,
           ], activeDays: const []),
           2);
-      expect(g.title, 'أكمل 8 درسًا هذا الشهر');
+      expect(g.title, 'أكمل 8 دروس هذا الشهر');
     });
 
     test('days goal counts distinct active days in the month', () {
@@ -202,7 +202,7 @@ void main() {
     await t.pumpWidget(app(const Material(child: TeenGrowthCards()), s));
     await settle(t);
     expect(find.text('2 من 10'), findsOneWidget);
-    expect(find.text('1 خاطرة'), findsOneWidget);
+    expect(find.text('خاطرة واحدة'), findsOneWidget);
     expect(AgeBand.murahiqun.minAge, 12);
   });
 }

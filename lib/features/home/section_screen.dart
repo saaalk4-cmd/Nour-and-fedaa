@@ -9,6 +9,7 @@ import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
 import '../../data/providers.dart';
 import '../../data/repositories/settings_repository.dart';
+import '../../domain/arabic_count.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/age_band.dart';
 import '../../domain/lesson.dart';
@@ -319,14 +320,6 @@ class _LessonList extends ConsumerWidget {
   }
 }
 
-/// «درس واحد»، «درسان»، «3 دروس»… «11 درسًا».
-String lessonCountLabel(int n) => switch (n) {
-      1 => 'درس واحد',
-      2 => 'درسان',
-      >= 3 && <= 10 => '${displayDigits(n)} دروس',
-      _ => '${displayDigits(n)} درسًا',
-    };
-
 /// مدخل قسم فرعي داخل قسمه (8–14): «أحكام التجويد» و«وقفات تدبّر» في «قرآني»،
 /// و«فقه عباداتي» في «صلاتي». لا يظهر إلا حين توجد دروسه في التطبيق، أي بعد أن
 /// يعتمدها المراجع الشرعي، فيفتح قسمه.
@@ -363,7 +356,7 @@ class SubSectionEntryTile extends ConsumerWidget {
                           color: Colors.white,
                           fontSize: 22,
                           fontWeight: FontWeight.w800)),
-                  Text(lessonCountLabel(lessons.length),
+                  Text(lessonCount(lessons.length),
                       key: Key('${id}_count'),
                       style: const TextStyle(
                           color: Colors.white,

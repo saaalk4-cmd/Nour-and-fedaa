@@ -139,7 +139,7 @@ class _AddChildScreenState extends ConsumerState<AddChildScreen> {
             decoration: _fieldDecoration('اكتب لقبًا لطيفًا، مثل: نجمة'),
           ),
           const SizedBox(height: 8),
-          Text('شهر وسنة الميلاد',
+          Text('شهر الميلاد وسنته',
               style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 8),
           Row(

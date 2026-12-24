@@ -97,7 +97,8 @@ void main() {
     expect(calls.length, 2); // 112 + الفاتحة للبسملة
   });
 
-  Future<_FakePlayer> showLesson(WidgetTester t, String band) async {
+  Future<_FakePlayer> showLesson(WidgetTester t, String band,
+      {int repeat = 1}) async {
     final player = _FakePlayer();
     final lesson = Lesson.fromJson({
       'id': 'q',
@@ -106,7 +107,7 @@ void main() {
       'band': band,
       'source_type': 'quran',
       'steps': [
-        {'type': 'surah', 'surah': 112, 'repeat_each': 1},
+        {'type': 'surah', 'surah': 112, 'repeat_each': repeat},
         {'type': 'reward', 'stars': 3},
       ],
     });
@@ -136,6 +137,15 @@ void main() {
     await t.pumpAndSettle();
     expect(player.played.length, 5); // البسملة + 4 آيات
     expect(find.byKey(const Key('next_button')), findsOneWidget);
+  });
+
+  testWidgets('the child is told how many times each ayah is repeated',
+      (t) async {
+    await showLesson(t, 'atfal', repeat: 2);
+    expect(find.text('نردّد خلف الشيخ: كل آية مرتين'), findsOneWidget);
+    await t.pumpWidget(const SizedBox());
+    await showLesson(t, 'atfal', repeat: 3);
+    expect(find.text('نردّد خلف الشيخ: كل آية 3 مرات'), findsOneWidget);
   });
 
   testWidgets('toddlers: audio only, no Quran text on screen', (t) async {

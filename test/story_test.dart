@@ -1075,6 +1075,8 @@ void main() {
       await _settle(t);
     }
     expect(find.byKey(const Key('story_end')), findsOneWidget);
+    expect(
+        find.text('حكاية قديمة يرويها الناس للأطفال، بتصرّف.'), findsOneWidget);
     expect(StoryShelf.decode(settings.data['stories_1']).done, ['s_dove_ant']);
 
     // في القائمة: علامة ✓ على غلافها وحدها.
@@ -1100,6 +1102,20 @@ void main() {
     expect(find.byKey(const Key('story_read_s_dove_ant')), findsOneWidget);
     expect(find.byKey(const Key('story_read_s_elephant_spring')), findsNothing);
     expect(find.bySemanticsLabel(RegExp('قرأتها')), findsOneWidget);
+  });
+
+  test('the end page names the source, without our review papers', () {
+    final source = {for (final s in _assetStories()) s.id: s.source};
+    expect(source['s_nuh'], 'القرآن الكريم (سورة هود 37–44).');
+    expect(source['s_seerah_1_fil'],
+        'القرآن الكريم (سورة الفيل 1–5) مع التفسير الميسّر. ومشهد المولد في عام الفيل من السيرة النبوية لابن هشام.');
+    expect(source['s_sahaba_1_anas'],
+        'صحيح البخاري (2768 و6038) بالمعنى، ونصّاهما محفوظان في التطبيق.');
+    expect(source['s_elephant_spring'], 'حكاية من تأليف براق.');
+    for (final MapEntry(:key, :value) in source.entries) {
+      expect(value, isNotEmpty, reason: key);
+      expect(value, isNot(contains('المراجع')), reason: key);
+    }
   });
 
   testWidgets('the reviewer previewing a draft adds nothing to the shelf',

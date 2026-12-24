@@ -46,7 +46,7 @@ class _BandConfirmScreenState extends ConsumerState<BandConfirmScreen> {
     final suggested = _suggested();
     final current = _chosen ?? suggested;
     return OnboardingScaffold(
-      title: 'نقترح لطفلك مسار ${suggested.label}',
+      title: 'نقترح لطفلك مسار ${suggested.genitive}',
       subtitle: 'يمكنك اختيار مسار آخر',
       child: Column(
         children: [

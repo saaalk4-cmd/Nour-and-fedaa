@@ -11,11 +11,19 @@ import '../../core/widgets/celebration.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
 import '../../data/providers.dart';
+import '../../domain/arabic_count.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/lesson.dart';
 import '../../domain/next_ayah_quiz.dart';
 
 const _teal = Color(0xFF2E8B83);
+
+/// سطر بطاقة المراجعة: كم درسًا ينتظر الطفل.
+String reviewWaiting(int n) => switch (n) {
+      1 => 'درس واحد ينتظرك حتى لا تنساه',
+      2 => 'درسان ينتظرانك حتى لا تنساهما',
+      _ => '${lessonCount(n)} تنتظرك حتى لا تنساها',
+    };
 
 /// درس مستحق للمراجعة اليوم، مع رقم سورته إن كان درس حفظ.
 typedef DueItem = ({Lesson lesson, int? surah});
@@ -71,9 +79,7 @@ class ReviewTodayCard extends ConsumerWidget {
                           fontSize: 21,
                           fontWeight: FontWeight.w800)),
                   Text(
-                    due.length == 1
-                        ? 'درس واحد ينتظرك حتى لا تنساه'
-                        : '${displayDigits(due.length)} دروس تنتظرك حتى لا تنساها',
+                    reviewWaiting(due.length),
                     key: const Key('review_today_count'),
                     style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.85),
@@ -107,7 +113,7 @@ class ReviewTodayScreen extends ConsumerWidget {
       ),
       body: due.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('تعذّر التحميل\n$e')),
+        error: (_, __) => const Center(child: Text('تعذّر التحميل')),
         data: (list) => list.isEmpty
             ? const _AllDone()
             : ListView(

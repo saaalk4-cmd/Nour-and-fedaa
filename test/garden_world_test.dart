@@ -193,7 +193,7 @@ void main() {
 
       await t.tap(find.byKey(const Key('shop_tulips')));
       await settle(t);
-      expect(note(t), 'المس «زهور التوليب» مرة أخرى لتشتريها');
+      expect(note(t), 'المس «زهور التوليب» مرة أخرى للشراء');
       expect(find.byKey(const Key('garden_item_0')), findsNothing);
 
       await t.tap(find.byKey(const Key('shop_tulips')));
@@ -208,7 +208,7 @@ void main() {
       final s = await open(t, _kid(stars: 2));
       await t.tap(find.byKey(const Key('shop_tulips')));
       await settle(t);
-      expect(note(t), 'تحتاج نجمة واحدة أخرى: أكمل درسًا واجمعها');
+      expect(note(t), 'ما زلت تحتاج نجمة واحدة. أكمل درسًا لتجمع النجوم');
       await t.tap(find.byKey(const Key('shop_tulips')));
       await settle(t);
       expect(find.byKey(const Key('garden_item_0')), findsNothing);
@@ -255,7 +255,7 @@ void main() {
 
       expect(find.byKey(const Key('garden_item_0')), findsNothing);
       expect(wallet(t), '30');
-      expect(note(t), 'رجعت نخلة للمتجر ونجومها معك');
+      expect(note(t), 'أعدت «نخلة» إلى المتجر، وعادت نجومك إليك');
       expect(stored(s).items, isEmpty);
     });
 

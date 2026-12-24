@@ -10,8 +10,7 @@ import '../../data/sync/sync_service.dart';
 import 'onboarding_scaffold.dart';
 
 /// تنبيه يظهر ما دام الحساب محليًا (حين لا يتوفر Firebase).
-const kLocalAccountNotice =
-    'وضع تجريبي: الحساب محفوظ على هذا الجهاز فقط، ويُربط بحساب حقيقي عند تفعيل Firebase.';
+const kLocalAccountNotice = 'وضع تجريبي: الحساب محفوظ على هذا الجهاز فقط.';
 
 /// حساب ولي الأمر: إنشاء حساب أو دخول بالبريد وكلمة المرور.
 class AccountScreen extends ConsumerStatefulWidget {

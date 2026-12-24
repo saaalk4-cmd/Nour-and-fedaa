@@ -17,7 +17,7 @@ import '../../core/widgets/text_fit.dart';
 import '../../data/providers.dart';
 import '../../data/quran/quran_player.dart';
 import '../../data/quran/quran_source.dart';
-import '../../domain/arabic_digits.dart';
+import '../../domain/arabic_count.dart';
 import '../../domain/lesson.dart';
 
 /// خطوة سورة: النص من المصدر (يُخفى للبراعم) وتلاوة آية آية مع تمييز الآية
@@ -338,7 +338,7 @@ class _SurahStepViewState extends ConsumerState<SurahStepView> {
                       style: Theme.of(context).textTheme.headlineSmall),
                 if (widget.step.repeatEach > 1 && practice == null)
                   Text(
-                      'نردّد خلف الشيخ: كل آية ${displayDigits(widget.step.repeatEach)} مرات',
+                      'نردّد خلف الشيخ: كل آية ${timesCount(widget.step.repeatEach)}',
                       textAlign: TextAlign.center),
                 if (practice == null) const SizedBox(height: 12),
                 if (basmala != null)

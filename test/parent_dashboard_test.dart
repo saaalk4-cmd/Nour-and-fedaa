@@ -177,6 +177,41 @@ void main() {
     expect(saved.weekly, isFalse);
   });
 
+  testWidgets('a child\'s card says the age and the level of the course',
+      (t) async {
+    t.view.physicalSize = const Size(1080, 4000);
+    t.view.devicePixelRatio = 2.5;
+    addTearDown(t.view.reset);
+    final year = DateTime.now().year;
+    await t.pumpWidget(ProviderScope(
+      overrides: [
+        reminderSchedulerProvider.overrideWithValue(NoopReminderScheduler()),
+        childrenProvider.overrideWith((_) async => [
+              Child(
+                  id: 1,
+                  nickname: 'أ',
+                  avatar: 'star',
+                  birthYear: year - 6,
+                  birthMonth: 1,
+                  stars: 25),
+              Child(
+                  id: 2,
+                  nickname: 'ب',
+                  avatar: 'moon',
+                  birthYear: year - 11,
+                  birthMonth: 1),
+            ]),
+      ],
+      child: const MaterialApp(home: ParentDashboardScreen()),
+    ));
+    await t.pump();
+    // مستواه كما في تقريره وشهاداته، لا رقم من عدد نجومه.
+    expect(find.textContaining('العمر 6 سنوات   •   المستوى: أطفال 1   •   '),
+        findsOneWidget);
+    expect(find.textContaining('العمر 11 سنة   •   المستوى: ناشئة 1   •   '),
+        findsOneWidget);
+  });
+
   testWidgets('deleting a child also deletes their «سمّعني» recordings only',
       (t) async {
     t.view.physicalSize = const Size(1080, 4000);

@@ -62,9 +62,6 @@ class Child {
     return reached == null || start.index > reached.index ? start : reached;
   }
 
-  /// المستوى يرتفع كل 10 نجوم.
-  int get level => stars ~/ 10 + 1;
-
   String get avatarEmoji => Avatars.emoji(avatar);
 
   factory Child.fromMap(Map<String, Object?> m) => Child(

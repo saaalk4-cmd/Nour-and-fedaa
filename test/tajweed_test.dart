@@ -388,15 +388,6 @@ void main() {
       expect(findSection(SectionIds.tajweed)?.title, 'أحكام التجويد');
       expect(appSections.map((s) => s.id), isNot(contains(SectionIds.tajweed)));
       expect(SectionIds.all, isNot(contains(SectionIds.tajweed)));
-      expect([
-        for (final n in [1, 2, 3, 10, 11]) lessonCountLabel(n)
-      ], [
-        'درس واحد',
-        'درسان',
-        '3 دروس',
-        '10 دروس',
-        '11 درسًا'
-      ]);
     });
 
     testWidgets('ages 8 to 14 see it once its lessons are in the app',

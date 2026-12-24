@@ -6,6 +6,7 @@ import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
 import '../../data/models/child.dart';
 import '../../data/providers.dart';
+import '../../domain/arabic_count.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/hifz_sky.dart';
 import '../parent/certificate.dart';

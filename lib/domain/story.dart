@@ -185,6 +185,10 @@ class Story {
   /// للقصة راوٍ: لكل مشهد فيها صوت يُقرأ.
   bool get narrated => scenes.any((s) => s.audio != null);
 
+  /// المصدر كما يقرؤه الطفل في آخر القصة: بلا أوراق المراجعة (في [sourceNote]).
+  String get source =>
+      sourceNote.split(RegExp(r' (?:نص الآيات يُعرض|السرد والعبرة) ')).first;
+
   bool visibleFor(AgeBand band) => contentVerified && bands.contains(band);
 
   factory Story.fromJson(Map<String, dynamic> j) {

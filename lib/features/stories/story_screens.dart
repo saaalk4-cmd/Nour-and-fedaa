@@ -143,7 +143,7 @@ class StoriesScreen extends ConsumerWidget {
           AppBar(title: Text(drafts ? 'القصص (معاينة المراجع)' : 'قصص مصوّرة')),
       body: stories.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('تعذّر تحميل القصص\n$e')),
+        error: (_, __) => const Center(child: Text('تعذّر تحميل القصص')),
         data: (list) {
           // أقسام الرفّ بترتيبها، وكل قسم بقصصه بترتيبها فيه.
           final groups = [
@@ -574,7 +574,7 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
       ),
       body: story.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('تعذّر تحميل القصة\n$e')),
+        error: (_, __) => const Center(child: Text('تعذّر تحميل القصة')),
         data: (s) {
           final total = s.scenes.length + 1;
           return Column(
@@ -945,7 +945,8 @@ class _AyahBoxState extends ConsumerState<_AyahBox> {
       ),
       child: surah.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, __) => const Text('تعذّر تحميل الآيات، تحقق من الاتصال',
+        error: (_, __) => const Text(
+            'تعذّر تحميل الآيات، تأكد من الاتصال بالإنترنت',
             textAlign: TextAlign.center),
         data: (s) {
           final ayahs = [
@@ -1076,7 +1077,7 @@ class _EndView extends StatelessWidget {
             ),
           ],
           const SizedBox(height: 10),
-          Text(story.sourceNote,
+          Text(story.source,
               textAlign: TextAlign.center,
               style:
                   TextStyle(color: _ink.withValues(alpha: 0.55), fontSize: 13)),
@@ -1087,7 +1088,7 @@ class _EndView extends StatelessWidget {
             color: AppColors.leaf,
             onTap: () => Navigator.of(context).maybePop(),
             padding: const EdgeInsets.symmetric(horizontal: 34, vertical: 14),
-            child: const Text('تمام',
+            child: const Text('تم',
                 style: TextStyle(
                     color: Colors.white,
                     fontSize: 22,

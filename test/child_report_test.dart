@@ -167,7 +167,7 @@ void main() {
     expect(
         t.widget<Text>(find.byKey(const Key('report_games_tip'))).data,
         'أتقن «رتّب الجملة» في المستوى السهل بثلاث نجوم: '
-        'شجّعه يجرّب المستوى المتوسط.');
+        'شجّعه على تجربة المستوى المتوسط.');
 
     // لم يلعب شيئًا: بداية تناسب عمره.
     await t.pumpWidget(const SizedBox());
@@ -264,6 +264,7 @@ void main() {
     await t.pumpAndSettle();
     expect(find.textContaining('21 دقيقة'), findsOneWidget);
     expect(find.text('عربيتي'), findsOneWidget);
+    expect(find.text('درسان'), findsOneWidget);
     expect(find.text('حروفي 1'), findsOneWidget);
     expect(find.byKey(const Key('retake_check')), findsOneWidget);
   });

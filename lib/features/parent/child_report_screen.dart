@@ -9,6 +9,7 @@ import '../../core/widgets/tactile.dart';
 import '../../data/models/child.dart';
 import '../../data/providers.dart';
 import '../../domain/age_band.dart';
+import '../../domain/arabic_count.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/badges.dart';
 import '../../domain/balloon_game.dart';
@@ -231,15 +232,14 @@ class ChildReportScreen extends ConsumerWidget {
           name: r.child.nickname,
           band: r.child.band().label,
           stats: [
-            ('⏱️', displayDigits(r.weekMinutes), 'دقيقة'),
+            ('⏱️', displayDigits(r.weekMinutes), 'دقائق'),
             ('📅', displayDigits(activeDays), 'أيام نشاط'),
-            ('🏅', displayDigits(r.badges.length), 'شارة'),
+            ('🏅', displayDigits(r.badges.length), 'شارات'),
           ],
         ),
         _Card(
           emoji: '📊',
-          title:
-              'وقت الاستخدام: ${displayDigits(r.weekMinutes)} دقيقة هذا الأسبوع',
+          title: 'وقت الاستخدام: ${minuteCount(r.weekMinutes)} هذا الأسبوع',
           child: SizedBox(
             height: 150,
             child: Row(
@@ -357,7 +357,7 @@ class ChildReportScreen extends ConsumerWidget {
                     dense: true,
                     contentPadding: EdgeInsets.zero,
                     title: Text(e.key),
-                    trailing: Text('${displayDigits(e.value)} درس'),
+                    trailing: Text(lessonCount(e.value)),
                   )
               else
                 for (final sk in r.skills.where((x) => x.total > 0))
@@ -422,7 +422,7 @@ class ChildReportScreen extends ConsumerWidget {
                   onPressed: () => showCertificate(context,
                       nickname: r.child.nickname,
                       unitTitle: l.label,
-                      bandLabel: l.band.label,
+                      bandLabel: l.band.genitive,
                       kind: CertificateKind.level),
                 ),
               for (final u in r.unitsDone)
@@ -433,7 +433,7 @@ class ChildReportScreen extends ConsumerWidget {
                   onPressed: () => showCertificate(context,
                       nickname: r.child.nickname,
                       unitTitle: u,
-                      bandLabel: r.child.band().label),
+                      bandLabel: r.child.band().genitive),
                 ),
             ]),
           ),
@@ -473,13 +473,13 @@ class ChildReportScreen extends ConsumerWidget {
         ],
         _Card(
           emoji: '🧪',
-          title: 'التجربة المقفولة',
+          title: 'التجربة المغلقة',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                  'لو أنتم من أسر التجربة: ابعتوا الملخص ده لفريق براق كل أسبوع. '
-                  'مفيهوش اسم الطفل ولا أي بيانات شخصية.',
+                  'إن كنتم من أسر التجربة فأرسلوا هذا الملخص إلى فريق براق كل '
+                  'أسبوع. ليس فيه اسم الطفل ولا أي بيانات شخصية.',
                   style: t.bodySmall),
               const SizedBox(height: 8),
               TrialSummaryButton(childId: r.child.id),

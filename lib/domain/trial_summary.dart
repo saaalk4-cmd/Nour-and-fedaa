@@ -48,13 +48,13 @@ class TrialSummary {
       'المستوى: ${level.label}',
       'أيام من أول استخدام: ${daysSinceStart ?? '-'}',
       'أيام نشاط آخر 7 أيام: $activeDays7',
-      'أيام نشاط آخر 30 يوم: $activeDays30',
+      'أيام نشاط آخر 30 يومًا: $activeDays30',
       'دقائق آخر 7 أيام: $minutes7',
-      'حصص خلّصها: $sessionsDone (منها $sessions7 في آخر 7 أيام)',
+      'حصص أتمّها: $sessionsDone (منها $sessions7 في آخر 7 أيام)',
       'مراجعات آخر الوحدة: $unitChecksPassed من $unitChecks من أول مرة',
-      'دروس خلّصها: $lessonsDone',
-      'رجع بعد شهر: ${returnedAfterMonth ? 'نعم' : 'لا'}',
-      '(من غير اسم الطفل ولا أي بيانات شخصية)',
+      'دروس أتمّها: $lessonsDone',
+      'عاد بعد شهر: ${returnedAfterMonth ? 'نعم' : 'لا'}',
+      '(بلا اسم الطفل ولا أي بيانات شخصية)',
     ];
     return lines.join('\n');
   }

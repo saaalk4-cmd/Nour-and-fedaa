@@ -118,7 +118,7 @@ String dailyBody(List<ChildReminderInfo> kids) {
   final parts = [
     for (final k in kids)
       k.sessionNumber == null
-          ? '${k.nickname}: درس قصير ينتظره'
+          ? '${k.nickname}: درس قصير في الانتظار'
           : '${k.nickname}: الحصة ${displayDigits(k.sessionNumber!)}'
               '${k.unitTitle == null ? '' : ' • ${k.unitTitle}'}',
   ];
@@ -131,16 +131,10 @@ String weeklyBody(List<ChildReminderInfo> kids) {
   if (active.isEmpty) {
     return 'أسبوع جديد يبدأ، وحصة واحدة تكفي للبداية.';
   }
+  // اسم وعدد بلا فعل: لا يعرف التطبيق أولد هو أم بنت.
   final parts = [
     for (final k in active)
-      '${k.nickname} أتمّ ${_sessions(k.sessionsThisWeek)}',
+      '${k.nickname} ${displayDigits(k.sessionsThisWeek)}',
   ];
-  return '${parts.join('، ')} هذا الأسبوع. افتح التقرير لترى ما تعلّمه.';
+  return 'حصص هذا الأسبوع: ${parts.join('، ')}. افتح التقرير لترى التفاصيل.';
 }
-
-String _sessions(int n) => switch (n) {
-      1 => 'حصة',
-      2 => 'حصتين',
-      _ when n <= 10 => '${displayDigits(n)} حصص',
-      _ => '${displayDigits(n)} حصة',
-    };

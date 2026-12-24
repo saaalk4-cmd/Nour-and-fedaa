@@ -28,14 +28,14 @@ class LevelUpCard extends ConsumerWidget {
           children: [
             const PopIn(child: EmojiOrText('🎓', size: 56)),
             const SizedBox(height: 6),
-            Text('خلّصت مستوى «${up.from.label}»!',
+            Text('أتممت مستوى «${up.from.label}»!',
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                     color: AppColors.navy,
                     fontSize: 24,
                     fontWeight: FontWeight.w800)),
             const SizedBox(height: 4),
-            Text('المستوى الجاي: «${up.to.label}»',
+            Text('المستوى التالي: «${up.to.label}»',
                 key: const Key('level_up_next'),
                 textAlign: TextAlign.center,
                 style: const TextStyle(color: AppColors.navy, fontSize: 18)),

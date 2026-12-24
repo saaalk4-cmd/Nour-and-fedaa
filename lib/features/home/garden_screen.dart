@@ -77,7 +77,7 @@ class _GardenScreenState extends ConsumerState<GardenScreen> {
       final need = item.price - world.wallet(earned);
       setState(() {
         _picked = item.id;
-        _note = 'تحتاج ${_stars(need)} أخرى: أكمل درسًا واجمعها';
+        _note = 'ما زلت تحتاج ${_stars(need)}. أكمل درسًا لتجمع النجوم';
       });
       return;
     }
@@ -85,7 +85,7 @@ class _GardenScreenState extends ConsumerState<GardenScreen> {
       Sfx.play(SfxSound.tap);
       setState(() {
         _picked = item.id;
-        _note = 'المس «${item.name}» مرة أخرى لتشتريها';
+        _note = 'المس «${item.name}» مرة أخرى للشراء';
       });
       return;
     }
@@ -255,7 +255,8 @@ class _GardenScreenState extends ConsumerState<GardenScreen> {
               _world = next;
               _dragging = null;
               _justAdded = -1;
-              if (back) _note = 'رجعت ${item.name} للمتجر ونجومها معك';
+              if (back)
+                _note = 'أعدت «${item.name}» إلى المتجر، وعادت نجومك إليك';
             });
             if (childId != null) _save(childId, next);
           },
@@ -389,7 +390,7 @@ class _ShopBar extends StatelessWidget {
                 height: 24,
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
-                  child: Text(returning ? 'اتركها هنا لترجع للمتجر' : note!,
+                  child: Text(returning ? 'اتركها هنا لتعود إلى المتجر' : note!,
                       key: const Key('garden_note'),
                       maxLines: 1,
                       style: TextStyle(

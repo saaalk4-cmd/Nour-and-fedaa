@@ -142,8 +142,19 @@ void main() {
         draft: ChildDraft(nickname: 'ن', birthYear: y, birthMonth: 1),
       );
       expect(find.text('نقترح لطفلك مسار الناشئة'), findsOneWidget);
+      expect(find.text('8 إلى 11 سنة — الناشئة'), findsOneWidget);
       expect(find.text('2 إلى 4 سنوات — البراعم'), findsOneWidget);
-      expect(find.text('12 إلى 14 سنوات — المراهقون'), findsOneWidget);
+      expect(find.text('12 إلى 14 سنة — المراهقون'), findsOneWidget);
+    });
+
+    testWidgets('and names it in good Arabic', (t) async {
+      await _pump(
+        t,
+        const BandConfirmScreen(),
+        draft: ChildDraft(
+            nickname: 'ن', birthYear: DateTime.now().year - 13, birthMonth: 1),
+      );
+      expect(find.text('نقترح لطفلك مسار المراهقين'), findsOneWidget);
     });
   });
 }

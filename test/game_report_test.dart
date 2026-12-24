@@ -109,7 +109,7 @@ void main() {
     final easyDone = arabicGameStats(AgeBand.atfal,
         sentences: const SentenceBook({SentenceLevel.easy: 3}).encode());
     expect(gamesTip(AgeBand.atfal, easyDone),
-        'أتقن «رتّب الجملة» في المستوى السهل بثلاث نجوم: شجّعه يجرّب المستوى المتوسط.');
+        'أتقن «رتّب الجملة» في المستوى السهل بثلاث نجوم: شجّعه على تجربة المستوى المتوسط.');
 
     // نجمتان فقط، أو جرّب المستوى التالي: لا نصيحة.
     for (final book in [

@@ -85,7 +85,7 @@ class _AdhkarCardsScreenState extends ConsumerState<AdhkarCardsScreen> {
       ),
       body: cards.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('تعذّر تحميل البطاقات\n$e')),
+        error: (_, __) => const Center(child: Text('تعذّر تحميل البطاقات')),
         data: (list) => list.isEmpty
             ? const _Empty()
             : Column(

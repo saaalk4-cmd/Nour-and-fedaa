@@ -9,6 +9,7 @@ import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
 import '../../data/providers.dart';
 import '../../domain/age_band.dart';
+import '../../domain/arabic_count.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/my_goal.dart';
 import '../../domain/tadabbur.dart';
@@ -96,7 +97,7 @@ class TeenGrowthCards extends ConsumerWidget {
               title: 'دفتر تدبّر',
               line: notes == 0
                   ? 'اكتب أول خاطرة'
-                  : '${displayDigits(notes)} خاطرة',
+                  : counted(notes, 'خاطرة واحدة', 'خاطرتان', 'خواطر', 'خاطرة'),
               onTap: () => context.push('/tadabbur'),
             ),
           ),
@@ -216,7 +217,7 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
       ),
       body: goal.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('$e')),
+        error: (_, __) => const Center(child: Text('تعذّر التحميل')),
         data: (g) => g == null || _editing ? _picker() : _current(g),
       ),
     );
@@ -463,7 +464,7 @@ class TadabburScreen extends ConsumerWidget {
       ),
       body: nb.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('$e')),
+        error: (_, __) => const Center(child: Text('تعذّر التحميل')),
         data: (n) => ListView(
           padding: const EdgeInsets.fromLTRB(18, 16, 18, 100)
               .clearOfSystemBar(context),

@@ -10,6 +10,7 @@ import '../../core/widgets/celebration.dart';
 import '../../core/widgets/tactile.dart';
 import '../../data/providers.dart';
 import '../../data/quran/quran_source.dart' show kKnownAyahCounts;
+import '../../domain/arabic_count.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/hifz_sky.dart';
 import '../../domain/lesson.dart';
@@ -244,9 +245,7 @@ class _Times extends StatelessWidget {
               Semantics(
                 button: true,
                 selected: n == value,
-                label: n == 1
-                    ? 'كل آية مرة واحدة'
-                    : 'كل آية ${displayDigits(n)} مرات',
+                label: 'كل آية ${timesCount(n)}',
                 child: InkWell(
                   key: Key('practice_times_$n'),
                   customBorder: const CircleBorder(),

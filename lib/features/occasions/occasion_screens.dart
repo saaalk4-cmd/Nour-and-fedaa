@@ -393,7 +393,7 @@ class _OccasionScreenState extends ConsumerState<OccasionScreen> {
                   const SizedBox(height: 16),
                   Text(
                     'التاريخ الهجري بتقويم أم القرى، ويعدّله الأهل يومًا '
-                    'من ركن الوالدين إن اختلف في بلدكم.',
+                    'من قسم الوالدين إن اختلف في بلدكم.',
                     key: const Key('occasion_calendar_note'),
                     textAlign: TextAlign.center,
                     style: TextStyle(
@@ -645,7 +645,7 @@ class OccasionsReviewScreen extends ConsumerWidget {
       appBar: AppBar(title: const Text('المناسبات (معاينة المراجع)')),
       body: list.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('تعذّر تحميل المناسبات\n$e')),
+        error: (_, __) => const Center(child: Text('تعذّر تحميل المناسبات')),
         data: (all) => ListView(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 32)
               .clearOfSystemBar(context),

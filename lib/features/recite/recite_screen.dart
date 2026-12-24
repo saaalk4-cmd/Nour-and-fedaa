@@ -69,7 +69,7 @@ class ReciteSurahsScreen extends ConsumerWidget {
       ),
       body: surahs.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('تعذّر التحميل\n$e')),
+        error: (_, __) => const Center(child: Text('تعذّر التحميل')),
         data: (list) => ListView(
           padding: const EdgeInsets.fromLTRB(20, 16, 20, 32)
               .clearOfSystemBar(context),
@@ -159,7 +159,7 @@ class ReciteScreen extends ConsumerWidget {
       body: s.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, __) => const Center(
-            child: Text('تعذّر تحميل السورة، تحقق من الاتصال',
+            child: Text('تعذّر تحميل السورة، تأكد من الاتصال بالإنترنت',
                 style: TextStyle(fontSize: 18))),
         data: (s) => kid.isLoading && !kid.hasValue
             ? const Center(child: CircularProgressIndicator())
@@ -585,7 +585,7 @@ class _SurahReciteState extends ConsumerState<_SurahRecite> {
           style: const TextStyle(color: Color(0xFFB4433C), fontSize: 16),
         )
       else if (recording)
-        const Text('أسمعك... اقرأ الآية ثم اضغط إيقاف',
+        const Text('أسمعك… اقرأ الآية ثم اضغط «إيقاف»',
             textAlign: TextAlign.center,
             style: TextStyle(
                 color: Color(0xFFB4433C),

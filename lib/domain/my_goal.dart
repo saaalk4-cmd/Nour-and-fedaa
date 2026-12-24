@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'arabic_digits.dart';
+import 'arabic_count.dart';
 
 /// أنواع «هدفي» الشهري للمراهقين.
 enum GoalKind {
@@ -52,8 +52,8 @@ class MonthlyGoal {
   bool isFor(DateTime now) => month == monthKey(now);
 
   String get title => switch (kind) {
-        GoalKind.lessons => 'أكمل ${displayDigits(target)} درسًا هذا الشهر',
-        GoalKind.days => 'أتعلّم ${displayDigits(target)} يومًا هذا الشهر',
+        GoalKind.lessons => 'أكمل ${lessonCount(target)} هذا الشهر',
+        GoalKind.days => 'أتعلّم ${dayCount(target)} هذا الشهر',
         GoalKind.custom => text ?? '',
       };
 

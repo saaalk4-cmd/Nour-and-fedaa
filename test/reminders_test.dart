@@ -64,7 +64,12 @@ void main() {
             ChildReminderInfo(nickname: 'مريم', sessionsThisWeek: 1),
             ChildReminderInfo(nickname: 'علي'),
           ]),
-          'يوسف أتمّ 3 حصص، مريم أتمّ حصة هذا الأسبوع. افتح التقرير لترى ما تعلّمه.');
+          'حصص هذا الأسبوع: يوسف 3، مريم 1. افتح التقرير لترى التفاصيل.');
+    });
+
+    test('a daily line speaks of a boy and a girl alike', () {
+      expect(dailyBody(const [ChildReminderInfo(nickname: 'مريم')]),
+          'مريم: درس قصير في الانتظار. حصة اليوم دقائق قليلة.');
     });
 
     test('no children: nothing to remind about', () {

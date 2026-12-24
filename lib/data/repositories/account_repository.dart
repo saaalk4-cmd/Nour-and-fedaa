@@ -173,12 +173,12 @@ String authErrorMessage(String code) => switch (code) {
       'user-disabled' => 'هذا الحساب موقوف',
       'too-many-requests' => 'محاولات كثيرة، حاول بعد قليل',
       'network-request-failed' => 'لا يوجد اتصال بالإنترنت',
-      'operation-not-allowed' => 'الدخول بالبريد غير مفعّل في المشروع بعد',
+      'operation-not-allowed' => 'الدخول بالبريد غير متاح الآن',
       'requires-recent-login' =>
         'لأمان حسابك سجّل الخروج ثم ادخل من جديد وأعد المحاولة',
       'account-exists-with-different-credential' =>
-        'البريد ده مسجّل بكلمة مرور، ادخل بالبريد وكلمة المرور',
-      'user-mismatch' => 'اختار نفس حساب جوجل اللي دخلت بيه',
+        'هذا البريد مسجّل بكلمة مرور، ادخل بالبريد وكلمة المرور',
+      'user-mismatch' => 'اختر حساب جوجل نفسه الذي دخلت به',
       _ => 'تعذّر إتمام العملية، حاول مرة أخرى',
     };
 
@@ -189,7 +189,7 @@ String googleErrorMessage(GoogleSignInExceptionCode code) => switch (code) {
         'انقطع الدخول بجوجل، حاول مرة أخرى',
       GoogleSignInExceptionCode.clientConfigurationError ||
       GoogleSignInExceptionCode.providerConfigurationError =>
-        'الدخول بجوجل غير مضبوط في المشروع بعد',
+        'الدخول بجوجل غير متاح الآن، ادخل بالبريد وكلمة المرور',
       GoogleSignInExceptionCode.uiUnavailable =>
         'لا يمكن فتح نافذة جوجل على هذا الجهاز',
       _ => 'تعذّر الدخول بجوجل، حاول مرة أخرى',
@@ -237,7 +237,7 @@ class LocalAccountRepository implements AccountRepository {
 
   @override
   Future<ParentAccount> signInWithGoogle() async =>
-      throw const AccountException('الدخول بجوجل يحتاج اتصال Firebase');
+      throw const AccountException('الدخول بجوجل غير متاح في الوضع التجريبي');
 
   @override
   Future<void> confirmIdentity(String password) async {}

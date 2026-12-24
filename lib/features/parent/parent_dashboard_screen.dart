@@ -13,6 +13,7 @@ import '../../data/recitation/voice.dart';
 import '../../domain/reminders.dart';
 import '../../data/repositories/settings_repository.dart';
 import '../../domain/age_band.dart';
+import '../../domain/arabic_count.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/badges.dart';
 import '../../domain/level_check.dart';
@@ -107,7 +108,7 @@ class _ParentDashboardScreenState extends ConsumerState<ParentDashboardScreen> {
           const ParentHeading('👨‍👩‍👧', 'الأطفال'),
           children.when(
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (_, __) => const Text('تعذر تحميل البيانات'),
+            error: (_, __) => const Text('تعذّر تحميل البيانات'),
             data: (list) => Column(
               children: [for (final c in list) _ChildCard(child: c)],
             ),
@@ -271,8 +272,8 @@ class _ChildCard extends ConsumerWidget {
                 ),
               ],
             ),
-            EmojiText('العمر ${displayDigits(child.ageYears())} سنة   •   '
-                'المستوى ${displayDigits(child.level)}   •   '
+            EmojiText('العمر ${yearCount(child.ageYears())}   •   '
+                'المستوى: ${child.course().label}   •   '
                 '⭐ ${displayDigits(child.stars)}'),
             const SizedBox(height: 8),
             stats.when(

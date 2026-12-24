@@ -47,8 +47,17 @@ void main() {
 
   test('band labels and ranges', () {
     expect(AgeBand.buraem.label, 'البراعم');
-    expect(AgeBand.buraem.rangeLabel, '2 إلى 4 سنوات');
-    expect(AgeBand.murahiqun.rangeLabel, '12 إلى 14 سنوات');
+    expect([
+      for (final b in AgeBand.values) b.rangeLabel
+    ], [
+      '2 إلى 4 سنوات',
+      '5 إلى 7 سنوات',
+      '8 إلى 11 سنة',
+      '12 إلى 14 سنة',
+    ]);
+    // «مسار المراهقين»، لا «مسار المراهقون».
+    expect([for (final b in AgeBand.values) b.genitive],
+        ['البراعم', 'الأطفال', 'الناشئة', 'المراهقين']);
   });
 
   test('byName resolves stored names', () {

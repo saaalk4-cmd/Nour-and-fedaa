@@ -188,7 +188,7 @@ String? gamesTip(AgeBand band, List<GameStat> games) {
     for (var i = 0; i + 1 < g.levels.length; i++) {
       if (g.levels[i] == 3 && g.levels[i + 1] == 0) {
         return 'أتقن «${g.title}» في المستوى ${_levelNames[i]} بثلاث نجوم: '
-            'شجّعه يجرّب المستوى ${_levelNames[i + 1]}.';
+            'شجّعه على تجربة المستوى ${_levelNames[i + 1]}.';
       }
     }
   }

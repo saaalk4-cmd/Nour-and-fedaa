@@ -29,11 +29,6 @@ void main() {
     expect(c.band(now: now), AgeBand.atfal);
   });
 
-  test('level rises every 10 stars', () {
-    expect(_child(stars: 0).level, 1);
-    expect(_child(stars: 25).level, 3);
-  });
-
   test('avatar emoji falls back to star', () {
     expect(Avatars.emoji('leaf'), '🍃');
     expect(Avatars.emoji('unknown'), '⭐');

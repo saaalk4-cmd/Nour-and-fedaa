@@ -58,6 +58,7 @@ void main() {
     expect(find.text('سورة الكوثر'), findsOneWidget);
     expect(find.text('أدب العطاس'), findsOneWidget);
     expect(find.text('أنا مسلم'), findsOneWidget);
+    expect(find.text('7 دروس في العربية والصلاة والأخلاق'), findsOneWidget);
     expect(find.byKey(const Key('badge_earned_first_unit')), findsOneWidget);
     expect(find.byKey(const Key('badge_locked_full_course')), findsOneWidget);
     expect(find.text('2/8'), findsOneWidget);

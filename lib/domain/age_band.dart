@@ -1,3 +1,4 @@
+import 'arabic_count.dart';
 import 'arabic_digits.dart';
 
 /// الفئات العمرية الأربع في براق. تحدد شكل الواجهة والمحتوى.
@@ -13,9 +14,11 @@ enum AgeBand {
   final int minAge;
   final int maxAge;
 
-  /// مثال: «2 إلى 4 سنوات».
-  String get rangeLabel =>
-      '${displayDigits(minAge)} إلى ${displayDigits(maxAge)} سنوات';
+  /// بعد مضاف أو حرف جر: «مسار المراهقين»، «أصبحت من المراهقين».
+  String get genitive => this == murahiqun ? 'المراهقين' : label;
+
+  /// مثال: «2 إلى 4 سنوات»، «8 إلى 11 سنة».
+  String get rangeLabel => '${displayDigits(minAge)} إلى ${yearCount(maxAge)}';
 
   static AgeBand? byName(String? name) {
     for (final b in AgeBand.values) {

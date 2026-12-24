@@ -137,7 +137,7 @@ void main() {
 
   testWidgets('before Ramadan the child sees a countdown', (t) async {
     await show(t, DateTime(2027, 1, 29), 6);
-    expect(find.text('باقي 10 أيام على رمضان'), findsOneWidget);
+    expect(find.text('بقي 10 أيام على رمضان'), findsOneWidget);
     expect(find.byKey(const Key('deed_pray')), findsNothing);
   });
 

@@ -1,6 +1,7 @@
 import 'package:buraq/core/theme/app_theme.dart';
 import 'package:buraq/data/models/child.dart';
 import 'package:buraq/features/home/home_screen.dart';
+import 'package:buraq/features/home/home_shared.dart';
 import 'package:buraq/features/home/kids_home.dart';
 import 'package:buraq/features/home/teen_home.dart';
 import 'package:buraq/features/home/toddler_home.dart';
@@ -83,7 +84,22 @@ void main() {
     expect(find.byKey(const Key('course_map_button')), findsOneWidget);
     expect(find.text('تحدّي الأسرة هذا الأسبوع'), findsOneWidget);
     expect(find.text('3 من 4 حصص'), findsOneWidget);
+    expect(find.text('1 من درسين'), findsOneWidget);
     expect(t.takeException(), isNull);
+  });
+
+  testWidgets('a big family has a big goal', (t) async {
+    await t.pumpWidget(ProviderScope(
+      overrides: [
+        familyChallengeProvider.overrideWith(
+            (_) async => const FamilyChallenge(done: 7, goal: 15, kids: 3)),
+      ],
+      child: const MaterialApp(
+          home: Directionality(
+              textDirection: TextDirection.rtl, child: FamilyChallengeCard())),
+    ));
+    await t.pump();
+    expect(find.text('7 من 15 حصة'), findsOneWidget);
   });
 
   testWidgets('tween home shows today\'s session card', (t) async {

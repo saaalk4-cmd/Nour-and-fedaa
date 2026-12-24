@@ -115,6 +115,17 @@ void main() {
     expect(find.text('أعد الدرس سريعًا'), findsOneWidget);
   });
 
+  test('the card counts what waits', () {
+    expect([
+      for (final n in [1, 2, 5, 11]) reviewWaiting(n)
+    ], [
+      'درس واحد ينتظرك حتى لا تنساه',
+      'درسان ينتظرانك حتى لا تنساهما',
+      '5 دروس تنتظرك حتى لا تنساها',
+      '11 درسًا تنتظرك حتى لا تنساها',
+    ]);
+  });
+
   testWidgets('nothing due: the card hides and the screen congratulates',
       (t) async {
     await t.pumpWidget(app(

@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/tactile.dart';
 import '../../data/providers.dart';
+import '../../domain/arabic_count.dart';
 import '../../domain/arabic_digits.dart';
 import '../session/journey_lands.dart';
 import 'level_up_card.dart';
@@ -336,7 +337,7 @@ class TodaySessionCard extends ConsumerWidget {
                           ),
                           const SizedBox(width: 10),
                           Text(
-                              '${displayDigits(doneCount)}/${displayDigits(s.lessons.length)} دروس',
+                              '${displayDigits(doneCount)} من ${counted(s.lessons.length, 'درس', 'درسين', 'دروس', 'درسًا')}',
                               style: const TextStyle(
                                   color: Colors.white,
                                   fontWeight: FontWeight.w800,
@@ -524,7 +525,7 @@ class FamilyChallengeCard extends ConsumerWidget {
     final title = c.kids > 1 ? 'تحدّي الأسرة هذا الأسبوع' : 'تحدّي الأسبوع';
     final status = c.reached
         ? 'ما شاء الله! حقّقتم هدف الأسبوع'
-        : '${displayDigits(c.done)} من ${displayDigits(c.goal)} حصص';
+        : '${displayDigits(c.done)} من ${sessionCount(c.goal)}';
     return Container(
       key: const Key('family_challenge'),
       margin: const EdgeInsets.only(bottom: 16),

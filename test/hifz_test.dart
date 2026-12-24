@@ -782,7 +782,7 @@ void main() {
       expect(_text(t, 'sheet_name'), 'سورة النبأ');
       expect(_text(t, 'sheet_status'), 'لم تبدأ بعد');
       expect(
-          _text(t, 'sheet_days'), 'باقي 7 أيام و8 مقاطع حتى يكتمل نور الفانوس');
+          _text(t, 'sheet_days'), 'بقي 7 أيام و8 مقاطع حتى يكتمل نور الفانوس');
       expect(find.text('40 آية في 8 مقاطع'), findsOneWidget);
     });
 
@@ -792,7 +792,7 @@ void main() {
       await _tapSurah(t, 78);
       expect(
           _text(t, 'sheet_status'), 'تدرّبت عليها 9 أيام، وأتممت 5 من 8 مقاطع');
-      expect(_text(t, 'sheet_days'), 'باقي 3 مقاطع حتى يكتمل نور الفانوس');
+      expect(_text(t, 'sheet_days'), 'بقي 3 مقاطع حتى يكتمل نور الفانوس');
       final bars = t
           .widgetList<Container>(find.descendant(
               of: _k('sheet_parts'), matching: find.byType(Container)))
@@ -804,7 +804,7 @@ void main() {
       await _topText(t, 'hifz_words');
       await _tapSurah(t, 112);
       expect(_k('sheet_parts'), findsNothing);
-      expect(_text(t, 'sheet_days'), 'باقي 5 أيام حتى يكتمل نور الفانوس');
+      expect(_text(t, 'sheet_days'), 'بقي 5 أيام حتى يكتمل نور الفانوس');
     });
 
     testWidgets(
@@ -1383,7 +1383,9 @@ void main() {
       expect(CertificateKind.surah.message('نجمة', 'الملك'),
           'مبارك لـنجمة حفظ سورة الملك! شهادة من براق 🏮');
       expect(CertificateKind.unit.message('نجمة', 'أنا مسلم'),
-          'نجمة أتمّ وحدة «أنا مسلم» في براق 🏅');
+          'مبارك لـنجمة إتمام وحدة «أنا مسلم»! شهادة من براق 🏅');
+      expect(CertificateKind.level.message('نجمة', 'أطفال 1'),
+          'مبارك لـنجمة إتمام مستوى «أطفال 1»! شهادة من براق 🎓');
     });
 
     testWidgets('sees it in the report', (t) async {

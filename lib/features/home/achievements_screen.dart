@@ -12,6 +12,7 @@ import '../qaida/qaida_screens.dart' show qaidaKey;
 import 'garden_screen.dart';
 import '../../data/providers.dart';
 import '../../domain/age_band.dart';
+import '../../domain/arabic_count.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/badges.dart';
 import '../../domain/balloon_game.dart';
@@ -168,7 +169,7 @@ class AchievementsScreen extends ConsumerWidget {
                       child: _Stat(
                           icon: const Icon3D('star', size: 40),
                           value: displayDigits(a.stars),
-                          label: 'نجمة',
+                          label: 'نجوم',
                           color: AppColors.gold,
                           dark: true)),
                   const SizedBox(width: 10),
@@ -276,7 +277,7 @@ class AchievementsScreen extends ConsumerWidget {
                   title: '✏️ دروس أخرى',
                   accent: const Color(0xFF3B8BDB),
                   child: Text(
-                      '${displayDigits(a.otherLessons)} درسًا في العربية والصلاة والأخلاق',
+                      '${lessonCount(a.otherLessons)} في العربية والصلاة والأخلاق',
                       style:
                           const TextStyle(color: AppColors.navy, fontSize: 16)),
                 ),
