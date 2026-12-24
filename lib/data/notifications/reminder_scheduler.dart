@@ -34,7 +34,7 @@ class LocalReminderScheduler implements ReminderScheduler {
   bool _ready = false;
 
   /// علامة براق البيضاء (`tool/ci/res/drawable`). أيقونة التطبيق لا تصلح هنا:
-  /// تظهر مربعًا أبيض، وعلى أندرويد 8.0 تُسقط واجهة الهاتف كلها مرة بعد مرة.
+  /// يأخذ أندرويد شكلها وحده بلا ألوانها، فتظهر مربعًا أبيض.
   static const _icon = 'ic_stat_buraq';
 
   static NotificationDetails _details(String body) => NotificationDetails(

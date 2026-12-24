@@ -172,12 +172,6 @@ jobs:
             mv "build/app/outputs/flutter-apk/app-$1.apk" "$2"
           }
           build release walk.apk
-          # تجربة لمرة واحدة: أيقونة التطبيق نفسها في الإشعار، كما كانت.
-          res=android/app/src/main/res
-          mkdir "$res/drawable-anydpi-v26"
-          cp "$res/mipmap-anydpi-v26/ic_launcher.xml" "$res/drawable-anydpi-v26/ic_stat_buraq.xml"
-          build release walk-old-icon.apk
-          rm -r "$res/drawable-anydpi-v26"
           sed -i 's|</application>|<meta-data android:name="io.flutter.embedding.android.ImpellerBackend" android:value="vulkan" /></application>|' \
             android/app/src/main/AndroidManifest.xml
           build profile walk-vulkan.apk

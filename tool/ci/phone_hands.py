@@ -166,7 +166,7 @@ def reminder(hour: int) -> str:
     phone('cmd statusbar expand-notifications || true')
     time.sleep(4)
     shot('reminder')
-    # An icon Android cannot draw takes the phone's own interface down with it.
+    # The phone's own interface draws the notification: it must be well after it.
     time.sleep(10)
     if interface() != before:
         raise RuntimeError('the phone\'s own interface crashed:\n'
