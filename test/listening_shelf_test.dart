@@ -30,7 +30,8 @@ void main() {
   Future<ListeningShelf> shelfOf(int age) async {
     final child = await box.read(childRepositoryProvider).add(ChildDraft(
         nickname: 'نجمة', birthYear: DateTime.now().year - age, birthMonth: 1));
-    return box.read(listeningShelfProvider(child).future);
+    box.read(selectedChildIdProvider.notifier).state = child;
+    return box.read(listeningShelfProvider.future);
   }
 
   test('a six-year-old: all the surahs, and the stories that are read aloud',
@@ -73,6 +74,18 @@ void main() {
     expect(shelf.first, shelf.stories.first);
     // والبراعم لا يحكمهم إخفاء الأقسام.
     expect((await shelfOf(3)).surahs, isNotEmpty);
+  });
+
+  test('a child moved to another age finds its own list at once', () async {
+    final child = await box.read(childRepositoryProvider).add(ChildDraft(
+        nickname: 'نجمة', birthYear: DateTime.now().year - 6, birthMonth: 1));
+    box.read(selectedChildIdProvider.notifier).state = child;
+    // الباب مفتوح في الرئيسية تحت لوحة ولي الأمر.
+    box.listen(listeningShelfProvider, (_, __) {});
+    expect((await box.read(listeningShelfProvider.future)).stories, isNotEmpty);
+    await box.read(childRepositoryProvider).setBand(child, AgeBand.murahiqun);
+    box.invalidate(selectedChildProvider);
+    expect((await box.read(listeningShelfProvider.future)).stories, isEmpty);
   });
 
   test('how long to listen is remembered', () async {

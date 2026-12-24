@@ -82,7 +82,7 @@ void main() {
     await t.pumpWidget(ProviderScope(
       overrides: [
         selectedChildProvider.overrideWith((_) async => kid),
-        listeningShelfProvider.overrideWith((_, __) async => shelf),
+        listeningShelfProvider.overrideWith((_) async => shelf),
         hifzSkyProvider.overrideWith((_, __) async => const HifzSky([])),
         sectionLessonsProvider.overrideWith((_, __) async => [lesson]),
         lessonProvider.overrideWith((_, __) async => lesson),

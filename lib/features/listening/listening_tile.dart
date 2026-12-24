@@ -12,10 +12,7 @@ import 'moon.dart';
 
 /// ما في «ركن الاستماع» للطفل المختار، أو null إن لم يكن فيه ما يُسمع.
 ListeningShelf? watchListeningShelf(WidgetRef ref) {
-  final child = ref.watch(selectedChildProvider).valueOrNull;
-  final shelf = child == null
-      ? null
-      : ref.watch(listeningShelfProvider(child.id)).valueOrNull;
+  final shelf = ref.watch(listeningShelfProvider).valueOrNull;
   return shelf?.first == null ? null : shelf;
 }
 

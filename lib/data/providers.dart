@@ -268,18 +268,17 @@ final storiesProvider = FutureProvider.autoDispose.family<List<Story>, AgeBand>(
   },
 );
 
-/// ما يجده الطفل في «ركن الاستماع». إن أخفى الأهل «قرآني» بقيت له القصص.
-final listeningShelfProvider =
-    FutureProvider.autoDispose.family<ListeningShelf, int>(
-  (ref, childId) async {
-    final child = await ref.watch(childRepositoryProvider).byId(childId);
+/// ما يجده الطفل المختار في «ركن الاستماع». إن أخفى الأهل «قرآني» بقيت له القصص.
+final listeningShelfProvider = FutureProvider.autoDispose<ListeningShelf>(
+  (ref) async {
+    final child = await ref.watch(selectedChildProvider.future);
     if (child == null) return const ListeningShelf();
     final band = child.band();
     final sections = await ref.watch(activeSectionStatesProvider.future);
     // رئيسية البراعم لا تتبع إخفاء الأقسام.
     final quran =
         band == AgeBand.buraem || (sections[SectionIds.quran] ?? true);
-    final sky = await ref.watch(hifzSkyProvider(childId).future);
+    final sky = await ref.watch(hifzSkyProvider(child.id).future);
     return ListeningShelf(
       surahs: [
         if (quran)

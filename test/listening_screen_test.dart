@@ -123,7 +123,7 @@ void main() {
     app = ProviderContainer(overrides: [
       selectedChildProvider.overrideWith((_) async => kid),
       settingsRepositoryProvider.overrideWithValue(settings),
-      listeningShelfProvider.overrideWith((_, __) async => shelf ?? _shelf),
+      listeningShelfProvider.overrideWith((_) async => shelf ?? _shelf),
       hifzSkyProvider.overrideWith((_, __) async => const HifzSky([])),
       listeningProvider.overrideWith(() => player),
     ]);

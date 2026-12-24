@@ -71,9 +71,7 @@ class _ListeningScreenState extends ConsumerState<ListeningScreen> {
   @override
   Widget build(BuildContext context) {
     final child = ref.watch(selectedChildProvider).valueOrNull;
-    final shelf = child == null
-        ? null
-        : ref.watch(listeningShelfProvider(child.id)).valueOrNull;
+    final shelf = ref.watch(listeningShelfProvider).valueOrNull;
     final now = ref.watch(listeningProvider);
     final words = child?.band() != AgeBand.buraem;
     final piece = now.now ?? shelf?.first;
