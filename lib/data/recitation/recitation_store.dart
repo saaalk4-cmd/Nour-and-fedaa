@@ -44,9 +44,15 @@ class RecitationStore {
     }
   }
 
-  /// تقييم الطفل لآخر تسجيل (0 = لم يقيّم).
-  Future<int> stars(int childId, int surah, int ayah) async =>
-      ((await _read(childId))[_key(surah, ayah)] as int?) ?? 0;
+  /// تقييم الطفل لآخر تسجيل من كل آية قيّمها في السورة.
+  Future<Map<int, int>> stars(int childId, int surah) async {
+    final start = 's${surah}_a';
+    return {
+      for (final e in (await _read(childId)).entries)
+        if (e.key.startsWith(start))
+          int.parse(e.key.substring(start.length)): e.value as int,
+    };
+  }
 
   Future<void> rate(int childId, int surah, int ayah, int stars) async {
     final m = await _read(childId)
@@ -61,16 +67,13 @@ class RecitationStore {
     await (await _index(childId)).writeAsString(jsonEncode(m));
   }
 
-  /// عدد الآيات المسجَّلة لكل سورة (لتقرير الوالدين والقائمة).
-  Future<Map<int, int>> recordedPerSurah(int childId) async {
-    final out = <int, int>{};
-    final d = await _childDir(childId);
-    await for (final f in d.list()) {
-      final m = RegExp(r's(\d+)_a\d+\.m4a$').firstMatch(f.path);
-      if (m != null) {
-        final s = int.parse(m.group(1)!);
-        out[s] = (out[s] ?? 0) + 1;
-      }
+  /// أرقام الآيات المسجَّلة في كل سورة.
+  Future<Map<int, Set<int>>> recorded(int childId) async {
+    final out = <int, Set<int>>{};
+    await for (final f in (await _childDir(childId)).list()) {
+      final m = RegExp(r's(\d+)_a(\d+)\.m4a$').firstMatch(f.path);
+      if (m == null || (await f.stat()).size == 0) continue;
+      (out[int.parse(m[1]!)] ??= {}).add(int.parse(m[2]!));
     }
     return out;
   }

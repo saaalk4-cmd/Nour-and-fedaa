@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:buraq/core/theme/app_theme.dart';
 import 'package:buraq/data/models/child.dart';
 import 'package:buraq/data/providers.dart';
 import 'package:buraq/data/quran/quran_player.dart';
@@ -11,21 +12,41 @@ import 'package:buraq/features/recite/recite_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+
+import 'helpers/app_font.dart';
 
 /// مخزن في الذاكرة: بلا ملفات حقيقية داخل اختبار الواجهة.
 class _MemStore extends RecitationStore {
   final files = <String>{};
   final ratings = <String, int>{};
 
+  /// هاتف امتلأت مساحته فلا يُفتح مجلد التسجيلات.
+  bool broken = false;
+
   @override
   Future<String> pathFor(int childId, int surah, int ayah) async =>
       'c$childId/s${surah}_a$ayah.m4a';
   @override
+  Future<Map<int, Set<int>>> recorded(int childId) async {
+    if (broken) throw const FileSystemException('no space');
+    final out = <int, Set<int>>{};
+    for (final f in files) {
+      final m = RegExp('c$childId/s(\\d+)_a(\\d+)').firstMatch(f);
+      if (m == null) continue;
+      (out[int.parse(m[1]!)] ??= {}).add(int.parse(m[2]!));
+    }
+    return out;
+  }
+
+  @override
   Future<bool> has(int childId, int surah, int ayah) async =>
       files.contains(await pathFor(childId, surah, ayah));
   @override
-  Future<int> stars(int childId, int surah, int ayah) async =>
-      ratings[await pathFor(childId, surah, ayah)] ?? 0;
+  Future<Map<int, int>> stars(int childId, int surah) async => {
+        for (var a = 1; a <= 4; a++)
+          if (ratings['c$childId/s${surah}_a$a.m4a'] case final n?) a: n,
+      };
   @override
   Future<void> rate(int childId, int surah, int ayah, int stars) async =>
       ratings[await pathFor(childId, surah, ayah)] = stars;
@@ -72,17 +93,23 @@ class _FakeClips implements ClipPlayer {
   final played = <String>[];
   int stops = 0;
 
-  /// تسجيل طويل لا ينتهي حتى يُوقَف.
+  /// تسجيل طويل لا ينتهي حتى يُوقَف أو يقول الاختبار إنه انتهى ([finish]).
   bool long = false;
+  Completer<void> _clip = Completer();
 
   @override
   Future<void> play(String path) async {
     played.add(path);
-    if (long) await Completer<void>().future;
+    if (long) await (_clip = Completer()).future;
   }
 
+  void finish() => _clip.complete();
+
   @override
-  Future<void> stop() async => stops++;
+  Future<void> stop() async {
+    stops++;
+    if (!_clip.isCompleted) _clip.complete();
+  }
 }
 
 class _FakeQuran implements QuranPlayer {
@@ -115,8 +142,14 @@ class _FakeQuran implements QuranPlayer {
 const _kid = Child(
     id: 7, nickname: 'نجمة', avatar: 'star', birthYear: 2019, birthMonth: 1);
 
+final _surah = Surah(number: 112, name: 'سورة الإخلاص', ayahs: [
+  for (var i = 1; i <= 4; i++)
+    Ayah(number: i, numberInSurah: i, text: 'آية $i', audioUrl: 'u$i'),
+]);
+
 void main() {
   late Directory tmp;
+  setUpAll(loadAppFont);
   setUp(() => tmp = Directory.systemTemp.createTempSync('recite'));
   tearDown(() => tmp.deleteSync(recursive: true));
 
@@ -127,13 +160,26 @@ void main() {
     await File(await store.pathFor(1, 112, 1)).writeAsBytes([1]);
     await File(await store.pathFor(1, 112, 2)).writeAsBytes([1]);
     await store.rate(1, 112, 1, 5);
-    expect(await store.stars(1, 112, 1), 3);
-    expect(await store.stars(2, 112, 1), 0);
-    expect(await store.recordedPerSurah(1), {112: 2});
+    await store.rate(1, 12, 1, 2);
+    expect(await store.stars(1, 112), {1: 3});
+    expect(await store.stars(2, 112), isEmpty);
+    expect(await store.recorded(1), {
+      112: {1, 2}
+    });
     await store.clearRating(1, 112, 1);
-    expect(await store.stars(1, 112, 1), 0);
+    expect(await store.stars(1, 112), isEmpty);
+    expect(await store.stars(1, 12), {1: 2});
     await store.deleteAll();
     expect(await store.has(1, 112, 1), isFalse);
+  });
+
+  test('a recording that never got a voice does not count', () async {
+    final store = RecitationStore(baseDir: () async => tmp);
+    await File(await store.pathFor(1, 112, 1)).writeAsBytes(const []);
+    await File(await store.pathFor(1, 112, 3)).writeAsBytes([1]);
+    expect(await store.recorded(1), {
+      112: {3}
+    });
   });
 
   Future<void> io(WidgetTester t, Future<void> Function() f) async {
@@ -145,27 +191,30 @@ void main() {
 
   late _MemStore mem;
 
+  /// [recorded]: آيات سورة الإخلاص التي سجّلها الطفل من قبل.
   Future<(_FakeRecorder, _FakeClips, _FakeQuran)> show(WidgetTester t,
-      {bool allowed = true}) async {
-    mem = _MemStore();
+      {bool allowed = true,
+      bool broken = false,
+      Set<int> recorded = const {},
+      ThemeData? theme}) async {
+    mem = _MemStore()
+      ..broken = broken
+      ..files.addAll([for (final a in recorded) 'c7/s112_a$a.m4a']);
     final rec = _FakeRecorder(mem, allowed: allowed);
     final clips = _FakeClips();
     final quran = _FakeQuran();
-    final surah = Surah(number: 112, name: 'سورة الإخلاص', ayahs: [
-      for (var i = 1; i <= 4; i++)
-        Ayah(number: i, numberInSurah: i, text: 'آية $i', audioUrl: 'u$i'),
-    ]);
     await t.pumpWidget(ProviderScope(
       overrides: [
         selectedChildProvider.overrideWith((_) async => _kid),
-        surahProvider.overrideWith((_, __) async => surah),
+        surahProvider.overrideWith((_, __) async => _surah),
         recitationStoreProvider.overrideWithValue(mem),
         voiceRecorderProvider.overrideWith((_) => rec),
         clipPlayerProvider.overrideWith((_) => clips),
         quranPlayerProvider.overrideWithValue(quran),
       ],
-      child: const MaterialApp(
-        home: Directionality(
+      child: MaterialApp(
+        theme: theme,
+        home: const Directionality(
             textDirection: TextDirection.rtl, child: ReciteScreen(surah: 112)),
       ),
     ));
@@ -309,5 +358,227 @@ void main() {
     rec.busy = true;
     await io(t, () => t.tap(record));
     expect(mem.ratings.values, [2]);
+  });
+
+  Finder key(String k) => find.byKey(Key(k));
+  String counter(WidgetTester t) => t.widget<Text>(key('recite_counter')).data!;
+  Future<void> slide(WidgetTester t) async {
+    for (var i = 0; i < 15; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+  }
+
+  Future<void> tap(WidgetTester t, String k) async {
+    await t.tap(key(k));
+    await slide(t);
+  }
+
+  Future<void> swipeOn(WidgetTester t) async {
+    await t.fling(key('recite_pages'), const Offset(400, 0), 1200);
+    await slide(t);
+  }
+
+  testWidgets('it opens at the first ayah the child has not recorded',
+      (t) async {
+    await show(t, recorded: {1, 2, 4});
+    expect(counter(t), 'الآية 3 من 4');
+    expect(find.textContaining('آية 3 ﴿3﴾'), findsOneWidget);
+  });
+
+  testWidgets('it opens too when the recordings cannot be read', (t) async {
+    final (_, _, quran) = await show(t, broken: true);
+    expect(counter(t), 'الآية 1 من 4');
+    await tap(t, 'recite_reciter');
+    expect(quran.played, ['u1']);
+  });
+
+  testWidgets('a surah recorded whole opens at its beginning', (t) async {
+    await show(t, recorded: {1, 2, 3, 4});
+    expect(counter(t), 'الآية 1 من 4');
+    expect(find.text('كيف كانت تلاوتك؟'), findsOneWidget);
+  });
+
+  testWidgets('buttons lead to the next ayah and back', (t) async {
+    await show(t);
+    await tap(t, 'recite_prev');
+    expect(counter(t), 'الآية 1 من 4');
+    await tap(t, 'recite_next');
+    expect(counter(t), 'الآية 2 من 4');
+    expect(find.textContaining('آية 2 ﴿2﴾'), findsOneWidget);
+    await tap(t, 'recite_next');
+    await tap(t, 'recite_next');
+    expect(counter(t), 'الآية 4 من 4');
+    await tap(t, 'recite_next');
+    expect(counter(t), 'الآية 4 من 4');
+    await tap(t, 'recite_prev');
+    expect(counter(t), 'الآية 3 من 4');
+  });
+
+  testWidgets('no touch turns the page while the child is recording',
+      (t) async {
+    final (rec, _, _) = await show(t);
+    await swipeOn(t);
+    expect(counter(t), 'الآية 2 من 4');
+    await tap(t, 'recite_record');
+    expect(find.textContaining('أسمعك'), findsOneWidget);
+    await swipeOn(t);
+    await tap(t, 'recite_next');
+    await tap(t, 'recite_prev');
+    expect(counter(t), 'الآية 2 من 4');
+    expect(rec.recordings, 0);
+    await tap(t, 'recite_record');
+    expect(rec.recordings, 1);
+    await tap(t, 'recite_next');
+    expect(counter(t), 'الآية 3 من 4');
+  });
+
+  testWidgets('turning the page quiets the reciter, and the next can start',
+      (t) async {
+    final (_, _, quran) = await show(t);
+    quran.sound = Completer()..complete();
+    await tap(t, 'recite_reciter');
+    await tap(t, 'recite_next');
+    expect(quran.stops, 1);
+    expect(find.text('القارئ'), findsOneWidget);
+    await tap(t, 'recite_reciter');
+    expect(quran.played, ['u1', 'u2']);
+    expect(find.text('إيقاف'), findsOneWidget);
+  });
+
+  testWidgets('the last ayah does not send the child to a next one', (t) async {
+    await show(t, recorded: {1, 2, 3});
+    await tap(t, 'recite_record');
+    await tap(t, 'recite_record');
+    await t.ensureVisible(key('recite_star_3'));
+    await tap(t, 'recite_star_3');
+    final words = t.widget<Text>(key('recite_feedback')).data!;
+    expect(words, startsWith('ما شاء الله!'));
+    expect(words, isNot(contains('التالية')));
+  });
+
+  group('the whole surah in the voice of the child', () {
+    testWidgets('is offered once every ayah is recorded', (t) async {
+      await show(t, recorded: {1, 2, 3});
+      expect(key('recite_all'), findsNothing);
+      await tap(t, 'recite_record');
+      await tap(t, 'recite_record');
+      expect(key('recite_all'), findsOneWidget);
+    });
+
+    testWidgets('plays from the first ayah, and the pages follow', (t) async {
+      final (_, clips, _) = await show(t, recorded: {1, 2, 3, 4});
+      await tap(t, 'recite_next');
+      clips.long = true;
+      await tap(t, 'recite_all');
+      for (var a = 1; a <= 4; a++) {
+        expect(clips.played, [for (var i = 1; i <= a; i++) 'c7/s112_a$i.m4a']);
+        expect(counter(t), 'الآية $a من 4');
+        expect(find.text('إيقاف'), findsOneWidget);
+        clips.finish();
+        await slide(t);
+      }
+      expect(clips.played, hasLength(4));
+      expect(find.text('إيقاف'), findsNothing);
+      // عادت الأزرار كما كانت.
+      await tap(t, 'recite_playback');
+      expect(clips.played.last, 'c7/s112_a4.m4a');
+    });
+
+    testWidgets('stops at a second touch, and nothing else plays meanwhile',
+        (t) async {
+      final (rec, clips, quran) = await show(t, recorded: {1, 2, 3, 4});
+      clips.long = true;
+      await tap(t, 'recite_all');
+      clips.finish();
+      await slide(t);
+      for (final b in ['record', 'reciter', 'playback', 'next', 'prev']) {
+        await tap(t, 'recite_$b');
+      }
+      await swipeOn(t);
+      expect(rec.starts + quran.played.length, 0);
+      expect(clips.played, hasLength(2));
+      expect(counter(t), 'الآية 2 من 4');
+      await tap(t, 'recite_all');
+      expect(clips.stops, 1);
+      expect(clips.played, hasLength(2));
+      expect(counter(t), 'الآية 2 من 4');
+      await tap(t, 'recite_record');
+      expect(rec.starts, 1);
+    });
+
+    testWidgets('goes quiet when the child leaves', (t) async {
+      final (_, clips, _) = await show(t, recorded: {1, 2, 3, 4});
+      clips.long = true;
+      await tap(t, 'recite_all');
+      await t.pumpWidget(const SizedBox());
+      await t.pump(const Duration(seconds: 1));
+      expect(clips.stops, 1);
+      expect(clips.played, hasLength(1));
+    });
+
+    testWidgets('waits while the reciter or the microphone is on', (t) async {
+      final (_, clips, quran) = await show(t, recorded: {1, 2, 3, 4});
+      quran.sound = Completer()..complete();
+      await tap(t, 'recite_reciter');
+      await tap(t, 'recite_all');
+      expect(clips.played, isEmpty);
+      await tap(t, 'recite_reciter');
+      await tap(t, 'recite_record');
+      await tap(t, 'recite_all');
+      expect(clips.played, isEmpty);
+    });
+  });
+
+  testWidgets('a small phone shows the stars above the buttons', (t) async {
+    t.view.physicalSize = const Size(360, 592);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    await show(t, recorded: {1, 2, 3, 4}, theme: AppTheme.light());
+    expect(key('recite_all'), findsOneWidget);
+    await tap(t, 'recite_star_3');
+    expect(t.getRect(key('recite_feedback')).bottom,
+        lessThanOrEqualTo(t.getRect(key('recite_pages')).bottom));
+    expect(key('more_below'), findsNothing);
+
+    // شاشة أقصر: سهم يقول إن تحتها باقيًا.
+    t.view.physicalSize = const Size(360, 480);
+    await slide(t);
+    expect(key('more_below'), findsOneWidget);
+  });
+
+  testWidgets('the list shows what the child has just recorded', (t) async {
+    final mem = _MemStore();
+    final router = GoRouter(initialLocation: '/recite', routes: [
+      GoRoute(path: '/recite', builder: (_, __) => const ReciteSurahsScreen()),
+      GoRoute(
+          path: '/recite/:surah',
+          builder: (_, __) => const ReciteScreen(surah: 112)),
+    ]);
+    addTearDown(router.dispose);
+    await t.pumpWidget(ProviderScope(
+      overrides: [
+        selectedChildProvider.overrideWith((_) async => _kid),
+        reciteSurahsProvider.overrideWith(
+            (_, __) async => [(surah: 112, title: 'سورة الإخلاص')]),
+        surahProvider.overrideWith((_, __) async => _surah),
+        recitationStoreProvider.overrideWithValue(mem),
+        voiceRecorderProvider.overrideWith((_) => _FakeRecorder(mem)),
+        clipPlayerProvider.overrideWith((_) => _FakeClips()),
+        quranPlayerProvider.overrideWithValue(_FakeQuran()),
+      ],
+      child: MaterialApp.router(
+        routerConfig: router,
+        builder: (_, child) =>
+            Directionality(textDirection: TextDirection.rtl, child: child!),
+      ),
+    ));
+    await slide(t);
+    expect(find.textContaining('1'), findsNothing);
+    await tap(t, 'recite_surah_112');
+    await tap(t, 'recite_record');
+    await tap(t, 'recite_record');
+    router.pop();
+    await slide(t);
+    expect(find.textContaining('1'), findsOneWidget);
   });
 }

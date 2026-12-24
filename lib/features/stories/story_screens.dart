@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
+import '../../core/widgets/page_turner.dart';
 import '../../core/widgets/paused_content.dart';
 import '../../core/widgets/read_along_text.dart';
 import '../../core/widgets/sound_ring.dart';
@@ -692,34 +693,12 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
                 ),
               ),
               _PageDots(count: total, current: _page),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 6, 20, 20)
-                    .restingOnSystemBar(context),
-                child: Row(
-                  children: [
-                    _NavButton(
-                      key: const Key('story_prev'),
-                      icon: Icons.arrow_back_rounded,
-                      onTap: _page > 0 ? () => _go(_page - 1) : null,
-                    ),
-                    Expanded(
-                      child: Text(
-                        '${displayDigits(_page + 1)} من ${displayDigits(total)}',
-                        key: const Key('story_counter'),
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                            color: _ink,
-                            fontSize: 17,
-                            fontWeight: FontWeight.w800),
-                      ),
-                    ),
-                    _NavButton(
-                      key: const Key('story_next'),
-                      icon: Icons.arrow_forward_rounded,
-                      onTap: _page < total - 1 ? () => _go(_page + 1) : null,
-                    ),
-                  ],
-                ),
+              PageTurner(
+                name: 'story',
+                page: _page,
+                count: total,
+                label: '${displayDigits(_page + 1)} من ${displayDigits(total)}',
+                onGo: _go,
               ),
             ],
           );
@@ -809,26 +788,6 @@ class _PageDots extends StatelessWidget {
                 ),
               ),
           ],
-        ),
-      );
-}
-
-class _NavButton extends StatelessWidget {
-  const _NavButton({super.key, required this.icon, this.onTap});
-
-  final IconData icon;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) => AnimatedOpacity(
-        opacity: onTap == null ? 0.3 : 1,
-        duration: const Duration(milliseconds: 200),
-        child: Tactile(
-          color: AppColors.gold,
-          radius: 30,
-          padding: const EdgeInsets.all(14),
-          onTap: onTap,
-          child: Icon(icon, color: Colors.white, size: 32),
         ),
       );
 }

@@ -210,7 +210,11 @@ class _Recordings extends RecitationStore {
   Future<bool> has(int childId, int surah, int ayah) async =>
       ayahs.contains(ayah);
   @override
-  Future<int> stars(int childId, int surah, int ayah) async => 0;
+  Future<Map<int, Set<int>>> recorded(int childId) async => {
+        for (final n in kKnownAyahCounts.keys) n: {...ayahs}
+      };
+  @override
+  Future<Map<int, int>> stars(int childId, int surah) async => const {};
   @override
   Future<void> clearRating(int childId, int surah, int ayah) async =>
       ayahs.add(ayah);
@@ -1265,7 +1269,9 @@ void main() {
       await record(); // الأولى: بقيت الخامسة
       expect(w.hifz.practicedNow, [78]);
       expect(w.hifz.done[78], isEmpty);
-      w.recordings.ayahs.add(5);
+      for (var i = 0; i < 4; i++) {
+        await _tap(t, 'recite_next');
+      }
       await record();
       expect(w.hifz.done[78], {0});
       // سورة قصيرة لا مقاطع لها.
