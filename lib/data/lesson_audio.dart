@@ -35,7 +35,17 @@ class AssetLessonAudio implements LessonAudio, AudioProgress {
   /// للاختبارات: لا مشغّل صوت حقيقي، فيكتمل التشغيل فورًا.
   static bool silent = false;
 
-  AudioPlayer get _p => _player ??= AudioPlayer();
+  AudioPlayer get _p => _player ??= _narrator();
+
+  /// يعلن الموضع كل 50 مللي ثانية: يكفي لتتلوّن الكلمة مع صوتها، والمتابعة
+  /// المعتادة ترسم الشاشة مع كل لقطة (انظر quietPlayer).
+  static AudioPlayer _narrator() {
+    final p = AudioPlayer();
+    return p
+      ..positionUpdater = TimerPositionUpdater(
+          getPosition: p.getCurrentPosition,
+          interval: const Duration(milliseconds: 50));
+  }
 
   @override
   Future<void> play(Lesson lesson) async {
@@ -64,6 +74,7 @@ class AssetLessonAudio implements LessonAudio, AudioProgress {
       done = _p.onPlayerComplete.listen((_) => _end(clip), onError: (Object e) {
         debugPrint('lesson audio broke: $e');
         _end(clip);
+        _p.stop().ignore();
       });
       await _p.play(AssetSource(rel));
       await clip.future;

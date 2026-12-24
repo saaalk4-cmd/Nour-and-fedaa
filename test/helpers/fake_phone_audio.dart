@@ -1,0 +1,65 @@
+import 'dart:io';
+
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+/// هاتف وهمي تحت مشغّل الصوت الحقيقي (audioplayers): يجهّز كل مقطع فورًا ويبدأه،
+/// والاختبار ينهيه أو يعطّله. ويعدّ ما يُطلب منه.
+class FakePhoneAudio {
+  FakePhoneAudio() {
+    _answer('xyz.luan/audioplayers.global', (_) => null);
+    _answer('xyz.luan/audioplayers.global/events', (_) => null);
+    _answer('plugins.flutter.io/path_provider', (_) => _temp.path);
+    _answer('xyz.luan/audioplayers', (call) {
+      final id = (call.arguments as Map)['playerId'] as String;
+      switch (call.method) {
+        case 'create':
+          players.add(id);
+          _answer('$_events$id', (_) => null);
+        case 'setSourceUrl':
+          _send(
+              id,
+              _codec.encodeSuccessEnvelope(
+                  {'event': 'audio.onPrepared', 'value': true}));
+        case 'getCurrentPosition':
+          return asked++ * 10;
+      }
+      return null;
+    });
+    addTearDown(() {
+      for (final name in _answered) {
+        _phone.setMockMethodCallHandler(MethodChannel(name), null);
+      }
+      _temp.deleteSync(recursive: true);
+    });
+  }
+
+  static const _events = 'xyz.luan/audioplayers/events/';
+  static const _codec = StandardMethodCodec();
+  static TestDefaultBinaryMessenger get _phone =>
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+  final _temp = Directory.systemTemp.createTempSync('buraq_audio');
+  final _answered = <String>[];
+
+  /// كل مشغّل أنشأه التطبيق، بترتيبها.
+  final players = <String>[];
+
+  /// كم مرة سُئل الهاتف: أين وصل المقطع؟
+  int asked = 0;
+
+  /// انتهى مقطع آخر مشغّل. الأصوات القصيرة (SoundPool) لا يعلن أندرويد نهايتها.
+  void finish() => _send(players.last,
+      _codec.encodeSuccessEnvelope({'event': 'audio.onComplete'}));
+
+  void fail() => _send(players.last,
+      _codec.encodeErrorEnvelope(code: 'AndroidAudioError', message: 'broke'));
+
+  void _answer(String channel, Object? Function(MethodCall) how) {
+    _answered.add(channel);
+    _phone.setMockMethodCallHandler(
+        MethodChannel(channel), (call) async => how(call));
+  }
+
+  void _send(String player, ByteData event) =>
+      _phone.handlePlatformMessage('$_events$player', event, (_) {});
+}

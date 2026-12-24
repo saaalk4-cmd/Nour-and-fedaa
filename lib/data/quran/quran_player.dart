@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
 
+import '../../core/feedback/quiet_player.dart';
 import 'ayah_audio_cache.dart';
 
 /// يتلو قائمة آيات بالترتيب، مع تكرار كل آية [repeatEach] مرة (للحفظ).
@@ -41,7 +42,7 @@ class AudioQuranPlayer implements QuranPlayer {
     if (h != null && !h.isCompleted) h.complete();
   }
 
-  AudioPlayer get _p => _player ??= AudioPlayer();
+  AudioPlayer get _p => _player ??= quietPlayer();
 
   @override
   Future<void> playAll(

@@ -2,6 +2,8 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
+import 'quiet_player.dart';
+
 /// أصوات التفاعل القصيرة واهتزاز خفيف: كل لمسة لها ردّ.
 /// الأصوات مولّدة برمجيًا (tool/gen_sfx.py) فلا ترخيص عليها.
 enum SfxSound {
@@ -39,7 +41,7 @@ class Sfx {
     if (silent || !enabled) return;
     _haptic(s);
     try {
-      final p = _players[s] ??= AudioPlayer()
+      final p = _players[s] ??= quietPlayer()
         ..setPlayerMode(PlayerMode.lowLatency)
         ..setReleaseMode(ReleaseMode.stop);
       await p.stop();

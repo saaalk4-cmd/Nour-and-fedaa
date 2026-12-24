@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:record/record.dart';
 
+import '../../core/feedback/quiet_player.dart';
 import 'recitation_store.dart';
 
 /// الميكروفون: واجهة صغيرة لتُستبدل في الاختبارات.
@@ -53,7 +54,7 @@ class FileClipPlayer implements ClipPlayer {
 
   @override
   Future<void> play(String path) async {
-    final p = _p ??= AudioPlayer();
+    final p = _p ??= quietPlayer();
     await p.stop();
     final done = p.onPlayerComplete.first..ignore();
     try {
