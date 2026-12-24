@@ -71,6 +71,21 @@ void main() {
     expect(lamp, [true, false, true]);
   });
 
+  testWidgets('listening before sleep leaves the screen to the phone',
+      (t) async {
+    addTearDown(() => OneVoice.overnight.value = false);
+    await open(t);
+    OneVoice.overnight.value = true;
+    expect(lamp, [true, false]);
+    OneVoice.start(voice);
+    await t.tap(find.text('قصة'));
+    await t.pump(most);
+    expect(lamp, [true, false]);
+    OneVoice.end(voice);
+    OneVoice.overnight.value = false;
+    expect(lamp, [true, false, true]);
+  });
+
   testWidgets('the phone is left as it was when the app closes', (t) async {
     await open(t);
     await t.pumpWidget(const SizedBox());

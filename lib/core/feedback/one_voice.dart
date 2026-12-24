@@ -18,13 +18,21 @@ abstract interface class LongSound {
 /// إلى الأبد. ومن ضغط زر الرئيسية كان القارئ يكمل بلا زر يوقفه.
 abstract final class OneVoice {
   static LongSound? _now;
+
+  /// يكتمل حين يعود الصوت (null = لا أحد ينتظر).
   static Completer<void>? _back;
+
+  static bool _away = false;
+  static bool _held = false;
 
   /// صوت جارٍ، أو وقف حتى يعود الطفل: لا تنطفئ الشاشة معه (StayAwake).
   static final busy = ValueNotifier(false);
 
+  /// «ركن الاستماع»: يكمل والشاشة مطفأة، وتُترك الشاشة للهاتف.
+  static final overnight = ValueNotifier(false)..addListener(_settle);
+
   /// التطبيق ليس على الشاشة.
-  static bool get away => _back != null;
+  static bool get away => _away;
 
   /// قبل كل مقطع: ينتظر عودة التطبيق إلى الشاشة، أو إيقاف الصوت [halt].
   static Future<void> ready(Completer<void> halt) async {
@@ -48,16 +56,36 @@ abstract final class OneVoice {
   }
 
   static void hide() {
-    if (away) return;
-    _back = Completer();
-    _now?.pause();
+    _away = true;
+    _settle();
   }
 
   static void show() {
-    final back = _back;
-    if (back == null) return;
-    _back = null;
-    back.complete();
-    _now?.resume();
+    _away = false;
+    _settle();
+  }
+
+  /// يقف الصوت في موضعه حتى [letGo]، ولو أُطفئت الشاشة وأُضيئت.
+  static void hold() {
+    _held = true;
+    _settle();
+  }
+
+  static void letGo() {
+    _held = false;
+    _settle();
+  }
+
+  static void _settle() {
+    final wait = _held || (_away && !overnight.value);
+    if (wait == (_back != null)) return;
+    if (wait) {
+      _back = Completer();
+      _now?.pause();
+    } else {
+      _back!.complete();
+      _back = null;
+      _now?.resume();
+    }
   }
 }

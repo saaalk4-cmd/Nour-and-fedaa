@@ -45,6 +45,10 @@ class AudioQuranPlayer implements QuranPlayer, LongSound {
 
   AudioPlayer get _p => _player ??= quietPlayer();
 
+  /// إيقاف لم يؤكده الهاتف بعد. من شُغّل قبل تأكيده لا يُسمع: audioplayers يعود
+  /// فيوقف ما طُلب بعده، ولا يقول.
+  Future<void>? _stopping;
+
   @override
   Future<void> playAll(
     List<String> urls, {
@@ -65,6 +69,7 @@ class AudioQuranPlayer implements QuranPlayer, LongSound {
             halt.future.then((_) => ''),
           ]);
           await OneVoice.ready(halt);
+          await _stopping;
           if (run != _run) return;
           // قد يصل خطأ الهاتف بعد أن نيأس من الآية، فلا ينتظره أحد.
           final done = _p.onPlayerComplete.first..ignore();
@@ -109,6 +114,6 @@ class AudioQuranPlayer implements QuranPlayer, LongSound {
     _run++;
     _halted();
     OneVoice.end(this);
-    await _player?.stop();
+    await (_stopping = _player?.stop());
   }
 }

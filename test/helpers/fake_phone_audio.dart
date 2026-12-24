@@ -32,14 +32,17 @@ class FakePhoneAudio {
         case 'stop' || 'release' || 'dispose':
           sounding.remove(id);
           _loaded.remove(id);
+          return _after(lag, () {});
         case 'setSourceUrl':
           opened.add((call.arguments as Map)['url'] as String);
           sounding.remove(id);
           _loaded.add(id);
-          _send(
-              id,
-              _codec.encodeSuccessEnvelope(
-                  {'event': 'audio.onPrepared', 'value': true}));
+          return _after(
+              lag * 2,
+              () => _send(
+                  id,
+                  _codec.encodeSuccessEnvelope(
+                      {'event': 'audio.onPrepared', 'value': true})));
         case 'getCurrentPosition':
           return asked++ * 10;
       }
@@ -83,6 +86,10 @@ class FakePhoneAudio {
   /// كل مقطع فُتح، بترتيبها.
   final opened = <String>[];
 
+  /// الهاتف الحقيقي لا يردّ فورًا: يؤكد الإيقاف بعد هذه المدة، ويجهّز المقطع بعد
+  /// ضعفها.
+  Duration lag = Duration.zero;
+
   /// الميكروفون عند تطبيق آخر (مكالمة مثلًا)، فلا يبدأ التسجيل.
   bool micBusy = false;
 
@@ -94,6 +101,9 @@ class FakePhoneAudio {
 
   /// من لا يطلب الصوت لنفسه: يُسمع مع غيره. (مشغّلات اللمس تبقى بين الاختبارات.)
   static final _mixes = <String, bool>{};
+
+  /// هذا المشغّل لا يطلب الصوت لنفسه.
+  bool shares(String player) => _mixes[player] ?? false;
 
   /// كم مرة سُئل الهاتف: أين وصل المقطع؟
   int asked = 0;
@@ -109,6 +119,12 @@ class FakePhoneAudio {
 
   void fail() => _send(players.last,
       _codec.encodeErrorEnvelope(code: 'AndroidAudioError', message: 'broke'));
+
+  Object? _after(Duration wait, void Function() what) {
+    if (wait > Duration.zero) return Future<void>.delayed(wait, what);
+    what();
+    return null;
+  }
 
   void _answer(String channel, Object? Function(MethodCall) how) {
     _answered.add(channel);

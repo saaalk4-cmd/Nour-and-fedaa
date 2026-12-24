@@ -22,6 +22,8 @@ void main() {
   });
   tearDown(() {
     OneVoice.show();
+    OneVoice.letGo();
+    OneVoice.overnight.value = false;
     AssetLessonAudio.silent = true;
   });
 
@@ -110,6 +112,17 @@ void main() {
       phone.finish();
       await real();
       expect(OneVoice.busy.value, isFalse);
+    });
+
+    test('$first asked for right after it was stopped is heard', () async {
+      phone.lag = const Duration(milliseconds: 20);
+      final (play, stop) = a();
+      unawaited(play());
+      await heard();
+      unawaited(stop());
+      unawaited(play());
+      await real();
+      await heard();
     });
 
     test('$first does not start while the app is away', () async {
@@ -219,10 +232,68 @@ void main() {
     await mic.stop();
   });
 
+  for (final MapEntry(key: name, value: voice) in voices.entries) {
+    test('$name goes on with the screen off when the family asked for that',
+        () async {
+      OneVoice.overnight.value = true;
+      unawaited(voice().$1());
+      await heard();
+      OneVoice.hide();
+      await real();
+      expect(phone.sounding, hasLength(1));
+      OneVoice.show();
+      await real();
+      expect(phone.sounding, hasLength(1));
+      // ومن غيره: يقف مع مغادرة التطبيق كعادته، ولو تغيّر الأمر وهو بعيد.
+      OneVoice.hide();
+      OneVoice.overnight.value = false;
+      await real();
+      expect(phone.sounding, isEmpty);
+      OneVoice.show();
+      await heard();
+    });
+
+    test('$name on hold is silent until it is let go, wherever the app is',
+        () async {
+      OneVoice.overnight.value = true;
+      var ended = false;
+      unawaited(voice().$1().then((_) => ended = true));
+      await heard();
+      OneVoice.hold();
+      await real();
+      expect(phone.sounding, isEmpty);
+      // إطفاء الشاشة وإضاءتها لا يعيدان صوتًا أوقفه صاحبه.
+      OneVoice.hide();
+      OneVoice.show();
+      await real();
+      expect(phone.sounding, isEmpty);
+      expect(ended, isFalse);
+      OneVoice.hide();
+      OneVoice.letGo();
+      await heard();
+      expect(phone.opened, hasLength(1));
+      phone.finish();
+      await real();
+      expect(ended, isTrue);
+    });
+
+    test('$name asked for while on hold starts when it is let go', () async {
+      OneVoice.hold();
+      unawaited(voice().$1());
+      await real();
+      expect(phone.sounding, isEmpty);
+      OneVoice.letGo();
+      await heard();
+    });
+  }
+
   test('no short sound comes from an app that is away', () async {
     Sfx.silent = false;
     addTearDown(() => Sfx.silent = true);
     OneVoice.hide();
+    await Sfx.play(SfxSound.star);
+    // ولا من «ركن الاستماع» والشاشة مطفأة.
+    OneVoice.overnight.value = true;
     await Sfx.play(SfxSound.star);
     expect(phone.sounding, isEmpty);
     OneVoice.show();

@@ -9,7 +9,8 @@ import '../feedback/one_voice.dart';
 /// ذلك. فتبقى مضاءة ما دام صوت جاريًا، و[rest] بعد آخر صوت أو لمسة، ثم يعود
 /// الأمر إلى الهاتف، فلا تفرغ بطارية هاتف تُرك مفتوحًا.
 ///
-/// ومن غادر التطبيق وقف صوته حتى يعود ([OneVoice]).
+/// ومن غادر التطبيق وقف صوته حتى يعود ([OneVoice]). إلا «ركن الاستماع»
+/// ([OneVoice.overnight]): يكمل، والشاشة للهاتف يطفئها كعادته.
 class StayAwake extends StatefulWidget {
   const StayAwake(
       {super.key, required this.child, this.rest = const Duration(minutes: 2)});
@@ -34,6 +35,7 @@ class _StayAwakeState extends State<StayAwake> with WidgetsBindingObserver {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     OneVoice.busy.addListener(_moved);
+    OneVoice.overnight.addListener(_moved);
     _moved();
   }
 
@@ -41,6 +43,7 @@ class _StayAwakeState extends State<StayAwake> with WidgetsBindingObserver {
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     OneVoice.busy.removeListener(_moved);
+    OneVoice.overnight.removeListener(_moved);
     _rest?.cancel();
     _light(false);
     super.dispose();
@@ -64,6 +67,7 @@ class _StayAwakeState extends State<StayAwake> with WidgetsBindingObserver {
   /// لمسة، أو صوت بدأ أو انتهى: يبدأ العدّ من جديد.
   void _moved() {
     _rest?.cancel();
+    if (OneVoice.overnight.value) return _light(false);
     _rest = Timer(widget.rest, () => _light(OneVoice.busy.value));
     _light(true);
   }
