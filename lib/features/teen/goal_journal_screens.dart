@@ -260,7 +260,7 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
               fontWeight: FontWeight.w700),
         ),
         const SizedBox(height: 8),
-        Text(
+        EmojiText(
           done
               ? 'حقّقت هدفك! ما شاء الله، بارك الله في جهدك 🎉'
               : switch (g.kind) {

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/emoji3d.dart';
 
 /// عنوان قسم في صفحات ولي الأمر.
 class ParentHeading extends StatelessWidget {
@@ -13,7 +14,7 @@ class ParentHeading extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(4, 22, 4, 10),
         child: Semantics(
           header: true,
-          child: Text('$icon  $text',
+          child: EmojiText('$icon  $text',
               style: Theme.of(context).textTheme.titleLarge),
         ),
       );

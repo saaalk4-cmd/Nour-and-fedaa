@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
+import '../../core/widgets/emoji3d.dart';
 import '../../data/models/child.dart';
 import '../../data/providers.dart';
 import '../../domain/age_band.dart';
@@ -62,8 +63,7 @@ class GraduationScreen extends ConsumerWidget {
                 children: [
                   const Spacer(),
                   PopIn(
-                    child: Text('🎓 ${_bandEmoji[band] ?? ''}',
-                        style: const TextStyle(fontSize: 96)),
+                    child: EmojiOrText('🎓${_bandEmoji[band] ?? ''}', size: 96),
                   ),
                   const SizedBox(height: 20),
                   Text('كبرت يا ${child.nickname}!',

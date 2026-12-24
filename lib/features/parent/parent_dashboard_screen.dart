@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../app.dart';
 import '../../core/feedback/sfx.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../data/models/child.dart';
 import '../../data/providers.dart';
@@ -159,7 +160,7 @@ class _ParentDashboardScreenState extends ConsumerState<ParentDashboardScreen> {
               child: Column(children: [
             for (final s in appSections)
               SwitchListTile(
-                title: Text('${s.emoji}  ${s.title}'),
+                title: EmojiText('${s.emoji}  ${s.title}'),
                 subtitle: ref.watch(pausedSectionsProvider).contains(s.id)
                     ? const Text('موقوف مؤقتًا من فريق براق للمراجعة')
                     : null,
@@ -252,7 +253,7 @@ class _ChildCard extends ConsumerWidget {
             Row(
               children: [
                 Expanded(
-                  child: Text('${child.avatarEmoji} ${child.nickname}',
+                  child: EmojiText('${child.avatarEmoji} ${child.nickname}',
                       style: Theme.of(context).textTheme.titleLarge),
                 ),
                 IconButton(
@@ -269,7 +270,7 @@ class _ChildCard extends ConsumerWidget {
                 ),
               ],
             ),
-            Text('العمر ${displayDigits(child.ageYears())} سنة   •   '
+            EmojiText('العمر ${displayDigits(child.ageYears())} سنة   •   '
                 'المستوى ${displayDigits(child.level)}   •   '
                 '⭐ ${displayDigits(child.stars)}'),
             const SizedBox(height: 8),
@@ -289,7 +290,7 @@ class _ChildCard extends ConsumerWidget {
                   ],
                   if (s.badges.isNotEmpty) ...[
                     const SizedBox(height: 6),
-                    Text('الشارات: ${[
+                    EmojiText('الشارات: ${[
                       for (final id in s.badges)
                         if (badgeById(id) != null)
                           '${badgeById(id)!.emoji} ${badgeById(id)!.title}'
@@ -421,7 +422,7 @@ class ComfortSwitches extends ConsumerWidget {
         children: [
           SwitchListTile(
             key: const Key('calm_switch'),
-            title: const Text('🌿  الوضع الهادئ'),
+            title: const EmojiText('🌿  الوضع الهادئ'),
             subtitle:
                 const Text('بلا حركة ولا أصوات تفاعل، لمن يتضايق من المؤثرات'),
             value: ref.watch(calmModeProvider),
@@ -434,7 +435,7 @@ class ComfortSwitches extends ConsumerWidget {
           ),
           SwitchListTile(
             key: const Key('big_text_switch'),
-            title: const Text('🔠  خط أكبر'),
+            title: const EmojiText('🔠  خط أكبر'),
             subtitle: const Text('يكبّر الكلام في كل التطبيق'),
             value: ref.watch(bigTextProvider),
             onChanged: (v) async {
@@ -452,7 +453,7 @@ class _SfxSwitchState extends ConsumerState<_SfxSwitch> {
   @override
   Widget build(BuildContext context) => SwitchListTile(
         key: const Key('sfx_switch'),
-        title: const Text('🔔  أصوات التفاعل والاهتزاز'),
+        title: const EmojiText('🔔  أصوات التفاعل والاهتزاز'),
         subtitle: const Text('نقرة خفيفة، وجرس عند الإجابة الصحيحة'),
         value: _on,
         onChanged: (v) async {

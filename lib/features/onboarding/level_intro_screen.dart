@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/widgets/emoji3d.dart';
 import '../../data/providers.dart';
 import '../../domain/age_band.dart';
 import 'onboarding_scaffold.dart';
@@ -25,7 +26,7 @@ class LevelIntroScreen extends ConsumerWidget {
       child: Column(
         children: [
           const Spacer(),
-          Text(noCheck ? '🌱' : '📝', style: const TextStyle(fontSize: 96)),
+          EmojiOrText(noCheck ? '🌱' : '📝', size: 96),
           const Spacer(),
           SizedBox(
             width: double.infinity,

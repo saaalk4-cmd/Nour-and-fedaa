@@ -3,6 +3,8 @@ import 'package:buraq/features/parent/certificate.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'helpers/emoji_finder.dart';
+
 void main() {
   testWidgets('certificate shows the child, the unit and the date', (t) async {
     t.view.physicalSize = const Size(1080, 2400);
@@ -59,7 +61,7 @@ void main() {
     ));
     expect(find.text('بإتمام مستوى'), findsOneWidget);
     expect(find.text('«أطفال 1»'), findsOneWidget);
-    expect(find.text('🎓'), findsOneWidget);
+    expect(findEmoji('🎓'), findsOneWidget);
     expect(t.takeException(), isNull);
   });
 }

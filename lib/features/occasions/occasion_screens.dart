@@ -159,13 +159,13 @@ class OccasionCard extends ConsumerWidget {
                   color: all ? AppColors.sun : Colors.white,
                   borderRadius: BorderRadius.circular(20),
                 ),
-                child: Text(
+                child: EmojiOrText(
                   all
                       ? '🌟'
                       : '${displayDigits(n)}/${displayDigits(o.deeds.length)}',
                   key: const Key('occasion_card_count'),
-                  style: TextStyle(
-                      color: p.a, fontSize: 16, fontWeight: FontWeight.w800),
+                  size: 16,
+                  style: TextStyle(color: p.a, fontWeight: FontWeight.w800),
                 ),
               ),
               const Icon(Icons.chevron_right_rounded,
@@ -357,7 +357,7 @@ class _OccasionScreenState extends ConsumerState<OccasionScreen> {
                     const PopIn(
                       child: Padding(
                         padding: EdgeInsets.only(top: 4, bottom: 8),
-                        child: Text(
+                        child: EmojiText(
                             'ما شاء الله! فعلت كل هذه الأعمال الطيبة 🌟',
                             key: Key('occasion_all_done'),
                             textAlign: TextAlign.center,

@@ -9,6 +9,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/feedback/sfx.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
+import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/entry_card.dart';
 import '../../core/widgets/speak_button.dart';
 import '../../core/widgets/system_bar.dart';
@@ -190,7 +191,7 @@ class TraceEntryTile extends StatelessWidget {
             onTap: () => context.push('/trace'),
             child: const Row(
               children: [
-                Text('✍️', style: TextStyle(fontSize: 34)),
+                EmojiOrText('✍️', size: 34),
                 SizedBox(width: 12),
                 Expanded(
                   child: Text('أكتب الحروف بإصبعي',

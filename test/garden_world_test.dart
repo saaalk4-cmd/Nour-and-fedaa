@@ -10,6 +10,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'helpers/emoji_finder.dart';
+
 class _MemSettings extends SettingsRepository {
   final data = <String, String>{};
   @override
@@ -247,7 +249,7 @@ void main() {
       await t.pump();
       await g.moveBy(const Offset(0, 340));
       await t.pump();
-      expect(find.text('↩️'), findsOneWidget);
+      expect(findEmoji('↩️'), findsOneWidget);
       await g.up();
       await settle(t);
 
@@ -261,7 +263,7 @@ void main() {
       await open(t, _kid(birthYear: 2023));
       expect(find.text('حديقتي'), findsNothing);
       expect(find.byKey(const Key('garden_empty')), findsNothing);
-      expect(find.text('👇'), findsOneWidget);
+      expect(findEmoji('👇'), findsOneWidget);
       await t.tap(find.byKey(const Key('shop_tulips')));
       await settle(t);
       expect(find.byKey(const Key('garden_note')), findsNothing);

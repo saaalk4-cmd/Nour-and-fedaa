@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/feedback/sfx.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
+import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/tactile.dart';
 import '../../data/providers.dart';
 import '../../domain/age_band.dart';
@@ -327,7 +328,7 @@ class _EmptyHint extends StatelessWidget {
             borderRadius: BorderRadius.circular(22),
           ),
           child: textFree
-              ? const Text('👇', style: TextStyle(fontSize: 34))
+              ? const EmojiOrText('👇', size: 34)
               : const Text(
                   'حديقتك تنتظرك! اختر من المتجر بالأسفل بنجومك',
                   key: Key('garden_empty'),
@@ -407,8 +408,7 @@ class _ShopBar extends StatelessWidget {
                   child: IgnorePointer(
                     child: ColoredBox(
                       color: Color(0xCCFFF1C9),
-                      child: Center(
-                          child: Text('↩️', style: TextStyle(fontSize: 48))),
+                      child: Center(child: EmojiOrText('↩️', size: 48)),
                     ),
                   ),
                 ),

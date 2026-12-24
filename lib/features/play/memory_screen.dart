@@ -413,7 +413,7 @@ class _Moves extends StatelessWidget {
   Widget build(BuildContext context) => Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const Text('🔄', style: TextStyle(fontSize: 20)),
+          const EmojiOrText('🔄', size: 20),
           const SizedBox(width: 6),
           Text(displayDigits(moves),
               key: const Key('memory_moves'),

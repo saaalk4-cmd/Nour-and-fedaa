@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:buraq/app.dart';
 import 'package:buraq/core/router/app_router.dart';
+import 'package:buraq/core/widgets/emoji3d.dart';
 import 'package:buraq/data/db/app_database.dart';
 import 'package:buraq/data/models/child.dart';
 import 'package:buraq/data/providers.dart';
@@ -10,6 +11,7 @@ import 'package:buraq/data/quran/quran_source.dart';
 import 'package:buraq/data/recitation/recitation_store.dart';
 import 'package:buraq/data/recitation/voice.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -126,6 +128,30 @@ Set<String> _hidden(WidgetTester t, {required bool atEnd}) {
   return out;
 }
 
+/// ما تركه التطبيق لخطوط الهاتف: رمز لا يعرفه القديم، أو كلام بخط غير خطنا.
+Set<String> _byPhone(WidgetTester t) {
+  final out = <String>{};
+  void walk(InlineSpan span, String? family) {
+    if (span is! TextSpan) return;
+    final font = span.style?.fontFamily ?? family;
+    final text = span.text ?? '';
+    if (text.characters.any(isEmoji)) out.add('رمز بخط الهاتف في «$text»');
+    if (text.trim().isNotEmpty && !_fonts.contains(font)) {
+      out.add('كلام بخط الهاتف: «$text»');
+    }
+    for (final child in span.children ?? const <InlineSpan>[]) {
+      walk(child, font);
+    }
+  }
+
+  for (final p in t.allRenderObjects.whereType<RenderParagraph>()) {
+    walk(p.text, null);
+  }
+  return out;
+}
+
+const _fonts = {'Baloo', 'AmiriQuran', 'MaterialIcons'};
+
 /// حروف تطفو في كل الشاشة: لا بأس أن تمر خلف الشريط.
 const _floats = {'/balloons'};
 
@@ -175,6 +201,7 @@ void main() {
       await _settle(t);
       final error = t.takeException();
       if (error != null) problems.add('$path: خطأ $error');
+      problems.addAll(_byPhone(t).map((p) => '$path: $p'));
       if (_floats.contains(path)) continue;
       final here = _hidden(t, atEnd: false);
       await _scroll(t, toEnd: true);
@@ -188,12 +215,16 @@ void main() {
   }
 
   for (final age in [3, 6, 9, 13]) {
-    testWidgets('nothing hides under the phone\'s own bars at age $age',
+    testWidgets(
+        'at age $age nothing hides under the phone\'s bars, and no word or '
+        'emoji is left to its fonts',
         (t) => check(t, age, (_) => screensForAge(age)),
         timeout: const Timeout(Duration(minutes: 3)));
   }
 
-  testWidgets('nothing hides under the phone\'s own bars on the other screens',
+  testWidgets(
+      'on the other screens nothing hides under the phone\'s bars, and no '
+      'word or emoji is left to its fonts',
       (t) => check(t, 9, screensForAll),
       timeout: const Timeout(Duration(minutes: 3)));
 

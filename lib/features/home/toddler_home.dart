@@ -274,8 +274,9 @@ class _TodaySessionButton extends ConsumerWidget {
                                 Padding(
                                   padding:
                                       const EdgeInsets.symmetric(horizontal: 3),
-                                  child: Text(i < doneCount ? '🌸' : '🌱',
-                                      style: const TextStyle(fontSize: 30)),
+                                  child: EmojiOrText(
+                                      i < doneCount ? '🌸' : '🌱',
+                                      size: 30),
                                 ),
                             ],
                           ),

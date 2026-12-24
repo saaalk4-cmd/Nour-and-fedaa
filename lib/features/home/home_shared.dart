@@ -148,9 +148,9 @@ class SectionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final glyph = Text(soon ? '🔒' : emoji,
+    final glyph = EmojiOrText(soon ? '🔒' : emoji,
+        size: emojiSize,
         style: TextStyle(
-            fontSize: emojiSize,
             color: accent == null ? textColor : Colors.white,
             fontWeight: FontWeight.w800,
             height: 1.1));
@@ -367,7 +367,7 @@ class _GlassChip extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: Colors.white.withValues(alpha: 0.35)),
         ),
-        child: Text(text,
+        child: EmojiText(text,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(

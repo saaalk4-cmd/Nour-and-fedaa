@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
+import 'emoji3d.dart';
 
 /// بدل درس أو قصة أوقفها فريق براق مؤقتًا للمراجعة: رسالة هادئة وزر رجوع.
 class PausedContentScreen extends StatelessWidget {
@@ -19,7 +20,7 @@ class PausedContentScreen extends StatelessWidget {
               key: const Key('content_paused'),
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Text('🛠️', style: TextStyle(fontSize: 72)),
+                const EmojiOrText('🛠️', size: 72),
                 const SizedBox(height: 16),
                 const Text(
                   'نراجع هذا الدرس الآن',

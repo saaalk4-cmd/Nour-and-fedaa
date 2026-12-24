@@ -46,10 +46,14 @@ class _GameFrame extends StatelessWidget {
     required this.textFree,
     required this.solved,
     required this.board,
+    this.picture,
     this.next,
   });
 
   final String? title;
+
+  /// رمز كبير فوق السؤال (الصورة التي يكتب الطفل اسمها).
+  final String? picture;
   final bool textFree;
   final bool solved;
 
@@ -67,9 +71,11 @@ class _GameFrame extends StatelessWidget {
           final small = area.maxHeight < 560;
           final pad = small ? 10.0 : 16.0;
           final width = area.maxWidth - 40;
-          final head = title == null
-              ? 0.0
-              : textHeight(context, title, _titleStyle, width) + pad;
+          final art = small ? 52.0 : 84.0;
+          final head = (picture == null ? 0.0 : art * 1.3 + pad / 2) +
+              (title == null
+                  ? 0.0
+                  : textHeight(context, title, _titleStyle, width) + pad);
           return Column(
             children: [
               Expanded(
@@ -80,6 +86,12 @@ class _GameFrame extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
+                        if (picture case final p?) ...[
+                          Center(
+                              child: EmojiOrText(p,
+                                  key: const Key('game_picture'), size: art)),
+                          SizedBox(height: pad / 2),
+                        ],
                         if (title != null) ...[
                           Text(title,
                               textAlign: TextAlign.center, style: _titleStyle),
@@ -100,10 +112,10 @@ class _GameFrame extends StatelessWidget {
                     children: [
                       const Mascot(size: 72, pose: MascotPose.clap),
                       const SizedBox(width: 8),
-                      Text(textFree ? '⭐' : 'أحسنت!',
+                      EmojiOrText(textFree ? '⭐' : 'أحسنت!',
+                          size: 28,
                           style: const TextStyle(
                               color: AppColors.leaf,
-                              fontSize: 28,
                               fontWeight: FontWeight.w800)),
                     ],
                   ),
@@ -301,6 +313,7 @@ class OrderStepView extends ConsumerWidget {
       return _OrderGame(
         items: step.items,
         pictures: step.pictures,
+        picture: step.prompt,
         title: step.question ?? 'رتّب بالترتيب الصحيح',
         textFree: textFree,
         onSolved: onSolved,
@@ -340,11 +353,15 @@ class _OrderGame extends StatefulWidget {
     required this.textFree,
     required this.onSolved,
     this.pictures = const [],
+    this.picture,
     this.quran = false,
     this.next,
   });
 
   final List<String> items;
+
+  /// صورة ما يرتّبه الطفل كله، فوق السؤال.
+  final String? picture;
 
   /// صورة لكل عنصر (نفس الترتيب): لو موجودة، اللعبة بطاقات صور كبيرة.
   final List<String> pictures;
@@ -525,6 +542,7 @@ class _OrderGameState extends State<_OrderGame> {
   @override
   Widget build(BuildContext context) => _GameFrame(
         title: widget.title,
+        picture: widget.picture,
         textFree: widget.textFree,
         solved: _placed == widget.items.length,
         next: widget.next,

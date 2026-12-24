@@ -71,7 +71,7 @@ class KidsHome extends StatelessWidget {
                                 color: WorldSky.accent(part),
                                 fontSize: 18,
                                 fontWeight: FontWeight.w700)),
-                        Text(
+                        EmojiText(
                           'يا ${child.nickname} 👋',
                           style: TextStyle(
                             color: ink,

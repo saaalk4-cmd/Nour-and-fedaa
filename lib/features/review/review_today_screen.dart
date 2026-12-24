@@ -136,9 +136,9 @@ class ReviewTodayScreen extends ConsumerWidget {
                             : context.push('/lesson/${d.lesson.id}?review=1'),
                         child: Row(
                           children: [
-                            Text(
+                            EmojiOrText(
                                 d.lesson.icon ?? (d.surah != null ? '📖' : '⭐'),
-                                style: const TextStyle(fontSize: 32)),
+                                size: 32),
                             const SizedBox(width: 12),
                             Expanded(
                               child: Column(
@@ -394,7 +394,7 @@ class _QuizState extends ConsumerState<NextAyahQuizScreen> {
             child: Column(mainAxisSize: MainAxisSize.min, children: [
               Text(
                 right
-                    ? 'أحسنت! ✔'
+                    ? 'أحسنت!'
                     : 'الآية الصحيحة باللون الأخضر، ستتذكرها في المرة القادمة',
                 key: const Key('quiz_feedback'),
                 textAlign: TextAlign.center,

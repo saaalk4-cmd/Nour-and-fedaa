@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/feedback/sfx.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
+import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
 import '../../data/providers.dart';
@@ -318,20 +319,21 @@ class _ColoringPageState extends ConsumerState<ColoringPageScreen>
       builder: (context) => AlertDialog(
         title: textFree ? null : const Text('نبدأ الصفحة من جديد؟'),
         content: textFree
-            ? const Text('🧽',
-                textAlign: TextAlign.center, style: TextStyle(fontSize: 48))
+            ? const Align(heightFactor: 1, child: EmojiOrText('🧽', size: 48))
             : const Text('ستعود الرسمة بيضاء لتلوّنها كما تحب.'),
         actions: [
           TextButton(
               key: const Key('coloring_keep'),
               onPressed: () => Navigator.pop(context, false),
-              child: Text(textFree ? '✖' : 'لا',
-                  style: const TextStyle(fontSize: 22))),
+              child: textFree
+                  ? const Icon(Icons.close_rounded, semanticLabel: 'لا')
+                  : const Text('لا', style: TextStyle(fontSize: 22))),
           FilledButton(
               key: const Key('coloring_clear_yes'),
               onPressed: () => Navigator.pop(context, true),
-              child: Text(textFree ? '✔' : 'نعم',
-                  style: const TextStyle(fontSize: 22))),
+              child: textFree
+                  ? const Icon(Icons.check_rounded, semanticLabel: 'نعم')
+                  : const Text('نعم', style: TextStyle(fontSize: 22))),
         ],
       ),
     );

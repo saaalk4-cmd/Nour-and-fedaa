@@ -417,7 +417,7 @@ class ChildReportScreen extends ConsumerWidget {
               for (final l in r.levelsDone)
                 ActionChip(
                   key: Key('level_certificate_${l.key}'),
-                  avatar: const Text('🎓'),
+                  avatar: const EmojiOrText('🎓', size: 16),
                   label: Text('مستوى ${l.label}'),
                   onPressed: () => showCertificate(context,
                       nickname: r.child.nickname,
@@ -428,7 +428,7 @@ class ChildReportScreen extends ConsumerWidget {
               for (final u in r.unitsDone)
                 ActionChip(
                   key: Key('certificate_$u'),
-                  avatar: const Text('🏅'),
+                  avatar: const EmojiOrText('🏅', size: 16),
                   label: Text(u),
                   onPressed: () => showCertificate(context,
                       nickname: r.child.nickname,

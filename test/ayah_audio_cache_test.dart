@@ -41,14 +41,12 @@ void main() {
   AyahAudioCache cache({
     int maxBytes = 1000,
     Duration stall = const Duration(seconds: 5),
-    Duration patience = const Duration(seconds: 5),
   }) =>
       AyahAudioCache(
           baseDir: () async => dir,
           client: cdn.client,
           maxBytes: maxBytes,
-          stall: stall,
-          patience: patience);
+          stall: stall);
 
   List<File> files() => dir.listSync(recursive: true).whereType<File>().toList()
     ..sort((a, b) => a.path.compareTo(b.path));
@@ -82,9 +80,7 @@ void main() {
   });
 
   test('an ayah that does not arrive says so, and saves nothing', () async {
-    final c = cache(
-        stall: const Duration(milliseconds: 60),
-        patience: const Duration(milliseconds: 60));
+    final c = cache(stall: const Duration(milliseconds: 60));
     final odd = <FutureOr<http.Response> Function()>[
       () => throw const SocketException('offline'),
       // غير موجودة عند المصدر.
@@ -104,6 +100,25 @@ void main() {
     // وحين يعود الاتصال تُحفظ.
     cdn.odd.clear();
     expect(await c.ready(_ayah(0)), startsWith(dir.path));
+  });
+
+  test('an ayah that trickles in does not hold the child, and is kept at last',
+      () async {
+    final drip = StreamController<List<int>>();
+    final c = AyahAudioCache(
+        baseDir: () async => dir,
+        client: MockClient.streaming(
+            (_, __) async => http.StreamedResponse(drip.stream, 200)),
+        patience: const Duration(milliseconds: 100));
+    final drops =
+        Timer.periodic(const Duration(milliseconds: 10), (_) => drip.add([1]));
+    await expectLater(c.ready(_ayah(1)), throwsA(isA<TimeoutException>()));
+    expect(files(), isEmpty);
+    // التنزيل نفسه يكمل، فتكون جاهزة في المرة التالية.
+    drops.cancel();
+    await drip.close();
+    await c.prefetch([_ayah(1)]);
+    expect(await c.hasAll([_ayah(1)]), isTrue);
   });
 
   test('a phone with nowhere to save plays from the link', () async {

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/brand_mark.dart';
 import '../../core/widgets/celebration.dart';
+import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/world_sky.dart';
 import '../../data/models/child.dart';
@@ -189,8 +190,9 @@ class TweenHome extends StatelessWidget {
                                       alpha: earned.contains(b.id) ? 1 : 0.4)),
                             ),
                             alignment: Alignment.center,
-                            child: Text(earned.contains(b.id) ? b.emoji : '🔒',
-                                style: const TextStyle(fontSize: 22)),
+                            child: EmojiOrText(
+                                earned.contains(b.id) ? b.emoji : '🔒',
+                                size: 22),
                           ),
                         ),
                     ],
@@ -327,7 +329,7 @@ class FridayChallengeCard extends ConsumerWidget {
                           fontSize: 22,
                           fontWeight: FontWeight.w800)),
                   const SizedBox(height: 2),
-                  Text(
+                  EmojiText(
                       won
                           ? 'أحسنت! نلت شارة نجم الجمعة 🕌'
                           : 'أكمل ${displayDigits(FridayChallenge.goal)} دروس اليوم واربح شارة «نجم الجمعة»',

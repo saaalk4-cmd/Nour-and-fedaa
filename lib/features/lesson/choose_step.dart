@@ -59,6 +59,9 @@ class _ChooseStepViewState extends State<ChooseStepView> {
   ChooseLayout? _fit;
   Object? _fitFor;
 
+  /// حجم كلام الاختيارات القصيرة ([ChooseLayout.wordSize]).
+  double _words = 0;
+
   ChooseLayout _fitTo(BuildContext context, Size area) {
     final key = (widget.step, area, MediaQuery.textScalerOf(context));
     if (_fitFor != key) {
@@ -68,6 +71,10 @@ class _ChooseStepViewState extends State<ChooseStepView> {
           textFree: widget.textFree,
           panel: widget.below != null,
           question: Theme.of(context).textTheme.headlineSmall);
+      _words = _isLong(widget.step)
+          ? _fit!.longSize
+          : _fit!.wordSize(context, widget.step,
+              _fit!.shortWidth(area.width - _fit!.padding.horizontal));
     }
     return _fit!;
   }
@@ -175,7 +182,7 @@ class _ChooseStepViewState extends State<ChooseStepView> {
       if (!audio)
         Padding(
           padding: const EdgeInsets.only(bottom: 8),
-          child: Text('👨‍👩‍👧 ${step.question!}',
+          child: EmojiText('👨‍👩‍👧 ${step.question!}',
               key: const Key('parent_reads_question'),
               textAlign: TextAlign.center,
               style: t.titleSmall?.copyWith(color: Colors.black54)),
@@ -208,8 +215,16 @@ class _ChooseStepViewState extends State<ChooseStepView> {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 10),
-          child: _optionText(step.options[i], fit, long: long, labels: labels),
+          padding:
+              const EdgeInsets.symmetric(horizontal: ChooseLayout.shortPadding),
+          child: long
+              ? Text(step.options[i],
+                  textAlign: TextAlign.center, style: fit.longStyle)
+              : EmojiOrText(step.options[i],
+                  size: emojiAsset(step.options[i]) == null
+                      ? _words
+                      : fit.emojiSize(labels: labels),
+                  style: ChooseLayout.shortStyle),
         ),
         if (labels)
           Text(step.optionLabels[i],
@@ -309,24 +324,6 @@ class _ChooseStepViewState extends State<ChooseStepView> {
   /// خيارات الجُمل الطويلة (مواقف الأخلاق) تُعرض صفًّا عريضًا يلتفّ نصّه.
   static bool _isLong(LessonStep step) =>
       step.options.any((o) => o.runes.length > 8);
-
-  static Widget _optionText(String o, ChooseLayout fit,
-      {required bool long, required bool labels}) {
-    if (long) {
-      return Text(o, textAlign: TextAlign.center, style: fit.longStyle);
-    }
-    if (o.runes.length <= 2) {
-      return EmojiOrText(o,
-          size: fit.emojiSize(labels: labels),
-          style: const TextStyle(fontWeight: FontWeight.w700));
-    }
-    return FittedBox(
-      fit: BoxFit.scaleDown,
-      child: Text(o,
-          style:
-              TextStyle(fontSize: fit.shortSize, fontWeight: FontWeight.w700)),
-    );
-  }
 }
 
 /// السؤال جوه فقاعة بيضا جنب الفانوس، كأنه هو اللي بيسأل، وفوقه زر السماع.

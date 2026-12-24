@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
+import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/sound_ring.dart';
 import '../../core/feedback/sfx.dart';
 import '../../core/widgets/system_bar.dart';
@@ -114,7 +115,7 @@ class ReciteSurahsScreen extends ConsumerWidget {
                                 fontWeight: FontWeight.w800)),
                       ),
                       if ((recorded[s.surah] ?? 0) > 0)
-                        Text('🎙️ ${displayDigits(recorded[s.surah]!)}',
+                        EmojiText('🎙️ ${displayDigits(recorded[s.surah]!)}',
                             style: const TextStyle(
                                 color: _green,
                                 fontSize: 16,

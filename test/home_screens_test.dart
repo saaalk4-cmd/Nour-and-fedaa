@@ -14,6 +14,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'helpers/buttons_tappable.dart';
+import 'helpers/emoji_finder.dart';
 
 Child _childBornYearsAgo(int years) => Child(
       id: 1,
@@ -67,8 +68,8 @@ void main() {
     await t.pumpAndSettle();
     expect(find.byKey(const Key('today_session_button')), findsOneWidget);
     // درس تمّ صار زهرة، والآخر ما زال برعمًا.
-    expect(find.text('🌸'), findsOneWidget);
-    expect(find.text('🌱'), findsOneWidget);
+    expect(findEmoji('🌸'), findsOneWidget);
+    expect(findEmoji('🌱'), findsOneWidget);
     expect(t.takeException(), isNull);
   });
 

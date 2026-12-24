@@ -404,11 +404,11 @@ class _MoonCell extends StatelessWidget {
                 color: selected ? _moon : Colors.transparent, width: 2.5),
           ),
           alignment: Alignment.center,
-          child: Text(
+          child: EmojiOrText(
             deeds >= 3 ? '🌕' : displayDigits(day),
+            size: deeds >= 3 ? 22 : 15,
             style: TextStyle(
                 color: Colors.white.withValues(alpha: onTap == null ? 0.35 : 1),
-                fontSize: deeds >= 3 ? 22 : 15,
                 fontWeight: FontWeight.w800),
           ),
         ),

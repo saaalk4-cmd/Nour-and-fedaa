@@ -40,8 +40,25 @@ class ChooseLayout {
 
   /// الاختيار القصير: بلاطة لكلمة أو رمز، وقد يكون تحت الرمز اسمه.
   double get shortHeight => _at(136, 96);
-  double get shortSize => _at(30, 26);
   double emojiSize({required bool labels}) => _at(52, labels ? 38 : 48);
+
+  /// حجم واحد لكلام الاختيارات القصيرة كلها على بلاطات عرضها [tile]: على قدّ
+  /// أعرضها، فلا تبدو كلمة أهم من أختها. والحروف وحدها كبيرة كالصور.
+  double wordSize(BuildContext context, LessonStep step, double tile) {
+    final words = step.options.where((o) => emojiAsset(o) == null);
+    if (words.every((o) => o.runes.length <= 2)) {
+      return emojiSize(labels: step.optionLabels.isNotEmpty);
+    }
+    final size = _at(30, 26);
+    final widest = [
+      for (final o in words)
+        textWidth(context, o, shortStyle.copyWith(fontSize: size))
+    ].reduce(max);
+    return size * min(1, (tile - 2 * shortPadding) / widest);
+  }
+
+  static const shortPadding = 10.0;
+  static const shortStyle = TextStyle(fontWeight: FontWeight.w700);
 
   static const longWidth = 300.0;
   static const _shortWidth = 130.0;
@@ -118,11 +135,13 @@ class ChooseLayout {
         textHeight(context, s, style, w);
 
     final prompt = step.prompt;
-    final top = prompt == null
-        ? 0.0
-        : emojiAsset(prompt) != null
-            ? picture * 1.3
-            : text(prompt, pictureStyle.copyWith(fontSize: picture), width);
+    final top = switch (prompt) {
+      null => 0.0,
+      final p when emojiAsset(p) != null => picture * 1.3,
+      // حرف وصورته، أو صور متجاورة: سطر واحد مهما طال ([EmojiOrText]).
+      final p => text(p.characters.any(isEmoji) ? 'أ' : p,
+          pictureStyle.copyWith(fontSize: picture), width),
+    };
     double head;
     if (textFree) {
       final speaker = step.audio == null ? 0.0 : toddlerSpeaker;

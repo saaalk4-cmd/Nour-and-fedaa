@@ -54,7 +54,7 @@ void main() {
           earned: {'first_lesson', 'first_unit'},
         ));
     expect(find.text('24'), findsOneWidget);
-    expect(find.text('📖 من القرآن (2)'), findsOneWidget);
+    expect(find.textContaining('من القرآن (2)'), findsOneWidget);
     expect(find.text('سورة الكوثر'), findsOneWidget);
     expect(find.text('أدب العطاس'), findsOneWidget);
     expect(find.text('أنا مسلم'), findsOneWidget);
@@ -91,7 +91,7 @@ void main() {
     final card = find.byKey(const Key('achievements_games'));
     await t.scrollUntilVisible(card, 200,
         scrollable: find.byType(Scrollable).first);
-    expect(find.text('🧩 ألعابي (2)'), findsOneWidget);
+    expect(find.textContaining('ألعابي (2)'), findsOneWidget);
     // نجوم ذهبية بعدد ما ناله في كل مستوى: 3 + 2.
     final stars = find.descendant(
         of: find.byKey(const Key('my_game_wordsearch')),

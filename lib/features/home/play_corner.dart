@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/tactile.dart';
 import '../../domain/arabic_digits.dart';
 import '../play/balloon_screen.dart';
@@ -96,7 +97,7 @@ class PlayCorner extends StatelessWidget {
                   height: 1.1,
                   fontWeight: FontWeight.w800)),
           SizedBox(width: 4),
-          Text('✏️', style: TextStyle(fontSize: 30)),
+          EmojiOrText('✏️', size: 30),
         ],
       ),
     );

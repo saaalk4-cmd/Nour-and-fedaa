@@ -9,10 +9,11 @@ SRC = sys.argv[1]
 OUT = 'assets/emoji'
 SIZE = 160
 
+# كل رمز يبدأ به ملف في الحزمة، عدا الأرقام و# و* (تبدأ بها رموز المفاتيح) و© و®.
+STARTS = {int(f.split('-')[0].split('.')[0], 16) for f in os.listdir(SRC) if f.endswith('.webp')}
+
 def is_emoji(c):
-    o = ord(c)
-    return (0x1F000 <= o <= 0x1FAFF or 0x2600 <= o <= 0x27BF or o in
-            (0x2B50, 0x2B55, 0x2B1B, 0x2B1C, 0x231A, 0x231B, 0x23F0, 0x23F3, 0x2705, 0x2714, 0x2728, 0x2753, 0x2757, 0x2764))
+    return ord(c) > 0xFF and ord(c) in STARTS
 
 def graphemes(text):
     out, cur, i = [], '', 0
@@ -46,11 +47,17 @@ for g in sorted(found):
         p = os.path.join(SRC, cand + '.webp')
         if os.path.exists(p):
             dst = os.path.join(OUT, k + '.webp')
-            Image.open(p).convert('RGBA').resize((SIZE, SIZE), Image.LANCZOS).save(dst, 'WEBP', quality=88, method=6)
+            if not os.path.exists(dst):
+                Image.open(p).convert('RGBA').resize((SIZE, SIZE), Image.LANCZOS).save(dst, 'WEBP', quality=88, method=6)
             have[k] = g
             break
     else:
         missing.append(g)
+
+for f in glob.glob(f'{OUT}/*.webp'):
+    if os.path.basename(f)[:-5] not in have:
+        print('لم يعد مستعملًا:', f)
+        os.remove(f)
 
 with open('lib/core/widgets/emoji_assets.g.dart', 'w', encoding='utf-8') as f:
     f.write('// ملف مولَّد من tool/emoji3d.py — لا تعدّله يدويًا.\n\n')

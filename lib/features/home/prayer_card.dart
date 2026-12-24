@@ -179,7 +179,7 @@ class _PrayerTodayCardState extends ConsumerState<PrayerTodayCard> {
               if (all) ...[
                 const SizedBox(height: 8),
                 const PopIn(
-                  child: Text('صلّيت الخمس اليوم 🌟',
+                  child: EmojiText('صلّيت الخمس اليوم 🌟',
                       key: Key('prayer_all_done'),
                       style: TextStyle(
                           color: Color(0xFF2E7D32),

@@ -143,7 +143,7 @@ class _SessionBanner extends StatelessWidget {
                       border: Border.all(
                           color: Colors.white.withValues(alpha: 0.35)),
                     ),
-                    child: Text('📍 ${land.name}',
+                    child: EmojiText('📍 ${land.name}',
                         style: const TextStyle(
                             color: Colors.white,
                             fontSize: 13,
@@ -375,9 +375,9 @@ class _SessionDone extends StatelessWidget {
             children: [
               const Mascot(size: 104, pose: MascotPose.cheer),
               PopIn(
-                child: Text(unitTitle != null ? '🏅' : '🎉',
+                child: EmojiOrText(unitTitle != null ? '🏅' : '🎉',
                     key: unitTitle != null ? const Key('unit_done') : null,
-                    style: const TextStyle(fontSize: 64)),
+                    size: 64),
               ),
             ],
           ),
@@ -413,7 +413,10 @@ class _SessionDone extends StatelessWidget {
               onTap: () => context.pushReplacement('/session/${number + 1}'),
               child: Center(
                 child: textFree
-                    ? const Text('▶️', style: TextStyle(fontSize: 32))
+                    ? const Icon(Icons.play_arrow_rounded,
+                        color: AppColors.navy,
+                        size: 40,
+                        semanticLabel: 'الحصة التالية')
                     : const Text('الحصة التالية',
                         style: TextStyle(
                             color: AppColors.navy,

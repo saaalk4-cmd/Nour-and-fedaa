@@ -95,7 +95,7 @@ class AyahMeaning extends ConsumerWidget {
         color: const Color(0xFFF5F0FF),
         borderRadius: BorderRadius.circular(18),
       ),
-      child: Text('📘 المعنى: $text',
+      child: EmojiText('📘 المعنى: $text',
           style: const TextStyle(
               color: AppColors.navy, fontSize: 16, height: 1.8)),
     );

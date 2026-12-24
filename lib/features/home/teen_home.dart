@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/brand_mark.dart';
 import '../../core/widgets/celebration.dart';
+import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/world_sky.dart';
 import '../../data/models/child.dart';
@@ -131,10 +132,10 @@ class TeenHome extends StatelessWidget {
                             child: t.iconAsset != null
                                 ? Image.asset(t.iconAsset!,
                                     height: 34, excludeFromSemantics: true)
-                                : Text(t.emoji,
-                                    textAlign: TextAlign.center,
+                                : EmojiOrText(t.emoji,
+                                    size: 22,
                                     style: const TextStyle(
-                                        fontSize: 22, color: AppColors.cream)),
+                                        color: AppColors.cream)),
                           ),
                           const SizedBox(width: 10),
                           Expanded(

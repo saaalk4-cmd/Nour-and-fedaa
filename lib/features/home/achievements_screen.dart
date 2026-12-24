@@ -397,7 +397,7 @@ class _Card extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(title,
+            EmojiText(title,
                 style: const TextStyle(
                     color: AppColors.navy,
                     fontSize: 18,

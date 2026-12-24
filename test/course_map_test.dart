@@ -9,6 +9,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:buraq/features/onboarding/ready_screen.dart';
 
+import 'helpers/emoji_finder.dart';
+
 List<CourseSession> _course() => [
       for (var n = 1; n <= 20; n++)
         CourseSession(
@@ -147,8 +149,12 @@ void sessionDoneTests() {
 
   testWidgets('toddlers get the celebration without text', (t) async {
     await _showSession(t, done: {'a', 'b'}, total: 70, textFree: true);
-    expect(find.text('🎉'), findsOneWidget);
+    expect(findEmoji('🎉'), findsOneWidget);
     expect(find.textContaining('أتممت'), findsNothing);
-    expect(find.text('▶️'), findsWidgets);
+    expect(
+        find.descendant(
+            of: find.byKey(const Key('next_session_button')),
+            matching: find.byIcon(Icons.play_arrow_rounded)),
+        findsOneWidget);
   });
 }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/emoji3d.dart';
 import '../../domain/co_play.dart';
 
 /// عدد دروس البراعم المكتملة منذ فتح التطبيق (في هذه الجلسة فقط).
@@ -31,8 +32,7 @@ class CoPlayCard extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(calm ? '🌙' : '👨‍👩‍👧',
-                style: const TextStyle(fontSize: 30)),
+            EmojiOrText(calm ? '🌙' : '👨‍👩‍👧', size: 30),
             const SizedBox(width: 10),
             Expanded(
               child: Column(

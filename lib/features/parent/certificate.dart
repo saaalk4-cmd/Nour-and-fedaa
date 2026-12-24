@@ -8,6 +8,7 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/brand_mark.dart';
+import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/tactile.dart';
 import '../../domain/hifz_sky.dart' show shortDate;
 import '../hifz/lantern.dart';
@@ -106,7 +107,7 @@ class CertificateCard extends StatelessWidget {
                         fontSize: 24,
                         fontWeight: FontWeight.w800)),
                 const SizedBox(height: 14),
-                Text(kind.emoji, style: const TextStyle(fontSize: 44)),
+                EmojiOrText(kind.emoji, size: 44),
                 const SizedBox(height: 10),
                 Text(bandLabel == null ? d : 'منهج $bandLabel • $d',
                     style: TextStyle(

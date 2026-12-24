@@ -54,15 +54,6 @@ class AppTheme {
         centerTitle: true,
         foregroundColor: AppColors.ink,
       ),
-      elevatedButtonTheme: ElevatedButtonThemeData(
-        style: ElevatedButton.styleFrom(
-          minimumSize: const Size(120, 64),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(24),
-          ),
-          textStyle: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
-        ),
-      ),
     );
   }
 }

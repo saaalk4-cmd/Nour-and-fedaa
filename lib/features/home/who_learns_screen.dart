@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/emoji3d.dart';
 import '../../data/providers.dart';
 
 class WhoLearnsScreen extends ConsumerWidget {
@@ -81,12 +82,13 @@ class _ChildButton extends StatelessWidget {
         style: ElevatedButton.styleFrom(
           backgroundColor: color,
           foregroundColor: Colors.white,
-          textStyle: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(32),
           ),
         ),
-        child: Text(label),
+        child: EmojiText(label,
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800)),
       ),
     );
   }

@@ -39,7 +39,7 @@ def trace(word):
 
 
 def letters(word, emo):
-    return {'type': 'order', 'question': f'رتّب الحروف لتكتب اسم الصورة {emo}', 'items': list(word)}
+    return {'type': 'order', 'question': 'رتّب الحروف لتكتب اسم الصورة', 'prompt': emo, 'items': list(word)}
 
 
 def sentence(words):

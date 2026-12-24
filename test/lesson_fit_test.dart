@@ -4,6 +4,7 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:buraq/core/theme/app_theme.dart';
+import 'package:buraq/core/widgets/emoji3d.dart';
 import 'package:buraq/core/widgets/more_below.dart';
 import 'package:buraq/data/lesson_audio.dart';
 import 'package:buraq/data/providers.dart';
@@ -19,6 +20,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'helpers/app_font.dart';
+import 'helpers/emoji_finder.dart';
 
 /// خطوات الدروس على الموبايل الصغير، بخط التطبيق نفسه ومن ملفات الدروس نفسها:
 /// الاختيارات كلها ظاهرة بلا تمرير، والألعاب على قدّ الشاشة، والأزرار لا
@@ -202,6 +204,15 @@ bool _inView(WidgetTester t, String key) {
       box.right <= page.right + 1;
 }
 
+/// حجم [text] كما يظهر على الشاشة: خطه بعد أي تصغير حوله.
+double _drawnSize(WidgetTester t, Finder where, String text) {
+  final p = t.renderObject<RenderParagraph>(find.descendant(
+      of: find.descendant(of: where, matching: find.text(text)),
+      matching: find.byType(RichText)));
+  return p.textScaler.scale(p.text.style!.fontSize!) *
+      p.getTransformTo(null).getMaxScaleOnAxis();
+}
+
 /// كلام قُطع بـ«…» على الشاشة.
 List<String> _cut(WidgetTester t) => [
       for (final p in t.allRenderObjects.whereType<RenderParagraph>())
@@ -236,6 +247,44 @@ void main() {
         }
       });
     }
+
+    testWidgets('the words of one question are all one size', (t) async {
+      bool word(String o) => emojiAsset(o) == null;
+      int width(_Case c, int Function(int, int) pick) => [
+            for (final o in _options(c))
+              if (word(o)) o.length
+          ].reduce(pick);
+      final all = _longest(
+        _all('choose').where((c) =>
+            c.step['ayah'] == null &&
+            c.lesson['band'] != 'buraem' &&
+            _options(c).every((o) => o.runes.length <= 8) &&
+            _options(c).where(word).length > 1),
+        // حرفان بجانب كلمة، وكلمة قصيرة بجانب أعرض منها.
+        shape: (c) => '${width(c, min) <= 2} ${width(c, max) <= 2} '
+            '${_options(c).length} ${c.step['prompt'] != null}',
+        length: (c) => width(c, max) - width(c, min),
+        n: 4,
+      );
+      expect(all, hasLength(greaterThan(12)));
+      for (final (size, font) in [
+        (_small, 1.0),
+        (_phone, 1.0),
+        (_phone, 1.3)
+      ]) {
+        for (final c in all) {
+          await _open(t, c, size, font: font);
+          final drawn = {
+            for (final (i, o) in _options(c).indexed)
+              if (word(o)) o: _drawnSize(t, find.byKey(Key('option_$i')), o)
+          };
+          final sizes = drawn.values;
+          expect(sizes.reduce(max) - sizes.reduce(min), lessThan(0.5),
+              reason: '${c.lesson['id']} $size ×$font: $drawn');
+          expect(sizes.first, greaterThan(15), reason: '$drawn');
+        }
+      }
+    });
 
     testWidgets('an answer never pushes the choices out of sight', (t) async {
       for (final c in _questions) {
@@ -366,12 +415,21 @@ void main() {
         (t) async {
       final all = _longest(_all('order').where((c) => c.step['items'] != null),
           shape: (c) =>
-              '${c.step['pictures'] != null} ${(c.step['items'] as List).length}',
+              '${c.step['pictures'] != null} ${c.step['prompt'] != null} '
+              '${(c.step['items'] as List).length}',
           length: (c) => _chars(c.step['items'] as List));
       expect(all.length, greaterThan(6));
+      expect(all.where((c) => c.step['prompt'] != null), isNotEmpty);
       for (final c in all) {
         await _open(t, c, _small);
         final n = (c.step['items'] as List).length;
+        // «رتّب الحروف لتكتب اسم الصورة»: الصورة كبيرة فوق حروفها.
+        if (c.step['prompt'] case final String picture) {
+          expect(t.getSize(findEmoji(picture)).height, greaterThan(60),
+              reason: '${c.lesson['id']}');
+          expect(_inView(t, 'game_picture'), isTrue,
+              reason: '${c.lesson['id']}');
+        }
         for (var i = 0; i < n; i++) {
           final why = '${c.lesson['id']} ← $i';
           expect(_inView(t, 'order_item_$i'), isTrue, reason: why);
