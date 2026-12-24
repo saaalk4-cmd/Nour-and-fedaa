@@ -46,6 +46,8 @@ ROOT = 'su 0 ' if API < 30 else ''
 OUT = Path(sys.argv[2])
 # No step of the walk is this quiet, unless the app is stuck or gone.
 SILENCE = 330
+# And it says its first word within seconds.
+FIRST_WORD = 90
 
 
 def adb(*args: str) -> bytes:
@@ -127,7 +129,7 @@ def wake() -> None:
 def away(seconds: int) -> None:
     phone('input keyevent KEYCODE_HOME')
     time.sleep(seconds)
-    phone(f'am start -n {APP}/.MainActivity')
+    open_app()
 
 
 def stays_awake(seconds: int) -> None:
@@ -160,16 +162,21 @@ def night(seconds: int) -> str:
     phone('dumpsys battery unplug')
     asleep = phone('dumpsys deviceidle force-idle')
     try:
-        for button, state in ('PAUSE', 2), ('PLAY', 3):
-            phone(f'input keyevent KEYCODE_MEDIA_{button}')
+        for button, state in ('pause', 2), ('play', 3):
+            # Not `input keyevent`: with the screen off, Android gives a key typed
+            # by a program to the app on the screen, and none is there.
+            phone(f'media dispatch {button} || cmd media_session dispatch {button}')
             until(f'the button {button} works', 20, lambda: sound() == state)
         since = time.monotonic()
         while (so_far := time.monotonic() - since) < seconds:
             if sound() != 3:
-                raise RuntimeError(f'silence after {so_far:.0f} s: '
-                                   + phone('dumpsys media_session')[:1500])
+                raise RuntimeError(f'silence after {so_far:.0f} s')
             time.sleep(5)
         return f'{asleep}, {phone("dumpsys deviceidle get deep || true")}'
+    except RuntimeError:
+        print(phone('dumpsys media_session')[:6000])
+        print(phone(f'dumpsys activity services {APP}')[:3000])
+        raise
     finally:
         phone('dumpsys deviceidle unforce || true')
         phone('dumpsys battery reset')
@@ -280,6 +287,18 @@ DEEDS = {
 }
 
 
+def open_app() -> None:
+    phone(f'am start -n {APP}/.MainActivity')
+
+
+def stuck() -> str:
+    """What the threads that run and draw the app are waiting for."""
+    threads = phone(f'su 0 debuggerd -b $(pidof {APP}) || true').replace('\r', '')
+    (OUT / 'threads.txt').write_text(threads)
+    return '\n\n'.join(re.findall(
+        rf'"(?:{re.escape(APP)}|\d\.\w+|RenderThread)" .*(?:\n +#.*)*', threads))
+
+
 class Hands(BaseHTTPRequestHandler):
     def do_GET(self) -> None:
         what, *how = self.path.strip('/').split('/')
@@ -306,12 +325,24 @@ def main() -> int:
     server = HTTPServer(('127.0.0.1', int(sys.argv[1])), Hands)
     server.timeout = 10
     server.verdict = ''
-    phone(f'am start -n {APP}/.MainActivity')
+    open_app()
     server.heard = time.monotonic()
+    chances = 1
     while not server.verdict:
         server.handle_request()
-        if time.monotonic() - server.heard > SILENCE:
+        quiet = time.monotonic() - server.heard
+        if quiet > SILENCE:
+            print(stuck())
             server.verdict = f'no word from the app for {SILENCE} s'
+        elif quiet > FIRST_WORD and not opened and chances:
+            # The emulator's graphics hung so once, on Android 10. It is said aloud,
+            # with the proof: an app that hangs so on real phones must not hide here.
+            chances = 0
+            print('::warning::the app opened and never said a word, so it is '
+                  f'opened once more. Its threads:\n{stuck()}')
+            phone(f'am force-stop {APP}')
+            open_app()
+            server.heard = time.monotonic()
         elif not phone(f'pidof {APP} || true'):
             server.verdict = 'the app is gone'
     if server.verdict == 'passed':

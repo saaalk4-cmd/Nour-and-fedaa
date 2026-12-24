@@ -66,6 +66,12 @@ Future<void> until(
 Future<void> seen(WidgetTester t, Finder f, {int seconds = 40}) =>
     until(t, '$f', () => f.evaluate().isNotEmpty, seconds: seconds);
 
+/// ينزل حتى يظهر: ما تحت طرف الشاشة لم تبنه القائمة بعد.
+Future<void> reach(WidgetTester t, Finder f) async {
+  await seen(t, find.byType(Scrollable));
+  await t.scrollUntilVisible(f, 200, scrollable: find.byType(Scrollable).first);
+}
+
 Future<void> tap(WidgetTester t, Finder f) async {
   debugPrint('BURAQ tap ${f.describeMatch(Plurality.one)}');
   await seen(t, f);
@@ -142,10 +148,12 @@ void main() {
     await tap(t, find.text('تأكيد'));
     await tap(t, find.text('تخطَّ الآن'));
     await tap(t, find.text('ادخل إلى الرئيسية'));
-    await seen(t, find.text('ابدأ أول درس'));
+    await seen(t, find.text('حصة اليوم'));
     await shot(t, 'home');
 
-    // صوت الدرس من داخل التطبيق: زر «التالي» يظهر بعد سماعه كله.
+    // صوت الدرس من داخل التطبيق: زر «التالي» يظهر بعد سماعه كله. وفي المساء
+    // «ركن الاستماع» فوق الدرس، فيقع على هاتف صغير تحت طرف الشاشة.
+    await reach(t, find.text('ابدأ أول درس'));
     await tap(t, find.text('ابدأ أول درس'));
     await seen(t, find.byKey(const Key('listen_button')));
     await shot(t, 'lesson');
@@ -241,6 +249,7 @@ void main() {
     // «ركن الاستماع» بلا إنترنت: ينام الهاتف وتكمل القصص واحدة بعد أخرى، ومن
     // خرج منه سكت كله.
     router.go('/listen');
+    await reach(t, find.byKey(const Key('listen_s_dove_ant')));
     await tap(t, find.byKey(const Key('listen_s_dove_ant')));
     Listening listening() => app.read(listeningProvider);
     await until(
@@ -296,9 +305,7 @@ void main() {
     await outside('notifications');
     router.go('/parent/dashboard');
     final daily = find.byKey(const Key('reminder_daily'));
-    await seen(t, find.byType(Scrollable));
-    await t.scrollUntilVisible(daily, 200,
-        scrollable: find.byType(Scrollable).first);
+    await reach(t, daily);
     await tap(t, daily);
     await seen(t, find.byKey(const Key('reminder_hour_17')));
     await outside('reminder/17', seconds: 200);
