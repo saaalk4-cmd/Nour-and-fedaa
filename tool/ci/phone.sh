@@ -1,0 +1,102 @@
+#!/usr/bin/env bash
+# هاتف أندرويد (محاكي) على GitHub Actions، يُجرَّب عليه التطبيق قبل أن يصل لأحد.
+#
+#   phone.sh start 24 720x1280 320    يشغّل هاتفًا: إصدار أندرويد، والشاشة، وكثافتها
+#   phone.sh open app-release.apk     النسخة النهائية تُثبَّت وتفتح بلا أعطال
+#   phone.sh walk                     رحلة أسرة جديدة (integration_test/first_day_test.dart)
+#
+# اللقطات والسجلات في build/phone.
+set -euo pipefail
+
+APP=com.buraq.buraq
+OUT=build/phone
+export ANDROID_AVD_HOME="$HOME/.android/avd"
+export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+mkdir -p "$OUT" "$ANDROID_AVD_HOME"
+
+# adb يقرأ من الدخل، فيأكل بقية السطور إن لم يُغلق عنه.
+phone() { adb shell "$@" < /dev/null; }
+shot() { adb exec-out screencap -p < /dev/null > "$OUT/$1.png"; }
+fail() { echo "::error::$1"; exit 1; }
+
+start() {
+  local api=$1 size=$2 dpi=$3 kind=google_apis
+  # هواتف بلا خدمات Google (مثل هواوي) موجودة أيضًا: القديم يُجرَّب بدونها.
+  [ "$api" -ge 30 ] || kind=default
+  local image="system-images;android-$api;$kind;x86_64"
+  sudo chmod a+rw /dev/kvm
+  (yes || true) | sdkmanager --install emulator platform-tools "$image" > "$OUT/sdk.log"
+  echo no | avdmanager create avd --force --name phone --package "$image"
+  printf '%s\n' "hw.lcd.width=${size%x*}" "hw.lcd.height=${size#*x}" \
+    "hw.lcd.density=$dpi" hw.ramSize=2048 disk.dataPartition.size=4G \
+    >> "$ANDROID_AVD_HOME/phone.avd/config.ini"
+  nohup emulator -avd phone -no-window -no-audio -no-boot-anim -no-snapshot \
+    -gpu swiftshader_indirect > "$OUT/emulator.log" 2>&1 &
+  timeout 420 adb wait-for-device
+  timeout 420 adb shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
+  echo "أندرويد $(phone getprop ro.build.version.release)، $(phone wm size), $(phone wm density)"
+}
+
+# ما يراه قارئ الشاشة على الهاتف الآن.
+screen() {
+  phone uiautomator dump /sdcard/screen.xml > /dev/null 2>&1 || true
+  phone cat /sdcard/screen.xml 2> /dev/null || true
+}
+
+# ينتظر ظهور كلام على الشاشة: seen «الكلام» ثوانٍ
+seen() {
+  local end=$((SECONDS + $2))
+  while [ $SECONDS -lt $end ]; do
+    if screen | grep -q "$1"; then return 0; fi
+    sleep 2
+  done
+  return 1
+}
+
+# يلمس وسط ما عليه هذا الكلام.
+tap() {
+  local box
+  box=$(screen | grep -o "<node[^>]*\"$1\"[^>]*>" | head -1 |
+    sed -E 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\]".*/\1 \2 \3 \4/')
+  [ -n "$box" ] || fail "لا زر باسم «$1»"
+  # shellcheck disable=SC2086
+  set -- $box
+  phone input tap $((($1 + $3) / 2)) $((($2 + $4) / 2))
+}
+
+open() {
+  adb install -r "$1"
+  adb logcat -c || true
+  phone am start -W -n "$APP/.MainActivity"
+  local ok=0
+  if seen 'ابدأ' 120; then
+    ok=1
+    shot open_welcome
+    tap 'ابدأ'
+    seen 'إنشاء الحساب' 30 || ok=0
+  fi
+  shot open_account
+  adb logcat -d > "$OUT/open.log"
+  if grep -E "FATAL EXCEPTION|E[/ ]flutter|Fatal signal" "$OUT/open.log"; then
+    fail 'ظهر عطل حين فُتحت النسخة'
+  fi
+  [ $ok = 1 ] || fail 'النسخة ثُبّتت ولم تصل إلى شاشة الحساب'
+  echo 'النسخة تفتح، وشاشة الحساب تظهر.'
+}
+
+walk() {
+  trap 'adb logcat -d > "$OUT/walk.log" || true' EXIT
+  adb logcat -c || true
+  # ما يطلبه الاختبار من خارج التطبيق: لقطة، أو إذن، أو قطع الإنترنت.
+  adb logcat -v raw -s flutter:I < /dev/null | while read -r line; do
+    case "${line%$'\r'}" in
+      *'BURAQ shot '*) shot "$(grep -o '[a-z_0-9]*$' <<< "${line%$'\r'}")" ;;
+      *'BURAQ grant'*) phone pm grant "$APP" android.permission.RECORD_AUDIO ;;
+      *'BURAQ offline'*) phone 'svc wifi disable; svc data disable' ;;
+      *'BURAQ online'*) phone 'svc wifi enable; svc data enable' ;;
+    esac
+  done &
+  timeout 1500 flutter test integration_test/first_day_test.dart -d emulator-5554 --reporter expanded
+}
+
+"$@"

@@ -1,0 +1,34 @@
+name: Flutter and the Android scaffold
+description: يجهّز فلاتر ومجلد android المولَّد، بنفس الخطوات لكل مهمة في البناء.
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-java@v4
+      with:
+        distribution: temurin
+        java-version: "21"
+
+    - uses: subosito/flutter-action@v2
+      with:
+        channel: stable
+        cache: true
+
+    # مجلد android يُولَّد تلقائيًا إن لم يكن موجودًا في المستودع
+    - name: Generate Android scaffold if missing
+      shell: bash
+      run: |
+        if [ ! -d android ]; then
+          flutter create --org com.buraq --project-name buraq --platforms android "$RUNNER_TEMP/scaffold"
+          cp -r "$RUNNER_TEMP/scaffold/android" ./android
+          sed -i 's/android:label="[^"]*"/android:label="براق"/' android/app/src/main/AndroidManifest.xml
+        fi
+
+    # الإشعارات المجدولة تحتاج desugaring ومستقبِلات في الـmanifest
+    - name: Configure Android for scheduled notifications
+      shell: bash
+      run: python3 tool/ci/configure_android.py android
+
+    - name: Get packages
+      shell: bash
+      run: flutter pub get
