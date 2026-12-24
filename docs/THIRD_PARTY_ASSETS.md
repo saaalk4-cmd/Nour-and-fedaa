@@ -3,8 +3,11 @@
 | الأصل | المصدر | الرخصة |
 |---|---|---|
 | صور الإيموجي 3D في `assets/emoji/` | Fluent Emoji من Microsoft (حزمة `@lobehub/fluent-emoji-3d` على npm) | MIT |
-| خط Baloo Bhaijaan 2 في `assets/fonts/` | Ek Type | OFL |
+| خط Baloo Bhaijaan 2 في `assets/fonts/`، ومتضاف له علامتين (تحت) | Ek Type | OFL |
+| خط Amiri Quran في `assets/fonts/`: خط الآيات | The Amiri Project | OFL |
 | شهادة ISRG Root X1 في `lib/data/quran/quran_client.dart` | Let's Encrypt (letsencrypt.org/certificates)، ومعاها بيشتغل موقع التلاوة على أندرويد 7.0 | شهادة عامة منشورة للاستخدام |
+
+خط Baloo ناقصه علامتين، فكان كل موبايل بيرسمهم بخطه أو يسيب مكانهم مربع فاضي: «ﷺ» (U+FDFA)، والسكون بشكله في المصحف (U+06E1) اللي مصدر التلاوة بيكتب بيه أسماء 41 سورة. `tool/font_signs.py` بيضيفهم لملفات الخط الخمسة: «ﷺ» مأخوذة من Amiri Quran، والسكون التاني بنفس رسمة السكون العادي. والاختبار `test/font_test.dart` بيتأكد إن كل حرف في المحتوى موجود في الخط.
 
 صور الإيموجي بتتولّد بـ `python3 tool/emoji3d.py <مجلد assets في الحزمة>`: السكربت بيجمع الإيموجي المستخدم في المحتوى والكود بس، ويصغّره لـ160 بكسل.
 

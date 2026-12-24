@@ -19,6 +19,7 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import 'helpers/app_font.dart';
 import 'helpers/every_screen.dart';
+import 'helpers/font_glyphs.dart';
 
 const _screen = Size(360, 740);
 
@@ -138,6 +139,9 @@ Set<String> _byPhone(WidgetTester t) {
     if (text.characters.any(isEmoji)) out.add('رمز بخط الهاتف في «$text»');
     if (text.trim().isNotEmpty && !_fonts.contains(font)) {
       out.add('كلام بخط الهاتف: «$text»');
+    } else if (appGlyphs.containsKey(font)) {
+      final lost = notDrawn(text, font!).join(' ');
+      if (lost.isNotEmpty) out.add('حرف بخط الهاتف ($lost) في «$text»');
     }
     for (final child in span.children ?? const <InlineSpan>[]) {
       walk(child, font);
