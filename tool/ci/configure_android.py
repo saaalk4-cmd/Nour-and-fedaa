@@ -1,5 +1,7 @@
 """Configure the Android scaffold that CI generates with `flutter create`.
 
+The child stays in the lesson when the phone itself changes: see CHANGES.
+
 flutter_local_notifications needs:
   * core library desugaring in android/app/build.gradle.kts, and compileSdk 37
   * RECEIVE_BOOT_COMPLETED + the two scheduled-notification receivers in the
@@ -28,6 +30,15 @@ BOOT = '    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPL
 # «سمّعني»: تسجيل تلاوة الطفل على الجهاز فقط.
 MIC = '    <uses-permission android:name="android.permission.RECORD_AUDIO"/>\n'
 
+# For any change that an app does not name, Android closes its screen and opens it
+# again, and Flutter starts from the first page: a child would lose the lesson.
+# Flutter's own list lacks these. assetsPaths is the colours of a new wallpaper
+# (phones that change it by themselves do it every day); mcc and mnc are a SIM card
+# on Android 7; navigation and touchscreen come with a remote or a gamepad;
+# fontWeightAdjustment is bold text.
+CHANGES = ('assetsPaths|colorMode|fontWeightAdjustment|grammaticalGender'
+           '|mcc|mnc|navigation|touchscreen')
+
 
 def patch_gradle(src: str) -> str:
     # flutter_local_notifications 23 and androidx.core 1.19 compile against API 37.
@@ -48,6 +59,11 @@ def patch_gradle(src: str) -> str:
 
 
 def patch_manifest(src: str) -> str:
+    if CHANGES not in src:
+        anchor = 'android:configChanges="'
+        if src.count(anchor) != 1:
+            raise SystemExit('configChanges not found in AndroidManifest.xml')
+        src = src.replace(anchor, f'{anchor}{CHANGES}|', 1)
     if 'ScheduledNotificationReceiver' not in src:
         if src.count('</application>') != 1:
             raise SystemExit('</application> not found in AndroidManifest.xml')
