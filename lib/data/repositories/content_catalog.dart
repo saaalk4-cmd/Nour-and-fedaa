@@ -43,10 +43,15 @@ class SourceEntry {
 
 final _filePaths = RegExp(r' (?:من|في) assets/[\w/]+');
 final _tools = RegExp(r'\s*\S+ tool/[\w/.]+');
+final _lessonIds = RegExp(r': [a-z]\w*_\w+(?:، [a-z]\w*_\w+)*|'
+    r' \([a-z]\w*_\w+\)');
 
-/// المصدر كما يُكتب لولي الأمر: بلا أسماء ملفات المشروع وأدواته.
-String forParents(String sourceNote) =>
-    sourceNote.replaceAll(_filePaths, '').replaceAll(_tools, '').trim();
+/// المصدر كما يُكتب لولي الأمر: بلا أسماء ملفات المشروع وأدواته، ولا رموز الدروس.
+String forParents(String sourceNote) => sourceNote
+    .replaceAll(_filePaths, '')
+    .replaceAll(_tools, '')
+    .replaceAll(_lessonIds, '')
+    .trim();
 
 /// كم درسًا روجع، وما الباقي بالضبط، محسوبًا من السجل نفسه.
 String reviewSummary(List<SourceEntry> all) {
@@ -121,12 +126,27 @@ class ContentCatalog {
                 : l.section == 'arabic' && l.sourceType == 'educational'
                     ? 'لغة عربية بلا محتوى ديني'
                     : 'دروس أخرى',
-        audioStatus: l.steps.any((s) => s.type == StepType.surah)
-            ? 'تلاوة أونلاين للشيخ محمد أيوب (مجمع الملك فهد) • الترخيص مؤكَّد'
-            : l.hasAudio
-                ? 'موجود • الترخيص: ${l.audioLicense}'
-                : 'لم يُسجَّل بعد',
+        audioStatus: voiceOf(l),
       );
+
+  /// الصوت كما هو في ملف الدرس: التلاوة، ثم كلامنا، مسجَّل كله أو بعضه أو لا.
+  static String voiceOf(Lesson l) {
+    final spoken = l.steps.where((s) => _spoken.contains(s.type));
+    final done = spoken.where((s) => s.audio != null).length;
+    final all = l.audio != null || done == spoken.length;
+    return [
+      if (l.steps.any((s) => _recited.contains(s.type)))
+        'تلاوة الشيخ محمد أيوب (مجمع الملك فهد)',
+      if (spoken.isNotEmpty)
+        all || done > 0
+            ? '${all ? 'الكلام' : 'بعض الكلام'} مسجَّل '
+                '(${l.audioLicense!.split(' (').first})'
+            : 'الكلام لم يُسجَّل بعد',
+    ].join(' • ');
+  }
+
+  static const _recited = {StepType.surah, StepType.ayah};
+  static const _spoken = {StepType.listen, StepType.choose, StepType.read};
 
   /// خطوات لا كلام لنا فيها: السورة نفسها، وترتيب آياتها، والنجوم.
   static const _recitation = {StepType.surah, StepType.order, StepType.reward};

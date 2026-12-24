@@ -7,6 +7,7 @@ import 'package:buraq/data/providers.dart';
 import 'package:buraq/data/repositories/content_catalog.dart';
 import 'package:buraq/data/repositories/settings_repository.dart';
 import 'package:buraq/domain/arabic_fold.dart';
+import 'package:buraq/domain/lesson.dart';
 import 'package:buraq/features/parent/change_pin_screen.dart';
 import 'package:buraq/features/parent/content_sources_screen.dart';
 import 'package:buraq/features/parent/parents_corner_screen.dart';
@@ -56,24 +57,19 @@ void main() {
     // البراعم وحدها روجعت حتى الآن.
     expect(list.any((e) => e.verified), isTrue);
     expect(list.any((e) => !e.verified), isTrue);
-    final lessons = list.where((e) => e.title.startsWith('درس'));
-    expect(
-        lessons.every((e) =>
-            e.audioStatus == 'لم يُسجَّل بعد' ||
-            e.audioStatus!.startsWith('تلاوة أونلاين') ||
-            e.audioStatus!.startsWith('موجود • الترخيص:')),
-        isTrue);
-    // ترخيص الصوت يظهر لولي الأمر: مجاني غير تجاري مع نسبته لـElevenLabs.
-    expect(lessons.any((e) => e.audioStatus!.contains('استخدام غير تجاري')),
-        isTrue);
-    expect(
-        lessons.any((e) => e.audioStatus!.startsWith('تلاوة أونلاين')), isTrue);
-    // لا أسماء ملفات ولا أدوات في كلام يقرؤه ولي الأمر.
+    // لا أسماء ملفات ولا أدوات ولا رموز دروس في كلام يقرؤه ولي الأمر.
     for (final e in list) {
       for (final s in e.sources) {
-        expect(s, isNot(matches(RegExp(r'assets/|tool/|\.py|\.json|content/'))),
+        expect(
+            s,
+            isNot(
+                matches(RegExp(r'assets/|tool/|\.py|\.json|content/|[a-z]_'))),
             reason: e.title);
         expect(s, isNotEmpty, reason: e.title);
+        // «تمت المراجعة» و«تحتاج مراجعة» لا تجتمعان على بطاقة واحدة.
+        if (e.verified) {
+          expect(s, isNot(contains('تحتاج مراجعة')), reason: e.title);
+        }
       }
     }
     // ما لم يُراجع مذكور بالضبط: لا درس ديني كتبناه ينتظر المراجع.
@@ -90,6 +86,23 @@ void main() {
         list.where((e) => e.verified).every((e) => e.waiting == null), isTrue);
   });
 
+  test('the voice line says what the lesson file really has', () async {
+    Future<String> line(String id) async =>
+        ContentCatalog.voiceOf(Lesson.fromJsonString(
+            File('assets/content/lessons/$id.json').readAsStringSync()));
+    const quran = 'تلاوة الشيخ محمد أيوب (مجمع الملك فهد)';
+    const voiced = 'الكلام مسجَّل (مولَّد بـ ElevenLabs)';
+    // كل أسئلته بصوت، ثم درس براعم له مقطع واحد، ثم سورة وحدها.
+    expect(await line('a2_ar_05'), voiced);
+    expect(await line('t_adab_food'), voiced);
+    expect(await line('a2_s001_q'), quran);
+    expect(await line('ay_s008_q'), '$quran • $voiced');
+    // بعض أسئلته فقط، ثم ما لم يُسجَّل منه شيء.
+    expect(await line('a2_s009_t'), startsWith('بعض الكلام مسجَّل ('));
+    expect(await line('a2_ar_01'), 'الكلام لم يُسجَّل بعد');
+    expect(await line('fq_m_01'), '$quran • الكلام لم يُسجَّل بعد');
+  });
+
   test('project files and tools are left out of what parents read', () {
     expect(
         forParents('نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، '
@@ -100,6 +113,12 @@ void main() {
     expect(forParents('كما هو في assets/content/tafsir، والشرح لا يزيد عليه.'),
         'كما هو، والشرح لا يزيد عليه.');
     expect(forParents('صحيح البخاري 8'), 'صحيح البخاري 8');
+    expect(
+        forParents('مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها: '
+            'a2_s002_f، a2_ar_01.'),
+        'مراجعة: أسئلة مأخوذة كما هي من دروس متوافق عليها.');
+    expect(forParents('من درس «صلواتي الخمس» المتوافق عليه (a_salah_five).'),
+        'من درس «صلواتي الخمس» المتوافق عليه.');
   });
 
   test('the summary counts what was reviewed and what is left', () {
