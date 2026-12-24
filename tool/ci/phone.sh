@@ -18,6 +18,8 @@ APP=com.buraq.buraq
 OUT=build/phone
 export ANDROID_AVD_HOME="$HOME/.android/avd"
 export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+export INSTALL_LOG="$PWD/$OUT/install.log"
+[ "${GPU:-}" != swiftshader_indirect ] || export STREAM=1 # تجربة
 mkdir -p "$OUT" "$ANDROID_AVD_HOME"
 
 # adb يقرأ من الدخل، فيأكل بقية السطور إن لم يُغلق عنه.
@@ -44,6 +46,11 @@ start() {
   nohup $x bash -c 'emulator "$@"; echo "انتهى المحاكي برقم $?"' _ \
     -avd phone -no-window -no-audio -no-boot-anim -no-snapshot \
     -gpu "${GPU:-swiftshader_indirect}" > "$OUT/emulator.log" 2>&1 &
+  # التثبيت على أندرويد القديم يعلق أحيانًا: انظر patient_adb.sh.
+  if [ "$api" -lt 30 ]; then
+    mv "$ANDROID_HOME/platform-tools/adb" "$ANDROID_HOME/platform-tools/adb.bin"
+    install -m 755 tool/ci/patient_adb.sh "$ANDROID_HOME/platform-tools/adb"
+  fi
   timeout 420 adb wait-for-device
   timeout 420 adb shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
   # أزرار الرجوع والرئيسية الثلاثة تأخذ من أسفل الشاشة أكثر من الإيماءات.
@@ -112,6 +119,7 @@ walk() {
 # ماذا حدث للهاتف والتطبيق: السجل كاملًا في build/phone، والمهم منه هنا.
 story() {
   timeout 30 adb logcat -d > "$OUT/$1.log" || echo 'الهاتف لا يرد'
+  cat "$INSTALL_LOG" 2> /dev/null || true
   grep -aE -A3 'FATAL EXCEPTION|Fatal signal|E/flutter|E flutter|ANR in|lowmemorykiller: Kill' "$OUT/$1.log" | tail -40 || true
   grep -aoE 'Using the Impeller rendering backend.*' "$OUT/$1.log" | head -1 || true
   grep -iE 'renderer|vulkan|gles|angle|crash|abort|fatal' "$OUT/emulator.log" | head -20 || true
