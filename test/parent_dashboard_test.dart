@@ -1,4 +1,6 @@
+import 'dart:async';
 import 'dart:io';
+
 import 'package:buraq/core/widgets/usage_tracker.dart';
 import 'package:buraq/data/db/app_database.dart';
 import 'package:buraq/data/models/child.dart';
@@ -86,12 +88,55 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 180));
       final counted = await UsageRepository().secondsOn(id, DateTime.now());
       expect(counted, greaterThan(0));
-      container.read(usagePausedProvider.notifier).state = true;
+      container.read(usagePauseProvider).hold();
       final before = await UsageRepository().secondsOn(id, DateTime.now());
       await Future<void>.delayed(const Duration(milliseconds: 180));
       expect(await UsageRepository().secondsOn(id, DateTime.now()), before);
       await tester.pumpWidget(const SizedBox());
       container.dispose();
+    });
+  });
+
+  testWidgets('the child\'s time stops in the dashboard and goes on after it',
+      (t) async {
+    await t.runAsync(() async {
+      final id = await ChildRepository().add(const ChildDraft(
+          nickname: 'ن', avatar: 'star', birthYear: 2018, birthMonth: 1));
+      final container = ProviderContainer(
+          overrides: [childrenProvider.overrideWith((_) async => const [])]);
+      addTearDown(container.dispose);
+      container.read(selectedChildIdProvider.notifier).state = id;
+      final nav = GlobalKey<NavigatorState>();
+      await t.pumpWidget(UncontrolledProviderScope(
+        container: container,
+        child: UsageTracker(
+          tick: const Duration(milliseconds: 50),
+          secondsPerTick: 1,
+          child: MaterialApp(
+              navigatorKey: nav, home: const ParentDashboardScreen()),
+        ),
+      ));
+      Future<int> after() async {
+        await Future<void>.delayed(const Duration(milliseconds: 200));
+        return UsageRepository().secondsOn(id, DateTime.now());
+      }
+
+      await t.pump();
+      final inside = await after();
+      expect(await after(), inside, reason: 'وقت ولي الأمر لا يُحسب على الطفل');
+
+      // تُترك اللوحة إلى شاشة تحل محلها (كما في الرجوع إلى الرئيسية).
+      unawaited(nav.currentState!.pushAndRemoveUntil(
+          PageRouteBuilder<void>(
+              transitionDuration: Duration.zero,
+              pageBuilder: (_, __, ___) => const SizedBox()),
+          (_) => false));
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 50));
+      expect(find.byType(ParentDashboardScreen), findsNothing);
+      expect(t.takeException(), isNull);
+      expect(await after(), greaterThan(inside));
+      await t.pumpWidget(const SizedBox());
     });
   });
 

@@ -51,7 +51,7 @@ class _UsageTrackerState extends ConsumerState<UsageTracker>
 
   Future<void> _onTick() async {
     final id = ref.read(selectedChildIdProvider);
-    if (id == null || !_resumed || ref.read(usagePausedProvider)) return;
+    if (id == null || !_resumed || ref.read(usagePauseProvider).active) return;
     final repo = ref.read(usageRepositoryProvider);
     final secs = widget.secondsPerTick ?? widget.tick.inSeconds;
     await repo.add(id, secs);

@@ -42,6 +42,7 @@ import '../../features/onboarding/welcome_screen.dart';
 import '../../features/occasions/occasion_screens.dart';
 import '../../features/parent/change_pin_screen.dart';
 import '../../features/parent/child_report_screen.dart';
+import '../../features/parent/content_sources_screen.dart';
 import '../../features/parent/parent_dashboard_screen.dart';
 import '../../features/parent/parents_corner_screen.dart';
 import '../../features/parent/parent_gate_screen.dart';
@@ -183,6 +184,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/parent/about',
         builder: (_, __) => const ParentsCornerScreen(),
+      ),
+      GoRoute(
+        path: '/parent/sources',
+        builder: (_, __) => const ContentSourcesScreen(),
       ),
       GoRoute(
         path: '/parent/pin',

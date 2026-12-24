@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../app.dart';
 import '../../core/feedback/sfx.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/system_bar.dart';
 import '../../data/models/child.dart';
 import '../../data/providers.dart';
 import '../../data/recitation/voice.dart';
@@ -14,6 +15,7 @@ import '../../domain/age_band.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/badges.dart';
 import '../home/sections.dart';
+import 'parent_card.dart';
 
 class _ChildStats {
   const _ChildStats(this.lessons, this.totalMinutes, this.todayMinutes,
@@ -58,19 +60,18 @@ class ParentDashboardScreen extends ConsumerStatefulWidget {
 }
 
 class _ParentDashboardScreenState extends ConsumerState<ParentDashboardScreen> {
-  late final StateController<bool> _paused;
+  // وقت ولي الأمر في لوحته لا يُحسب من وقت الطفل.
+  late final UsagePause _childTime;
 
   @override
   void initState() {
     super.initState();
-    // وقت ولي الأمر في لوحته لا يُحسب من وقت الطفل.
-    _paused = ref.read(usagePausedProvider.notifier);
-    Future.microtask(() => _paused.state = true);
+    _childTime = ref.read(usagePauseProvider)..hold();
   }
 
   @override
   void dispose() {
-    _paused.state = false;
+    _childTime.release();
     super.dispose();
   }
 
@@ -81,26 +82,26 @@ class _ParentDashboardScreenState extends ConsumerState<ParentDashboardScreen> {
         ref.watch(sectionStatesProvider).valueOrNull ?? const <String, bool>{};
     final limit = ref.watch(dailyLimitProvider).valueOrNull ??
         SettingsRepository.defaultDailyLimitMinutes;
-    final titleStyle = Theme.of(context).textTheme.titleLarge;
 
     return Scaffold(
       backgroundColor: const Color(0xFFF4EEE2),
       appBar: AppBar(title: const Text('لوحة ولي الأمر')),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+        padding:
+            const EdgeInsets.fromLTRB(16, 8, 16, 32).clearOfSystemBar(context),
         children: [
-          _Section(
+          ParentCard(
               child: ListTile(
             key: const Key('parents_corner_tile'),
             contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.menu_book_outlined),
             title: const Text('قسم الوالدين'),
-            subtitle:
-                const Text('المنهج، المصادر وحالة المراجعة، الخصوصية، الرمز'),
+            subtitle: const Text(
+                'الرمز السري، التلاوة بلا إنترنت، المنهج ومصادره، الخصوصية'),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => context.push('/parent/about'),
           )),
-          _Heading('👨‍👩‍👧', 'الأطفال', titleStyle),
+          const ParentHeading('👨‍👩‍👧', 'الأطفال'),
           children.when(
             loading: () => const Center(child: CircularProgressIndicator()),
             error: (_, __) => const Text('تعذر تحميل البيانات'),
@@ -114,8 +115,8 @@ class _ParentDashboardScreenState extends ConsumerState<ParentDashboardScreen> {
             icon: const Icon(Icons.add),
             label: const Text('إضافة طفل'),
           ),
-          _Heading('⏱️', 'الحد اليومي للاستخدام', titleStyle),
-          _Section(
+          const ParentHeading('⏱️', 'الحد اليومي للاستخدام'),
+          ParentCard(
               child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -144,15 +145,15 @@ class _ParentDashboardScreenState extends ConsumerState<ParentDashboardScreen> {
               ),
             ],
           )),
-          _Heading('🔔', 'التذكيرات والأصوات', titleStyle),
-          const _Section(
+          const ParentHeading('🔔', 'التذكيرات والأصوات'),
+          const ParentCard(
               child: Column(children: [
             _RemindersSection(),
             _SfxSwitch(),
             ComfortSwitches(),
           ])),
-          _Heading('🧩', 'الأقسام الظاهرة للأطفال', titleStyle),
-          _Section(
+          const ParentHeading('🧩', 'الأقسام الظاهرة للأطفال'),
+          ParentCard(
               child: Column(children: [
             for (final s in appSections)
               SwitchListTile(
@@ -174,45 +175,6 @@ class _ParentDashboardScreenState extends ConsumerState<ParentDashboardScreen> {
       ),
     );
   }
-}
-
-/// عنوان قسم في اللوحة.
-class _Heading extends StatelessWidget {
-  const _Heading(this.icon, this.text, this.style);
-  final String icon, text;
-  final TextStyle? style;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.fromLTRB(4, 22, 4, 10),
-        child: Text('$icon  $text', style: style),
-      );
-}
-
-/// بطاقة بيضاء تجمع إعدادات متقاربة.
-class _Section extends StatelessWidget {
-  const _Section({required this.child});
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => DecoratedBox(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(22),
-          boxShadow: [
-            BoxShadow(
-                color: AppColors.navy.withValues(alpha: 0.06),
-                blurRadius: 12,
-                offset: const Offset(0, 4)),
-          ],
-        ),
-        // Material لا Container ملوّن: حتى تظهر لمسات القوائم بداخله.
-        child: Material(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(22),
-          clipBehavior: Clip.antiAlias,
-          child: Padding(padding: const EdgeInsets.all(14), child: child),
-        ),
-      );
 }
 
 class _ChildCard extends ConsumerWidget {
@@ -401,11 +363,10 @@ class _RemindersSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final s = ref.watch(reminderSettingsProvider).valueOrNull ??
         const ReminderSettings();
-    final titleStyle = Theme.of(context).textTheme.titleLarge;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('التذكير', style: titleStyle),
+        Text('التذكير', style: Theme.of(context).textTheme.titleLarge),
         const SizedBox(height: 4),
         const Text('يصلك أنت لا طفلك، ولا يصل في يوم أتمّ فيه طفلك درسه'),
         SwitchListTile(

@@ -1,16 +1,21 @@
 import 'dart:io';
 
+import 'package:buraq/core/theme/app_theme.dart';
 import 'package:buraq/core/widgets/pin_entry.dart';
 import 'package:buraq/data/db/app_database.dart';
 import 'package:buraq/data/providers.dart';
 import 'package:buraq/data/repositories/content_catalog.dart';
 import 'package:buraq/data/repositories/settings_repository.dart';
+import 'package:buraq/domain/arabic_fold.dart';
 import 'package:buraq/features/parent/change_pin_screen.dart';
+import 'package:buraq/features/parent/content_sources_screen.dart';
 import 'package:buraq/features/parent/parents_corner_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+
+import 'helpers/app_font.dart';
 
 Future<void> _type(WidgetTester t, String pin) async {
   for (final d in pin.split('')) {
@@ -32,7 +37,8 @@ class _MemSettings extends SettingsRepository {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  setUpAll(() {
+  setUpAll(() async {
+    await loadAppFont();
     sqfliteFfiInit();
     databaseFactory = databaseFactoryFfi;
   });
@@ -62,23 +68,144 @@ void main() {
         isTrue);
     expect(
         lessons.any((e) => e.audioStatus!.startsWith('تلاوة أونلاين')), isTrue);
+    // لا أسماء ملفات ولا أدوات في كلام يقرؤه ولي الأمر.
+    for (final e in list) {
+      for (final s in e.sources) {
+        expect(s, isNot(matches(RegExp(r'assets/|tool/|\.py|\.json|content/'))),
+            reason: e.title);
+        expect(s, isNotEmpty, reason: e.title);
+      }
+    }
+    // ما لم يُراجع مذكور بالضبط: لا درس ديني كتبناه ينتظر المراجع.
+    final waiting = {
+      for (final e in list)
+        if (!e.verified) e.waiting
+    };
+    expect(waiting, {
+      'تلاوة من المصحف كما هو',
+      'لغة عربية بلا محتوى ديني',
+      'اختبار المستوى',
+    });
+    expect(
+        list.where((e) => e.verified).every((e) => e.waiting == null), isTrue);
   });
 
-  testWidgets('parents corner shows sources with review status', (t) async {
-    final entries = (await t.runAsync(() => ContentCatalog().entries()))!;
+  test('project files and tools are left out of what parents read', () {
+    expect(
+        forParents('نص الحديث من assets/content/hadith (مطابق لـ sunnah.com)، '
+            'والأسئلة من نصه.'),
+        'نص الحديث (مطابق لـ sunnah.com)، والأسئلة من نصه.');
+    expect(forParents('بلا محتوى ديني. يولّده tool/gen_atfal_year.py.'),
+        'بلا محتوى ديني.');
+    expect(forParents('كما هو في assets/content/tafsir، والشرح لا يزيد عليه.'),
+        'كما هو، والشرح لا يزيد عليه.');
+    expect(forParents('صحيح البخاري 8'), 'صحيح البخاري 8');
+  });
+
+  test('the summary counts what was reviewed and what is left', () {
+    SourceEntry entry({String? waiting, bool lesson = true}) => SourceEntry(
+          title: 'x',
+          sourceTypes: const {'quran'},
+          sources: const {},
+          verified: waiting == null,
+          waiting: waiting,
+          audioStatus: lesson ? 'موجود' : null,
+        );
+    expect(
+        reviewSummary([entry(), entry()]), 'الدروس التي تمت مراجعتها: 2 من 2.');
+    expect(
+        reviewSummary([
+          entry(),
+          entry(waiting: 'لغة'),
+          entry(waiting: 'لغة'),
+          entry(waiting: 'اختبار المستوى', lesson: false),
+        ]),
+        'الدروس التي تمت مراجعتها: 1 من 3. '
+        'الباقي: لغة (2)، اختبار المستوى (1).');
+  });
+
+  test('search ignores tashkeel, hamza, taa marbuta and alef maqsura', () {
+    expect(foldArabic('  الإِخْلاص '), foldArabic('الاخلاص'));
+    expect(foldArabic('الصلاة'), foldArabic('الصلاه'));
+    expect(foldArabic('الأعلى'), foldArabic('الاعلي'));
+    expect(foldArabic('ElevenLabs'), 'elevenlabs');
+  });
+
+  Future<void> phone(WidgetTester t, Widget home,
+      [List<Override> overrides = const []]) async {
+    t.view.physicalSize = const Size(720, 1480);
+    t.view.devicePixelRatio = 2;
+    addTearDown(t.view.reset);
     await t.pumpWidget(ProviderScope(
-      overrides: [contentCatalogProvider.overrideWith((_) async => entries)],
-      child: const MaterialApp(
-        home: Directionality(
-            textDirection: TextDirection.rtl, child: ParentsCornerScreen()),
+      overrides: overrides,
+      child: MaterialApp(
+        theme: AppTheme.light(),
+        home: Directionality(textDirection: TextDirection.rtl, child: home),
       ),
     ));
-    await t.pumpAndSettle();
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 300));
+  }
+
+  testWidgets('settings come first in the parents corner, no scrolling needed',
+      (t) async {
+    await phone(t, const ParentsCornerScreen());
     expect(find.text('قسم الوالدين'), findsOneWidget);
+    for (final key in [
+      'offline_quran_tile',
+      'change_pin_tile',
+      'ramadan_start_tile',
+      'hijri_offset_tile',
+    ]) {
+      expect(find.byKey(Key(key)).hitTestable(), findsOneWidget, reason: key);
+    }
+    // وما بعدها قريب: صفحة قصيرة لا سجل بألف سطر.
+    final page = t.state<ScrollableState>(find.byType(Scrollable).first);
+    expect(page.position.maxScrollExtent, lessThan(3 * 740));
     await t.scrollUntilVisible(
-        find.textContaining('اختبار المستوى – الأطفال'), 300,
+        find.byKey(const Key('occasion_drafts_tile')), 300,
         scrollable: find.byType(Scrollable).first);
-    expect(find.text('قيد المراجعة'), findsWidgets);
+    expect(find.byKey(const Key('occasion_drafts_tile')), findsOneWidget);
+  });
+
+  testWidgets('the sources page builds only what is on screen, and finds',
+      (t) async {
+    final entries = (await t.runAsync(() => ContentCatalog().entries()))!;
+    await phone(t, const ContentSourcesScreen(),
+        [contentCatalogProvider.overrideWith((_) async => entries)]);
+    String count() =>
+        t.widget<Text>(find.byKey(const Key('sources_count'))).data!;
+
+    expect(t.widget<Text>(find.byKey(const Key('sources_summary'))).data,
+        reviewSummary(entries));
+    expect(entries.length, greaterThan(1300));
+    expect(count(), 'المعروض: ${entries.length}');
+    expect(find.byType(Card).evaluate().length, lessThan(30));
+
+    // «الاخلاص» بلا همزة تجد دروس «الإخلاص».
+    await t.enterText(find.byKey(const Key('sources_search')), 'الاخلاص');
+    await t.pump();
+    final found = entries.where((e) => e.title.contains('الإخلاص')).length;
+    expect(found, greaterThan(0));
+    expect(int.parse(count().split(' ').last), greaterThanOrEqualTo(found));
+    expect(int.parse(count().split(' ').last), lessThan(entries.length ~/ 4));
+    expect(find.textContaining('الإخلاص'), findsWidgets);
+
+    await t.enterText(find.byKey(const Key('sources_search')), 'زقزقزق');
+    await t.pump();
+    expect(count(), 'لا نتائج');
+    expect(find.byType(Card), findsNothing);
+
+    // «قيد المراجعة» لاختبار المستوى وما لا كلام لنا فيه.
+    await t.enterText(
+        find.byKey(const Key('sources_search')), 'اختبار المستوى');
+    await t.tap(find.byKey(const Key('sources_waiting')));
+    await t.pump();
+    expect(count(), 'المعروض: 3');
+    expect(find.text('تمت المراجعة'), findsOneWidget, reason: 'الزر وحده');
+    await t.tap(find.byKey(const Key('sources_reviewed')));
+    await t.pump();
+    expect(count(), 'لا نتائج');
   });
 
   testWidgets('change pin: wrong current is refused, then full change works',

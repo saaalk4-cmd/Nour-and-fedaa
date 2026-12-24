@@ -119,8 +119,19 @@ final dailyLimitProvider = FutureProvider<int>(
 /// ثواني استخدام الطفل المختار اليوم (يحدّثها UsageTracker).
 final todaySecondsProvider = StateProvider<int>((_) => 0);
 
-/// يوقف عدّ الوقت (مثلًا أثناء وجود ولي الأمر في لوحته).
-final usagePausedProvider = StateProvider<bool>((_) => false);
+/// يوقف عدّ وقت الطفل ما دام أحد ممسكًا به (ولي الأمر في لوحته مثلًا).
+///
+/// كائن عادي لا حالة مراقَبة: اللوحة تتركه والشاشة التالية تُبنى، وتغيير حالة
+/// مراقَبة في تلك اللحظة خطأ.
+class UsagePause {
+  int _holders = 0;
+
+  bool get active => _holders > 0;
+  void hold() => _holders++;
+  void release() => _holders--;
+}
+
+final usagePauseProvider = Provider((_) => UsagePause());
 
 /// هل بلغ الطفل المختار حده اليومي؟
 final limitReachedProvider = Provider<bool>((ref) {

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/emoji3d.dart';
+import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
 import '../../data/models/child.dart';
 import '../../data/providers.dart';
@@ -222,7 +223,8 @@ class ChildReportScreen extends ConsumerWidget {
     final hasCheck = r.child.band() != AgeBand.buraem;
     final activeDays = r.days.where((d) => d.$2 > 0).length;
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+      padding:
+          const EdgeInsets.fromLTRB(16, 4, 16, 32).clearOfSystemBar(context),
       children: [
         _Header(
           emoji: r.child.avatarEmoji,
