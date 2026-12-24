@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:buraq/data/models/child.dart';
@@ -64,12 +65,29 @@ class _FakeClips implements ClipPlayer {
 
 class _FakeQuran implements QuranPlayer {
   final played = <String>[];
+  int stops = 0;
+
+  /// تلاوة طويلة: يصل صوتها مع [sound]، ثم تبقى حتى تُوقَف.
+  Completer<void>? sound;
+  Completer<void> _halt = Completer();
+
   @override
   Future<void> playAll(List<String> urls,
-          {int repeatEach = 1, void Function(int index)? onAyah}) async =>
-      played.addAll(urls);
+      {int repeatEach = 1, void Function(int index)? onAyah}) async {
+    played.addAll(urls);
+    if (sound == null) return;
+    final halt = _halt = Completer();
+    await Future.any([sound!.future, halt.future]);
+    if (halt.isCompleted) return;
+    onAyah?.call(0);
+    await halt.future;
+  }
+
   @override
-  Future<void> stop() async {}
+  Future<void> stop() async {
+    stops++;
+    if (!_halt.isCompleted) _halt.complete();
+  }
 }
 
 const _kid = Child(
@@ -153,9 +171,47 @@ void main() {
     expect(mem.ratings['c7/s112_a1.m4a'], 3);
   });
 
+  testWidgets('the reciter can be stopped, and says when his voice is late',
+      (t) async {
+    final (rec, _, quran) = await show(t);
+    final reciter = find.byKey(const Key('recite_reciter'));
+    final ring = find.byKey(const Key('sound_ring'));
+    quran.sound = Completer();
+    await t.tap(reciter);
+    await t.pump(const Duration(milliseconds: 100));
+    expect(find.text('القارئ'), findsNothing);
+    expect(ring, findsNothing);
+    await t.pump(const Duration(milliseconds: 600));
+    expect(ring, findsOneWidget);
+    quran.sound!.complete();
+    await t.pump();
+    await t.pump();
+    expect(ring, findsNothing);
+    // لا يسجّل والقارئ يتلو، فلا يدخل صوته في التسجيل.
+    await io(t, () => t.tap(find.byKey(const Key('recite_record'))));
+    expect(find.textContaining('أسمعك'), findsNothing);
+
+    await io(t, () => t.tap(reciter));
+    expect(quran.stops, 1);
+    expect(find.text('القارئ'), findsOneWidget);
+    expect(quran.played, ['u1']);
+    await io(t, () => t.tap(find.byKey(const Key('recite_record'))));
+    await io(t, () => t.tap(find.byKey(const Key('recite_record'))));
+    expect(rec.recordings, 1);
+  });
+
+  testWidgets('the reciter goes quiet when the child leaves', (t) async {
+    final (_, _, quran) = await show(t);
+    quran.sound = Completer()..complete();
+    await io(t, () => t.tap(find.byKey(const Key('recite_reciter'))));
+    expect(quran.stops, 0);
+    await t.pumpWidget(const SizedBox());
+    expect(quran.stops, 1);
+  });
+
   testWidgets('without the microphone it explains instead of failing',
       (t) async {
-    final (rec, _, __) = await show(t, allowed: false);
+    final (rec, _, _) = await show(t, allowed: false);
     await io(t, () => t.tap(find.byKey(const Key('recite_record'))));
     expect(find.byKey(const Key('recite_denied')), findsOneWidget);
     expect(rec.recordings, 0);

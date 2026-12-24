@@ -182,6 +182,37 @@ void cacheTests() {
     expect(s.basmala, isNotNull);
   });
 
+  test('what is saved on the phone is known without asking the internet',
+      () async {
+    final cache = _MemCache();
+    final calls = <String>[];
+    CachingQuranSource source() =>
+        CachingQuranSource(remote: remoteCounting(calls), cache: cache);
+    expect(await source().saved(112), isNull);
+    // نص السورة بلا الفاتحة لا يكفي: البسملة منها.
+    cache.data[112] = jsonEncode(_fixture(112));
+    expect(await source().saved(112), isNull);
+    cache.data[1] = jsonEncode(_fixture(1));
+    final s = (await source().saved(112))!;
+    expect(s.ayahs, hasLength(4));
+    // التلاوة كاملة: البسملة ثم الآيات بترتيبها.
+    expect(s.recitation, [
+      s.basmala!.audioUrl,
+      for (final a in s.ayahs) a.audioUrl,
+    ]);
+    final fatiha = (await source().saved(1))!;
+    expect(fatiha.recitation, hasLength(7));
+    expect(s.recitation.first, fatiha.recitation.first);
+    // نسخة ناقصة أو تالفة كأنها ليست محفوظة.
+    final short = _fixture(112);
+    (short.first['ayahs'] as List).removeLast();
+    for (final bad in [jsonEncode(short), 'x', '[]']) {
+      cache.data[112] = bad;
+      expect(await source().saved(112), isNull, reason: bad.substring(0, 1));
+    }
+    expect(calls, isEmpty);
+  });
+
   test('a copy cached with another reciter is refetched', () async {
     final cache = _MemCache();
     final old = _fixture(112);

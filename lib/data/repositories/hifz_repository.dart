@@ -41,9 +41,12 @@ class HifzRepository {
   }) async {
     final idx = await index();
     final db = await AppDatabase.instance.database;
+    final own = await log(childId);
     final days = <int, Set<String>>{
-      for (final e in (await log(childId)).days.entries) e.key: {...e.value}
+      for (final e in own.days.entries) e.key: {...e.value}
     };
+    // الدرس يتلو سورته كلها، فمن أتمّه أتمّ مقاطعها.
+    final whole = <int>{};
     final done = await db.query('progress',
         columns: ['lesson_id', 'completed_at'],
         where: "child_id = ? AND status = 'done'",
@@ -54,6 +57,7 @@ class HifzRepository {
       final day = at == null ? '' : dayKey(at);
       for (final n in idx.lessons[r['lesson_id']] ?? const <int>[]) {
         (days[n] ??= {}).add(day);
+        whole.add(n);
       }
     }
     final sealed = await seals(childId);
@@ -73,6 +77,11 @@ class HifzRepository {
           name: idx.names[n]!,
           ayahs: kKnownAyahCounts[n]!,
           days: days[n]?.length ?? 0,
+          done: {
+            for (var i = 0; i < surahParts(kKnownAyahCounts[n]!).length; i++)
+              if (whole.contains(n) || (own.parts[n]?.contains(i) ?? false)) i
+          },
+          lastPart: own.last[n],
           sealedOn: sealed[n],
           dueLesson: dueOf[n],
         ),
@@ -83,12 +92,32 @@ class HifzRepository {
       HifzLog.decode(await _settings.read(HifzLog.key(childId)));
 
   /// تدرّب الطفل اليوم على هذه السور (استمع إليها، أو سمّعها، أو أتمّ لعبتها).
-  Future<void> practiced(int childId, List<int> surahs, {DateTime? now}) async {
+  /// [parts]: ما أتمّه من مقاطع السورة الطويلة، وتكون حينها وحدها في [surahs].
+  Future<void> practiced(int childId, List<int> surahs,
+      {Iterable<int> parts = const [], DateTime? now}) {
     final day = dayKey(now ?? DateTime.now());
-    final before = await log(childId);
-    if (surahs.every((n) => before.has(n, day))) return;
-    await _settings.write(HifzLog.key(childId),
-        surahs.fold(before, (l, n) => l.add(n, day)).encode());
+    return _change(childId, (log) {
+      final after = surahs.fold(log, (l, n) => l.add(n, day));
+      return parts.isEmpty ? after : after.addParts(surahs.single, parts);
+    });
+  }
+
+  /// فتح الطفل هذا المقطع من سورة طويلة، فيعود إليه المرة القادمة.
+  Future<void> openPart(int childId, int surah, int part) =>
+      _change(childId, (log) => log.at(surah, part));
+
+  Future<void> _last = Future.value();
+
+  /// التعديلات بالترتيب، فلا يمحو تعديلٌ ما كتبه تعديل قبله بلحظة.
+  Future<void> _change(int childId, HifzLog Function(HifzLog) edit) {
+    final mine = _last.then((_) async {
+      final before = await log(childId);
+      final after = edit(before);
+      if (identical(after, before)) return;
+      await _settings.write(HifzLog.key(childId), after.encode());
+    });
+    _last = mine.catchError((_) {});
+    return mine;
   }
 
   /// السور التي ختمها ولي الأمر، ويوم ختم كل منها.

@@ -205,13 +205,27 @@ class _Quran implements QuranPlayer {
   final played = <List<String>>[];
   int stops = 0;
 
-  @override
-  Future<void> playAll(List<String> urls,
-          {int repeatEach = 1, void Function(int index)? onAyah}) async =>
-      played.add(urls);
+  /// تلاوة طويلة: يصل صوتها مع [sound]، ثم تبقى حتى تُوقَف.
+  Completer<void>? sound;
+  Completer<void> _halt = Completer();
 
   @override
-  Future<void> stop() async => stops++;
+  Future<void> playAll(List<String> urls,
+      {int repeatEach = 1, void Function(int index)? onAyah}) async {
+    played.add(urls);
+    if (sound == null) return;
+    final halt = _halt = Completer();
+    await Future.any([sound!.future, halt.future]);
+    if (halt.isCompleted) return;
+    onAyah?.call(0);
+    await halt.future;
+  }
+
+  @override
+  Future<void> stop() async {
+    stops++;
+    if (!_halt.isCompleted) _halt.complete();
+  }
 }
 
 Child _kid(int age) => Child(
@@ -1293,7 +1307,29 @@ void main() {
     expect(quran.played, [
       ['u139']
     ]);
-    final qStops = quran.stops;
+
+    // إنترنت بطيء: علامة أن الصوت قادم، ثم لمسة ثانية توقف التلاوة.
+    final ring = find.byKey(const Key('sound_ring'));
+    quran.sound = Completer();
+    await t.tap(find.byKey(const Key('story_ayah_play')));
+    await _settle(t);
+    expect(find.text('أوقف التلاوة'), findsOneWidget);
+    expect(ring, findsOneWidget);
+    quran.sound!.complete();
+    await t.pump();
+    await t.pump();
+    expect(ring, findsNothing);
+    var qStops = quran.stops;
+    await t.tap(find.byKey(const Key('story_ayah_play')));
+    await t.pump();
+    expect(quran.stops, qStops + 1);
+    expect(find.text('استمع للآية'), findsOneWidget);
+    expect(quran.played, hasLength(2));
+
+    // الصفحة التالية تسكت القارئ.
+    await t.tap(find.byKey(const Key('story_ayah_play')));
+    await _settle(t);
+    qStops = quran.stops;
     await t.tap(find.byKey(const Key('story_next')));
     await _settle(t);
     expect(quran.stops, greaterThan(qStops));

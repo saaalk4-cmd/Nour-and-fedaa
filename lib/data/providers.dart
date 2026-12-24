@@ -184,12 +184,15 @@ final hifzSkyProvider =
 });
 
 /// يسجّل أن الطفل المختار تدرّب اليوم على هذه السور، فيزيد نور فوانيسها حين
-/// يعود إلى السماء.
-Future<void> logHifzPractice(ProviderContainer box, List<int> surahs) async {
+/// يعود إلى السماء. [parts]: ما أتمّه من مقاطع السورة الطويلة.
+Future<void> logHifzPractice(ProviderContainer box, List<int> surahs,
+    {Iterable<int> parts = const []}) async {
   final childId = box.read(selectedChildIdProvider);
   if (childId == null || surahs.isEmpty) return;
   try {
-    await box.read(hifzRepositoryProvider).practiced(childId, surahs);
+    await box
+        .read(hifzRepositoryProvider)
+        .practiced(childId, surahs, parts: parts);
   } catch (_) {/* لا يوقف التسجيل الطفلَ عن سورته */}
 }
 
@@ -426,40 +429,57 @@ Future<void> refreshContentPause(Ref ref) async {
 final contentPauseBootProvider =
     FutureProvider<void>((ref) => refreshContentPause(ref));
 
-/// يحفظ نص وتلاوة سور حصة اليوم والتالية على الهاتف (عند فتح الرئيسية).
-/// صامت: أي فشل يُترك للمرة القادمة.
+/// يحفظ نص وتلاوة سور حصة اليوم والتالية على الهاتف (عند فتح الرئيسية)، ثم نص
+/// سور «سماء حفظي» كلها مرة واحدة. صامت: أي فشل يُترك للمرة القادمة.
 final offlinePrefetchProvider = FutureProvider<int>((ref) async {
   try {
     final child = await ref.read(selectedChildProvider.future);
     if (child == null) return 0;
-    final all = await ref.read(sessionRepositoryProvider).forChild(child);
-    final done = {
-      for (final (id, _)
-          in await ref.read(progressRepositoryProvider).completed(child.id))
-        id
-    };
-    final today = pickTodaySession(all, done);
-    if (today == null) return 0;
-    final sessions = [today, if (today.n < all.length) all[today.n]];
-    final surahs = <int>{};
-    for (final s in sessions) {
-      for (final id in s.lessons) {
-        try {
-          final l = await ref.read(lessonRepositoryProvider).byId(id);
-          for (final st in l.steps) {
-            if (st.type == StepType.surah && st.surah > 0) surahs.add(st.surah);
-          }
-        } catch (_) {}
-      }
-    }
-    final urls = <String>[];
-    for (final n in surahs) {
-      final s = await ref.read(quranSourceProvider).surah(n); // يحفظ النص أيضًا
-      if (s.basmala != null) urls.add(s.basmala!.audioUrl);
-      urls.addAll(s.ayahs.map((a) => a.audioUrl));
-    }
-    return await ref.read(ayahAudioCacheProvider).prefetch(urls);
+    final got = await _keepSessionSurahs(ref, child);
+    if (child.band() != AgeBand.buraem) await _keepHifzText(ref);
+    return got;
   } catch (_) {
     return 0;
   }
 });
+
+Future<int> _keepSessionSurahs(Ref ref, Child child) async {
+  final all = await ref.read(sessionRepositoryProvider).forChild(child);
+  final done = {
+    for (final (id, _)
+        in await ref.read(progressRepositoryProvider).completed(child.id))
+      id
+  };
+  final today = pickTodaySession(all, done);
+  if (today == null) return 0;
+  final sessions = [today, if (today.n < all.length) all[today.n]];
+  final surahs = <int>{};
+  for (final s in sessions) {
+    for (final id in s.lessons) {
+      try {
+        final l = await ref.read(lessonRepositoryProvider).byId(id);
+        for (final st in l.steps) {
+          if (st.type == StepType.surah && st.surah > 0) surahs.add(st.surah);
+        }
+      } catch (_) {}
+    }
+  }
+  final urls = <String>[];
+  for (final n in surahs) {
+    final s = await ref.read(quranSourceProvider).surah(n); // يحفظ النص أيضًا
+    urls.addAll(s.recitation);
+  }
+  return ref.read(ayahAudioCacheProvider).prefetch(urls);
+}
+
+/// نص السور صغير (نحو 2 كيلوبايت للسورة على الشبكة)، فيُحفظ كله أول مرة: يفتح
+/// الطفل أي فانوس بلا إنترنت، ويعرف الأهل ما حُفظت تلاوته.
+Future<void> _keepHifzText(Ref ref) async {
+  const key = 'hifz_text_saved';
+  final settings = ref.read(settingsRepositoryProvider);
+  if (await settings.read(key) == kQuranReciter) return;
+  for (final n in (await ref.read(hifzRepositoryProvider).index()).order) {
+    await ref.read(quranSourceProvider).surah(n);
+  }
+  await settings.write(key, kQuranReciter);
+}

@@ -32,6 +32,12 @@ class Surah {
 
   /// البسملة تُعرض وتُتلى قبل السورة (غير الفاتحة والتوبة)، بلا رقم.
   final Ayah? basmala;
+
+  /// روابط التلاوة كاملة: البسملة ثم الآيات.
+  List<String> get recitation => [
+        if (basmala case final b?) b.audioUrl,
+        for (final a in ayahs) a.audioUrl,
+      ];
 }
 
 class QuranDataException implements Exception {
@@ -220,17 +226,40 @@ class CachingQuranSource implements QuranSource {
   final QuranCacheStore cache;
   final Map<int, Surah> _memory = {};
 
-  Future<List<Map<String, dynamic>>> _editions(int n) async {
+  /// ما حُفظ على الهاتف من بيانات السورة (null = لا شيء يصلح).
+  Future<List<Map<String, dynamic>>?> _kept(int n) async {
     final hit = await cache.read(n);
-    if (hit != null) {
-      try {
-        final eds = (jsonDecode(hit) as List).cast<Map<String, dynamic>>();
-        // المحفوظ بتلاوة قارئ آخر (قبل تبديل القارئ) يُعاد تحميله.
-        final sameReciter = eds
-            .any((e) => (e['edition'] as Map)['identifier'] == remote.reciter);
-        if (sameReciter) return eds;
-      } catch (_) {/* تالف: نعيد التحميل */}
+    if (hit == null) return null;
+    try {
+      final eds = (jsonDecode(hit) as List).cast<Map<String, dynamic>>();
+      // المحفوظ بتلاوة قارئ آخر (قبل تبديل القارئ) يُعاد تحميله.
+      final sameReciter =
+          eds.any((e) => (e['edition'] as Map)['identifier'] == remote.reciter);
+      return sameReciter ? eds : null;
+    } catch (_) {
+      return null; // تالف
     }
+  }
+
+  static bool _needsFatiha(int n) => n != 1 && n != 9;
+
+  /// السورة من الهاتف وحده، بلا إنترنت (null = لم تُحفظ بعد).
+  Future<Surah?> saved(int number) async {
+    final m = _memory[number];
+    if (m != null) return m;
+    final eds = await _kept(number);
+    final fatiha = _needsFatiha(number) ? await _kept(1) : null;
+    if (eds == null || (_needsFatiha(number) && fatiha == null)) return null;
+    try {
+      return _memory[number] = parseSurah(number, eds, fatiha: fatiha);
+    } on QuranDataException {
+      return null;
+    }
+  }
+
+  Future<List<Map<String, dynamic>>> _editions(int n) async {
+    final kept = await _kept(n);
+    if (kept != null) return kept;
     final fresh = await remote.fetchEditions(n);
     await cache.write(n, jsonEncode(fresh));
     return fresh;
@@ -243,7 +272,7 @@ class CachingQuranSource implements QuranSource {
     Surah build(List<Map<String, dynamic>> eds,
             List<Map<String, dynamic>>? fatiha) =>
         parseSurah(number, eds, fatiha: fatiha);
-    final needsFatiha = number != 1 && number != 9;
+    final needsFatiha = _needsFatiha(number);
     try {
       return _memory[number] = build(
           await _editions(number), needsFatiha ? await _editions(1) : null);

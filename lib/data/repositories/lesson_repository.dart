@@ -53,6 +53,12 @@ class LessonRepository {
         }
       }();
 
+  /// معرّفات دروس الفئة كلها، في الحصص والأقسام.
+  Future<Set<String>> idsOf(AgeBand band) async => {
+        for (final (id, _, b) in await _lessonIndex())
+          if (b == band.name) id
+      };
+
   /// دروس القسم للفئة المحددة، مرتبة بالمستوى ثم بالمعرّف (الترتيب مستقر).
   Future<List<Lesson>> bySection(String section, AgeBand band) async {
     final out = <Lesson>[];

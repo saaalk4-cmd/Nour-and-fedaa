@@ -21,7 +21,7 @@ abstract class QuranPlayer {
 class AudioQuranPlayer implements QuranPlayer {
   AudioQuranPlayer({this.cache, AudioPlayer? player}) : _player = player;
 
-  /// إن وُجدت الآية محفوظة على الهاتف تُشغَّل منه بلا إنترنت.
+  /// تُشغَّل الآيات منه بعد تنزيلها إليه، فالتكرار لا يستهلك الإنترنت.
   final AyahAudioCache? cache;
   AudioPlayer? _player;
 
@@ -52,19 +52,36 @@ class AudioQuranPlayer implements QuranPlayer {
       for (var r = 0; r < repeatEach; r++) {
         if (run != _run) return;
         try {
-          final done = _p.onPlayerComplete.first;
-          final src = await cache?.resolve(urls[i]) ?? urls[i];
+          // من أوقف التلاوة لا ينتظر آيةً ما زالت تُنزَّل.
+          final src = await Future.any([
+            cache?.ready(urls[i]) ?? Future.value(urls[i]),
+            halt.future.then((_) => ''),
+          ]);
           if (run != _run) return;
-          await _p.play(
-              src.startsWith('http') ? UrlSource(src) : DeviceFileSource(src));
+          final done = _p.onPlayerComplete.first;
+          await _start(run, urls[i], src);
           if (run != _run) return;
           onAyah?.call(i);
+          // تجهز الآية التالية وهذه تُتلى، فلا يسكت القارئ بينهما.
+          if (i + 1 < urls.length) unawaited(cache?.ready(urls[i + 1]));
           await Future.any([done, halt.future]);
         } catch (e) {
           debugPrint('ayah audio failed: $e');
           return;
         }
       }
+    }
+  }
+
+  Future<void> _start(int run, String url, String src) async {
+    if (src == url) return _p.play(UrlSource(url));
+    try {
+      await _p.play(DeviceFileSource(src));
+    } catch (_) {
+      if (run != _run) return; // قطعته تلاوة جديدة، والملف سليم
+      // ملف تالف: يُحذف، وتُتلى الآية من رابطها هذه المرة.
+      await cache?.forget(url);
+      if (run == _run) await _p.play(UrlSource(url));
     }
   }
 

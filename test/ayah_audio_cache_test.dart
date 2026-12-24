@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:buraq/data/quran/ayah_audio_cache.dart';
@@ -5,40 +6,179 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
+/// مصدر وهمي يعدّ ما طُلب منه، وحجم كل آية عنده 4 بايت.
+class _Cdn {
+  final asked = <String>[];
+
+  /// ما يردّ به بدل الآية (خطأ من الخادم مثلًا، أو انقطاع).
+  final odd = <String, FutureOr<http.Response> Function()>{};
+
+  /// تنزيل ينتظر أن يسمح به الاختبار.
+  Completer<void>? gate;
+
+  http.Client get client => MockClient((req) async {
+        final url = '${req.url}';
+        asked.add(url);
+        await gate?.future;
+        return await odd[url]?.call() ??
+            http.Response.bytes([1, 2, 3, 4], 200,
+                headers: {'content-type': 'audio/mpeg'});
+      });
+}
+
+String _ayah(int i) => 'https://cdn.example/ayah/$i.mp3';
+
 void main() {
-  test('downloads once, then plays from the phone; missing stays a URL',
-      () async {
-    final dir = Directory.systemTemp.createTempSync('buraq_audio');
-    var calls = 0;
-    final client = MockClient((req) async {
-      calls++;
-      if (req.url.path.endsWith('404.mp3')) return http.Response('', 404);
-      return http.Response.bytes([1, 2, 3, 4], 200);
-    });
-    final cache = AyahAudioCache(baseDir: () async => dir, client: client);
-    const a = 'https://cdn.example/ayah/1.mp3';
-    const missing = 'https://cdn.example/ayah/404.mp3';
+  late Directory dir;
+  late _Cdn cdn;
 
-    expect(await cache.resolve(a), a);
-    expect(await cache.prefetch([a, a, missing]), 1);
-    final local = await cache.resolve(a);
-    expect(local.startsWith(dir.path), isTrue);
-    expect(await File(local).readAsBytes(), [1, 2, 3, 4]);
-    expect(await cache.resolve(missing), missing);
-
-    final before = calls;
-    expect(await cache.prefetch([a]), 0); // محفوظة: لا تحميل
-    expect(calls, before);
+  setUp(() {
+    dir = Directory.systemTemp.createTempSync('buraq_audio');
+    cdn = _Cdn();
+    addTearDown(() => dir.deleteSync(recursive: true));
   });
 
-  test('a network failure stops quietly and keeps nothing half-written',
+  AyahAudioCache cache({
+    int maxBytes = 1000,
+    Duration stall = const Duration(seconds: 5),
+    Duration patience = const Duration(seconds: 5),
+  }) =>
+      AyahAudioCache(
+          baseDir: () async => dir,
+          client: cdn.client,
+          maxBytes: maxBytes,
+          stall: stall,
+          patience: patience);
+
+  List<File> files() => dir.listSync(recursive: true).whereType<File>().toList()
+    ..sort((a, b) => a.path.compareTo(b.path));
+
+  test('an ayah is downloaded the first time, then always plays from the phone',
       () async {
-    final dir = Directory.systemTemp.createTempSync('buraq_audio2');
-    final cache = AyahAudioCache(
-        baseDir: () async => dir,
-        client:
-            MockClient((_) async => throw const SocketException('offline')));
-    expect(await cache.prefetch(['https://cdn.example/x.mp3']), 0);
-    expect(dir.listSync(recursive: true).whereType<File>(), isEmpty);
+    final c = cache();
+    final local = await c.ready(_ayah(1));
+    expect(local, startsWith(dir.path));
+    expect(await File(local).readAsBytes(), [1, 2, 3, 4]);
+    for (var i = 0; i < 4; i++) {
+      expect(await c.ready(_ayah(1)), local);
+    }
+    expect(cdn.asked, [_ayah(1)]);
+    // وبعد إغلاق التطبيق وفتحه أيضًا.
+    expect(await cache().ready(_ayah(1)), local);
+    expect(cdn.asked, hasLength(1));
+  });
+
+  test('two who want the same ayah share one download', () async {
+    final c = cache();
+    cdn.gate = Completer();
+    final both = Future.wait([c.ready(_ayah(1)), c.ready(_ayah(1))]);
+    final ahead = c.prefetch([_ayah(1), _ayah(2)]);
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    cdn.gate!.complete();
+    final paths = await both;
+    expect(paths.toSet(), hasLength(1));
+    expect(await ahead, 2);
+    expect(cdn.asked, [_ayah(1), _ayah(2)]);
+  });
+
+  test('when it cannot be saved, it plays from its link', () async {
+    final c = cache(
+        stall: const Duration(milliseconds: 60),
+        patience: const Duration(milliseconds: 60));
+    // لا إنترنت.
+    cdn.odd[_ayah(1)] = () => throw const SocketException('offline');
+    expect(await c.ready(_ayah(1)), _ayah(1));
+    // غير موجودة عند المصدر.
+    cdn.odd[_ayah(2)] = () => http.Response('', 404);
+    expect(await c.ready(_ayah(2)), _ayah(2));
+    // صفحة دخول شبكة عامة مكان الصوت: لا تُحفظ على أنها تلاوة.
+    cdn.odd[_ayah(3)] = () => http.Response('<html>login</html>', 200,
+        headers: {'content-type': 'text/html; charset=utf-8'});
+    expect(await c.ready(_ayah(3)), _ayah(3));
+    // رد فارغ.
+    cdn.odd[_ayah(4)] = () => http.Response.bytes(const [], 200);
+    expect(await c.ready(_ayah(4)), _ayah(4));
+    // اتصال معلّق لا يصل منه شيء.
+    cdn.odd[_ayah(5)] = () => Completer<http.Response>().future;
+    expect(await c.ready(_ayah(5)), _ayah(5));
+    expect(files(), isEmpty);
+    // وحين يعود الاتصال تُحفظ.
+    cdn.odd.clear();
+    expect(await c.ready(_ayah(1)), startsWith(dir.path));
+    // هاتف بلا مجلد تخزين.
+    final none = AyahAudioCache(
+        baseDir: () async => throw const FileSystemException('none'),
+        client: cdn.client);
+    final before = cdn.asked.length;
+    expect(await none.ready(_ayah(1)), _ayah(1));
+    expect(await none.prefetch([_ayah(1)]), 0);
+    expect(await none.hasAll([_ayah(1)]), isFalse);
+    expect(cdn.asked, hasLength(before));
+  });
+
+  test('getting ahead downloads only what is missing', () async {
+    final c = cache();
+    await c.ready(_ayah(1));
+    expect(await c.hasAll([_ayah(1)]), isTrue);
+    expect(await c.hasAll([_ayah(1), _ayah(2)]), isFalse);
+    cdn.odd[_ayah(3)] = () => http.Response('', 404);
+    expect(await c.prefetch([_ayah(1), _ayah(2), _ayah(2), _ayah(3), _ayah(4)]),
+        2);
+    expect(cdn.asked, [_ayah(1), _ayah(2), _ayah(3), _ayah(4)]);
+    expect(await c.hasAll([_ayah(1), _ayah(2), _ayah(4)]), isTrue);
+    expect(await c.prefetch([_ayah(1), _ayah(2)]), 0);
+  });
+
+  test('a lost connection stops quietly and keeps nothing half-written',
+      () async {
+    final c = cache();
+    cdn.odd[_ayah(2)] = () => throw const SocketException('offline');
+    expect(await c.prefetch([_ayah(1), _ayah(2), _ayah(3)]), 1);
+    expect(cdn.asked, [_ayah(1), _ayah(2)]);
+    expect(files(), hasLength(1));
+    // يكمل من حيث توقف.
+    cdn.odd.clear();
+    expect(await c.prefetch([_ayah(1), _ayah(2), _ayah(3)]), 2);
+  });
+
+  test('several at once, and it stops when told', () async {
+    final c = cache();
+    final all = [for (var i = 0; i < 9; i++) _ayah(i)];
+    expect(await c.prefetch(all.take(6), lanes: 3), 6);
+    expect(cdn.asked.toSet(), all.take(6).toSet());
+    expect(cdn.asked, hasLength(6));
+    var left = 2;
+    expect(await c.prefetch(all, keepGoing: () => left-- > 0), 0);
+    expect(cdn.asked, hasLength(6));
+  });
+
+  test('when space runs out, what was used longest ago makes room', () async {
+    final c = cache(maxBytes: 40); // عشر آيات
+    for (var i = 0; i < 10; i++) {
+      final f = File(await c.ready(_ayah(i)));
+      f.setLastModifiedSync(DateTime(2026, 1, 1 + i));
+    }
+    expect(files(), hasLength(10));
+    await c.ready(_ayah(0)); // سُمعت الآن، فليست الأقدم
+    await c.ready(_ayah(10));
+    expect(await c.hasAll([_ayah(0), _ayah(10)]), isTrue);
+    expect(await c.hasAll([_ayah(1)]), isFalse);
+    expect(await c.hasAll([_ayah(2)]), isFalse);
+    expect(await c.hasAll([for (var i = 3; i < 10; i++) _ayah(i)]), isTrue);
+    // تطبيق أُعيد فتحه يعرف ما على الهاتف قبله.
+    final again = cache(maxBytes: 40);
+    await again.prefetch([_ayah(11), _ayah(12)]);
+    expect(files().length, lessThanOrEqualTo(10));
+    expect(await again.hasAll([_ayah(0), _ayah(11), _ayah(12)]), isTrue);
+  });
+
+  test('a file that will not play is downloaded again', () async {
+    final c = cache();
+    final f = File(await c.ready(_ayah(1)));
+    await c.forget(_ayah(1));
+    expect(f.existsSync(), isFalse);
+    await c.forget(_ayah(1)); // محذوفة: لا شيء
+    expect(await c.ready(_ayah(1)), f.path);
+    expect(cdn.asked, hasLength(2));
   });
 }

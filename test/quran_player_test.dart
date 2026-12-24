@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:audioplayers/audioplayers.dart';
+import 'package:buraq/data/quran/ayah_audio_cache.dart';
 import 'package:buraq/data/quran/quran_player.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -25,7 +26,11 @@ class _Audio extends Fake implements AudioPlayer {
       AudioContext? ctx,
       Duration? position,
       PlayerMode? mode}) async {
-    final url = (source as UrlSource).url;
+    final url = switch (source) {
+      UrlSource(:final url) => url,
+      DeviceFileSource(:final path) => path,
+      _ => throw StateError('$source'),
+    };
     if (broken.contains(url)) throw TimeoutException(url);
     played.add(url);
   }
@@ -35,6 +40,26 @@ class _Audio extends Fake implements AudioPlayer {
 }
 
 Future<void> _settle() => Future<void>.delayed(Duration.zero);
+
+/// حافظة وهمية: الآية تُنزَّل حين يأذن الاختبار، أو يتعذّر تنزيلها.
+class _Cache extends Fake implements AyahAudioCache {
+  final asked = <String>[];
+  final forgotten = <String>[];
+  final slow = <String, Completer<void>>{};
+  final unsaved = <String>{};
+
+  static String local(String url) => '/phone/${url.split('/').last}';
+
+  @override
+  Future<String> ready(String url) async {
+    asked.add(url);
+    await slow[url]?.future;
+    return unsaved.contains(url) ? url : local(url);
+  }
+
+  @override
+  Future<void> forget(String url) async => forgotten.add(url);
+}
 
 void main() {
   const urls = ['https://a/1.mp3', 'https://a/2.mp3', 'https://a/3.mp3'];
@@ -106,5 +131,82 @@ void main() {
     await _settle();
     expect(second, isTrue);
     expect(audio.played, [urls[0], urls[2]]);
+  });
+
+  group('with recitations saved on the phone', () {
+    late _Cache cache;
+    final local = [for (final u in urls) _Cache.local(u)];
+
+    setUp(() {
+      cache = _Cache();
+      player = AudioQuranPlayer(cache: cache, player: audio);
+    });
+
+    test('plays from the phone, and gets the next ayah ready meanwhile',
+        () async {
+      unawaited(player.playAll(urls, repeatEach: 2));
+      await _settle();
+      expect(audio.played, [local[0]]);
+      expect(cache.asked, [urls[0], urls[1]]);
+      for (var i = 0; i < 5; i++) {
+        audio.finish();
+        await _settle();
+      }
+      expect(audio.played,
+          [local[0], local[0], local[1], local[1], local[2], local[2]]);
+    });
+
+    test('an ayah that cannot be saved plays from its link', () async {
+      cache.unsaved.add(urls[1]);
+      unawaited(player.playAll(urls));
+      await _settle();
+      audio.finish();
+      await _settle();
+      audio.finish();
+      await _settle();
+      expect(audio.played, [local[0], urls[1], local[2]]);
+    });
+
+    test('a damaged file is dropped, and the ayah still plays', () async {
+      final heard = <int>[];
+      audio.broken.add(local[0]);
+      unawaited(player.playAll(urls, onAyah: heard.add));
+      await _settle();
+      expect(cache.forgotten, [urls[0]]);
+      expect(audio.played, [urls[0]]);
+      expect(heard, [0]);
+    });
+
+    test('stopping does not wait for an ayah still being downloaded', () async {
+      final heard = <int>[];
+      var ended = false;
+      final gate = cache.slow[urls[0]] = Completer<void>();
+      unawaited(
+          player.playAll(urls, onAyah: heard.add).then((_) => ended = true));
+      await _settle();
+      expect(audio.played, isEmpty);
+      await player.stop();
+      await _settle();
+      expect(ended, isTrue);
+      gate.complete();
+      await _settle();
+      // وصلت بعد أن أوقفها الطفل، فلا تُتلى.
+      expect(audio.played, isEmpty);
+      expect(heard, isEmpty);
+    });
+
+    test('a new recitation does not wait for the old one to arrive', () async {
+      final gate = cache.slow[urls[0]] = Completer<void>();
+      var first = false;
+      unawaited(player.playAll(urls).then((_) => first = true));
+      await _settle();
+      unawaited(player.playAll([urls[2]]));
+      await _settle();
+      expect(first, isTrue);
+      expect(audio.played, [local[2]]);
+      gate.complete();
+      await _settle();
+      expect(audio.played, [local[2]]);
+    });
   });
 }

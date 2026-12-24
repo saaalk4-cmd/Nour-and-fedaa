@@ -7,15 +7,13 @@ import '../../data/account_deletion.dart';
 import '../../data/models/parent_account.dart';
 import '../../data/providers.dart';
 import '../../data/recitation/voice.dart';
-import '../../domain/arabic_digits.dart';
-import '../../data/repositories/settings_repository.dart';
 import '../../domain/hijri.dart';
-import '../../domain/lesson.dart';
 import '../../domain/occasions.dart';
 import '../../domain/ramadan.dart';
 import '../occasions/occasion_screens.dart';
 import '../ramadan/ramadan_screen.dart';
 import '../../data/repositories/account_repository.dart';
+import 'quran_download_tile.dart';
 import '../../data/repositories/content_catalog.dart';
 import '../../domain/age_band.dart';
 
@@ -143,16 +141,7 @@ class ParentsCornerScreen extends ConsumerWidget {
             trailing: const Icon(Icons.chevron_right),
             onTap: () => context.push('/parent/pin'),
           ),
-          ListTile(
-            key: const Key('offline_quran_tile'),
-            contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.download_for_offline_outlined),
-            title: const Text('تحميل تلاوات المنهج'),
-            subtitle: const Text(
-                'لتعمل سور الحفظ بلا إنترنت (مرة واحدة على الواي فاي)'),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => _downloadQuran(context, ref),
-          ),
+          const QuranDownloadTile(),
           ListTile(
             key: const Key('ramadan_start_tile'),
             contentPadding: EdgeInsets.zero,
@@ -328,42 +317,4 @@ Future<void> _pickRamadanStart(BuildContext context, WidgetRef ref) async {
       .read(settingsRepositoryProvider)
       .write('ramadan_start', picked.toIso8601String().substring(0, 10));
   ref.invalidate(ramadanStartProvider);
-}
-
-/// يحمّل تلاوة كل سور منهج أطفال الأسرة، لتعمل الدروس بلا إنترنت.
-Future<void> _downloadQuran(BuildContext context, WidgetRef ref) async {
-  final messenger = ScaffoldMessenger.of(context);
-  messenger.showSnackBar(const SnackBar(
-      content: Text('جارٍ تحميل التلاوات... يمكنك متابعة الاستخدام')));
-  var got = 0;
-  var failed = false;
-  try {
-    final kids = await ref.read(childrenProvider.future);
-    final surahs = <int>{};
-    for (final band in {for (final k in kids) k.band()}) {
-      final lessons = await ref
-          .read(lessonRepositoryProvider)
-          .bySection(SectionIds.quran, band);
-      for (final l in lessons) {
-        for (final st in l.steps) {
-          if (st.type == StepType.surah && st.surah > 0) surahs.add(st.surah);
-        }
-      }
-    }
-    for (final n in surahs) {
-      final s = await ref.read(quranSourceProvider).surah(n);
-      got += await ref.read(ayahAudioCacheProvider).prefetch([
-        if (s.basmala != null) s.basmala!.audioUrl,
-        ...s.ayahs.map((a) => a.audioUrl),
-      ]);
-    }
-  } catch (_) {
-    failed = true;
-  }
-  messenger.showSnackBar(SnackBar(
-      content: Text(failed
-          ? 'انقطع الاتصال. حُمّلت ${displayDigits(got)} آية، وسيكمل التحميل لاحقًا.'
-          : got == 0
-              ? 'كل التلاوات محمّلة بالفعل'
-              : 'تم تحميل ${displayDigits(got)} آية')));
 }

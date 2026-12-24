@@ -189,6 +189,7 @@ class _SealRow extends StatelessWidget {
                         ? 'خُتمت في ${shortDate(l.sealedOn!)}'
                         : l.days > 0
                             ? 'تدرّب عليها ${dayCount(l.days)}'
+                                '${l.midway ? '، وأتمّ ${partsOf(l)}' : ''}'
                             : ayahCount(l.ayahs),
                     style: t.bodySmall?.copyWith(
                         color: l.sealed

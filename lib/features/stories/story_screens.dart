@@ -9,6 +9,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/paused_content.dart';
 import '../../core/widgets/read_along_text.dart';
+import '../../core/widgets/sound_ring.dart';
 import '../../core/widgets/speak_button.dart';
 import '../../core/widgets/tactile.dart';
 import '../../data/lesson_audio.dart';
@@ -602,13 +603,6 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
     }
   }
 
-  /// تلاوة آيات المشهد بصوت القارئ، بعد إيقاف الراوي.
-  Future<void> _recite(List<String> urls) async {
-    await _hush();
-    await _quran.stop();
-    if (mounted) _quran.playAll(urls);
-  }
-
   /// أول مرة تتوفر فيها القصة وفئة الطفل: نقرر «اقرأ لي» ونقرأ أول صفحة.
   void _startOnce(Story s, AsyncValue<Child?> child) {
     if (_started || child.isLoading) return;
@@ -682,7 +676,7 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
                         word: _wordOn(i),
                         onSpeak:
                             s.scenes[i].audio == null ? null : () => _say(s, i),
-                        onRecite: _recite,
+                        beforeAyah: _hush,
                       ),
                     _EndView(
                       story: s,
@@ -842,7 +836,7 @@ class _SceneView extends StatelessWidget {
     required this.palette,
     this.word = -1,
     this.onSpeak,
-    this.onRecite,
+    required this.beforeAyah,
   });
 
   final StoryScene scene;
@@ -857,8 +851,8 @@ class _SceneView extends StatelessWidget {
   /// يعيد صوت الراوي لهذا المشهد (null = لا صوت له).
   final VoidCallback? onSpeak;
 
-  /// يتلو آيات المشهد بصوت القارئ.
-  final ValueChanged<List<String>>? onRecite;
+  /// يسكت الراوي قبل تلاوة آيات المشهد.
+  final Future<void> Function() beforeAyah;
 
   @override
   Widget build(BuildContext context) {
@@ -908,7 +902,7 @@ class _SceneView extends StatelessWidget {
         ),
       if (scene.narration != null && scene.ayah != null)
         const SizedBox(height: 16),
-      if (scene.ayah != null) _AyahBox(ref: scene.ayah!, onRecite: onRecite),
+      if (scene.ayah != null) _AyahBox(at: scene.ayah!, before: beforeAyah),
     ];
     return LayoutBuilder(builder: (context, box) {
       // تابلت صغير بالعرض: الصورة بجانب الكلام كصفحتي كتاب، فلا يختفي تحتها.
@@ -1009,18 +1003,51 @@ class _SceneView extends StatelessWidget {
   }
 }
 
-/// الآيات تُجلب من مصدر القرآن بالمرجع، ولا تُكتب في ملف القصة.
-class _AyahBox extends ConsumerWidget {
-  const _AyahBox({required this.ref, this.onRecite});
+/// الآيات تُجلب من مصدر القرآن بالمرجع، ولا تُكتب في ملف القصة. وتُتلى بصوت
+/// القارئ (تسجيل الشيخ محمد أيوب)، ولمسة ثانية توقفه.
+class _AyahBox extends ConsumerStatefulWidget {
+  const _AyahBox({required this.at, required this.before});
 
-  final AyahRef ref;
+  final AyahRef at;
 
-  /// تلاوة الآيات بصوت القارئ (تسجيل الشيخ محمد أيوب).
-  final ValueChanged<List<String>>? onRecite;
+  /// يسكت الراوي أولًا.
+  final Future<void> Function() before;
 
   @override
-  Widget build(BuildContext context, WidgetRef wref) {
-    final surah = wref.watch(surahProvider(ref.surah));
+  ConsumerState<_AyahBox> createState() => _AyahBoxState();
+}
+
+class _AyahBoxState extends ConsumerState<_AyahBox> {
+  /// التلاوة جارية، ثم سُمع صوتها.
+  bool _playing = false;
+  bool _sounding = false;
+  int _run = 0;
+
+  Future<void> _tap(List<String> urls) async {
+    final quran = ref.read(quranPlayerProvider);
+    final run = ++_run;
+    if (_playing) {
+      setState(() => _playing = false);
+      return quran.stop();
+    }
+    setState(() {
+      _playing = true;
+      _sounding = false;
+    });
+    await widget.before();
+    if (!mounted || run != _run) return;
+    await quran.playAll(urls, onAyah: (_) {
+      if (mounted && run == _run && !_sounding) {
+        setState(() => _sounding = true);
+      }
+    });
+    if (mounted && run == _run) setState(() => _playing = false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final at = widget.at;
+    final surah = ref.watch(surahProvider(at.surah));
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -1035,8 +1062,9 @@ class _AyahBox extends ConsumerWidget {
         data: (s) {
           final ayahs = [
             for (final a in s.ayahs)
-              if (a.numberInSurah >= ref.from && a.numberInSurah <= ref.to) a,
+              if (a.numberInSurah >= at.from && a.numberInSurah <= at.to) a,
           ];
+          final urls = [for (final a in ayahs) a.audioUrl];
           return Column(
             children: [
               Text(
@@ -1054,20 +1082,20 @@ class _AyahBox extends ConsumerWidget {
               const SizedBox(height: 6),
               Text(
                 '${s.name} '
-                '${displayDigits(ref.from)}${ref.to > ref.from ? '–${displayDigits(ref.to)}' : ''}',
+                '${displayDigits(at.from)}${at.to > at.from ? '–${displayDigits(at.to)}' : ''}',
                 style: TextStyle(
                     color: _ink.withValues(alpha: 0.6),
                     fontSize: 14,
                     fontWeight: FontWeight.w700),
               ),
-              if (onRecite != null && ayahs.isNotEmpty) ...[
+              if (ayahs.isNotEmpty) ...[
                 const SizedBox(height: 10),
                 Semantics(
                   container: true,
                   button: true,
-                  label: 'استمع للآية بصوت القارئ',
+                  label: _playing ? 'أوقف التلاوة' : 'استمع للآية بصوت القارئ',
                   excludeSemantics: true,
-                  onTap: () => onRecite!([for (final a in ayahs) a.audioUrl]),
+                  onTap: () => _tap(urls),
                   child: Tactile(
                     tapKey: const Key('story_ayah_play'),
                     color: AppColors.leaf,
@@ -1075,15 +1103,24 @@ class _AyahBox extends ConsumerWidget {
                     depth: 3,
                     padding:
                         const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                    onTap: () => onRecite!([for (final a in ayahs) a.audioUrl]),
-                    child: const Row(
+                    onTap: () => _tap(urls),
+                    child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.play_arrow_rounded,
-                            color: Colors.white, size: 24),
-                        SizedBox(width: 4),
-                        Text('استمع للآية',
-                            style: TextStyle(
+                        SoundRing(
+                          waiting: _playing && !_sounding,
+                          color: Colors.white,
+                          stroke: 3,
+                          child: Icon(
+                              _playing
+                                  ? Icons.stop_rounded
+                                  : Icons.play_arrow_rounded,
+                              color: Colors.white,
+                              size: 24),
+                        ),
+                        const SizedBox(width: 6),
+                        Text(_playing ? 'أوقف التلاوة' : 'استمع للآية',
+                            style: const TextStyle(
                                 color: Colors.white,
                                 fontSize: 16,
                                 fontWeight: FontWeight.w800)),

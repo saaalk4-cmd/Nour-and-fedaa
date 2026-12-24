@@ -61,7 +61,11 @@ class _SurahSheet extends StatelessWidget {
                               fontSize: 25,
                               height: 1.3,
                               fontWeight: FontWeight.w800)),
-                      Text(ayahCount(light.ayahs),
+                      Text(
+                          light.parts == 0
+                              ? ayahCount(light.ayahs)
+                              : '${ayahCount(light.ayahs)} في '
+                                  '${partCount(light.parts)}',
                           style: TextStyle(
                               color: AppColors.navy.withValues(alpha: 0.7),
                               fontSize: 16,
@@ -83,7 +87,7 @@ class _SurahSheet extends StatelessWidget {
             ),
             const SizedBox(height: 14),
             if (!light.sealed) ...[
-              _Days(days: light.days),
+              _Days(light: light),
               const SizedBox(height: 14),
             ],
             Row(
@@ -156,21 +160,26 @@ class _SurahSheet extends StatelessWidget {
   }
 }
 
-/// أيام التدريب السبعة: شعلة لكل يوم، فيرى الطفل كم بقي ليكتمل النور.
+/// أيام التدريب السبعة: شعلة لكل يوم، ومقاطع السورة الطويلة تحتها، فيرى الطفل
+/// كم بقي ليكتمل النور.
 class _Days extends StatelessWidget {
-  const _Days({required this.days});
+  const _Days({required this.light});
 
-  final int days;
+  final SurahLight light;
 
   @override
   Widget build(BuildContext context) {
     const all = SurahLight.fullAfter;
-    final left = all - days;
+    final days = light.days;
+    final left = [
+      if (days < all) dayLeft(all - days),
+      if (light.partsLeft > 0) partLeft(light.partsLeft),
+    ].join(' و');
     return Semantics(
       container: true,
-      label: left > 0
-          ? 'باقي ${dayLeft(left)} حتى يكتمل نور الفانوس'
-          : 'اكتمل نور الفانوس',
+      label: left.isEmpty
+          ? 'اكتمل نور الفانوس'
+          : 'باقي $left حتى يكتمل نور الفانوس',
       child: ExcludeSemantics(
         child: Container(
           padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
@@ -199,11 +208,33 @@ class _Days extends StatelessWidget {
                   ],
                 ),
               ),
+              if (light.parts > 0)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(8, 6, 8, 4),
+                  child: Row(
+                    key: const Key('sheet_parts'),
+                    children: [
+                      for (var i = 0; i < light.parts; i++)
+                        Expanded(
+                          child: Container(
+                            height: 10,
+                            margin: const EdgeInsets.symmetric(horizontal: 2),
+                            decoration: BoxDecoration(
+                              color: light.done.contains(i)
+                                  ? hifzGreen
+                                  : AppColors.navy.withValues(alpha: 0.12),
+                              borderRadius: BorderRadius.circular(5),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
               const SizedBox(height: 4),
               Text(
-                left > 0
-                    ? 'باقي ${dayLeft(left)} حتى يكتمل نور الفانوس'
-                    : 'اكتمل نور الفانوس! سمّعها غيبًا لأهلك.',
+                left.isEmpty
+                    ? 'اكتمل نور الفانوس! سمّعها غيبًا لأهلك.'
+                    : 'باقي $left حتى يكتمل نور الفانوس',
                 key: const Key('sheet_days'),
                 textAlign: TextAlign.center,
                 style: const TextStyle(
@@ -224,6 +255,13 @@ String dayLeft(int n) => switch (n) {
       1 => 'يوم واحد',
       2 => 'يومان',
       _ => '${displayDigits(n)} أيام',
+    };
+
+/// «مقطع واحد / مقطعان / 3 مقاطع» (لا تزيد مقاطع سورة على تسعة).
+String partLeft(int n) => switch (n) {
+      1 => 'مقطع واحد',
+      2 => 'مقطعان',
+      _ => '${displayDigits(n)} مقاطع',
     };
 
 class _Choice extends StatelessWidget {

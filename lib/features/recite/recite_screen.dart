@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
+import '../../core/widgets/sound_ring.dart';
 import '../../core/feedback/sfx.dart';
 import '../../core/widgets/tactile.dart';
 import '../../data/providers.dart';
@@ -14,7 +15,9 @@ import '../../data/repositories/settings_repository.dart';
 import '../../domain/age_band.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/lesson.dart';
-import '../../data/quran/quran_source.dart' show Ayah;
+import '../../data/quran/quran_player.dart';
+import '../../data/quran/quran_source.dart' show Ayah, kKnownAyahCounts;
+import '../../domain/hifz_sky.dart' show surahParts;
 import '../lesson/ayah_text.dart';
 import '../lesson/meanings_view.dart';
 
@@ -238,6 +241,10 @@ class _AyahReciteState extends ConsumerState<_AyahRecite> {
   final _text = GlobalKey();
   AyahPeek _peek = AyahPeek.covered;
   late final VoiceRecorder _rec = ref.read(voiceRecorderProvider);
+  late final QuranPlayer _quran = ref.read(quranPlayerProvider);
+
+  /// سُمع صوت القارئ (قبله قد يكون الإنترنت بطيئًا).
+  bool _sounding = false;
 
   /// حد أقصى للتسجيل الواحد: يكفي أطول آية ولا يملأ المساحة إن نُسي.
   static const maxSeconds = 90;
@@ -246,6 +253,7 @@ class _AyahReciteState extends ConsumerState<_AyahRecite> {
   void initState() {
     super.initState();
     _rec;
+    _quran;
     _load();
   }
 
@@ -273,13 +281,21 @@ class _AyahReciteState extends ConsumerState<_AyahRecite> {
     if (_mode == _Mode.recording) {
       unawaited(_rec.stop());
     }
+    if (_mode == _Mode.reciter) unawaited(_quran.stop());
     super.dispose();
   }
 
+  /// يتلو القارئ الآية، ولمسة ثانية توقفه.
   Future<void> _reciter() async {
+    if (_mode == _Mode.reciter) return _quran.stop();
     if (_mode != _Mode.idle) return;
-    setState(() => _mode = _Mode.reciter);
-    await ref.read(quranPlayerProvider).playAll([widget.ayah.audioUrl]);
+    setState(() {
+      _mode = _Mode.reciter;
+      _sounding = false;
+    });
+    await _quran.playAll([widget.ayah.audioUrl], onAyah: (_) {
+      if (mounted) setState(() => _sounding = true);
+    });
     if (mounted) setState(() => _mode = _Mode.idle);
   }
 
@@ -299,8 +315,8 @@ class _AyahReciteState extends ConsumerState<_AyahRecite> {
       });
       if (has) {
         Sfx.play(SfxSound.correct);
-        await logHifzPractice(
-            ProviderScope.containerOf(context, listen: false), [widget.surah]);
+        final box = ProviderScope.containerOf(context, listen: false);
+        await logHifzPractice(box, [widget.surah], parts: await _recorded());
       }
       return;
     }
@@ -322,6 +338,18 @@ class _AyahReciteState extends ConsumerState<_AyahRecite> {
     _limit = Timer(const Duration(seconds: maxSeconds), () {
       if (mounted && _mode == _Mode.recording) _toggleRecord();
     });
+  }
+
+  /// مقطع هذه الآية من السورة الطويلة، إن سجّل الطفل آياته كلها.
+  Future<List<int>> _recorded() async {
+    final store = ref.read(recitationStoreProvider);
+    final parts = surahParts(kKnownAyahCounts[widget.surah] ?? 0);
+    final i = parts.indexWhere((p) => widget.number <= p.$2);
+    if (i < 0) return const [];
+    for (var a = parts[i].$1; a <= parts[i].$2; a++) {
+      if (!await store.has(widget.childId, widget.surah, a)) return const [];
+    }
+    return [i];
   }
 
   Future<void> _playback() async {
@@ -399,11 +427,14 @@ class _AyahReciteState extends ConsumerState<_AyahRecite> {
               _RoundButton(
                 key: const Key('recite_reciter'),
                 icon: _mode == _Mode.reciter
-                    ? Icons.graphic_eq
+                    ? Icons.stop_rounded
                     : Icons.volume_up_rounded,
-                label: 'القارئ',
+                label: _mode == _Mode.reciter ? 'إيقاف' : 'القارئ',
                 color: AppColors.gold,
-                onTap: _mode == _Mode.idle ? _reciter : null,
+                waiting: _mode == _Mode.reciter && !_sounding,
+                onTap: _mode == _Mode.idle || _mode == _Mode.reciter
+                    ? _reciter
+                    : null,
               ),
               _RoundButton(
                 key: const Key('recite_record'),
@@ -499,6 +530,7 @@ class _RoundButton extends StatelessWidget {
     required this.color,
     this.onTap,
     this.big = false,
+    this.waiting = false,
   });
 
   final IconData icon;
@@ -507,21 +539,27 @@ class _RoundButton extends StatelessWidget {
   final VoidCallback? onTap;
   final bool big;
 
+  /// ضُغط ولم يصل صوته بعد.
+  final bool waiting;
+
   @override
   Widget build(BuildContext context) => AnimatedOpacity(
         opacity: onTap == null ? 0.4 : 1,
         duration: const Duration(milliseconds: 200),
         child: Column(
           children: [
-            Tactile(
-              color: color,
-              radius: 50,
-              padding: EdgeInsets.all(big ? 24 : 16),
-              onTap: onTap,
-              child: Icon(icon,
-                  color: Colors.white,
-                  size: big ? 48 : 36,
-                  semanticLabel: label),
+            SoundRing(
+              waiting: waiting,
+              child: Tactile(
+                color: color,
+                radius: 50,
+                padding: EdgeInsets.all(big ? 24 : 16),
+                onTap: onTap,
+                child: Icon(icon,
+                    color: Colors.white,
+                    size: big ? 48 : 36,
+                    semanticLabel: label),
+              ),
             ),
             const SizedBox(height: 6),
             // اسم الزر يقرؤه قارئ الشاشة من الزر نفسه.

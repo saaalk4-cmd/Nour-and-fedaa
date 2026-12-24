@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 
 import '../../core/widgets/emoji3d.dart';
@@ -7,6 +8,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/sound_ring.dart';
 import 'meanings_view.dart';
 import 'quran_credit.dart';
 import '../../core/widgets/more_below.dart';
@@ -72,6 +74,9 @@ class SurahPractice {
 class _SurahStepViewState extends ConsumerState<SurahStepView> {
   bool _playing = false;
 
+  /// سُمع صوت أول آية من هذا التشغيل.
+  bool _sounding = false;
+
   /// الآية التي تُتلى، أو التي أوقف الطفل التلاوة عندها. -1 = البسملة،
   /// وnull = لا شيء.
   int? _current;
@@ -93,13 +98,35 @@ class _SurahStepViewState extends ConsumerState<SurahStepView> {
   void initState() {
     super.initState();
     _player = ref.read(quranPlayerProvider);
+    ref.listenManual(surahProvider(widget.step.surah), (_, s) {
+      if (s.valueOrNull case final loaded?) _getReady(loaded);
+    }, fireImmediately: true);
   }
+
+  /// التنزيل المسبق الجاري: يتوقف إن غادر الطفل الشاشة أو غيّر المقطع.
+  int _ahead = 0;
+
+  /// تُنزَّل التلاوة والطفل ينظر إلى السورة، فتبدأ مع أول لمسة.
+  void _getReady(Surah s) {
+    final mine = ++_ahead;
+    unawaited(ref
+        .read(ayahAudioCacheProvider)
+        .prefetch(_urls(s), keepGoing: () => mounted && mine == _ahead));
+  }
+
+  /// ما يُتلى: البسملة إن كان المعروض من أول السورة، ثم آياته.
+  List<String> _urls(Surah s) => [
+        if (_basmala(s) case final b?) b.audioUrl,
+        for (final a in _shown(s)) a.audioUrl,
+      ];
 
   @override
   void didUpdateWidget(SurahStepView old) {
     super.didUpdateWidget(old);
     final now = widget.practice, before = old.practice;
     if (now?.range != before?.range) {
+      final s = ref.read(surahProvider(widget.step.surah)).valueOrNull;
+      if (s != null) _getReady(s);
       _run++;
       if (_playing) _player.stop();
       _playing = false;
@@ -160,11 +187,11 @@ class _SurahStepViewState extends ConsumerState<SurahStepView> {
     final first = basmala == null ? 0 : -1;
     final from = (_current ?? first) - first;
     var reached = -1;
-    setState(() => _playing = true);
-    final urls = [
-      if (basmala != null) basmala.audioUrl,
-      for (final a in _shown(s)) a.audioUrl,
-    ];
+    setState(() {
+      _playing = true;
+      _sounding = false;
+    });
+    final urls = _urls(s);
     await _player.playAll(
       urls.sublist(from),
       repeatEach: widget.step.repeatEach,
@@ -172,7 +199,10 @@ class _SurahStepViewState extends ConsumerState<SurahStepView> {
         if (!mounted || run != _run) return;
         reached = from + i;
         _heard.add(first + from + i);
-        setState(() => _current = first + from + i);
+        setState(() {
+          _sounding = true;
+          _current = first + from + i;
+        });
         _follow(s);
       },
     );
@@ -250,27 +280,30 @@ class _SurahStepViewState extends ConsumerState<SurahStepView> {
     );
   }
 
-  Widget _playButton(Surah s, {double size = 120}) => Material(
-        color: _playing ? AppColors.gold : AppColors.terracotta,
-        shape: const CircleBorder(),
-        child: InkWell(
-          key: const Key('surah_play'),
-          customBorder: const CircleBorder(),
-          onTap: () => _play(s),
-          child: SizedBox(
-            width: size,
-            height: size,
-            child: Icon(
-                !_playing
-                    ? Icons.play_arrow_rounded
-                    : widget.textFree
-                        ? Icons.graphic_eq
-                        : Icons.pause_rounded,
-                semanticLabel: _playing && !widget.textFree
-                    ? 'أوقف التلاوة'
-                    : 'اسمع التلاوة',
-                size: size * 0.6,
-                color: Colors.white),
+  Widget _playButton(Surah s, {double size = 120}) => SoundRing(
+        waiting: _playing && !_sounding,
+        child: Material(
+          color: _playing ? AppColors.gold : AppColors.terracotta,
+          shape: const CircleBorder(),
+          child: InkWell(
+            key: const Key('surah_play'),
+            customBorder: const CircleBorder(),
+            onTap: () => _play(s),
+            child: SizedBox(
+              width: size,
+              height: size,
+              child: Icon(
+                  !_playing
+                      ? Icons.play_arrow_rounded
+                      : widget.textFree
+                          ? Icons.graphic_eq
+                          : Icons.pause_rounded,
+                  semanticLabel: _playing && !widget.textFree
+                      ? 'أوقف التلاوة'
+                      : 'اسمع التلاوة',
+                  size: size * 0.6,
+                  color: Colors.white),
+            ),
           ),
         ),
       );
@@ -301,6 +334,8 @@ class _SurahStepViewState extends ConsumerState<SurahStepView> {
           Expanded(
             child: MoreBelow(
                 child: ListView(
+              // صفحة لكل مقطع: يُقرأ الجديد من أوله، لا من موضع الذي قبله.
+              key: ValueKey(practice?.range),
               padding: const EdgeInsets.all(20),
               children: [
                 // في «اسمع وردّد» الاسم أعلى الشاشة، والمساحة للآيات.
@@ -350,7 +385,7 @@ class _SurahStepViewState extends ConsumerState<SurahStepView> {
                 _playButton(s, size: area.maxHeight < 560 ? 80 : 104),
                 if (widget.next != null) ...[
                   const SizedBox(width: 24),
-                  SizedBox(height: 72, child: widget.next),
+                  Flexible(child: SizedBox(height: 72, child: widget.next)),
                 ],
               ],
             ),

@@ -37,6 +37,7 @@ import 'package:buraq/features/parent/certificate.dart';
 import 'package:buraq/features/parent/child_report_screen.dart';
 import 'package:buraq/features/recite/recite_screen.dart';
 import 'package:buraq/features/review/review_today_screen.dart';
+import 'package:buraq/features/lesson/quran_hadith_steps.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -62,6 +63,8 @@ class _MemHifz extends HifzRepository {
 
   final Map<int, int> days;
   final Map<int, DateTime> sealed;
+  final done = <int, Set<int>>{};
+  final last = <int, int>{};
 
   /// ما سجّلته الشاشات من تدريب في هذا الاختبار.
   final practicedNow = <int>[];
@@ -76,6 +79,8 @@ class _MemHifz extends HifzRepository {
             name: _index.names[n]!,
             ayahs: kKnownAyahCounts[n]!,
             days: days[n] ?? 0,
+            done: {...?done[n]},
+            lastPart: last[n],
             sealedOn: sealed[n],
             dueLesson: due.where((l) => _index.lessons[l]?.first == n).isEmpty
                 ? null
@@ -84,12 +89,18 @@ class _MemHifz extends HifzRepository {
       ], current: today.isEmpty ? null : _index.lessons[today.first]?.first);
 
   @override
-  Future<void> practiced(int childId, List<int> surahs, {DateTime? now}) async {
+  Future<void> practiced(int childId, List<int> surahs,
+      {Iterable<int> parts = const [], DateTime? now}) async {
     practicedNow.addAll(surahs);
     for (final n in surahs) {
       days[n] = (days[n] ?? 0) + 1;
+      (done[n] ??= {}).addAll(parts);
     }
   }
+
+  @override
+  Future<void> openPart(int childId, int surah, int part) async =>
+      last[surah] = part;
 
   @override
   Future<void> seal(int childId, int surah, {DateTime? on}) async =>
@@ -123,6 +134,9 @@ class _Reciter implements QuranPlayer {
   final started = <List<String>>[];
   final repeats = <int>[];
   bool offline = false;
+
+  /// تلاوة تتأخر حتى يصل صوتها.
+  Completer<void>? slow;
   int _run = 0;
   Completer<void>? _ayah;
 
@@ -135,6 +149,7 @@ class _Reciter implements QuranPlayer {
     final run = ++_run;
     started.add(urls);
     repeats.add(repeatEach);
+    await slow?.future;
     for (var i = 0; i < urls.length; i++) {
       for (var r = 0; r < repeatEach; r++) {
         if (run != _run || offline) return;
@@ -187,16 +202,18 @@ class _Recorder implements VoiceRecorder {
 }
 
 class _Recordings extends RecitationStore {
-  bool saved = false;
+  /// الآيات المسجّلة.
+  final ayahs = <int>{};
   @override
   Future<String> pathFor(int childId, int surah, int ayah) async => 'x.m4a';
   @override
-  Future<bool> has(int childId, int surah, int ayah) async => saved;
+  Future<bool> has(int childId, int surah, int ayah) async =>
+      ayahs.contains(ayah);
   @override
   Future<int> stars(int childId, int surah, int ayah) async => 0;
   @override
   Future<void> clearRating(int childId, int surah, int ayah) async =>
-      saved = true;
+      ayahs.add(ayah);
 }
 
 class _NoProgress extends ProgressRepository {
@@ -360,7 +377,15 @@ int _hidden(WidgetTester t, String key) {
 }
 
 void main() {
-  setUpAll(loadAppFont);
+  TestWidgetsFlutterBinding.ensureInitialized();
+  // هنا لا في مجموعة بعينها، فكل اختبار يعمل وحده أيضًا.
+  setUpAll(() async {
+    sqfliteFfiInit();
+    databaseFactory = databaseFactoryFfi;
+    await databaseFactory.setDatabasesPath(
+        Directory.systemTemp.createTempSync('buraq_hifz').path);
+    await loadAppFont();
+  });
 
   group('the surah index', () {
     test('is the same as the lesson files', () {
@@ -411,10 +436,52 @@ void main() {
       expect(HifzLog.decode(log.encode()).days, log.days);
     });
 
+    test('remembers the finished parts of a long surah, and the last one open',
+        () {
+      const empty = HifzLog();
+      final log = empty
+          .addParts(78, [2])
+          .addParts(78, [0, 2])
+          .at(78, 2)
+          .at(79, HifzLog.whole)
+          .add(78, '2026-12-24');
+      expect(log.parts, {
+        78: {0, 2}
+      });
+      expect(log.last, {78: 2, 79: -1});
+      // لا جديد: السجل نفسه، فلا يُكتب مرة أخرى.
+      expect(identical(log.addParts(78, [0]), log), isTrue);
+      expect(identical(log.at(78, 2), log), isTrue);
+      expect(identical(log.add(78, '2026-12-24'), log), isTrue);
+      final back = HifzLog.decode(log.encode());
+      expect(back.days, log.days);
+      expect(back.parts, log.parts);
+      expect(back.last, log.last);
+      // سجل من نسخة سابقة: أيام فقط.
+      final old = HifzLog.decode('{"v":1,"days":{"78":["2026-12-20"]}}');
+      expect(old.days[78], ['2026-12-20']);
+      expect(old.parts, isEmpty);
+      expect(old.last, isEmpty);
+    });
+
     test('a damaged record starts again instead of failing', () {
-      for (final raw in [null, '', 'x', '[]', '{}', '{"days":{"a":["b"]}}']) {
+      for (final raw in [
+        null,
+        '',
+        'x',
+        '[]',
+        '{}',
+        '{"days":{"a":["b"]}}',
+        '{"days":{"1":["b"]},"parts":7}',
+      ]) {
         expect(HifzLog.decode(raw).days, isEmpty, reason: '$raw');
       }
+      // جزء غريب لا يضيّع ما معه.
+      final odd = HifzLog.decode(
+          '{"days":{"1":["2026-12-20",5]},"parts":{"78":[1,"x"]},"last":{"78":"x"}}');
+      expect(odd.days[1], ['2026-12-20']);
+      expect(odd.parts[78], {1});
+      expect(odd.last, isEmpty);
     });
   });
 
@@ -432,6 +499,51 @@ void main() {
       expect(light(7).glow, 1);
       expect(light(30).glow, 1);
       expect(light(7).sealed, isFalse, reason: 'لا يختم إلا ولي الأمر');
+    });
+
+    test('a long surah is not full until all its parts are done', () {
+      SurahLight naba(int days, int parts, {DateTime? sealed}) => SurahLight(
+          surah: 78,
+          name: 'النبأ',
+          ayahs: 40,
+          days: days,
+          done: {for (var i = 0; i < parts; i++) i},
+          sealedOn: sealed);
+      expect(naba(0, 0).parts, 8);
+      // مقطع واحد أسبوعين: نوره ثابت ولا يكتمل.
+      expect(naba(14, 1).full, isFalse);
+      expect(naba(14, 1).glow, naba(7, 1).glow);
+      expect(naba(14, 1).glow, lessThan(0.4));
+      // كل مقطع جديد يزيده، وآخرها يكمله.
+      for (var k = 1; k < 8; k++) {
+        expect(naba(7, k + 1).glow, greaterThan(naba(7, k).glow));
+        expect(naba(7, k).full, isFalse);
+      }
+      expect((naba(7, 8).full, naba(7, 8).glow), (true, 1));
+      // المقاطع كلها في يوم واحد لا تكمله: التكرار على أيام هو ما يثبّت.
+      expect(naba(1, 8).glow, closeTo(0.3, 0.001));
+      expect(
+          naba(3, 2).status, 'تدرّبت عليها 3 أيام، وأتممت مقطعين من 8 مقاطع');
+      expect(naba(3, 5).status, 'تدرّبت عليها 3 أيام، وأتممت 5 من 8 مقاطع');
+      expect(naba(3, 8).status, 'تدرّبت عليها 3 أيام');
+      expect(naba(3, 0).status, 'تدرّبت عليها 3 أيام');
+      expect(naba(1, 1, sealed: DateTime(2026, 12, 1)).glow, 1);
+      expect([
+        for (final n in [1, 2, 9]) partLeft(n)
+      ], [
+        'مقطع واحد',
+        'مقطعان',
+        '9 مقاطع'
+      ]);
+      // سورة من مقطعين.
+      const duha =
+          SurahLight(surah: 93, name: 'الضحى', ayahs: 11, days: 1, done: {0});
+      expect(duha.status, 'تدرّبت عليها يومًا واحدًا، وأتممت مقطعًا من مقطعين');
+      expect([partCount(2), partCount(8)], ['مقطعين', '8 مقاطع']);
+      // لا سورة في القائمة تزيد مقاطعها على ما تكتبه الشاشات.
+      for (final n in _index.order) {
+        expect(surahParts(kKnownAyahCounts[n]!).length, lessThanOrEqualTo(9));
+      }
     });
 
     test('a sealed surah shines whatever its days', () {
@@ -491,11 +603,6 @@ void main() {
   });
 
   group('saved on the device', () {
-    TestWidgetsFlutterBinding.ensureInitialized();
-    setUpAll(() {
-      sqfliteFfiInit();
-      databaseFactory = databaseFactoryFfi;
-    });
     setUp(() async {
       await AppDatabase.instance.close();
       await databaseFactory.setDatabasesPath(
@@ -535,6 +642,38 @@ void main() {
 
       // طفل آخر لا يرى شيئًا من ذلك.
       expect((await repo.sky(await child('قمر'))).started, 0);
+    });
+
+    test('parts of a long surah are kept, and a finished lesson is all of them',
+        () async {
+      final id = await child();
+      final repo = HifzRepository();
+      await repo.practiced(id, [78], parts: [1]);
+      await repo.practiced(id, [78], parts: [3]); // اليوم نفسه
+      await repo.openPart(id, 78, 3);
+      await repo.practiced(id, [112]);
+      var sky = await repo.sky(id);
+      var naba = sky.bySurah(78)!;
+      expect((naba.days, naba.lastPart), (1, 3));
+      expect(naba.done, {1, 3});
+      expect(sky.bySurah(112)!.done, isEmpty);
+      expect(sky.bySurah(79)!.lastPart, isNull);
+
+      // تعديلات في اللحظة نفسها لا يمحو أحدها الآخر.
+      await Future.wait([
+        repo.practiced(id, [78], parts: [4]),
+        repo.openPart(id, 78, 5),
+        repo.practiced(id, [79], parts: [0]),
+      ]);
+      sky = await repo.sky(id);
+      naba = sky.bySurah(78)!;
+      expect(naba.done, {1, 3, 4});
+      expect(naba.lastPart, 5);
+      expect(sky.bySurah(79)!.done, {0});
+
+      await ProgressRepository()
+          .complete(childId: id, lessonId: lessonOf(78), stars: 3);
+      expect((await repo.sky(id)).bySurah(78)!.partsLeft, 0);
     });
 
     test('a seal keeps its first date, and can be taken off', () async {
@@ -638,7 +777,30 @@ void main() {
       await _tapSurah(t, 78);
       expect(_text(t, 'sheet_name'), 'سورة النبأ');
       expect(_text(t, 'sheet_status'), 'لم تبدأ بعد');
-      expect(_text(t, 'sheet_days'), 'باقي 7 أيام حتى يكتمل نور الفانوس');
+      expect(
+          _text(t, 'sheet_days'), 'باقي 7 أيام و8 مقاطع حتى يكتمل نور الفانوس');
+      expect(find.text('40 آية في 8 مقاطع'), findsOneWidget);
+    });
+
+    testWidgets('a long surah shows what is left of its parts', (t) async {
+      final w = _World(days: {78: 9, 112: 2})..hifz.done[78] = {0, 1, 2, 3, 4};
+      await _open(t, w, '/hifz');
+      await _tapSurah(t, 78);
+      expect(
+          _text(t, 'sheet_status'), 'تدرّبت عليها 9 أيام، وأتممت 5 من 8 مقاطع');
+      expect(_text(t, 'sheet_days'), 'باقي 3 مقاطع حتى يكتمل نور الفانوس');
+      final bars = t
+          .widgetList<Container>(find.descendant(
+              of: _k('sheet_parts'), matching: find.byType(Container)))
+          .map((c) => (c.decoration! as BoxDecoration).color);
+      expect(bars.where((c) => c == hifzGreen), hasLength(5));
+      expect(bars, hasLength(8));
+      Navigator.pop(t.element(_k('sheet_name')));
+      await t.pumpAndSettle();
+      await _topText(t, 'hifz_words');
+      await _tapSurah(t, 112);
+      expect(_k('sheet_parts'), findsNothing);
+      expect(_text(t, 'sheet_days'), 'باقي 5 أيام حتى يكتمل نور الفانوس');
     });
 
     testWidgets(
@@ -824,7 +986,7 @@ void main() {
       expect(w.reciter.started.single, hasLength(6));
 
       // مقطع آخر أثناء التلاوة: تتوقف، والمقطع الجديد بلا بسملة.
-      await _tap(t, 'practice_part_2');
+      await _tap(t, 'practice_part_1');
       expect(w.reciter.playing, isFalse);
       expect(shown(), contains('﴿6﴾'));
       expect(shown(), isNot(contains('﴿5﴾')));
@@ -839,9 +1001,154 @@ void main() {
       }
       await t.pumpAndSettle();
       expect(w.hifz.practicedNow, [78]);
+      expect(w.hifz.done[78], {1});
 
-      await _tap(t, 'practice_part_0');
+      await _tap(t, 'practice_part_-1');
       expect(shown(), contains('﴿40﴾'));
+      expect(shown(), contains('﴿1﴾'));
+    });
+
+    testWidgets('a long surah opens where the child stopped, and goes on',
+        (t) async {
+      final w = _World(days: {78: 2})
+        ..hifz.done[78] = {0, 1, 3}
+        ..hifz.last[78] = 2;
+      await _open(t, w, '/hifz/78');
+      String shown() => t.widget<Text>(_k('ayahs')).textSpan!.toPlainText();
+      Future<void> hearIt() async {
+        await _tap(t, 'practice_times_1');
+        await t.tap(_k('surah_play'));
+        await t.pump();
+        while (w.reciter.playing) {
+          await _heardAyah(t, w);
+        }
+        await t.pumpAndSettle();
+      }
+
+      expect(shown(), contains('﴿11﴾'));
+      expect(shown(), isNot(contains('﴿10﴾')));
+      for (final i in [0, 1, 3]) {
+        expect(_k('practice_part_done_$i'), findsOneWidget);
+      }
+      expect(_k('practice_part_done_2'), findsNothing);
+      // زر المقطع المفتوح ظاهر على الشاشة وإن كان بعيدًا في الصف.
+      final chip = t.getRect(_k('practice_part_2'));
+      expect((chip.left >= 0, chip.right <= 392), (true, true));
+
+      await hearIt();
+      expect(w.hifz.done[78], {0, 1, 2, 3});
+      expect(_k('practice_part_done_2'), findsOneWidget);
+      expect(_k('practice_done'), findsNothing);
+      // الثالث (4) أُتمّ من قبل، فالتالي هو الخامس.
+      await _tap(t, 'practice_next');
+      expect(shown(), contains('﴿21﴾'));
+      expect(_k('practice_next'), findsNothing);
+      expect(w.hifz.last[78], 4);
+
+      // من قفز إلى آخر مقطع يعود إلى ما فاته قبله.
+      await _tap(t, 'practice_part_7');
+      await hearIt();
+      await _tap(t, 'practice_next');
+      expect(shown(), contains('﴿21﴾'));
+    });
+
+    testWidgets('hearing all of a long surah finishes all its parts',
+        (t) async {
+      final w = _World();
+      await _open(t, w, '/hifz/86');
+      await _tap(t, 'practice_part_-1');
+      await _tap(t, 'practice_times_1');
+      await t.tap(_k('surah_play'));
+      await t.pump();
+      while (w.reciter.playing) {
+        await _heardAyah(t, w);
+      }
+      await t.pumpAndSettle();
+      expect(w.hifz.done[86], {0, 1, 2});
+      expect(w.hifz.last[86], HifzLog.whole);
+      expect(_k('practice_done'), findsOneWidget);
+      expect(_k('practice_next'), findsNothing);
+      // ومن أتمّها كلها يراجعها مقطعًا بعد مقطع، حتى آخرها.
+      await _tap(t, 'practice_part_1');
+      await t.tap(_k('surah_play'));
+      await t.pump();
+      while (w.reciter.playing) {
+        await _heardAyah(t, w);
+      }
+      await t.pumpAndSettle();
+      await _tap(t, 'practice_next');
+      await t.tap(_k('surah_play'));
+      await t.pump();
+      while (w.reciter.playing) {
+        await _heardAyah(t, w);
+      }
+      await t.pumpAndSettle();
+      expect(_k('practice_done'), findsOneWidget);
+    });
+
+    testWidgets('finishing the last missing part is the end, wherever it is',
+        (t) async {
+      final w = _World(days: {86: 1})
+        ..hifz.done[86] = {0, 2}
+        ..hifz.last[86] = 1;
+      await _open(t, w, '/hifz/86');
+      await _tap(t, 'practice_times_1');
+      await t.tap(_k('surah_play'));
+      await t.pump();
+      while (w.reciter.playing) {
+        await _heardAyah(t, w);
+      }
+      await t.pumpAndSettle();
+      expect(w.hifz.done[86], {0, 1, 2});
+      expect(_k('practice_done'), findsOneWidget);
+      expect(_k('practice_next'), findsNothing);
+    });
+
+    testWidgets('a new part is read from its first ayah', (t) async {
+      final w = _World();
+      await _open(t, w, '/hifz/78', size: const Size(360, 592));
+      double offset() => t
+          .state<ScrollableState>(find
+              .descendant(
+                  of: find.byType(SurahStepView),
+                  matching: find.byType(Scrollable))
+              .first)
+          .position
+          .pixels;
+      await t.dragFrom(t.getTopLeft(_k('ayahs')) + const Offset(60, 60),
+          const Offset(0, -120));
+      await t.pumpAndSettle();
+      expect(offset(), greaterThan(0));
+      await _tap(t, 'practice_part_1');
+      expect(offset(), 0);
+    });
+
+    testWidgets('a slow recitation shows that it is on its way', (t) async {
+      final w = _World()..reciter.slow = Completer<void>();
+      await _open(t, w, '/hifz/112');
+      await t.tap(_k('surah_play'));
+      await t.pump(const Duration(milliseconds: 100));
+      expect(_k('sound_ring'), findsNothing, reason: 'لا تومض مع كل تشغيل');
+      await t.pump(const Duration(milliseconds: 600));
+      expect(_k('sound_ring'), findsOneWidget);
+      w.reciter.slow!.complete();
+      await t.pump();
+      await t.pump();
+      expect(_k('sound_ring'), findsNothing);
+      expect(w.reciter.playing, isTrue);
+      // ومن أوقفها وهي في الطريق لا يبقى عنده شيء يدور.
+      await t.tap(_k('surah_play'));
+      await t.pump();
+      w.reciter.slow = Completer<void>();
+      await t.tap(_k('surah_play'));
+      await t.pump();
+      await t.pump(const Duration(seconds: 1));
+      expect(_k('sound_ring'), findsOneWidget);
+      await t.tap(_k('surah_play'));
+      await t.pump();
+      expect(_k('sound_ring'), findsNothing);
+      w.reciter.slow!.complete();
+      await t.pumpAndSettle();
     });
 
     testWidgets('starting from the last ayah is not a day of practice',
@@ -945,6 +1252,28 @@ void main() {
       await _tap(t, 'recite_record');
       expect(_hidden(t, 'recite_ayah'), 0, reason: 'سجّلها: تظهر ليقارن');
       expect(w.hifz.practicedNow, [112]);
+    });
+
+    testWidgets('a part is finished when all its ayahs are recorded',
+        (t) async {
+      final w = _World()..recordings.ayahs.addAll([2, 3, 4]);
+      await _open(t, w, '/recite/78');
+      Future<void> record() async {
+        await _tap(t, 'recite_record');
+        await _tap(t, 'recite_record');
+      }
+
+      await record(); // الأولى: بقيت الخامسة
+      expect(w.hifz.practicedNow, [78]);
+      expect(w.hifz.done[78], isEmpty);
+      w.recordings.ayahs.add(5);
+      await record();
+      expect(w.hifz.done[78], {0});
+      // سورة قصيرة لا مقاطع لها.
+      await _open(t, w, '/recite/112');
+      await record();
+      expect(w.hifz.practicedNow.last, 112);
+      expect(w.hifz.done[112], isEmpty);
     });
 
     Future<void> play(WidgetTester t, {required bool right}) async {

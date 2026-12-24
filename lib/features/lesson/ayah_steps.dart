@@ -5,6 +5,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/more_below.dart';
+import '../../core/widgets/sound_ring.dart';
 import '../../data/providers.dart';
 import '../../data/quran/quran_player.dart';
 import '../../data/quran/quran_source.dart';
@@ -37,6 +38,9 @@ class AyahCard extends ConsumerStatefulWidget {
 
 class _AyahCardState extends ConsumerState<AyahCard> {
   bool _playing = false;
+
+  /// بدأ صوت الآية فعلًا.
+  bool _sounding = false;
   late final QuranPlayer _player;
 
   @override
@@ -54,8 +58,14 @@ class _AyahCardState extends ConsumerState<AyahCard> {
   Future<void> _play(Ayah a) async {
     // لمسة ثانية توقف التلاوة، ويكتمل بها [QuranPlayer.playAll] الجاري.
     if (_playing) return _player.stop();
-    setState(() => _playing = true);
-    await _player.playAll([a.audioUrl], repeatEach: widget.step.repeatEach);
+    setState(() {
+      _playing = true;
+      _sounding = false;
+    });
+    await _player.playAll([a.audioUrl], repeatEach: widget.step.repeatEach,
+        onAyah: (_) {
+      if (mounted && !_sounding) setState(() => _sounding = true);
+    });
     if (mounted) setState(() => _playing = false);
   }
 
@@ -129,24 +139,27 @@ class _AyahCardState extends ConsumerState<AyahCard> {
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       color: AppColors.navy, fontWeight: FontWeight.w700)),
             ),
-            Material(
-              color: _playing ? AppColors.gold : AppColors.terracotta,
-              shape: const CircleBorder(),
-              child: InkWell(
-                key: const Key('ayah_play'),
-                customBorder: const CircleBorder(),
-                onTap: () => _play(a),
-                child: Tooltip(
-                  message: _playing ? 'أوقف التلاوة' : 'اسمع الآية',
-                  child: SizedBox(
-                    width: 56,
-                    height: 56,
-                    child: Icon(
-                        _playing
-                            ? Icons.stop_rounded
-                            : Icons.play_arrow_rounded,
-                        size: 36,
-                        color: Colors.white),
+            SoundRing(
+              waiting: _playing && !_sounding,
+              child: Material(
+                color: _playing ? AppColors.gold : AppColors.terracotta,
+                shape: const CircleBorder(),
+                child: InkWell(
+                  key: const Key('ayah_play'),
+                  customBorder: const CircleBorder(),
+                  onTap: () => _play(a),
+                  child: Tooltip(
+                    message: _playing ? 'أوقف التلاوة' : 'اسمع الآية',
+                    child: SizedBox(
+                      width: 56,
+                      height: 56,
+                      child: Icon(
+                          _playing
+                              ? Icons.stop_rounded
+                              : Icons.play_arrow_rounded,
+                          size: 36,
+                          color: Colors.white),
+                    ),
                   ),
                 ),
               ),

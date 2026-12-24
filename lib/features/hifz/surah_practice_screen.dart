@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -18,7 +20,8 @@ import 'lantern.dart';
 const _teal = Color(0xFF12897B);
 
 /// «اسمع وردّد»: سورة من «سماء حفظي» بصوت القارئ. يختار الطفل المقطع وعدد مرات
-/// التكرار، ويخفي الآيات ليختبر حفظه. من سمع آيات المقطع كلها حُسب له يوم تدريب.
+/// التكرار، ويخفي الآيات ليختبر حفظه. من سمع آيات المقطع كلها حُسب له يوم تدريب،
+/// ويعود في السورة الطويلة إلى المقطع الذي كان فيه.
 class SurahPracticeScreen extends ConsumerStatefulWidget {
   const SurahPracticeScreen({super.key, required this.surah});
 
@@ -31,11 +34,58 @@ class SurahPracticeScreen extends ConsumerStatefulWidget {
 class _SurahPracticeState extends ConsumerState<SurahPracticeScreen> {
   late final _parts = surahParts(kKnownAyahCounts[widget.surah] ?? 0);
 
-  /// السورة الطويلة تبدأ بمقطعها الأول، والقصيرة كلها.
-  late (int, int)? _range = _parts.isEmpty ? null : _parts.first;
+  /// المقطع المختار ([HifzLog.whole] = السورة كلها). null = لم يُعرف بعد أين كان
+  /// الطفل في السورة الطويلة.
+  late int? _part = _parts.isEmpty ? HifzLog.whole : null;
+
+  /// المقاطع التي أتمّها، اليوم أو قبله.
+  var _done = const <int>{};
+
   int _times = 3;
   bool _covered = false;
   bool _heard = false;
+
+  /// أتمّ الآن آخر ما بقي من مقاطعها: يستحق «أحسنت!» لا مقطعًا آخر.
+  bool _finished = false;
+
+  /// يكمل من حيث كان في المرة السابقة، وأول مرة من المقطع الأول.
+  void _resume() {
+    final kid = ref.watch(selectedChildProvider);
+    final sky = kid.valueOrNull == null
+        ? null
+        : ref.watch(hifzSkyProvider(kid.valueOrNull!.id));
+    if (kid.isLoading || (sky?.isLoading ?? false)) return;
+    final light = sky?.valueOrNull?.bySurah(widget.surah);
+    _done = light?.done ?? const {};
+    final last = light?.lastPart ?? 0;
+    _part = last < _parts.length ? last : 0;
+  }
+
+  void _pick(int part) {
+    setState(() {
+      _part = part;
+      _heard = _finished = false;
+    });
+    final childId = ref.read(selectedChildIdProvider);
+    if (childId == null) return;
+    unawaited(ref
+        .read(hifzRepositoryProvider)
+        .openPart(childId, widget.surah, part)
+        .catchError((_) {/* يبدأ من موضعه القديم المرة القادمة */}));
+  }
+
+  /// المقطع التالي: أول ما بعد هذا مما لم يتمّه، ثم أول ما فاته قبله. ومن أتمّها
+  /// كلها يراجعها بالترتيب. null = لا شيء بعد هذا المقطع.
+  int? get _next {
+    if (_part == HifzLog.whole || _finished) return null;
+    final left = [
+      for (var i = 0; i < _parts.length; i++)
+        if (!_done.contains(i)) i
+    ];
+    return left.where((i) => i > _part!).firstOrNull ??
+        left.firstOrNull ??
+        (_part! + 1 < _parts.length ? _part! + 1 : null);
+  }
 
   void _failed() => ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
@@ -44,15 +94,26 @@ class _SurahPracticeState extends ConsumerState<SurahPracticeScreen> {
 
   Future<void> _ended() async {
     Sfx.play(SfxSound.star);
-    setState(() => _heard = true);
+    final now = _part == HifzLog.whole
+        ? [for (var i = 0; i < _parts.length; i++) i]
+        : [_part!];
+    final all = {..._done, ...now};
+    setState(() {
+      _heard = true;
+      _finished = _done.length < _parts.length && all.length == _parts.length;
+      _done = all;
+    });
     await logHifzPractice(
-        ProviderScope.containerOf(context, listen: false), [widget.surah]);
+        ProviderScope.containerOf(context, listen: false), [widget.surah],
+        parts: now);
   }
 
   @override
   Widget build(BuildContext context) {
     final kid = ref.watch(selectedChildProvider).valueOrNull;
     final name = ref.watch(surahProvider(widget.surah)).valueOrNull?.name;
+    if (_part == null) _resume();
+    final part = _part;
     return Scaffold(
       backgroundColor: AppColors.cream,
       appBar: AppBar(
@@ -78,11 +139,8 @@ class _SurahPracticeState extends ConsumerState<SurahPracticeScreen> {
               ],
             ),
           ),
-          if (_parts.isNotEmpty)
-            _Parts(
-                parts: _parts,
-                value: _range,
-                onPick: (r) => setState(() => _range = r)),
+          if (_parts.isNotEmpty && part != null)
+            _Parts(parts: _parts, done: _done, value: part, onPick: _pick),
           if (_covered)
             const Padding(
               padding: EdgeInsets.fromLTRB(16, 8, 16, 0),
@@ -96,48 +154,76 @@ class _SurahPracticeState extends ConsumerState<SurahPracticeScreen> {
                       fontWeight: FontWeight.w700)),
             ),
           Expanded(
-            child: SurahStepView(
-              step: LessonStep(StepType.surah,
-                  surah: widget.surah, repeatEach: _times),
-              textFree: false,
-              meanings: kid != null && showsMeanings(kid.band()),
-              icon: '📖',
-              onDone: () {},
-              practice: SurahPractice(
-                  range: _range,
-                  covered: _covered,
-                  onHeard: _ended,
-                  onFailed: _failed),
-              next: _heard
-                  ? PopIn(
-                      child: Tactile(
-                        tapKey: const Key('practice_done'),
-                        color: AppColors.navy,
-                        radius: 26,
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 18, vertical: 6),
-                        onTap: () => context.pop(),
-                        child: const Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            SurahLantern(glow: 1, width: 30),
-                            SizedBox(width: 8),
-                            Text('أحسنت!',
-                                style: TextStyle(
-                                    color: Color(0xFFFFE9BE),
-                                    fontSize: 20,
-                                    fontWeight: FontWeight.w800)),
-                          ],
-                        ),
-                      ),
-                    )
-                  : null,
-            ),
+            child: part == null
+                ? const Center(child: CircularProgressIndicator())
+                : SurahStepView(
+                    step: LessonStep(StepType.surah,
+                        surah: widget.surah, repeatEach: _times),
+                    textFree: false,
+                    meanings: kid != null && showsMeanings(kid.band()),
+                    icon: '📖',
+                    onDone: () {},
+                    practice: SurahPractice(
+                        range: part == HifzLog.whole ? null : _parts[part],
+                        covered: _covered,
+                        onHeard: _ended,
+                        onFailed: _failed),
+                    next: !_heard
+                        ? null
+                        : switch (_next) {
+                            final n? => _Reward(
+                                tapKey: const Key('practice_next'),
+                                label: 'المقطع التالي',
+                                onTap: () => _pick(n)),
+                            null => _Reward(
+                                tapKey: const Key('practice_done'),
+                                label: 'أحسنت!',
+                                onTap: () => context.pop()),
+                          },
+                  ),
           ),
         ],
       ),
     );
   }
+}
+
+/// فانوس منوّر بعد أن يتمّ الطفل ما اختاره: إلى المقطع التالي، أو «أحسنت!».
+class _Reward extends StatelessWidget {
+  const _Reward(
+      {required this.tapKey, required this.label, required this.onTap});
+
+  final Key tapKey;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => PopIn(
+        child: Tactile(
+          tapKey: tapKey,
+          color: AppColors.navy,
+          radius: 26,
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 6),
+          onTap: onTap,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const SurahLantern(glow: 1, width: 30),
+              const SizedBox(width: 8),
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(label,
+                      style: const TextStyle(
+                          color: Color(0xFFFFE9BE),
+                          fontSize: 20,
+                          fontWeight: FontWeight.w800)),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
 }
 
 /// مرات تكرار كل آية: مرة للاستماع، وثلاث أو خمس للترديد خلف القارئ.
@@ -248,14 +334,87 @@ class _CoverButton extends StatelessWidget {
       );
 }
 
-/// مقاطع السورة الطويلة: خمس آيات في كل مقطع، أو السورة كلها.
-class _Parts extends StatelessWidget {
-  const _Parts(
-      {required this.parts, required this.value, required this.onPick});
+/// مقاطع السورة الطويلة: خمس آيات في كل مقطع، أو السورة كلها. وعلى ما أتمّه
+/// الطفل منها علامة ✓. يبقى المقطع المختار ظاهرًا وإن كان بعيدًا في الصف.
+class _Parts extends StatefulWidget {
+  const _Parts({
+    required this.parts,
+    required this.done,
+    required this.value,
+    required this.onPick,
+  });
 
   final List<(int, int)> parts;
-  final (int, int)? value;
-  final ValueChanged<(int, int)?> onPick;
+  final Set<int> done;
+
+  /// ترتيب المقطع المختار، أو [HifzLog.whole].
+  final int value;
+  final ValueChanged<int> onPick;
+
+  @override
+  State<_Parts> createState() => _PartsState();
+}
+
+class _PartsState extends State<_Parts> {
+  /// مفتاح لكل زر، وأولها زر السورة كلها.
+  late final _chips = [
+    for (var i = HifzLog.whole; i < widget.parts.length; i++) GlobalKey()
+  ];
+
+  GlobalKey _keyOf(int i) => _chips[i - HifzLog.whole];
+
+  void _reveal({bool glide = true}) =>
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final chip = _keyOf(widget.value).currentContext;
+        if (chip == null) return;
+        Scrollable.ensureVisible(chip,
+            alignment: 0.5,
+            duration:
+                glide ? const Duration(milliseconds: 300) : Duration.zero);
+      });
+
+  @override
+  void initState() {
+    super.initState();
+    _reveal(glide: false);
+  }
+
+  @override
+  void didUpdateWidget(_Parts old) {
+    super.didUpdateWidget(old);
+    if (widget.value != old.value) _reveal();
+  }
+
+  Widget _chip(int i) {
+    final on = i == widget.value;
+    final done = widget.done.contains(i);
+    final text = i == HifzLog.whole
+        ? 'كلها'
+        : 'الآيات ${displayDigits(widget.parts[i].$1)} '
+            'إلى ${displayDigits(widget.parts[i].$2)}';
+    return ChoiceChip(
+      key: Key('practice_part_$i'),
+      selected: on,
+      showCheckmark: false,
+      selectedColor: _teal,
+      backgroundColor: Colors.white,
+      side: BorderSide(color: _teal.withValues(alpha: 0.35)),
+      shape: const StadiumBorder(),
+      avatar: done
+          ? Icon(Icons.check_circle_rounded,
+              key: Key('practice_part_done_$i'),
+              color: on ? Colors.white : hifzGreen,
+              size: 20)
+          : null,
+      labelStyle: TextStyle(
+          fontFamily: 'Baloo',
+          color: on ? Colors.white : AppColors.navy,
+          fontSize: 16,
+          fontWeight: FontWeight.w800),
+      label: Text(text, semanticsLabel: done ? '$text، أتممته' : null),
+      onSelected: (_) => widget.onPick(i),
+    );
+  }
 
   @override
   Widget build(BuildContext context) => SingleChildScrollView(
@@ -263,27 +422,11 @@ class _Parts extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(12, 6, 12, 0),
         child: Row(
           children: [
-            for (final (i, p) in [null, ...parts].indexed)
+            for (var i = HifzLog.whole; i < widget.parts.length; i++)
               Padding(
+                key: _keyOf(i),
                 padding: const EdgeInsets.symmetric(horizontal: 3),
-                child: ChoiceChip(
-                  key: Key('practice_part_$i'),
-                  selected: p == value,
-                  showCheckmark: false,
-                  selectedColor: _teal,
-                  backgroundColor: Colors.white,
-                  side: BorderSide(color: _teal.withValues(alpha: 0.35)),
-                  shape: const StadiumBorder(),
-                  labelStyle: TextStyle(
-                      fontFamily: 'Baloo',
-                      color: p == value ? Colors.white : AppColors.navy,
-                      fontSize: 16,
-                      fontWeight: FontWeight.w800),
-                  label: Text(p == null
-                      ? 'كلها'
-                      : 'الآيات ${displayDigits(p.$1)} إلى ${displayDigits(p.$2)}'),
-                  onSelected: (_) => onPick(p),
-                ),
+                child: _chip(i),
               ),
           ],
         ),
