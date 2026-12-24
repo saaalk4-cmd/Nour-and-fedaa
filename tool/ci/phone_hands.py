@@ -1,16 +1,26 @@
-"""What the walk test needs done from outside the app.
+"""Runs the walk test on the phone, and does for it what the app itself cannot.
 
-integration_test/first_day_test.dart asks for it over `adb reverse`, and waits
-for the answer, so nothing is missed and nothing is guessed:
+It opens the app, and integration_test/first_day_test.dart asks it for things
+over `adb reverse`. The test waits for each answer, so nothing is missed and
+nothing is guessed:
 
-    /shot/home    save the whole phone screen to build/phone/home.png
-    /mic          allow the microphone, as a parent would
-    /offline      turn Wi-Fi and mobile data off
-    /back         press Android's Back button
-    /away/30      press Home, and open the app again after 30 seconds
-    /impatient    from now on the screen goes off after 15 seconds
-    /awake/40     watch the screen for 40 seconds: it must stay on
-    /asleep       wait until the screen goes off by itself, then wake the phone
+    /shot/home      save the whole phone screen to build/phone/home.png
+    /mic            allow the microphone, as a parent would
+    /notifications  allow notifications, as a parent would
+    /offline        turn Wi-Fi and mobile data off
+    /back           press Android's Back button
+    /away/30        press Home, and open the app again after 30 seconds
+    /impatient      from now on the screen goes off after 15 seconds
+    /awake/40       watch the screen for 40 seconds: it must stay on
+    /asleep         wait until the screen goes off by itself, then wake the phone
+    /reminder/17    move the clock to 5 pm: the parents' reminder must appear
+    /finished/passed    the test's own verdict, and the exit code here
+
+When the walk has passed, Android is restarted: the reminders still to come must
+be back without anybody opening the app.
+
+The walk needs no debug build this way, and no Flutter on the machine: the phone
+gets a release build, shrunk like the one families download.
 
     python3 tool/ci/phone_hands.py 8765 build/phone
 """
@@ -19,12 +29,17 @@ import re
 import subprocess
 import sys
 import time
+from datetime import datetime, timedelta
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
 APP = 'com.buraq.buraq'
+API = int(os.environ.get('API') or 99)
 # Android 10 and older cut the internet only for root.
-ROOT = 'su 0 ' if int(os.environ.get('API') or 99) < 30 else ''
+ROOT = 'su 0 ' if API < 30 else ''
+OUT = Path(sys.argv[2])
+# No step of the walk is this quiet, unless the app is stuck or gone.
+SILENCE = 330
 
 
 def adb(*args: str) -> bytes:
@@ -36,6 +51,22 @@ def phone(command: str) -> str:
     return adb('shell', command).decode(errors='replace').strip()
 
 
+def until(what: str, seconds: int, happened) -> float:
+    """Ask every two seconds; returns how long it took."""
+    since = time.monotonic()
+    while not happened():
+        if time.monotonic() - since > seconds:
+            raise RuntimeError(f'not within {seconds} s: {what}')
+        time.sleep(2)
+    return time.monotonic() - since
+
+
+def shot(name: str) -> str:
+    png = OUT / f'{name}.png'
+    png.write_bytes(adb('exec-out', 'screencap', '-p'))
+    return f'{png.stat().st_size // 1024} KB'
+
+
 def awake() -> bool:
     return 'mWakefulness=Awake' in phone('dumpsys power')
 
@@ -45,54 +76,123 @@ def wake() -> None:
     phone('wm dismiss-keyguard || input keyevent KEYCODE_MENU')
 
 
-class Hands(BaseHTTPRequestHandler):
-    out: Path
+def away(seconds: int) -> None:
+    phone('input keyevent KEYCODE_HOME')
+    time.sleep(seconds)
+    phone(f'am start -n {APP}/.MainActivity')
 
-    def work(self, asked: str) -> str:
-        what, _, how = asked.partition('/')
-        since = time.monotonic()
-        if what == 'shot' and re.fullmatch(r'\w+', how):
-            png = self.out / f'{how}.png'
-            png.write_bytes(adb('exec-out', 'screencap', '-p'))
-            return f'{png.stat().st_size // 1024} KB'
-        if what == 'mic':
-            phone(f'pm grant {APP} android.permission.RECORD_AUDIO')
-        elif what == 'offline':
-            return phone(f'{ROOT}svc wifi disable 2>&1;'
-                         f'{ROOT}svc data disable 2>&1') or 'ok'
-        elif what == 'back':
-            phone('input keyevent KEYCODE_BACK')
-        elif what == 'away':
-            phone('input keyevent KEYCODE_HOME')
-            time.sleep(int(how))
-            phone(f'am start -n {APP}/.MainActivity')
-        elif what == 'impatient':
-            phone('settings put system screen_off_timeout 15000')
-            phone('svc power stayon false')
-        elif what == 'awake':
-            while (seconds := time.monotonic() - since) < int(how):
-                if not awake():
-                    wake()
-                    raise RuntimeError(f'the screen went off after {seconds:.0f} s')
-                time.sleep(2)
-        elif what == 'asleep':
-            while awake():
-                if time.monotonic() - since > 240:
-                    raise RuntimeError('the screen never went off')
-                time.sleep(2)
-            seconds = time.monotonic() - since
-            time.sleep(5)
+
+def stays_awake(seconds: int) -> None:
+    since = time.monotonic()
+    while (so_far := time.monotonic() - since) < seconds:
+        if not awake():
             wake()
-            return f'after {seconds:.0f} s'
-        else:
-            raise ValueError(f'unknown: {asked}')
-        return 'ok'
+            raise RuntimeError(f'the screen went off after {so_far:.0f} s')
+        time.sleep(2)
 
-    def do_GET(self) -> None:
+
+def asleep() -> str:
+    took = until('the screen goes off', 240, lambda: not awake())
+    time.sleep(5)
+    wake()
+    return f'after {took:.0f} s'
+
+
+def planned() -> list[str]:
+    """Android's own note of each reminder still to come."""
+    return re.findall(r'Alarm\{.* ' + re.escape(APP) + r'\}.*\n'
+                      r'.*ScheduledNotificationReceiver\n.*\n.*',
+                      phone('dumpsys alarm').replace('\r', ''))
+
+
+def shown() -> str:
+    """Android's own note of the app's notification, if there is one."""
+    notes = phone('dumpsys notification --noredact')
+    ours = re.search(rf'NotificationRecord\(\S+ pkg={re.escape(APP)} .*', notes)
+    if not ours:
+        return ''
+    title = re.search(r'android\.title=.*', notes[ours.start():])
+    return f'{ours[0]}\n{title and title[0]}'
+
+
+def interface() -> tuple[str, int]:
+    """The phone's own interface: its process, and how many times it crashed."""
+    return (phone('pidof com.android.systemui || true'),
+            phone('logcat -b crash -d').count('com.android.systemui'))
+
+
+def reminder(hour: int) -> str:
+    plans, before = planned(), interface()
+    print(*plans[:1])
+    if note := shown():
+        raise RuntimeError(f'something was already shown: {note}')
+    now = datetime.strptime(phone('date +%Y%m%d%H%M%S'), '%Y%m%d%H%M%S')
+    due = now.replace(hour=hour, minute=0, second=1)
+    if due <= now:
+        due += timedelta(days=1)
+    phone('settings put global auto_time 0')
+    phone(f'su 0 date {due:%m%d%H%M%Y.%S}')
+    took = until('the reminder appears', 120, shown)
+    print(shown())
+    wake()
+    phone('cmd statusbar expand-notifications || true')
+    time.sleep(4)
+    shot('reminder')
+    # An icon Android cannot draw takes the phone's own interface down with it.
+    time.sleep(10)
+    if interface() != before:
+        raise RuntimeError('the phone\'s own interface crashed:\n'
+                           + phone('logcat -b crash -d')[-1500:])
+    phone('cmd statusbar collapse || true')
+    return f'{len(plans)} planned, shown after {took:.0f} s'
+
+
+def restart() -> str:
+    before = len(planned())
+    # Android itself, not the whole emulator: apps hear the same "just started".
+    phone('su 0 setprop ctl.restart zygote')
+
+    def back() -> bool:
         try:
-            code, text = 200, self.work(self.path.strip('/'))
+            return len(planned()) == before
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+            return False  # still starting
+
+    until('Android goes down', 60, lambda: not back())
+    took = until(f'{before} reminders are back', 300, back)
+    return f'{before} reminders are back after {took:.0f} s'
+
+
+DEEDS = {
+    'shot': shot,
+    'mic': lambda: phone(f'pm grant {APP} android.permission.RECORD_AUDIO'),
+    'notifications': lambda: phone(
+        f'pm grant {APP} android.permission.POST_NOTIFICATIONS')
+    if API >= 33 else 'no need before Android 13',
+    'offline': lambda: phone(f'{ROOT}svc wifi disable 2>&1;'
+                             f'{ROOT}svc data disable 2>&1'),
+    'back': lambda: phone('input keyevent KEYCODE_BACK'),
+    'away': lambda seconds: away(int(seconds)),
+    'impatient': lambda: phone('settings put system screen_off_timeout 15000;'
+                               'svc power stayon false'),
+    'awake': lambda seconds: stays_awake(int(seconds)),
+    'asleep': asleep,
+    'reminder': lambda hour: reminder(int(hour)),
+}
+
+
+class Hands(BaseHTTPRequestHandler):
+    def do_GET(self) -> None:
+        what, *how = self.path.strip('/').split('/')
+        code, text = 200, 'ok'
+        try:
+            if what == 'finished':
+                self.server.verdict, = how
+            else:
+                text = DEEDS[what](*how) or text
         except Exception as e:  # the test prints it and fails there
-            code, text = 500, f'{e} {getattr(e, "stderr", b"") or b""}'
+            code, text = 500, f'{e!r} {getattr(e, "stderr", b"") or b""}'
+        self.server.heard = time.monotonic()
         body = text.encode()
         self.send_response(code)
         self.send_header('Content-Length', str(len(body)))
@@ -103,6 +203,23 @@ class Hands(BaseHTTPRequestHandler):
         pass
 
 
+def main() -> int:
+    server = HTTPServer(('127.0.0.1', int(sys.argv[1])), Hands)
+    server.timeout = 10
+    server.verdict = ''
+    phone(f'am start -n {APP}/.MainActivity')
+    server.heard = time.monotonic()
+    while not server.verdict:
+        server.handle_request()
+        if time.monotonic() - server.heard > SILENCE:
+            server.verdict = f'no word from the app for {SILENCE} s'
+        elif not phone(f'pidof {APP} || true'):
+            server.verdict = 'the app is gone'
+    if server.verdict == 'passed':
+        print(restart())
+    print(f'BURAQ the walk: {server.verdict}')
+    return server.verdict != 'passed'
+
+
 if __name__ == '__main__':
-    Hands.out = Path(sys.argv[2])
-    HTTPServer(('127.0.0.1', int(sys.argv[1])), Hands).serve_forever()
+    sys.exit(main())

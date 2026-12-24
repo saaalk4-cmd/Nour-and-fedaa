@@ -5,9 +5,6 @@
 #   phone.sh open app-release.apk     النسخة النهائية تُثبَّت وتفتح بلا أعطال
 #   phone.sh walk walk.apk            رحلة أسرة جديدة (integration_test/first_day_test.dart)
 #
-# نسخة الرحلة تُبنى قبل تشغيل الهاتف لا بجانبه: البناء يأخذ المعالج كله، فيتجمّد
-# الهاتف وهو يُثبّتها.
-#
 # اللقطات والسجلات في build/phone. وGPU في البيئة طريقة الرسم (emulator -gpu)،
 # وhost ترسم على شاشة وهمية (Xvfb). محاكي أندرويد 11 وما بعده يقع هو نفسه
 # بطريقته المعتادة إن رسم التطبيق بـOpenGL ES، فيُشغَّل بـhost أو يرسم التطبيق
@@ -18,8 +15,6 @@ APP=com.buraq.buraq
 OUT=build/phone
 export ANDROID_AVD_HOME="$HOME/.android/avd"
 export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
-export INSTALL_LOG="$PWD/$OUT/install.log"
-[ "${GPU:-}" != swiftshader_indirect ] || export STREAM=1 # تجربة
 mkdir -p "$OUT" "$ANDROID_AVD_HOME"
 
 # adb يقرأ من الدخل، فيأكل بقية السطور إن لم يُغلق عنه.
@@ -46,17 +41,26 @@ start() {
   nohup $x bash -c 'emulator "$@"; echo "انتهى المحاكي برقم $?"' _ \
     -avd phone -no-window -no-audio -no-boot-anim -no-snapshot \
     -gpu "${GPU:-swiftshader_indirect}" > "$OUT/emulator.log" 2>&1 &
-  # التثبيت على أندرويد القديم يعلق أحيانًا: انظر patient_adb.sh.
-  if [ "$api" -lt 30 ]; then
-    mv "$ANDROID_HOME/platform-tools/adb" "$ANDROID_HOME/platform-tools/adb.bin"
-    install -m 755 tool/ci/patient_adb.sh "$ANDROID_HOME/platform-tools/adb"
-  fi
   timeout 420 adb wait-for-device
   timeout 420 adb shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
-  # أزرار الرجوع والرئيسية الثلاثة تأخذ من أسفل الشاشة أكثر من الإيماءات.
-  [ "$api" -lt 30 ] ||
+  if [ "$api" -ge 30 ]; then
+    # أزرار الرجوع والرئيسية الثلاثة تأخذ من أسفل الشاشة أكثر من الإيماءات.
     phone cmd overlay enable com.android.internal.systemui.navbar.threebutton
+  else
+    # المحاكي القديم ينام معالجه مع شاشته فلا يرد على شيء، والهاتف الحقيقي لا
+    # يفعلها وهو على كابل. تنطفئ الشاشة كعادتها ويبقى المعالج.
+    phone 'su 0 sh -c "echo buraq > /sys/power/wake_lock"'
+  fi
   echo "أندرويد $(phone getprop ro.build.version.release)، $(phone wm size), $(phone wm density)"
+}
+
+# يثبّت النسخة. وبمهلة: الأمر علق مرات بلا نهاية على أندرويد 7.
+put() {
+  for try in 1 2 3; do
+    if timeout 150 adb install -r "$1" < /dev/null; then return; fi
+    echo "::warning::النسخة لم تُثبَّت في المحاولة $try"
+  done
+  fail 'النسخة لا تُثبَّت'
 }
 
 # ما يراه قارئ الشاشة على الهاتف الآن.
@@ -87,7 +91,7 @@ tap() {
 }
 
 open() {
-  adb install -r "$1"
+  put "$1"
   adb logcat -c || true
   phone am start -W -n "$APP/.MainActivity"
   local ok=0
@@ -107,19 +111,19 @@ open() {
 }
 
 walk() {
-  trap 'story walk' EXIT
-  adb logcat -c
-  # ما يطلبه الاختبار من خارج التطبيق: لقطة، أو إذن، أو زر الرئيسية…
-  python3 tool/ci/phone_hands.py 8765 "$OUT" &
+  put "$1"
+  adb logcat -c || true
+  adb logcat -s flutter < /dev/null &
+  # shellcheck disable=SC2064
+  trap "kill $! || true; story walk" EXIT
   adb reverse tcp:8765 tcp:8765
-  timeout -k 20 1200 flutter drive -d emulator-5554 \
-    --driver=test_driver/integration_test.dart --use-application-binary="$1"
+  # يفتح التطبيق، ويفعل ما يطلبه الاختبار من خارجه، وينتهي بنتيجته.
+  python3 -u tool/ci/phone_hands.py 8765 "$OUT"
 }
 
 # ماذا حدث للهاتف والتطبيق: السجل كاملًا في build/phone، والمهم منه هنا.
 story() {
   timeout 30 adb logcat -d > "$OUT/$1.log" || echo 'الهاتف لا يرد'
-  cat "$INSTALL_LOG" 2> /dev/null || true
   grep -aE -A3 'FATAL EXCEPTION|Fatal signal|E/flutter|E flutter|ANR in|lowmemorykiller: Kill' "$OUT/$1.log" | tail -40 || true
   grep -aoE 'Using the Impeller rendering backend.*' "$OUT/$1.log" | head -1 || true
   grep -iE 'renderer|vulkan|gles|angle|crash|abort|fatal' "$OUT/emulator.log" | head -20 || true

@@ -95,12 +95,15 @@ Future<bool> online() async {
 }
 
 /// رحلة أسرة جديدة على هاتف أندرويد بالإضافات الحقيقية كلها: قاعدة البيانات
-/// والملفات والصوت والميكروفون والإنترنت. يشغّلها `tool/ci/phone.sh walk`.
+/// والملفات والصوت والميكروفون والإنترنت والإشعارات. يشغّلها
+/// `tool/ci/phone.sh walk`، من نسخة نهائية (release) كالتي تُحمَّل.
 ///
 /// الحساب محلي على الهاتف، فلا يُنشأ شيء في Firebase.
 void main() {
-  IntegrationTestWidgetsFlutterBinding.ensureInitialized().framePolicy =
-      LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
+  final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized()
+    ..framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
+  tearDownAll(() => outside('finished/'
+      '${binding.failureMethodsDetails.isEmpty ? 'passed' : 'failed'}'));
 
   testWidgets('a new family signs up, and the child memorises without internet',
       (t) async {
@@ -121,9 +124,12 @@ void main() {
     await shot(t, 'welcome');
     await tap(t, find.text('ابدأ'));
     await seen(t, find.byKey(const Key('email_field')));
+    // النسخة النهائية لا تقبل الكتابة من الاختبار إلا هكذا.
+    t.testTextInput.register();
     await t.enterText(
         find.byKey(const Key('email_field')), 'parent@example.com');
     await t.enterText(find.byKey(const Key('password_field')), '123456');
+    t.testTextInput.unregister();
     await shot(t, 'account');
     await tap(t, find.text('إنشاء الحساب'));
     await typePin(t);
@@ -250,12 +256,25 @@ void main() {
     await shot(t, 'awake_again');
     note('awake_again');
 
-    expect(problems, isEmpty);
     // وقت اليوم يُحسب، فالحد اليومي الذي يضعه الأهل يعمل على هذا الهاتف.
     expect(
         await app
             .read(usageRepositoryProvider)
             .secondsOn(child, DateTime.now()),
         greaterThan(60));
-  }, timeout: const Timeout(Duration(minutes: 20)));
+
+    // تذكير ولي الأمر: يفعّله، فيصل في موعده. وساعة الهاتف تتقدّم إليه، فهو آخر
+    // ما في الرحلة.
+    await outside('notifications');
+    router.go('/parent/dashboard');
+    final daily = find.byKey(const Key('reminder_daily'));
+    await seen(t, find.byType(Scrollable));
+    await t.scrollUntilVisible(daily, 200,
+        scrollable: find.byType(Scrollable).first);
+    await tap(t, daily);
+    await seen(t, find.byKey(const Key('reminder_hour_17')));
+    await outside('reminder/17', seconds: 200);
+    note('reminder');
+    expect(problems, isEmpty);
+  }, timeout: const Timeout(Duration(minutes: 18)));
 }
