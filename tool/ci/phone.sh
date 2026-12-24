@@ -34,7 +34,8 @@ start() {
   sudo chmod a+rw /dev/kvm
   (yes || true) | sdkmanager --install platform-tools "$image" > "$OUT/sdk.log"
   (yes || true) | sdkmanager --channel="${CHANNEL:-0}" --install emulator >> "$OUT/sdk.log"
-  emulator -version | grep -m1 version
+  # نسخة المحاكي من ملفه: «emulator -version» يطلب مكتبة صوت ليست على الخادم.
+  echo "المحاكي $(sed -n 's/^Pkg.Revision *= *//p' "$ANDROID_HOME/emulator/source.properties")"
   echo no | avdmanager create avd --force --name phone --package "$image"
   printf '%s\n' "hw.lcd.width=${size%x*}" "hw.lcd.height=${size#*x}" \
     "hw.lcd.density=$dpi" hw.ramSize=3072 disk.dataPartition.size=4G \
