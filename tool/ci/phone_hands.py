@@ -4,7 +4,9 @@ It opens the app, and integration_test/first_day_test.dart asks it for things
 over `adb reverse`. The test waits for each answer, so nothing is missed and
 nothing is guessed:
 
+    /opened         the app has just started: once, and never again
     /shot/home      save the whole phone screen to build/phone/home.png
+    /look           give the phone another look, as a new wallpaper does
     /mic            allow the microphone, as a parent would
     /notifications  allow notifications, as a parent would
     /offline        turn Wi-Fi and mobile data off
@@ -82,6 +84,31 @@ def shot(name: str) -> str:
             break
     png.write_bytes(picture)
     return f'{png.stat().st_size // 1024} KB'
+
+
+opened: list[bool] = []
+
+
+def first_time() -> str:
+    if opened:
+        raise RuntimeError('Android closed the app and opened it from its start: '
+                           + phone('logcat -b events -d | grep relaunch || true'))
+    opened.append(True)
+    return ''
+
+
+def look() -> str:
+    """The colours of a new wallpaper are an "overlay", and so are the buttons.
+
+    For any of them Android closes the open app and opens it from its start,
+    unless the app says it needs none of that (configure_android.py).
+    """
+    if API < 29:
+        return 'no overlays before Android 10'
+    for change in ('disable', 'enable'):
+        phone(f'cmd overlay {change} com.android.internal.systemui.navbar.threebutton')
+        time.sleep(4)
+    return ''
 
 
 def awake() -> bool:
@@ -193,7 +220,9 @@ def restart() -> str:
 
 
 DEEDS = {
+    'opened': first_time,
     'shot': shot,
+    'look': look,
     'mic': lambda: phone(f'pm grant {APP} android.permission.RECORD_AUDIO'),
     'notifications': lambda: phone(
         f'pm grant {APP} android.permission.POST_NOTIFICATIONS')

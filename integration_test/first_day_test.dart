@@ -107,6 +107,7 @@ void main() {
 
   testWidgets('a new family signs up, and the child memorises without internet',
       (t) async {
+    await outside('opened');
     await t.pumpWidget(ProviderScope(
       overrides: [
         childDraftProvider.overrideWith((_) => ChildDraft(
@@ -147,6 +148,8 @@ void main() {
     await tap(t, find.text('ابدأ أول درس'));
     await seen(t, find.byKey(const Key('listen_button')));
     await shot(t, 'lesson');
+    // تغيّرت خلفية الهاتف وألوانه والطفل في الدرس: يبقى في مكانه.
+    await outside('look');
     await tap(t, find.byKey(const Key('listen_button')));
     await seen(t, find.byKey(const Key('next_button')));
 
