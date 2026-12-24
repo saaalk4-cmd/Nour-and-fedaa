@@ -17,24 +17,61 @@ import 'package:buraq/features/stories/story_screens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 
 /// عدد آيات السور المستخدمة في القصص، للتحقق من المراجع.
 const _ayahCounts = {
+  2: 286,
+  3: 200,
+  7: 206,
   9: 129,
   11: 123,
+  12: 111,
+  14: 52,
   17: 111,
+  19: 98,
+  20: 135,
   21: 112,
+  22: 78,
+  26: 227,
+  27: 93,
   28: 88,
   33: 73,
+  34: 54,
   37: 182,
+  38: 88,
   53: 62,
   59: 24,
+  62: 11,
   68: 52,
   74: 56,
   93: 11,
   96: 19,
   105: 5,
   110: 3,
+};
+
+/// قصص الأنبياء الأولى (ورقة المراجعة 8)، وما بعدها مسودات ورقة المراجعة 16.
+const _anbiyaApproved = ['s_ibrahim', 's_musa_baby', 's_nuh', 's_yunus'];
+
+/// أسماء سور المسودات، ليُذكر في مصدر القصة كل سورة أُخذت منها.
+const _surahNames = {
+  2: 'البقرة',
+  3: 'آل عمران',
+  7: 'الأعراف',
+  11: 'هود',
+  12: 'يوسف',
+  14: 'إبراهيم',
+  19: 'مريم',
+  20: 'طه',
+  21: 'الأنبياء',
+  22: 'الحج',
+  26: 'الشعراء',
+  27: 'النمل',
+  28: 'القصص',
+  34: 'سبأ',
+  38: 'ص',
+  62: 'الجمعة',
 };
 
 /// رموز الأشخاص والأيدي والوجوه (وألوان البشرة) ممنوعة في القصص الدينية:
@@ -72,7 +109,7 @@ List<Story> _assetStories() => [
     ];
 
 /// قصة من الملفات كأنها مسودة لم يوافق عليها المراجع بعد، بلا صوت (كما تكون
-/// المسودات)، لاختبار معاينة المراجع بعد أن صارت قصص التطبيق كلها معتمدة.
+/// المسودات)، لاختبار معاينة المراجع بلا اعتماد على مسودة ستُعتمد يومًا.
 Story _asDraft(String id) {
   final j =
       jsonDecode(File('assets/content/stories/$id.json').readAsStringSync())
@@ -221,11 +258,11 @@ void main() {
   test('prophet stories are valid, sourced and approved by the reviewer', () {
     final stories = [
       for (final s in _assetStories())
-        if (s.sourceType == 'quran') s,
+        if (_anbiyaApproved.contains(s.id)) s,
     ];
-    expect(stories.map((s) => s.id),
-        ['s_ibrahim', 's_musa_baby', 's_nuh', 's_yunus']);
+    expect(stories.map((s) => s.id), _anbiyaApproved);
     for (final s in stories) {
+      expect(s.sourceType, 'quran', reason: s.id);
       // وافق عليها المراجع الشرعي (ورقة المراجعة 8، 9 ديسمبر 2026).
       expect(s.contentVerified, isTrue, reason: s.id);
       expect(s.sourceNote, contains('ورقة المراجعة 8'), reason: s.id);
@@ -239,6 +276,90 @@ void main() {
             reason: '${s.id}: ${a.surah}:${a.to}');
       }
     }
+  });
+
+  test('the new prophet stories are hidden drafts with a basis for each scene',
+      () {
+    final stories = [
+      for (final s in _assetStories())
+        if (s.sourceType == 'quran' && !_anbiyaApproved.contains(s.id)) s,
+    ];
+    expect(stories.map((s) => s.id), [
+      's_adam',
+      's_ayyub',
+      's_dawud',
+      's_isa',
+      's_kaaba',
+      's_musa_sea',
+      's_salih',
+      's_sulayman_1_naml',
+      's_sulayman_2_hudhud',
+      's_yusuf_1_bir',
+      's_yusuf_2_misr',
+      's_zakariya',
+    ]);
+    // أساس كل مشهد لورقة المراجعة 16: آياته، أو آيات أخرى بالمرجع تُطبع في الورقة.
+    final notes =
+        jsonDecode(File('content/drafts/stories/notes.json').readAsStringSync())
+            as Map<String, dynamic>;
+    for (final s in stories) {
+      // مسودات: لا تصل لأي طفل حتى يوافق المراجع الشرعي.
+      expect(s.contentVerified, isFalse, reason: s.id);
+      expect(s.sourceNote, contains('مسودة بانتظار المراجع الشرعي'),
+          reason: s.id);
+      expect(s.bands, {AgeBand.atfal, AgeBand.nashia}, reason: s.id);
+      for (final band in AgeBand.values) {
+        expect(s.visibleFor(band), isFalse, reason: '${s.id}: ${band.name}');
+      }
+      expect(s.lesson, isNotEmpty, reason: s.id);
+      // المرجع داخل السورة، والسورة مذكورة في مصدر القصة.
+      void check(AyahRef a) {
+        expect(a.to, lessThanOrEqualTo(_ayahCounts[a.surah]!),
+            reason: '${s.id}: ${a.surah}:${a.to}');
+        expect(s.sourceNote, contains('سورة ${_surahNames[a.surah]} '),
+            reason: '${s.id}: ${a.surah}');
+      }
+
+      final basis = notes[s.id] as Map<String, dynamic>;
+      for (final (i, sc) in s.scenes.indexed) {
+        // قرار المراجع: السرد كلام غير مباشر، فلا يُقرأ كأنه لفظ الآية اللي تحته.
+        expect(sc.narration ?? '', isNot(contains(':')), reason: s.id);
+        expect(sc.narration, isNotEmpty, reason: s.id);
+        if (sc.ayah case final a?) {
+          check(a);
+        } else {
+          expect(basis['${i + 1}'], isNotNull,
+              reason: '${s.id} مشهد ${i + 1}: بلا آيات ولا أساس');
+        }
+      }
+      for (final MapEntry(:key, :value) in basis.entries) {
+        expect(int.parse(key), inInclusiveRange(1, s.scenes.length),
+            reason: '${s.id}: ملاحظة لمشهد غير موجود');
+        final note = value as Map<String, dynamic>;
+        expect(note['note'], isNotEmpty, reason: '${s.id} مشهد $key');
+        for (final a in note['ayahs'] as List? ?? const []) {
+          check(AyahRef.fromJson(a as Map<String, dynamic>));
+        }
+      }
+    }
+  });
+
+  test('prophet stories are shelved in their well-known order', () {
+    final all = _assetStories();
+    final anbiya = StoryCollection.anbiya.storiesOf(all).map((s) => s.id);
+    // كل قصة نبي في الترتيب مرة واحدة، ولا اسم في الترتيب بلا قصة.
+    expect(anbiya, anbiyaOrder);
+    expect(anbiyaOrder.toSet(), hasLength(anbiyaOrder.length));
+    // قصة بلا مكان في الترتيب تأتي آخر القسم ولا تختفي.
+    final extra = Story.fromJson({..._json(), 'id': 'a_new'});
+    expect(StoryCollection.anbiya.storiesOf([extra, ...all]).last.id, 'a_new');
+    // الرف كله: الأقسام بترتيبها، وكل قصة مرة واحدة.
+    final shelf = StoryCollection.onShelf(all);
+    expect(shelf, hasLength(all.length));
+    expect(shelf.map((s) => s.id).toSet(), hasLength(all.length));
+    expect(shelf.map((s) => s.collection.index).toList(),
+        [...shelf.map((s) => s.collection.index)]..sort());
+    expect(shelf.first.id, 's_adam');
   });
 
   test('Seerah stories are valid, sourced and approved by the reviewer', () {
@@ -494,8 +615,9 @@ void main() {
       's_yunus',
     ]);
     expect(teens.read().value, isEmpty);
-    // كل قصص التطبيق معتمدة الآن، فالمراجع لا يرى غير ما يراه الأطفال.
-    expect(all.read().value!.length, 22);
+    // المراجع يرى معها مسودات «قصص الأنبياء» الاثنتي عشرة (ورقة المراجعة 16).
+    expect(all.read().value!.length, 22 + 12);
+    expect(all.read().value!.where((s) => !s.contentVerified), hasLength(12));
   });
 
   testWidgets('a drawn tale shows its pictures and ends with its lesson',
@@ -571,7 +693,8 @@ void main() {
     // وقصص الأنبياء والسيرة والصحابة بلا رسوم فغلافها أيقونة.
     const drawn = {'s_dove_ant', 's_elephant_spring', 's_tortoise_rabbit'};
     final sections = {
-      StoryCollection.anbiya: ['s_ibrahim', 's_musa_baby', 's_nuh', 's_yunus'],
+      // بترتيب القصص المشهور لا بترتيب الملفات، وبلا المسودات.
+      StoryCollection.anbiya: ['s_nuh', 's_ibrahim', 's_musa_baby', 's_yunus'],
       // قصص السيرة السبع، ثم قصص الصحابة الثماني في قسمها.
       StoryCollection.seerah: [
         for (final n in [
@@ -634,7 +757,7 @@ void main() {
           for (var i = 1; i <= count; i++)
             Ayah(number: i, numberInSurah: i, text: 'آية $n:$i', audioUrl: ''),
         ]);
-    // قصص التطبيق كلها معتمدة الآن: نعاين قصة الهجرة كأنها مسودة جديدة.
+    // نعاين قصة الهجرة كأنها مسودة جديدة.
     final stories = _withDraft('s_seerah_5_hijra');
     final overrides = [
       allStoriesProvider.overrideWith((_) async => stories),
@@ -652,7 +775,7 @@ void main() {
     ));
     await _settle(t);
     final tile = find.byKey(const Key('story_s_seerah_5_hijra'));
-    await t.scrollUntilVisible(tile, 120);
+    await t.scrollUntilVisible(tile, 120, maxScrolls: 100);
     expect(find.descendant(of: tile, matching: find.text('مسودة')),
         findsOneWidget);
     // «قصص الصحابة» في قسمها بعد السيرة، معتمدة بلا شارة «مسودة».
@@ -783,6 +906,132 @@ void main() {
     for (final s in _assetStories()) {
       if (!s.contentVerified) expect(s.narrated, isFalse, reason: s.id);
     }
+  });
+
+  test('the next story is the first unread one after it on the shelf', () {
+    final onShelf = [
+      for (final id in ['a', 'b', 'c'])
+        Story.fromJson({..._json(verified: true), 'id': id}),
+    ];
+    String? after(String id, [List<String> done = const []]) =>
+        StoryShelf(done).nextAfter(id, onShelf)?.id;
+    expect(after('a'), 'b');
+    expect(after('a', ['b']), 'c');
+    // بعد آخر الرف نرجع لأول قصة لم يقرأها.
+    expect(after('c', ['c']), 'a');
+    expect(after('c', ['a', 'c']), 'b');
+    // قرأها كلها: لا اقتراح (والقصة نفسها ليست اقتراحًا).
+    expect(after('b', ['a', 'c']), isNull);
+    expect(after('b', ['a', 'b', 'c']), isNull);
+    // قصة ليست على رفّ الطفل (فئة أخرى): أول ما لم يقرأ.
+    expect(after('x', ['a']), 'b');
+    expect(const StoryShelf().nextAfter('a', const []), isNull);
+  });
+
+  testWidgets('the end page offers the next unread story', (t) async {
+    final settings = _MemSettings();
+    final stories = [
+      for (final s in _assetStories())
+        if (s.visibleFor(AgeBand.nashia)) s,
+    ];
+    // كما في التطبيق: الرف، ثم القصة فوقه.
+    final router = GoRouter(routes: [
+      GoRoute(path: '/', builder: (_, __) => const Text('الرف')),
+      GoRoute(
+          path: '/story/:id',
+          builder: (_, state) => Directionality(
+              textDirection: TextDirection.rtl,
+              child: StoryScreen(storyId: state.pathParameters['id']!))),
+    ]);
+    addTearDown(router.dispose);
+    // قرأ قصة إبراهيم عليه السلام من قبل، فالتالية بعد نوح عليه السلام هي موسى.
+    settings.data[StoryShelf.key(1)] = const StoryShelf(['s_ibrahim']).encode();
+    await t.pumpWidget(ProviderScope(
+      overrides: [
+        settingsRepositoryProvider.overrideWithValue(settings),
+        lessonAudioProvider.overrideWithValue(_Audio()),
+        quranPlayerProvider.overrideWithValue(_Quran()),
+        selectedChildProvider.overrideWith((_) async => _kid(9)),
+        surahProvider.overrideWith(
+            (_, n) async => Surah(number: n, name: 'سورة $n', ayahs: const [])),
+        storiesProvider.overrideWith((_, __) async => stories),
+        storyProvider.overrideWith(
+            (_, id) async => _assetStories().firstWhere((s) => s.id == id)),
+      ],
+      child: MaterialApp.router(routerConfig: router),
+    ));
+    await _settle(t);
+    router.push('/story/s_nuh');
+    await _settle(t);
+    final card = find.byKey(const Key('story_next_up'));
+    expect(card, findsNothing);
+    for (var i = 0; i < 6; i++) {
+      await t.tap(find.byKey(const Key('story_next')));
+      await _settle(t);
+    }
+    expect(find.text('انتهت القصة'), findsOneWidget);
+    expect(t.widget<Text>(find.byKey(const Key('story_next_up_title'))).data,
+        'موسى عليه السلام في النهر');
+    expect(StoryShelf.decode(settings.data[StoryShelf.key(1)]).done,
+        ['s_ibrahim', 's_nuh']);
+    await t.ensureVisible(card);
+    await _settle(t);
+    await t.tap(card);
+    await _settle(t);
+    // فُتحت القصة التالية من أولها مكان القديمة.
+    expect(find.widgetWithText(AppBar, 'موسى عليه السلام في النهر'),
+        findsOneWidget);
+    expect(
+        t.widget<Text>(find.byKey(const Key('story_counter'))).data, '1 من 8');
+    // والرجوع منها للرف مباشرة، لا للقصة التي انتهت.
+    router.pop();
+    await _settle(t);
+    expect(find.text('الرف'), findsOneWidget);
+    expect(find.byType(StoryScreen), findsNothing);
+  });
+
+  testWidgets('no next story for a draft or when every story is read',
+      (t) async {
+    Future<void> end(String id,
+        {required List<String> read, bool draft = false}) async {
+      final settings = _MemSettings();
+      settings.data[StoryShelf.key(1)] = StoryShelf(read).encode();
+      final story =
+          draft ? _asDraft(id) : _assetStories().firstWhere((s) => s.id == id);
+      await t.pumpWidget(ProviderScope(
+        key: UniqueKey(),
+        overrides: [
+          settingsRepositoryProvider.overrideWithValue(settings),
+          lessonAudioProvider.overrideWithValue(_Audio()),
+          quranPlayerProvider.overrideWithValue(_Quran()),
+          selectedChildProvider.overrideWith((_) async => _kid(9)),
+          storiesProvider.overrideWith((_, __) async => [
+                for (final s in _assetStories())
+                  if (s.visibleFor(AgeBand.nashia)) s,
+              ]),
+          storyProvider.overrideWith((_, __) async => story),
+        ],
+        child: MaterialApp(
+          home: Directionality(
+              textDirection: TextDirection.rtl,
+              child: StoryScreen(storyId: id)),
+        ),
+      ));
+      await _settle(t);
+      for (var i = 0; i < story.scenes.length; i++) {
+        await t.tap(find.byKey(const Key('story_next')));
+        await _settle(t);
+      }
+      expect(find.text('انتهت القصة'), findsOneWidget);
+    }
+
+    final all = [for (final s in _assetStories()) s.id];
+    await end('s_dove_ant', read: const []);
+    expect(find.byKey(const Key('story_next_up')), findsOneWidget);
+    await end('s_dove_ant', read: all);
+    expect(find.byKey(const Key('story_next_up')), findsNothing);
+    await end('s_dove_ant', read: const [], draft: true);
+    expect(find.byKey(const Key('story_next_up')), findsNothing);
   });
 
   test('the story shelf keeps finished stories, newest last', () {

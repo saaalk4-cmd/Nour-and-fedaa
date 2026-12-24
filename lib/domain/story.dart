@@ -66,6 +66,27 @@ class StoryScene {
   }
 }
 
+/// قصص الأنبياء عليهم السلام بترتيبها المشهور في كتب القصص، ليقرأها الطفل
+/// متسلسلة. ترتيب عرض فقط: لا نذكر للطفل تاريخًا ولا نجزم بما لم يثبت.
+const anbiyaOrder = [
+  's_adam',
+  's_nuh',
+  's_salih',
+  's_ibrahim',
+  's_kaaba',
+  's_yusuf_1_bir',
+  's_yusuf_2_misr',
+  's_ayyub',
+  's_musa_baby',
+  's_musa_sea',
+  's_dawud',
+  's_sulayman_1_naml',
+  's_sulayman_2_hudhud',
+  's_yunus',
+  's_zakariya',
+  's_isa',
+];
+
 /// أقسام رفّ القصص، بترتيب ظهورها في شاشة القصص.
 enum StoryCollection {
   anbiya('قصص الأنبياء', '🌟'),
@@ -92,6 +113,31 @@ enum StoryCollection {
       _ => tales,
     };
   }
+
+  /// قصص هذا القسم من [all] بترتيب الرفّ: الأنبياء بـ[anbiyaOrder]، والباقي
+  /// بترتيب ملفاته.
+  List<Story> storiesOf(Iterable<Story> all) {
+    final mine = [
+      for (final s in all)
+        if (s.collection == this) s,
+    ];
+    if (this != anbiya) return mine;
+    int rank(Story s) {
+      final i = anbiyaOrder.indexOf(s.id);
+      return i < 0 ? anbiyaOrder.length : i;
+    }
+
+    return mine
+      ..sort((a, b) {
+        final d = rank(a).compareTo(rank(b));
+        return d != 0 ? d : a.id.compareTo(b.id);
+      });
+  }
+
+  /// كل القصص بترتيب شاشة القصص: قسمًا بعد قسم.
+  static List<Story> onShelf(Iterable<Story> all) => [
+        for (final c in values) ...c.storiesOf(all),
+      ];
 }
 
 /// قصة مصوّرة. لا تظهر للأطفال إلا بعد موافقة المراجع الشرعي.

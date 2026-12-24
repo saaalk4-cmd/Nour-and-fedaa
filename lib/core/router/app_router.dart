@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -128,8 +129,10 @@ final routerProvider = Provider<GoRouter>((ref) {
               OccasionScreen(id: state.pathParameters['id']!, preview: true)),
       GoRoute(
           path: '/story/:id',
-          builder: (_, state) =>
-              StoryScreen(storyId: state.pathParameters['id']!)),
+          // مفتاح لكل قصة: «القصة التالية» تبدأ من أولها ولو فُتحت برابط مباشر.
+          builder: (_, state) => StoryScreen(
+              key: ValueKey('story_${state.pathParameters['id']}'),
+              storyId: state.pathParameters['id']!)),
       GoRoute(path: '/recite', builder: (_, __) => const ReciteSurahsScreen()),
       GoRoute(path: '/ramadan', builder: (_, __) => const RamadanScreen()),
       GoRoute(path: '/review', builder: (_, __) => const ReviewTodayScreen()),

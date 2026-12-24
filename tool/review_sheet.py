@@ -11,7 +11,8 @@
 ومسودات القصص: python3 -I tool/review_sheet.py stories
 لكل مشهد: السرد، ونص الآيات من المصحف (quran-uthmani) والتفسير الميسّر كما يرسلهما
 AlQuran Cloud بالمرجع (لا يُكتب نص قرآني يدويًا)، وأساس المشاهد التي بلا آيات من
-content/drafts/stories/notes.json، مع تعليم ما يحتاج قرار المراجع.
+content/drafts/stories/notes.json، مع تعليم ما يحتاج قرار المراجع. وآيات الأساس
+(ayahs) التي لا تُعرض في القصة تُطبع هنا بنصها وتفسيرها، ليراجع عليها.
 """
 import importlib.util, json, os, sys
 
@@ -28,6 +29,7 @@ def _hadith_quote(hid):
 
 def stories():
     import urllib.request
+    from concurrent.futures import ThreadPoolExecutor
 
     cache = {}
 
@@ -39,16 +41,47 @@ def stories():
                 cache[key] = json.load(r)['data']
         return cache[key]
 
+    def prefetch(refs):
+        """يجلب كل الآيات وتفسيرها معًا (ثمانية طلبات في المرة) بدل طلب بعد طلب."""
+        want = {(r['surah'], n, e) for r in refs for n in range(r['from'], r['to'] + 1)
+                for e in ('quran-uthmani', 'ar.muyassar')}
+        with ThreadPoolExecutor(8) as pool:
+            list(pool.map(lambda k: ayah(*k), sorted(want)))
+
     # البسملة من الفاتحة نفسها، كما يفعل التطبيق، لتُحذف من أول آية في السورة.
     basmala = ayah(1, 1, 'quran-uthmani')['text'].replace('﻿', '').strip()
     notes = json.load(open(os.path.join(ROOT, 'content/drafts/stories/notes.json'), encoding='utf-8'))
     folder = os.path.join(ROOT, 'assets/content/stories')
-    out, i = [], 0
-    for name in sorted(os.listdir(folder)):
-        d = json.load(open(os.path.join(folder, name), encoding='utf-8'))
-        if d.get('content_verified'):
-            continue
-        i += 1
+
+    def verses(ref, scene, shown):
+        """سطور آيات المرجع بنصها من المصحف، ثم التفسير الميسّر (مرة واحدة في القصة)."""
+        texts, meanings = [], []
+        for n in range(ref['from'], ref['to'] + 1):
+            t = ayah(ref['surah'], n, 'quran-uthmani')
+            s = t['text'].replace('﻿', '').strip()
+            if n == 1 and s.startswith(basmala + ' '):
+                s = s[len(basmala) + 1:]
+            texts.append(f'{s} ﴿{n}﴾')
+            m = ayah(ref['surah'], n, 'ar.muyassar')['text'].strip()
+            if m not in meanings:
+                meanings.append(m)
+        span = str(ref['from']) if ref['from'] == ref['to'] else f'{ref["from"]}–{ref["to"]}'
+        lines = [f'   > {" ".join(texts)} ({t["surah"]["name"]} {span})']
+        for m in meanings:
+            if m in shown:
+                lines.append(f'   التفسير الميسّر: نفسه في المشهد {shown[m]}.')
+            else:
+                shown[m] = scene
+                lines.append(f'   التفسير الميسّر: {m}')
+        return lines
+
+    drafts = [d for name in sorted(os.listdir(folder))
+              for d in [json.load(open(os.path.join(folder, name), encoding='utf-8'))]
+              if not d.get('content_verified')]
+    prefetch([sc['ayah'] for d in drafts for sc in d['scenes'] if sc.get('ayah')]
+             + [r for d in drafts for n in notes.get(d['id'], {}).values() for r in n.get('ayahs', [])])
+    out = []
+    for i, d in enumerate(drafts, 1):
         story_notes = notes.get(d['id'], {})
         shown = {}  # التفسير الميسّر يجمع آيات متتالية في نص واحد؛ لا نكرره في القصة نفسها.
         quoted = {}  # وكذلك نص الحديث: يُطبع مرة في أول مشهد يستند إليه.
@@ -63,31 +96,15 @@ def stories():
             out.append(f'{k}. {sc["emoji"]} {sc["narration"]}')
             ref = sc.get('ayah')
             if ref:
-                texts, meanings = [], []
-                for n in range(ref['from'], ref['to'] + 1):
-                    t = ayah(ref['surah'], n, 'quran-uthmani')
-                    s = t['text'].replace('﻿', '').strip()
-                    if n == 1 and s.startswith(basmala + ' '):
-                        s = s[len(basmala) + 1:]
-                    texts.append(f'{s} ﴿{n}﴾')
-                    m = ayah(ref['surah'], n, 'ar.muyassar')['text'].strip()
-                    if m not in meanings:
-                        meanings.append(m)
-                span = str(ref['from']) if ref['from'] == ref['to'] else f'{ref["from"]}–{ref["to"]}'
-                surah_name = t['surah']['name']
-                out.append(f'   > {" ".join(texts)} ({surah_name} {span})')
-                for m in meanings:
-                    if m in shown:
-                        out.append(f'   التفسير الميسّر: نفسه في المشهد {shown[m]}.')
-                    else:
-                        shown[m] = k
-                        out.append(f'   التفسير الميسّر: {m}')
+                out += verses(ref, k, shown)
             note = story_notes.get(str(k))
             if note:
                 if note.get('flag'):
                     out.append(f'   ⚠️ يحتاج قرارك: {note["note"]}')
                 else:
                     out.append(f'   الأساس: {note["note"]}')
+                for basis in note.get('ayahs', []):
+                    out += verses(basis, k, shown)
                 if hid := note.get('hadith'):
                     if hid in quoted:
                         out.append(f'   نص الحديث في المشهد {quoted[hid]}.')

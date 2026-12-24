@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'story.dart';
+
 /// القصص التي أتمّها الطفل (وصل لصفحة النهاية)، الأحدث آخرًا.
 /// تُحفظ على الجهاز فقط، وتُحذف مع الطفل.
 class StoryShelf {
@@ -17,6 +19,17 @@ class StoryShelf {
           if (d != id) d,
         id,
       ]);
+
+  /// القصة التالية للطفل بعد [id]: أول قصة لم يُتمّها بعدها على الرفّ [onShelf]
+  /// (وبعد آخره نرجع لأوله)، أو null إن أتمّها كلها.
+  Story? nextAfter(String id, List<Story> onShelf) {
+    final at = onShelf.indexWhere((s) => s.id == id);
+    for (var i = 1; i <= onShelf.length; i++) {
+      final s = onShelf[(at + i) % onShelf.length];
+      if (s.id != id && !has(s.id)) return s;
+    }
+    return null;
+  }
 
   String encode() => jsonEncode({'v': 1, 'done': done});
 

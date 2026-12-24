@@ -135,16 +135,9 @@ class StoriesScreen extends ConsumerWidget {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('تعذّر تحميل القصص\n$e')),
         data: (list) {
-          // أقسام الرفّ بترتيبها، وكل قسم بقصصه بترتيب ملفاتها.
+          // أقسام الرفّ بترتيبها، وكل قسم بقصصه بترتيبها فيه.
           final groups = [
-            for (final c in StoryCollection.values)
-              (
-                c,
-                [
-                  for (final s in list)
-                    if (s.collection == c) s
-                ]
-              ),
+            for (final c in StoryCollection.values) (c, c.storiesOf(list)),
           ].where((g) => g.$2.isNotEmpty);
           return CustomScrollView(
             slivers: [
@@ -1133,6 +1126,7 @@ class _EndView extends StatelessWidget {
               textAlign: TextAlign.center,
               style:
                   TextStyle(color: _ink.withValues(alpha: 0.55), fontSize: 13)),
+          _NextStory(story: story),
           const SizedBox(height: 18),
           Tactile(
             tapKey: const Key('story_done'),
@@ -1147,6 +1141,97 @@ class _EndView extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// «القصة التالية» في صفحة النهاية: أول قصة بعدها على الرفّ لم يقرأها الطفل.
+/// لا تظهر في معاينة المسودات، ولا لمن قرأ القصص كلها.
+class _NextStory extends ConsumerWidget {
+  const _NextStory({required this.story});
+
+  final Story story;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final kid = ref.watch(selectedChildProvider).valueOrNull;
+    final band = kid?.band();
+    if (kid == null || band == null || !story.contentVerified) {
+      return const SizedBox.shrink();
+    }
+    final shelf = ref.watch(storyShelfProvider(kid.id)).valueOrNull;
+    final stories = ref.watch(storiesProvider(band)).valueOrNull;
+    if (shelf == null || stories == null) return const SizedBox.shrink();
+    final next = shelf.nextAfter(story.id, StoryCollection.onShelf(stories));
+    if (next == null) return const SizedBox.shrink();
+    void open() => context.pushReplacement('/story/${next.id}');
+    return Padding(
+      padding: const EdgeInsets.only(top: 18),
+      child: Semantics(
+        container: true,
+        button: true,
+        label: 'القصة التالية، ${next.title}',
+        excludeSemantics: true,
+        // excludeSemantics يحذف نقرة Tactile، فنعيدها لقارئ الشاشة.
+        onTap: open,
+        child: Tactile(
+          tapKey: const Key('story_next_up'),
+          color: Colors.white,
+          border: const Color(0xFFE3DCCB),
+          gradient: false,
+          padding: const EdgeInsets.all(10),
+          onTap: open,
+          child: Row(
+            children: [
+              SizedBox(width: 62, height: 62, child: _miniCover(next)),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('القصة التالية',
+                        style: TextStyle(
+                            color: _ink.withValues(alpha: 0.65),
+                            fontSize: 14,
+                            fontWeight: FontWeight.w700)),
+                    Text(next.title,
+                        key: const Key('story_next_up_title'),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                            color: _ink,
+                            fontSize: 18,
+                            height: 1.3,
+                            fontWeight: FontWeight.w800)),
+                  ],
+                ),
+              ),
+              const Icon(Icons.arrow_forward_rounded,
+                  color: AppColors.gold, size: 28),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// غلاف صغير: رسمة أول مشهد، أو رمز القصة على ألوانها.
+  Widget _miniCover(Story s) {
+    final image = s.scenes.first.image;
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(16),
+      child: image != null
+          ? Image.asset(image, cacheWidth: 186, fit: BoxFit.cover)
+          : DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: _Cover.paletteFor(s),
+                ),
+              ),
+              child: Center(child: EmojiOrText(s.icon, size: 38)),
+            ),
     );
   }
 }
