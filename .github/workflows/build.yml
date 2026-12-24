@@ -14,10 +14,10 @@ on:
         description: "تجربة على هاتف أندرويد فقط، من غير بناء النسخ"
         type: boolean
         default: false
-      phone_gpu:
-        description: "طريقة الرسم في الهاتف التجريبي (emulator -gpu)"
+      phones:
+        description: "الهواتف التجريبية بدل الهاتفين المعتادين (JSON، انظر job phone)"
         type: string
-        default: swiftshader_indirect
+        default: ""
 
 jobs:
   # مرة واحدة ومن غير كمبيوتر: يعمل مفتاح الرفع على GitHub نفسه بكلمة السر اللي في
@@ -173,6 +173,8 @@ jobs:
   # رحلة أسرة جديدة على هاتفين حقيقيَّي النظام: قديم بشاشة صغيرة وبلا خدمات
   # Google، وحديث. بالإضافات الحقيقية كلها (الملفات والصوت والإنترنت)، وبحساب
   # محلي فلا يُنشأ شيء في Firebase. اللقطات في ملف phone-….
+  # في inputs.phones هواتف غيرهما، ولكل هاتف إن لزم gpu وflags وchannel وshots
+  # (انظر tool/ci/phone.sh).
   phone:
     needs: walk-app
     runs-on: ubuntu-latest
@@ -180,23 +182,30 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { api: 24, size: 720x1280, dpi: 320 }
-          - { api: 36, size: 1080x2400, dpi: 420 }
+        phone: >-
+          ${{ fromJSON(inputs.phones || '[
+          {"api": 24, "size": "720x1280", "dpi": 320},
+          {"api": 36, "size": "1080x2400", "dpi": 420}]') }}
+    env:
+      API: ${{ matrix.phone.api }}
+      SIZE: ${{ matrix.phone.size }}
+      DPI: ${{ matrix.phone.dpi }}
+      GPU: ${{ matrix.phone.gpu }}
+      FLAGS: ${{ matrix.phone.flags }}
+      CHANNEL: ${{ matrix.phone.channel }}
+      SHOTS: ${{ matrix.phone.shots }}
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/flutter-android
       - uses: actions/download-artifact@v4
         with:
           name: walk-apk
-      - run: bash tool/ci/phone.sh start ${{ matrix.api }} ${{ matrix.size }} ${{ matrix.dpi }} $GPU
-        env:
-          GPU: ${{ inputs.phone_gpu }}
+      - run: bash tool/ci/phone.sh start "$API" "$SIZE" "$DPI"
       - run: bash tool/ci/phone.sh walk app-debug.apk
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: phone-${{ matrix.api }}
+          name: phone-${{ matrix.phone.api }}-${{ strategy.job-index }}
           path: build/phone
           retention-days: 7
 

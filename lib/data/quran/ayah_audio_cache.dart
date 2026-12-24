@@ -8,6 +8,9 @@ import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 
+import 'quran_client.dart';
+import 'quran_source.dart';
+
 /// تلاوة الآيات محفوظة على الهاتف، لتعمل بلا إنترنت أو بإنترنت ضعيف.
 ///
 /// كل آية تُنزَّل مرة واحدة: حين يسمعها الطفل أول مرة ([ready])، أو قبلها
@@ -19,9 +22,9 @@ class AyahAudioCache {
     http.Client? client,
     this.maxBytes = 80 * 1024 * 1024,
     this.stall = const Duration(seconds: 8),
-    this.patience = const Duration(seconds: 20),
+    this.patience = const Duration(seconds: 40),
   })  : _baseDir = baseDir ?? getApplicationSupportDirectory,
-        _client = client ?? http.Client();
+        _client = client ?? quranClient();
 
   final Future<Directory> Function() _baseDir;
   final http.Client _client;
@@ -34,7 +37,7 @@ class AyahAudioCache {
   /// أطول انتظار بلا وصول أي جزء من الآية.
   final Duration stall;
 
-  /// أطول انتظار لتنزيل آية قبل تشغيلها من رابطها مباشرة.
+  /// أطول انتظار لآية تصل ببطء.
   final Duration patience;
 
   /// ما يُنزَّل الآن: من يطلب الآية نفسها ينتظر التنزيل الجاري ولا يبدأ غيره.
@@ -57,15 +60,15 @@ class AyahAudioCache {
     return await f.exists() && await f.length() > 0 ? f : null;
   }
 
-  /// الآية جاهزة للتشغيل من الهاتف، وتُنزَّل أولًا إن لم تكن محفوظة. وإن تعذّر
-  /// ذلك أو طال فالرابط نفسه، ويبثّه المشغّل مباشرة.
+  /// الآية جاهزة للتشغيل من الهاتف، وتُنزَّل أولًا إن لم تكن محفوظة. ويرمي خطأ إن
+  /// لم تصل. وإن لم يجد الهاتف مكانًا لحفظها فالرابط نفسه، ويبثّه المشغّل.
   Future<String> ready(String url) async {
     try {
       final f = await _saved(url) ?? await _download(url).timeout(patience);
-      if (f == null) return url;
+      if (f == null) throw QuranDataException('لا تلاوة عند المصدر: $url');
       await _touch(f);
       return f.path;
-    } catch (_) {
+    } on FileSystemException {
       return url;
     }
   }

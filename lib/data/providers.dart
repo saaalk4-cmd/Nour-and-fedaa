@@ -222,8 +222,13 @@ final quranSourceProvider = Provider<QuranSource>((_) => CachingQuranSource(
 
 final ayahAudioCacheProvider = Provider((_) => AyahAudioCache());
 
+/// يزيد كلما انقطعت تلاوة لأن صوتها تعذّر، فيقولها [RecitationNotice].
+final recitationFailedProvider = StateProvider((_) => 0);
+
 final quranPlayerProvider = Provider<QuranPlayer>((ref) {
-  final p = AudioQuranPlayer(cache: ref.watch(ayahAudioCacheProvider));
+  final p = AudioQuranPlayer(
+      cache: ref.watch(ayahAudioCacheProvider),
+      onFailed: () => ref.read(recitationFailedProvider.notifier).state++);
   ref.onDispose(p.stop);
   return p;
 });

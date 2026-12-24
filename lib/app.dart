@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'core/widgets/phone_width.dart';
+import 'core/widgets/recitation_notice.dart';
 import 'core/widgets/usage_tracker.dart';
 
 /// إعدادات الراحة من ركن الوالدين، تُقرأ عند التشغيل وتتغير فورًا.
@@ -41,7 +42,10 @@ class BuraqApp extends ConsumerWidget {
           ),
           child: PortraitPhones(
             child: UsageTracker(
-                child: PhoneWidth(child: child ?? const SizedBox())),
+              child: RecitationNotice(
+                child: PhoneWidth(child: child ?? const SizedBox()),
+              ),
+            ),
           ),
         );
       },

@@ -4,6 +4,7 @@
 |---|---|---|
 | صور الإيموجي 3D في `assets/emoji/` | Fluent Emoji من Microsoft (حزمة `@lobehub/fluent-emoji-3d` على npm) | MIT |
 | خط Baloo Bhaijaan 2 في `assets/fonts/` | Ek Type | OFL |
+| شهادة ISRG Root X1 في `lib/data/quran/quran_client.dart` | Let's Encrypt (letsencrypt.org/certificates)، ومعاها بيشتغل موقع التلاوة على أندرويد 7.0 | شهادة عامة منشورة للاستخدام |
 
 صور الإيموجي بتتولّد بـ `python3 tool/emoji3d.py <مجلد assets في الحزمة>`: السكربت بيجمع الإيموجي المستخدم في المحتوى والكود بس، ويصغّره لـ160 بكسل.
 

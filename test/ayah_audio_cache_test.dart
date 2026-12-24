@@ -81,39 +81,39 @@ void main() {
     expect(cdn.asked, [_ayah(1), _ayah(2)]);
   });
 
-  test('when it cannot be saved, it plays from its link', () async {
+  test('an ayah that does not arrive says so, and saves nothing', () async {
     final c = cache(
         stall: const Duration(milliseconds: 60),
         patience: const Duration(milliseconds: 60));
-    // لا إنترنت.
-    cdn.odd[_ayah(1)] = () => throw const SocketException('offline');
-    expect(await c.ready(_ayah(1)), _ayah(1));
-    // غير موجودة عند المصدر.
-    cdn.odd[_ayah(2)] = () => http.Response('', 404);
-    expect(await c.ready(_ayah(2)), _ayah(2));
-    // صفحة دخول شبكة عامة مكان الصوت: لا تُحفظ على أنها تلاوة.
-    cdn.odd[_ayah(3)] = () => http.Response('<html>login</html>', 200,
-        headers: {'content-type': 'text/html; charset=utf-8'});
-    expect(await c.ready(_ayah(3)), _ayah(3));
-    // رد فارغ.
-    cdn.odd[_ayah(4)] = () => http.Response.bytes(const [], 200);
-    expect(await c.ready(_ayah(4)), _ayah(4));
-    // اتصال معلّق لا يصل منه شيء.
-    cdn.odd[_ayah(5)] = () => Completer<http.Response>().future;
-    expect(await c.ready(_ayah(5)), _ayah(5));
+    final odd = <FutureOr<http.Response> Function()>[
+      () => throw const SocketException('offline'),
+      // غير موجودة عند المصدر.
+      () => http.Response('', 404),
+      // صفحة دخول شبكة عامة مكان الصوت: لا تُحفظ على أنها تلاوة.
+      () => http.Response('<html>login</html>', 200,
+          headers: {'content-type': 'text/html; charset=utf-8'}),
+      () => http.Response.bytes(const [], 200),
+      // اتصال معلّق لا يصل منه شيء.
+      () => Completer<http.Response>().future,
+    ];
+    for (final (i, answer) in odd.indexed) {
+      cdn.odd[_ayah(i)] = answer;
+      await expectLater(c.ready(_ayah(i)), throwsException, reason: '$i');
+    }
     expect(files(), isEmpty);
     // وحين يعود الاتصال تُحفظ.
     cdn.odd.clear();
-    expect(await c.ready(_ayah(1)), startsWith(dir.path));
-    // هاتف بلا مجلد تخزين.
+    expect(await c.ready(_ayah(0)), startsWith(dir.path));
+  });
+
+  test('a phone with nowhere to save plays from the link', () async {
     final none = AyahAudioCache(
         baseDir: () async => throw const FileSystemException('none'),
         client: cdn.client);
-    final before = cdn.asked.length;
     expect(await none.ready(_ayah(1)), _ayah(1));
     expect(await none.prefetch([_ayah(1)]), 0);
     expect(await none.hasAll([_ayah(1)]), isFalse);
-    expect(cdn.asked, hasLength(before));
+    expect(cdn.asked, isEmpty);
   });
 
   test('getting ahead downloads only what is missing', () async {

@@ -57,7 +57,6 @@ class SurahPractice {
     this.range,
     this.covered = false,
     required this.onHeard,
-    required this.onFailed,
   });
 
   /// رقما أول آية وآخر آية في المقطع (null = السورة كلها).
@@ -66,9 +65,6 @@ class SurahPractice {
 
   /// انتهت التلاوة وقد سمع الطفل كل آيات المقطع، متصلة أو على مرات.
   final VoidCallback onHeard;
-
-  /// توقفت التلاوة قبل آخر المقطع لأن الصوت تعذّر.
-  final VoidCallback onFailed;
 }
 
 class _SurahStepViewState extends ConsumerState<SurahStepView> {
@@ -211,12 +207,9 @@ class _SurahStepViewState extends ConsumerState<SurahStepView> {
       _playing = false;
       _current = null;
     });
-    if (widget.practice case final p?) {
-      if (reached < urls.length - 1) {
-        p.onFailed();
-      } else if (_heard.where((i) => i >= 0).length == _shown(s).length) {
-        p.onHeard();
-      }
+    if (reached == urls.length - 1 &&
+        _heard.where((i) => i >= 0).length == _shown(s).length) {
+      widget.practice?.onHeard();
     }
     widget.onDone();
   }

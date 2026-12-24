@@ -4,12 +4,15 @@ integration_test/first_day_test.dart asks for it over `adb reverse`, and waits
 for the answer, so nothing is missed and nothing is guessed:
 
     /shot/home    save the whole phone screen to build/phone/home.png
+                  (SHOTS=console: taken by the emulator, not by Android;
+                  SHOTS=none: no pictures)
     /mic          allow the microphone, as a parent would
     /offline      turn Wi-Fi and mobile data off
     /online       turn them back on
 
     python3 tool/ci/phone_hands.py 8765 build/phone
 """
+import os
 import re
 import subprocess
 import sys
@@ -29,9 +32,14 @@ class Hands(BaseHTTPRequestHandler):
 
     def work(self, what: str) -> str:
         if shot := re.fullmatch(r'shot/(\w+)', what):
-            png = adb('exec-out', 'screencap', '-p')
-            (self.out / f'{shot[1]}.png').write_bytes(png)
-            return f'{len(png) // 1024} KB'
+            how, png = os.environ.get('SHOTS'), self.out / f'{shot[1]}.png'
+            if how == 'none':
+                return 'no picture'
+            if how == 'console':
+                adb('emu', 'screenrecord', 'screenshot', str(png.resolve()))
+            else:
+                png.write_bytes(adb('exec-out', 'screencap', '-p'))
+            return f'{png.stat().st_size // 1024} KB'
         if what == 'mic':
             adb('shell', 'pm', 'grant', APP, 'android.permission.RECORD_AUDIO')
         elif what in ('offline', 'online'):

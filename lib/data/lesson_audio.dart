@@ -61,7 +61,10 @@ class AssetLessonAudio implements LessonAudio, AudioProgress {
       final rel = path.startsWith('assets/') ? path.substring(7) : path;
       await _p.stop();
       if (clip.isCompleted) return;
-      done = _p.onPlayerComplete.listen((_) => _end(clip));
+      done = _p.onPlayerComplete.listen((_) => _end(clip), onError: (Object e) {
+        debugPrint('lesson audio broke: $e');
+        _end(clip);
+      });
       await _p.play(AssetSource(rel));
       await clip.future;
     } catch (e) {

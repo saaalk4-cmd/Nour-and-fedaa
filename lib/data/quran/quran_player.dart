@@ -19,10 +19,14 @@ abstract class QuranPlayer {
 }
 
 class AudioQuranPlayer implements QuranPlayer {
-  AudioQuranPlayer({this.cache, AudioPlayer? player}) : _player = player;
+  AudioQuranPlayer({this.cache, this.onFailed, AudioPlayer? player})
+      : _player = player;
 
   /// تُشغَّل الآيات منه بعد تنزيلها إليه، فالتكرار لا يستهلك الإنترنت.
   final AyahAudioCache? cache;
+
+  /// انقطعت التلاوة لأن صوت آية تعذّر، لا لأن الطفل أوقفها.
+  final void Function()? onFailed;
   AudioPlayer? _player;
 
   /// رقم التشغيل الحالي: كل تشغيل أو إيقاف جديد يُنهي ما قبله، فلا تتداخل
@@ -58,15 +62,17 @@ class AudioQuranPlayer implements QuranPlayer {
             halt.future.then((_) => ''),
           ]);
           if (run != _run) return;
-          final done = _p.onPlayerComplete.first;
+          // قد يصل خطأ الهاتف بعد أن نيأس من الآية، فلا ينتظره أحد.
+          final done = _p.onPlayerComplete.first..ignore();
           await _start(run, urls[i], src);
           if (run != _run) return;
           onAyah?.call(i);
           // تجهز الآية التالية وهذه تُتلى، فلا يسكت القارئ بينهما.
-          if (i + 1 < urls.length) unawaited(cache?.ready(urls[i + 1]));
+          if (i + 1 < urls.length) cache?.ready(urls[i + 1]).ignore();
           await Future.any([done, halt.future]);
         } catch (e) {
           debugPrint('ayah audio failed: $e');
+          if (run == _run) onFailed?.call();
           return;
         }
       }

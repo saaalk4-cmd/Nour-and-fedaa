@@ -87,11 +87,6 @@ class _SurahPracticeState extends ConsumerState<SurahPracticeScreen> {
         (_part! + 1 < _parts.length ? _part! + 1 : null);
   }
 
-  void _failed() => ScaffoldMessenger.of(context)
-    ..hideCurrentSnackBar()
-    ..showSnackBar(const SnackBar(
-        content: Text('تعذّر تشغيل التلاوة، تأكد من الاتصال بالإنترنت')));
-
   Future<void> _ended() async {
     Sfx.play(SfxSound.star);
     final now = _part == HifzLog.whole
@@ -166,8 +161,7 @@ class _SurahPracticeState extends ConsumerState<SurahPracticeScreen> {
                     practice: SurahPractice(
                         range: part == HifzLog.whole ? null : _parts[part],
                         covered: _covered,
-                        onHeard: _ended,
-                        onFailed: _failed),
+                        onHeard: _ended),
                     next: !_heard
                         ? null
                         : switch (_next) {

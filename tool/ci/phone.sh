@@ -8,7 +8,11 @@
 # نسخة الرحلة تُبنى قبل تشغيل الهاتف لا بجانبه: البناء يأخذ المعالج كله، فيتجمّد
 # الهاتف وهو يُثبّتها.
 #
-# اللقطات والسجلات في build/phone.
+# اللقطات والسجلات في build/phone. ومن البيئة، لتجربة هاتف بإعداد آخر:
+#   GPU       طريقة الرسم (emulator -gpu)
+#   FLAGS     خيارات أخرى للمحاكي
+#   CHANNEL   قناة نسخة المحاكي: 0 المستقرة، 3 أحدث ما ينشره Google
+#   SHOTS     اللقطات: phone من أندرويد نفسه، console من المحاكي، none بلا لقطات
 set -euo pipefail
 
 APP=com.buraq.buraq
@@ -23,18 +27,22 @@ shot() { adb exec-out screencap -p < /dev/null > "$OUT/$1.png"; }
 fail() { echo "::error::$1"; exit 1; }
 
 start() {
-  local api=$1 size=$2 dpi=$3 gpu=${4:-swiftshader_indirect} kind=google_apis
+  local api=$1 size=$2 dpi=$3 kind=google_apis
   # هواتف بلا خدمات Google (مثل هواوي) موجودة أيضًا: القديم يُجرَّب بدونها.
   [ "$api" -ge 30 ] || kind=default
   local image="system-images;android-$api;$kind;x86_64"
   sudo chmod a+rw /dev/kvm
-  (yes || true) | sdkmanager --install emulator platform-tools "$image" > "$OUT/sdk.log"
+  (yes || true) | sdkmanager --install platform-tools "$image" > "$OUT/sdk.log"
+  (yes || true) | sdkmanager --channel="${CHANNEL:-0}" --install emulator >> "$OUT/sdk.log"
+  emulator -version | grep -m1 version
   echo no | avdmanager create avd --force --name phone --package "$image"
   printf '%s\n' "hw.lcd.width=${size%x*}" "hw.lcd.height=${size#*x}" \
     "hw.lcd.density=$dpi" hw.ramSize=3072 disk.dataPartition.size=4G \
     >> "$ANDROID_AVD_HOME/phone.avd/config.ini"
-  nohup emulator -avd phone -no-window -no-audio -no-boot-anim -no-snapshot \
-    -gpu "$gpu" > "$OUT/emulator.log" 2>&1 &
+  # shellcheck disable=SC2016,SC2086
+  nohup bash -c 'emulator "$@"; echo "انتهى المحاكي برقم $?"' _ \
+    -avd phone -no-window -no-audio -no-boot-anim -no-snapshot \
+    -gpu "${GPU:-swiftshader_indirect}" ${FLAGS:-} > "$OUT/emulator.log" 2>&1 &
   timeout 420 adb wait-for-device
   timeout 420 adb shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
   # أزرار الرجوع والرئيسية الثلاثة تأخذ من أسفل الشاشة أكثر من الإيماءات.
@@ -104,9 +112,11 @@ walk() {
 story() {
   timeout 30 adb logcat -d > "$OUT/$1.log" || echo 'الهاتف لا يرد'
   grep -aE 'FATAL EXCEPTION|Fatal signal|E/flutter|E flutter|ANR in|lowmemorykiller: Kill' "$OUT/$1.log" | tail -20 || true
+  grep -iE 'renderer|vulkan|gles|angle|crash|abort|fatal' "$OUT/emulator.log" | head -20 || true
   tail -15 "$OUT/emulator.log" || true
   # إن مات المحاكي نفسه فالنواة تقول أين.
   pgrep -a qemu-system | cut -c1-60 || echo 'المحاكي توقف'
+  find /tmp/android-* -name '*.dmp' -exec ls -l {} + 2> /dev/null || true
   sudo dmesg | grep -iE 'out of memory|killed process|segfault|traps:|qemu' | tail -8 || true
   free -m
   ls -l "$OUT"

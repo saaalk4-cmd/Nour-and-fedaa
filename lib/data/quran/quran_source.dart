@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
+import 'quran_client.dart';
+
 /// آية واحدة: نصها كما في المصدر ورابط تلاوتها.
 class Ayah {
   const Ayah({
@@ -106,7 +108,7 @@ const kQuranReciter = 'ar.muhammadayyoub';
 /// AlQuran Cloud: النص العثماني من مشروع تنزيل، والتلاوة آية آية ([kQuranReciter]).
 class AlQuranCloudSource implements QuranSource {
   AlQuranCloudSource({http.Client? client, this.reciter = kQuranReciter})
-      : _client = client ?? http.Client();
+      : _client = client ?? quranClient();
 
   final http.Client _client;
   final String reciter;

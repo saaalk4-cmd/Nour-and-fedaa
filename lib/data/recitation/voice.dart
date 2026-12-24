@@ -1,4 +1,5 @@
 import 'package:audioplayers/audioplayers.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:record/record.dart';
 
@@ -46,15 +47,22 @@ abstract class ClipPlayer {
 }
 
 class FileClipPlayer implements ClipPlayer {
+  FileClipPlayer({AudioPlayer? player}) : _p = player;
+
   AudioPlayer? _p;
 
   @override
   Future<void> play(String path) async {
     final p = _p ??= AudioPlayer();
     await p.stop();
-    final done = p.onPlayerComplete.first;
-    await p.play(DeviceFileSource(path));
-    await done;
+    final done = p.onPlayerComplete.first..ignore();
+    try {
+      await p.play(DeviceFileSource(path));
+      await done;
+    } catch (e) {
+      // تسجيل تالف: تعود الأزرار للطفل ليسجّل من جديد.
+      debugPrint('own recording failed: $e');
+    }
   }
 
   @override

@@ -57,10 +57,19 @@ class _FakeRecorder implements VoiceRecorder {
 
 class _FakeClips implements ClipPlayer {
   final played = <String>[];
+  int stops = 0;
+
+  /// تسجيل طويل لا ينتهي حتى يُوقَف.
+  bool long = false;
+
   @override
-  Future<void> play(String path) async => played.add(path);
+  Future<void> play(String path) async {
+    played.add(path);
+    if (long) await Completer<void>().future;
+  }
+
   @override
-  Future<void> stop() async {}
+  Future<void> stop() async => stops++;
 }
 
 class _FakeQuran implements QuranPlayer {
@@ -207,6 +216,18 @@ void main() {
     expect(quran.stops, 0);
     await t.pumpWidget(const SizedBox());
     expect(quran.stops, 1);
+  });
+
+  testWidgets("so does the child's own voice", (t) async {
+    final (_, clips, _) = await show(t);
+    clips.long = true;
+    await io(t, () => t.tap(find.byKey(const Key('recite_record'))));
+    await io(t, () => t.tap(find.byKey(const Key('recite_record'))));
+    await io(t, () => t.tap(find.byKey(const Key('recite_playback'))));
+    expect(clips.played, hasLength(1));
+    expect(clips.stops, 0);
+    await t.pumpWidget(const SizedBox());
+    expect(clips.stops, 1);
   });
 
   testWidgets('without the microphone it explains instead of failing',

@@ -245,6 +245,7 @@ class _AyahReciteState extends ConsumerState<_AyahRecite> {
   AyahPeek _peek = AyahPeek.covered;
   late final VoiceRecorder _rec = ref.read(voiceRecorderProvider);
   late final QuranPlayer _quran = ref.read(quranPlayerProvider);
+  late final ClipPlayer _own = ref.read(clipPlayerProvider);
 
   /// سُمع صوت القارئ (قبله قد يكون الإنترنت بطيئًا).
   bool _sounding = false;
@@ -285,6 +286,7 @@ class _AyahReciteState extends ConsumerState<_AyahRecite> {
       unawaited(_rec.stop());
     }
     if (_mode == _Mode.reciter) unawaited(_quran.stop());
+    if (_mode == _Mode.playback) unawaited(_own.stop());
     super.dispose();
   }
 
@@ -361,7 +363,7 @@ class _AyahReciteState extends ConsumerState<_AyahRecite> {
     final path = await ref
         .read(recitationStoreProvider)
         .pathFor(widget.childId, widget.surah, widget.number);
-    await ref.read(clipPlayerProvider).play(path);
+    await _own.play(path);
     if (mounted) setState(() => _mode = _Mode.idle);
   }
 
