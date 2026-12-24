@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- أيقونة الإشعار تُطلب باسمها من Dart، فيظنها بناء النسخة النهائية زائدة ويفرّغها. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/ic_stat_buraq" />

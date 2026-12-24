@@ -1,9 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:flutter_timezone/flutter_timezone.dart';
-import 'package:timezone/data/latest.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
+import '../../core/theme/app_theme.dart';
 import '../../domain/reminders.dart';
 
 /// يضع تذكيرات ولي الأمر على الجهاز.
@@ -34,28 +33,28 @@ class LocalReminderScheduler implements ReminderScheduler {
   final _plugin = FlutterLocalNotificationsPlugin();
   bool _ready = false;
 
-  static const _details = NotificationDetails(
-    android: AndroidNotificationDetails(
-      'parent_reminders',
-      'تذكيرات ولي الأمر',
-      channelDescription: 'تذكير بحصة اليوم وملخص الأسبوع',
-      importance: Importance.defaultImportance,
-      priority: Priority.defaultPriority,
-    ),
-  );
+  /// علامة براق البيضاء (`tool/ci/res/drawable`). أيقونة التطبيق لا تصلح هنا:
+  /// تظهر مربعًا أبيض، وعلى أندرويد 8.0 تُسقط واجهة الهاتف كلها مرة بعد مرة.
+  static const _icon = 'ic_stat_buraq';
+
+  static NotificationDetails _details(String body) => NotificationDetails(
+        android: AndroidNotificationDetails(
+          'parent_reminders',
+          'تذكيرات ولي الأمر',
+          channelDescription: 'تذكير بحصة اليوم وملخص الأسبوع',
+          color: AppColors.navy,
+          // أسماء الأطفال كلهم تُقرأ، لا أول سطر منها.
+          styleInformation: BigTextStyleInformation(body),
+          // يختفي قبل تذكير الغد، فلا تتكدّس على من لم يفتح التطبيق أيامًا.
+          timeoutAfter: const Duration(hours: 20).inMilliseconds,
+        ),
+      );
 
   Future<void> _init() async {
     if (_ready) return;
-    tzdata.initializeTimeZones();
-    try {
-      final info = await FlutterTimezone.getLocalTimezone();
-      tz.setLocalLocation(tz.getLocation(info.identifier));
-    } catch (_) {
-      // منطقة غير معروفة: نبقى على UTC، والوقت يُحوَّل من التوقيت المحلي للجهاز.
-    }
     await _plugin.initialize(
       settings: const InitializationSettings(
-        android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+        android: AndroidInitializationSettings(_icon),
       ),
     );
     _ready = true;
@@ -77,15 +76,20 @@ class LocalReminderScheduler implements ReminderScheduler {
     for (final id in allReminderIds) {
       await _plugin.cancel(id: id);
     }
+    // في الدقيقة نفسها على أندرويد 11 وما قبله: الموعد التقريبي هناك قد يتأخر
+    // ساعات. وما بعده يطلب لها إذنًا خاصًا، وتأخيره ساعة على الأكثر.
+    final exact = await _android?.canScheduleExactNotifications() ?? false;
     for (final r in reminders) {
       await _plugin.zonedSchedule(
         id: r.id,
         title: r.title,
         body: r.body,
-        scheduledDate: tz.TZDateTime.from(r.at, tz.local),
-        notificationDetails: _details,
-        // بلا منبّه دقيق: لا نحتاج إذن SCHEDULE_EXACT_ALARM، ودقائق تأخير لا تضر.
-        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        // بالتوقيت العالمي: قائمة التوقيت الصيفي على الهواتف القديمة قديمة أيضًا.
+        scheduledDate: tz.TZDateTime.from(r.at, tz.UTC),
+        notificationDetails: _details(r.body),
+        androidScheduleMode: exact
+            ? AndroidScheduleMode.exactAllowWhileIdle
+            : AndroidScheduleMode.inexactAllowWhileIdle,
       );
     }
   }

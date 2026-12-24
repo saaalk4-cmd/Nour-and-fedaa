@@ -38,13 +38,26 @@ class _FakeRecorder implements VoiceRecorder {
   _FakeRecorder(this.store, {this.allowed = true});
   final _MemStore store;
   final bool allowed;
+
+  /// الميكروفون عند تطبيق آخر (مكالمة مثلًا).
+  bool busy = false;
+
+  /// هاتف يتأخر في فتح الميكروفون.
+  Completer<void>? slow;
   String? _path;
+  int starts = 0;
   int recordings = 0;
 
   @override
   Future<bool> hasPermission() async => allowed;
   @override
-  Future<void> start(String path) async => _path = path;
+  Future<void> start(String path) async {
+    if (busy) throw Exception('busy');
+    starts++;
+    _path = path;
+    await slow?.future;
+  }
+
   @override
   Future<void> stop() async {
     store.files.add(_path!);
@@ -236,5 +249,65 @@ void main() {
     await io(t, () => t.tap(find.byKey(const Key('recite_record'))));
     expect(find.byKey(const Key('recite_denied')), findsOneWidget);
     expect(rec.recordings, 0);
+  });
+
+  testWidgets('a microphone in use elsewhere is explained, and can be retried',
+      (t) async {
+    final (rec, _, _) = await show(t);
+    final record = find.byKey(const Key('recite_record'));
+    final busy = find.byKey(const Key('recite_busy'));
+    rec.busy = true;
+    await io(t, () => t.tap(record));
+    expect(busy, findsOneWidget);
+    expect(find.text('سجّل'), findsOneWidget);
+
+    rec.busy = false;
+    await io(t, () => t.tap(record));
+    expect(busy, findsNothing);
+    expect(find.textContaining('أسمعك'), findsOneWidget);
+    await io(t, () => t.tap(record));
+    expect(rec.recordings, 1);
+    expect(busy, findsNothing);
+  });
+
+  testWidgets('leaving while the microphone opens closes it', (t) async {
+    final (rec, _, _) = await show(t);
+    rec.slow = Completer();
+    await io(t, () => t.tap(find.byKey(const Key('recite_record'))));
+    await t.pumpWidget(const SizedBox());
+    expect(rec.recordings, 0);
+    rec.slow!.complete();
+    await t.pump();
+    expect(rec.recordings, 1);
+  });
+
+  testWidgets('while the microphone opens, no other touch starts a sound',
+      (t) async {
+    final (rec, clips, quran) = await show(t);
+    final record = find.byKey(const Key('recite_record'));
+    await io(t, () => t.tap(record));
+    await io(t, () => t.tap(record));
+    rec.slow = Completer();
+    for (final b in ['record', 'record', 'reciter', 'playback']) {
+      await io(t, () => t.tap(find.byKey(Key('recite_$b'))));
+    }
+    rec.slow!.complete();
+    await io(t, () async {});
+    expect(rec.starts, 2);
+    expect(quran.played, isEmpty);
+    expect(clips.played, isEmpty);
+    expect(find.textContaining('أسمعك'), findsOneWidget);
+  });
+
+  testWidgets('a try that never started keeps the stars of the last recording',
+      (t) async {
+    final (rec, _, _) = await show(t);
+    final record = find.byKey(const Key('recite_record'));
+    await io(t, () => t.tap(record));
+    await io(t, () => t.tap(record));
+    await io(t, () => t.tap(find.byKey(const Key('recite_star_2'))));
+    rec.busy = true;
+    await io(t, () => t.tap(record));
+    expect(mem.ratings.values, [2]);
   });
 }

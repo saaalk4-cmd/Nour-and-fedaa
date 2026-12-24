@@ -3,13 +3,15 @@
 flutter_local_notifications needs:
   * core library desugaring in android/app/build.gradle.kts, and compileSdk 37
   * RECEIVE_BOOT_COMPLETED + the two scheduled-notification receivers in the
-    manifest, so reminders survive a reboot and actually fire.
+    manifest, so reminders survive a reboot and actually fire
+  * its own white icon, and a rule that keeps it in the release build (tool/ci/res)
 
 Idempotent, and fails loudly if the generated files change shape.
 
     python3 tool/ci/configure_android.py android
 """
 import os
+import shutil
 import sys
 
 RECEIVERS = '''        <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver" />
@@ -70,7 +72,10 @@ def edit(path, fn):
 def main() -> None:
     root = sys.argv[1]
     edit(os.path.join(root, 'app', 'build.gradle.kts'), patch_gradle)
-    edit(os.path.join(root, 'app', 'src', 'main', 'AndroidManifest.xml'), patch_manifest)
+    main_dir = os.path.join(root, 'app', 'src', 'main')
+    edit(os.path.join(main_dir, 'AndroidManifest.xml'), patch_manifest)
+    shutil.copytree(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'res'),
+                    os.path.join(main_dir, 'res'), dirs_exist_ok=True)
     print('android scaffold configured for scheduled notifications')
 
 

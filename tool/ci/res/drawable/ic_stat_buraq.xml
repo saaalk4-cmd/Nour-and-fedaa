@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- علامة براق (assets/brand/mark_bold.svg) لأيقونة الإشعار: أبيض على شفاف، كما يطلب أندرويد. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="1030"
+    android:viewportHeight="1030">
+    <group
+        android:translateX="65"
+        android:translateY="194.5">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M0,0 V125 A165,165 0 0 0 165,290 H735 A103,103 0 0 1 838,393 V415 H900 V290 A165,165 0 0 0 735,125 H165 A103,103 0 0 1 62,22 V0 Z M808,457 L900,549 L808,641 L716,549 Z" />
+    </group>
+</vector>

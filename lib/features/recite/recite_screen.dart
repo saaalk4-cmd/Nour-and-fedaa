@@ -212,6 +212,15 @@ class _ReciteScreenState extends ConsumerState<ReciteScreen> {
 
 enum _Mode { idle, reciter, recording, playback }
 
+/// لماذا لم يبدأ التسجيل.
+enum _MicTrouble {
+  denied('نحتاج إذن الميكروفون لتسجيل تلاوتك. اسمح به من إعدادات الهاتف.'),
+  busy('تعذّر تشغيل الميكروفون. أغلق أي تطبيق يستعمله ثم حاول مرة أخرى.');
+
+  const _MicTrouble(this.message);
+  final String message;
+}
+
 class _AyahRecite extends ConsumerStatefulWidget {
   const _AyahRecite({
     super.key,
@@ -240,8 +249,12 @@ class _AyahReciteState extends ConsumerState<_AyahRecite> {
   _Mode _mode = _Mode.idle;
   bool _has = false;
   int _stars = 0;
-  bool _denied = false;
+  _MicTrouble? _trouble;
   Timer? _limit;
+
+  /// الميكروفون يفتح: لحظة، أو حتى يجيب الأهل عن الإذن.
+  bool _opening = false;
+  bool get _free => _mode == _Mode.idle && !_opening;
   final _text = GlobalKey();
   AyahPeek _peek = AyahPeek.covered;
   late final VoiceRecorder _rec = ref.read(voiceRecorderProvider);
@@ -294,7 +307,7 @@ class _AyahReciteState extends ConsumerState<_AyahRecite> {
   /// يتلو القارئ الآية، ولمسة ثانية توقفه.
   Future<void> _reciter() async {
     if (_mode == _Mode.reciter) return _quran.stop();
-    if (_mode != _Mode.idle) return;
+    if (!_free) return;
     setState(() {
       _mode = _Mode.reciter;
       _sounding = false;
@@ -306,11 +319,10 @@ class _AyahReciteState extends ConsumerState<_AyahRecite> {
   }
 
   Future<void> _toggleRecord() async {
-    final rec = _rec;
     final store = ref.read(recitationStoreProvider);
     if (_mode == _Mode.recording) {
       _limit?.cancel();
-      await rec.stop();
+      await _rec.stop();
       final has = await store.has(widget.childId, widget.surah, widget.number);
       if (!mounted) return;
       setState(() {
@@ -326,24 +338,40 @@ class _AyahReciteState extends ConsumerState<_AyahRecite> {
       }
       return;
     }
-    if (_mode != _Mode.idle) return;
-    if (!await rec.hasPermission()) {
-      if (mounted) setState(() => _denied = true);
-      return;
+    if (!_free) return;
+    _opening = true;
+    final trouble = await _openMic();
+    _opening = false;
+    // خرج الطفل والميكروفون يفتح: لا يبقى مفتوحًا بعده.
+    if (!mounted) return trouble == null ? _rec.stop() : null;
+    if (trouble != null) {
+      setState(() => _trouble = trouble);
+      return _load();
     }
-    await store.clearRating(widget.childId, widget.surah, widget.number);
-    await rec.start(
-        await store.pathFor(widget.childId, widget.surah, widget.number));
-    if (!mounted) return;
     setState(() {
       _mode = _Mode.recording;
       _peek = AyahPeek.covered;
-      _denied = false;
+      _trouble = null;
       _stars = 0;
     });
     _limit = Timer(const Duration(seconds: maxSeconds), () {
       if (mounted && _mode == _Mode.recording) _toggleRecord();
     });
+    await store.clearRating(widget.childId, widget.surah, widget.number);
+  }
+
+  /// يبدأ التسجيل، أو يقول لماذا لم يبدأ.
+  Future<_MicTrouble?> _openMic() async {
+    final store = ref.read(recitationStoreProvider);
+    try {
+      if (!await _rec.hasPermission()) return _MicTrouble.denied;
+      await _rec.start(
+          await store.pathFor(widget.childId, widget.surah, widget.number));
+      return null;
+    } catch (e) {
+      debugPrint('recording did not start: $e');
+      return _MicTrouble.busy;
+    }
   }
 
   /// مقطع هذه الآية من السورة الطويلة، إن سجّل الطفل آياته كلها.
@@ -359,7 +387,7 @@ class _AyahReciteState extends ConsumerState<_AyahRecite> {
   }
 
   Future<void> _playback() async {
-    if (_mode != _Mode.idle || !_has) return;
+    if (!_free || !_has) return;
     setState(() => _mode = _Mode.playback);
     final path = await ref
         .read(recitationStoreProvider)
@@ -462,12 +490,12 @@ class _AyahReciteState extends ConsumerState<_AyahRecite> {
             ],
           ),
           const SizedBox(height: 22),
-          if (_denied)
-            const Text(
-              'نحتاج إذن الميكروفون لتسجيل تلاوتك. اسمح به من إعدادات الهاتف.',
-              key: Key('recite_denied'),
+          if (_trouble case final trouble?)
+            Text(
+              trouble.message,
+              key: Key('recite_${trouble.name}'),
               textAlign: TextAlign.center,
-              style: TextStyle(color: Color(0xFFB4433C), fontSize: 16),
+              style: const TextStyle(color: Color(0xFFB4433C), fontSize: 16),
             )
           else if (recording)
             const Text('أسمعك... اقرأ الآية ثم اضغط إيقاف',
