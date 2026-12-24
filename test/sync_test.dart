@@ -11,6 +11,8 @@ import 'package:buraq/data/repositories/review_repository.dart';
 import 'package:buraq/data/repositories/settings_repository.dart';
 import 'package:buraq/data/sync/cloud_store.dart';
 import 'package:buraq/data/sync/sync_service.dart';
+import 'package:buraq/domain/age_band.dart';
+import 'package:buraq/domain/level_check.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
@@ -45,7 +47,12 @@ void main() {
     final store = MemoryCloudStore();
     final id = await _addChild('نجمة');
     await ProgressRepository().complete(childId: id, lessonId: 'l1', stars: 3);
-    await PlacementRepository().save(id, {'quran': 2, 'arabic': 3});
+    await PlacementRepository().save(
+        id,
+        const Placement(
+            band: AgeBand.atfal,
+            levels: {'quran': 2, 'arabic': 3},
+            surahs: {112}));
     await BadgeRepository().evaluate(id);
     await HifzRepository().seal(id, 112, on: DateTime(2026, 12, 20));
     await SettingsRepository().setDailyLimitMinutes(45);
@@ -64,8 +71,10 @@ void main() {
     expect(restored.cloudId, cloudId);
     expect(restored.stars, 3);
     expect(await ProgressRepository().isDone(restored.id, 'l1'), isTrue);
-    expect(await PlacementRepository().levels(restored.id),
-        {'quran': 2, 'arabic': 3});
+    final placement = await PlacementRepository().of(restored.id);
+    expect(placement.band, AgeBand.atfal);
+    expect(placement.levels, {'quran': 2, 'arabic': 3});
+    expect(placement.surahs, {112});
     expect(await BadgeRepository().earned(restored.id), ['first_lesson']);
     // أختام الحفظ التي وضعها ولي الأمر تنتقل بتواريخها.
     expect(await HifzRepository().seals(restored.id),

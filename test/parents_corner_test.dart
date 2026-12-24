@@ -72,7 +72,7 @@ void main() {
         }
       }
     }
-    // ما لم يُراجع مذكور بالضبط: لا درس ديني كتبناه ينتظر المراجع.
+    // ما لم يُراجع مذكور بالضبط: لا محتوى ديني كتبناه ينتظر المراجع.
     final waiting = {
       for (final e in list)
         if (!e.verified) e.waiting
@@ -80,8 +80,19 @@ void main() {
     expect(waiting, {
       'تلاوة من المصحف كما هو',
       'لغة عربية بلا محتوى ديني',
-      'اختبار المستوى',
     });
+    // أسئلة الاختبار من الدروس، فمراجعته مراجعتها: للأطفال أسئلة عقيدة وصلاة
+    // معتمدة، ولمن أكبر لغة وحدها.
+    final checks = {
+      for (final e in list)
+        if (e.title.startsWith('اختبار المستوى')) e.title.split(' – ').last: e
+    };
+    expect(checks['الأطفال']!.verified, isTrue);
+    expect(checks['الأطفال']!.sources.single, contains('«أركان الإسلام»'));
+    for (final older in ['الناشئة', 'المراهقون']) {
+      expect(checks[older]!.sourceTypes, {'educational'}, reason: older);
+      expect(checks[older]!.waiting, 'لغة عربية بلا محتوى ديني', reason: older);
+    }
     expect(
         list.where((e) => e.verified).every((e) => e.waiting == null), isTrue);
   });
@@ -137,10 +148,10 @@ void main() {
           entry(),
           entry(waiting: 'لغة'),
           entry(waiting: 'لغة'),
-          entry(waiting: 'اختبار المستوى', lesson: false),
+          entry(waiting: 'لغة', lesson: false),
         ]),
-        'الدروس التي تمت مراجعتها: 1 من 3. '
-        'الباقي: لغة (2)، اختبار المستوى (1).');
+        'الدروس التي تمت مراجعتها: 1 من 3. الباقي: لغة (2).',
+        reason: 'اختبار المستوى ليس درسًا، والمجموع مجموع الدروس');
   });
 
   test('search ignores tashkeel, hamza, taa marbuta and alef maqsura', () {
@@ -215,16 +226,17 @@ void main() {
     expect(count(), 'لا نتائج');
     expect(find.byType(Card), findsNothing);
 
-    // «قيد المراجعة» لاختبار المستوى وما لا كلام لنا فيه.
+    // التصفية بالحالة: اختبار الأطفال معتمد، وما بعده لغة.
     await t.enterText(
         find.byKey(const Key('sources_search')), 'اختبار المستوى');
     await t.tap(find.byKey(const Key('sources_waiting')));
     await t.pump();
-    expect(count(), 'المعروض: 3');
+    expect(count(), 'المعروض: 2');
     expect(find.text('تمت المراجعة'), findsOneWidget, reason: 'الزر وحده');
     await t.tap(find.byKey(const Key('sources_reviewed')));
     await t.pump();
-    expect(count(), 'لا نتائج');
+    expect(count(), 'المعروض: 1');
+    expect(find.text('اختبار المستوى – الأطفال'), findsOneWidget);
   });
 
   testWidgets('change pin: wrong current is refused, then full change works',

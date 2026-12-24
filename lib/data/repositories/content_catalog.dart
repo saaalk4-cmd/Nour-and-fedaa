@@ -1,11 +1,11 @@
-import 'dart:convert';
-
 import 'package:flutter/services.dart';
 
+import '../../domain/age_band.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/arabic_fold.dart';
 import '../../domain/lesson.dart';
 import '../../domain/level_check.dart';
+import 'placement_repository.dart';
 
 /// سطر في سجل المصادر الذي يراه ولي الأمر.
 class SourceEntry {
@@ -24,7 +24,7 @@ class SourceEntry {
   final Set<String> sources;
   final bool verified;
 
-  /// ما الذي لم يُراجع بعد: تلاوة من المصحف، أو لغة، أو اختبار المستوى.
+  /// ما الذي لم يُراجع: تلاوة من المصحف، أو لغة بلا محتوى ديني.
   final String? waiting;
   final String? note;
 
@@ -57,7 +57,7 @@ String forParents(String sourceNote) => sourceNote
 String reviewSummary(List<SourceEntry> all) {
   final lessons = all.where((e) => e.isLesson);
   final rest = <String, int>{};
-  for (final e in all) {
+  for (final e in lessons) {
     if (!e.verified) rest.update(e.waiting!, (n) => n + 1, ifAbsent: () => 1);
   }
   final done = 'الدروس التي تمت مراجعتها: '
@@ -92,26 +92,26 @@ class ContentCatalog {
     final manifest = await AssetManifest.loadFromAssetBundle(_bundle);
     final files = [
       for (final a in manifest.listAssets()..sort())
-        if (a.endsWith('.json') &&
-            (a.startsWith(_lessons) || a.startsWith(_levelChecks)))
-          a
+        if (a.startsWith(_lessons) && a.endsWith('.json')) a
     ];
     final out = <SourceEntry>[];
     for (var i = 0; i < files.length; i += _together) {
       out.addAll(await Future.wait(files.skip(i).take(_together).map(_entry)));
     }
+    final checks = PlacementRepository(bundle: _bundle);
+    for (final band in AgeBand.values) {
+      final check = await checks.checkFor(band);
+      if (check != null) out.add(_levelCheck(check));
+    }
     return out;
   }
 
   static const _lessons = 'assets/content/lessons/';
-  static const _levelChecks = 'assets/content/levelcheck/';
 
   Future<SourceEntry> _entry(String file) async {
     // بلا حفظ في الذاكرة: السجل يمر على كل الملفات، ولا يحتاج منها إلا سطرًا.
-    final raw = await _bundle.loadString(file, cache: false);
-    return file.startsWith(_lessons)
-        ? _lesson(Lesson.fromJsonString(raw))
-        : _levelCheck(raw);
+    return _lesson(
+        Lesson.fromJsonString(await _bundle.loadString(file, cache: false)));
   }
 
   static SourceEntry _lesson(Lesson l) => SourceEntry(
@@ -123,8 +123,8 @@ class ContentCatalog {
             ? null
             : l.steps.every((s) => _recitation.contains(s.type))
                 ? 'تلاوة من المصحف كما هو'
-                : l.section == 'arabic' && l.sourceType == 'educational'
-                    ? 'لغة عربية بلا محتوى ديني'
+                : _language(l)
+                    ? _languageOnly
                     : 'دروس أخرى',
         audioStatus: voiceOf(l),
       );
@@ -151,20 +151,34 @@ class ContentCatalog {
   /// خطوات لا كلام لنا فيها: السورة نفسها، وترتيب آياتها، والنجوم.
   static const _recitation = {StepType.surah, StepType.order, StepType.reward};
 
-  static SourceEntry _levelCheck(String raw) {
-    final c = LevelCheck.fromJsonString(raw);
+  /// درس لغة: لا محتوى ديني فيه يُراجَع.
+  static bool _language(Lesson l) =>
+      l.section == 'arabic' && l.sourceType == 'educational';
+  static const _languageOnly = 'لغة عربية بلا محتوى ديني';
+
+  /// أسئلة الاختبار من الدروس نفسها، فمراجعته مراجعة دروسه.
+  static SourceEntry _levelCheck(LevelCheck c) {
+    final religious = [
+      for (final q in c.questions)
+        if (!_language(q.lesson)) q.lesson
+    ];
     final verified =
-        (jsonDecode(raw) as Map<String, dynamic>)['content_verified'] == true;
+        religious.isNotEmpty && religious.every((l) => l.contentVerified);
     return SourceEntry(
       title: 'اختبار المستوى – ${c.band.label}',
-      sourceTypes: {for (final q in c.questions) q.sourceType},
+      sourceTypes: {for (final q in c.questions) q.lesson.sourceType},
       sources: {
-        for (final q in c.questions)
-          if (q.source.isNotEmpty) q.source
+        'أسئلة من دروس التطبيق كما هي: ${{
+          for (final q in c.questions) '«${q.lesson.title}»'
+        }.join('، ')}'
       },
       verified: verified,
-      waiting: verified ? null : 'اختبار المستوى',
-      note: '${displayDigits(c.questions.length)} سؤالًا',
+      waiting: verified
+          ? null
+          : religious.isEmpty
+              ? _languageOnly
+              : 'اختبار المستوى',
+      note: '${displayDigits(c.questions.length)} أسئلة على الأكثر',
     );
   }
 }

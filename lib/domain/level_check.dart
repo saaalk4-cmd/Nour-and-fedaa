@@ -1,97 +1,108 @@
-import 'dart:convert';
+import 'dart:math';
 
 import 'age_band.dart';
 import 'lesson.dart';
 
-/// المسارات التي يحدَّد لها مستوى البداية.
-const placementTracks = ['quran', 'salah', 'maa_la_yasa', 'arabic'];
-
 const kMaxStartLevel = 3;
 
+/// سؤال في «اختبار المستوى»: خطوة اختيار من درس في التطبيق، بنصه وصوته
+/// ومراجعته كما هي. لا يُكتب للاختبار سؤال من عندنا.
 class LevelQuestion {
-  const LevelQuestion({
-    required this.track,
-    required this.level,
-    required this.text,
-    required this.options,
-    required this.answer,
-    required this.sourceType,
-    required this.source,
-  });
+  LevelQuestion(this.lesson, this.index);
 
-  final String track;
-  final int level;
-  final String text;
-  final List<String> options;
-  final int answer;
-  final String sourceType;
-  final String source;
+  final Lesson lesson;
 
-  factory LevelQuestion.fromJson(Map<String, dynamic> j) {
-    final options = (j['options'] as List<dynamic>).cast<String>();
-    final answer = j['answer'] as int;
-    final source = j['source_type'] as String?;
-    if (options.length < 2 || answer < 0 || answer >= options.length) {
-      throw const FormatException('خيارات أو إجابة غير صالحة');
-    }
-    if (source == null || !Lesson.sourceTypes.contains(source)) {
-      throw FormatException('source_type مفقود أو غير صالح: $source');
-    }
-    final track = j['track'] as String;
-    if (!placementTracks.contains(track)) {
-      throw FormatException('مسار غير معروف: $track');
-    }
-    return LevelQuestion(
-      track: track,
-      level: j['level'] as int,
-      text: j['text'] as String,
-      options: options,
-      answer: answer,
-      sourceType: source,
-      source: (j['source'] as String?) ?? '',
-    );
-  }
+  /// ترتيب الخطوة في الدرس (من 0).
+  final int index;
+
+  late final LessonStep step = lesson.steps[index];
+  late final String track = lesson.placementTrack!;
+  int get level => lesson.level;
 }
 
+/// اختبار فئة: أسئلة قليلة، ثم سور قسم «قرآني» ليختار الطفل ما يحفظه منها.
 class LevelCheck {
-  const LevelCheck({required this.band, required this.questions});
+  const LevelCheck({
+    required this.band,
+    required this.questions,
+    required this.surahs,
+  });
 
   final AgeBand band;
+
+  /// بترتيب عرضها، والمسار الواحد من الأسهل إلى الأصعب.
   final List<LevelQuestion> questions;
 
-  factory LevelCheck.fromJsonString(String s) {
-    final j = jsonDecode(s) as Map<String, dynamic>;
-    final band = AgeBand.byName(j['band'] as String?);
-    if (band == null) throw FormatException('فئة غير معروفة: ${j['band']}');
-    final qs = (j['questions'] as List<dynamic>)
-        .map((e) => LevelQuestion.fromJson(e as Map<String, dynamic>))
-        .toList()
-      ..sort((a, b) => a.level.compareTo(b.level));
-    if (qs.isEmpty) throw const FormatException('اختبار بلا أسئلة');
-    return LevelCheck(band: band, questions: qs);
+  /// دروس السور بترتيبها.
+  final List<Lesson> surahs;
+
+  /// السؤال الذي بعد [answers] (فهرس السؤال ← فهرس الخيار، و null = «لا أعرف»)،
+  /// أو null إن لم يبقَ ما يُسأل عنه.
+  int? next(Map<int, int?> answers) => _open(answers).firstOrNull;
+
+  /// كم سؤالًا قد يُسأل بعد [answers].
+  int left(Map<int, int?> answers) => _open(answers).length;
+
+  /// ما لم يُسأل بعد. أول خطأ أو «لا أعرف» يوقف مساره: عُرف من أين يبدأ الطفل
+  /// فيه، فلا نتعبه بأصعب.
+  Iterable<int> _open(Map<int, int?> answers) {
+    final done = {
+      for (final i in answers.keys)
+        if (!_right(answers, i)) questions[i].track
+    };
+    return Iterable<int>.generate(questions.length).where(
+        (i) => !answers.containsKey(i) && !done.contains(questions[i].track));
   }
 
-  /// مستوى البداية لكل مسار. [answers]: فهرس السؤال في [questions] ← فهرس الخيار.
-  /// المستوى = 1 + عدد الإجابات الصحيحة المتتالية من أول مستوى (بحد أقصى 3).
-  /// الأسئلة المتروكة تُحسب خاطئة. لا يُعرض على الطفل أي «درجة».
-  Map<String, int> placement(Map<int, int> answers) {
-    final result = <String, int>{};
-    for (final track in placementTracks) {
-      final idx = [
+  bool _right(Map<int, int?> answers, int i) =>
+      answers[i] == questions[i].step.answer;
+
+  /// من أين يبدأ الطفل: كل مستوى أجاب أسئلته كلها يتخطّاه، وفي القرآن يبدأ من
+  /// أول سورة ليست في [known]. لا يُعرض على الطفل أي «درجة».
+  Placement placement(Map<int, int?> answers, Set<int> known) {
+    final levels = <String, int>{};
+    for (final track in {for (final q in questions) q.track}) {
+      final mine = [
         for (var i = 0; i < questions.length; i++)
           if (questions[i].track == track) i
       ];
-      if (idx.isEmpty) continue;
-      var level = 1;
-      for (final i in idx) {
-        if (answers[i] == questions[i].answer) {
-          level++;
-        } else {
-          break;
-        }
-      }
-      result[track] = level > kMaxStartLevel ? kMaxStartLevel : level;
+      final missed = [
+        for (final i in mine)
+          if (!_right(answers, i)) questions[i].level
+      ];
+      levels[track] = min(kMaxStartLevel,
+          missed.isEmpty ? questions[mine.last].level + 1 : missed.reduce(min));
     }
-    return result;
+    if (surahs.isNotEmpty) {
+      levels['quran'] = surahs
+          .firstWhere((l) => !known.containsAll(l.surahs),
+              orElse: () => surahs.last)
+          .level;
+    }
+    return Placement(band: band, levels: levels, surahs: known);
   }
+}
+
+/// نتيجة اختبار المستوى: من أين يبدأ الطفل في كل مسار، والسور التي يحفظها.
+class Placement {
+  const Placement({this.band, this.levels = const {}, this.surahs = const {}});
+
+  /// الفئة التي أُجري لها الاختبار (null = نتيجة قديمة لم تُحفظ فئتها).
+  final AgeBand? band;
+
+  /// المسار ← مستوى البداية فيه.
+  final Map<String, int> levels;
+
+  /// أرقام السور التي قال الطفل إنه يحفظها.
+  final Set<int> surahs;
+
+  bool get isEmpty => levels.isEmpty && surahs.isEmpty;
+
+  /// هل تصلح مستوياته لفئة [child]؟ المستوى 3 عند «الأطفال» حركات الحروف، وعند
+  /// «الناشئة» أزمنة الفعل، فمن كبر يبدأ فئته من أولها حتى يعيد الاختبار.
+  bool fits(AgeBand child) => band == null || band == child;
+
+  /// مستوى البداية في [track] لطفل في فئة [child]؛ ما لا نتيجة له يبدأ من 1.
+  int start(String? track, AgeBand child) =>
+      fits(child) ? levels[track] ?? 1 : 1;
 }

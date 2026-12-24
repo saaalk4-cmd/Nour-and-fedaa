@@ -108,11 +108,14 @@ class GoldButton extends StatelessWidget {
           child: SizedBox(
             height: 30,
             child: Center(
-              child: Text(label,
-                  style: const TextStyle(
-                      color: AppColors.navy,
-                      fontSize: 22,
-                      fontWeight: FontWeight.w800)),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(label,
+                    style: const TextStyle(
+                        color: AppColors.navy,
+                        fontSize: 22,
+                        fontWeight: FontWeight.w800)),
+              ),
             ),
           ),
         ),

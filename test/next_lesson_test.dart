@@ -9,6 +9,8 @@ import 'package:buraq/data/repositories/placement_repository.dart';
 import 'package:buraq/data/repositories/progress_repository.dart';
 import 'package:buraq/data/repositories/settings_repository.dart';
 import 'package:buraq/domain/age_band.dart';
+import 'package:buraq/domain/lesson.dart';
+import 'package:buraq/domain/level_check.dart';
 import 'package:buraq/features/home/next_lesson.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -74,40 +76,69 @@ void main() {
 }
 
 void placementTests() {
-  test('the level test result skips to the child level in that track',
-      () async {
+  Future<Lesson> next(Placement placement, {int age = 6}) async {
     final id = await ChildRepository().add(ChildDraft(
         nickname: 'ن',
         avatar: 'star',
-        birthYear: DateTime.now().year - 6,
+        birthYear: DateTime.now().year - age,
         birthMonth: 1));
-    await PlacementRepository().save(id, {'arabic': 2});
+    await PlacementRepository().save(id, placement);
     final c = ProviderContainer();
     addTearDown(c.dispose);
     c.read(selectedChildIdProvider.notifier).state = id;
-    final next = await c.read(nextLessonProvider.future);
-    expect(next.lesson!.id, 'a_arabic_words_1');
-    expect(next.lesson!.level, 2);
+    return (await c.read(nextLessonProvider.future)).lesson!;
+  }
+
+  test('the level test result skips to the child level in that track',
+      () async {
+    final l =
+        await next(const Placement(band: AgeBand.atfal, levels: {'arabic': 2}));
+    expect(l.id, 'a_arabic_words_1');
+    expect(l.level, 2);
   });
 
   test('a level-3 placement starts at the first level-3 lesson', () async {
-    final id = await ChildRepository().add(ChildDraft(
-        nickname: 'ن',
-        avatar: 'star',
-        birthYear: DateTime.now().year - 6,
-        birthMonth: 1));
-    await PlacementRepository().save(id, {'arabic': 3});
-    final c = ProviderContainer();
-    addTearDown(c.dispose);
-    c.read(selectedChildIdProvider.notifier).state = id;
-    final next = await c.read(nextLessonProvider.future);
-    expect(next.lesson!.id, 'a_arabic_l3_build');
+    final l =
+        await next(const Placement(band: AgeBand.atfal, levels: {'arabic': 3}));
+    expect(l.id, 'a_arabic_l3_build');
   });
 
-  test('when no lesson matches the level, the first unfinished one is used',
+  test('a result from a younger age does not skip lessons of the new one',
       () async {
+    final l = await next(
+        const Placement(band: AgeBand.atfal, levels: {'arabic': 3}),
+        age: 9);
+    expect(l.band, AgeBand.nashia);
+    expect(l.level, 1);
+  });
+
+  const at3 = Placement(
+      band: AgeBand.atfal, levels: {'arabic': 3, 'salah': 3, 'quran': 1});
+
+  test('a section without the child level starts at its hardest lessons',
+      () async {
+    final prayer = await LessonRepository().bySection('prayer', AgeBand.atfal);
+    expect(prayer.last.level, 2, reason: 'صلاة الأطفال مستويان');
+    expect(pickByPlacement(prayer, at3).level, 2,
+        reason: 'من أجاب كل الأسئلة لا يعود إلى أول درس');
+    // أتمّ دروس مستواه: ينزل إلى الأقرب، لا إلى الحروف الأولى.
     final all = await LessonRepository().bySection('arabic', AgeBand.atfal);
-    final pending = all.where((l) => l.level < 3).toList();
-    expect(pickByPlacement(pending, {'arabic': 3}).id, 'a_arabic_letters_1');
+    final below = all.where((l) => l.level < 3).toList();
+    expect(pickByPlacement(below, at3).id, 'a_arabic_words_1');
+    final first = all.where((l) => l.level == 1).toList();
+    expect(pickByPlacement(first, at3).id, 'a_arabic_letters_1');
+  });
+
+  test('surahs the child already knows are not the next lesson', () async {
+    final quran = await LessonRepository().bySection('quran', AgeBand.atfal);
+    final order = [for (final l in quran) l.surahs.single];
+    Lesson pick(Iterable<int> known) => pickByPlacement(
+        quran, Placement(band: AgeBand.atfal, surahs: known.toSet()));
+    expect(pick(const []).surahs, {order.first});
+    // يحفظ الأولى والثالثة: تأتي الثانية، ثم الرابعة.
+    expect(pick([order[0], order[2]]).surahs, {order[1]});
+    expect(pick([order[0], order[1], order[2]]).surahs, {order[3]});
+    // يحفظها كلها: يراجع أطولها، لا الفاتحة من جديد.
+    expect(pick(order).level, quran.last.level);
   });
 }

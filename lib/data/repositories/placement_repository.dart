@@ -1,45 +1,84 @@
+import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:sqflite/sqflite.dart';
 
 import '../../domain/age_band.dart';
 import '../../domain/level_check.dart';
 import '../db/app_database.dart';
+import 'lesson_repository.dart';
 
 class PlacementRepository {
-  PlacementRepository({AssetBundle? bundle}) : _bundle = bundle ?? rootBundle;
+  PlacementRepository({AssetBundle? bundle, LessonRepository? lessons})
+      : _bundle = bundle ?? rootBundle,
+        _lessons = lessons ?? LessonRepository(bundle: bundle);
 
   final AssetBundle _bundle;
+  final LessonRepository _lessons;
 
   /// اختبار الفئة، أو null إن لم يوجد (مثل البراعم: يبدؤون من البداية).
+  /// الملف إشارات إلى خطوات في الدروس، فلا يختلف سؤال هنا عن أصله هناك.
   Future<LevelCheck?> checkFor(AgeBand band) async {
+    final String raw;
     try {
-      final raw = await _bundle
-          .loadString('assets/content/levelcheck/${band.name}.json');
-      return LevelCheck.fromJsonString(raw);
+      raw = await _bundle.loadString(
+          'assets/content/levelcheck/${band.name}.json',
+          cache: false);
     } on FlutterError {
       return null;
     }
+    final j = jsonDecode(raw) as Map<String, dynamic>;
+    return LevelCheck(
+      band: band,
+      questions: [
+        for (final q in (j['questions'] as List).cast<Map<String, dynamic>>())
+          LevelQuestion(
+              await _lessons.byId(q['lesson'] as String), q['step'] as int),
+      ],
+      surahs: await _lessons.bySection('quran', band),
+    );
   }
 
-  Future<void> save(int childId, Map<String, int> levels) async {
-    final db = await AppDatabase.instance.database;
-    final batch = db.batch();
-    levels.forEach((track, level) => batch.insert(
-          'placement',
-          {'child_id': childId, 'track': track, 'level': level},
-          conflictAlgorithm: ConflictAlgorithm.replace,
-        ));
-    await batch.commit(noResult: true);
-  }
+  /// صفوف الجدول غير المسارات: فئة الاختبار (بأصغر عمر فيها)، وكل سورة محفوظة.
+  static const _band = 'band', _surah = 'surah_';
 
-  /// مستوى البداية لكل مسار؛ المسار غير المحدد يبدأ من 1.
-  Future<Map<String, int>> levels(int childId) async {
-    final db = await AppDatabase.instance.database;
-    final rows = await db
-        .query('placement', where: 'child_id = ?', whereArgs: [childId]);
-    return {
-      for (final r in rows) r['track']! as String: r['level']! as int,
+  /// يحفظ [result] مكان أي نتيجة سابقة للطفل.
+  Future<void> save(int childId, Placement result) async {
+    final rows = {
+      if (result.band case final b?) _band: b.minAge,
+      ...result.levels,
+      for (final s in result.surahs) '$_surah$s': 1,
     };
+    final db = await AppDatabase.instance.database;
+    await db.transaction((txn) async {
+      await txn
+          .delete('placement', where: 'child_id = ?', whereArgs: [childId]);
+      for (final e in rows.entries) {
+        await txn.insert('placement',
+            {'child_id': childId, 'track': e.key, 'level': e.value});
+      }
+    });
+  }
+
+  /// نتيجة الطفل، فارغة إن لم يُجرِ الاختبار.
+  Future<Placement> of(int childId) async {
+    final db = await AppDatabase.instance.database;
+    final rows = {
+      for (final r in await db
+          .query('placement', where: 'child_id = ?', whereArgs: [childId]))
+        r['track']! as String: r['level']! as int,
+    };
+    final age = rows.remove(_band);
+    return Placement(
+      band: age == null ? null : bandForAge(age),
+      levels: {
+        for (final e in rows.entries)
+          if (!e.key.startsWith(_surah)) e.key: e.value
+      },
+      surahs: {
+        for (final k in rows.keys)
+          if (k.startsWith(_surah)) int.parse(k.substring(_surah.length))
+      },
+    );
   }
 }

@@ -42,7 +42,8 @@ import 'sync/sync_service.dart';
 final childRepositoryProvider = Provider((_) => ChildRepository());
 final settingsRepositoryProvider = Provider((_) => SettingsRepository());
 final lessonRepositoryProvider = Provider((_) => LessonRepository());
-final placementRepositoryProvider = Provider((_) => PlacementRepository());
+final placementRepositoryProvider = Provider(
+    (ref) => PlacementRepository(lessons: ref.watch(lessonRepositoryProvider)));
 final badgeRepositoryProvider = Provider((_) => BadgeRepository());
 final progressRepositoryProvider = Provider((_) => ProgressRepository());
 

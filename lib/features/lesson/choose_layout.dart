@@ -67,6 +67,7 @@ class ChooseLayout {
   static const panel = 90.0;
 
   /// أوسع مقاس تظهر به الخطوة كلها في [area]، أو أصغرها إن لم يكفِ أي منها.
+  /// [panel] تطلع من تحتها لوحة رد بعد الإجابة.
   static ChooseLayout fit(
     BuildContext context,
     LessonStep step,
@@ -74,6 +75,7 @@ class ChooseLayout {
     required bool long,
     required bool textFree,
     required TextStyle? question,
+    bool panel = true,
   }) {
     // نص الآية يصل من المصدر بعد فتح الخطوة، فطول بطاقتها غير معروف هنا.
     if (step.ayah > 0) return ChooseLayout(area.height < 700 ? 1 : 0.4);
@@ -83,7 +85,7 @@ class ChooseLayout {
     // دال)، فنصغّر له أكثر مما نصغّر لصورة.
     final letters = step.prompt != null && emojiAsset(step.prompt!) == null;
     for (final (room, tightest) in [
-      (area.height - panel, letters ? 1.0 : 0.75),
+      if (panel) (area.height - ChooseLayout.panel, letters ? 1.0 : 0.75),
       (area.height, 1.0),
     ]) {
       for (final row in [false, if (three) true]) {

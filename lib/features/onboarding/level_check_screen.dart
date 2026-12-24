@@ -1,120 +1,383 @@
+import 'dart:async';
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/feedback/sfx.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/celebration.dart';
+import '../../core/widgets/emoji3d.dart';
+import '../../core/widgets/more_below.dart';
+import '../../core/widgets/tactile.dart';
 import '../../data/providers.dart';
-import '../../domain/arabic_digits.dart';
+import '../../domain/lesson.dart';
 import '../../domain/level_check.dart';
+import '../hifz/lantern.dart';
+import '../lesson/choose_step.dart';
+import '../lesson/lesson_backdrop.dart';
+import '../lesson/step_voice.dart';
 import 'onboarding_scaffold.dart';
 
+/// اختبار فئة الطفل، والسور التي قال من قبل إنه يحفظها (عند إعادته).
 final _levelCheckProvider =
-    FutureProvider.autoDispose<LevelCheck?>((ref) async {
+    FutureProvider.autoDispose<(LevelCheck, Set<int>)?>((ref) async {
   final child = await ref.watch(selectedChildProvider.future);
   if (child == null) return null;
-  return ref.watch(placementRepositoryProvider).checkFor(child.band());
+  final repo = ref.watch(placementRepositoryProvider);
+  final check = await repo.checkFor(child.band());
+  return check == null ? null : (check, (await repo.of(child.id)).surahs);
 });
 
-/// اختبار المستوى: سؤال واحد في كل شاشة، بلا إظهار صح أو خطأ ولا درجات.
-class LevelCheckScreen extends ConsumerStatefulWidget {
+/// «اختبار المستوى»: يختار الطفل السور التي يحفظها، ثم أسئلة قليلة من دروس
+/// التطبيق بصوتها، بلا صح أو خطأ ولا درجات.
+class LevelCheckScreen extends ConsumerWidget {
   const LevelCheckScreen({super.key, this.returnTo});
 
   /// إلى أين نعود بعد الانتهاء (null = إكمال رحلة التسجيل).
   final String? returnTo;
 
   @override
-  ConsumerState<LevelCheckScreen> createState() => _LevelCheckScreenState();
+  Widget build(BuildContext context, WidgetRef ref) {
+    void done() => context.go(returnTo ?? '/onboarding/ready');
+    return ref.watch(_levelCheckProvider).when(
+          loading: () =>
+              const Scaffold(body: Center(child: CircularProgressIndicator())),
+          error: (_, __) => _FromTheStart(onNext: done),
+          data: (loaded) => loaded == null
+              ? _FromTheStart(onNext: done)
+              : _Check(
+                  check: loaded.$1,
+                  known: loaded.$2,
+                  onDone: done,
+                  onLeave: returnTo == null
+                      ? null
+                      : () => context.canPop() ? context.pop() : done(),
+                ),
+        );
+  }
 }
 
-class _LevelCheckScreenState extends ConsumerState<LevelCheckScreen> {
-  int _i = 0;
-  final Map<int, int> _answers = {};
-  bool _saving = false;
+/// لا اختبار لهذه الفئة، أو تعذّر فتحه: لا يقف التسجيل.
+class _FromTheStart extends StatelessWidget {
+  const _FromTheStart({required this.onNext});
 
-  Future<void> _finish(LevelCheck check) async {
-    if (_saving) return;
-    setState(() => _saving = true);
-    final id = ref.read(selectedChildIdProvider);
-    if (id != null) {
-      await ref
-          .read(placementRepositoryProvider)
-          .save(id, check.placement(_answers));
-      ref.read(syncServiceProvider)?.pushChildInBackground(id);
-    }
-    if (mounted) context.go(widget.returnTo ?? '/onboarding/ready');
-  }
-
-  void _advance(LevelCheck check) {
-    if (_i + 1 >= check.questions.length) {
-      _finish(check);
-    } else {
-      setState(() => _i++);
-    }
-  }
+  final VoidCallback onNext;
 
   @override
-  Widget build(BuildContext context) {
-    final async = ref.watch(_levelCheckProvider);
-    return async.when(
-      loading: () =>
-          const Scaffold(body: Center(child: CircularProgressIndicator())),
-      error: (_, __) => _fallback(),
-      data: (check) => check == null ? _fallback() : _question(check),
-    );
-  }
-
-  Widget _fallback() => OnboardingScaffold(
+  Widget build(BuildContext context) => OnboardingScaffold(
         title: 'سنبدأ من البداية',
         child: Column(children: [
           const Spacer(),
-          GoldButton(
-              label: 'متابعة',
-              onPressed: () =>
-                  context.go(widget.returnTo ?? '/onboarding/ready')),
+          GoldButton(label: 'متابعة', onPressed: onNext),
         ]),
       );
+}
 
-  Widget _question(LevelCheck check) {
-    final q = check.questions[_i];
-    final total = check.questions.length;
-    return OnboardingScaffold(
-      step: '${displayDigits(_i + 1)} / ${displayDigits(total)}',
-      canGoBack: false,
-      title: q.text,
-      child: Column(
-        children: [
-          LinearProgressIndicator(
-            value: (_i + 1) / total,
-            color: AppColors.gold,
-            backgroundColor: AppColors.gold.withValues(alpha: 0.2),
+class _Check extends ConsumerStatefulWidget {
+  const _Check({
+    required this.check,
+    required this.known,
+    required this.onDone,
+    required this.onLeave,
+  });
+
+  final LevelCheck check;
+  final Set<int> known;
+  final VoidCallback onDone;
+
+  /// خروج بلا حفظ (null في التسجيل: «تخطَّ الآن» في الشاشة قبلها).
+  final VoidCallback? onLeave;
+
+  @override
+  ConsumerState<_Check> createState() => _CheckState();
+}
+
+class _CheckState extends ConsumerState<_Check> with StepVoice<_Check> {
+  late final Set<int> _known = {...widget.known};
+  bool _surahsDone = false;
+  final Map<int, int?> _answers = {};
+
+  /// السؤال المعروض. يبقى الأخير ظاهرًا وقت الحفظ.
+  late int _at = widget.check.next(const {})!;
+  bool _saving = false;
+
+  /// لمسة ثانية سريعة لا تُحسب إجابة للسؤال الذي ظهر للتو تحت الإصبع.
+  Timer? _settling;
+
+  @override
+  LessonStep? get shownStep =>
+      _surahsDone ? widget.check.questions[_at].step : null;
+
+  @override
+  void dispose() {
+    _settling?.cancel();
+    super.dispose();
+  }
+
+  void _settle() {
+    _settling?.cancel();
+    _settling =
+        Timer(const Duration(milliseconds: 450), () => _settling = null);
+  }
+
+  void _surahsPicked() {
+    setState(() => _surahsDone = true);
+    _settle();
+    readQuestionTo(widget.check.band);
+  }
+
+  /// [option] خيار الطفل، أو null إن قال «لا أعرف».
+  void _answer(int? option) {
+    if (_settling != null || _saving) return;
+    hush();
+    _answers[_at] = option;
+    final next = widget.check.next(_answers);
+    if (next == null) {
+      _finish();
+      return;
+    }
+    Sfx.play(SfxSound.step);
+    setState(() => _at = next);
+    _settle();
+    readQuestionTo(widget.check.band);
+  }
+
+  Future<void> _finish() async {
+    setState(() => _saving = true);
+    try {
+      final id = ref.read(selectedChildIdProvider);
+      if (id != null) {
+        await ref
+            .read(placementRepositoryProvider)
+            .save(id, widget.check.placement(_answers, _known));
+        ref.read(syncServiceProvider)?.pushChildInBackground(id);
+      }
+    } catch (_) {/* لم تُحفظ النتيجة: يبدأ الطفل من أول الدروس، ولا يقف هنا */}
+    if (mounted) widget.onDone();
+  }
+
+  /// ما مضى من الاختبار. يقفز للأمام حين يقف مسار، ولا يرجع أبدًا.
+  double get _progress {
+    final done = _answers.length + (_surahsDone ? 1 : 0);
+    final left = widget.check.left(_answers) + (_surahsDone ? 0 : 1);
+    return done / (done + left);
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        backgroundColor:
+            _surahsDone ? AppColors.cream : NightSky.gradient.colors.last,
+        body: StepTransition(
+          index: _surahsDone ? 1 : 0,
+          child: _surahsDone ? _questions() : _surahs(),
+        ),
+      );
+
+  Widget _top({required bool dark}) => Padding(
+        padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+        child: Row(
+          children: [
+            Expanded(
+              child: GlossyBar(
+                key: const Key('check_progress'),
+                value: _progress,
+                height: 16,
+                track: dark ? const Color(0x33FFFFFF) : const Color(0xFFF1E7D3),
+              ),
+            ),
+            if (widget.onLeave case final leave?)
+              IconButton(
+                key: const Key('leave_check'),
+                tooltip: 'خروج بلا حفظ',
+                color: dark ? AppColors.cream : AppColors.navy,
+                onPressed: leave,
+                icon: const Icon(Icons.close_rounded),
+              ),
+          ],
+        ),
+      );
+
+  Widget _surahs() => NightSky(
+        child: SafeArea(
+          child: Column(
+            children: [
+              _top(dark: true),
+              const Padding(
+                padding: EdgeInsets.fromLTRB(20, 14, 20, 10),
+                child: Column(
+                  children: [
+                    Text('أيّ هذه السور تحفظها؟',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                            color: AppColors.cream,
+                            fontSize: 26,
+                            height: 1.3,
+                            fontWeight: FontWeight.w800)),
+                    SizedBox(height: 4),
+                    Text('المس فانوس كل سورة تحفظها كاملة، فنبدأ بما بعدها',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                            color: Color(0xFFD5DCF5),
+                            fontSize: 16,
+                            height: 1.4)),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: _SurahLanterns(
+                  lessons: widget.check.surahs,
+                  known: _known,
+                  onTap: (l) => setState(() => _known.containsAll(l.surahs)
+                      ? _known.removeAll(l.surahs)
+                      : _known.addAll(l.surahs)),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: GoldButton(
+                    key: const Key('surahs_next'),
+                    label: widget.check.surahs
+                            .any((l) => _known.containsAll(l.surahs))
+                        ? 'التالي'
+                        : 'لا أحفظ أيًّا منها بعد',
+                    onPressed: _surahsPicked,
+                  ),
+                ),
+              ),
+            ],
           ),
-          const SizedBox(height: 24),
-          for (var o = 0; o < q.options.length; o++)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: SizedBox(
-                width: double.infinity,
-                height: 64,
-                child: OutlinedButton(
-                  key: Key('option_$o'),
-                  onPressed: _saving
-                      ? null
-                      : () {
-                          _answers[_i] = o;
-                          _advance(check);
-                        },
-                  child:
-                      Text(q.options[o], style: const TextStyle(fontSize: 22)),
+        ),
+      );
+
+  Widget _questions() => LessonBackdrop(
+        child: SafeArea(
+          child: Column(
+            children: [
+              _top(dark: false),
+              Expanded(
+                child: StepTransition(
+                  index: _at,
+                  child: ChooseStepView(
+                    key: ValueKey('level_question_$_at'),
+                    step: widget.check.questions[_at].step,
+                    saying: saying,
+                    word: word,
+                    onListen: () =>
+                        say(widget.check.questions[_at].step.audio!),
+                    onPick: (i, _, __) => _answer(i),
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: TextButton.icon(
+                  key: const Key('skip_question'),
+                  onPressed: () => _answer(null),
+                  icon: const ExcludeSemantics(
+                      child: EmojiOrText('🤔', size: 24)),
+                  label: const Text('لا أعرف بعد',
+                      style: TextStyle(
+                          color: AppColors.navy,
+                          fontSize: 18,
+                          fontWeight: FontWeight.w700)),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+}
+
+/// سور القسم بترتيبها، كل سورة فانوس ينوّر حين يختارها الطفل.
+class _SurahLanterns extends StatelessWidget {
+  const _SurahLanterns({
+    required this.lessons,
+    required this.known,
+    required this.onTap,
+  });
+
+  final List<Lesson> lessons;
+  final Set<int> known;
+  final ValueChanged<Lesson> onTap;
+
+  /// تحت كل فانوس اسمه.
+  static const _name = 34.0;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(builder: (context, box) {
+        final big = MediaQuery.textScalerOf(context).scale(10) > 13;
+        final width = min(box.maxWidth, 640.0) - 16;
+        final per = width >= 540
+            ? 6
+            : big
+                ? 3
+                : 4;
+        final rows = (lessons.length / per).ceil();
+        // على قدّ الشاشة: كلها أمام الطفل، فلا تفوته سورة تحت.
+        final lantern = ((box.maxHeight / rows - _name) / SurahLantern.ratio)
+            .clamp(36.0, min(64.0, width / per * 0.62))
+            .toDouble();
+        return MoreBelow(
+          child: SingleChildScrollView(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: box.maxHeight),
+              child: Center(
+                child: Wrap(
+                  alignment: WrapAlignment.center,
+                  children: [
+                    for (final l in lessons)
+                      SizedBox(
+                        width: width / per,
+                        child: _tile(l, lantern),
+                      ),
+                  ],
                 ),
               ),
             ),
-          const Spacer(),
-          TextButton(
-            key: const Key('skip_question'),
-            onPressed: _saving ? null : () => _advance(check),
-            child: const Text('لا أعرف', style: TextStyle(fontSize: 18)),
           ),
-        ],
+        );
+      });
+
+  Widget _tile(Lesson l, double lantern) {
+    final on = known.containsAll(l.surahs);
+    return Semantics(
+      container: true,
+      button: true,
+      checked: on,
+      label: 'سورة ${l.title}',
+      child: Bouncy(
+        child: GestureDetector(
+          key: Key('know_${l.surahs.first}'),
+          behavior: HitTestBehavior.opaque,
+          onTap: () {
+            Sfx.play(SfxSound.tap);
+            onTap(l);
+          },
+          child: ExcludeSemantics(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SurahLantern(glow: on ? 1 : 0, width: lantern),
+                SizedBox(
+                  height: _name,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(l.title,
+                        style: TextStyle(
+                            color:
+                                on ? AppColors.gold : const Color(0xFFD5DCF5),
+                            fontSize: 17,
+                            fontWeight: FontWeight.w800)),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

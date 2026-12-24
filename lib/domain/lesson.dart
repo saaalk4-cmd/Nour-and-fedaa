@@ -355,6 +355,12 @@ class Lesson {
     'educational',
   };
 
+  /// أرقام السور التي تُتلى في الدرس.
+  Set<int> get surahs => {
+        for (final s in steps)
+          if (s.type == StepType.surah) s.surah
+      };
+
   /// النجوم التي يمنحها الدرس عند إتمامه (من خطوة المكافأة).
   int get rewardStars => steps
       .where((s) => s.type == StepType.reward)

@@ -16,7 +16,9 @@ class LessonRepository {
   Future<Lesson> byId(String id) async {
     final cached = _cache[id];
     if (cached != null) return cached;
-    final raw = await _bundle.loadString('assets/content/lessons/$id.json');
+    // الدرس نفسه يبقى في [_cache]، فلا يبقى نص ملفه في الذاكرة معه.
+    final raw = await _bundle.loadString('assets/content/lessons/$id.json',
+        cache: false);
     return _cache[id] = Lesson.fromJsonString(raw);
   }
 
@@ -27,9 +29,9 @@ class LessonRepository {
   Future<List<(String, String?, String)>> _lessonIndex() =>
       _index ??= () async {
         try {
-          final j = jsonDecode(
-                  await _bundle.loadString('assets/content/lesson_index.json'))
-              as Map;
+          final j = jsonDecode(await _bundle.loadString(
+              'assets/content/lesson_index.json',
+              cache: false)) as Map;
           return [
             for (final r in j['lessons'] as List)
               (r[0] as String, r[1] as String?, r[2] as String)

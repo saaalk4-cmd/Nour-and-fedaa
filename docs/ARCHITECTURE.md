@@ -53,6 +53,7 @@ assets/
 - `children(id, name, age, level, stars, points)`
 - `progress(child_id, lesson_id, status, score, completed_at)`
 - `badges(child_id, badge_id, earned_at)`: شارات الدروس، ومعها أختام الحفظ التي يضعها ولي الأمر (`hifz_112`)
+- `placement(child_id, track, level)`: نتيجة «اختبار المستوى»: مستوى البداية في كل مسار، ومعه صف `band` (أصغر عمر في الفئة التي أُجري لها) وصف `surah_<رقم>` لكل سورة قال الطفل إنه يحفظها
 - `settings(key, value)` — يشمل PIN مُشفَّرًا بـ hash مع salt، وتفعيل/إيقاف الأقسام
 - `usage_log(child_id, date, seconds)`
 

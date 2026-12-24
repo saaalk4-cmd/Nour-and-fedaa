@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -5,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import '../../data/providers.dart';
 import '../../data/repositories/settings_repository.dart';
 import '../../domain/lesson.dart';
+import '../../domain/level_check.dart';
 import '../../domain/skills.dart';
 
 /// ترتيب الأقسام عند تساوي الإنجاز في اختيار «الدرس التالي».
@@ -37,8 +40,7 @@ final nextLessonProvider = FutureProvider.autoDispose<NextLesson>((ref) async {
   final paused = ref.watch(pausedLessonsProvider);
   final lessons = ref.watch(lessonRepositoryProvider);
   final progress = ref.watch(progressRepositoryProvider);
-  final placement =
-      await ref.watch(placementRepositoryProvider).levels(child.id);
+  final placement = await ref.watch(placementRepositoryProvider).of(child.id);
   final pendingBy = <String, List<Lesson>>{};
   final stats = <SkillStat>[];
   var done = 0, total = 0;
@@ -68,13 +70,23 @@ final nextLessonProvider = FutureProvider.autoDispose<NextLesson>((ref) async {
   return NextLesson(lesson: next, done: done, total: total);
 });
 
-/// من دروس القسم غير المكتملة: أول درس بمستوى ≥ مستوى الطفل في مساره
-/// (حسب اختبار المستوى)، وإلا أول درس غير مكتمل.
-Lesson pickByPlacement(List<Lesson> pending, Map<String, int> placement) {
-  final track = pending.first.placementTrack;
-  final start = track == null ? 1 : (placement[track] ?? 1);
-  return pending.firstWhere((l) => l.level >= start,
-      orElse: () => pending.first);
+/// من دروس القسم غير المكتملة، حسب اختبار المستوى: أول درس بمستوى الطفل أو بعده،
+/// وليس سورة يحفظها. وما ليس فيه مستواه (الصلاة مستويان) يبدأ بأصعب ما فيه.
+Lesson pickByPlacement(List<Lesson> pending, Placement placement) {
+  bool known(Lesson l) =>
+      l.placementTrack == 'quran' &&
+      l.surahs.isNotEmpty &&
+      placement.surahs.containsAll(l.surahs);
+  final fresh = [
+    for (final l in pending)
+      if (!known(l)) l
+  ];
+  final from = fresh.isEmpty ? pending : fresh;
+  final top = from.map((l) => l.level).reduce(max);
+  final start = fresh.isEmpty
+      ? top
+      : min(top, placement.start(from.first.placementTrack, from.first.band));
+  return from.firstWhere((l) => l.level >= start);
 }
 
 /// يفتح الدرس التالي، أو قسم العربية إن اكتمل كل شيء.

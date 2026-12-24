@@ -14,16 +14,17 @@ import '../../data/repositories/settings_repository.dart';
 import '../../domain/age_band.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/badges.dart';
+import '../../domain/level_check.dart';
 import '../home/sections.dart';
 import 'parent_card.dart';
 
 class _ChildStats {
   const _ChildStats(this.lessons, this.totalMinutes, this.todayMinutes,
-      this.levels, this.badges, this.dueReviews);
+      this.placement, this.badges, this.dueReviews);
   final int lessons;
   final int totalMinutes;
   final int todayMinutes;
-  final Map<String, int> levels;
+  final Placement placement;
   final List<String> badges;
   final int dueReviews;
 }
@@ -36,10 +37,11 @@ final _childStatsProvider =
   final today = await ref
       .watch(usageRepositoryProvider)
       .secondsOn(childId, DateTime.now());
-  final levels = await ref.watch(placementRepositoryProvider).levels(childId);
+  final placement = await ref.watch(placementRepositoryProvider).of(childId);
   final badges = await ref.watch(badgeRepositoryProvider).earned(childId);
   final due = (await ref.watch(reviewRepositoryProvider).due(childId)).length;
-  return _ChildStats(lessons, seconds ~/ 60, today ~/ 60, levels, badges, due);
+  return _ChildStats(
+      lessons, seconds ~/ 60, today ~/ 60, placement, badges, due);
 });
 
 const _trackNames = {
@@ -293,11 +295,12 @@ class _ChildCard extends ConsumerWidget {
                           '${badgeById(id)!.emoji} ${badgeById(id)!.title}'
                     ].join('  ')}'),
                   ],
-                  if (s.levels.isNotEmpty) ...[
+                  if (s.placement.fits(child.band()) &&
+                      s.placement.levels.isNotEmpty) ...[
                     const SizedBox(height: 6),
                     Text(
                       'مستوى البداية: ${[
-                        for (final e in s.levels.entries)
+                        for (final e in s.placement.levels.entries)
                           '${_trackNames[e.key] ?? e.key} ${displayDigits(e.value)}'
                       ].join(' • ')}',
                     ),
