@@ -21,6 +21,10 @@ DECLARED = {
     'android.permission.POST_NOTIFICATIONS': 'تذكيرات ولي الأمر المحلية',
     'android.permission.VIBRATE': 'اهتزاز التذكير',
     'android.permission.RECEIVE_BOOT_COMPLETED': 'إعادة جدولة التذكير بعد التشغيل',
+    'android.permission.WAKE_LOCK': '«ركن الاستماع»: يكمل والشاشة مطفأة',
+    'android.permission.FOREGROUND_SERVICE': '«ركن الاستماع»: يكمل والشاشة مطفأة',
+    'android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK':
+        '«ركن الاستماع»: نوع الخدمة تشغيل صوت لا غير',
     # تضيفها مكتبات Google نفسها (ظهرت في أول تشغيل للحارس، ١٠ ديسمبر ٢٠٢٦):
     'android.permission.USE_BIOMETRIC': 'مكتبة Credential Manager للدخول بجوجل، لا يستخدمها التطبيق',
     'android.permission.USE_FINGERPRINT': 'مكتبة Credential Manager للدخول بجوجل، لا يستخدمها التطبيق',

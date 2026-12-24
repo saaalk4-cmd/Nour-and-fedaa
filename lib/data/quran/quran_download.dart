@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../domain/age_band.dart';
 import '../providers.dart';
+import 'ayah_audio_cache.dart';
 import 'quran_source.dart';
 
 /// حال تلاوات سور الحفظ على الهاتف: ما حُفظ منها، وما يُحمَّل الآن.
@@ -42,6 +43,13 @@ class QuranDownloadState {
           surahs: surahs, saved: saved ?? this.saved, now: now, failed: failed);
 }
 
+/// هل تُسمع السورة كلها بلا إنترنت؟
+Future<bool> surahOnPhone(
+    QuranSource source, AyahAudioCache sounds, int surah) async {
+  final s = source is CachingQuranSource ? await source.saved(surah) : null;
+  return s != null && await sounds.hasAll(s.recitation);
+}
+
 /// تحميل تلاوات سور الحفظ كلها بطلب من الأهل. يكمل وإن غادروا الشاشة، وما
 /// حُمّل يبقى إن توقف.
 class QuranDownload extends Notifier<QuranDownloadState> {
@@ -67,12 +75,8 @@ class QuranDownload extends Notifier<QuranDownloadState> {
     return index.order.where(theirs.contains).toList();
   }
 
-  Future<bool> _isSaved(int n) async {
-    final source = ref.read(quranSourceProvider);
-    final s = source is CachingQuranSource ? await source.saved(n) : null;
-    return s != null &&
-        await ref.read(ayahAudioCacheProvider).hasAll(s.recitation);
-  }
+  Future<bool> _isSaved(int n) => surahOnPhone(
+      ref.read(quranSourceProvider), ref.read(ayahAudioCacheProvider), n);
 
   /// يعدّ ما على الهاتف، بلا إنترنت.
   Future<void> count() async {

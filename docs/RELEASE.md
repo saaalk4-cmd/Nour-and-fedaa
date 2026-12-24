@@ -64,6 +64,7 @@ keytool -genkeypair -v -keystore buraq-upload.jks -keyalg RSA -keysize 2048 \
 ## قبل أول رفع
 - Firebase: أضف بصمة SHA-1 لمفتاح الرفع **ولمفتاح Play App Signing** (تجده في Play Console ← App integrity) إلى تطبيق Android في Firebase إن احتجنا الدخول بجوجل لاحقًا.
 - قيّد مفتاح Firebase API على اسم الحزمة `com.buraq.buraq` وبصمتي SHA-1.
+- «ركن الاستماع» يعمل بخدمة أمامية (foreground service) من نوع mediaPlayback، ويطلب Play إعلانها: Play Console ← App content ← Foreground service permissions ← Media playback، مع وصف قصير وفيديو قصير من الهاتف يبدأ فيه الاستماع ثم تُطفأ الشاشة ويكمل الصوت.
 - الصوت مولّد بالخطة المجانية في ElevenLabs؛ التطبيق مجاني بلا إعلانات (استخدام غير تجاري) مع نسبة الصوت لـElevenLabs في قسم الوالدين. تلزم ترقية الخطة قبل أي ميزة مدفوعة.
 
 السكربت `tool/ci/enable_release_signing.py` هو الذي يحوّل توقيع نسخة release من مفتاح التصحيح إلى مفتاح الرفع داخل ملف Gradle المولَّد، ويتوقف بخطأ صريح إن تغيّر شكل الملف، فلا تخرج نسخة موقّعة بمفتاح التصحيح بالخطأ.

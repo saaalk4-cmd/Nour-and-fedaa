@@ -31,6 +31,9 @@ dependencies:
   google_sign_in: ^7.2.0
   hijri: ^3.0.1
   wakelock_plus: ^1.8.2
+  # خدمة أندرويد صغيرة من عندنا لـ«ركن الاستماع».
+  listening_service:
+    path: packages/listening_service
 
 dev_dependencies:
   flutter_test:
