@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/feedback/sfx.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
+import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
 import '../../data/providers.dart';
 import '../../domain/age_band.dart';
@@ -93,7 +94,8 @@ class _ColoringBookState extends ConsumerState<ColoringBookScreen>
         title: textFree ? null : const Text('لوّن'),
       ),
       body: GridView.builder(
-        padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+        padding:
+            const EdgeInsets.fromLTRB(16, 4, 16, 24).clearOfSystemBar(context),
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: 2,
           mainAxisSpacing: 14,

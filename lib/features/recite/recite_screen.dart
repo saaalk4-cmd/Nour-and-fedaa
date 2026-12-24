@@ -8,6 +8,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/sound_ring.dart';
 import '../../core/feedback/sfx.dart';
+import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
 import '../../data/providers.dart';
 import '../../data/recitation/voice.dart';
@@ -64,7 +65,8 @@ class ReciteSurahsScreen extends ConsumerWidget {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('تعذّر التحميل\n$e')),
         data: (list) => ListView(
-          padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 32)
+              .clearOfSystemBar(context),
           children: [
             const Row(
               children: [
@@ -189,7 +191,8 @@ class _ReciteScreenState extends ConsumerState<ReciteScreen> {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.only(bottom: 18),
+              padding:
+                  const EdgeInsets.only(bottom: 18).restingOnSystemBar(context),
               child: Text(
                 'الآية ${displayDigits(_page + 1)} من ${displayDigits(s.ayahs.length)}',
                 key: const Key('recite_counter'),

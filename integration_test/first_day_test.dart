@@ -12,6 +12,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:integration_test/integration_test.dart';
 
+import '../test/helpers/every_screen.dart';
+
 /// ينتظر في الوقت الحقيقي والشاشة تتحرك.
 Future<void> wait(WidgetTester t, int ms) async {
   final end = DateTime.now().add(Duration(milliseconds: ms));
@@ -62,6 +64,7 @@ Future<void> seen(WidgetTester t, Finder f, {int seconds = 40}) =>
     until(t, '$f', () => f.evaluate().isNotEmpty, seconds: seconds);
 
 Future<void> tap(WidgetTester t, Finder f) async {
+  debugPrint('BURAQ tap ${f.describeMatch(Plurality.one)}');
   await seen(t, f);
   await wait(t, 500); // تنتهي حركة الدخول
   await t.ensureVisible(f.first);
@@ -148,24 +151,28 @@ void main() {
     }
 
     note('sign_up');
-    for (final (name, path) in [
-      ('session', '/session/1'),
-      ('map', '/course'),
-      ('sky', '/hifz'),
-      ('quran', '/section/quran'),
-      ('stories', '/stories'),
-      ('story', '/story/s_nuh'),
-      ('garden', '/garden'),
-      ('coloring', '/coloring'),
-      ('achievements', '/achievements'),
-      ('gate', '/parent'),
-      ('dashboard', '/parent/dashboard'),
-      ('corner', '/parent/about'),
-      ('report', '/parent/report/$child'),
-    ]) {
+    final album = {
+      '/session/1': 'session',
+      '/hifz': 'sky',
+      '/section/quran': 'quran',
+      '/course': 'map',
+      '/garden': 'garden',
+      '/coloring': 'coloring',
+      '/stories': 'stories',
+      '/story/s_nuh': 'story',
+      '/achievements': 'achievements',
+      '/parent': 'gate',
+      '/parent/dashboard': 'dashboard',
+      '/parent/about': 'corner',
+      '/parent/sources': 'sources',
+      '/parent/report/$child': 'report',
+    };
+    for (final path in [...screensForAge(6), ...screensForAll(child)]) {
+      debugPrint('BURAQ open $path');
       router.go(path);
-      await shot(t, name);
-      note(name);
+      await wait(t, 900);
+      if (album[path] case final name?) await shot(t, name);
+      note(path);
     }
 
     // «اسمع وردّد»: سورة الإخلاص كلها، ثم الفانوس المنوّر.

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/feedback/sfx.dart';
 import '../../core/widgets/celebration.dart';
+import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
 import '../../data/providers.dart';
 import '../../domain/age_band.dart';
@@ -147,7 +148,8 @@ class _RamadanScreenState extends ConsumerState<RamadanScreen> {
       body: start == null || child == null || log == null
           ? const Center(child: CircularProgressIndicator())
           : ListView(
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+              padding: const EdgeInsets.fromLTRB(20, 8, 20, 32)
+                  .clearOfSystemBar(context),
               children: [
                 if (today == null)
                   _Countdown(until: Ramadan.daysUntil(start))

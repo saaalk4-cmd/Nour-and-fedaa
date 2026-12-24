@@ -11,6 +11,7 @@ import '../../core/widgets/paused_content.dart';
 import '../../core/widgets/read_along_text.dart';
 import '../../core/widgets/sound_ring.dart';
 import '../../core/widgets/speak_button.dart';
+import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
 import '../../data/lesson_audio.dart';
 import '../../data/models/child.dart';
@@ -173,7 +174,9 @@ class StoriesScreen extends ConsumerWidget {
                   ),
                 ),
               ],
-              const SliverToBoxAdapter(child: SizedBox(height: 24)),
+              SliverPadding(
+                  padding: const EdgeInsets.only(bottom: 24)
+                      .clearOfSystemBar(context)),
             ],
           );
         },
@@ -690,7 +693,8 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
               ),
               _PageDots(count: total, current: _page),
               Padding(
-                padding: const EdgeInsets.fromLTRB(20, 6, 20, 20),
+                padding: const EdgeInsets.fromLTRB(20, 6, 20, 20)
+                    .restingOnSystemBar(context),
                 child: Row(
                   children: [
                     _NavButton(

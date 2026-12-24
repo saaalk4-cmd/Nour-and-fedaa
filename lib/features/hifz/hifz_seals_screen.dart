@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
 import '../../data/models/child.dart';
 import '../../data/providers.dart';
@@ -65,7 +66,8 @@ class HifzSealsScreen extends ConsumerWidget {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, __) => const Center(child: Text('تعذّر التحميل')),
         data: (s) => ListView.builder(
-          padding: const EdgeInsets.fromLTRB(14, 4, 14, 32),
+          padding: const EdgeInsets.fromLTRB(14, 4, 14, 32)
+              .clearOfSystemBar(context),
           itemCount: s.lights.length + 1,
           itemBuilder: (_, i) => i == 0
               ? _Intro(sky: s, child: child)

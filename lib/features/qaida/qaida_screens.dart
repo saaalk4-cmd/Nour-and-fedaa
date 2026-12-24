@@ -8,6 +8,7 @@ import '../../core/feedback/sfx.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/emoji3d.dart';
+import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
 import '../../data/providers.dart';
 import '../../domain/arabic_digits.dart';
@@ -73,7 +74,8 @@ class QaidaScreen extends ConsumerWidget {
         title: const Text('القاعدة'),
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+        padding:
+            const EdgeInsets.fromLTRB(16, 4, 16, 24).clearOfSystemBar(context),
         children: [
           _MapHeader(mastered: mastered, total: QaidaStage.values.length),
           const SizedBox(height: 18),

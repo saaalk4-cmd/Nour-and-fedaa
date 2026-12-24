@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/feedback/sfx.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
+import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
 import '../../data/providers.dart';
 import '../../domain/arabic_digits.dart';
@@ -110,7 +111,7 @@ class ReviewTodayScreen extends ConsumerWidget {
         data: (list) => list.isEmpty
             ? const _AllDone()
             : ListView(
-                padding: const EdgeInsets.all(18),
+                padding: const EdgeInsets.all(18).clearOfSystemBar(context),
                 children: [
                   Text(
                     'نراجع ما تعلّمناه في أيام متباعدة: بعد يوم، ثم 3 أيام، ثم أسبوع، ثم أسبوعين، ثم شهر. هكذا يبقى في الذاكرة.',

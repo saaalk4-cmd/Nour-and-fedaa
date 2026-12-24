@@ -3,7 +3,10 @@
 #
 #   phone.sh start 24 720x1280 320    يشغّل هاتفًا: إصدار أندرويد، والشاشة، وكثافتها
 #   phone.sh open app-release.apk     النسخة النهائية تُثبَّت وتفتح بلا أعطال
-#   phone.sh walk                     رحلة أسرة جديدة (integration_test/first_day_test.dart)
+#   phone.sh walk app-debug.apk       رحلة أسرة جديدة (integration_test/first_day_test.dart)
+#
+# نسخة الرحلة تُبنى قبل تشغيل الهاتف لا بجانبه: البناء يأخذ المعالج كله، فيتجمّد
+# الهاتف وهو يُثبّتها.
 #
 # اللقطات والسجلات في build/phone.
 set -euo pipefail
@@ -20,14 +23,10 @@ shot() { adb exec-out screencap -p < /dev/null > "$OUT/$1.png"; }
 fail() { echo "::error::$1"; exit 1; }
 
 start() {
-  local api=$1 size=$2 dpi=$3 kind=google_apis
+  local api=$1 size=$2 dpi=$3 gpu=${4:-swiftshader_indirect} kind=google_apis
   # هواتف بلا خدمات Google (مثل هواوي) موجودة أيضًا: القديم يُجرَّب بدونها.
   [ "$api" -ge 30 ] || kind=default
   local image="system-images;android-$api;$kind;x86_64"
-  # جرادل يخرج بعد البناء ويترك ذاكرته للهاتف.
-  mkdir -p ~/.gradle
-  printf '%s\n' org.gradle.daemon=false org.gradle.jvmargs=-Xmx4G \
-    kotlin.compiler.execution.strategy=in-process >> ~/.gradle/gradle.properties
   sudo chmod a+rw /dev/kvm
   (yes || true) | sdkmanager --install emulator platform-tools "$image" > "$OUT/sdk.log"
   echo no | avdmanager create avd --force --name phone --package "$image"
@@ -35,9 +34,12 @@ start() {
     "hw.lcd.density=$dpi" hw.ramSize=3072 disk.dataPartition.size=4G \
     >> "$ANDROID_AVD_HOME/phone.avd/config.ini"
   nohup emulator -avd phone -no-window -no-audio -no-boot-anim -no-snapshot \
-    -gpu swiftshader_indirect > "$OUT/emulator.log" 2>&1 &
+    -gpu "$gpu" > "$OUT/emulator.log" 2>&1 &
   timeout 420 adb wait-for-device
   timeout 420 adb shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
+  # أزرار الرجوع والرئيسية الثلاثة تأخذ من أسفل الشاشة أكثر من الإيماءات.
+  [ "$api" -lt 30 ] ||
+    phone cmd overlay enable com.android.internal.systemui.navbar.threebutton
   echo "أندرويد $(phone getprop ro.build.version.release)، $(phone wm size), $(phone wm density)"
 }
 
@@ -94,7 +96,8 @@ walk() {
   # ما يطلبه الاختبار من خارج التطبيق: لقطة، أو إذن، أو قطع الإنترنت.
   python3 tool/ci/phone_hands.py 8765 "$OUT" &
   adb reverse tcp:8765 tcp:8765
-  timeout -k 20 1200 flutter test integration_test/first_day_test.dart -d emulator-5554 --reporter expanded
+  timeout -k 20 900 flutter drive -d emulator-5554 \
+    --driver=test_driver/integration_test.dart --use-application-binary="$1"
 }
 
 # ماذا حدث للهاتف والتطبيق: السجل كاملًا في build/phone، والمهم منه هنا.
@@ -102,7 +105,9 @@ story() {
   timeout 30 adb logcat -d > "$OUT/$1.log" || echo 'الهاتف لا يرد'
   grep -aE 'FATAL EXCEPTION|Fatal signal|E/flutter|E flutter|ANR in|lowmemorykiller: Kill' "$OUT/$1.log" | tail -20 || true
   tail -15 "$OUT/emulator.log" || true
-  sudo dmesg | grep -iE 'out of memory|killed process' | tail -3 || true
+  # إن مات المحاكي نفسه فالنواة تقول أين.
+  pgrep -a qemu-system | cut -c1-60 || echo 'المحاكي توقف'
+  sudo dmesg | grep -iE 'out of memory|killed process|segfault|traps:|qemu' | tail -8 || true
   free -m
   ls -l "$OUT"
 }

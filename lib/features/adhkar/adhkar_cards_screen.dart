@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/more_below.dart';
+import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/text_fit.dart';
 import '../../data/lesson_audio.dart';
@@ -103,8 +104,11 @@ class _AdhkarCardsScreenState extends ConsumerState<AdhkarCardsScreen> {
                     ),
                   ),
                   const SizedBox(height: 14),
-                  _Dots(count: list.length, page: _page),
-                  const SizedBox(height: 24),
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 24)
+                        .restingOnSystemBar(context),
+                    child: _Dots(count: list.length, page: _page),
+                  ),
                 ],
               ),
       ),

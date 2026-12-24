@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
+import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
 import '../../data/providers.dart';
 import '../../data/repositories/settings_repository.dart';
@@ -217,7 +218,8 @@ class _LessonList extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
+      padding:
+          const EdgeInsets.fromLTRB(20, 20, 20, 32).clearOfSystemBar(context),
       children: [
         if (recite && childId != null)
           Padding(

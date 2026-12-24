@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/feedback/sfx.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
 import '../../data/providers.dart';
 import '../../domain/age_band.dart';
@@ -226,7 +227,7 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
     final done = progress >= g.target;
     final today = goalNow();
     return ListView(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(20).clearOfSystemBar(context),
       children: [
         const Text('هدف هذا الشهر',
             style: TextStyle(
@@ -319,7 +320,7 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
     final targets = goalTargets[_kind]!;
     if (!targets.contains(_target)) _target = targets[1];
     return ListView(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(20).clearOfSystemBar(context),
       children: [
         const Text('ما هدفك هذا الشهر؟',
             style: TextStyle(
@@ -464,7 +465,8 @@ class TadabburScreen extends ConsumerWidget {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('$e')),
         data: (n) => ListView(
-          padding: const EdgeInsets.fromLTRB(18, 16, 18, 100),
+          padding: const EdgeInsets.fromLTRB(18, 16, 18, 100)
+              .clearOfSystemBar(context),
           children: [
             Container(
               padding: const EdgeInsets.all(14),
@@ -605,7 +607,8 @@ class _NewEntrySheetState extends ConsumerState<_NewEntrySheet> {
         );
     return Padding(
       padding: EdgeInsets.fromLTRB(
-          18, 18, 18, 18 + MediaQuery.viewInsetsOf(context).bottom),
+              18, 18, 18, 18 + MediaQuery.viewInsetsOf(context).bottom)
+          .clearOfSystemBar(context),
       child: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,

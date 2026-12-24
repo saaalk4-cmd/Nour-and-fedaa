@@ -6,6 +6,7 @@ import '../../core/feedback/sfx.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/emoji3d.dart';
+import '../../core/widgets/system_bar.dart';
 import '../../data/models/child.dart';
 import '../../data/providers.dart';
 import '../../domain/arabic_digits.dart';
@@ -311,7 +312,8 @@ class PrayerWeekScreen extends ConsumerWidget {
         title: const Text('صلواتي هذا الأسبوع'),
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+        padding:
+            const EdgeInsets.fromLTRB(16, 4, 16, 24).clearOfSystemBar(context),
         children: [
           Container(
             padding: const EdgeInsets.all(14),

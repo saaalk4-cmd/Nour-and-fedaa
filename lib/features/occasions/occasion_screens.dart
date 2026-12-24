@@ -7,6 +7,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/parent_gate.dart';
+import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
 import '../../data/providers.dart';
 import '../../domain/arabic_digits.dart';
@@ -276,7 +277,8 @@ class _OccasionScreenState extends ConsumerState<OccasionScreen> {
               child: _Header(occasion: o, date: active ? h : null, palette: p),
             ),
             SliverPadding(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 32)
+                  .clearOfSystemBar(context),
               sliver: SliverList.list(
                 children: [
                   if (widget.preview)
@@ -645,7 +647,8 @@ class OccasionsReviewScreen extends ConsumerWidget {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('تعذّر تحميل المناسبات\n$e')),
         data: (all) => ListView(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 32)
+              .clearOfSystemBar(context),
           children: [
             Text(
               'تظهر كل مناسبة للأطفال من 5 سنوات في أيامها فقط، بعد أن يوافق '

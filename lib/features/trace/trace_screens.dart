@@ -11,6 +11,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/entry_card.dart';
 import '../../core/widgets/speak_button.dart';
+import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
 import '../../data/lesson_audio.dart';
 import '../../data/providers.dart';
@@ -246,7 +247,8 @@ class _LettersState extends ConsumerState<TraceLettersScreen> with _TraceStore {
             ),
           ),
           SliverPadding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 24)
+                .clearOfSystemBar(context),
             sliver: SliverGrid.count(
               crossAxisCount: 4,
               mainAxisSpacing: 12,

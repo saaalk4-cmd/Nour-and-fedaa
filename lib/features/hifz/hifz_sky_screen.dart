@@ -8,6 +8,7 @@ import '../../core/feedback/sfx.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/parent_gate.dart';
+import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
 import '../../data/providers.dart';
 import '../../domain/arabic_digits.dart';
@@ -115,8 +116,8 @@ class _Sky extends StatelessWidget {
         ];
         return ListView(
           key: const Key('hifz_page'),
-          padding: EdgeInsets.fromLTRB(
-              8, 0, 8, 28 + MediaQuery.paddingOf(context).bottom),
+          padding:
+              const EdgeInsets.fromLTRB(8, 0, 8, 28).clearOfSystemBar(context),
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(8, 0, 8, 6),

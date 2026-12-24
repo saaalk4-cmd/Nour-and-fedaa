@@ -14,6 +14,10 @@ on:
         description: "تجربة على هاتف أندرويد فقط، من غير بناء النسخ"
         type: boolean
         default: false
+      phone_gpu:
+        description: "طريقة الرسم في الهاتف التجريبي (emulator -gpu)"
+        type: string
+        default: swiftshader_indirect
 
 jobs:
   # مرة واحدة ومن غير كمبيوتر: يعمل مفتاح الرفع على GitHub نفسه بكلمة السر اللي في
@@ -151,13 +155,28 @@ jobs:
         if: always()
         run: rm -f android/key.properties "$RUNNER_TEMP/upload.jks"
 
+  # نسخة الرحلة، تُبنى مرة واحدة للهاتفين.
+  walk-app:
+    if: ${{ !inputs.make_signing_key }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/flutter-android
+      - run: flutter build apk --debug --target-platform android-x64 --target integration_test/first_day_test.dart
+      - uses: actions/upload-artifact@v4
+        with:
+          name: walk-apk
+          path: build/app/outputs/flutter-apk/app-debug.apk
+          retention-days: 1
+
   # رحلة أسرة جديدة على هاتفين حقيقيَّي النظام: قديم بشاشة صغيرة وبلا خدمات
   # Google، وحديث. بالإضافات الحقيقية كلها (الملفات والصوت والإنترنت)، وبحساب
   # محلي فلا يُنشأ شيء في Firebase. اللقطات في ملف phone-….
   phone:
-    if: ${{ !inputs.make_signing_key }}
+    needs: walk-app
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -167,8 +186,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/flutter-android
-      - run: bash tool/ci/phone.sh start ${{ matrix.api }} ${{ matrix.size }} ${{ matrix.dpi }}
-      - run: bash tool/ci/phone.sh walk
+      - uses: actions/download-artifact@v4
+        with:
+          name: walk-apk
+      - run: bash tool/ci/phone.sh start ${{ matrix.api }} ${{ matrix.size }} ${{ matrix.dpi }} $GPU
+        env:
+          GPU: ${{ inputs.phone_gpu }}
+      - run: bash tool/ci/phone.sh walk app-debug.apk
       - uses: actions/upload-artifact@v4
         if: always()
         with:
