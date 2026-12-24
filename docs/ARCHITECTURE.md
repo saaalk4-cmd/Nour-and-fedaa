@@ -52,7 +52,7 @@ assets/
 
 - `children(id, name, age, level, stars, points)`
 - `progress(child_id, lesson_id, status, score, completed_at)`
-- `badges(child_id, badge_id, earned_at)`
+- `badges(child_id, badge_id, earned_at)`: شارات الدروس، ومعها أختام الحفظ التي يضعها ولي الأمر (`hifz_112`)
 - `settings(key, value)` — يشمل PIN مُشفَّرًا بـ hash مع salt، وتفعيل/إيقاف الأقسام
 - `usage_log(child_id, date, seconds)`
 

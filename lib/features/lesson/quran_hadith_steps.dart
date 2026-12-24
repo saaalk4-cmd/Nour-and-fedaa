@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import '../../core/widgets/emoji3d.dart';
+import 'ayah_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -28,6 +29,7 @@ class SurahStepView extends ConsumerStatefulWidget {
     required this.icon,
     required this.onDone,
     this.next,
+    this.practice,
   });
 
   final LessonStep step;
@@ -39,8 +41,32 @@ class SurahStepView extends ConsumerStatefulWidget {
   final VoidCallback onDone;
   final Widget? next;
 
+  /// أدوات الحفظ في شاشة «اسمع وردّد» (null في الدروس).
+  final SurahPractice? practice;
+
   @override
   ConsumerState<SurahStepView> createState() => _SurahStepViewState();
+}
+
+/// ما يزيد على خطوة السورة في شاشة «اسمع وردّد»: مقطع من السورة، وتغطية
+/// الآيات ليختبر الطفل حفظه. لمس الآية يكشفها إن غُطّيت، وإلا بدأ القارئ منها.
+class SurahPractice {
+  const SurahPractice({
+    this.range,
+    this.covered = false,
+    required this.onHeard,
+    required this.onFailed,
+  });
+
+  /// رقما أول آية وآخر آية في المقطع (null = السورة كلها).
+  final (int, int)? range;
+  final bool covered;
+
+  /// انتهت التلاوة وقد سمع الطفل كل آيات المقطع، متصلة أو على مرات.
+  final VoidCallback onHeard;
+
+  /// توقفت التلاوة قبل آخر المقطع لأن الصوت تعذّر.
+  final VoidCallback onFailed;
 }
 
 class _SurahStepViewState extends ConsumerState<SurahStepView> {
@@ -57,6 +83,12 @@ class _SurahStepViewState extends ConsumerState<SurahStepView> {
   /// نص الآيات على الشاشة، لمعرفة موضع الآية منه.
   final _ayahs = GlobalKey();
 
+  /// ما كشفه الطفل من الآيات المغطّاة.
+  final _peeks = <int, AyahPeek>{};
+
+  /// ما سمعه من آيات المقطع: من يبدأ من آخر آية لم يسمع المقطع بعد.
+  final _heard = <int>{};
+
   @override
   void initState() {
     super.initState();
@@ -64,9 +96,54 @@ class _SurahStepViewState extends ConsumerState<SurahStepView> {
   }
 
   @override
+  void didUpdateWidget(SurahStepView old) {
+    super.didUpdateWidget(old);
+    final now = widget.practice, before = old.practice;
+    if (now?.range != before?.range) {
+      _run++;
+      if (_playing) _player.stop();
+      _playing = false;
+      _current = null;
+      _peeks.clear();
+      _heard.clear();
+    }
+    if (now?.covered != before?.covered) _peeks.clear();
+    // عدد جديد للتكرار أثناء التلاوة: يكمل القارئ من آيته بالعدد الجديد.
+    if (_playing && widget.step.repeatEach != old.step.repeatEach) {
+      final s = ref.read(surahProvider(widget.step.surah)).valueOrNull;
+      if (s != null) _playFrom(s, _current);
+    }
+  }
+
+  @override
   void dispose() {
     _player.stop();
     super.dispose();
+  }
+
+  List<Ayah> _shown(Surah s) => switch (widget.practice?.range) {
+        (final a, final b) => s.ayahs.sublist(a - 1, b),
+        null => s.ayahs,
+      };
+
+  /// البسملة قبل أول السورة، لا قبل مقطع من وسطها.
+  Ayah? _basmala(Surah s) =>
+      (widget.practice?.range?.$1 ?? 1) == 1 ? s.basmala : null;
+
+  Future<void> _playFrom(Surah s, int? i) async {
+    _run++;
+    _playing = false;
+    _current = i;
+    await _play(s);
+  }
+
+  void _tapped(Surah s, int i) {
+    if (!widget.practice!.covered) {
+      _playFrom(s, i);
+      return;
+    }
+    setState(() =>
+        _peeks[i] = (_peeks[i] ?? AyahPeek.covered).next(_shown(s)[i].text));
   }
 
   Future<void> _play(Surah s) async {
@@ -79,18 +156,22 @@ class _SurahStepViewState extends ConsumerState<SurahStepView> {
       return;
     }
     final run = ++_run;
-    final first = s.basmala == null ? 0 : -1;
+    final basmala = _basmala(s);
+    final first = basmala == null ? 0 : -1;
     final from = (_current ?? first) - first;
+    var reached = -1;
     setState(() => _playing = true);
     final urls = [
-      if (s.basmala != null) s.basmala!.audioUrl,
-      for (final a in s.ayahs) a.audioUrl,
+      if (basmala != null) basmala.audioUrl,
+      for (final a in _shown(s)) a.audioUrl,
     ];
     await _player.playAll(
       urls.sublist(from),
       repeatEach: widget.step.repeatEach,
       onAyah: (i) {
         if (!mounted || run != _run) return;
+        reached = from + i;
+        _heard.add(first + from + i);
         setState(() => _current = first + from + i);
         _follow(s);
       },
@@ -100,11 +181,15 @@ class _SurahStepViewState extends ConsumerState<SurahStepView> {
       _playing = false;
       _current = null;
     });
+    if (widget.practice case final p?) {
+      if (reached < urls.length - 1) {
+        p.onFailed();
+      } else if (_heard.where((i) => i >= 0).length == _shown(s).length) {
+        p.onHeard();
+      }
+    }
     widget.onDone();
   }
-
-  static String _ayahText(Ayah a) =>
-      '${a.text} ﴿${displayDigits(a.numberInSurah)}﴾ ';
 
   /// الصفحة تتبع القارئ: تبقى ساكنة ما دامت الآية ظاهرة كلها، وحين تقترب من
   /// آخر الشاشة تصعد إلى أعلاها.
@@ -115,19 +200,14 @@ class _SurahStepViewState extends ConsumerState<SurahStepView> {
         final page = Scrollable.maybeOf(at)?.position;
         final text = at.findRenderObject();
         final view = RenderAbstractViewport.maybeOf(text);
-        if (page == null || view == null || text is! RenderParagraph) return;
+        if (page == null || view == null || text == null) return;
         // لا نسحب الصفحة من تحت إصبع الطفل وهو يمرّرها.
         if (page.isScrollingNotifier.value) return;
         var to = 0.0;
         if (i >= 0) {
-          final start =
-              s.ayahs.take(i).fold(0, (n, a) => n + _ayahText(a).length);
-          final lines = text.getBoxesForSelection(TextSelection(
-              baseOffset: start, extentOffset: start + s.ayahs[i].text.length));
+          final lines = AyahText.lineRects(_ayahs, _shown(s), i);
           if (lines.isEmpty) return;
-          final ayah = lines
-              .map((b) => b.toRect())
-              .reduce((a, b) => a.expandToInclude(b));
+          final ayah = lines.reduce((a, b) => a.expandToInclude(b));
           final top = view.getOffsetToReveal(text, 0, rect: ayah).offset;
           final height = page.viewportDimension;
           if (top >= page.pixels &&
@@ -211,14 +291,9 @@ class _SurahStepViewState extends ConsumerState<SurahStepView> {
       );
 
   Widget _withText(BuildContext context, Surah s) {
-    // خط Amiri Quran: رسم المصحف بعلامات الضبط كاملة (رخصة OFL).
-    TextStyle ayahStyle(bool on) => TextStyle(
-          fontFamily: 'AmiriQuran',
-          fontSize: 28,
-          height: 2.2,
-          color: AppColors.navy,
-          backgroundColor: on ? AppColors.gold.withValues(alpha: 0.35) : null,
-        );
+    final practice = widget.practice;
+    final ayahs = _shown(s);
+    final basmala = _basmala(s);
     return SafeArea(
         child: LayoutBuilder(
       builder: (context, area) => Column(
@@ -228,38 +303,38 @@ class _SurahStepViewState extends ConsumerState<SurahStepView> {
                 child: ListView(
               padding: const EdgeInsets.all(20),
               children: [
-                Text(s.name,
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.headlineSmall),
-                if (widget.step.repeatEach > 1)
+                // في «اسمع وردّد» الاسم أعلى الشاشة، والمساحة للآيات.
+                if (practice == null)
+                  Text(s.name,
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.headlineSmall),
+                if (widget.step.repeatEach > 1 && practice == null)
                   Text(
                       'نردّد خلف الشيخ: كل آية ${displayDigits(widget.step.repeatEach)} مرات',
                       textAlign: TextAlign.center),
-                const SizedBox(height: 12),
-                if (s.basmala != null)
-                  Text(s.basmala!.text,
+                if (practice == null) const SizedBox(height: 12),
+                if (basmala != null)
+                  Text(basmala.text,
                       key: const Key('basmala'),
                       textAlign: TextAlign.center,
-                      style: ayahStyle(_current == -1)),
-                KeyedSubtree(
-                  key: _ayahs,
-                  child: Text.rich(
-                    key: const Key('ayahs'),
-                    textAlign: TextAlign.center,
-                    TextSpan(children: [
-                      for (var i = 0; i < s.ayahs.length; i++)
-                        TextSpan(
-                          text: _ayahText(s.ayahs[i]),
-                          style: ayahStyle(_current == i),
-                        ),
-                    ]),
-                  ),
+                      style: AyahText.style(on: _current == -1)),
+                AyahText(
+                  ayahs: ayahs,
+                  paragraph: _ayahs,
+                  textKey: const Key('ayahs'),
+                  current: _current,
+                  peek: practice?.covered ?? false
+                      ? (i) => _peeks[i] ?? AyahPeek.covered
+                      : null,
+                  onTap: practice == null ? null : (i) => _tapped(s, i),
                 ),
                 if (widget.meanings) ...[
                   const SizedBox(height: 12),
                   MeaningsPanel(
                       surah: s.number,
-                      highlight: (_current ?? -1) >= 0 ? _current! + 1 : null),
+                      highlight: (_current ?? -1) >= 0
+                          ? ayahs[_current!].numberInSurah
+                          : null),
                 ],
                 const SizedBox(height: 16),
                 const QuranCredit(),

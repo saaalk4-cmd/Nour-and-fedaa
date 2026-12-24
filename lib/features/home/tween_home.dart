@@ -385,7 +385,7 @@ class _ChallengeCard extends StatelessWidget {
                 ],
               ),
             ),
-            Icon(Icons.chevron_left_rounded, color: AppColors.navy, size: 32),
+            Icon(Icons.chevron_right_rounded, color: AppColors.navy, size: 32),
           ],
         ),
       );

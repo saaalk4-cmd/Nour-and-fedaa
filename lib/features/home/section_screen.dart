@@ -11,6 +11,7 @@ import '../../data/repositories/settings_repository.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/age_band.dart';
 import '../../domain/lesson.dart';
+import '../hifz/hifz_tile.dart';
 import '../qaida/qaida_screens.dart';
 import '../play/balloon_screen.dart';
 import '../play/sentence_screen.dart';
@@ -180,7 +181,7 @@ class _LessonList extends ConsumerWidget {
   /// قسم الأذكار: مدخل «بطاقات أذكاري» أعلى القائمة.
   final bool cards;
 
-  /// قسم القرآن: مدخل «سمّعني» أعلى القائمة.
+  /// قسم القرآن: مدخلا «سماء حفظي» و«سمّعني» أعلى القائمة.
   final bool recite;
 
   /// فئة الطفل (8–14) لمداخل الأقسام الفرعية [subIds]، وnull لغيرهم.
@@ -209,6 +210,7 @@ class _LessonList extends ConsumerWidget {
     await context.push('/lesson/${l.id}');
     if (childId != null) {
       ref.invalidate(_doneProvider((childId: childId!, lessonId: l.id)));
+      if (recite) ref.invalidate(hifzSkyProvider(childId!));
     }
   }
 
@@ -217,6 +219,11 @@ class _LessonList extends ConsumerWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
       children: [
+        if (recite && childId != null)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 14),
+            child: HifzSkyTile(childId: childId!),
+          ),
         if (recite)
           Padding(
             padding: const EdgeInsets.only(bottom: 18),
@@ -235,7 +242,7 @@ class _LessonList extends ConsumerWidget {
                             fontSize: 22,
                             fontWeight: FontWeight.w800)),
                   ),
-                  Icon(Icons.chevron_left_rounded,
+                  Icon(Icons.chevron_right_rounded,
                       color: Colors.white, size: 34),
                 ],
               ),
@@ -279,7 +286,7 @@ class _LessonList extends ConsumerWidget {
                             fontSize: 22,
                             fontWeight: FontWeight.w800)),
                   ),
-                  Icon(Icons.chevron_left_rounded,
+                  Icon(Icons.chevron_right_rounded,
                       color: Colors.white, size: 34),
                 ],
               ),
@@ -361,7 +368,7 @@ class SubSectionEntryTile extends ConsumerWidget {
                 ],
               ),
             ),
-            const Icon(Icons.chevron_left_rounded,
+            const Icon(Icons.chevron_right_rounded,
                 color: Colors.white, size: 34),
           ],
         ),

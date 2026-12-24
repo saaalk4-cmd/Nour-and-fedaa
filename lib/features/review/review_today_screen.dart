@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import '../../core/widgets/emoji3d.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -80,7 +82,7 @@ class ReviewTodayCard extends ConsumerWidget {
                 ],
               ),
             ),
-            const Icon(Icons.chevron_left, color: Colors.white, size: 30),
+            const Icon(Icons.chevron_right, color: Colors.white, size: 30),
           ],
         ),
       ),
@@ -157,7 +159,7 @@ class ReviewTodayScreen extends ConsumerWidget {
                                 ],
                               ),
                             ),
-                            const Icon(Icons.chevron_left,
+                            const Icon(Icons.chevron_right,
                                 color: _teal, size: 28),
                           ],
                         ),
@@ -235,13 +237,19 @@ class _QuizState extends ConsumerState<NextAyahQuizScreen> {
   }
 
   Future<void> _record() async {
-    if (_saved || widget.lessonId == null) return;
+    if (_saved) return;
     _saved = true;
     final childId = ref.read(selectedChildIdProvider);
     if (childId == null) return;
-    await ref.read(reviewRepositoryProvider).recordReview(
-        childId, widget.lessonId!,
-        remembered: nextAyahPassed(_correct, _qs!.length));
+    final passed = nextAyahPassed(_correct, _qs!.length);
+    if (passed) {
+      unawaited(logHifzPractice(
+          ProviderScope.containerOf(context, listen: false), [widget.surah]));
+    }
+    if (widget.lessonId == null) return;
+    await ref
+        .read(reviewRepositoryProvider)
+        .recordReview(childId, widget.lessonId!, remembered: passed);
     ref.invalidate(dueReviewProvider);
     ref.read(syncServiceProvider)?.pushChildInBackground(childId);
   }
@@ -479,9 +487,17 @@ class _QuizState extends ConsumerState<NextAyahQuizScreen> {
                       fontWeight: FontWeight.w900)),
               const SizedBox(height: 8),
               Text(
-                passed
-                    ? 'ما شاء الله! السورة ثابتة في ذاكرتك، نراجعها بعد مدة أطول'
-                    : 'لا بأس، استمع للسورة مرة أخرى، وسنراجعها معًا غدًا',
+                // من «سماء حفظي» بلا موعد مراجعة: تدريب لا يغيّر المواعيد.
+                switch ((passed, widget.lessonId != null)) {
+                  (true, true) =>
+                    'ما شاء الله! السورة ثابتة في ذاكرتك، نراجعها بعد مدة أطول',
+                  (false, true) =>
+                    'لا بأس، استمع للسورة مرة أخرى، وسنراجعها معًا غدًا',
+                  (true, false) =>
+                    'ما شاء الله! كل تدريب يثبّت السورة في ذاكرتك',
+                  (false, false) =>
+                    'لا بأس، استمع للسورة مرة أخرى ثم أعد اللعبة',
+                },
                 key: const Key('quiz_verdict'),
                 textAlign: TextAlign.center,
                 style: const TextStyle(

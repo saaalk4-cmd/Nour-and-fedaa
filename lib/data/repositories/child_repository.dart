@@ -83,11 +83,11 @@ class ChildRepository {
       // بيانات الطفل في الإعدادات: هدفه، دفتر تدبّره، القاعدة النورانية،
       // حديقته، كتاب تلوينه، دفتر حروفه، نجوم الذاكرة والبالونات والكلمات والجمل
       // والكلمات المخفية، قصصه، سجل صلواته،
-      // أعماله في المناسبات، آخر فئة رآها، سجل رمضان.
+      // أعماله في المناسبات، آخر فئة رآها، أيام تدرّبه على السور، سجل رمضان.
       // «_» في LIKE تطابق أي حرف، فنهرّبها كي لا يمسح الطفل 1 سجل الطفل 12.
       await txn.delete('settings',
           where:
-              r"key IN (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) OR key LIKE ? ESCAPE '\'",
+              r"key IN (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) OR key LIKE ? ESCAPE '\'",
           whereArgs: [
             'goal_$id',
             'tadabbur_$id',
@@ -104,6 +104,7 @@ class ChildRepository {
             'prayers_$id',
             'occasions_$id',
             'band_seen_$id',
+            'hifz_$id',
             'ramadan\\_log\\_$id\\_%',
           ]);
       await txn.delete('children', where: 'id = ?', whereArgs: [id]);

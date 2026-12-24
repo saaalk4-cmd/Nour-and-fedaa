@@ -43,6 +43,7 @@ void main() {
           'prayers_$id',
           'occasions_$id',
           'band_seen_$id',
+          'hifz_$id',
           'ramadan_log_${id}_2026',
         ];
     for (final id in [a, b, lookalike]) {

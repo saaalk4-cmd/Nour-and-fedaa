@@ -51,7 +51,7 @@ void main() {
                   unitTitle: 'أطفال 1',
                   bandLabel: 'الأطفال',
                   date: DateTime(2027, 1, 5),
-                  isLevel: true),
+                  kind: CertificateKind.level),
             ),
           ),
         ),

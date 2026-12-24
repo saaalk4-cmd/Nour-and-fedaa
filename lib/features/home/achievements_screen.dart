@@ -7,9 +7,11 @@ import '../../core/widgets/celebration.dart';
 import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/world_sky.dart';
+import '../hifz/hifz_tile.dart';
 import '../qaida/qaida_screens.dart' show qaidaKey;
 import 'garden_screen.dart';
 import '../../data/providers.dart';
+import '../../domain/age_band.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/badges.dart';
 import '../../domain/balloon_game.dart';
@@ -34,6 +36,7 @@ class Achievements {
     this.otherLessons = 0,
     this.earned = const {},
     this.games = const [],
+    this.hifzChild,
   });
 
   final int stars;
@@ -50,6 +53,9 @@ class Achievements {
 
   /// الألعاب التي لعبها وأفضل نجومه فيها، من سجلاتها على الجهاز.
   final List<GameStat> games;
+
+  /// الطفل الذي تُفتح له «سماء حفظي» من هنا (null للبراعم: لا يقرؤون).
+  final int? hifzChild;
 }
 
 final achievementsProvider =
@@ -109,6 +115,7 @@ final achievementsProvider =
     otherLessons: other,
     earned: (await ref.watch(badgeRepositoryProvider).earned(child.id)).toSet(),
     games: games,
+    hifzChild: child.band() == AgeBand.buraem ? null : id,
   );
 });
 
@@ -229,6 +236,10 @@ class AchievementsScreen extends ConsumerWidget {
                   ),
                 ),
               ),
+              if (a.hifzChild != null) ...[
+                const SizedBox(height: 12),
+                HifzSkyTile(childId: a.hifzChild!),
+              ],
               const SizedBox(height: 16),
               if (nothing)
                 const _Card(

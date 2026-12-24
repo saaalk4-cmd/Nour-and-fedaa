@@ -14,7 +14,12 @@ class BadgeRepository {
         where: 'child_id = ?',
         whereArgs: [childId],
         orderBy: 'earned_at ASC');
-    return rows.map((r) => r['badge_id']! as String).toList();
+    // الجدول نفسه يحمل أختام الحفظ (HifzRepository)، وليست من شارات الدروس.
+    return [
+      for (final r in rows)
+        if (r['badge_id']! as String case final id when badgeById(id) != null)
+          id,
+    ];
   }
 
   /// يمنح كل شارة استُحقت ولم تُمنح بعد، ويعيد الجديد منها فقط.

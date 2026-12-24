@@ -14,6 +14,8 @@ import '../../data/repositories/settings_repository.dart';
 import '../../domain/age_band.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/lesson.dart';
+import '../../data/quran/quran_source.dart' show Ayah;
+import '../lesson/ayah_text.dart';
 import '../lesson/meanings_view.dart';
 
 const _green = Color(0xFF2F6B55);
@@ -137,6 +139,9 @@ class _ReciteScreenState extends ConsumerState<ReciteScreen> {
   final _pages = PageController();
   int _page = 0;
 
+  /// تُخفى الآيات ليقرأها الطفل من حفظه، وتظهر كل آية بعد تسجيلها.
+  bool _covered = false;
+
   @override
   void dispose() {
     _pages.dispose();
@@ -173,10 +178,10 @@ class _ReciteScreenState extends ConsumerState<ReciteScreen> {
                   key: ValueKey('recite_${s.number}_$i'),
                   childId: childId,
                   surah: s.number,
-                  ayah: s.ayahs[i].numberInSurah,
-                  text: s.ayahs[i].text,
-                  audioUrl: s.ayahs[i].audioUrl,
+                  ayah: s.ayahs[i],
                   meanings: meanings,
+                  covered: _covered,
+                  onCover: () => setState(() => _covered = !_covered),
                 ),
               ),
             ),
@@ -206,17 +211,19 @@ class _AyahRecite extends ConsumerStatefulWidget {
     required this.childId,
     required this.surah,
     required this.ayah,
-    required this.text,
-    required this.audioUrl,
+    required this.covered,
+    required this.onCover,
     this.meanings = false,
   });
 
   final int childId;
   final int surah;
-  final int ayah;
-  final String text;
-  final String audioUrl;
+  final Ayah ayah;
   final bool meanings;
+  final bool covered;
+  final VoidCallback onCover;
+
+  int get number => ayah.numberInSurah;
 
   @override
   ConsumerState<_AyahRecite> createState() => _AyahReciteState();
@@ -228,6 +235,8 @@ class _AyahReciteState extends ConsumerState<_AyahRecite> {
   int _stars = 0;
   bool _denied = false;
   Timer? _limit;
+  final _text = GlobalKey();
+  AyahPeek _peek = AyahPeek.covered;
   late final VoiceRecorder _rec = ref.read(voiceRecorderProvider);
 
   /// حد أقصى للتسجيل الواحد: يكفي أطول آية ولا يملأ المساحة إن نُسي.
@@ -240,10 +249,16 @@ class _AyahReciteState extends ConsumerState<_AyahRecite> {
     _load();
   }
 
+  @override
+  void didUpdateWidget(_AyahRecite old) {
+    super.didUpdateWidget(old);
+    if (widget.covered != old.covered) _peek = AyahPeek.covered;
+  }
+
   Future<void> _load() async {
     final store = ref.read(recitationStoreProvider);
-    final has = await store.has(widget.childId, widget.surah, widget.ayah);
-    final st = await store.stars(widget.childId, widget.surah, widget.ayah);
+    final has = await store.has(widget.childId, widget.surah, widget.number);
+    final st = await store.stars(widget.childId, widget.surah, widget.number);
     if (mounted) {
       setState(() {
         _has = has;
@@ -264,7 +279,7 @@ class _AyahReciteState extends ConsumerState<_AyahRecite> {
   Future<void> _reciter() async {
     if (_mode != _Mode.idle) return;
     setState(() => _mode = _Mode.reciter);
-    await ref.read(quranPlayerProvider).playAll([widget.audioUrl]);
+    await ref.read(quranPlayerProvider).playAll([widget.ayah.audioUrl]);
     if (mounted) setState(() => _mode = _Mode.idle);
   }
 
@@ -274,13 +289,19 @@ class _AyahReciteState extends ConsumerState<_AyahRecite> {
     if (_mode == _Mode.recording) {
       _limit?.cancel();
       await rec.stop();
-      final has = await store.has(widget.childId, widget.surah, widget.ayah);
+      final has = await store.has(widget.childId, widget.surah, widget.number);
       if (!mounted) return;
       setState(() {
         _mode = _Mode.idle;
         _has = has;
+        // قرأها من حفظه: تظهر الآن ليسمع نفسه وعينه عليها.
+        _peek = AyahPeek.open;
       });
-      if (has) Sfx.play(SfxSound.correct);
+      if (has) {
+        Sfx.play(SfxSound.correct);
+        await logHifzPractice(
+            ProviderScope.containerOf(context, listen: false), [widget.surah]);
+      }
       return;
     }
     if (_mode != _Mode.idle) return;
@@ -288,12 +309,13 @@ class _AyahReciteState extends ConsumerState<_AyahRecite> {
       if (mounted) setState(() => _denied = true);
       return;
     }
-    await store.clearRating(widget.childId, widget.surah, widget.ayah);
-    await rec
-        .start(await store.pathFor(widget.childId, widget.surah, widget.ayah));
+    await store.clearRating(widget.childId, widget.surah, widget.number);
+    await rec.start(
+        await store.pathFor(widget.childId, widget.surah, widget.number));
     if (!mounted) return;
     setState(() {
       _mode = _Mode.recording;
+      _peek = AyahPeek.covered;
       _denied = false;
       _stars = 0;
     });
@@ -307,7 +329,7 @@ class _AyahReciteState extends ConsumerState<_AyahRecite> {
     setState(() => _mode = _Mode.playback);
     final path = await ref
         .read(recitationStoreProvider)
-        .pathFor(widget.childId, widget.surah, widget.ayah);
+        .pathFor(widget.childId, widget.surah, widget.number);
     await ref.read(clipPlayerProvider).play(path);
     if (mounted) setState(() => _mode = _Mode.idle);
   }
@@ -315,7 +337,7 @@ class _AyahReciteState extends ConsumerState<_AyahRecite> {
   Future<void> _rate(int n) async {
     await ref
         .read(recitationStoreProvider)
-        .rate(widget.childId, widget.surah, widget.ayah, n);
+        .rate(widget.childId, widget.surah, widget.number, n);
     if (!mounted) return;
     setState(() => _stars = n);
     if (n == 3) Sfx.play(SfxSound.cheer);
@@ -340,20 +362,37 @@ class _AyahReciteState extends ConsumerState<_AyahRecite> {
                       : _green.withValues(alpha: 0.3),
                   width: 3),
             ),
-            child: Text(
-              '${widget.text} ﴿${displayDigits(widget.ayah)}﴾',
-              textAlign: TextAlign.center,
-              textDirection: TextDirection.rtl,
-              style: const TextStyle(
-                  fontFamily: 'AmiriQuran',
-                  fontSize: 28,
-                  height: 2.2,
-                  color: AppColors.navy),
+            child: AyahText(
+              ayahs: [widget.ayah],
+              paragraph: _text,
+              textKey: const Key('recite_ayah'),
+              peek: widget.covered ? (_) => _peek : null,
+              onTap: widget.covered
+                  ? (_) => setState(() => _peek = _peek.next(widget.ayah.text))
+                  : null,
             ),
           ),
-          if (widget.meanings)
-            AyahMeaning(surah: widget.surah, ayah: widget.ayah),
-          const SizedBox(height: 24),
+          Align(
+            child: TextButton.icon(
+              key: const Key('recite_cover'),
+              style: TextButton.styleFrom(
+                  foregroundColor: _green,
+                  minimumSize: const Size(48, 48),
+                  textStyle: const TextStyle(
+                      fontFamily: 'Baloo',
+                      fontSize: 16,
+                      fontWeight: FontWeight.w800)),
+              onPressed: widget.onCover,
+              icon: Icon(widget.covered
+                  ? Icons.visibility_rounded
+                  : Icons.visibility_off_rounded),
+              label:
+                  Text(widget.covered ? 'أظهر الآيات' : 'أخفِها واقرأ من حفظك'),
+            ),
+          ),
+          if (widget.meanings && !(widget.covered && _peek != AyahPeek.open))
+            AyahMeaning(surah: widget.surah, ayah: widget.number),
+          const SizedBox(height: 14),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
@@ -414,6 +453,8 @@ class _AyahReciteState extends ConsumerState<_AyahRecite> {
                   IconButton(
                     key: Key('recite_star_$i'),
                     iconSize: 46,
+                    // لقارئ الشاشة، وعند اللمس المطوّل.
+                    tooltip: const ['نجمة', 'نجمتان', '3 نجوم'][i - 1],
                     onPressed: () => _rate(i),
                     icon: Icon(
                       i <= _stars
@@ -435,7 +476,10 @@ class _AyahReciteState extends ConsumerState<_AyahRecite> {
                     color: _green, fontSize: 16, fontWeight: FontWeight.w700),
               ),
           ] else
-            Text('اسمع القارئ أولًا، ثم اضغط «سجّل» واقرأ',
+            Text(
+                widget.covered
+                    ? 'اضغط «سجّل» واقرأ من حفظك. إن نسيت فالمس الآية.'
+                    : 'اسمع القارئ أولًا، ثم اضغط «سجّل» واقرأ',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                     color: AppColors.navy.withValues(alpha: 0.7),
@@ -474,14 +518,20 @@ class _RoundButton extends StatelessWidget {
               radius: 50,
               padding: EdgeInsets.all(big ? 24 : 16),
               onTap: onTap,
-              child: Icon(icon, color: Colors.white, size: big ? 48 : 36),
+              child: Icon(icon,
+                  color: Colors.white,
+                  size: big ? 48 : 36,
+                  semanticLabel: label),
             ),
             const SizedBox(height: 6),
-            Text(label,
-                style: const TextStyle(
-                    color: AppColors.navy,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w800)),
+            // اسم الزر يقرؤه قارئ الشاشة من الزر نفسه.
+            ExcludeSemantics(
+              child: Text(label,
+                  style: const TextStyle(
+                      color: AppColors.navy,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w800)),
+            ),
           ],
         ),
       );

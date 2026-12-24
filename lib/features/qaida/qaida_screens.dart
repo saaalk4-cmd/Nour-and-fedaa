@@ -48,7 +48,7 @@ class QaidaEntryTile extends StatelessWidget {
                         fontSize: 21,
                         fontWeight: FontWeight.w800)),
               ),
-              Icon(Icons.chevron_left_rounded, color: Colors.white, size: 34),
+              Icon(Icons.chevron_right_rounded, color: Colors.white, size: 34),
             ],
           ),
         ),

@@ -145,5 +145,20 @@ void main() {
       expect([for (final g in a.games) g.id], ['wordsearch', 'memory']);
       expect(a.games.last.levels, [0, 2, 0]);
     });
+
+    test('«سماء حفظي» opens from here for readers, not for toddlers', () async {
+      for (final (age, open) in [(3, false), (6, true), (13, true)]) {
+        final id = await ChildRepository().add(ChildDraft(
+            nickname: 'نجمة',
+            avatar: 'star',
+            birthYear: DateTime.now().year - age,
+            birthMonth: 1));
+        final c = ProviderContainer(
+            overrides: [selectedChildIdProvider.overrideWith((_) => id)]);
+        addTearDown(c.dispose);
+        final a = await c.read(achievementsProvider.future);
+        expect(a.hifzChild, open ? id : null, reason: '$age');
+      }
+    });
   });
 }

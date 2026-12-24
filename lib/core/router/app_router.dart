@@ -15,6 +15,9 @@ import '../../features/play/word_screen.dart';
 import '../../features/play/word_search_screen.dart';
 import '../../features/play/memory_screen.dart';
 import '../../features/home/prayer_card.dart';
+import '../../features/hifz/hifz_seals_screen.dart';
+import '../../features/hifz/hifz_sky_screen.dart';
+import '../../features/hifz/surah_practice_screen.dart';
 import '../../features/recite/recite_screen.dart';
 import '../../features/ramadan/ramadan_screen.dart';
 import '../../features/qaida/qaida_screens.dart';
@@ -134,6 +137,15 @@ final routerProvider = Provider<GoRouter>((ref) {
               key: ValueKey('story_${state.pathParameters['id']}'),
               storyId: state.pathParameters['id']!)),
       GoRoute(path: '/recite', builder: (_, __) => const ReciteSurahsScreen()),
+      GoRoute(path: '/hifz', builder: (_, __) => const HifzSkyScreen()),
+      GoRoute(
+          path: '/hifz/:surah',
+          builder: (_, state) => SurahPracticeScreen(
+              surah: int.parse(state.pathParameters['surah']!))),
+      GoRoute(
+          path: '/parent/hifz/:id',
+          builder: (_, state) =>
+              HifzSealsScreen(childId: int.parse(state.pathParameters['id']!))),
       GoRoute(path: '/ramadan', builder: (_, __) => const RamadanScreen()),
       GoRoute(path: '/review', builder: (_, __) => const ReviewTodayScreen()),
       GoRoute(path: '/qaida', builder: (_, __) => const QaidaScreen()),

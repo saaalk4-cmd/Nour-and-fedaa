@@ -14,6 +14,7 @@ import '../../domain/balloon_game.dart';
 import '../../domain/course_level.dart';
 import '../../domain/course_session.dart';
 import '../../domain/game_report.dart';
+import '../../domain/hifz_sky.dart';
 import '../../domain/lesson.dart';
 import '../../domain/letter_trace.dart';
 import '../../domain/sentence_builder.dart';
@@ -22,6 +23,7 @@ import '../../domain/story.dart';
 import '../../domain/story_shelf.dart';
 import '../../domain/word_builder.dart';
 import '../../domain/word_search.dart';
+import '../hifz/lantern.dart' show hifzGreen;
 import '../home/prayer_card.dart';
 import '../home/sections.dart';
 import '../qaida/qaida_screens.dart' show qaidaKey;
@@ -55,6 +57,7 @@ class ChildReport {
     this.storiesRead = const [],
     this.storiesTotal = 0,
     this.games = const [],
+    this.hifz,
   });
 
   final Child child;
@@ -94,6 +97,9 @@ class ChildReport {
 
   /// ألعاب العربية التي تظهر له في فئته، وأفضل نجومه في كل مستوى.
   final List<GameStat> games;
+
+  /// حفظ الفاتحة وجزء عمّ: أيام التدريب وأختام ولي الأمر.
+  final HifzSky? hifz;
 
   int get weekMinutes => days.fold(0, (s, d) => s + d.$2);
 }
@@ -166,6 +172,7 @@ final childReportProvider =
     child: child,
     skills: skills,
     games: games,
+    hifz: await ref.watch(hifzSkyProvider(id).future),
     storiesTotal: stories.length,
     storiesRead: [
       for (final sid in shelf.done) ...stories.where((s) => s.id == sid),
@@ -311,6 +318,7 @@ class ChildReportScreen extends ConsumerWidget {
               ],
             ),
           ),
+        if (r.hifz != null) _hifzCard(context, ref, t, r),
         PrayerReportCard(child: r.child),
         if (r.askAbout != null)
           _Card(
@@ -413,7 +421,7 @@ class ChildReportScreen extends ConsumerWidget {
                       nickname: r.child.nickname,
                       unitTitle: l.label,
                       bandLabel: l.band.label,
-                      isLevel: true),
+                      kind: CertificateKind.level),
                 ),
               for (final u in r.unitsDone)
                 ActionChip(
@@ -614,6 +622,56 @@ class _Card extends StatelessWidget {
       ),
     );
   }
+}
+
+/// حفظ الفاتحة وجزء عمّ: ما خُتم وما يتدرّب عليه الآن، وباب «أختام الحفظ».
+Widget _hifzCard(
+    BuildContext context, WidgetRef ref, TextTheme t, ChildReport r) {
+  final sky = r.hifz!;
+  final toddler = r.child.band() == AgeBand.buraem;
+  // الأقرب إلى الختم أولًا.
+  final now = [
+    for (final l in sky.lights)
+      if (l.days > 0 && !l.sealed) l
+  ]..sort((a, b) => b.days.compareTo(a.days));
+  return _Card(
+    emoji: '🌙',
+    title:
+        'الفاتحة وجزء عمّ: خُتمت ${displayDigits(sky.sealed)} من ${displayDigits(sky.lights.length)} سورة',
+    child: Column(
+      key: const Key('report_hifz'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        GlossyBar(
+          value: sky.sealed / sky.lights.length,
+          height: 16,
+          color: hifzGreen,
+          track: const Color(0xFFEFE6D4),
+        ),
+        const SizedBox(height: 10),
+        if (now.isNotEmpty)
+          Text('يتدرّب الآن على: ${now.take(4).map((l) => l.name).join('، ')}',
+              key: const Key('report_hifz_now'),
+              style: t.titleSmall?.copyWith(height: 1.6)),
+        Text(
+            toddler
+                ? 'اسمع منه السورة غيبًا ثم ضع ختمها، فيجدها منوّرة في «سماء حفظي» حين يكبر.'
+                : 'اسمع منه السورة غيبًا ثم ضع ختمها، فيراه على فانوسها في «سماء حفظي».',
+            style: t.bodyMedium?.copyWith(height: 1.6)),
+        const SizedBox(height: 10),
+        OutlinedButton.icon(
+          key: const Key('open_seals'),
+          style: OutlinedButton.styleFrom(minimumSize: const Size(48, 48)),
+          onPressed: () async {
+            await context.push('/parent/hifz/${r.child.id}');
+            ref.invalidate(childReportProvider(r.child.id));
+          },
+          icon: const Icon(Icons.verified_rounded, color: hifzGreen),
+          label: const Text('أختام الحفظ وشهاداته'),
+        ),
+      ],
+    ),
+  );
 }
 
 /// القصص التي أتمّها، وعبرة آخرها ليتحدّث عنها ولي الأمر مع طفله.

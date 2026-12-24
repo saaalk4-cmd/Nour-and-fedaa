@@ -5,11 +5,16 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../data/providers.dart';
 import 'pin_entry.dart';
 
-/// بوابة ولي الأمر قبل أي رابط خارجي (شرط سياسة Google Play للأسر).
-Future<bool> askParentPin(BuildContext context, WidgetRef ref) async {
+/// بوابة ولي الأمر قبل أي رابط خارجي (شرط سياسة Google Play للأسر)، وقبل كل ما
+/// يقرّره ولي الأمر من شاشة الطفل. [reason]: لماذا نطلب الرمز.
+Future<bool> askParentPin(
+  BuildContext context,
+  WidgetRef ref, {
+  String reason = 'أدخل رمز ولي الأمر لفتح المصدر خارج التطبيق',
+}) async {
   final ok = await showDialog<bool>(
     context: context,
-    builder: (ctx) => _GateDialog(ref: ref),
+    builder: (ctx) => _GateDialog(ref: ref, reason: reason),
   );
   return ok == true;
 }
@@ -22,8 +27,9 @@ Future<void> openExternalForParent(
 }
 
 class _GateDialog extends StatefulWidget {
-  const _GateDialog({required this.ref});
+  const _GateDialog({required this.ref, required this.reason});
   final WidgetRef ref;
+  final String reason;
 
   @override
   State<_GateDialog> createState() => _GateDialogState();
@@ -40,7 +46,7 @@ class _GateDialogState extends State<_GateDialog> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text('أدخل رمز ولي الأمر لفتح المصدر خارج التطبيق'),
+            Text(widget.reason, textAlign: TextAlign.center),
             const SizedBox(height: 12),
             PinEntry(
               error: _error,

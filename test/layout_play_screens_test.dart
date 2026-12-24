@@ -109,6 +109,14 @@ void main() {
       13,
       () => const SectionScreen(sectionId: SectionIds.arabic),
     ),
+    'quran section': (
+      7,
+      () => const SectionScreen(sectionId: SectionIds.quran),
+    ),
+    'quran section teen': (
+      13,
+      () => const SectionScreen(sectionId: SectionIds.quran),
+    ),
     'prayer week': (9, () => const PrayerWeekScreen()),
     'garden': (6, () => const GardenScreen()),
     'coloring book': (6, () => const ColoringBookScreen()),

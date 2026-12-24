@@ -24,11 +24,13 @@ import '../domain/course_level.dart';
 import '../domain/course_session.dart';
 import 'repositories/usage_repository.dart';
 import '../domain/hadith.dart';
+import '../domain/hifz_sky.dart';
 import 'quran/ayah_audio_cache.dart';
 import 'quran/quran_player.dart';
 import 'quran/quran_source.dart';
 import 'quran/sqlite_quran_cache.dart';
 import 'repositories/hadith_repository.dart';
+import 'repositories/hifz_repository.dart';
 import 'repositories/occasion_repository.dart';
 import 'repositories/story_repository.dart';
 import '../domain/occasions.dart';
@@ -153,6 +155,43 @@ final dueReviewProvider = FutureProvider.autoDispose<List<String>>((ref) async {
       if (!paused.contains(l)) l
   ];
 });
+
+final hifzRepositoryProvider = Provider((_) => HifzRepository());
+
+/// «سماء حفظي» لطفل بعينه: نور كل سورة وختمها، وما يُراجَع منها اليوم.
+final hifzSkyProvider =
+    FutureProvider.autoDispose.family<HifzSky, int>((ref, childId) async {
+  final paused = ref.watch(pausedLessonsProvider);
+  final child = await ref.watch(childRepositoryProvider).byId(childId);
+  final due = await ref.watch(reviewRepositoryProvider).due(childId);
+  CourseSession? today;
+  if (child != null) {
+    final all = await ref.watch(sessionRepositoryProvider).forChild(child);
+    today = pickTodaySession(all, {
+      for (final (id, _)
+          in await ref.watch(progressRepositoryProvider).completed(childId))
+        id
+    });
+  }
+  return ref.watch(hifzRepositoryProvider).sky(
+        childId,
+        due: [
+          for (final l in due)
+            if (!paused.contains(l)) l
+        ],
+        today: today?.lessons ?? const [],
+      );
+});
+
+/// يسجّل أن الطفل المختار تدرّب اليوم على هذه السور، فيزيد نور فوانيسها حين
+/// يعود إلى السماء.
+Future<void> logHifzPractice(ProviderContainer box, List<int> surahs) async {
+  final childId = box.read(selectedChildIdProvider);
+  if (childId == null || surahs.isEmpty) return;
+  try {
+    await box.read(hifzRepositoryProvider).practiced(childId, surahs);
+  } catch (_) {/* لا يوقف التسجيل الطفلَ عن سورته */}
+}
 
 final cloudStoreProvider = Provider<CloudStore>((_) => FirestoreCloudStore());
 

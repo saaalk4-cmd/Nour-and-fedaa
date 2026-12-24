@@ -230,6 +230,12 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner> {
     _saved = true;
     final childId = ref.read(selectedChildIdProvider);
     if (childId == null) return;
+    // إعادة الدرس ومراجعته تزيدان نور سورته في «سماء حفظي» كأول مرة.
+    final box = ProviderScope.containerOf(context, listen: false);
+    unawaited(logHifzPractice(box, [
+      for (final s in widget.lesson.steps)
+        if (s.type == StepType.surah) s.surah
+    ]));
     if (widget.review) {
       await ref
           .read(reviewRepositoryProvider)

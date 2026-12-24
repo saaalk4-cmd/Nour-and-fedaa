@@ -6,7 +6,9 @@ import 'package:flutter/foundation.dart';
 import 'ayah_audio_cache.dart';
 
 /// يتلو قائمة آيات بالترتيب، مع تكرار كل آية [repeatEach] مرة (للحفظ).
-/// يكتمل [playAll] بانتهاء التلاوة، أو حين تُوقَف أو تبدأ تلاوة غيرها.
+/// يكتمل [playAll] بانتهاء التلاوة، أو حين تُوقَف أو تبدأ تلاوة غيرها، أو حين
+/// يتعذّر صوت آية. يُستدعى onAyah حين يبدأ صوت الآية فعلًا، فالآية التي تعذّر
+/// صوتها لا تُعلَن.
 abstract class QuranPlayer {
   Future<void> playAll(
     List<String> urls, {
@@ -49,13 +51,14 @@ class AudioQuranPlayer implements QuranPlayer {
     for (var i = 0; i < urls.length; i++) {
       for (var r = 0; r < repeatEach; r++) {
         if (run != _run) return;
-        onAyah?.call(i);
         try {
           final done = _p.onPlayerComplete.first;
           final src = await cache?.resolve(urls[i]) ?? urls[i];
           if (run != _run) return;
           await _p.play(
               src.startsWith('http') ? UrlSource(src) : DeviceFileSource(src));
+          if (run != _run) return;
+          onAyah?.call(i);
           await Future.any([done, halt.future]);
         } catch (e) {
           debugPrint('ayah audio failed: $e');

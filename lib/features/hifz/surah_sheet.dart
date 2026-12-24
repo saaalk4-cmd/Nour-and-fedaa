@@ -1,0 +1,274 @@
+import 'package:flutter/material.dart';
+
+import '../../core/theme/app_theme.dart';
+import '../../core/widgets/tactile.dart';
+import '../../domain/arabic_digits.dart';
+import '../../domain/hifz_sky.dart';
+import 'lantern.dart';
+
+/// ما يختاره الطفل لسورة من «سماء حفظي».
+enum SurahAction { listen, recite, quiz, seal }
+
+/// ورقة السورة: فانوسها وأيام تدريبها، وأربع طرق للتدرب عليها.
+Future<SurahAction?> showSurahSheet(BuildContext context, SurahLight light) =>
+    showModalBottomSheet<SurahAction>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: AppColors.cream,
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(32))),
+      builder: (_) => _SurahSheet(light: light),
+    );
+
+class _SurahSheet extends StatelessWidget {
+  const _SurahSheet({required this.light});
+
+  final SurahLight light;
+
+  @override
+  Widget build(BuildContext context) {
+    void pick(SurahAction a) => Navigator.pop(context, a);
+    final due = light.dueLesson != null;
+    return SafeArea(
+      top: false,
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              children: [
+                Container(
+                  width: 104,
+                  height: 128,
+                  alignment: Alignment.center,
+                  clipBehavior: Clip.antiAlias,
+                  decoration: BoxDecoration(
+                    gradient: NightSky.gradient,
+                    borderRadius: BorderRadius.circular(24),
+                  ),
+                  child: SurahLantern.of(light, width: 62),
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('سورة ${light.name}',
+                          key: const Key('sheet_name'),
+                          style: const TextStyle(
+                              color: AppColors.navy,
+                              fontSize: 25,
+                              height: 1.3,
+                              fontWeight: FontWeight.w800)),
+                      Text(ayahCount(light.ayahs),
+                          style: TextStyle(
+                              color: AppColors.navy.withValues(alpha: 0.7),
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700)),
+                      const SizedBox(height: 8),
+                      Text(
+                          light.sealed
+                              ? '${light.status} منذ ${shortDate(light.sealedOn!)}'
+                              : light.status,
+                          key: const Key('sheet_status'),
+                          style: const TextStyle(
+                              color: Color(0xFF1F7F55),
+                              fontSize: 16,
+                              fontWeight: FontWeight.w800)),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 14),
+            if (!light.sealed) ...[
+              _Days(days: light.days),
+              const SizedBox(height: 14),
+            ],
+            Row(
+              children: [
+                Expanded(
+                  child: _Choice(
+                    tapKey: const Key('sheet_listen'),
+                    color: const Color(0xFF14A08F),
+                    icon: Icons.volume_up_rounded,
+                    label: 'اسمع وردّد',
+                    onTap: () => pick(SurahAction.listen),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: _Choice(
+                    tapKey: const Key('sheet_recite'),
+                    color: const Color(0xFF2F6B55),
+                    icon: Icons.mic_rounded,
+                    label: 'سمّعني',
+                    onTap: () => pick(SurahAction.recite),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: _Choice(
+                    tapKey: const Key('sheet_quiz'),
+                    color: due ? AppColors.terracotta : const Color(0xFF8662CF),
+                    icon: due ? Icons.replay_rounded : Icons.extension_rounded,
+                    label: due ? 'راجعها اليوم' : 'أكمل الآية',
+                    onTap: () => pick(SurahAction.quiz),
+                  ),
+                ),
+                if (!light.sealed) ...[
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: _Choice(
+                      tapKey: const Key('sheet_seal'),
+                      color: AppColors.gold,
+                      ink: AppColors.navy,
+                      seal: true,
+                      label: 'ختم الحفظ',
+                      onTap: () => pick(SurahAction.seal),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+            const SizedBox(height: 12),
+            Text(
+              light.sealed
+                  ? 'راجعها من حين لآخر حتى تبقى في ذاكرتك.'
+                  : 'حين تحفظها سمّعها غيبًا لأهلك، ثم يكتب ولي أمرك رمزه '
+                      'فيوضع عليها ختم الحفظ.',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                  color: AppColors.navy.withValues(alpha: 0.75),
+                  fontSize: 15,
+                  height: 1.6,
+                  fontWeight: FontWeight.w600),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// أيام التدريب السبعة: شعلة لكل يوم، فيرى الطفل كم بقي ليكتمل النور.
+class _Days extends StatelessWidget {
+  const _Days({required this.days});
+
+  final int days;
+
+  @override
+  Widget build(BuildContext context) {
+    const all = SurahLight.fullAfter;
+    final left = all - days;
+    return Semantics(
+      container: true,
+      label: left > 0
+          ? 'باقي ${dayLeft(left)} حتى يكتمل نور الفانوس'
+          : 'اكتمل نور الفانوس',
+      child: ExcludeSemantics(
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: AppColors.gold.withValues(alpha: 0.5)),
+          ),
+          child: Column(
+            children: [
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(
+                  children: [
+                    for (var i = 0; i < all; i++)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 3),
+                        child: Icon(
+                          Icons.local_fire_department_rounded,
+                          size: 32,
+                          color: i < days
+                              ? const Color(0xFFF29A2E)
+                              : AppColors.navy.withValues(alpha: 0.14),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                left > 0
+                    ? 'باقي ${dayLeft(left)} حتى يكتمل نور الفانوس'
+                    : 'اكتمل نور الفانوس! سمّعها غيبًا لأهلك.',
+                key: const Key('sheet_days'),
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                    color: AppColors.navy,
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// «يوم واحد / يومان / 3 أيام» (الباقي لا يزيد على سبعة).
+String dayLeft(int n) => switch (n) {
+      1 => 'يوم واحد',
+      2 => 'يومان',
+      _ => '${displayDigits(n)} أيام',
+    };
+
+class _Choice extends StatelessWidget {
+  const _Choice({
+    required this.tapKey,
+    required this.color,
+    required this.label,
+    required this.onTap,
+    this.icon,
+    this.seal = false,
+    this.ink = Colors.white,
+  });
+
+  final Key tapKey;
+  final Color color;
+  final Color ink;
+  final String label;
+  final IconData? icon;
+  final bool seal;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Tactile(
+        tapKey: tapKey,
+        color: color,
+        radius: 22,
+        depth: 5,
+        padding: const EdgeInsets.fromLTRB(8, 12, 8, 10),
+        onTap: onTap,
+        child: SizedBox(
+          width: double.infinity,
+          child: Column(
+            children: [
+              seal
+                  ? const HifzSeal(size: 36)
+                  : Icon(icon, color: ink, size: 36),
+              const SizedBox(height: 4),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(label,
+                    style: TextStyle(
+                        color: ink, fontSize: 18, fontWeight: FontWeight.w800)),
+              ),
+            ],
+          ),
+        ),
+      );
+}

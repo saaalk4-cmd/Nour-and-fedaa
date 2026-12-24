@@ -10,6 +10,9 @@ class _Audio extends Fake implements AudioPlayer {
   final played = <String>[];
   int stops = 0;
 
+  /// آيات لا يصل صوتها (بلا إنترنت مثلًا).
+  final broken = <String>{};
+
   void finish() => _done.add(null);
 
   @override
@@ -22,7 +25,9 @@ class _Audio extends Fake implements AudioPlayer {
       AudioContext? ctx,
       Duration? position,
       PlayerMode? mode}) async {
-    played.add((source as UrlSource).url);
+    final url = (source as UrlSource).url;
+    if (broken.contains(url)) throw TimeoutException(url);
+    played.add(url);
   }
 
   @override
@@ -56,6 +61,21 @@ void main() {
     expect(heard, [0, 0, 1, 1]);
     expect(audio.played, [urls[0], urls[0], urls[1], urls[1]]);
     expect(ended, isTrue);
+  });
+
+  test('an ayah whose sound fails is not announced, and ends the recitation',
+      () async {
+    final heard = <int>[];
+    var ended = false;
+    audio.broken.add(urls[1]);
+    unawaited(
+        player.playAll(urls, onAyah: heard.add).then((_) => ended = true));
+    await _settle();
+    audio.finish();
+    await _settle();
+    expect(ended, isTrue);
+    expect(heard, [0]);
+    expect(audio.played, [urls[0]]);
   });
 
   test('stopping ends the recitation at once, and nothing plays after it',

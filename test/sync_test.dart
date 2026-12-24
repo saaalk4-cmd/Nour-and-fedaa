@@ -4,6 +4,7 @@ import 'package:buraq/data/db/app_database.dart';
 import 'package:buraq/data/models/child.dart';
 import 'package:buraq/data/repositories/badge_repository.dart';
 import 'package:buraq/data/repositories/child_repository.dart';
+import 'package:buraq/data/repositories/hifz_repository.dart';
 import 'package:buraq/data/repositories/placement_repository.dart';
 import 'package:buraq/data/repositories/progress_repository.dart';
 import 'package:buraq/data/repositories/review_repository.dart';
@@ -46,6 +47,7 @@ void main() {
     await ProgressRepository().complete(childId: id, lessonId: 'l1', stars: 3);
     await PlacementRepository().save(id, {'quran': 2, 'arabic': 3});
     await BadgeRepository().evaluate(id);
+    await HifzRepository().seal(id, 112, on: DateTime(2026, 12, 20));
     await SettingsRepository().setDailyLimitMinutes(45);
     await SettingsRepository().setSectionEnabled('arabic', false);
     final cloudId = (await ChildRepository().byId(id))!.cloudId;
@@ -65,6 +67,9 @@ void main() {
     expect(await PlacementRepository().levels(restored.id),
         {'quran': 2, 'arabic': 3});
     expect(await BadgeRepository().earned(restored.id), ['first_lesson']);
+    // أختام الحفظ التي وضعها ولي الأمر تنتقل بتواريخها.
+    expect(await HifzRepository().seals(restored.id),
+        {112: DateTime(2026, 12, 20)});
     expect(
         await ReviewRepository().due(restored.id, now: DateTime(2100)), ['l1']);
     expect(await SettingsRepository().dailyLimitMinutes(), 45);

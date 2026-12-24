@@ -8,32 +8,59 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/brand_mark.dart';
-import '../../domain/arabic_digits.dart';
+import '../../core/widgets/tactile.dart';
+import '../../domain/hifz_sky.dart' show shortDate;
+import '../hifz/lantern.dart';
 
-/// شهادة إتمام وحدة أو مستوى: يراها ولي الأمر ويشاركها أو يطبعها.
+/// ما تشهد به الشهادة: وحدة أو مستوى من المنهج، أو سورة ختمها ولي الأمر في
+/// «سماء حفظي»، أو الفاتحة وجزء عمّ كاملًا.
+enum CertificateKind {
+  unit('بإتمام وحدة', '🏅'),
+  level('بإتمام مستوى', '🎓'),
+  surah('بحفظ سورة', '🏮'),
+  juz('بحفظ', '🏮');
+
+  const CertificateKind(this.line, this.emoji);
+
+  /// بين اسم الطفل وعنوان الشهادة.
+  final String line;
+  final String emoji;
+
+  bool get hifz => this == surah || this == juz;
+
+  /// نص المشاركة مع صورة الشهادة.
+  String message(String nickname, String title) => switch (this) {
+        unit => '$nickname أتمّ وحدة «$title» في براق $emoji',
+        level => '$nickname أتمّ مستوى «$title» في براق $emoji',
+        surah => 'مبارك لـ$nickname حفظ سورة $title! شهادة من براق $emoji',
+        juz => 'مبارك لـ$nickname حفظ $title! شهادة من براق $emoji',
+      };
+}
+
+/// شهادة إتمام أو حفظ: يراها ولي الأمر ويشاركها أو يطبعها.
 /// المشاركة من لوحة ولي الأمر فقط، لا من شاشات الطفل.
 class CertificateCard extends StatelessWidget {
   const CertificateCard({
     super.key,
     required this.nickname,
     required this.unitTitle,
-    required this.bandLabel,
     required this.date,
-    this.isLevel = false,
+    this.bandLabel,
+    this.kind = CertificateKind.unit,
   });
 
-  /// شهادة إتمام مستوى كامل (سنة دراسية) بدل وحدة.
-  final bool isLevel;
-
+  final CertificateKind kind;
   final String nickname;
   final String unitTitle;
-  final String bandLabel;
+
+  /// فئة المنهج (null في شهادات الحفظ).
+  final String? bandLabel;
   final DateTime date;
 
   @override
   Widget build(BuildContext context) {
-    final d =
-        '${displayDigits(date.day)}/${displayDigits(date.month)}/${displayDigits(date.year)}';
+    final d = shortDate(date);
+    if (kind.hifz) return _hifz(d);
     return AspectRatio(
       aspectRatio: 4 / 5,
       child: Container(
@@ -67,7 +94,7 @@ class CertificateCard extends StatelessWidget {
                         fontSize: 34,
                         fontWeight: FontWeight.w800)),
                 const SizedBox(height: 6),
-                Text(isLevel ? 'بإتمام مستوى' : 'بإتمام وحدة',
+                Text(kind.line,
                     key: const Key('certificate_kind'),
                     style:
                         const TextStyle(color: AppColors.navy, fontSize: 16)),
@@ -79,14 +106,79 @@ class CertificateCard extends StatelessWidget {
                         fontSize: 24,
                         fontWeight: FontWeight.w800)),
                 const SizedBox(height: 14),
-                Text(isLevel ? '🎓' : '🏅',
-                    style: const TextStyle(fontSize: 44)),
+                Text(kind.emoji, style: const TextStyle(fontSize: 44)),
                 const SizedBox(height: 10),
-                Text('منهج $bandLabel • $d',
+                Text(bandLabel == null ? d : 'منهج $bandLabel • $d',
                     style: TextStyle(
                         color: AppColors.navy.withValues(alpha: 0.7),
                         fontSize: 13)),
               ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// شهادة الحفظ من «سماء حفظي»: الفانوس المنوّر وعليه الختم في سماء الليل.
+  Widget _hifz(String d) {
+    TextStyle style(double size, Color color) => TextStyle(
+        color: color,
+        fontSize: size,
+        height: 1.35,
+        fontWeight: FontWeight.w800);
+    const gold = Color(0xFFFFD98A);
+    return AspectRatio(
+      aspectRatio: 4 / 5,
+      child: Container(
+        clipBehavior: Clip.antiAlias,
+        decoration: BoxDecoration(
+          gradient: NightSky.gradient,
+          borderRadius: BorderRadius.circular(24),
+        ),
+        foregroundDecoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(24),
+          border: Border.all(color: AppColors.gold, width: 6),
+        ),
+        child: CustomPaint(
+          painter: const NightSkyPainter(0),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(24, 26, 24, 20),
+            child: FittedBox(
+              child: SizedBox(
+                width: 320,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const SurahLantern(glow: 1, sealed: true, width: 92),
+                    const SizedBox(height: 14),
+                    Text('شهادة حفظ', style: style(32, gold)),
+                    const SizedBox(height: 10),
+                    Text('يسعد براق أن يهنّئ', style: style(16, Colors.white)),
+                    Text(nickname,
+                        key: const Key('certificate_name'),
+                        textAlign: TextAlign.center,
+                        style: style(38, Colors.white)),
+                    Text(kind.line,
+                        key: const Key('certificate_kind'),
+                        style: style(16, Colors.white)),
+                    Text(unitTitle,
+                        textAlign: TextAlign.center, style: style(32, gold)),
+                    Text('عن ظهر قلب', style: style(16, Colors.white)),
+                    const SizedBox(height: 14),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 10),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          const BrandMark(width: 54),
+                          Text(d, style: style(14, Colors.white70)),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ),
           ),
         ),
@@ -100,8 +192,9 @@ Future<void> showCertificate(
   BuildContext context, {
   required String nickname,
   required String unitTitle,
-  required String bandLabel,
-  bool isLevel = false,
+  String? bandLabel,
+  CertificateKind kind = CertificateKind.unit,
+  DateTime? date,
 }) {
   final boundary = GlobalKey();
   return showDialog<void>(
@@ -116,8 +209,8 @@ Future<void> showCertificate(
             nickname: nickname,
             unitTitle: unitTitle,
             bandLabel: bandLabel,
-            date: DateTime.now(),
-            isLevel: isLevel,
+            date: date ?? DateTime.now(),
+            kind: kind,
           ),
         ),
       ),
@@ -140,9 +233,7 @@ Future<void> showCertificate(
               await f.writeAsBytes(png!.buffer.asUint8List());
               await SharePlus.instance.share(ShareParams(
                 files: [XFile(f.path, mimeType: 'image/png')],
-                text: isLevel
-                    ? '$nickname أتمّ مستوى «$unitTitle» في براق 🎓'
-                    : '$nickname أتمّ وحدة «$unitTitle» في براق 🏅',
+                text: kind.message(nickname, unitTitle),
               ));
             } catch (_) {
               if (ctx.mounted) {

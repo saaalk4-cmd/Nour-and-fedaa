@@ -140,7 +140,7 @@ class ParentsCornerScreen extends ConsumerWidget {
             contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.lock_outline),
             title: const Text('تغيير الرمز السري'),
-            trailing: const Icon(Icons.chevron_left),
+            trailing: const Icon(Icons.chevron_right),
             onTap: () => context.push('/parent/pin'),
           ),
           ListTile(
@@ -150,7 +150,7 @@ class ParentsCornerScreen extends ConsumerWidget {
             title: const Text('تحميل تلاوات المنهج'),
             subtitle: const Text(
                 'لتعمل سور الحفظ بلا إنترنت (مرة واحدة على الواي فاي)'),
-            trailing: const Icon(Icons.chevron_left),
+            trailing: const Icon(Icons.chevron_right),
             onTap: () => _downloadQuran(context, ref),
           ),
           ListTile(
@@ -161,7 +161,7 @@ class ParentsCornerScreen extends ConsumerWidget {
             subtitle: Text(_ramadanLabel(
                 ref.watch(ramadanStartProvider).valueOrNull ??
                     Ramadan.expectedStart)),
-            trailing: const Icon(Icons.chevron_left),
+            trailing: const Icon(Icons.chevron_right),
             onTap: () => _pickRamadanStart(context, ref),
           ),
           ListTile(
@@ -171,7 +171,7 @@ class ParentsCornerScreen extends ConsumerWidget {
             title: const Text('التاريخ الهجري للمناسبات'),
             subtitle: Text(
                 'اليوم: ${OccasionCalendar.today(ref.watch(hijriOffsetProvider).valueOrNull ?? 0)?.label ?? '—'}'),
-            trailing: const Icon(Icons.chevron_left),
+            trailing: const Icon(Icons.chevron_right),
             onTap: () => pickHijriOffset(context, ref),
           ),
           ListTile(
@@ -179,7 +179,7 @@ class ParentsCornerScreen extends ConsumerWidget {
             contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.menu_book_outlined),
             title: const Text('القصص ومسوداتها (للمراجع الشرعي)'),
-            trailing: const Icon(Icons.chevron_left),
+            trailing: const Icon(Icons.chevron_right),
             onTap: () => context.push('/parent/stories'),
           ),
           ListTile(
@@ -187,7 +187,7 @@ class ParentsCornerScreen extends ConsumerWidget {
             contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.celebration_outlined),
             title: const Text('المناسبات ومسوداتها (للمراجع الشرعي)'),
-            trailing: const Icon(Icons.chevron_left),
+            trailing: const Icon(Icons.chevron_right),
             onTap: () => context.push('/parent/occasions'),
           ),
         ],

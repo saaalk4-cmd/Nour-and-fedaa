@@ -90,7 +90,7 @@ class RamadanCard extends ConsumerWidget {
                 ],
               ),
             ),
-            const Icon(Icons.chevron_left_rounded,
+            const Icon(Icons.chevron_right_rounded,
                 color: Colors.white, size: 34),
           ],
         ),

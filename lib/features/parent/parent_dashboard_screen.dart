@@ -97,7 +97,7 @@ class _ParentDashboardScreenState extends ConsumerState<ParentDashboardScreen> {
             title: const Text('قسم الوالدين'),
             subtitle:
                 const Text('المنهج، المصادر وحالة المراجعة، الخصوصية، الرمز'),
-            trailing: const Icon(Icons.chevron_left),
+            trailing: const Icon(Icons.chevron_right),
             onTap: () => context.push('/parent/about'),
           )),
           _Heading('👨‍👩‍👧', 'الأطفال', titleStyle),
