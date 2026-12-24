@@ -12,8 +12,9 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'helpers/app_font.dart';
 
-Future<void> _pump(WidgetTester t, Widget home, {ChildDraft? draft}) async {
-  t.view.physicalSize = const Size(1080, 2200);
+Future<void> _pump(WidgetTester t, Widget home,
+    {ChildDraft? draft, Size size = const Size(432, 880)}) async {
+  t.view.physicalSize = size * 2.5;
   t.view.devicePixelRatio = 2.5;
   addTearDown(t.view.reset);
   await t.pumpWidget(ProviderScope(
@@ -89,6 +90,23 @@ void main() {
         draft: ChildDraft(nickname: 'نجمة', birthYear: y, birthMonth: 1),
       );
       expect(_next(t).onPressed, isNotNull);
+    });
+
+    testWidgets('next is on screen without scrolling on a small phone',
+        (t) async {
+      await _pump(
+        t,
+        const AddChildScreen(),
+        // 360×640 بعد شريط الحالة فوق وأزرار النظام تحت.
+        size: const Size(360, 568),
+        draft: ChildDraft(
+            nickname: 'نجمة',
+            birthYear: DateTime.now().year - 6,
+            birthMonth: 1),
+      );
+      final next = find.widgetWithText(GoldButton, 'التالي').hitTestable();
+      expect(next, findsOneWidget);
+      expect(t.getRect(next).bottom, lessThanOrEqualTo(568));
     });
 
     testWidgets('a child under two is blocked with a gentle message',

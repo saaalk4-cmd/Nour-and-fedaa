@@ -9,6 +9,7 @@ import 'package:buraq/data/providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
 import 'package:integration_test/integration_test.dart';
 
 /// ينتظر في الوقت الحقيقي والشاشة تتحرك.
@@ -19,12 +20,29 @@ Future<void> wait(WidgetTester t, int ms) async {
   }
 }
 
-/// يلتقط `tool/ci/phone.sh` شاشة الهاتف كلها حين يرى هذا السطر.
+/// يطلب من `tool/ci/phone_hands.py` ما لا يستطيعه التطبيق: لقطة للشاشة كلها،
+/// أو إذن الميكروفون، أو قطع الإنترنت. وينتظر حتى يتم.
+Future<void> outside(String what) async {
+  final res = await http
+      .get(Uri.parse('http://127.0.0.1:8765/$what'))
+      .timeout(const Duration(seconds: 70));
+  debugPrint('BURAQ $what: ${res.body}');
+  expect(res.statusCode, 200, reason: '$what: ${res.body}');
+}
+
 Future<void> shot(WidgetTester t, String name) async {
   await wait(t, 1200);
-  debugPrint('BURAQ shot $name');
-  await wait(t, 2500);
+  await outside('shot/$name');
 }
+
+/// كل كلام على الشاشة الآن، ليُعرف من السجل أين توقفت الرحلة.
+String onScreen() => find
+    .byType(Text, skipOffstage: true)
+    .evaluate()
+    .map((e) => (e.widget as Text).data ?? '')
+    .where((s) => s.trim().isNotEmpty)
+    .take(40)
+    .join(' | ');
 
 Future<void> until(
     WidgetTester t, String what, FutureOr<bool> Function() happened,
@@ -32,6 +50,7 @@ Future<void> until(
   final end = DateTime.now().add(Duration(seconds: seconds));
   while (!await happened()) {
     if (DateTime.now().isAfter(end)) {
+      debugPrint('BURAQ stuck on: ${onScreen()}');
       await shot(t, 'stuck');
       fail('لم يحدث خلال $seconds ثانية: $what');
     }
@@ -71,8 +90,7 @@ Future<bool> online() async {
 }
 
 /// رحلة أسرة جديدة على هاتف أندرويد بالإضافات الحقيقية كلها: قاعدة البيانات
-/// والملفات والصوت والميكروفون والإنترنت. يشغّلها `tool/ci/phone.sh walk`، وهو
-/// من يلتقط الصور ويعطي الإذن ويقطع الإنترنت حين تُطبع سطور «BURAQ».
+/// والملفات والصوت والميكروفون والإنترنت. يشغّلها `tool/ci/phone.sh walk`.
 ///
 /// الحساب محلي على الهاتف، فلا يُنشأ شيء في Firebase.
 void main() {
@@ -169,15 +187,14 @@ void main() {
         isTrue,
         reason: 'التلاوة لم تُحفظ على الهاتف');
 
-    debugPrint('BURAQ offline');
+    await outside('offline');
     await until(t, 'انقطع الإنترنت', () async => !await online());
     await hearIkhlas('recitation_offline');
     final sky = await app.read(hifzRepositoryProvider).sky(child);
     expect(sky.bySurah(112)!.days, 1, reason: 'لم يُحسب يوم التدريب');
 
     // «سمّعني»: يسجّل الطفل تلاوته ويسمع نفسه.
-    debugPrint('BURAQ grant');
-    await wait(t, 3000);
+    await outside('mic');
     unawaited(router.push('/recite/112'));
     final record = find.byKey(const Key('recite_record'));
     await tap(t, record);
@@ -191,5 +208,11 @@ void main() {
     note('recite');
 
     expect(problems, isEmpty);
+    // وقت اليوم يُحسب، فالحد اليومي الذي يضعه الأهل يعمل على هذا الهاتف.
+    expect(
+        await app
+            .read(usageRepositoryProvider)
+            .secondsOn(child, DateTime.now()),
+        greaterThan(60));
   }, timeout: const Timeout(Duration(minutes: 20)));
 }

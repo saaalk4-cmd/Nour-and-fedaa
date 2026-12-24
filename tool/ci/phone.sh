@@ -24,11 +24,15 @@ start() {
   # هواتف بلا خدمات Google (مثل هواوي) موجودة أيضًا: القديم يُجرَّب بدونها.
   [ "$api" -ge 30 ] || kind=default
   local image="system-images;android-$api;$kind;x86_64"
+  # جرادل يخرج بعد البناء ويترك ذاكرته للهاتف.
+  mkdir -p ~/.gradle
+  printf '%s\n' org.gradle.daemon=false org.gradle.jvmargs=-Xmx4G \
+    kotlin.compiler.execution.strategy=in-process >> ~/.gradle/gradle.properties
   sudo chmod a+rw /dev/kvm
   (yes || true) | sdkmanager --install emulator platform-tools "$image" > "$OUT/sdk.log"
   echo no | avdmanager create avd --force --name phone --package "$image"
   printf '%s\n' "hw.lcd.width=${size%x*}" "hw.lcd.height=${size#*x}" \
-    "hw.lcd.density=$dpi" hw.ramSize=2048 disk.dataPartition.size=4G \
+    "hw.lcd.density=$dpi" hw.ramSize=3072 disk.dataPartition.size=4G \
     >> "$ANDROID_AVD_HOME/phone.avd/config.ini"
   nohup emulator -avd phone -no-window -no-audio -no-boot-anim -no-snapshot \
     -gpu swiftshader_indirect > "$OUT/emulator.log" 2>&1 &
@@ -76,8 +80,8 @@ open() {
     seen 'إنشاء الحساب' 30 || ok=0
   fi
   shot open_account
-  adb logcat -d > "$OUT/open.log"
-  if grep -E "FATAL EXCEPTION|E[/ ]flutter|Fatal signal" "$OUT/open.log"; then
+  timeout 30 adb logcat -d > "$OUT/open.log"
+  if grep -aE 'FATAL EXCEPTION|E[/ ]flutter|Fatal signal' "$OUT/open.log"; then
     fail 'ظهر عطل حين فُتحت النسخة'
   fi
   [ $ok = 1 ] || fail 'النسخة ثُبّتت ولم تصل إلى شاشة الحساب'
@@ -85,18 +89,22 @@ open() {
 }
 
 walk() {
-  trap 'adb logcat -d > "$OUT/walk.log" || true' EXIT
-  adb logcat -c || true
+  trap 'story walk' EXIT
+  adb logcat -c
   # ما يطلبه الاختبار من خارج التطبيق: لقطة، أو إذن، أو قطع الإنترنت.
-  adb logcat -v raw -s flutter:I < /dev/null | while read -r line; do
-    case "${line%$'\r'}" in
-      *'BURAQ shot '*) shot "$(grep -o '[a-z_0-9]*$' <<< "${line%$'\r'}")" ;;
-      *'BURAQ grant'*) phone pm grant "$APP" android.permission.RECORD_AUDIO ;;
-      *'BURAQ offline'*) phone 'svc wifi disable; svc data disable' ;;
-      *'BURAQ online'*) phone 'svc wifi enable; svc data enable' ;;
-    esac
-  done &
-  timeout 1500 flutter test integration_test/first_day_test.dart -d emulator-5554 --reporter expanded
+  python3 tool/ci/phone_hands.py 8765 "$OUT" &
+  adb reverse tcp:8765 tcp:8765
+  timeout -k 20 1200 flutter test integration_test/first_day_test.dart -d emulator-5554 --reporter expanded
+}
+
+# ماذا حدث للهاتف والتطبيق: السجل كاملًا في build/phone، والمهم منه هنا.
+story() {
+  timeout 30 adb logcat -d > "$OUT/$1.log" || echo 'الهاتف لا يرد'
+  grep -aE 'FATAL EXCEPTION|Fatal signal|E/flutter|E flutter|ANR in|lowmemorykiller: Kill' "$OUT/$1.log" | tail -20 || true
+  tail -15 "$OUT/emulator.log" || true
+  sudo dmesg | grep -iE 'out of memory|killed process' | tail -3 || true
+  free -m
+  ls -l "$OUT"
 }
 
 "$@"

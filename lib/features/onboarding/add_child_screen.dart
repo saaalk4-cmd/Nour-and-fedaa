@@ -70,8 +70,10 @@ class _AddChildScreenState extends ConsumerState<AddChildScreen> {
     return OnboardingScaffold(
       step: 'الخطوة 2 من 3',
       title: 'أضف طفلك',
-      child: ListView(
-        children: [
+      // الزر ثابت تحت القائمة، فيراه الأهل على الهاتف الصغير بلا تمرير.
+      child: Column(children: [
+        Expanded(
+            child: ListView(children: [
           // بطاقة معاينة: الطفل يشوف رمزه ولقبه بيتكوّنوا قدّامه.
           Center(
             child: Container(
@@ -193,15 +195,16 @@ class _AddChildScreenState extends ConsumerState<AddChildScreen> {
                 ),
             ],
           ),
-          const SizedBox(height: 28),
-          GoldButton(
-            label: 'التالي',
-            onPressed: draft.isComplete && !unsupported
-                ? () => context.push('/onboarding/band')
-                : null,
-          ),
-        ],
-      ),
+          const SizedBox(height: 12),
+        ])),
+        const SizedBox(height: 8),
+        GoldButton(
+          label: 'التالي',
+          onPressed: draft.isComplete && !unsupported
+              ? () => context.push('/onboarding/band')
+              : null,
+        ),
+      ]),
     );
   }
 

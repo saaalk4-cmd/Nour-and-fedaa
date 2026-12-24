@@ -4,14 +4,21 @@ String dayKey(DateTime d) =>
     '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 
 class UsageRepository {
+  /// تحديث ثم إضافة، لا «ON CONFLICT DO UPDATE»: لا يعرفها أندرويد 10 وما قبله.
   Future<void> add(int childId, int seconds, {DateTime? now}) async {
     final db = await AppDatabase.instance.database;
     final day = dayKey(now ?? DateTime.now());
-    await db.rawInsert(
-      'INSERT INTO usage_log(child_id, day, seconds) VALUES(?, ?, ?) '
-      'ON CONFLICT(child_id, day) DO UPDATE SET seconds = seconds + excluded.seconds',
-      [childId, day, seconds],
-    );
+    await db.transaction((txn) async {
+      final found = await txn.rawUpdate(
+        'UPDATE usage_log SET seconds = seconds + ? '
+        'WHERE child_id = ? AND day = ?',
+        [seconds, childId, day],
+      );
+      if (found == 0) {
+        await txn.insert(
+            'usage_log', {'child_id': childId, 'day': day, 'seconds': seconds});
+      }
+    });
   }
 
   Future<int> secondsOn(int childId, DateTime day) async {
