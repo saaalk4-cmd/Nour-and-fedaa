@@ -10,12 +10,15 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.graphics.drawable.Icon;
+import android.media.AudioFormat;
 import android.media.AudioManager;
+import android.media.AudioTrack;
 import android.media.MediaMetadata;
 import android.media.session.MediaSession;
 import android.media.session.PlaybackState;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
 import android.os.IBinder;
 import android.os.PowerManager;
 import android.util.Log;
@@ -48,6 +51,9 @@ public final class ListeningService extends Service {
 
   /** قطعه غيره لحظة (مكالمة)، فيعود وحده حين ينتهي. */
   private boolean cutOff;
+
+  /** بدأ الصمت الذي يعرّف أندرويد بنا (becomeKnown). */
+  private boolean known;
 
   /** يكتب ما يُسمع الآن، ويبدأ الخدمة إن لم تكن بدأت (والتطبيق على الشاشة). */
   static void show(Context context, String title, boolean playing) {
@@ -130,6 +136,7 @@ public final class ListeningService extends Service {
     audio = getSystemService(AudioManager.class);
     registerReceiver(unplugged, new IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY));
     askForSound();
+    becomeKnown();
   }
 
   @Override
@@ -163,6 +170,7 @@ public final class ListeningService extends Service {
     describe();
     getSystemService(NotificationManager.class).notify(ID, notification());
     askForSound();
+    becomeKnown();
   }
 
   // ---------- الأزرار ----------
@@ -174,6 +182,33 @@ public final class ListeningService extends Service {
 
   private static void tell(String what) {
     if (app != null) app.invokeMethod("press", what);
+  }
+
+  /**
+   * أندرويد 8 وما بعده يرسل زر السماعة إلى آخر تطبيق بدأ صوتًا. ومكتبة الصوت (audioplayers)
+   * تبدأ المقطع بضبط سرعته لا بأمر start، فلا يُحسب لنا، ويذهب الزر إلى تطبيق آخر. فمع كل
+   * تشغيل نصف ثانية من الصمت، تبدأ كما يعرفها أندرويد.
+   */
+  private void becomeKnown() {
+    if (known == playing) return;
+    known = playing;
+    if (!playing) return;
+    byte[] silence = new byte[8000];
+    try {
+      AudioTrack track =
+          new AudioTrack(
+              AudioManager.STREAM_MUSIC,
+              8000,
+              AudioFormat.CHANNEL_OUT_MONO,
+              AudioFormat.ENCODING_PCM_16BIT,
+              silence.length,
+              AudioTrack.MODE_STATIC);
+      new Handler(getMainLooper()).postDelayed(track::release, 1000);
+      track.write(silence, 0, silence.length);
+      track.play();
+    } catch (RuntimeException e) { // يكمل الصوت بلا زر السماعة
+      Log.w("buraq", "headset buttons may go elsewhere", e);
+    }
   }
 
   /** نُزعت السماعة: لا يخرج الصوت فجأة من الهاتف والطفل نائم. */

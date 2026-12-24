@@ -6,9 +6,9 @@
 #   phone.sh walk walk.apk            رحلة أسرة جديدة (integration_test/first_day_test.dart)
 #
 # اللقطات والسجلات في build/phone. وGPU في البيئة طريقة الرسم (emulator -gpu)،
-# وhost ترسم على شاشة وهمية (Xvfb). محاكي أندرويد 11 وما بعده يقع هو نفسه
-# بطريقته المعتادة إن رسم التطبيق بـOpenGL ES، فيُشغَّل بـhost أو يرسم التطبيق
-# بـVulkan (walk-vulkan.apk).
+# وhost ترسم على شاشة وهمية (Xvfb). من أندرويد 10 يرسم التطبيق بمحرك Impeller،
+# فيقع المحاكي نفسه بطريقته المعتادة إن كان الرسم بـOpenGL ES، ولذلك يُشغَّل
+# بـhost أو يرسم التطبيق بـVulkan (walk-vulkan.apk).
 set -euo pipefail
 
 APP=com.buraq.buraq
@@ -138,7 +138,8 @@ story() {
   grep -aoE 'Using the Impeller rendering backend.*' "$OUT/$1.log" | head -1 || true
   grep -iE 'renderer|vulkan|gles|angle|crash|abort|fatal' "$OUT/emulator.log" | head -20 || true
   tail -15 "$OUT/emulator.log" || true
-  pgrep -a qemu-system | cut -c1-60 || echo 'المحاكي توقف'
+  pgrep -a qemu-system | cut -c1-60 ||
+    echo '::error::المحاكي نفسه توقف، لا التطبيق (هل يحتاج هذا الهاتف gpu: host؟)'
   free -m
   ls -l "$OUT"
 }

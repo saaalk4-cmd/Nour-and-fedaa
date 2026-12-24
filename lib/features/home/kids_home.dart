@@ -97,18 +97,24 @@ class KidsHome extends StatelessWidget {
               const RamadanCard(),
               const OccasionCard(),
               const StoriesShelf(),
-              const SizedBox(height: 14),
               Consumer(
                 builder: (context, ref, _) {
                   final next = ref.watch(nextLessonProvider).valueOrNull;
-                  return _ContinueCard(
-                    title: next == null || next.done == 0
-                        ? 'ابدأ أول درس'
-                        : next.lesson == null
-                            ? 'أحسنت! أكملت كل الدروس'
-                            : 'أكمل: ${next.lesson!.title}',
-                    progress: next?.fraction ?? 0,
-                    onTap: () => openNextLesson(context, ref),
+                  if (next?.nothing ?? false) return const SizedBox.shrink();
+                  // دروس الأقسام غير دروس الحصص: من أتمّ حصصًا كثيرة قد لا
+                  // يكون بدأها بعد، فلا يُقال له «ابدأ أول درس».
+                  return Padding(
+                    key: const Key('extra_lesson'),
+                    padding: const EdgeInsets.only(top: 14),
+                    child: _ContinueCard(
+                      title: next == null
+                          ? 'درس إضافي'
+                          : next.lesson == null
+                              ? 'أحسنت! أكملت كل الدروس الإضافية'
+                              : 'درس إضافي: ${next.lesson!.title}',
+                      progress: next?.fraction ?? 0,
+                      onTap: () => openNextLesson(context, ref),
+                    ),
                   );
                 },
               ),

@@ -153,8 +153,8 @@ void main() {
 
     // صوت الدرس من داخل التطبيق: زر «التالي» يظهر بعد سماعه كله. وفي المساء
     // «ركن الاستماع» فوق الدرس، فيقع على هاتف صغير تحت طرف الشاشة.
-    await reach(t, find.text('ابدأ أول درس'));
-    await tap(t, find.text('ابدأ أول درس'));
+    await reach(t, find.byKey(const Key('continue_title')));
+    await tap(t, find.byKey(const Key('continue_title')));
     await seen(t, find.byKey(const Key('listen_button')));
     await shot(t, 'lesson');
     // تغيّرت خلفية الهاتف وألوانه والطفل في الدرس: يبقى في مكانه.

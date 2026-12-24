@@ -112,11 +112,12 @@ void main() {
     await tapText(t, 'تأكيد');
     await tapText(t, 'تخطَّ الآن');
     await tapText(t, 'ادخل إلى الرئيسية');
-    await waitFor(t, find.text('ابدأ أول درس'));
-    expect(find.text('ابدأ أول درس'), findsOneWidget);
+    final extra = 'درس إضافي: ${lesson.title}';
+    await waitFor(t, find.text(extra));
+    expect(find.text(extra), findsOneWidget);
 
-    // «ابدأ أول درس» ← أول درس حروف
-    await tapText(t, 'ابدأ أول درس');
+    // الدرس الإضافي ← أول درس حروف
+    await tapText(t, extra);
     await waitFor(t, find.byKey(const Key('listen_button')));
     expect(find.textContaining(lesson.title), findsOneWidget);
 

@@ -1,8 +1,11 @@
+import 'dart:io';
+
 import 'package:buraq/core/theme/app_theme.dart';
 import 'package:buraq/data/models/child.dart';
 import 'package:buraq/features/home/home_screen.dart';
 import 'package:buraq/features/home/home_shared.dart';
 import 'package:buraq/features/home/kids_home.dart';
+import 'package:buraq/features/home/next_lesson.dart';
 import 'package:buraq/features/home/teen_home.dart';
 import 'package:buraq/features/home/toddler_home.dart';
 import 'package:buraq/features/home/tween_home.dart';
@@ -10,6 +13,7 @@ import 'package:buraq/data/providers.dart';
 import 'package:buraq/domain/course_session.dart';
 import 'package:buraq/domain/family_challenge.dart';
 import 'package:buraq/domain/friday.dart';
+import 'package:buraq/domain/lesson.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -26,7 +30,9 @@ Child _childBornYearsAgo(int years) => Child(
     );
 
 Future<void> _show(WidgetTester t, Widget home,
-    {List<String> dueIds = const [], CourseSession? today}) async {
+    {List<String> dueIds = const [],
+    CourseSession? today,
+    NextLesson? next}) async {
   t.view.physicalSize = const Size(1080, 2200);
   t.view.devicePixelRatio = 2.5;
   addTearDown(t.view.reset);
@@ -38,6 +44,7 @@ Future<void> _show(WidgetTester t, Widget home,
       todaySessionProvider.overrideWith((_) async => today == null
           ? null
           : (session: today, done: {today.lessons.first}, total: 70)),
+      if (next != null) nextLessonProvider.overrideWith((_) async => next),
     ],
     child: MaterialApp(
       theme: AppTheme.light(),
@@ -86,6 +93,51 @@ void main() {
     expect(find.text('3 من 4 حصص'), findsOneWidget);
     expect(find.text('1 من درسين'), findsOneWidget);
     expect(t.takeException(), isNull);
+  });
+
+  group('the lesson outside today\'s session', () {
+    final lesson = Lesson.fromJsonString(
+        File('assets/content/lessons/a_arabic_letters_1.json')
+            .readAsStringSync());
+    String text(WidgetTester t, String key) =>
+        t.widget<Text>(find.byKey(Key(key))).data!;
+
+    testWidgets('is called by its name, however little was done', (t) async {
+      // من أتمّ حصصًا كثيرة ولم يفتح الأقسام بعد لا يُقال له «ابدأ أول درس».
+      final next = NextLesson(lesson: lesson, done: 0, total: 30);
+      await _show(t, homeForBand(_childBornYearsAgo(6), const {}), next: next);
+      await t.pumpAndSettle();
+      expect(text(t, 'continue_title'), 'درس إضافي: حروفي 1');
+      await t.pumpWidget(const SizedBox());
+      await _show(t, homeForBand(_childBornYearsAgo(13), const {}), next: next);
+      await t.pumpAndSettle();
+      expect(find.text('درس إضافي'), findsOneWidget);
+      expect(text(t, 'teen_next_status'), 'حروفي 1');
+    });
+
+    testWidgets('says when all of them are done', (t) async {
+      const next = NextLesson(done: 30, total: 30);
+      await _show(t, homeForBand(_childBornYearsAgo(6), const {}), next: next);
+      await t.pumpAndSettle();
+      expect(text(t, 'continue_title'), 'أحسنت! أكملت كل الدروس الإضافية');
+      await t.pumpWidget(const SizedBox());
+      await _show(t, homeForBand(_childBornYearsAgo(13), const {}), next: next);
+      await t.pumpAndSettle();
+      expect(text(t, 'teen_next_status'), 'أكملت كل الدروس الإضافية');
+    });
+
+    testWidgets('is not offered when the parent turned every section off',
+        (t) async {
+      const next = NextLesson(done: 0, total: 0);
+      for (final age in [6, 13]) {
+        await _show(t, homeForBand(_childBornYearsAgo(age), const {}),
+            next: next);
+        await t.pumpAndSettle();
+        expect(find.byKey(const Key('extra_lesson')), findsNothing,
+            reason: '$age');
+        await t.pumpWidget(const SizedBox());
+      }
+    });
   });
 
   testWidgets('a big family has a big goal', (t) async {
@@ -162,7 +214,7 @@ void main() {
   testWidgets('age 13 gets the teen home', (t) async {
     await _show(t, homeForBand(_childBornYearsAgo(13), const {}));
     expect(find.byType(TeenHome), findsOneWidget);
-    expect(find.text('درسك التالي'), findsOneWidget);
+    expect(find.text('مساراتي'), findsOneWidget);
     await t.scrollUntilVisible(find.text('اسأل ولي أمرك'), 300,
         scrollable: find.byType(Scrollable).first);
     expect(find.text('اسأل ولي أمرك'), findsOneWidget);

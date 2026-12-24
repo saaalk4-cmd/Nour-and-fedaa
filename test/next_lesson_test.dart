@@ -12,8 +12,10 @@ import 'package:buraq/domain/age_band.dart';
 import 'package:buraq/domain/lesson.dart';
 import 'package:buraq/domain/level_check.dart';
 import 'package:buraq/features/home/next_lesson.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 void main() {
@@ -40,6 +42,7 @@ void main() {
   }
 
   placementTests();
+  openingTests();
 
   test('5-7: starts with Arabic, then balances toward the weakest skill',
       () async {
@@ -72,6 +75,56 @@ void main() {
     addTearDown(c.dispose);
     final next = await c.read(nextLessonProvider.future);
     expect(next.lesson!.id, startsWith('m_'));
+  });
+}
+
+void openingTests() {
+  Future<String> opens(WidgetTester t, NextLesson next,
+      {Map<String, bool> sections = const {}}) async {
+    final router = GoRouter(routes: [
+      GoRoute(
+        path: '/',
+        builder: (_, __) => Consumer(
+          builder: (context, ref, _) => TextButton(
+              onPressed: () => openNextLesson(context, ref),
+              child: const Text('الكارت')),
+        ),
+        routes: [
+          for (final path in ['lesson/:id', 'section/:id', 'course'])
+            GoRoute(
+                path: path, builder: (_, state) => Text(state.uri.toString())),
+        ],
+      ),
+    ]);
+    addTearDown(router.dispose);
+    await t.pumpWidget(ProviderScope(
+      key: UniqueKey(),
+      overrides: [
+        nextLessonProvider.overrideWith((_) async => next),
+        activeSectionStatesProvider.overrideWith((_) async => sections),
+      ],
+      child: MaterialApp.router(routerConfig: router),
+    ));
+    await t.tap(find.text('الكارت'));
+    await t.pumpAndSettle();
+    return t.widget<Text>(find.byType(Text).last).data!;
+  }
+
+  testWidgets('the card opens the lesson, or the first section still open',
+      (t) async {
+    final lesson = Lesson.fromJsonString(
+        File('assets/content/lessons/a_arabic_letters_1.json')
+            .readAsStringSync());
+    const all = NextLesson(done: 9, total: 9);
+    expect(await opens(t, NextLesson(lesson: lesson, done: 0, total: 9)),
+        '/lesson/a_arabic_letters_1');
+    expect(await opens(t, all), '/section/arabic');
+    // ما أوقفه ولي الأمر لا يُفتح، ولو أتمّ الطفل كل شيء.
+    expect(await opens(t, all, sections: {'arabic': false}), '/section/prayer');
+    expect(
+        await opens(t, const NextLesson(done: 0, total: 0),
+            sections: {for (final id in nextLessonSectionOrder) id: false}),
+        '/course');
   });
 }
 

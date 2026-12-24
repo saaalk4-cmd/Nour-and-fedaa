@@ -74,17 +74,17 @@ class TeenHome extends StatelessWidget {
               FamilyChallengeCard(dark: dark),
               Consumer(builder: (context, ref, _) {
                 final next = ref.watch(nextLessonProvider).valueOrNull;
-                final status = next == null || next.done == 0
-                    ? 'لم تبدأ بعد'
-                    : next.lesson == null
-                        ? 'أكملت كل الدروس المتاحة'
-                        : 'التالي: ${next.lesson!.title}';
+                if (next?.nothing ?? false) return const SizedBox.shrink();
+                final status = next == null
+                    ? ''
+                    : next.lesson?.title ?? 'أكملت كل الدروس الإضافية';
                 return _Card(
+                  key: const Key('extra_lesson'),
                   onTap: () => openNextLesson(context, ref),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text('درسك التالي',
+                      const Text('درس إضافي',
                           style: TextStyle(
                               color: AppColors.navy,
                               fontSize: 22,
@@ -198,7 +198,7 @@ class TeenHome extends StatelessWidget {
 }
 
 class _Card extends StatelessWidget {
-  const _Card({required this.child, required this.onTap});
+  const _Card({super.key, required this.child, required this.onTap});
   final Widget child;
   final VoidCallback onTap;
 

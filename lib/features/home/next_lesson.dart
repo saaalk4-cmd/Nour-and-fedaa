@@ -29,6 +29,9 @@ class NextLesson {
   final int total;
 
   double get fraction => total == 0 ? 0 : done / total;
+
+  /// أوقف ولي الأمر الأقسام كلها: لا درس يُعرض.
+  bool get nothing => total == 0;
 }
 
 /// الدرس التالي للطفل المختار في فئته، متجاوزًا الأقسام التي أوقفها ولي الأمر.
@@ -89,12 +92,18 @@ Lesson pickByPlacement(List<Lesson> pending, Placement placement) {
   return from.firstWhere((l) => l.level >= start);
 }
 
-/// يفتح الدرس التالي، أو قسم العربية إن اكتمل كل شيء.
+/// يفتح الدرس التالي. فإن اكتمل كل شيء فأول قسم لم يوقفه ولي الأمر، وإن أوقفها
+/// كلها فخريطة الحصص.
 Future<void> openNextLesson(BuildContext context, WidgetRef ref) async {
   final next = await ref.read(nextLessonProvider.future);
+  final enabled = await ref.read(activeSectionStatesProvider.future);
   if (!context.mounted) return;
-  final id = next.lesson?.id;
-  await context
-      .push(id == null ? '/section/${SectionIds.arabic}' : '/lesson/$id');
+  final section =
+      nextLessonSectionOrder.where((id) => enabled[id] ?? true).firstOrNull;
+  await context.push(next.lesson != null
+      ? '/lesson/${next.lesson!.id}'
+      : section != null
+          ? '/section/$section'
+          : '/course');
   ref.invalidate(nextLessonProvider);
 }
