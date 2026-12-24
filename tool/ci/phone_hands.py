@@ -44,7 +44,8 @@ class Hands(BaseHTTPRequestHandler):
             adb('shell', 'pm', 'grant', APP, 'android.permission.RECORD_AUDIO')
         elif what in ('offline', 'online'):
             on = 'enable' if what == 'online' else 'disable'
-            adb('shell', f'svc wifi {on}; svc data {on}')
+            said = adb('shell', f'svc wifi {on}; svc data {on} 2>&1')
+            return said.decode(errors='replace').strip() or 'ok'
         else:
             raise ValueError(f'unknown: {what}')
         return 'ok'

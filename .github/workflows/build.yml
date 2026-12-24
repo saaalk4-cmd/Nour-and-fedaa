@@ -163,18 +163,26 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/flutter-android
-      - run: flutter build apk --debug --target-platform android-x64 --target integration_test/first_day_test.dart
+      # نسختان: كما هي (المحاكي يرسم بـOpenGL)، وبمحرك الهواتف الحديثة (Vulkan).
+      - run: |
+          build() { flutter build apk --debug --target-platform android-x64 --target integration_test/first_day_test.dart; }
+          build
+          mv build/app/outputs/flutter-apk/app-debug.apk walk.apk
+          sed -i 's|</application>|<meta-data android:name="io.flutter.embedding.android.ImpellerBackend" android:value="vulkan" /></application>|' \
+            android/app/src/main/AndroidManifest.xml
+          build
+          mv build/app/outputs/flutter-apk/app-debug.apk walk-vulkan.apk
       - uses: actions/upload-artifact@v4
         with:
           name: walk-apk
-          path: build/app/outputs/flutter-apk/app-debug.apk
+          path: walk*.apk
           retention-days: 1
 
   # رحلة أسرة جديدة على هاتفين حقيقيَّي النظام: قديم بشاشة صغيرة وبلا خدمات
   # Google، وحديث. بالإضافات الحقيقية كلها (الملفات والصوت والإنترنت)، وبحساب
   # محلي فلا يُنشأ شيء في Firebase. اللقطات في ملف phone-….
-  # في inputs.phones هواتف غيرهما، ولكل هاتف إن لزم gpu وflags وchannel وshots
-  # (انظر tool/ci/phone.sh).
+  # في inputs.phones هواتف غيرهما، ولكل هاتف إن لزم apk وgpu وflags وemulator
+  # وdrive وshots (انظر tool/ci/phone.sh).
   phone:
     needs: walk-app
     runs-on: ubuntu-latest
@@ -192,7 +200,8 @@ jobs:
       DPI: ${{ matrix.phone.dpi }}
       GPU: ${{ matrix.phone.gpu }}
       FLAGS: ${{ matrix.phone.flags }}
-      CHANNEL: ${{ matrix.phone.channel }}
+      EMULATOR: ${{ matrix.phone.emulator }}
+      DRIVE: ${{ matrix.phone.drive }}
       SHOTS: ${{ matrix.phone.shots }}
     steps:
       - uses: actions/checkout@v4
@@ -201,7 +210,7 @@ jobs:
         with:
           name: walk-apk
       - run: bash tool/ci/phone.sh start "$API" "$SIZE" "$DPI"
-      - run: bash tool/ci/phone.sh walk app-debug.apk
+      - run: bash tool/ci/phone.sh walk "${{ matrix.phone.apk || 'walk.apk' }}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
