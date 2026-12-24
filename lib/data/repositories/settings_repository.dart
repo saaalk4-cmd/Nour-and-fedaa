@@ -111,6 +111,19 @@ class SettingsRepository {
   Future<void> setDailyLimitMinutes(int minutes) =>
       _set('daily_limit_min', minutes.toString());
 
+  // ---------- ركن الاستماع ----------
+
+  static const listeningChoices = [15, 30, 45];
+
+  /// يتوقف وحده بعد هذه الدقائق.
+  Future<int> listeningMinutes() async {
+    final v = int.tryParse(await _get('listen_minutes') ?? '');
+    return listeningChoices.contains(v) ? v! : 30;
+  }
+
+  Future<void> setListeningMinutes(int minutes) =>
+      _set('listen_minutes', minutes.toString());
+
   // ---------- تذكيرات ولي الأمر ----------
 
   Future<ReminderSettings> reminderSettings() async => ReminderSettings(

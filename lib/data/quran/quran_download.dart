@@ -59,20 +59,13 @@ class QuranDownload extends Notifier<QuranDownloadState> {
   @override
   QuranDownloadState build() => const QuranDownloadState();
 
-  /// سور «سماء حفظي» لمن بلغ الخامسة، وسور الدروس وحدها لأسرة كل أطفالها براعم.
+  /// سور البراعم وحدها لأسرة كل أطفالها براعم، وسور الحفظ كلها لغيرها.
   Future<List<int>> _familySurahs() async {
     final kids = await ref.read(childrenProvider.future);
-    final index = await ref.read(hifzRepositoryProvider).index();
-    if (kids.isEmpty || kids.any((k) => k.band() != AgeBand.buraem)) {
-      return index.order;
-    }
-    final lessons =
-        await ref.read(lessonRepositoryProvider).idsOf(AgeBand.buraem);
-    final theirs = {
-      for (final e in index.lessons.entries)
-        if (lessons.contains(e.key)) ...e.value
-    };
-    return index.order.where(theirs.contains).toList();
+    final toddlers =
+        kids.isNotEmpty && kids.every((k) => k.band() == AgeBand.buraem);
+    return ref.read(
+        bandSurahsProvider(toddlers ? AgeBand.buraem : AgeBand.atfal).future);
   }
 
   Future<bool> _isSaved(int n) => surahOnPhone(

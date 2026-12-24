@@ -401,16 +401,34 @@ void main() {
     await heard();
     expect(state().until, DateTime(2026, 12, 24, 21, 30));
     now = DateTime(2026, 12, 24, 21, 10);
+    corner().stopAfter(const Duration(minutes: 45));
+    final later = DateTime(2026, 12, 24, 21, 55);
+    expect(state().until, later);
+    await finish();
+    await heard();
+    await finish();
+    // مضى الوقت القديم، وما زال في الجديد بقية.
+    now = DateTime(2026, 12, 24, 21, 35);
+    await heard();
+    await finish();
+    await heard();
+    await finish();
+    expect(await heard(), '114-1');
+    expect(state().until, later);
+    now = DateTime(2026, 12, 24, 21, 10);
     corner().stopAfter(const Duration(minutes: 15));
     expect(state().until, DateTime(2026, 12, 24, 21, 25));
-    expect(state().stopAfter, const Duration(minutes: 15));
-    corner().stop();
-    // واختيارهم قبل التشغيل يبقى إلى أن يبدأ.
-    corner().stopAfter(const Duration(minutes: 45));
-    expect(state().until, isNull);
-    unawaited(corner().play(surahs));
+    // انتهى الوقت الجديد قبل القديم: هذه آخر سورة.
+    now = DateTime(2026, 12, 24, 21, 26);
+    await finish();
     await heard();
-    expect(state().until, DateTime(2026, 12, 24, 21, 55));
+    await finish();
+    expect(state().step, ListeningStep.ended);
+    // ولا وقت لما لا يُسمع.
+    corner()
+      ..stop()
+      ..stopAfter(const Duration(minutes: 45));
+    expect(state().until, isNull);
   });
 
   test('leaving the corner ends the sound and its notification', () async {

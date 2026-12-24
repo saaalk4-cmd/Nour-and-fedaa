@@ -4,8 +4,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/celebration.dart';
+import '../../core/widgets/tactile.dart';
 import '../../data/providers.dart';
 import '../../domain/lesson.dart';
+import '../listening/listening_tile.dart';
 
 /// «يومي» للبراعم: دروس الآداب المعتمدة مرتّبة على يوم الطفل من الصباح للمساء.
 const dailyRoutineIds = [
@@ -43,7 +46,7 @@ class DailyRoutineStrip extends ConsumerWidget {
       padding: const EdgeInsets.only(bottom: 10),
       child: Container(
         key: const Key('daily_routine'),
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
         decoration: BoxDecoration(
           gradient: const LinearGradient(
             colors: [Color(0xFFFFE6A8), Color(0xFFCFC6F0)],
@@ -52,38 +55,75 @@ class DailyRoutineStrip extends ConsumerWidget {
         ),
         child: Row(
           children: [
-            const ExcludeSemantics(child: EmojiOrText('☀️', size: 24)),
+            const ExcludeSemantics(child: EmojiOrText('☀️', size: 22)),
             for (final (i, l) in list.indexed)
-              Expanded(
-                child: Semantics(
-                  button: true,
-                  label: l.title,
-                  child: InkResponse(
-                    key: Key('routine_$i'),
-                    radius: 30,
-                    onTap: () => context.push('/lesson/${l.id}'),
-                    child: Container(
-                      height: 52,
-                      margin: const EdgeInsets.symmetric(horizontal: 3),
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        shape: BoxShape.circle,
-                        border: Border.all(
-                            color: AppColors.navy.withValues(alpha: 0.15),
-                            width: 2),
-                      ),
-                      child: ExcludeSemantics(
-                        child: EmojiOrText(l.icon ?? '⭐', size: 26),
-                      ),
-                    ),
-                  ),
-                ),
+              _Circle(
+                tapKey: Key('routine_$i'),
+                label: l.title,
+                emoji: l.icon ?? '⭐',
+                onTap: () => context.push('/lesson/${l.id}'),
               ),
-            const ExcludeSemantics(child: EmojiOrText('🌙', size: 24)),
+            // آخر اليوم «ركن الاستماع»: القمر نفسه بابه، ويتنفّس حين يحلّ المساء.
+            if (watchListeningShelf(ref) == null)
+              const ExcludeSemantics(child: EmojiOrText('🌙', size: 22))
+            else
+              _Circle(
+                tapKey: const Key('routine_listen'),
+                label: 'ركن الاستماع',
+                emoji: '🌙',
+                night: true,
+                onTap: () => context.push('/listen'),
+              ),
           ],
         ),
       ),
     );
   }
+}
+
+class _Circle extends StatelessWidget {
+  const _Circle({
+    required this.tapKey,
+    required this.label,
+    required this.emoji,
+    required this.onTap,
+    this.night = false,
+  });
+
+  final Key tapKey;
+  final String label;
+  final String emoji;
+  final VoidCallback onTap;
+  final bool night;
+
+  @override
+  Widget build(BuildContext context) => Expanded(
+        child: Semantics(
+          button: true,
+          label: label,
+          child: InkResponse(
+            key: tapKey,
+            radius: 30,
+            onTap: onTap,
+            child: Breathing(
+              amount: night && DayPart.now.dark ? 0.09 : 0,
+              child: Container(
+                height: 52,
+                margin: const EdgeInsets.symmetric(horizontal: 3),
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: night ? const Color(0xFF26346F) : Colors.white,
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                      color: night
+                          ? AppColors.gold
+                          : AppColors.navy.withValues(alpha: 0.15),
+                      width: 2),
+                ),
+                child: ExcludeSemantics(child: EmojiOrText(emoji, size: 26)),
+              ),
+            ),
+          ),
+        ),
+      );
 }

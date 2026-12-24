@@ -10,6 +10,7 @@ List<String> screensForAge(int age) => [
       '/session/1',
       '/hifz',
       '/hifz/112',
+      '/listen',
       '/achievements',
       for (final id in switch (age) {
         < 5 => ['t_listen', 't_letters', 't_adab', 't_know', 't_salah'],

@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import '../../core/widgets/emoji3d.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -8,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/brand_mark.dart';
+import '../../core/widgets/fill_or_scroll.dart';
 import '../../data/models/child.dart';
 import '../../data/providers.dart';
 import '../../core/widgets/tactile.dart';
@@ -36,7 +35,10 @@ class ToddlerHome extends StatelessWidget {
             alignment: Alignment.bottomCenter,
             excludeFromSemantics: true,
             errorBuilder: (_, __, ___) => const SizedBox.shrink()),
-        _FillOrScroll(
+        FillOrScroll(
+          key: const Key('toddler_scroll'),
+          padding: MediaQuery.paddingOf(context) +
+              const EdgeInsets.fromLTRB(20, 8, 20, 16),
           child: Column(
             children: [
               Row(
@@ -102,31 +104,6 @@ class ToddlerHome extends StatelessWidget {
           ),
         ),
       ]),
-    );
-  }
-}
-
-/// يملأ الشاشة بمحتوى [child]، فإن قصرت عنه مُرِّر. و[Expanded] داخله يأخذ ما
-/// زاد من الطول ولا ينقص عن مقاسه الطبيعي.
-class _FillOrScroll extends StatelessWidget {
-  const _FillOrScroll({required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    final pad = MediaQuery.paddingOf(context) +
-        const EdgeInsets.fromLTRB(20, 8, 20, 16);
-    return LayoutBuilder(
-      builder: (context, box) => SingleChildScrollView(
-        key: const Key('toddler_scroll'),
-        padding: pad,
-        child: ConstrainedBox(
-          constraints:
-              BoxConstraints(minHeight: max(0, box.maxHeight - pad.vertical)),
-          child: IntrinsicHeight(child: child),
-        ),
-      ),
     );
   }
 }

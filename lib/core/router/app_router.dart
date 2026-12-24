@@ -15,6 +15,7 @@ import '../../features/play/word_screen.dart';
 import '../../features/play/word_search_screen.dart';
 import '../../features/play/memory_screen.dart';
 import '../../features/home/prayer_card.dart';
+import '../../features/listening/listening_screen.dart';
 import '../../features/hifz/hifz_seals_screen.dart';
 import '../../features/hifz/hifz_sky_screen.dart';
 import '../../features/hifz/surah_practice_screen.dart';
@@ -138,6 +139,7 @@ final routerProvider = Provider<GoRouter>((ref) {
               key: ValueKey('story_${state.pathParameters['id']}'),
               storyId: state.pathParameters['id']!)),
       GoRoute(path: '/recite', builder: (_, __) => const ReciteSurahsScreen()),
+      GoRoute(path: '/listen', builder: (_, __) => const ListeningScreen()),
       GoRoute(path: '/hifz', builder: (_, __) => const HifzSkyScreen()),
       GoRoute(
           path: '/hifz/:surah',

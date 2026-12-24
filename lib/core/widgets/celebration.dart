@@ -408,6 +408,9 @@ enum DayPart {
   /// الساعة المستخدمة (تُثبَّت في الاختبارات).
   static DateTime Function() clock = DateTime.now;
   static DayPart get now => of(clock());
+
+  /// حلّ المساء: يهدأ التطبيق، ويقترح ما قبل النوم.
+  bool get dark => this == evening || this == night;
 }
 
 /// فانوس الاستقبال في الرئيسية: يلوّح الصبح، ويشاور على حصة اليوم الظهر،

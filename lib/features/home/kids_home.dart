@@ -17,6 +17,7 @@ import 'play_corner.dart';
 import '../stories/story_screens.dart';
 import '../occasions/occasion_screens.dart';
 import '../ramadan/ramadan_screen.dart';
+import '../listening/listening_tile.dart';
 import 'tween_home.dart';
 import 'next_lesson.dart';
 import 'sections.dart';
@@ -90,6 +91,8 @@ class KidsHome extends StatelessWidget {
               ),
               const SizedBox(height: 14),
               const TodaySessionCard(),
+              if (DayPart.now.dark)
+                const ListeningTile(margin: EdgeInsets.only(bottom: 14)),
               if (FridayChallenge.isFriday()) const FridayChallengeCard(),
               const RamadanCard(),
               const OccasionCard(),

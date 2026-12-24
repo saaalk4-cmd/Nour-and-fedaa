@@ -15,6 +15,9 @@ nothing is guessed:
     /impatient      from now on the screen goes off after 15 seconds
     /awake/40       watch the screen for 40 seconds: it must stay on
     /asleep         wait until the screen goes off by itself, then wake the phone
+    /night/100      turn the screen off and put the phone in its deepest sleep: for
+                    100 seconds the sound must go on, and obey a headset's button
+    /silent         nothing of the app may be left playing, nor its service
     /reminder/17    move the clock to 5 pm: the parents' reminder must appear,
                     or when the hour is over where Android may hold it back
     /finished/passed    the test's own verdict, and the exit code here
@@ -101,10 +104,11 @@ def look() -> str:
     """The colours of a new wallpaper are an "overlay", and so are the buttons.
 
     For any of them Android closes the open app and opens it from its start,
-    unless the app says it needs none of that (configure_android.py).
+    unless the app says it needs none of that (configure_android.py). Older
+    Android does not ask, but there only a new theme from the settings does it.
     """
-    if API < 29:
-        return 'no overlays before Android 10'
+    if API < 31:
+        return 'colours follow the wallpaper from Android 12 on'
     for change in ('disable', 'enable'):
         phone(f'cmd overlay {change} com.android.internal.systemui.navbar.threebutton')
         time.sleep(4)
@@ -140,6 +144,41 @@ def asleep() -> str:
     time.sleep(5)
     wake()
     return f'after {took:.0f} s'
+
+
+def sound() -> int:
+    """What Android knows of the app's sound: 3 playing, 2 paused, 0 none."""
+    ours = re.search(rf'package={re.escape(APP)}\s.*?PlaybackState {{state=(?:\w+\()?(\d+)',
+                     phone('dumpsys media_session'), re.S)
+    return int(ours[1]) if ours else 0
+
+
+def night(seconds: int) -> str:
+    phone('input keyevent KEYCODE_SLEEP')
+    until('the screen goes off', 30, lambda: not awake())
+    # Android sleeps deeply only away from the charger, and after hours. Not here.
+    phone('dumpsys battery unplug')
+    asleep = phone('dumpsys deviceidle force-idle')
+    try:
+        for button, state in ('PAUSE', 2), ('PLAY', 3):
+            phone(f'input keyevent KEYCODE_MEDIA_{button}')
+            until(f'the button {button} works', 20, lambda: sound() == state)
+        since = time.monotonic()
+        while (so_far := time.monotonic() - since) < seconds:
+            if sound() != 3:
+                raise RuntimeError(f'silence after {so_far:.0f} s: '
+                                   + phone('dumpsys media_session')[:1500])
+            time.sleep(5)
+        return f'{asleep}, {phone("dumpsys deviceidle get deep || true")}'
+    finally:
+        phone('dumpsys deviceidle unforce || true')
+        phone('dumpsys battery reset')
+        wake()
+
+
+def silent() -> None:
+    until('the sound is gone, and its service', 30, lambda: not sound() and
+          'ListeningService' not in phone(f'dumpsys activity services {APP}'))
 
 
 def planned() -> list[str]:
@@ -235,6 +274,8 @@ DEEDS = {
                                'svc power stayon false'),
     'awake': lambda seconds: stays_awake(int(seconds)),
     'asleep': asleep,
+    'night': lambda seconds: night(int(seconds)),
+    'silent': silent,
     'reminder': lambda hour: reminder(int(hour)),
 }
 

@@ -18,6 +18,7 @@ import '../stories/story_screens.dart';
 import '../occasions/occasion_screens.dart';
 import '../ramadan/ramadan_screen.dart';
 import '../review/review_today_screen.dart';
+import '../listening/listening_tile.dart';
 import 'next_lesson.dart';
 import 'sections.dart';
 import '../../data/providers.dart';
@@ -113,6 +114,8 @@ class TweenHome extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               const TodaySessionCard(),
+              if (DayPart.now.dark)
+                const ListeningTile(margin: EdgeInsets.only(bottom: 14)),
               FamilyChallengeCard(dark: dark),
               Consumer(builder: (context, ref, _) {
                 final a = ref.watch(childActivityProvider).valueOrNull ??

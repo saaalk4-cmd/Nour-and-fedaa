@@ -124,7 +124,8 @@ class _ParentDashboardScreenState extends ConsumerState<ParentDashboardScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text(
-                  'الموصى به للصغار نصف ساعة أو أقل، والأفضل المشاركة مع الطفل'),
+                  'الموصى به للصغار نصف ساعة أو أقل، والأفضل المشاركة مع الطفل. '
+                  'و«ركن الاستماع» لا يُحسب منه، فهو يُسمع والشاشة مطفأة.'),
               const SizedBox(height: 8),
               Wrap(
                 spacing: 8,

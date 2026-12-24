@@ -25,6 +25,7 @@ import '../domain/course_session.dart';
 import 'repositories/usage_repository.dart';
 import '../domain/hadith.dart';
 import '../domain/hifz_sky.dart';
+import '../domain/listening.dart';
 import 'quran/ayah_audio_cache.dart';
 import 'quran/quran_player.dart';
 import 'quran/quran_source.dart';
@@ -170,6 +171,20 @@ final dueReviewProvider = FutureProvider.autoDispose<List<String>>((ref) async {
 
 final hifzRepositoryProvider = Provider((_) => HifzRepository());
 
+/// سور الفئة بترتيب الحفظ: الفاتحة وجزء عمّ لمن بلغ الخامسة، وسور الدروس وحدها
+/// للبراعم.
+final bandSurahsProvider =
+    FutureProvider.family<List<int>, AgeBand>((ref, band) async {
+  final index = await ref.watch(hifzRepositoryProvider).index();
+  if (band != AgeBand.buraem) return index.order;
+  final lessons = await ref.watch(lessonRepositoryProvider).idsOf(band);
+  final theirs = {
+    for (final e in index.lessons.entries)
+      if (lessons.contains(e.key)) ...e.value
+  };
+  return index.order.where(theirs.contains).toList();
+});
+
 /// «سماء حفظي» لطفل بعينه: نور كل سورة وختمها، وما يُراجَع منها اليوم.
 final hifzSkyProvider =
     FutureProvider.autoDispose.family<HifzSky, int>((ref, childId) async {
@@ -250,6 +265,33 @@ final storiesProvider = FutureProvider.autoDispose.family<List<Story>, AgeBand>(
       for (final s in await ref.watch(storyRepositoryProvider).all())
         if (s.visibleFor(band) && !paused.contains(s.id)) s,
     ];
+  },
+);
+
+/// ما يجده الطفل في «ركن الاستماع». إن أخفى الأهل «قرآني» بقيت له القصص.
+final listeningShelfProvider =
+    FutureProvider.autoDispose.family<ListeningShelf, int>(
+  (ref, childId) async {
+    final child = await ref.watch(childRepositoryProvider).byId(childId);
+    if (child == null) return const ListeningShelf();
+    final band = child.band();
+    final sections = await ref.watch(activeSectionStatesProvider.future);
+    // رئيسية البراعم لا تتبع إخفاء الأقسام.
+    final quran =
+        band == AgeBand.buraem || (sections[SectionIds.quran] ?? true);
+    final sky = await ref.watch(hifzSkyProvider(childId).future);
+    return ListeningShelf(
+      surahs: [
+        if (quran)
+          for (final n in await ref.watch(bandSurahsProvider(band).future))
+            SurahPiece(n, sky.bySurah(n)!.name),
+      ],
+      stories: [
+        for (final s in await ref.watch(storiesProvider(band).future))
+          if (s.narrated) StoryPiece(s),
+      ],
+      today: sky.current,
+    );
   },
 );
 

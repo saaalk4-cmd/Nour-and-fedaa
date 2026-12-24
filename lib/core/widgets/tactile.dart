@@ -345,6 +345,8 @@ class Breathing extends StatefulWidget {
   });
 
   final Widget child;
+
+  /// كم يكبر (0 = ساكن).
   final double amount;
   final Duration period;
 
@@ -363,8 +365,20 @@ class _BreathingState extends State<Breathing>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    _beat();
+  }
+
+  @override
+  void didUpdateWidget(Breathing old) {
+    super.didUpdateWidget(old);
+    _beat();
+  }
+
+  void _beat() {
     final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
-    if (Breathing.animate && !reduce && !_c.isAnimating) {
+    if (!Breathing.animate || reduce || widget.amount == 0) {
+      _c.stop();
+    } else if (!_c.isAnimating) {
       _c.repeat(reverse: true);
     }
   }

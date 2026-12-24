@@ -4,7 +4,15 @@ import 'story.dart';
 sealed class Piece {
   const Piece();
 
+  /// رقم السورة أو معرّف القصة.
+  String get id;
   String get title;
+
+  @override
+  bool operator ==(Object other) => other is Piece && other.id == id;
+
+  @override
+  int get hashCode => id.hashCode;
 }
 
 class SurahPiece extends Piece {
@@ -16,6 +24,9 @@ class SurahPiece extends Piece {
   final String name;
 
   @override
+  String get id => '$surah';
+
+  @override
   String get title => 'سورة $name';
 }
 
@@ -23,6 +34,9 @@ class StoryPiece extends Piece {
   const StoryPiece(this.story);
 
   final Story story;
+
+  @override
+  String get id => story.id;
 
   @override
   String get title => story.title;

@@ -5,6 +5,7 @@ import 'package:buraq/app.dart';
 import 'package:buraq/core/feedback/sfx.dart';
 import 'package:buraq/core/router/app_router.dart';
 import 'package:buraq/core/widgets/pin_entry.dart';
+import 'package:buraq/data/listening/listening_player.dart';
 import 'package:buraq/data/models/child.dart';
 import 'package:buraq/data/providers.dart';
 import 'package:buraq/features/lesson/ayah_text.dart';
@@ -171,6 +172,7 @@ void main() {
       '/coloring': 'coloring',
       '/stories': 'stories',
       '/story/s_nuh': 'story',
+      '/listen': 'listen',
       '/achievements': 'achievements',
       '/parent': 'gate',
       '/parent/dashboard': 'dashboard',
@@ -236,6 +238,29 @@ void main() {
         t, 'رجع إلى الرئيسية', () => find.byType(AyahText).evaluate().isEmpty);
     await seen(t, find.text('الرئيسية'));
 
+    // «ركن الاستماع» بلا إنترنت: ينام الهاتف وتكمل القصص واحدة بعد أخرى، ومن
+    // خرج منه سكت كله.
+    router.go('/listen');
+    await tap(t, find.byKey(const Key('listen_s_dove_ant')));
+    Listening listening() => app.read(listeningProvider);
+    await until(
+        t,
+        'سُمع الراوي',
+        () =>
+            listening().step == ListeningStep.playing &&
+            !listening().waiting &&
+            listening().heard > 0);
+    await shot(t, 'listening');
+    await outside('night/100', seconds: 220);
+    debugPrint('BURAQ heard at night: ${listening().at} ${listening().step}');
+    expect(listening().step, ListeningStep.playing);
+    expect(listening().at, greaterThan(0),
+        reason: 'لم تكمل القصص والهاتف نائم');
+    await shot(t, 'listened');
+    note('listen');
+    router.go('/home');
+    await outside('silent');
+
     // «سمّعني»: يسجّل الطفل تلاوته ويسمع نفسه.
     await outside('mic');
     unawaited(router.push('/recite/112'));
@@ -279,5 +304,5 @@ void main() {
     await outside('reminder/17', seconds: 200);
     note('reminder');
     expect(problems, isEmpty);
-  }, timeout: const Timeout(Duration(minutes: 18)));
+  }, timeout: const Timeout(Duration(minutes: 22)));
 }

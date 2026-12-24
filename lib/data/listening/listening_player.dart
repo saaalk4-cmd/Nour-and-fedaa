@@ -38,7 +38,6 @@ class Listening {
     this.waiting = false,
     this.heard = 0,
     this.repeat = false,
-    this.stopAfter = const Duration(minutes: 30),
     this.until,
   });
 
@@ -56,9 +55,6 @@ class Listening {
   /// تُعاد السورة الجارية ولا يبدأ غيرها، لمن يحفظها.
   final bool repeat;
 
-  /// اختيار الأهل: يتوقف وحده بعد هذه المدة.
-  final Duration stopAfter;
-
   /// ساعة التوقف. تكمل السورة أو القصة الجارية إلى آخرها، ولا يبدأ غيرها.
   final DateTime? until;
 
@@ -67,21 +63,20 @@ class Listening {
       step == ListeningStep.playing || step == ListeningStep.paused;
 
   Listening copyWith({
+    int? at,
     ListeningStep? step,
     bool? waiting,
     double? heard,
     bool? repeat,
-    Duration? stopAfter,
     DateTime? until,
   }) =>
       Listening(
         queue: queue,
-        at: at,
+        at: at ?? this.at,
         step: step ?? this.step,
         waiting: waiting ?? this.waiting,
         heard: heard ?? this.heard,
         repeat: repeat ?? this.repeat,
-        stopAfter: stopAfter ?? this.stopAfter,
         until: until ?? this.until,
       );
 }
@@ -142,36 +137,36 @@ class ListeningPlayer extends AutoDisposeNotifier<Listening> {
     }
   }
 
-  Future<void> play(List<Piece> queue, {int at = 0, Duration? stopAfter}) {
-    final time = stopAfter ?? state.stopAfter;
-    return _go(queue, at, time, ref.read(listeningClockProvider)().add(time));
-  }
+  DateTime _clock() => ref.read(listeningClockProvider)();
 
-  void next() => _go(state.queue, (state.at + 1) % state.queue.length,
-      state.stopAfter, state.until!);
+  /// يبدأ من [at]، ويتوقف وحده بعد [stopAfter].
+  Future<void> play(List<Piece> queue,
+          {int at = 0, Duration stopAfter = const Duration(minutes: 30)}) =>
+      _go(queue, at, _clock().add(stopAfter));
 
-  Future<void> _go(
-      List<Piece> queue, int first, Duration stopAfter, DateTime until) async {
+  void next() =>
+      _go(state.queue, (state.at + 1) % state.queue.length, state.until!);
+
+  Future<void> _go(List<Piece> queue, int first, DateTime until) async {
     _hush();
     final run = _run;
     OneVoice.overnight.value = true;
+    state = Listening(
+        queue: queue,
+        at: first,
+        step: ListeningStep.playing,
+        repeat: state.repeat,
+        until: until);
     int? at = first;
     while (at != null) {
-      state = Listening(
-          queue: queue,
-          at: at,
-          step: ListeningStep.playing,
-          waiting: true,
-          repeat: state.repeat,
-          stopAfter: stopAfter,
-          until: until);
+      state = state.copyWith(at: at, waiting: true, heard: 0);
       _tellPhone();
       final after = (at + 1) % queue.length;
       unawaited(_fetch(queue[at], run)
           .then((_) => run == _run ? _fetch(queue[after], run) : null));
       final heard = await _hear(queue[at], run);
       if (run != _run) return;
-      if (!ref.read(listeningClockProvider)().isBefore(until)) break;
+      if (!_clock().isBefore(state.until!)) break;
       at = switch ((heard, state.repeat)) {
         (true, true) => at,
         (true, false) => after,
@@ -202,20 +197,15 @@ class ListeningPlayer extends AutoDisposeNotifier<Listening> {
 
   void stop() {
     _silence();
-    state = Listening(
-        queue: state.queue,
-        at: state.at,
-        repeat: state.repeat,
-        stopAfter: state.stopAfter);
+    state = Listening(queue: state.queue, at: state.at, repeat: state.repeat);
   }
 
   void repeat(bool on) => state = state.copyWith(repeat: on);
 
   /// يتوقف وحده بعد [time] من الآن.
-  void stopAfter(Duration time) => state = state.copyWith(
-      stopAfter: time,
-      until:
-          state.running ? ref.read(listeningClockProvider)().add(time) : null);
+  void stopAfter(Duration time) {
+    if (state.running) state = state.copyWith(until: _clock().add(time));
+  }
 
   /// ينهي ما يُسمع، ويبقى الركن مفتوحًا لما بعده.
   void _hush() {

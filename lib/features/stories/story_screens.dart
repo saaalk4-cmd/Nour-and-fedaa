@@ -23,6 +23,8 @@ import '../../domain/arabic_digits.dart';
 import '../../domain/read_along.dart';
 import '../../domain/story.dart';
 import '../../domain/story_shelf.dart';
+import '../listening/listening_tile.dart';
+import 'story_cover.dart';
 
 const _ink = Color(0xFF2C3E6B);
 
@@ -53,33 +55,38 @@ class StoriesShelf extends ConsumerWidget {
         onTap: () => context.push('/stories'),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(25),
-          child: SizedBox(
-            height: 108,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 108),
             child: Stack(
-              fit: StackFit.expand,
+              alignment: Alignment.center,
               children: [
                 if (backdrop != null)
-                  Image.asset(backdrop,
-                      fit: BoxFit.cover,
-                      cacheWidth: 720,
-                      excludeFromSemantics: true,
-                      errorBuilder: (_, __, ___) => const SizedBox.shrink()),
-                DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: AlignmentDirectional.centerStart,
-                      end: AlignmentDirectional.centerEnd,
-                      colors: [
-                        blue.withValues(alpha: 0.95),
-                        blue.withValues(alpha: 0.7),
-                        blue.withValues(alpha: 0.05),
-                      ],
-                      stops: const [0, 0.5, 1],
+                  Positioned.fill(
+                    child: Image.asset(backdrop,
+                        fit: BoxFit.cover,
+                        cacheWidth: 720,
+                        excludeFromSemantics: true,
+                        errorBuilder: (_, __, ___) => const SizedBox.shrink()),
+                  ),
+                Positioned.fill(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: AlignmentDirectional.centerStart,
+                        end: AlignmentDirectional.centerEnd,
+                        colors: [
+                          blue.withValues(alpha: 0.95),
+                          blue.withValues(alpha: 0.7),
+                          blue.withValues(alpha: 0.05),
+                        ],
+                        stops: const [0, 0.5, 1],
+                      ),
                     ),
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   child: Row(
                     children: [
                       Expanded(
@@ -154,7 +161,11 @@ class StoriesScreen extends ConsumerWidget {
                       style: TextStyle(fontSize: 15, height: 1.6),
                     ),
                   ),
-                ),
+                )
+              else
+                const SliverToBoxAdapter(
+                    child: ListeningTile(
+                        margin: EdgeInsets.fromLTRB(16, 16, 16, 0))),
               for (final (c, group) in groups) ...[
                 SliverPadding(
                   padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
@@ -251,7 +262,7 @@ class _StoryCard extends StatelessWidget {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  _Cover(story: story),
+                  StoryCover(story: story),
                   if (!story.contentVerified)
                     const PositionedDirectional(
                         top: 6, start: 6, child: _DraftChip()),
@@ -329,92 +340,6 @@ class _CoverFan extends StatelessWidget {
                 ),
               ),
             ),
-        ],
-      ),
-    );
-  }
-}
-
-/// غلاف القصة: أول مشهد مرسوم، أو لوحة ملوّنة عليها أيقونتها لو بلا رسوم
-/// (قصص الأنبياء عليهم السلام: لا نرسم الأنبياء، فالغلاف رمز من القصة).
-class _Cover extends StatelessWidget {
-  const _Cover({required this.story});
-
-  final Story story;
-
-  static const _palettes = [
-    [Color(0xFF5DB7E8), Color(0xFF2F6FB3)],
-    [Color(0xFF4CC3A6), Color(0xFF1F8A7A)],
-    [Color(0xFFF6B25E), Color(0xFFDB6F45)],
-    [Color(0xFFA58BE0), Color(0xFF6A4FB5)],
-    [Color(0xFF8FD46B), Color(0xFF4E9F3D)],
-  ];
-
-  /// لوحة ألوان ثابتة لكل قصة (الغلاف ومشاهدها بلا رسوم بنفس الألوان).
-  static List<Color> paletteFor(Story s) =>
-      _palettes[s.id.codeUnits.fold(0, (a, b) => a + b) % _palettes.length];
-
-  @override
-  Widget build(BuildContext context) {
-    final image = story.scenes.first.image;
-    if (image != null) {
-      return ClipRRect(
-        borderRadius: BorderRadius.circular(18),
-        child: Image.asset(image,
-            key: Key('story_cover_${story.id}'),
-            cacheWidth: 420,
-            fit: BoxFit.cover),
-      );
-    }
-    final pick = paletteFor(story);
-    return Container(
-      key: Key('story_icon_${story.id}'),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(18),
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: pick,
-        ),
-      ),
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          Positioned(
-            top: -18,
-            right: -14,
-            child: Container(
-              width: 70,
-              height: 70,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: Colors.white.withValues(alpha: 0.16),
-              ),
-            ),
-          ),
-          Positioned(
-            bottom: -22,
-            left: -16,
-            child: Container(
-              width: 80,
-              height: 80,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: Colors.white.withValues(alpha: 0.12),
-              ),
-            ),
-          ),
-          Container(
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              gradient: RadialGradient(colors: [
-                Colors.white.withValues(alpha: 0.5),
-                Colors.white.withValues(alpha: 0),
-              ]),
-            ),
-            child: EmojiOrText(story.icon, size: 56),
-          ),
         ],
       ),
     );
@@ -676,7 +601,7 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
                       _SceneView(
                         scene: s.scenes[i],
                         index: i,
-                        palette: _Cover.paletteFor(s),
+                        palette: StoryCover.paletteFor(s),
                         word: _wordOn(i),
                         onSpeak:
                             s.scenes[i].audio == null ? null : () => _say(s, i),
@@ -1256,7 +1181,7 @@ class _NextStory extends ConsumerWidget {
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: _Cover.paletteFor(s),
+                  colors: StoryCover.paletteFor(s),
                 ),
               ),
               child: Center(child: EmojiOrText(s.icon, size: 38)),

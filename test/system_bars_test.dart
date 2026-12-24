@@ -12,6 +12,7 @@ import 'package:buraq/data/recitation/recitation_store.dart';
 import 'package:buraq/data/recitation/voice.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -19,6 +20,7 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import 'helpers/app_font.dart';
 import 'helpers/every_screen.dart';
+import 'helpers/fake_phone_audio.dart';
 import 'helpers/font_glyphs.dart';
 
 const _screen = Size(360, 740);
@@ -49,18 +51,19 @@ class _NoMic implements VoiceRecorder {
   Future<void> dispose() async {}
 }
 
+/// دائرة انتظار، لا دائرة تقدّم.
+final _loading = find.byWidgetPredicate(
+    (w) => w is CircularProgressIndicator && w.value == null);
+
 /// حتى يثبت ما على الشاشة: القراءة من قاعدة البيانات والملفات حقيقية.
 Future<void> _settle(WidgetTester t) async {
   var same = 0, last = -1;
-  for (var i = 0; i < 80 && same < 3; i++) {
+  for (var i = 0; i < 250 && same < 3; i++) {
     await t
         .runAsync(() => Future<void>.delayed(const Duration(milliseconds: 12)));
     await t.pump(const Duration(milliseconds: 150));
     final n = t.allElements.length;
-    same =
-        n == last && find.byType(CircularProgressIndicator).evaluate().isEmpty
-            ? same + 1
-            : 0;
+    same = n == last && _loading.evaluate().isEmpty ? same + 1 : 0;
     last = n;
   }
 }
@@ -174,6 +177,8 @@ void main() {
     t.view.viewPadding =
         const FakeViewPadding(top: _top * 2, bottom: _bottom * 2);
     addTearDown(t.view.reset);
+    rootBundle.clear(); // ما حفظه اختبار قبله لا يصل إلى هذا أبدًا
+    FakePhoneAudio();
     final dir = Directory.systemTemp.createTempSync('buraq_bars');
     final app = ProviderContainer(overrides: [
       quranSourceProvider.overrideWithValue(_Quran()),
@@ -205,6 +210,7 @@ void main() {
       await _settle(t);
       final error = t.takeException();
       if (error != null) problems.add('$path: خطأ $error');
+      if (_loading.evaluate().isNotEmpty) problems.add('$path: لم تُحمَّل');
       problems.addAll(_byPhone(t).map((p) => '$path: $p'));
       if (_floats.contains(path)) continue;
       final here = _hidden(t, atEnd: false);
@@ -215,6 +221,7 @@ void main() {
     }
     expect(problems, isEmpty, reason: problems.join('\n'));
     await t.pumpWidget(const SizedBox());
+    await _settle(t); // ما بدأ من الحفظ ينتهي، وإلا بقيت القاعدة مقفلة
     await t.runAsync(() => AppDatabase.instance.close());
   }
 

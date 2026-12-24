@@ -3,6 +3,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
+import '../../core/widgets/fill_or_scroll.dart';
+import '../listening/listening_tile.dart';
 
 /// تظهر عند بلوغ الحد اليومي: لطيفة وبلا لوم، والتمديد من لوحة ولي الأمر.
 class TimeUpScreen extends StatelessWidget {
@@ -13,7 +15,7 @@ class TimeUpScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.navy,
       body: SafeArea(
-        child: Padding(
+        child: FillOrScroll(
           padding: const EdgeInsets.all(24),
           child: Column(
             children: [
@@ -23,6 +25,7 @@ class TimeUpScreen extends StatelessWidget {
               const SizedBox(height: 24),
               const Text(
                 'انتهى وقت اليوم',
+                textAlign: TextAlign.center,
                 style: TextStyle(
                     color: AppColors.cream,
                     fontSize: 32,
@@ -34,6 +37,8 @@ class TimeUpScreen extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: TextStyle(color: AppColors.cream, fontSize: 18),
               ),
+              // الاستماع والشاشة مطفأة لا يُحسب من وقتها، فيبقى بابه مفتوحًا.
+              const ListeningTile(margin: EdgeInsets.only(top: 28)),
               const Spacer(),
               TextButton(
                 key: const Key('timeup_parent'),

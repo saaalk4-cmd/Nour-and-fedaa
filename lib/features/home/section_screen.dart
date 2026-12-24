@@ -13,6 +13,7 @@ import '../../domain/arabic_digits.dart';
 import '../../domain/age_band.dart';
 import '../../domain/lesson.dart';
 import '../hifz/hifz_tile.dart';
+import '../listening/listening_tile.dart';
 import '../qaida/qaida_screens.dart';
 import '../play/balloon_screen.dart';
 import '../play/sentence_screen.dart';
@@ -226,6 +227,7 @@ class _LessonList extends ConsumerWidget {
             padding: const EdgeInsets.only(bottom: 14),
             child: HifzSkyTile(childId: childId!),
           ),
+        if (recite) const ListeningTile(margin: EdgeInsets.only(bottom: 14)),
         if (recite)
           Padding(
             padding: const EdgeInsets.only(bottom: 18),

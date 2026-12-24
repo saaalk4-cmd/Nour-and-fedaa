@@ -17,6 +17,7 @@ import '../occasions/occasion_screens.dart';
 import '../ramadan/ramadan_screen.dart';
 import '../review/review_today_screen.dart';
 import '../teen/goal_journal_screens.dart';
+import '../listening/listening_tile.dart';
 import 'tween_home.dart';
 import 'next_lesson.dart';
 import 'sections.dart';
@@ -62,6 +63,8 @@ class TeenHome extends StatelessWidget {
               DayGreetingLine(color: ink),
               const SizedBox(height: 14),
               const TodaySessionCard(),
+              if (DayPart.now.dark)
+                const ListeningTile(margin: EdgeInsets.only(bottom: 14)),
               const PrayerTodayCard(),
               if (FridayChallenge.isFriday()) const FridayChallengeCard(),
               const RamadanCard(),
