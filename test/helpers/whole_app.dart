@@ -16,10 +16,12 @@ import 'package:buraq/data/providers.dart';
 import 'package:buraq/data/quran/quran_source.dart';
 import 'package:buraq/data/recitation/recitation_store.dart';
 import 'package:buraq/data/recitation/voice.dart';
+import 'package:buraq/data/repositories/account_repository.dart';
 import 'package:buraq/data/repositories/usage_repository.dart';
 import 'package:buraq/domain/friday.dart';
 import 'package:buraq/domain/occasions.dart';
 import 'package:buraq/domain/ramadan.dart';
+import 'package:buraq/features/home/home_screen.dart';
 import 'package:buraq/features/home/prayer_card.dart';
 import 'package:buraq/features/teen/goal_journal_screens.dart';
 import 'package:flutter/material.dart';
@@ -189,12 +191,14 @@ Future<void> goTo(WidgetTester t, String path) async {
   await settle(t);
 }
 
-/// [path] لطفل عمره [age]، على شاشة تسعها كلها، بعد أن يظهر [shows].
+/// [path] لطفل عمره [age]، على شاشة تسعها كلها، بعد أن يظهر [shows]. [account]:
+/// حساب ولي الأمر، بدل المحلي.
 Future<void> openApp(WidgetTester t, int age, DateTime at,
     {String path = '/home',
     required Finder shows,
     Size screen = const Size(400, 3600),
-    int used = 0}) async {
+    int used = 0,
+    AccountRepository? account}) async {
   setClocks(at);
   t.view.physicalSize = screen;
   t.view.devicePixelRatio = 1;
@@ -213,6 +217,7 @@ Future<void> openApp(WidgetTester t, int age, DateTime at,
         .overrideWithValue(RecitationStore(baseDir: () async => dir)),
     usageRepositoryProvider.overrideWithValue(usage),
     listeningServiceProvider.overrideWithValue(FakeListeningService()),
+    if (account != null) accountRepositoryProvider.overrideWithValue(account),
   ]);
   addTearDown(app.dispose);
   await t.runAsync(() async {
@@ -228,7 +233,8 @@ Future<void> openApp(WidgetTester t, int age, DateTime at,
   app.read(selectedChildIdProvider.notifier).state = child;
   await t.pumpWidget(
       UncontrolledProviderScope(container: app, child: const BuraqApp()));
-  await sees(t, find.text('ابدأ'));
+  // حيث يبدأ من لا حساب له، ومن له حساب وطفل واحد.
+  await sees(t, account == null ? find.text('ابدأ') : find.byType(HomeScreen));
   app.read(routerProvider).go(path);
   await sees(t, shows);
   await settle(t);

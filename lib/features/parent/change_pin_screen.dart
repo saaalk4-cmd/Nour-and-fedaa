@@ -9,14 +9,17 @@ enum _Step { current, fresh, confirm }
 
 /// تغيير رمز ولي الأمر: الحالي ← الجديد ← تأكيد الجديد.
 class ChangePinScreen extends ConsumerStatefulWidget {
-  const ChangePinScreen({super.key});
+  const ChangePinScreen({super.key, this.confirmed = false});
+
+  /// نسي الحالي وأكّد حسابه، فيبدأ بالجديد.
+  final bool confirmed;
 
   @override
   ConsumerState<ChangePinScreen> createState() => _ChangePinScreenState();
 }
 
 class _ChangePinScreenState extends ConsumerState<ChangePinScreen> {
-  _Step _step = _Step.current;
+  late _Step _step = widget.confirmed ? _Step.fresh : _Step.current;
   String? _fresh;
   String? _error;
 

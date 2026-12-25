@@ -1,9 +1,12 @@
 import 'package:buraq/core/router/app_router.dart';
 import 'package:buraq/core/widgets/pin_entry.dart';
+import 'package:buraq/data/models/parent_account.dart';
 import 'package:buraq/data/providers.dart';
+import 'package:buraq/data/repositories/account_repository.dart';
 import 'package:buraq/features/home/home_screen.dart';
 import 'package:buraq/features/lesson/choose_step.dart';
 import 'package:buraq/features/onboarding/level_check_screen.dart';
+import 'package:buraq/features/onboarding/onboarding_scaffold.dart';
 import 'package:buraq/features/parent/child_report_screen.dart';
 import 'package:buraq/features/parent/parent_dashboard_screen.dart';
 import 'package:flutter/material.dart';
@@ -17,6 +20,44 @@ final _noon = DateTime(2026, 12, 6, 12);
 final _pin = find.byType(PinEntry);
 
 GoRouter get _router => app.read(routerProvider);
+
+/// حساب ولي أمر، كلمة مروره «secret1» أو حساب جوجل.
+class _Account extends Fake implements AccountRepository {
+  _Account([this.method = SignInMethod.email]);
+  final SignInMethod method;
+
+  /// لا إنترنت، أو أُغلقت نافذة جوجل.
+  String? problem;
+
+  /// من وصلهم رابط تغيير كلمة المرور.
+  final sentTo = <String>[];
+
+  @override
+  bool get isReal => true;
+
+  @override
+  Future<ParentAccount?> current() async =>
+      ParentAccount(method: method, email: 'parent@example.com', uid: 'u1');
+
+  @override
+  Future<ParentAccount> signInWithEmail(String email, String password) async {
+    if (email != 'parent@example.com' || password != 'secret1') {
+      throw AccountException(authErrorMessage('wrong-password'));
+    }
+    return (await current())!;
+  }
+
+  @override
+  Future<void> confirmIdentity(String password) async {
+    if (problem case final p?) throw AccountException(p);
+  }
+
+  @override
+  Future<void> sendPasswordReset(String email) async {
+    if (problem case final p?) throw AccountException(p);
+    sentTo.add(email);
+  }
+}
 
 Future<void> _open(WidgetTester t, String path) async {
   _router.push(path);
@@ -140,6 +181,124 @@ void main() {
     await settle(t);
     expect(_pin, findsNothing);
     await closeApp(t);
+  });
+
+  group('a parent who forgot the PIN', () {
+    Future<void> forget(WidgetTester t, _Account account) async {
+      await openApp(t, 9, _noon,
+          shows: find.byType(HomeScreen), account: account);
+      await _open(t, '/parent');
+      await t.tap(key('forgot_pin'));
+      await settle(t);
+    }
+
+    Future<void> confirm(WidgetTester t, String password) async {
+      await t.enterText(key('account_password'), password);
+      await t.pump();
+      await t.tap(key('confirm_account'));
+      await settle(t);
+    }
+
+    final fresh = find.text('اختر رمزًا جديدًا');
+
+    testWidgets('chooses another with the password of the account', (t) async {
+      await forget(t, _Account());
+      expect(find.text('parent@example.com'), findsOneWidget);
+      expect(t.widget<GoldButton>(key('confirm_account')).onPressed, isNull);
+      await confirm(t, 'wrong12');
+      expect(find.text('البريد أو كلمة المرور غير صحيحة'), findsOneWidget);
+      expect(fresh, findsNothing);
+
+      await confirm(t, 'secret1');
+      expect(fresh, findsOneWidget);
+      await _type(t, '5678');
+      await _type(t, '5678');
+      expect(find.text('تم تغيير الرمز'), findsOneWidget);
+
+      // عند الباب، ولا يفتحه إلا الجديد.
+      await _type(t, '1234');
+      expect(find.text('الرمز غير صحيح'), findsOneWidget);
+      await _type(t, '5678');
+      expect(find.byType(ParentDashboardScreen), findsOneWidget);
+      // ومن يغيّره من لوحته يُسأل عن الحالي.
+      await _open(t, '/parent/pin');
+      expect(find.text('أدخل الرمز الحالي'), findsOneWidget);
+      _router
+        ..pop()
+        ..pop();
+      await settle(t);
+      expect(find.byType(HomeScreen), findsOneWidget);
+      await closeApp(t);
+    });
+
+    testWidgets('or with the Google account', (t) async {
+      final account = _Account(SignInMethod.google)
+        ..problem = 'لم يتم اختيار حساب جوجل';
+      await forget(t, account);
+      expect(key('account_password'), findsNothing);
+      await t.tap(key('confirm_account'));
+      await settle(t);
+      expect(find.text('لم يتم اختيار حساب جوجل'), findsOneWidget);
+      expect(fresh, findsNothing);
+
+      account.problem = null;
+      await t.tap(key('confirm_account'));
+      await settle(t);
+      expect(fresh, findsOneWidget);
+      await closeApp(t);
+    });
+
+    testWidgets('and gets a link when the password is forgotten too',
+        (t) async {
+      final account = _Account()..problem = 'لا يوجد اتصال بالإنترنت';
+      await forget(t, account);
+      await t.tap(key('forgot_password'));
+      await settle(t);
+      expect(find.text('لا يوجد اتصال بالإنترنت'), findsOneWidget);
+
+      account.problem = null;
+      await t.tap(key('forgot_password'));
+      await settle(t);
+      expect(account.sentTo, ['parent@example.com']);
+      expect(
+          find.text('أرسلنا رابط تغيير كلمة المرور إلى بريدك'), findsOneWidget);
+      expect(find.text('لا يوجد اتصال بالإنترنت'), findsNothing);
+      await closeApp(t);
+    });
+
+    testWidgets('may go to read that mail, but not leave the new PIN open',
+        (t) async {
+      await openApp(t, 9, _noon,
+          shows: find.byType(HomeScreen), account: _Account());
+      await _open(t, '/parent/dashboard');
+      await _leaveAndReturn(t);
+      await t.tap(key('forgot_pin'));
+      await settle(t);
+
+      await _leaveAndReturn(t);
+      expect(_pin, findsNothing);
+      await confirm(t, 'secret1');
+      expect(fresh, findsOneWidget);
+
+      // الهاتف الآن بيد الطفل.
+      await _leaveAndReturn(t);
+      expect(fresh, findsNothing);
+      await _type(t, '5678');
+      expect(find.text('الرمز غير صحيح'), findsOneWidget);
+      await t.binding.handlePopRoute();
+      await settle(t);
+      expect(find.byType(HomeScreen), findsOneWidget);
+      expect(_router.canPop(), isFalse);
+      await closeApp(t);
+    });
+
+    testWidgets('is not sent to an account that cannot be checked', (t) async {
+      await openHome(t); // حساب محلي: يقبل أي كلمة مرور.
+      await _open(t, '/parent');
+      expect(_pin, findsOneWidget);
+      expect(key('forgot_pin'), findsNothing);
+      await closeApp(t);
+    });
   });
 
   group('the level test, taken again from the report', () {

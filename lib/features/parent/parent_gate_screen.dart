@@ -58,6 +58,13 @@ class _ParentGateScreenState extends ConsumerState<ParentGateScreen> {
                 ),
                 const SizedBox(height: 20),
                 PinEntry(onCompleted: _verify, error: _error),
+                // الحساب المحلي لا يؤكده أحد.
+                if (ref.watch(accountProvider).valueOrNull?.isLocal == false)
+                  TextButton(
+                    key: const Key('forgot_pin'),
+                    onPressed: () => context.push('/forgot-pin'),
+                    child: const Text('نسيت الرمز؟'),
+                  ),
               ],
             ),
           ),

@@ -46,6 +46,7 @@ import '../../features/occasions/occasion_screens.dart';
 import '../../features/parent/change_pin_screen.dart';
 import '../../features/parent/child_report_screen.dart';
 import '../../features/parent/content_sources_screen.dart';
+import '../../features/parent/forgot_pin_screen.dart';
 import '../../features/parent/parent_dashboard_screen.dart';
 import '../../features/parent/parents_corner_screen.dart';
 import '../../features/parent/parent_gate_screen.dart';
@@ -195,6 +196,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           path: '/parent',
           builder: (_, state) => ParentGateScreen(
               again: state.uri.queryParameters['again'] == '1')),
+      GoRoute(path: '/forgot-pin', builder: (_, __) => const ForgotPinScreen()),
       GoRoute(
         path: '/parent/about',
         builder: (_, __) => const ParentsCornerScreen(),
@@ -205,7 +207,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/parent/pin',
-        builder: (_, __) => const ChangePinScreen(),
+        builder: (_, state) => ChangePinScreen(
+            confirmed: state.uri.queryParameters['confirmed'] == '1'),
       ),
       GoRoute(
         path: '/parent/report/:id',
@@ -223,7 +226,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       for (final page in router.routerDelegate.currentConfiguration.matches)
         page.matchedLocation
     ];
-    if (open.any((p) => p.startsWith('/parent/')) && open.last != '/parent') {
+    final theirs = open.lastIndexWhere((p) => p.startsWith('/parent/'));
+    // ولا يُسأل من هو عند الباب، أو نسي الرمز فذهب يؤكد حسابه.
+    if (theirs > open.lastIndexOf('/parent')) {
       router.push('/parent?again=1');
     }
   });

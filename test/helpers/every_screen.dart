@@ -75,6 +75,7 @@ List<String> screensForAll(int child) => [
       '/ask',
       '/adhkar-cards',
       '/parent',
+      '/forgot-pin',
       '/parent/dashboard',
       '/parent/about',
       '/parent/sources',
