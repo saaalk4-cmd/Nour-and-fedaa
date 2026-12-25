@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -50,8 +50,10 @@ import '../../features/parent/parent_dashboard_screen.dart';
 import '../../features/parent/parents_corner_screen.dart';
 import '../../features/parent/parent_gate_screen.dart';
 
+/// صفحات التطبيق كلها. وما كان عنوانه تحت `/parent/` للأهل وحدهم: من ترك التطبيق
+/// وهو مفتوح طُلب منه الرمز حين يعود، فقد يكون الطفل.
 final routerProvider = Provider<GoRouter>((ref) {
-  return GoRouter(
+  final router = GoRouter(
     initialLocation: '/',
     routes: [
       GoRoute(path: '/', builder: (_, __) => const BootScreen()),
@@ -189,7 +191,10 @@ final routerProvider = Provider<GoRouter>((ref) {
               ReciteScreen(surah: int.parse(state.pathParameters['surah']!))),
       GoRoute(
           path: '/adhkar-cards', builder: (_, __) => const AdhkarCardsScreen()),
-      GoRoute(path: '/parent', builder: (_, __) => const ParentGateScreen()),
+      GoRoute(
+          path: '/parent',
+          builder: (_, state) => ParentGateScreen(
+              again: state.uri.queryParameters['again'] == '1')),
       GoRoute(
         path: '/parent/about',
         builder: (_, __) => const ParentsCornerScreen(),
@@ -213,4 +218,15 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
     ],
   );
+  final phone = AppLifecycleListener(onShow: () {
+    final open = [
+      for (final page in router.routerDelegate.currentConfiguration.matches)
+        page.matchedLocation
+    ];
+    if (open.any((p) => p.startsWith('/parent/')) && open.last != '/parent') {
+      router.push('/parent?again=1');
+    }
+  });
+  ref.onDispose(phone.dispose);
+  return router;
 });

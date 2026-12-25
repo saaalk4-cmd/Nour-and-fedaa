@@ -152,6 +152,7 @@ class _CheckState extends ConsumerState<_Check> with StepVoice<_Check> {
         await ref
             .read(placementRepositoryProvider)
             .save(id, widget.check.placement(_answers, _known));
+        ref.invalidate(selectedChildProvider); // الرئيسية تحته عند إعادته
         ref.read(syncServiceProvider)?.pushChildInBackground(id);
       }
     } catch (_) {/* لم تُحفظ النتيجة: يبدأ الطفل من أول الدروس، ولا يقف هنا */}

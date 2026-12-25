@@ -8,7 +8,11 @@ import '../../data/providers.dart';
 
 /// بوابة لوحة ولي الأمر: التحقق من الرمز (يُنشأ أثناء التسجيل).
 class ParentGateScreen extends ConsumerStatefulWidget {
-  const ParentGateScreen({super.key});
+  const ParentGateScreen({super.key, this.again = false});
+
+  /// تُرك الهاتف وصفحات الأهل مفتوحة تحت هذه: الرمز يعيد ولي الأمر إليها كما
+  /// تركها، والرجوع إلى رئيسية الطفل.
+  final bool again;
 
   @override
   ConsumerState<ParentGateScreen> createState() => _ParentGateScreenState();
@@ -21,7 +25,9 @@ class _ParentGateScreenState extends ConsumerState<ParentGateScreen> {
     final ok = await ref.read(settingsRepositoryProvider).verifyPin(pin);
     if (!mounted) return;
     if (ok) {
-      context.pushReplacement('/parent/dashboard');
+      widget.again
+          ? context.pop()
+          : context.pushReplacement('/parent/dashboard');
     } else {
       setState(() => _error = 'الرمز غير صحيح');
     }
@@ -29,25 +35,31 @@ class _ParentGateScreenState extends ConsumerState<ParentGateScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.cream,
-      appBar: AppBar(title: const Text('لوحة ولي الأمر')),
-      body: Center(
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Text(
-                'أدخل رمز ولي الأمر',
-                style: TextStyle(
-                  color: AppColors.navy,
-                  fontSize: 24,
-                  fontWeight: FontWeight.w800,
+    return PopScope(
+      canPop: !widget.again,
+      onPopInvokedWithResult: (left, _) {
+        if (!left) context.go('/home');
+      },
+      child: Scaffold(
+        backgroundColor: AppColors.cream,
+        appBar: AppBar(title: const Text('لوحة ولي الأمر')),
+        body: Center(
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Text(
+                  'أدخل رمز ولي الأمر',
+                  style: TextStyle(
+                    color: AppColors.navy,
+                    fontSize: 24,
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 20),
-              PinEntry(onCompleted: _verify, error: _error),
-            ],
+                const SizedBox(height: 20),
+                PinEntry(onCompleted: _verify, error: _error),
+              ],
+            ),
           ),
         ),
       ),

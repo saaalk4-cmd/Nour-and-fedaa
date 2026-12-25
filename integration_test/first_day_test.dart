@@ -305,6 +305,10 @@ void main() {
     await outside('notifications');
     router.go('/parent/dashboard');
     final daily = find.byKey(const Key('reminder_daily'));
+    // ترك لوحته مفتوحة: من يفتح التطبيق بعده يُطلب منه الرمز.
+    await reach(t, daily);
+    await outside('away/2');
+    await typePin(t);
     await reach(t, daily);
     await tap(t, daily);
     await seen(t, find.byKey(const Key('reminder_hour_17')));

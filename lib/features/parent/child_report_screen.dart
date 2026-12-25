@@ -465,10 +465,17 @@ class ChildReportScreen extends ConsumerWidget {
             key: const Key('retake_check'),
             onPressed: () {
               ref.read(selectedChildIdProvider.notifier).state = r.child.id;
-              context.push('/onboarding/check?return=/parent/dashboard');
+              // الهاتف الآن بيد الطفل، فتحت الاختبار رئيسيته لا صفحات الأهل.
+              context.go('/home');
+              context.push('/onboarding/check?return=/home');
             },
             icon: const Icon(Icons.refresh),
             label: const Text('إعادة اختبار المستوى'),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(8, 2, 8, 12),
+            child: Text('أعطِ الهاتف لطفلك ليجيب بنفسه، ثم تُفتح له رئيسيته.',
+                textAlign: TextAlign.center, style: t.bodySmall),
           ),
         ],
         _Card(

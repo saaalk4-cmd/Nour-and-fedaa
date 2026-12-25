@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../domain/arabic_digits.dart';
 import '../theme/app_theme.dart';
 
-/// أربع نقاط ولوحة أرقام 1-2-3 من اليسار لليمين.
+/// أربع نقاط ولوحة أرقام.
 /// يستدعي [onCompleted] عند اكتمال 4 أرقام ثم يفرّغ الحقل.
 class PinEntry extends StatefulWidget {
   const PinEntry({super.key, required this.onCompleted, this.error});
