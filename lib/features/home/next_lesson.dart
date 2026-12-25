@@ -9,6 +9,7 @@ import '../../data/repositories/settings_repository.dart';
 import '../../domain/lesson.dart';
 import '../../domain/level_check.dart';
 import '../../domain/skills.dart';
+import 'sections.dart';
 
 /// ترتيب الأقسام عند تساوي الإنجاز في اختيار «الدرس التالي».
 const nextLessonSectionOrder = [
@@ -35,30 +36,42 @@ class NextLesson {
 }
 
 /// الدرس التالي للطفل المختار في فئته، متجاوزًا الأقسام التي أوقفها ولي الأمر.
-/// يختار من المهارة الأضعف (أقل نسبة إنجاز) ليتوازن التعلّم بين المهارات.
+/// يختار من المهارة الأضعف (أقل نسبة إنجاز) ليتوازن التعلّم بين المهارات. وما
+/// يُفتح من داخل القسم (التجويد من «قرآني») يأتي بعد دروس القسم نفسه.
 final nextLessonProvider = FutureProvider.autoDispose<NextLesson>((ref) async {
   final child = await ref.watch(selectedChildProvider.future);
   if (child == null) return const NextLesson(done: 0, total: 0);
   final enabled = await ref.watch(activeSectionStatesProvider.future);
   final paused = ref.watch(pausedLessonsProvider);
   final lessons = ref.watch(lessonRepositoryProvider);
-  final progress = ref.watch(progressRepositoryProvider);
+  final completed = {
+    for (final (id, _)
+        in await ref.watch(progressRepositoryProvider).completed(child.id))
+      id
+  };
   final placement = await ref.watch(placementRepositoryProvider).of(child.id);
   final pendingBy = <String, List<Lesson>>{};
   final stats = <SkillStat>[];
   var done = 0, total = 0;
   for (final section in nextLessonSectionOrder) {
     if (enabled[section] == false) continue;
-    final pending = <Lesson>[];
+    var pending = <Lesson>[];
     var sDone = 0, sTotal = 0;
-    for (final l in await lessons.bySection(section, child.band())) {
-      if (paused.contains(l.id)) continue;
-      sTotal++;
-      if (await progress.isDone(child.id, l.id)) {
-        sDone++;
-      } else {
-        pending.add(l);
+    for (final part in [
+      section,
+      for (final sub in subSectionsOf(section)) sub.id
+    ]) {
+      final left = <Lesson>[];
+      for (final l in await lessons.bySection(part, child.band())) {
+        if (paused.contains(l.id)) continue;
+        sTotal++;
+        if (completed.contains(l.id)) {
+          sDone++;
+        } else {
+          left.add(l);
+        }
       }
+      if (pending.isEmpty) pending = left;
     }
     done += sDone;
     total += sTotal;

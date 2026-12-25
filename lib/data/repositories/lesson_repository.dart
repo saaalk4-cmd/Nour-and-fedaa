@@ -61,6 +61,15 @@ class LessonRepository {
           if (b == band.name) id
       };
 
+  /// القسم ← معرّفات دروسه للفئة، بلا فتح ملف درس.
+  Future<Map<String, Set<String>>> idsBySection(AgeBand band) async {
+    final out = <String, Set<String>>{};
+    for (final (id, section, b) in await _lessonIndex()) {
+      if (section != null && b == band.name) (out[section] ??= {}).add(id);
+    }
+    return out;
+  }
+
   /// دروس القسم للفئة المحددة، مرتبة بالمستوى ثم بالمعرّف (الترتيب مستقر).
   Future<List<Lesson>> bySection(String section, AgeBand band) async {
     final out = <Lesson>[];

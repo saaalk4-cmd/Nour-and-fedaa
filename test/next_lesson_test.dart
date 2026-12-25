@@ -70,12 +70,38 @@ void main() {
     expect(next.lesson!.section, isNot(SectionIds.arabic));
   });
 
+  test('what is done is read once, not lesson by lesson', () async {
+    // عشرات الدروس، والرئيسية تُفتح كثيرًا: لا سؤال لقاعدة البيانات عن كل درس.
+    final id = await ChildRepository().add(ChildDraft(
+        nickname: 'ن',
+        avatar: 'star',
+        birthYear: DateTime.now().year - 6,
+        birthMonth: 1));
+    final c = ProviderContainer(overrides: [
+      progressRepositoryProvider.overrideWithValue(_OnlyTheList()),
+    ]);
+    addTearDown(c.dispose);
+    c.read(selectedChildIdProvider.notifier).state = id;
+    final next = await c.read(nextLessonProvider.future);
+    expect(next.done, 1);
+    expect(next.lesson!.section, SectionIds.prayer);
+  });
+
   test('12-14 gets its own band lessons', () async {
     final (c, _) = await kid(13);
     addTearDown(c.dispose);
     final next = await c.read(nextLessonProvider.future);
     expect(next.lesson!.id, startsWith('m_'));
   });
+}
+
+class _OnlyTheList implements ProgressRepository {
+  @override
+  Future<List<(String, DateTime?)>> completed(int childId) async =>
+      [('a_arabic_letters_1', null)];
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
 void openingTests() {

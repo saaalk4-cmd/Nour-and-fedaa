@@ -16,6 +16,9 @@ class SkillStat {
 
   double get ratio => total == 0 ? 0 : done / total;
   bool get finished => total > 0 && done >= total;
+
+  /// لا تصير 100 إلا حين يكتمل كل شيء.
+  int get percent => total == 0 ? 0 : done * 100 ~/ total;
 }
 
 /// المهارة الأضعف التي لم تكتمل: أقل نسبة إنجاز، وعند التساوي الأسبق في

@@ -11,6 +11,7 @@ import '../../core/widgets/world_sky.dart';
 import '../../data/models/child.dart';
 import '../../domain/friday.dart';
 import '../../domain/arabic_digits.dart';
+import '../../domain/skills.dart';
 import 'prayer_card.dart';
 import 'home_shared.dart';
 import '../occasions/occasion_screens.dart';
@@ -21,6 +22,7 @@ import '../listening/listening_tile.dart';
 import 'tween_home.dart';
 import 'next_lesson.dart';
 import 'sections.dart';
+import 'track_progress.dart';
 
 /// رئيسية المراهقين (12–14): بسيطة وراقية، قوائم ونسب بلا رسوم طفولية.
 class TeenHome extends StatelessWidget {
@@ -112,66 +114,21 @@ class TeenHome extends StatelessWidget {
                       fontSize: 20,
                       fontWeight: FontWeight.w800)),
               const SizedBox(height: 10),
-              for (final t in tracks)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 10),
-                  child: InkWell(
-                    borderRadius: BorderRadius.circular(18),
-                    onTap: () => context.push('/section/${t.id}'),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 16, vertical: 14),
-                      decoration: BoxDecoration(
-                        color:
-                            dark ? null : Colors.white.withValues(alpha: 0.88),
-                        borderRadius: BorderRadius.circular(18),
-                        border: Border.all(
-                            color: AppColors.gold.withValues(alpha: 0.5)),
+              Consumer(builder: (context, ref, _) {
+                final done = ref.watch(trackProgressProvider).valueOrNull;
+                return Column(
+                  children: [
+                    for (final t in tracks)
+                      _Track(
+                        key: Key('track_${t.id}'),
+                        section: t,
+                        done: done?[t.id],
+                        dark: dark,
+                        ink: ink,
                       ),
-                      child: Row(
-                        children: [
-                          SizedBox(
-                            width: 36,
-                            child: t.iconAsset != null
-                                ? Image.asset(t.iconAsset!,
-                                    height: 34, excludeFromSemantics: true)
-                                : EmojiOrText(t.emoji,
-                                    size: 22,
-                                    style: const TextStyle(
-                                        color: AppColors.cream)),
-                          ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(t.title,
-                                    style: TextStyle(
-                                        color: ink,
-                                        fontSize: 18,
-                                        fontWeight: FontWeight.w700)),
-                                const SizedBox(height: 8),
-                                const LinearProgressIndicator(
-                                  value: 0,
-                                  minHeight: 6,
-                                  backgroundColor: Color(0x33DDAF68),
-                                  color: AppColors.gold,
-                                ),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-                          Text('${displayDigits(0)}%',
-                              style: TextStyle(
-                                  color: dark
-                                      ? AppColors.gold
-                                      : const Color(0xFF9A5A1C),
-                                  fontWeight: FontWeight.w800)),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
+                  ],
+                );
+              }),
               const SizedBox(height: 8),
               _Card(
                 onTap: () => ScaffoldMessenger.of(context).showSnackBar(
@@ -195,6 +152,78 @@ class TeenHome extends StatelessWidget {
       ),
     );
   }
+}
+
+/// مسار (قسم) في رئيسية المراهقين، ونسبة ما أتمّه منه.
+class _Track extends StatelessWidget {
+  const _Track({
+    super.key,
+    required this.section,
+    required this.done,
+    required this.dark,
+    required this.ink,
+  });
+
+  final AppSection section;
+  final SkillStat? done;
+  final bool dark;
+  final Color ink;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(bottom: 10),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(18),
+          onTap: () => context.push('/section/${section.id}'),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            decoration: BoxDecoration(
+              color: dark ? null : Colors.white.withValues(alpha: 0.88),
+              borderRadius: BorderRadius.circular(18),
+              border: Border.all(color: AppColors.gold.withValues(alpha: 0.5)),
+            ),
+            child: Row(
+              children: [
+                SizedBox(
+                  width: 36,
+                  child: section.iconAsset != null
+                      ? Image.asset(section.iconAsset!,
+                          height: 34, excludeFromSemantics: true)
+                      : EmojiOrText(section.emoji,
+                          size: 22,
+                          style: const TextStyle(color: AppColors.cream)),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(section.title,
+                          style: TextStyle(
+                              color: ink,
+                              fontSize: 18,
+                              fontWeight: FontWeight.w700)),
+                      const SizedBox(height: 8),
+                      LinearProgressIndicator(
+                        value: done?.ratio ?? 0,
+                        minHeight: 6,
+                        backgroundColor: const Color(0x33DDAF68),
+                        color: AppColors.gold,
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Text('${displayDigits(done?.percent ?? 0)}%',
+                    key: const Key('track_percent'),
+                    style: TextStyle(
+                        color: dark ? AppColors.gold : const Color(0xFF9A5A1C),
+                        fontWeight: FontWeight.w800)),
+              ],
+            ),
+          ),
+        ),
+      );
 }
 
 class _Card extends StatelessWidget {

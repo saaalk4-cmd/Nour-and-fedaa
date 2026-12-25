@@ -28,6 +28,7 @@ import '../../domain/word_search.dart';
 import '../hifz/lantern.dart' show hifzGreen;
 import '../home/prayer_card.dart';
 import '../home/sections.dart';
+import '../home/track_progress.dart';
 import '../qaida/qaida_screens.dart' show qaidaKey;
 import 'certificate.dart';
 import 'report_problem.dart';
@@ -116,15 +117,11 @@ final childReportProvider =
   final bySection = <String, int>{};
   final recent = <(String, DateTime?)>[];
   final recentIds = <String>[];
-  final doneBySectionId = <String, int>{};
   ({String question, String answer, String lesson})? askAbout;
   for (final (lessonId, at) in done) {
     try {
       final l = await lessons.byId(lessonId);
       askAbout ??= askAboutFrom(l);
-      if (l.section != null) {
-        doneBySectionId[l.section!] = (doneBySectionId[l.section!] ?? 0) + 1;
-      }
       final name = findSection(l.section ?? '')?.title ?? 'أخرى';
       bySection[name] = (bySection[name] ?? 0) + 1;
       if (recent.length < 5) {
@@ -142,18 +139,15 @@ final childReportProvider =
       ? null
       : courseProgress(sessions, {for (final (id, _) in done) id});
   final band = child.band();
+  final stats = await sectionStats(ref, child);
   final skills = <SkillStat>[
     // الأقسام الفرعية (أحكام التجويد) لا تظهر حتى توجد دروسها (total > 0).
     for (final sec in band == AgeBand.buraem
         ? toddlerTiles
         : [...appSections, ...subSections])
       if (!sec.soon)
-        SkillStat(
-          id: sec.id,
-          title: sec.title,
-          done: doneBySectionId[sec.id] ?? 0,
-          total: (await lessons.bySection(sec.id, band)).length,
-        ),
+        stats[sec.id] ??
+            SkillStat(id: sec.id, title: sec.title, done: 0, total: 0),
   ];
   final stories = [
     for (final s in await ref.watch(storyRepositoryProvider).all())
