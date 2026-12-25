@@ -64,6 +64,7 @@ class SessionScreen extends ConsumerWidget {
                             locked: i > 0 && !d.done.contains(s.lessons[i - 1]),
                             onTap: () async {
                               await context.push('/lesson/${s.lessons[i]}');
+                              if (!context.mounted) return;
                               ref.invalidate(sessionByNumberProvider(number));
                               ref.invalidate(todaySessionProvider);
                               ref.invalidate(courseMapProvider);

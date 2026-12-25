@@ -215,6 +215,7 @@ class _BandPill extends StatelessWidget {
 }
 
 Future<void> _signOut(BuildContext context, WidgetRef ref) async {
+  final app = ref.app, router = GoRouter.of(context);
   final ok = await showDialog<bool>(
     context: context,
     builder: (ctx) => AlertDialog(
@@ -231,12 +232,15 @@ Future<void> _signOut(BuildContext context, WidgetRef ref) async {
     ),
   );
   if (ok != true) return;
-  await ref.read(accountRepositoryProvider).signOut();
-  ref.invalidate(accountProvider);
-  if (context.mounted) context.go('/');
+  await app.read(accountRepositoryProvider).signOut();
+  app.invalidate(accountProvider);
+  router.go('/');
 }
 
 Future<void> _deleteAccount(BuildContext context, WidgetRef ref) async {
+  // الحذف من الشبكة قد يطول، ومن خرج من الصفحة قبله يصله ما جرى.
+  final app = ref.app, router = GoRouter.of(context);
+  final messages = ScaffoldMessenger.of(context);
   final password = TextEditingController();
   // حساب جوجل يتأكد باختيار حساب جوجل من جديد بدل كلمة المرور.
   final isGoogle =
@@ -275,34 +279,30 @@ Future<void> _deleteAccount(BuildContext context, WidgetRef ref) async {
       ],
     ),
   );
-  final pw = password.text;
-  password.dispose();
-  if (ok != true || !context.mounted) return;
+  if (ok != true) return;
   try {
-    final accounts = ref.read(accountRepositoryProvider);
+    final accounts = app.read(accountRepositoryProvider);
     await deleteFamilyAccount(
       accounts: accounts,
-      store: accounts.isReal ? ref.read(cloudStoreProvider) : null,
-      password: pw,
+      store: accounts.isReal ? app.read(cloudStoreProvider) : null,
+      password: password.text,
     );
     // تسجيلات «سمّعني» على الجهاز تُحذف مع الحساب.
     try {
-      await ref.read(recitationStoreProvider).deleteAll();
+      await app.read(recitationStoreProvider).deleteAll();
     } catch (_) {/* لا نوقف حذف الحساب بسبب ملفات محلية */}
-    ref.read(selectedChildIdProvider.notifier).state = null;
-    ref.invalidate(accountProvider);
-    ref.invalidate(childrenProvider);
-    if (context.mounted) context.go('/');
+    app.read(selectedChildIdProvider.notifier).state = null;
+    app.invalidate(accountProvider);
+    app.invalidate(childrenProvider);
+    router.go('/');
   } on AccountException catch (e) {
-    if (context.mounted) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(e.message)));
-    }
+    messages.showSnackBar(SnackBar(content: Text(e.message)));
   }
 }
 
 /// الموعد المتوقع حسابيًا، ويعدّله الأهل يومًا قبله أو بعده حسب رؤية الهلال في بلدهم.
 Future<void> _pickRamadanStart(BuildContext context, WidgetRef ref) async {
+  final app = ref.app;
   final e = Ramadan.expectedStart;
   final options = [
     for (final d in [-1, 0, 1]) DateTime(e.year, e.month, e.day + d),
@@ -322,8 +322,8 @@ Future<void> _pickRamadanStart(BuildContext context, WidgetRef ref) async {
     ),
   );
   if (picked == null) return;
-  await ref
+  await app
       .read(settingsRepositoryProvider)
       .write('ramadan_start', picked.toIso8601String().substring(0, 10));
-  ref.invalidate(ramadanStartProvider);
+  app.invalidate(ramadanStartProvider);
 }

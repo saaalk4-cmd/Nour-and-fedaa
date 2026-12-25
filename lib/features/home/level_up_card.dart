@@ -28,12 +28,13 @@ class LevelUpCard extends ConsumerWidget {
       buttonKey: const Key('level_up_button'),
       button: 'ابدأ المستوى الجديد',
       onPressed: () async {
-        await ref
+        final app = ref.app;
+        await app
             .read(childRepositoryProvider)
             .setCourseLevel(up.child.id, up.to);
-        ref.read(syncServiceProvider)?.pushChildInBackground(up.child.id);
-        ref.invalidate(childrenProvider);
-        ref.invalidate(selectedChildProvider);
+        app.read(syncServiceProvider)?.pushChildInBackground(up.child.id);
+        app.invalidate(childrenProvider);
+        app.invalidate(selectedChildProvider);
       },
     );
   }

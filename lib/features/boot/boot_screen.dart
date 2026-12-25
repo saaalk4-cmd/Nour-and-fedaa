@@ -23,8 +23,9 @@ class _BootScreenState extends ConsumerState<BootScreen> {
   }
 
   Future<void> _route() async {
-    final account = await ref.read(accountProvider.future);
-    final sync = ref.read(syncServiceProvider);
+    final app = ref.app;
+    final account = await app.read(accountProvider.future);
+    final sync = app.read(syncServiceProvider);
     if (sync != null) {
       try {
         await sync.pull().timeout(const Duration(seconds: 8));
@@ -33,8 +34,8 @@ class _BootScreenState extends ConsumerState<BootScreen> {
       }
       SyncService.quietly(sync.pushAll);
     }
-    final hasPin = await ref.read(settingsRepositoryProvider).hasPin();
-    final children = await ref.read(childRepositoryProvider).all();
+    final hasPin = await app.read(settingsRepositoryProvider).hasPin();
+    final children = await app.read(childRepositoryProvider).all();
     if (!mounted) return;
 
     if (account == null) return context.go('/welcome');

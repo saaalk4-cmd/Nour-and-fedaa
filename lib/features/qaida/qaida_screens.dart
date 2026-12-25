@@ -345,14 +345,15 @@ class _RoundState extends ConsumerState<QaidaRoundScreen> {
       });
       return;
     }
-    final id = ref.read(selectedChildIdProvider);
+    final app = ref.app;
+    final id = app.read(selectedChildIdProvider);
     final mastered = _correct / _qs.length >= qaidaMastery;
     if (id != null) {
-      final repo = ref.read(settingsRepositoryProvider);
+      final repo = app.read(settingsRepositoryProvider);
       final p = QaidaProgress.decode(await repo.read(qaidaKey(id)))
           .record(widget.stage, _correct, _qs.length);
       await repo.write(qaidaKey(id), p.encode());
-      ref.invalidate(qaidaProgressProvider);
+      app.invalidate(qaidaProgressProvider);
     }
     if (mastered) Sfx.play(SfxSound.cheer);
     if (mounted) setState(() => _mastered = mastered);

@@ -570,6 +570,7 @@ class _SessionDot extends ConsumerWidget {
         : () async {
             Sfx.play(SfxSound.tap);
             await context.push('/session/${session.n}');
+            if (!context.mounted) return;
             ref.invalidate(courseMapProvider);
             ref.invalidate(todaySessionProvider);
           };

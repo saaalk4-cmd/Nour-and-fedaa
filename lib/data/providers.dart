@@ -57,6 +57,13 @@ AutoDisposeFutureProviderFamily<T, Of> screenDataFor<T, Of>(
     FutureProvider.autoDispose
         .family((ref, of) => load(ref, of).whenComplete(ref.keepAlive().close));
 
+/// التطبيق نفسه لا الشاشة، يؤخذ قبل انتظار حفظ أو شبكة لما يُكمَل بعده: `ref`
+/// الشاشة المغلقة يرمي خطأ، فيضيع ما بقي.
+extension AppOfScreen on WidgetRef {
+  ProviderContainer get app =>
+      ProviderScope.containerOf(context, listen: false);
+}
+
 final childRepositoryProvider = Provider((_) => ChildRepository());
 final settingsRepositoryProvider = Provider((_) => SettingsRepository());
 final lessonRepositoryProvider = Provider((_) => LessonRepository());

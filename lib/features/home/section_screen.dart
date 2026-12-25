@@ -210,7 +210,7 @@ class _LessonList extends ConsumerWidget {
 
   Future<void> _open(BuildContext context, WidgetRef ref, Lesson l) async {
     await context.push('/lesson/${l.id}');
-    if (childId != null) {
+    if (childId != null && context.mounted) {
       ref.invalidate(_doneProvider((childId: childId!, lessonId: l.id)));
       if (recite) ref.invalidate(hifzSkyProvider(childId!));
     }

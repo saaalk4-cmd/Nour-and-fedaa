@@ -40,16 +40,17 @@ class _ReportDialogState extends ConsumerState<_ReportDialog> {
 
   Future<void> _send() async {
     setState(() => _sending = true);
-    await ref.read(reportRepositoryProvider).add(
+    final app = ref.app;
+    await app.read(reportRepositoryProvider).add(
           lessonId: widget.lessonId,
           lessonTitle: widget.lessonTitle,
           kind: _kind,
           note: _note.text,
         );
-    final sync = ref.read(syncServiceProvider);
+    final sync = app.read(syncServiceProvider);
     if (sync != null) {
       try {
-        await ref.read(reportRepositoryProvider).flush(sync.store, sync.uid);
+        await app.read(reportRepositoryProvider).flush(sync.store, sync.uid);
       } catch (_) {/* يبقى معلّقًا ويُرسل لاحقًا */}
     }
     if (!mounted) return;

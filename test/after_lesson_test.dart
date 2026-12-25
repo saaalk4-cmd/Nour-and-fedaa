@@ -43,8 +43,10 @@ List<String> _less(List<String> these, List<String> others) {
   ];
 }
 
-/// يلعب الطفل درس [id] كله، ويعود إلى الشاشة التي فتحه منها.
-Future<void> _play(WidgetTester t, String id) async {
+/// يلعب الطفل درس [id] كله، ويعود إلى الشاشة التي فتحه منها. و[hurried] لا ينتظر:
+/// يخرج من شاشة النجوم أول ما تظهر، والحفظ لم ينتهِ.
+Future<void> _play(WidgetTester t, String id, {required bool hurried}) async {
+  work.again.clear();
   app.read(routerProvider).push('/lesson/$id');
   await settle(t);
   final lesson = (await t.runAsync(() => app.read(lessonProvider(id).future)))!;
@@ -73,12 +75,19 @@ Future<void> _play(WidgetTester t, String id) async {
         break;
       case StepType.reward:
         await t.tap(key('finish_button'));
+        if (hurried) {
+          // أُغلقت الشاشة قبل أن يردّ الحفظ.
+          await t.pump();
+          await t.pump(const Duration(seconds: 1));
+        }
+        // حتى يصل ما حُفظ إلى الشاشات التي تحت الدرس.
+        await until(t, () => work.again.contains(selectedChildProvider));
         await settle(t);
         return;
     }
     await settle(t);
     await t.tap(key('next_button'));
-    await settle(t);
+    hurried ? await t.pump() : await settle(t);
   }
 }
 
@@ -86,9 +95,17 @@ Future<void> _play(WidgetTester t, String id) async {
 void main() {
   useWholeApp();
 
-  for (final age in [3, 6, 9, 13]) {
-    testWidgets('at age $age a finished session shows on every screen below it',
-        (t) async {
+  for (final (age, hurried) in [
+    (3, false),
+    (6, false),
+    (9, false),
+    (13, false),
+    (6, true),
+    (13, true),
+  ]) {
+    testWidgets(
+        'at age $age a finished session shows on every screen below it'
+        '${hurried ? ', however fast the child leaves' : ''}', (t) async {
       final today = DateTime(2026, 12, 6, 12);
       await openApp(t, age, today, shows: find.byType(HomeScreen));
       // هدف الشهر للمراهقين وحدهم.
@@ -126,7 +143,7 @@ void main() {
       final before = await leave();
       await enter();
       for (final id in session.lessons) {
-        await _play(t, id);
+        await _play(t, id, hurried: hurried);
       }
       final after = await leave();
       // كما تظهر لمن يفتحها الآن.

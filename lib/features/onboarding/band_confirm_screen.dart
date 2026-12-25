@@ -29,15 +29,16 @@ class _BandConfirmScreenState extends ConsumerState<BandConfirmScreen> {
     final suggested = _suggested();
     final band = _chosen ?? suggested;
     setState(() => _saving = true);
-    final repo = ref.read(childRepositoryProvider);
+    final app = ref.app;
+    final repo = app.read(childRepositoryProvider);
     final id = await repo.add(
-      ref.read(childDraftProvider),
+      app.read(childDraftProvider),
       bandOverride: band == suggested ? null : band,
     );
-    ref.read(selectedChildIdProvider.notifier).state = id;
-    ref.read(syncServiceProvider)?.pushChildInBackground(id);
-    ref.invalidate(childrenProvider);
-    ref.read(childDraftProvider.notifier).state = const ChildDraft();
+    app.read(selectedChildIdProvider.notifier).state = id;
+    app.read(syncServiceProvider)?.pushChildInBackground(id);
+    app.invalidate(childrenProvider);
+    app.read(childDraftProvider.notifier).state = const ChildDraft();
     if (mounted) context.go('/onboarding/level');
   }
 

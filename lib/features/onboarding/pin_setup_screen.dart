@@ -34,8 +34,9 @@ class _PinSetupScreenState extends ConsumerState<PinSetupScreen> {
       });
       return;
     }
-    await ref.read(settingsRepositoryProvider).setPin(pin);
-    final restored = await ref.read(childRepositoryProvider).all();
+    final app = ref.app;
+    await app.read(settingsRepositoryProvider).setPin(pin);
+    final restored = await app.read(childRepositoryProvider).all();
     if (mounted) context.go(restored.isEmpty ? '/onboarding/child' : '/who');
   }
 

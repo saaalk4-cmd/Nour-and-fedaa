@@ -771,7 +771,8 @@ class _ReviewTile extends StatelessWidget {
 
 /// يختار الأهل التاريخ الهجري الصحيح في بلدهم (يوم قبل أو بعد أم القرى).
 Future<void> pickHijriOffset(BuildContext context, WidgetRef ref) async {
-  final current = ref.read(hijriOffsetProvider).valueOrNull ?? 0;
+  final app = ref.app;
+  final current = app.read(hijriOffsetProvider).valueOrNull ?? 0;
   final picked = await showDialog<int>(
     context: context,
     builder: (ctx) => SimpleDialog(
@@ -801,8 +802,8 @@ Future<void> pickHijriOffset(BuildContext context, WidgetRef ref) async {
     ),
   );
   if (picked == null) return;
-  await ref
+  await app
       .read(settingsRepositoryProvider)
       .write(OccasionCalendar.settingKey, '$picked');
-  ref.invalidate(hijriOffsetProvider);
+  app.invalidate(hijriOffsetProvider);
 }

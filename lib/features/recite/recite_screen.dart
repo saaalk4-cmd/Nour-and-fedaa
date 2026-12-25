@@ -109,7 +109,7 @@ class ReciteSurahsScreen extends ConsumerWidget {
                   gradient: false,
                   onTap: () async {
                     await context.push('/recite/${s.surah}');
-                    ref.invalidate(_recordedProvider);
+                    if (context.mounted) ref.invalidate(_recordedProvider);
                   },
                   child: Row(
                     children: [

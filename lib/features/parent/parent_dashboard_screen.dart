@@ -138,11 +138,12 @@ class _ParentDashboardScreenState extends ConsumerState<ParentDashboardScreen> {
                       label: Text(limitLabel(m)),
                       selected: limit == m,
                       onSelected: (_) async {
-                        await ref
+                        final app = ref.app;
+                        await app
                             .read(settingsRepositoryProvider)
                             .setDailyLimitMinutes(m);
-                        ref.invalidate(dailyLimitProvider);
-                        ref
+                        app.invalidate(dailyLimitProvider);
+                        app
                             .read(syncServiceProvider)
                             ?.pushSettingsInBackground();
                       },
@@ -169,11 +170,12 @@ class _ParentDashboardScreenState extends ConsumerState<ParentDashboardScreen> {
                     : null,
                 value: states[s.id] ?? true,
                 onChanged: (v) async {
-                  await ref
+                  final app = ref.app;
+                  await app
                       .read(settingsRepositoryProvider)
                       .setSectionEnabled(s.id, v);
-                  ref.invalidate(sectionStatesProvider);
-                  ref.read(syncServiceProvider)?.pushSettingsInBackground();
+                  app.invalidate(sectionStatesProvider);
+                  app.read(syncServiceProvider)?.pushSettingsInBackground();
                 },
               ),
           ])),
@@ -190,13 +192,15 @@ class _ChildCard extends ConsumerWidget {
 
   Future<void> _changeBand(
       BuildContext context, WidgetRef ref, AgeBand? b) async {
-    await ref.read(childRepositoryProvider).setBand(child.id, b);
-    ref.read(syncServiceProvider)?.pushChildInBackground(child.id);
-    ref.invalidate(childrenProvider);
-    ref.invalidate(selectedChildProvider);
+    final app = ref.app;
+    await app.read(childRepositoryProvider).setBand(child.id, b);
+    app.read(syncServiceProvider)?.pushChildInBackground(child.id);
+    app.invalidate(childrenProvider);
+    app.invalidate(selectedChildProvider);
   }
 
   Future<void> _delete(BuildContext context, WidgetRef ref) async {
+    final app = ref.app;
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -215,20 +219,20 @@ class _ChildCard extends ConsumerWidget {
       ),
     );
     if (ok != true) return;
-    await ref.read(childRepositoryProvider).delete(child.id);
+    await app.read(childRepositoryProvider).delete(child.id);
     // تسجيلات «سمّعني» للطفل على الجهاز تُحذف معه.
     try {
-      await ref.read(recitationStoreProvider).deleteChild(child.id);
+      await app.read(recitationStoreProvider).deleteChild(child.id);
     } catch (_) {/* لا نوقف حذف الطفل بسبب ملفات محلية */}
     final cloudId = child.cloudId;
     if (cloudId != null) {
-      ref.read(syncServiceProvider)?.deleteChildInBackground(cloudId);
+      app.read(syncServiceProvider)?.deleteChildInBackground(cloudId);
     }
-    if (ref.read(selectedChildIdProvider) == child.id) {
-      ref.read(selectedChildIdProvider.notifier).state = null;
+    if (app.read(selectedChildIdProvider) == child.id) {
+      app.read(selectedChildIdProvider.notifier).state = null;
     }
-    ref.invalidate(childrenProvider);
-    ref.invalidate(selectedChildProvider);
+    app.invalidate(childrenProvider);
+    app.invalidate(selectedChildProvider);
   }
 
   @override
@@ -365,9 +369,10 @@ class _RemindersSection extends ConsumerWidget {
 
   Future<void> _save(
       BuildContext context, WidgetRef ref, ReminderSettings next) async {
+    final app = ref.app;
     final turningOn = (next.daily || next.weekly);
     if (turningOn) {
-      final ok = await ref.read(reminderSchedulerProvider).requestPermission();
+      final ok = await app.read(reminderSchedulerProvider).requestPermission();
       if (!ok) {
         if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
@@ -377,9 +382,9 @@ class _RemindersSection extends ConsumerWidget {
         return;
       }
     }
-    await ref.read(settingsRepositoryProvider).setReminderSettings(next);
-    ref.invalidate(reminderSettingsProvider);
-    await ref.read(reminderServiceProvider).refresh();
+    await app.read(settingsRepositoryProvider).setReminderSettings(next);
+    app.invalidate(reminderSettingsProvider);
+    await app.read(reminderServiceProvider).refresh();
   }
 
   @override

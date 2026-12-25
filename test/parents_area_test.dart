@@ -186,7 +186,8 @@ void main() {
   group('a parent who forgot the PIN', () {
     Future<void> forget(WidgetTester t, _Account account) async {
       await openApp(t, 9, _noon,
-          shows: find.byType(HomeScreen), account: account);
+          shows: find.byType(HomeScreen),
+          also: [accountRepositoryProvider.overrideWithValue(account)]);
       await _open(t, '/parent');
       await t.tap(key('forgot_pin'));
       await settle(t);
@@ -269,7 +270,8 @@ void main() {
     testWidgets('may go to read that mail, but not leave the new PIN open',
         (t) async {
       await openApp(t, 9, _noon,
-          shows: find.byType(HomeScreen), account: _Account());
+          shows: find.byType(HomeScreen),
+          also: [accountRepositoryProvider.overrideWithValue(_Account())]);
       await _open(t, '/parent/dashboard');
       await _leaveAndReturn(t);
       await t.tap(key('forgot_pin'));

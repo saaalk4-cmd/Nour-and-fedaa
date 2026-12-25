@@ -108,8 +108,9 @@ Lesson pickByPlacement(List<Lesson> pending, Placement placement) {
 /// يفتح الدرس التالي. فإن اكتمل كل شيء فأول قسم لم يوقفه ولي الأمر، وإن أوقفها
 /// كلها فخريطة الحصص. وكل درس يتمّ يجدّد الكارت بنفسه.
 Future<void> openNextLesson(BuildContext context, WidgetRef ref) async {
-  final next = await ref.read(nextLessonProvider.future);
-  final enabled = await ref.read(activeSectionStatesProvider.future);
+  final app = ref.app;
+  final next = await app.read(nextLessonProvider.future);
+  final enabled = await app.read(activeSectionStatesProvider.future);
   if (!context.mounted) return;
   final section =
       nextLessonSectionOrder.where((id) => enabled[id] ?? true).firstOrNull;

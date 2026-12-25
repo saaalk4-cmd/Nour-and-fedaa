@@ -146,14 +146,15 @@ class _CheckState extends ConsumerState<_Check> with StepVoice<_Check> {
 
   Future<void> _finish() async {
     setState(() => _saving = true);
+    final app = ref.app;
     try {
-      final id = ref.read(selectedChildIdProvider);
+      final id = app.read(selectedChildIdProvider);
       if (id != null) {
-        await ref
+        await app
             .read(placementRepositoryProvider)
             .save(id, widget.check.placement(_answers, _known));
-        ref.invalidate(selectedChildProvider); // الرئيسية تحته عند إعادته
-        ref.read(syncServiceProvider)?.pushChildInBackground(id);
+        app.invalidate(selectedChildProvider); // الرئيسية تحته عند إعادته
+        app.read(syncServiceProvider)?.pushChildInBackground(id);
       }
     } catch (_) {/* لم تُحفظ النتيجة: يبدأ الطفل من أول الدروس، ولا يقف هنا */}
     if (mounted) widget.onDone();

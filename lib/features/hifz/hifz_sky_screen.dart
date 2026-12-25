@@ -28,15 +28,15 @@ class HifzSkyScreen extends ConsumerWidget {
     if (pick == null || !context.mounted) return;
     final n = light.surah;
     switch (pick) {
+      case SurahAction.seal:
+        await _seal(context, ref, childId, light);
+        return;
       case SurahAction.listen:
         await context.push('/hifz/$n');
       case SurahAction.recite:
         await context.push('/recite/$n');
       case SurahAction.quiz:
         await context.push('/review/quiz/$n${light.due ? '?due=1' : ''}');
-      case SurahAction.seal:
-        await _seal(context, ref, childId, light);
-        return;
     }
     // تُقرأ السماء بعد العودة إليها، فيرى الطفل نور فانوسه وهو يزيد.
     if (context.mounted) ref.invalidate(hifzSkyProvider(childId));
@@ -48,9 +48,10 @@ class HifzSkyScreen extends ConsumerWidget {
         reason: 'هل سمعت سورة ${light.name} من طفلك غيبًا؟ '
             'اكتب رمزك لتضع ختم الحفظ.');
     if (!ok || !context.mounted) return;
-    await ref.read(hifzRepositoryProvider).seal(childId, light.surah);
-    ref.invalidate(hifzSkyProvider(childId));
-    ref.read(syncServiceProvider)?.pushChildInBackground(childId);
+    final app = ref.app;
+    await app.read(hifzRepositoryProvider).seal(childId, light.surah);
+    app.invalidate(hifzSkyProvider(childId));
+    app.read(syncServiceProvider)?.pushChildInBackground(childId);
     if (!context.mounted) return;
     Sfx.play(SfxSound.cheer);
     await showDialog<void>(

@@ -158,42 +158,43 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner>
   Future<void> _complete() async {
     if (_saved) return;
     _saved = true;
-    final childId = ref.read(selectedChildIdProvider);
+    // قد يخرج الطفل قبل أن ينتهي الحفظ، فيكمل بعده.
+    final app = ref.app;
+    final childId = app.read(selectedChildIdProvider);
     if (childId == null) return;
     // إعادة الدرس ومراجعته تزيدان نور سورته في «سماء حفظي» كأول مرة.
-    final box = ProviderScope.containerOf(context, listen: false);
-    unawaited(logHifzPractice(box, [
+    unawaited(logHifzPractice(app, [
       for (final s in widget.lesson.steps)
         if (s.type == StepType.surah) s.surah
     ]));
     if (widget.review) {
-      await ref
+      await app
           .read(reviewRepositoryProvider)
           .recordReview(childId, widget.lesson.id, remembered: true);
-      ref.invalidate(dueReviewProvider);
-      ref.read(syncServiceProvider)?.pushChildInBackground(childId);
+      app.invalidate(dueReviewProvider);
+      app.read(syncServiceProvider)?.pushChildInBackground(childId);
       return;
     }
-    if (_textFree) ref.read(toddlerSittingProvider.notifier).state++;
-    final added = await ref.read(progressRepositoryProvider).complete(
+    if (_textFree) app.read(toddlerSittingProvider.notifier).state++;
+    final added = await app.read(progressRepositoryProvider).complete(
           childId: childId,
           lessonId: widget.lesson.id,
           stars: _step.stars,
           mistakes: _mistakes,
         );
-    final child = await ref.read(selectedChildProvider.future);
+    final child = await app.read(selectedChildProvider.future);
     final course = child == null
         ? const <CourseSession>[]
-        : await ref.read(sessionRepositoryProvider).forChild(child);
-    final fresh = await ref
+        : await app.read(sessionRepositoryProvider).forChild(child);
+    final fresh = await app
         .read(badgeRepositoryProvider)
         .evaluate(childId, course: course);
-    ref.read(syncServiceProvider)?.pushChildInBackground(childId);
+    app.read(syncServiceProvider)?.pushChildInBackground(childId);
     // درس اليوم تمّ: لا داعي لتذكير اليوم، ونص الغد يذكر الحصة الجديدة.
-    ref.read(reminderServiceProvider).refresh();
-    ref.invalidate(familyChallengeProvider);
-    ref.invalidate(selectedChildProvider);
-    ref.invalidate(dueReviewProvider);
+    app.read(reminderServiceProvider).refresh();
+    app.invalidate(familyChallengeProvider);
+    app.invalidate(selectedChildProvider);
+    app.invalidate(dueReviewProvider);
     if (mounted) {
       setState(() {
         _earned = added;

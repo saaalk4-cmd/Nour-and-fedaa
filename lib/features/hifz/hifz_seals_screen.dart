@@ -19,12 +19,13 @@ class HifzSealsScreen extends ConsumerWidget {
   final int childId;
 
   Future<void> _set(WidgetRef ref, SurahLight l, {required bool seal}) async {
-    final repo = ref.read(hifzRepositoryProvider);
+    final app = ref.app;
+    final repo = app.read(hifzRepositoryProvider);
     seal
         ? await repo.seal(childId, l.surah)
         : await repo.unseal(childId, l.surah);
-    ref.invalidate(hifzSkyProvider(childId));
-    ref.read(syncServiceProvider)?.pushChildInBackground(childId);
+    app.invalidate(hifzSkyProvider(childId));
+    app.read(syncServiceProvider)?.pushChildInBackground(childId);
   }
 
   Future<void> _unseal(
@@ -45,7 +46,7 @@ class HifzSealsScreen extends ConsumerWidget {
         ],
       ),
     );
-    if (ok == true) await _set(ref, l, seal: false);
+    if (ok == true && context.mounted) await _set(ref, l, seal: false);
   }
 
   @override

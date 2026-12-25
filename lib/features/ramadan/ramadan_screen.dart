@@ -121,10 +121,11 @@ class _RamadanScreenState extends ConsumerState<RamadanScreen> {
   int? _selected;
 
   Future<void> _save(int childId, DateTime start, RamadanLog log) async {
-    await ref
+    final app = ref.app;
+    await app
         .read(settingsRepositoryProvider)
         .write(_logKey(childId, start), log.toJson());
-    ref.invalidate(ramadanLogProvider(childId));
+    app.invalidate(ramadanLogProvider(childId));
   }
 
   @override

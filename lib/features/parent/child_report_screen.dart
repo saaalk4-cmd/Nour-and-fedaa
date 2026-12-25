@@ -673,6 +673,7 @@ Widget _hifzCard(
           style: OutlinedButton.styleFrom(minimumSize: const Size(48, 48)),
           onPressed: () async {
             await context.push('/parent/hifz/${r.child.id}');
+            if (!context.mounted) return;
             ref.invalidate(childReportProvider(r.child.id));
           },
           icon: const Icon(Icons.verified_rounded, color: hifzGreen),

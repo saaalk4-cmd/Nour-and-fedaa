@@ -187,10 +187,11 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
   }
 
   Future<void> _save(MonthlyGoal g) async {
-    final id = ref.read(selectedChildIdProvider);
+    final app = ref.app;
+    final id = app.read(selectedChildIdProvider);
     if (id == null) return;
-    await ref.read(settingsRepositoryProvider).write(goalKey(id), g.encode());
-    ref.invalidate(myGoalProvider);
+    await app.read(settingsRepositoryProvider).write(goalKey(id), g.encode());
+    app.invalidate(myGoalProvider);
   }
 
   Future<void> _create() async {
@@ -427,13 +428,13 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
 class TadabburScreen extends ConsumerWidget {
   const TadabburScreen({super.key});
 
-  Future<void> _write(WidgetRef ref, TadabburNotebook nb) async {
-    final id = ref.read(selectedChildIdProvider);
+  Future<void> _write(ProviderContainer app, TadabburNotebook nb) async {
+    final id = app.read(selectedChildIdProvider);
     if (id == null) return;
-    await ref
+    await app
         .read(settingsRepositoryProvider)
         .write(tadabburKey(id), nb.encode());
-    ref.invalidate(tadabburProvider);
+    app.invalidate(tadabburProvider);
   }
 
   @override
@@ -451,13 +452,14 @@ class TadabburScreen extends ConsumerWidget {
         backgroundColor: _ink,
         foregroundColor: Colors.white,
         onPressed: () async {
+          final app = ref.app;
           final e = await showModalBottomSheet<TadabburEntry>(
             context: context,
             isScrollControlled: true,
             builder: (_) => const _NewEntrySheet(),
           );
           if (e != null) {
-            await _write(ref, (await ref.read(tadabburProvider.future)).add(e));
+            await _write(app, (await app.read(tadabburProvider.future)).add(e));
           }
         },
         icon: const Icon(Icons.edit),
@@ -525,6 +527,7 @@ class TadabburScreen extends ConsumerWidget {
                           icon: const Icon(Icons.delete_outline),
                           color: AppColors.navy.withValues(alpha: 0.5),
                           onPressed: () async {
+                            final app = ref.app;
                             final ok = await showDialog<bool>(
                               context: context,
                               builder: (c) => AlertDialog(
@@ -540,7 +543,7 @@ class TadabburScreen extends ConsumerWidget {
                                 ],
                               ),
                             );
-                            if (ok == true) await _write(ref, n.removeAt(i));
+                            if (ok == true) await _write(app, n.removeAt(i));
                           },
                         ),
                       ]),

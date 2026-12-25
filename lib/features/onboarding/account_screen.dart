@@ -72,17 +72,18 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
 
   /// يكمّل بعد أي طريقة دخول: يحدّث الحساب، ويستعيد بيانات الأسرة، ويروح لرمز ولي الأمر.
   Future<void> _run(Future<ParentAccount> Function() signIn) async {
+    final app = ref.app;
     try {
       final acc = await signIn();
-      ref.invalidate(accountProvider);
-      await ref.read(accountProvider.future);
+      app.invalidate(accountProvider);
+      await app.read(accountProvider.future);
       // جهاز جديد لحساب قديم: نستعيد ملفات الأطفال وتقدّمهم من السحابة.
-      if (acc.uid != null && ref.read(firebaseReadyProvider)) {
+      if (acc.uid != null && app.read(firebaseReadyProvider)) {
         try {
-          await SyncService(uid: acc.uid!, store: ref.read(cloudStoreProvider))
+          await SyncService(uid: acc.uid!, store: app.read(cloudStoreProvider))
               .pull()
               .timeout(const Duration(seconds: 10));
-          ref.invalidate(childrenProvider);
+          app.invalidate(childrenProvider);
         } catch (_) {
           // بلا إنترنت أو خطأ مؤقت: نكمل محليًا، وتُعاد المحاولة عند التشغيل التالي.
         }

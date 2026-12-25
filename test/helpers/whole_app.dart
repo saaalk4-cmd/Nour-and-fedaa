@@ -16,7 +16,6 @@ import 'package:buraq/data/providers.dart';
 import 'package:buraq/data/quran/quran_source.dart';
 import 'package:buraq/data/recitation/recitation_store.dart';
 import 'package:buraq/data/recitation/voice.dart';
-import 'package:buraq/data/repositories/account_repository.dart';
 import 'package:buraq/data/repositories/usage_repository.dart';
 import 'package:buraq/domain/friday.dart';
 import 'package:buraq/domain/occasions.dart';
@@ -191,14 +190,14 @@ Future<void> goTo(WidgetTester t, String path) async {
   await settle(t);
 }
 
-/// [path] لطفل عمره [age]، على شاشة تسعها كلها، بعد أن يظهر [shows]. [account]:
-/// حساب ولي الأمر، بدل المحلي.
+/// [path] لطفل عمره [age]، على شاشة تسعها كلها، بعد أن يظهر [shows]. [also]: ما
+/// يُبدَّل في هذا الاختبار وحده، كحساب ولي الأمر.
 Future<void> openApp(WidgetTester t, int age, DateTime at,
     {String path = '/home',
     required Finder shows,
     Size screen = const Size(400, 3600),
     int used = 0,
-    AccountRepository? account}) async {
+    List<Override> also = const []}) async {
   setClocks(at);
   t.view.physicalSize = screen;
   t.view.devicePixelRatio = 1;
@@ -217,7 +216,7 @@ Future<void> openApp(WidgetTester t, int age, DateTime at,
         .overrideWithValue(RecitationStore(baseDir: () async => dir)),
     usageRepositoryProvider.overrideWithValue(usage),
     listeningServiceProvider.overrideWithValue(FakeListeningService()),
-    if (account != null) accountRepositoryProvider.overrideWithValue(account),
+    ...also,
   ]);
   addTearDown(app.dispose);
   await t.runAsync(() async {
@@ -233,8 +232,11 @@ Future<void> openApp(WidgetTester t, int age, DateTime at,
   app.read(selectedChildIdProvider.notifier).state = child;
   await t.pumpWidget(
       UncontrolledProviderScope(container: app, child: const BuraqApp()));
-  // حيث يبدأ من لا حساب له، ومن له حساب وطفل واحد.
-  await sees(t, account == null ? find.text('ابدأ') : find.byType(HomeScreen));
+  // يبدأ من الترحيب من لا حساب له، ومن رئيسية الطفل من له حساب.
+  await until(
+      t,
+      () => [find.text('ابدأ'), find.byType(HomeScreen)]
+          .any((f) => f.evaluate().isNotEmpty));
   app.read(routerProvider).go(path);
   await sees(t, shows);
   await settle(t);
