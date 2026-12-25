@@ -38,7 +38,7 @@ class NextLesson {
 /// الدرس التالي للطفل المختار في فئته، متجاوزًا الأقسام التي أوقفها ولي الأمر.
 /// يختار من المهارة الأضعف (أقل نسبة إنجاز) ليتوازن التعلّم بين المهارات. وما
 /// يُفتح من داخل القسم (التجويد من «قرآني») يأتي بعد دروس القسم نفسه.
-final nextLessonProvider = FutureProvider.autoDispose<NextLesson>((ref) async {
+final nextLessonProvider = screenData<NextLesson>((ref) async {
   final child = await ref.watch(selectedChildProvider.future);
   if (child == null) return const NextLesson(done: 0, total: 0);
   final enabled = await ref.watch(activeSectionStatesProvider.future);
@@ -106,17 +106,16 @@ Lesson pickByPlacement(List<Lesson> pending, Placement placement) {
 }
 
 /// يفتح الدرس التالي. فإن اكتمل كل شيء فأول قسم لم يوقفه ولي الأمر، وإن أوقفها
-/// كلها فخريطة الحصص.
+/// كلها فخريطة الحصص. وكل درس يتمّ يجدّد الكارت بنفسه.
 Future<void> openNextLesson(BuildContext context, WidgetRef ref) async {
   final next = await ref.read(nextLessonProvider.future);
   final enabled = await ref.read(activeSectionStatesProvider.future);
   if (!context.mounted) return;
   final section =
       nextLessonSectionOrder.where((id) => enabled[id] ?? true).firstOrNull;
-  await context.push(next.lesson != null
+  context.push(next.lesson != null
       ? '/lesson/${next.lesson!.id}'
       : section != null
           ? '/section/$section'
           : '/course');
-  ref.invalidate(nextLessonProvider);
 }

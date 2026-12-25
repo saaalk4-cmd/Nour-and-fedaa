@@ -157,8 +157,7 @@ class _Header extends StatelessWidget {
   }
 }
 
-final _doneProvider =
-    FutureProvider.autoDispose.family<bool, ({int childId, String lessonId})>(
+final _doneProvider = screenDataFor<bool, ({int childId, String lessonId})>(
   (ref, k) =>
       ref.watch(progressRepositoryProvider).isDone(k.childId, k.lessonId),
 );

@@ -32,7 +32,7 @@ class _ChildStats {
 }
 
 final _childStatsProvider =
-    FutureProvider.autoDispose.family<_ChildStats, int>((ref, childId) async {
+    screenDataFor<_ChildStats, int>((ref, childId) async {
   final repo = ref.watch(childRepositoryProvider);
   final lessons = await repo.completedLessons(childId);
   final seconds = await repo.totalSecondsUsed(childId);

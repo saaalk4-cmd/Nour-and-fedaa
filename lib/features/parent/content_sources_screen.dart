@@ -3,11 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/system_bar.dart';
+import '../../data/providers.dart';
 import '../../data/repositories/content_catalog.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/arabic_fold.dart';
 
-final contentCatalogProvider = FutureProvider.autoDispose<List<SourceEntry>>(
+final contentCatalogProvider = screenData<List<SourceEntry>>(
   (ref) => ContentCatalog().entries(),
 );
 

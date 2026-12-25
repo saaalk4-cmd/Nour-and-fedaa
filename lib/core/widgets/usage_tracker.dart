@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/providers.dart';
+import 'day_watch.dart';
 
 /// يعدّ وقت استخدام الطفل المختار (والتطبيق في الواجهة) ويحفظه كل [tick].
 class UsageTracker extends ConsumerStatefulWidget {
@@ -28,7 +29,9 @@ class _UsageTrackerState extends ConsumerState<UsageTracker>
     with WidgetsBindingObserver {
   Timer? _timer;
   bool _resumed = true;
-  int? _loadedFor;
+
+  /// الطفل واليوم اللذان قُرئ وقتهما.
+  (int?, DateTime)? _loadedFor;
 
   @override
   void initState() {
@@ -59,16 +62,17 @@ class _UsageTrackerState extends ConsumerState<UsageTracker>
     if (mounted) ref.read(todaySecondsProvider.notifier).state = today;
   }
 
-  Future<void> _loadFor(int? id) async {
-    if (id == _loadedFor) return;
-    _loadedFor = id;
+  Future<void> _loadFor(int? id, DateTime day) async {
+    final which = (id, day);
+    if (which == _loadedFor) return;
+    _loadedFor = which;
     if (id == null) {
       ref.read(todaySecondsProvider.notifier).state = 0;
       return;
     }
     final today =
         await ref.read(usageRepositoryProvider).secondsOn(id, DateTime.now());
-    if (mounted && _loadedFor == id) {
+    if (mounted && _loadedFor == which) {
       ref.read(todaySecondsProvider.notifier).state = today;
     }
   }
@@ -76,7 +80,8 @@ class _UsageTrackerState extends ConsumerState<UsageTracker>
   @override
   Widget build(BuildContext context) {
     final id = ref.watch(selectedChildIdProvider);
-    WidgetsBinding.instance.addPostFrameCallback((_) => _loadFor(id));
+    final day = ref.watch(todayProvider);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _loadFor(id, day));
     return widget.child;
   }
 }

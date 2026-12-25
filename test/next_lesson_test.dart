@@ -70,6 +70,23 @@ void main() {
     expect(next.lesson!.section, isNot(SectionIds.arabic));
   });
 
+  test('a home left before it was ready does not freeze the next one',
+      () async {
+    final (c, _) = await kid(6);
+    addTearDown(c.dispose);
+    // على هاتف بطيء: فتح الرئيسية وتركها قبل أن يُحسب كارتها.
+    c.listen(nextLessonProvider, (_, __) {}).close();
+    await Future<void>.delayed(const Duration(milliseconds: 500));
+
+    final card = c.listen(nextLessonProvider, (_, __) {});
+    final first = await c.read(nextLessonProvider.future);
+    expect(first.lesson!.section, SectionIds.arabic);
+    await SettingsRepository().setSectionEnabled(SectionIds.arabic, false);
+    c.invalidate(sectionStatesProvider);
+    await Future<void>.delayed(const Duration(milliseconds: 500));
+    expect(card.read().value!.lesson!.section, isNot(SectionIds.arabic));
+  });
+
   test('what is done is read once, not lesson by lesson', () async {
     // عشرات الدروس، والرئيسية تُفتح كثيرًا: لا سؤال لقاعدة البيانات عن كل درس.
     final id = await ChildRepository().add(ChildDraft(
@@ -135,6 +152,47 @@ void openingTests() {
     await t.pumpAndSettle();
     return t.widget<Text>(find.byType(Text).last).data!;
   }
+
+  testWidgets('the card may be gone when the child comes back', (t) async {
+    // عند منتصف ليلة الجمعة يحلّ كارت الجمعة محل كارت التحدّي، والدرس مفتوح.
+    final there = ValueNotifier(true);
+    addTearDown(there.dispose);
+    final router = GoRouter(routes: [
+      GoRoute(
+        path: '/',
+        builder: (_, __) => ValueListenableBuilder(
+          valueListenable: there,
+          builder: (_, shown, __) => shown
+              ? Consumer(
+                  builder: (context, ref, _) => TextButton(
+                      onPressed: () => openNextLesson(context, ref),
+                      child: const Text('الكارت')))
+              : const Text('كارت آخر'),
+        ),
+        routes: [
+          GoRoute(path: 'course', builder: (_, __) => const Text('الخريطة')),
+        ],
+      ),
+    ]);
+    addTearDown(router.dispose);
+    await t.pumpWidget(ProviderScope(
+      overrides: [
+        nextLessonProvider
+            .overrideWith((_) async => const NextLesson(done: 0, total: 0)),
+        activeSectionStatesProvider.overrideWith(
+            (_) async => {for (final id in nextLessonSectionOrder) id: false}),
+      ],
+      child: MaterialApp.router(routerConfig: router),
+    ));
+    await t.tap(find.text('الكارت'));
+    await t.pumpAndSettle();
+    there.value = false;
+    await t.pumpAndSettle();
+    router.pop();
+    await t.pumpAndSettle();
+    expect(t.takeException(), isNull);
+    expect(find.text('كارت آخر'), findsOneWidget);
+  });
 
   testWidgets('the card opens the lesson, or the first section still open',
       (t) async {

@@ -2,11 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/day_watch.dart';
 import '../../core/widgets/emoji3d.dart';
 import '../../domain/co_play.dart';
 
-/// عدد دروس البراعم المكتملة منذ فتح التطبيق (في هذه الجلسة فقط).
-final toddlerSittingProvider = StateProvider<int>((_) => 0);
+/// عدد دروس البراعم المكتملة في هذه الجلسة. جلسة المساء غير جلسة الصباح، ولو بقي
+/// التطبيق مفتوحًا بينهما.
+final toddlerSittingProvider = StateProvider<int>((ref) {
+  ref.watch(momentProvider);
+  return 0;
+});
 
 /// بطاقة للوالدين في نهاية درس البراعم: فكرة لعب، أو دعوة للراحة.
 class CoPlayCard extends StatelessWidget {

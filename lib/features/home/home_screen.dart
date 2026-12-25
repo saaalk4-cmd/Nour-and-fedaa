@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/widgets/day_watch.dart';
 import '../../data/models/child.dart';
 import '../../data/providers.dart';
 import '../../domain/age_band.dart';
@@ -19,6 +20,7 @@ class HomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final child = ref.watch(selectedChildProvider);
+    ref.watch(momentProvider); // التحية والسماء وما يُقترح مع اليوم ووقته
     ref.watch(reminderBootProvider);
     ref.watch(reportsBootProvider);
     ref.watch(contentPauseBootProvider);

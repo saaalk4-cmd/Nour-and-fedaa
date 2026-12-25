@@ -22,8 +22,9 @@ String goalKey(int childId) => 'goal_$childId';
 String tadabburKey(int childId) => 'tadabbur_$childId';
 
 /// هدف الشهر الحالي للطفل المختار (null إن لم يختر بعد هذا الشهر).
-final myGoalProvider = FutureProvider.autoDispose<MonthlyGoal?>((ref) async {
-  final id = ref.watch(selectedChildIdProvider);
+/// يُعاد مع كل درس وكل يوم (تتجدّد معهما بيانات الطفل): فقد يكتمل، أو ينتهي شهره.
+final myGoalProvider = screenData<MonthlyGoal?>((ref) async {
+  final id = (await ref.watch(selectedChildProvider.future))?.id;
   if (id == null) return null;
   final g = MonthlyGoal.decode(
       await ref.watch(settingsRepositoryProvider).read(goalKey(id)));
@@ -31,7 +32,7 @@ final myGoalProvider = FutureProvider.autoDispose<MonthlyGoal?>((ref) async {
 });
 
 /// تقدّم الهدف: يُحسب من الدروس المكتملة والأيام النشطة على الجهاز.
-final myGoalProgressProvider = FutureProvider.autoDispose<int>((ref) async {
+final myGoalProgressProvider = screenData<int>((ref) async {
   final goal = await ref.watch(myGoalProvider.future);
   final id = ref.watch(selectedChildIdProvider);
   if (goal == null || id == null) return 0;
@@ -53,8 +54,7 @@ final myGoalProgressProvider = FutureProvider.autoDispose<int>((ref) async {
   );
 });
 
-final tadabburProvider =
-    FutureProvider.autoDispose<TadabburNotebook>((ref) async {
+final tadabburProvider = screenData<TadabburNotebook>((ref) async {
   final id = ref.watch(selectedChildIdProvider);
   if (id == null) return const TadabburNotebook([]);
   return TadabburNotebook.decode(
@@ -216,6 +216,7 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
         title: const Text('هدفي'),
       ),
       body: goal.when(
+        skipLoadingOnReload: true,
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, __) => const Center(child: Text('تعذّر التحميل')),
         data: (g) => g == null || _editing ? _picker() : _current(g),

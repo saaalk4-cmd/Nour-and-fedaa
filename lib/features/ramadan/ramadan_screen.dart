@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/feedback/sfx.dart';
 import '../../core/widgets/celebration.dart';
+import '../../core/widgets/day_watch.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
 import '../../data/providers.dart';
@@ -18,6 +19,7 @@ const _moon = Color(0xFFF3C969);
 
 /// أول أيام رمضان: الموعد المتوقع، أو ما اختاره الأهل بعد رؤية الهلال.
 final ramadanStartProvider = FutureProvider<DateTime>((ref) async {
+  ref.eachDay();
   final v = await ref.watch(settingsRepositoryProvider).read('ramadan_start');
   return Ramadan.effectiveStart(v == null ? null : DateTime.tryParse(v));
 });
@@ -33,8 +35,7 @@ String _logKey(int childId, DateTime start) {
   return 'ramadan_log_${childId}_${h?.year ?? start.year}';
 }
 
-final ramadanLogProvider =
-    FutureProvider.autoDispose.family<RamadanLog, int>((ref, childId) async {
+final ramadanLogProvider = screenDataFor<RamadanLog, int>((ref, childId) async {
   final start = await ref.watch(ramadanStartProvider.future);
   return RamadanLog.fromJson(await ref
       .watch(settingsRepositoryProvider)

@@ -73,10 +73,14 @@ class TeenHome extends StatelessWidget {
               DayGreetingLine(color: ink),
               const SizedBox(height: 14),
               const TodaySessionCard(),
-              if (DayPart.now.dark)
-                const ListeningTile(margin: EdgeInsets.only(bottom: 14)),
+              // مكانهما محفوظ حين يغيبان، فلا يُبنى ما تحتهما من جديد إن ظهرا.
+              part.dark
+                  ? const ListeningTile(margin: EdgeInsets.only(bottom: 14))
+                  : const SizedBox.shrink(),
               const PrayerTodayCard(),
-              if (FridayChallenge.isFriday()) const FridayChallengeCard(),
+              FridayChallenge.isFriday()
+                  ? const FridayChallengeCard()
+                  : const SizedBox.shrink(),
               const RamadanCard(),
               const OccasionCard(),
               const ReviewTodayCard(),

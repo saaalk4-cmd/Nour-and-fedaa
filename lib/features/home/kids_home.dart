@@ -86,14 +86,18 @@ class KidsHome extends StatelessWidget {
                       ],
                     ),
                   ),
-                  const GreetingMascot(size: 104),
+                  GreetingMascot(size: 104, part: part),
                 ],
               ),
               const SizedBox(height: 14),
               const TodaySessionCard(),
-              if (DayPart.now.dark)
-                const ListeningTile(margin: EdgeInsets.only(bottom: 14)),
-              if (FridayChallenge.isFriday()) const FridayChallengeCard(),
+              // مكانهما محفوظ حين يغيبان، فلا يُبنى ما تحتهما من جديد إن ظهرا.
+              part.dark
+                  ? const ListeningTile(margin: EdgeInsets.only(bottom: 14))
+                  : const SizedBox.shrink(),
+              FridayChallenge.isFriday()
+                  ? const FridayChallengeCard()
+                  : const SizedBox.shrink(),
               const RamadanCard(),
               const OccasionCard(),
               const StoriesShelf(),

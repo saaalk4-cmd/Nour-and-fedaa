@@ -26,10 +26,13 @@ void main() {
 
   Future<void> pump(WidgetTester t) => t.pumpWidget(MaterialApp(
         theme: AppTheme.light(),
-        home: const Directionality(
+        home: Directionality(
           textDirection: TextDirection.rtl,
           child: Scaffold(
-            body: Column(children: [GreetingMascot(), DayGreetingLine()]),
+            body: Column(children: [
+              GreetingMascot(part: DayPart.now),
+              const DayGreetingLine(),
+            ]),
           ),
         ),
       ));

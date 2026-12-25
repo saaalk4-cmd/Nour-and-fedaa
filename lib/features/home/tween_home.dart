@@ -33,10 +33,10 @@ class ChildActivity {
   final Set<String> badges;
 }
 
-/// نشاط الطفل المختار: دروس اليوم، الأيام المتتالية، والشارات المكتسبة.
-final childActivityProvider =
-    FutureProvider.autoDispose<ChildActivity>((ref) async {
-  final id = ref.watch(selectedChildIdProvider);
+/// نشاط الطفل المختار: دروس اليوم، الأيام المتتالية، والشارات المكتسبة. تتجدّد
+/// بيانات الطفل مع كل درس وكل يوم، فيُعاد معها.
+final childActivityProvider = screenData<ChildActivity>((ref) async {
+  final id = (await ref.watch(selectedChildProvider.future))?.id;
   if (id == null) return const ChildActivity();
   final done = await ref.watch(progressRepositoryProvider).completed(id);
   final dates = [
@@ -109,13 +109,15 @@ class TweenHome extends StatelessWidget {
                       ],
                     ),
                   ),
-                  const GreetingMascot(size: 84),
+                  GreetingMascot(size: 84, part: part),
                 ],
               ),
               const SizedBox(height: 12),
               const TodaySessionCard(),
-              if (DayPart.now.dark)
-                const ListeningTile(margin: EdgeInsets.only(bottom: 14)),
+              // مكانه محفوظ حين يغيب، فلا يُبنى ما تحته من جديد إن ظهر.
+              part.dark
+                  ? const ListeningTile(margin: EdgeInsets.only(bottom: 14))
+                  : const SizedBox.shrink(),
               FamilyChallengeCard(dark: dark),
               Consumer(builder: (context, ref, _) {
                 final a = ref.watch(childActivityProvider).valueOrNull ??

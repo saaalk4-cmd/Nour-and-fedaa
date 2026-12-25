@@ -66,29 +66,33 @@ class _WorldSkyState extends State<WorldSky>
   @override
   Widget build(BuildContext context) {
     final p = widget.part ?? DayPart.now;
-    if (p == DayPart.night) return NightSky(child: widget.child);
+    // ما فوق السماء آخر الطبقات دائمًا، فلا يُبنى من أوله حين يحلّ الليل.
     return Stack(
       children: [
-        Positioned.fill(
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: _gradient(p),
+        if (p == DayPart.night)
+          const Positioned.fill(child: NightSky(child: SizedBox.shrink()))
+        else ...[
+          Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: _gradient(p),
+                ),
               ),
             ),
           ),
-        ),
-        Positioned.fill(
-          child: RepaintBoundary(
-            child: AnimatedBuilder(
-              animation: _c,
-              builder: (_, __) => CustomPaint(
-                  painter: _DaySkyPainter(p, _c.value, widget.sunX)),
+          Positioned.fill(
+            child: RepaintBoundary(
+              child: AnimatedBuilder(
+                animation: _c,
+                builder: (_, __) => CustomPaint(
+                    painter: _DaySkyPainter(p, _c.value, widget.sunX)),
+              ),
             ),
           ),
-        ),
+        ],
         widget.child,
       ],
     );

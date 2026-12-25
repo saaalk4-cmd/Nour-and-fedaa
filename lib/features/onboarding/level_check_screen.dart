@@ -20,10 +20,10 @@ import '../lesson/lesson_backdrop.dart';
 import '../lesson/step_voice.dart';
 import 'onboarding_scaffold.dart';
 
-/// اختبار فئة الطفل، والسور التي قال من قبل إنه يحفظها (عند إعادته).
-final _levelCheckProvider =
-    FutureProvider.autoDispose<(LevelCheck, Set<int>)?>((ref) async {
-  final child = await ref.watch(selectedChildProvider.future);
+/// اختبار فئة الطفل، والسور التي قال من قبل إنه يحفظها (عند إعادته). يُقرأ مرة:
+/// لو تجدّدت بيانات الطفل وهو يجيب لبدأ الاختبار من أوله.
+final _levelCheckProvider = screenData<(LevelCheck, Set<int>)?>((ref) async {
+  final child = await ref.read(selectedChildProvider.future);
   if (child == null) return null;
   final repo = ref.watch(placementRepositoryProvider);
   final check = await repo.checkFor(child.band());

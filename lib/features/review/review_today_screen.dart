@@ -36,8 +36,7 @@ int? surahOf(Lesson l) {
 }
 
 /// قائمة «مراجعة اليوم» للطفل المختار: دروس قليلة كل يوم حسب التكرار المتباعد.
-final reviewTodayProvider =
-    FutureProvider.autoDispose<List<DueItem>>((ref) async {
+final reviewTodayProvider = screenData<List<DueItem>>((ref) async {
   final ids = await ref.watch(dueReviewProvider.future);
   final out = <DueItem>[];
   for (final id in ids) {
@@ -112,6 +111,7 @@ class ReviewTodayScreen extends ConsumerWidget {
         title: const Text('مراجعة اليوم'),
       ),
       body: due.when(
+        skipLoadingOnReload: true,
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, __) => const Center(child: Text('تعذّر التحميل')),
         data: (list) => list.isEmpty

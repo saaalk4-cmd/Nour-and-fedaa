@@ -31,8 +31,9 @@ import '../lesson/meanings_view.dart';
 const _green = Color(0xFF2F6B55);
 
 /// السور التي في منهج الطفل (من دروس قسم القرآن لفئته)، بلا تكرار وبترتيب المنهج.
-final reciteSurahsProvider = FutureProvider.autoDispose
-    .family<List<({int surah, String title})>, AgeBand>((ref, band) async {
+final reciteSurahsProvider =
+    screenDataFor<List<({int surah, String title})>, AgeBand>(
+        (ref, band) async {
   final lessons = await ref.watch(
       sectionLessonsProvider((section: SectionIds.quran, band: band)).future);
   final seen = <int>{};
@@ -45,9 +46,8 @@ final reciteSurahsProvider = FutureProvider.autoDispose
 });
 
 /// ما سجّله الطفل من كل سورة.
-final _recordedProvider = FutureProvider.autoDispose
-    .family<Map<int, Set<int>>, int>(
-        (ref, childId) => ref.watch(recitationStoreProvider).recorded(childId));
+final _recordedProvider = screenDataFor<Map<int, Set<int>>, int>(
+    (ref, childId) => ref.watch(recitationStoreProvider).recorded(childId));
 
 /// «سمّعني»: يختار الطفل سورة من منهجه ليسمّعها.
 class ReciteSurahsScreen extends ConsumerWidget {

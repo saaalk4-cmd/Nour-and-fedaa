@@ -35,6 +35,7 @@ class SessionScreen extends ConsumerWidget {
               surfaceTintColor: Colors.transparent,
               foregroundColor: Colors.white),
           body: data.when(
+            skipLoadingOnReload: true, // يبقى الطفل حيث كان من الشاشة
             loading: () => const Center(child: CircularProgressIndicator()),
             error: (_, __) => const Center(child: Text('تعذّر تحميل الحصة')),
             data: (d) {

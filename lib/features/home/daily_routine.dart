@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
-import '../../core/widgets/celebration.dart';
+import '../../core/widgets/day_watch.dart';
 import '../../core/widgets/tactile.dart';
 import '../../data/providers.dart';
 import '../../domain/lesson.dart';
@@ -20,8 +20,7 @@ const dailyRoutineIds = [
 ];
 
 /// الدروس المعتمدة فقط، بترتيب اليوم (ما لم يُعتمد بعد لا يظهر).
-final dailyRoutineProvider =
-    FutureProvider.autoDispose<List<Lesson>>((ref) async {
+final dailyRoutineProvider = screenData<List<Lesson>>((ref) async {
   final out = <Lesson>[];
   final paused = ref.watch(pausedLessonsProvider);
   for (final id in dailyRoutineIds) {
@@ -40,6 +39,7 @@ class DailyRoutineStrip extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final evening = ref.watch(momentProvider).part.dark;
     final list = ref.watch(dailyRoutineProvider).valueOrNull ?? const [];
     if (list.isEmpty) return const SizedBox.shrink();
     return Padding(
@@ -72,6 +72,7 @@ class DailyRoutineStrip extends ConsumerWidget {
                 label: 'ركن الاستماع',
                 emoji: '🌙',
                 night: true,
+                calls: evening,
                 onTap: () => context.push('/listen'),
               ),
           ],
@@ -88,6 +89,7 @@ class _Circle extends StatelessWidget {
     required this.emoji,
     required this.onTap,
     this.night = false,
+    this.calls = false,
   });
 
   final Key tapKey;
@@ -95,6 +97,9 @@ class _Circle extends StatelessWidget {
   final String emoji;
   final VoidCallback onTap;
   final bool night;
+
+  /// يتنفّس ليلفت الطفل.
+  final bool calls;
 
   @override
   Widget build(BuildContext context) => Expanded(
@@ -106,7 +111,7 @@ class _Circle extends StatelessWidget {
             radius: 30,
             onTap: onTap,
             child: Breathing(
-              amount: night && DayPart.now.dark ? 0.09 : 0,
+              amount: calls ? 0.09 : 0,
               child: Container(
                 height: 52,
                 margin: const EdgeInsets.symmetric(horizontal: 3),

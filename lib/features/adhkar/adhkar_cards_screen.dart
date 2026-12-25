@@ -33,8 +33,8 @@ final _audioAssetsProvider = FutureProvider<Set<String>>((ref) async {
 });
 
 /// بطاقات الأذكار للفئة: من دروس قسم «أذكاري» المعتمدة فقط.
-final adhkarCardsProvider = FutureProvider.autoDispose
-    .family<List<AdhkarCard>, AgeBand>((ref, band) async {
+final adhkarCardsProvider =
+    screenDataFor<List<AdhkarCard>, AgeBand>((ref, band) async {
   final lessons = await ref.watch(
       sectionLessonsProvider((section: SectionIds.adhkar, band: band)).future);
   final repo = ref.watch(hadithRepositoryProvider);

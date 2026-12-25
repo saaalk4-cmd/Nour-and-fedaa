@@ -7,8 +7,7 @@ import '../../domain/course_level.dart';
 import '../../domain/course_session.dart';
 import '../../domain/trial_summary.dart';
 
-final trialSummaryProvider =
-    FutureProvider.autoDispose.family<TrialSummary, int>((ref, id) async {
+final trialSummaryProvider = screenDataFor<TrialSummary, int>((ref, id) async {
   final child = await ref.watch(childRepositoryProvider).byId(id);
   if (child == null) throw StateError('الطفل غير موجود');
   final progress = ref.watch(progressRepositoryProvider);

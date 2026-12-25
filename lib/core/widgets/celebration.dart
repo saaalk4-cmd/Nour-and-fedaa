@@ -416,9 +416,10 @@ enum DayPart {
 /// فانوس الاستقبال في الرئيسية: يلوّح الصبح، ويشاور على حصة اليوم الظهر،
 /// ويحكي بالمساء، وينام بالليل. لو لمسه الطفل بالليل يصحى ويلوّح له شوية.
 class GreetingMascot extends StatefulWidget {
-  const GreetingMascot({super.key, this.size = 100});
+  const GreetingMascot({super.key, this.size = 100, required this.part});
 
   final double size;
+  final DayPart part;
 
   @override
   State<GreetingMascot> createState() => _GreetingMascotState();
@@ -429,7 +430,7 @@ class _GreetingMascotState extends State<GreetingMascot> {
   Timer? _sleepAgain;
 
   void _tapped() {
-    if (DayPart.now != DayPart.night) return;
+    if (widget.part != DayPart.night) return;
     setState(() => _awake = true);
     _sleepAgain?.cancel();
     if (!Mascot.animate) return;
@@ -446,7 +447,7 @@ class _GreetingMascotState extends State<GreetingMascot> {
 
   @override
   Widget build(BuildContext context) {
-    final pose = switch (DayPart.now) {
+    final pose = switch (widget.part) {
       DayPart.morning => MascotPose.wave,
       DayPart.noon => MascotPose.point,
       DayPart.evening => MascotPose.explain,

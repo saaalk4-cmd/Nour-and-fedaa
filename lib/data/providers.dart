@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/widgets/day_watch.dart';
 import 'models/child.dart';
 import 'models/parent_account.dart';
 import 'repositories/account_repository.dart';
@@ -42,6 +43,20 @@ import '../domain/story_shelf.dart';
 import 'sync/cloud_store.dart';
 import 'sync/sync_service.dart';
 
+/// ما تنتظره شاشة ويُنسى حين تُغلق. وما بدأ حسابه يتمّ ولو غادرها الطفل قبله: لو
+/// أُهمل في منتصفه ثم راقب شيئًا لبقي في الذاكرة، ولأسقط الحساب الذي حلّ محله،
+/// فتقف الشاشة على ما فيها.
+AutoDisposeFutureProvider<T> screenData<T>(
+        Future<T> Function(AutoDisposeFutureProviderRef<T> ref) load) =>
+    FutureProvider.autoDispose(
+        (ref) => load(ref).whenComplete(ref.keepAlive().close));
+
+/// [screenData] لطفل بعينه، أو سورة، أو قسم.
+AutoDisposeFutureProviderFamily<T, Of> screenDataFor<T, Of>(
+        Future<T> Function(AutoDisposeFutureProviderRef<T> ref, Of of) load) =>
+    FutureProvider.autoDispose
+        .family((ref, of) => load(ref, of).whenComplete(ref.keepAlive().close));
+
 final childRepositoryProvider = Provider((_) => ChildRepository());
 final settingsRepositoryProvider = Provider((_) => SettingsRepository());
 final lessonRepositoryProvider = Provider((_) => LessonRepository());
@@ -73,7 +88,10 @@ final childrenProvider = FutureProvider<List<Child>>(
 /// الطفل المختار حاليًا (null = لم يُختر بعد).
 final selectedChildIdProvider = StateProvider<int?>((_) => null);
 
+/// بيانات الطفل المختار. تتجدد كل يوم، ومعها كل ما يُحسب له: عمره وفئته، ومراجعته،
+/// ومناسبة اليوم.
 final selectedChildProvider = FutureProvider<Child?>((ref) async {
+  ref.eachDay();
   final id = ref.watch(selectedChildIdProvider);
   if (id == null) return null;
   return ref.watch(childRepositoryProvider).byId(id);
@@ -145,8 +163,8 @@ final limitReachedProvider = Provider<bool>((ref) {
 });
 
 /// دروس قسم معيّن للفئة المحددة.
-final sectionLessonsProvider = FutureProvider.autoDispose
-    .family<List<Lesson>, ({String section, AgeBand band})>(
+final sectionLessonsProvider =
+    screenDataFor<List<Lesson>, ({String section, AgeBand band})>(
   (ref, k) async {
     final paused = ref.watch(pausedLessonsProvider);
     return [
@@ -170,14 +188,14 @@ Future<List<String>> reviewsToday(Ref ref, Child child) async {
 }
 
 /// ما بقي من مراجعة اليوم للطفل المختار.
-final dueReviewProvider = FutureProvider.autoDispose<List<String>>((ref) async {
+final dueReviewProvider = screenData<List<String>>((ref) async {
   final child = await ref.watch(selectedChildProvider.future);
   if (child == null) return const [];
   return reviewsToday(ref, child);
 });
 
 /// أسئلة المراهق لولي أمره وردودها، على هذا الهاتف فقط.
-final questionBoxProvider = FutureProvider.autoDispose.family<QuestionBox, int>(
+final questionBoxProvider = screenDataFor<QuestionBox, int>(
     (ref, childId) async => QuestionBox.decode(await ref
         .watch(settingsRepositoryProvider)
         .read(QuestionBox.key(childId))));
@@ -209,8 +227,8 @@ final bandSurahsProvider =
 });
 
 /// «سماء حفظي» لطفل بعينه: نور كل سورة وختمها، وما يُراجَع منها اليوم.
-final hifzSkyProvider =
-    FutureProvider.autoDispose.family<HifzSky, int>((ref, childId) async {
+final hifzSkyProvider = screenDataFor<HifzSky, int>((ref, childId) async {
+  ref.eachDay();
   final child = await ref.watch(childRepositoryProvider).byId(childId);
   CourseSession? today;
   if (child != null) {
@@ -276,7 +294,7 @@ final hadithRepositoryProvider = Provider((_) => HadithRepository());
 final storyRepositoryProvider = Provider((_) => StoryRepository());
 
 /// القصص المعتمدة للفئة فقط: المسودات لا تصل للأطفال.
-final storiesProvider = FutureProvider.autoDispose.family<List<Story>, AgeBand>(
+final storiesProvider = screenDataFor<List<Story>, AgeBand>(
   (ref, band) async {
     final paused = ref.watch(pausedStoriesProvider);
     return [
@@ -287,7 +305,7 @@ final storiesProvider = FutureProvider.autoDispose.family<List<Story>, AgeBand>(
 );
 
 /// ما يجده الطفل المختار في «ركن الاستماع». إن أخفى الأهل «قرآني» بقيت له القصص.
-final listeningShelfProvider = FutureProvider.autoDispose<ListeningShelf>(
+final listeningShelfProvider = screenData<ListeningShelf>(
   (ref) async {
     final child = await ref.watch(selectedChildProvider.future);
     if (child == null) return const ListeningShelf();
@@ -313,18 +331,18 @@ final listeningShelfProvider = FutureProvider.autoDispose<ListeningShelf>(
 );
 
 /// القصص التي أتمّها الطفل (للعلامة على غلافها وتقرير ولي الأمر).
-final storyShelfProvider = FutureProvider.autoDispose.family<StoryShelf, int>(
+final storyShelfProvider = screenDataFor<StoryShelf, int>(
   (ref, childId) async => StoryShelf.decode(await ref
       .watch(settingsRepositoryProvider)
       .read(StoryShelf.key(childId))),
 );
 
 /// كل القصص مع المسودات، لمعاينة المراجع.
-final allStoriesProvider = FutureProvider.autoDispose<List<Story>>(
+final allStoriesProvider = screenData<List<Story>>(
   (ref) => ref.watch(storyRepositoryProvider).all(),
 );
 
-final storyProvider = FutureProvider.autoDispose.family<Story, String>(
+final storyProvider = screenDataFor<Story, String>(
   (ref, id) => ref.watch(storyRepositoryProvider).byId(id),
 );
 
@@ -350,8 +368,9 @@ final sessionRepositoryProvider = Provider(
     (ref) => SessionRepository(paused: ref.watch(pausedLessonsProvider)));
 
 /// حصة اليوم للطفل المختار مع الدروس التي أتمّها (null = لا منهج لفئته بعد).
-final todaySessionProvider = FutureProvider.autoDispose<
-    ({CourseSession session, Set<String> done, int total})?>((ref) async {
+final todaySessionProvider =
+    screenData<({CourseSession session, Set<String> done, int total})?>(
+        (ref) async {
   final child = await ref.watch(selectedChildProvider.future);
   if (child == null) return null;
   final all = await ref.watch(sessionRepositoryProvider).forChild(child);
@@ -366,7 +385,7 @@ final todaySessionProvider = FutureProvider.autoDispose<
 });
 
 /// أتمّ الطفل آخر مستوى في المنهج، فلا حصة جديدة بعده.
-final courseDoneProvider = FutureProvider.autoDispose<bool>((ref) async {
+final courseDoneProvider = screenData<bool>((ref) async {
   final child = await ref.watch(selectedChildProvider.future);
   if (child == null || child.course().next != null) return false;
   final all = await ref.watch(sessionRepositoryProvider).forChild(child);
@@ -379,8 +398,8 @@ final courseDoneProvider = FutureProvider.autoDispose<bool>((ref) async {
 });
 
 /// الطفل خلّص كل حصص مستواه، والمستوى اللي بعده جاهز (null = لسه).
-final levelUpProvider = FutureProvider.autoDispose<
-    ({Child child, CourseLevel from, CourseLevel to})?>((ref) async {
+final levelUpProvider =
+    screenData<({Child child, CourseLevel from, CourseLevel to})?>((ref) async {
   final child = await ref.watch(selectedChildProvider.future);
   if (child == null) return null;
   final repo = ref.watch(sessionRepositoryProvider);
@@ -400,7 +419,7 @@ final levelUpProvider = FutureProvider.autoDispose<
 });
 
 /// حصة بعينها برقمها.
-final sessionByNumberProvider = FutureProvider.autoDispose.family<
+final sessionByNumberProvider = screenDataFor<
     ({
       CourseSession session,
       Set<String> done,
@@ -433,8 +452,7 @@ final sessionByNumberProvider = FutureProvider.autoDispose.family<
 
 /// منهج الفئة كاملًا للطفل المختار مع ما أتمّه (لخريطة المنهج).
 final courseMapProvider =
-    FutureProvider.autoDispose<({List<CourseSession> all, Set<String> done})?>(
-        (ref) async {
+    screenData<({List<CourseSession> all, Set<String> done})?>((ref) async {
   final child = await ref.watch(selectedChildProvider.future);
   if (child == null) return null;
   final all = await ref.watch(sessionRepositoryProvider).forChild(child);
@@ -461,13 +479,15 @@ final reminderServiceProvider = Provider((ref) => ReminderService(
 final reminderSettingsProvider = FutureProvider<ReminderSettings>(
     (ref) => ref.watch(settingsRepositoryProvider).reminderSettings());
 
-/// إعادة جدولة التذكيرات مرة عند فتح التطبيق (تُقرأ في الرئيسية).
-final reminderBootProvider = FutureProvider<void>(
-    (ref) async => ref.read(reminderServiceProvider).refresh());
+/// إعادة جدولة التذكيرات عند فتح التطبيق، وكل يوم وهو مفتوح (تُقرأ في الرئيسية).
+final reminderBootProvider = FutureProvider<void>((ref) async {
+  ref.eachDay();
+  await ref.read(reminderServiceProvider).refresh();
+});
 
 /// تحدّي الأسرة لهذا الأسبوع (null = لا أطفال).
-final familyChallengeProvider =
-    FutureProvider.autoDispose<FamilyChallenge?>((ref) async {
+final familyChallengeProvider = screenData<FamilyChallenge?>((ref) async {
+  ref.eachDay();
   final kids = await ref.watch(childRepositoryProvider).all();
   if (kids.isEmpty) return null;
   final since = weekStart(DateTime.now());
@@ -498,9 +518,12 @@ Future<void> flushReports(Ref ref) async {
   } catch (_) {/* يُعاد عند الفتح التالي */}
 }
 
-final reportsBootProvider = FutureProvider<void>((ref) => flushReports(ref));
+final reportsBootProvider = FutureProvider<void>((ref) {
+  ref.eachDay();
+  return flushReports(ref);
+});
 
-/// يجلب content/flags مرة عند فتح الرئيسية، ويحدّث الموقوف لو اتغيّر.
+/// يجلب content/flags عند فتح الرئيسية وكل يوم، ويحدّث الموقوف لو اتغيّر.
 /// صامت: بلا إنترنت أو بلا حساب يبقى آخر ما وصل.
 Future<void> refreshContentPause(Ref ref) async {
   final sync = ref.read(syncServiceProvider);
@@ -515,12 +538,15 @@ Future<void> refreshContentPause(Ref ref) async {
   } catch (_) {/* يُعاد عند الفتح التالي */}
 }
 
-final contentPauseBootProvider =
-    FutureProvider<void>((ref) => refreshContentPause(ref));
+final contentPauseBootProvider = FutureProvider<void>((ref) {
+  ref.eachDay();
+  return refreshContentPause(ref);
+});
 
-/// يحفظ نص وتلاوة سور حصة اليوم والتالية على الهاتف (عند فتح الرئيسية)، ثم نص
-/// سور «سماء حفظي» كلها مرة واحدة. صامت: أي فشل يُترك للمرة القادمة.
+/// يحفظ نص وتلاوة سور حصة اليوم والتالية على الهاتف (عند فتح الرئيسية وكل يوم)،
+/// ثم نص سور «سماء حفظي» كلها مرة واحدة. صامت: أي فشل يُترك للمرة القادمة.
 final offlinePrefetchProvider = FutureProvider<int>((ref) async {
+  ref.eachDay();
   try {
     final child = await ref.read(selectedChildProvider.future);
     if (child == null) return 0;

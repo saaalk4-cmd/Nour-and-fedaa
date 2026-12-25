@@ -51,7 +51,7 @@ class ToddlerHome extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const GreetingMascot(size: 76),
+                  GreetingMascot(size: 76, part: DayPart.now),
                   const SizedBox(width: 6),
                   Flexible(
                     child: Container(

@@ -59,8 +59,7 @@ class Achievements {
   final int? hifzChild;
 }
 
-final achievementsProvider =
-    FutureProvider.autoDispose<Achievements>((ref) async {
+final achievementsProvider = screenData<Achievements>((ref) async {
   final child = await ref.watch(selectedChildProvider.future);
   if (child == null) return const Achievements();
   final done = await ref.watch(progressRepositoryProvider).completed(child.id);
@@ -149,6 +148,7 @@ class AchievementsScreen extends ConsumerWidget {
         // العنوان في الوسط: الشمس على الجانب.
         sunX: 0.13,
         child: a.when(
+          skipLoadingOnReload: true,
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (_, __) => Center(
               child: Text('تعذّر التحميل', style: TextStyle(color: ink))),

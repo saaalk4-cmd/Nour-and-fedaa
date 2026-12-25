@@ -16,8 +16,7 @@ import '../../domain/occasions.dart';
 
 /// مناسبة اليوم للطفل المختار: معتمدة لفئته وغير موقوفة، وإلا null.
 final todayOccasionProvider =
-    FutureProvider.autoDispose<({Occasion occasion, HijriDate date})?>(
-        (ref) async {
+    screenData<({Occasion occasion, HijriDate date})?>((ref) async {
   final child = await ref.watch(selectedChildProvider.future);
   if (child == null) return null;
   final band = child.band();

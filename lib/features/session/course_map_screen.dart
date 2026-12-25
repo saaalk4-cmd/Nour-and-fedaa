@@ -34,6 +34,7 @@ class CourseMapScreen extends ConsumerWidget {
             title: const Text('خريطة المنهج'),
           ),
           body: data.when(
+            skipLoadingOnReload: true, // يبقى الطفل حيث كان من الخريطة
             loading: () => const Center(child: CircularProgressIndicator()),
             error: (_, __) => const Center(child: Text('تعذّر تحميل المنهج')),
             data: (d) {

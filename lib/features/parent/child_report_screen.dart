@@ -107,8 +107,7 @@ class ChildReport {
   int get weekMinutes => days.fold(0, (s, d) => s + d.$2);
 }
 
-final childReportProvider =
-    FutureProvider.autoDispose.family<ChildReport, int>((ref, id) async {
+final childReportProvider = screenDataFor<ChildReport, int>((ref, id) async {
   final child = await ref.watch(childRepositoryProvider).byId(id);
   if (child == null) throw StateError('الطفل غير موجود');
   final usage = await ref.watch(usageRepositoryProvider).lastDays(id, 7);
@@ -205,6 +204,7 @@ class ChildReportScreen extends ConsumerWidget {
           backgroundColor: const Color(0xFFF6F1E7),
           title: const Text('تقرير الأسبوع')),
       body: async.when(
+        skipLoadingOnReload: true,
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, __) => const Center(child: Text('تعذّر تحميل التقرير')),
         data: (r) => _body(context, ref, r),

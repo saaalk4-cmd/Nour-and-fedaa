@@ -19,8 +19,7 @@ const _orangeLight = Color(0xFFF2A766);
 
 String qaidaKey(int childId) => 'qaida_$childId';
 
-final qaidaProgressProvider =
-    FutureProvider.autoDispose<QaidaProgress>((ref) async {
+final qaidaProgressProvider = screenData<QaidaProgress>((ref) async {
   final id = ref.watch(selectedChildIdProvider);
   if (id == null) return const QaidaProgress({});
   return QaidaProgress.decode(

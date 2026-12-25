@@ -30,8 +30,7 @@ Future<Map<String, SkillStat>> sectionStats(Ref ref, Child child) async {
 
 /// «مساراتي» في رئيسية المراهقين: كل قسم، ومعه الأقسام التي تُفتح من داخله.
 /// تتحدّث وحدها بعد كل درس (يتغيّر الطفل المختار).
-final trackProgressProvider =
-    FutureProvider.autoDispose<Map<String, SkillStat>>((ref) async {
+final trackProgressProvider = screenData<Map<String, SkillStat>>((ref) async {
   final child = await ref.watch(selectedChildProvider.future);
   if (child == null) return const {};
   final stats = await sectionStats(ref, child);
