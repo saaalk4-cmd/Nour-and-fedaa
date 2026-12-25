@@ -365,6 +365,19 @@ final todaySessionProvider = FutureProvider.autoDispose<
   return (session: today, done: done, total: all.length);
 });
 
+/// أتمّ الطفل آخر مستوى في المنهج، فلا حصة جديدة بعده.
+final courseDoneProvider = FutureProvider.autoDispose<bool>((ref) async {
+  final child = await ref.watch(selectedChildProvider.future);
+  if (child == null || child.course().next != null) return false;
+  final all = await ref.watch(sessionRepositoryProvider).forChild(child);
+  final done = {
+    for (final (id, _)
+        in await ref.watch(progressRepositoryProvider).completed(child.id))
+      id
+  };
+  return all.isNotEmpty && all.every((s) => s.isDone(done));
+});
+
 /// الطفل خلّص كل حصص مستواه، والمستوى اللي بعده جاهز (null = لسه).
 final levelUpProvider = FutureProvider.autoDispose<
     ({Child child, CourseLevel from, CourseLevel to})?>((ref) async {

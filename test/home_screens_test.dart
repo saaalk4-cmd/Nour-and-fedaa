@@ -32,6 +32,7 @@ Child _childBornYearsAgo(int years) => Child(
 Future<void> _show(WidgetTester t, Widget home,
     {List<String> dueIds = const [],
     CourseSession? today,
+    bool courseDone = false,
     NextLesson? next}) async {
   t.view.physicalSize = const Size(1080, 2200);
   t.view.devicePixelRatio = 2.5;
@@ -44,6 +45,7 @@ Future<void> _show(WidgetTester t, Widget home,
       todaySessionProvider.overrideWith((_) async => today == null
           ? null
           : (session: today, done: {today.lessons.first}, total: 70)),
+      courseDoneProvider.overrideWith((_) async => courseDone),
       if (next != null) nextLessonProvider.overrideWith((_) async => next),
     ],
     child: MaterialApp(
@@ -163,6 +165,22 @@ void main() {
     expect(t.takeException(), isNull);
   });
 
+  testWidgets('whoever finished the course is not given its last session again',
+      (t) async {
+    const last =
+        CourseSession(n: 70, unit: 7, unitTitle: 'ختم جزء عمّ', lessons: ['a']);
+    await _show(t, homeForBand(_childBornYearsAgo(13), const {}),
+        today: last, courseDone: true, dueIds: const ['a']);
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('today_session_card')), findsNothing);
+    expect(find.text('حصة اليوم'), findsNothing);
+    expect(find.text('أتممت منهج براق كله!'), findsOneWidget);
+    // وما يفعله بعده: يثبّت حفظه، ويعود إلى أي حصة يريدها.
+    expect(find.byKey(const Key('course_done_hifz')), findsOneWidget);
+    expect(find.byKey(const Key('course_done_map')), findsOneWidget);
+    expect(t.takeException(), isNull);
+  });
+
   testWidgets('age 3 gets the toddler home', (t) async {
     await _show(t, homeForBand(_childBornYearsAgo(3), const {}));
     expect(find.byType(ToddlerHome), findsOneWidget);
@@ -209,6 +227,14 @@ void main() {
     expect(find.text('تحدّي الجمعة'), findsOneWidget);
     expect(find.text('تحدّي اليوم'), findsNothing);
     expect(find.text('2/3'), findsOneWidget);
+  });
+
+  testWidgets('the cards of the teen home do not touch', (t) async {
+    await _show(t, homeForBand(_childBornYearsAgo(13), const {}));
+    await t.pumpAndSettle();
+    final small = t.getRect(find.byKey(const Key('open_tadabbur')));
+    final next = t.getRect(find.byKey(const Key('family_challenge')));
+    expect(next.top - small.bottom, greaterThanOrEqualTo(10));
   });
 
   testWidgets('age 13 gets the teen home', (t) async {

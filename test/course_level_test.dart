@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:buraq/core/theme/app_theme.dart';
 import 'package:buraq/data/db/app_database.dart';
 import 'package:buraq/data/models/child.dart';
 import 'package:buraq/data/providers.dart';
@@ -9,12 +10,17 @@ import 'package:buraq/data/repositories/session_repository.dart';
 import 'package:buraq/data/sync/cloud_store.dart';
 import 'package:buraq/data/sync/sync_service.dart';
 import 'package:buraq/domain/age_band.dart';
+import 'package:buraq/features/home/level_up_card.dart';
 import 'package:buraq/features/parent/child_report_screen.dart';
 import 'package:buraq/domain/course_level.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+
+import 'helpers/app_font.dart';
 
 Future<void> _freshDevice() async {
   await AppDatabase.instance.close();
@@ -170,6 +176,40 @@ void main() {
     expect(await box.read(levelUpProvider.future), isNull);
   });
 
+  test('the last level ends the course, and no other level does', () async {
+    final repo = ChildRepository();
+    final id = await repo.add(ChildDraft(
+        nickname: 'م',
+        avatar: 'star',
+        birthYear: DateTime.now().year - 13,
+        birthMonth: 1));
+    final box = ProviderContainer();
+    addTearDown(box.dispose);
+    box.read(selectedChildIdProvider.notifier).state = id;
+    Future<bool> over() {
+      box.invalidate(selectedChildProvider);
+      return box.read(courseDoneProvider.future);
+    }
+
+    for (final level in [CourseLevel.murahiqun, CourseLevel.murahiqun2]) {
+      await repo.setCourseLevel(id, level);
+      expect(await over(), isFalse, reason: 'لم يبدأ ${level.label}');
+      final all = await SessionRepository().forLevel(level);
+      for (final s in all) {
+        for (final l in s.lessons) {
+          if (l == all.last.lessons.last) {
+            expect(await over(), isFalse, reason: 'بقي درس');
+          }
+          await ProgressRepository()
+              .complete(childId: id, lessonId: l, stars: 3);
+        }
+      }
+      expect(await over(), level == CourseLevel.murahiqun2);
+      expect(await box.read(levelUpProvider.future),
+          level == CourseLevel.murahiqun2 ? isNull : isNotNull);
+    }
+  });
+
   test('finishing kids 1 offers kids 2', () async {
     final repo = ChildRepository();
     final id = await repo.add(const ChildDraft(
@@ -204,5 +244,64 @@ void main() {
     final next = await SessionRepository().forLevel(CourseLevel.nashia2);
     expect(await box.read(levelUpProvider.future),
         next.isEmpty ? isNull : isNotNull);
+  });
+
+  group('the finished level card', () {
+    setUpAll(loadAppFont);
+    for (final width in [320.0, 360.0]) {
+      testWidgets('keeps the name of the level on one line at $width',
+          (t) async {
+        t.view.physicalSize = Size(width, 700);
+        t.view.devicePixelRatio = 1;
+        addTearDown(t.view.reset);
+        for (final from in CourseLevel.values) {
+          final to = from.next;
+          if (to == null) continue;
+          await t.pumpWidget(ProviderScope(
+            key: UniqueKey(),
+            overrides: [
+              levelUpProvider.overrideWith((_) async => (
+                    child: const Child(
+                        id: 1,
+                        nickname: 'ن',
+                        avatar: 'star',
+                        birthYear: 2020,
+                        birthMonth: 1),
+                    from: from,
+                    to: to
+                  )),
+            ],
+            child: MaterialApp(
+              theme: AppTheme.light(),
+              home: const Directionality(
+                textDirection: TextDirection.rtl,
+                child: Scaffold(
+                  body: Padding(
+                      padding: EdgeInsets.all(18), child: LevelUpCard()),
+                ),
+              ),
+            ),
+          ));
+          await t.pump();
+          await t.pump(const Duration(seconds: 1));
+          for (final (key, label) in [
+            ('level_up_title', from.label),
+            ('level_up_next', to.label)
+          ]) {
+            final p = t.renderObject<RenderParagraph>(find.descendant(
+                of: find.byKey(Key(key)), matching: find.byType(RichText)));
+            final at = p.text.toPlainText().indexOf(label);
+            expect(at, greaterThan(0), reason: label);
+            final lines = {
+              for (final b in p.getBoxesForSelection(TextSelection(
+                  baseOffset: at, extentOffset: at + label.length)))
+                b.top.round()
+            };
+            expect(lines, hasLength(1), reason: label);
+          }
+        }
+        expect(t.takeException(), isNull);
+      });
+    }
   });
 }

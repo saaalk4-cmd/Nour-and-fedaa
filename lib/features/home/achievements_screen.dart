@@ -65,18 +65,26 @@ final achievementsProvider =
   if (child == null) return const Achievements();
   final done = await ref.watch(progressRepositoryProvider).completed(child.id);
   final lessons = ref.watch(lessonRepositoryProvider);
-  final surahs = <String>{}, hadiths = <String>{};
+  final index = await ref.watch(hifzRepositoryProvider).index();
+  // السورة أو الحديث في أكثر من درس (تعليم ثم مراجعة) يُعدّ مرة واحدة.
+  final surahs = <String>{}, hadiths = <String>{}, told = <String>{};
   var other = 0;
   for (final (id, _) in done) {
+    if (index.names[index.of(id)] case final surah?) {
+      surahs.add(surah);
+      continue;
+    }
     try {
       final l = await lessons.byId(id);
-      final types = l.steps.map((s) => s.type).toSet();
-      if (types.contains(StepType.surah)) {
-        surahs.add(l.title);
-      } else if (types.contains(StepType.hadith)) {
-        hadiths.add(l.title);
-      } else {
+      final inLesson = [
+        for (final s in l.steps)
+          if (s.type == StepType.hadith) s.hadith!
+      ];
+      if (inLesson.isEmpty) {
         other++;
+      } else if (!told.containsAll(inLesson)) {
+        hadiths.add(l.title);
+        told.addAll(inLesson);
       }
     } catch (_) {/* درس لم يعد موجودًا */}
   }
@@ -410,26 +418,51 @@ class _Card extends StatelessWidget {
       );
 }
 
-class _Chips extends StatelessWidget {
+class _Chips extends StatefulWidget {
   const _Chips(this.items, {required this.color});
+
+  /// الأحدث أولًا.
   final List<String> items;
   final Color color;
 
   @override
-  Widget build(BuildContext context) => Wrap(
-        spacing: 8,
-        runSpacing: 8,
-        children: [
-          for (final t in items)
-            Chip(
-              label: Text(t,
-                  style: const TextStyle(
-                      color: AppColors.navy, fontWeight: FontWeight.w700)),
-              backgroundColor: color,
-              side: BorderSide.none,
-            ),
-        ],
-      );
+  State<_Chips> createState() => _ChipsState();
+}
+
+class _ChipsState extends State<_Chips> {
+  static const _name =
+      TextStyle(color: AppColors.navy, fontWeight: FontWeight.w700);
+
+  bool _all = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final n = widget.items.length;
+    // القائمة الطويلة أحدثها والباقي بضغطة، فلا تُبعد ما تحتها. ولا يُطوى اسم
+    // أو اسمان.
+    final shown = _all || n <= 10 ? n : 8;
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        for (final t in widget.items.take(shown))
+          Chip(
+            label: Text(t, style: _name),
+            backgroundColor: widget.color,
+            side: BorderSide.none,
+          ),
+        if (shown < n)
+          ActionChip(
+            label: Text('و${displayDigits(n - shown)} غيرها', style: _name),
+            avatar: const Icon(Icons.expand_more_rounded,
+                color: AppColors.navy, size: 20),
+            backgroundColor: Colors.white,
+            side: BorderSide(color: widget.color, width: 2),
+            onPressed: () => setState(() => _all = true),
+          ),
+      ],
+    );
+  }
 }
 
 /// لعبة لعبها الطفل: رمزها واسمها، ثم أفضل نجومه في كل مستوى بعلامات

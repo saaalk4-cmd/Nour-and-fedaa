@@ -5,6 +5,7 @@ import 'package:buraq/data/db/app_database.dart';
 import 'package:buraq/data/models/child.dart';
 import 'package:buraq/data/providers.dart';
 import 'package:buraq/data/repositories/child_repository.dart';
+import 'package:buraq/data/repositories/progress_repository.dart';
 import 'package:buraq/data/repositories/settings_repository.dart';
 import 'package:buraq/domain/game_report.dart';
 import 'package:buraq/domain/memory_game.dart';
@@ -65,6 +66,26 @@ void main() {
     expect(find.byKey(const Key('achievements_empty')), findsNothing);
     // لم يلعب شيئًا: لا بطاقة ألعاب.
     expect(find.byKey(const Key('achievements_games')), findsNothing);
+  });
+
+  testWidgets('a long list shows the newest, and the rest on a tap', (t) async {
+    final surahs = [for (var i = 1; i <= 20; i++) 'سورة رقم $i'];
+    await _show(t, Achievements(surahs: surahs));
+    expect(find.textContaining('من القرآن (20)'), findsOneWidget);
+    expect(find.text('سورة رقم 8'), findsOneWidget);
+    expect(find.text('سورة رقم 9'), findsNothing);
+    await t.tap(find.text('و12 غيرها'));
+    await t.pumpAndSettle();
+    for (final s in surahs) {
+      expect(find.text(s), findsOneWidget);
+    }
+    expect(find.textContaining('غيرها'), findsNothing);
+
+    // ما لا يزيد إلا قليلًا يظهر كله، فلا يُطوى اسم أو اسمان.
+    await t.pumpWidget(const SizedBox());
+    await _show(t, Achievements(surahs: surahs.sublist(0, 10)));
+    expect(find.text('سورة رقم 10'), findsOneWidget);
+    expect(find.textContaining('غيرها'), findsNothing);
   });
 
   testWidgets('the games card shows the stars of each level and progress',
@@ -145,6 +166,39 @@ void main() {
       final a = await c.read(achievementsProvider.future);
       expect([for (final g in a.games) g.id], ['wordsearch', 'memory']);
       expect(a.games.last.levels, [0, 2, 0]);
+    });
+
+    test('a surah or a hadith met in several lessons is counted once',
+        () async {
+      final id = await ChildRepository().add(ChildDraft(
+          nickname: 'نجمة',
+          avatar: 'star',
+          birthYear: DateTime.now().year - 13,
+          birthMonth: 1));
+      final day = DateTime(2026, 12, 1);
+      for (final (i, lesson) in [
+        'm2_s020_q', // سورة عبس
+        'm2_s022_q', // سورة عبس
+        'q_m_07', // التكوير
+        'm2_s061_q', // مراجعة: النبأ
+        'mr_salah_tahara', // لا صلاة بلا وضوء
+        'fq_m_01', // الطهارة قبل الصلاة، وفيه الحديث نفسه
+        'mr_iman_time', // نعمتان مغبون فيهما
+      ].indexed) {
+        await ProgressRepository().complete(
+            childId: id,
+            lessonId: lesson,
+            stars: 3,
+            now: day.add(Duration(hours: i)));
+      }
+      final c = ProviderContainer(
+          overrides: [selectedChildIdProvider.overrideWith((_) => id)]);
+      addTearDown(c.dispose);
+      final a = await c.read(achievementsProvider.future);
+      // الأحدث أولًا، والسورة باسمها لا باسم كل درس فيها.
+      expect(a.surahs, ['النبأ', 'التكوير', 'عبس']);
+      expect(a.hadiths, ['نعمتان مغبون فيهما', 'الطهارة قبل الصلاة']);
+      expect(a.otherLessons, 0);
     });
 
     test('«سماء حفظي» opens from here for readers, not for toddlers', () async {

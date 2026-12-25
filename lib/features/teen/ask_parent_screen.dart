@@ -192,7 +192,7 @@ class _Question extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 12),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 10, 8, 14),
+        padding: const EdgeInsetsDirectional.fromSTEB(16, 10, 8, 14),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

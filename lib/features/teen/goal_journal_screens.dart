@@ -73,7 +73,7 @@ class TeenGrowthCards extends ConsumerWidget {
     final progress = ref.watch(myGoalProgressProvider).valueOrNull ?? 0;
     final notes = ref.watch(tadabburProvider).valueOrNull?.entries.length ?? 0;
     return Padding(
-      padding: const EdgeInsets.only(top: 14),
+      padding: const EdgeInsets.symmetric(vertical: 14),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

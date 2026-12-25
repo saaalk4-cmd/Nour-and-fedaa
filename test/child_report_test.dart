@@ -215,17 +215,77 @@ void main() {
     await t.pumpWidget(screen(report(read)));
     await t.pumpAndSettle();
     expect(find.text('القصص المصوّرة: 2 من 7'), findsOneWidget);
-    expect(find.text('✓ ${read.first.title}'), findsOneWidget);
+    expect(find.text(read.first.title), findsOneWidget);
+    // العلامة صورة: «✓» ليست في خط التطبيق.
+    expect(find.textContaining('✓'), findsNothing);
     // عبرة آخر قصة ليتحدّث عنها ولي الأمر.
     expect(find.textContaining(read.last.title), findsWidgets);
     expect(t.widget<Text>(find.byKey(const Key('report_story_lesson'))).data,
         'العبرة: ${read.last.lesson}');
+
+    // من قرأ قصصًا كثيرة: آخرها، وعدد ما قبلها.
+    final many = [
+      for (final f in Directory('assets/content/stories').listSync())
+        Story.fromJsonString((f as File).readAsStringSync())
+    ].take(20).toList();
+    await t.pumpWidget(const SizedBox());
+    await t.pumpWidget(screen(report(many)));
+    await t.pumpAndSettle();
+    Finder inCard(String s) => find.descendant(
+        of: find.byKey(const Key('report_stories')), matching: find.text(s));
+    for (final (i, s) in many.reversed.indexed) {
+      expect(inCard(s.title), i < 6 ? findsOneWidget : findsNothing);
+    }
+    expect(inCard('و14 قصة غيرها'), findsOneWidget);
 
     await t.pumpWidget(const SizedBox());
     await t.pumpWidget(screen(report(const [])));
     await t.pumpAndSettle();
     expect(find.text('القصص المصوّرة: 0 من 7'), findsOneWidget);
     expect(find.byKey(const Key('report_story_lesson')), findsNothing);
+  });
+
+  testWidgets('an answer that is a picture is drawn, not typed', (t) async {
+    t.view.physicalSize = const Size(800, 3000);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(ProviderScope(
+      overrides: [
+        childReportProvider(1).overrideWith((_) async => ChildReport(
+              child: Child(
+                  id: 1,
+                  nickname: 'نجمة',
+                  avatar: 'star',
+                  birthYear: DateTime.now().year - 6,
+                  birthMonth: 1),
+              days: [
+                for (var i = 6; i >= 0; i--)
+                  (DateTime.now().subtract(Duration(days: i)), 0)
+              ],
+              bySection: const {},
+              recent: const [],
+              badges: const [],
+              askAbout: (
+                question: 'أين القمر؟',
+                answer: '🌙',
+                lesson: 'السماء'
+              ),
+            )),
+      ],
+      child: const MaterialApp(
+        home: Directionality(
+            textDirection: TextDirection.rtl,
+            child: ChildReportScreen(childId: 1)),
+      ),
+    ));
+    await t.pumpAndSettle();
+    final box = find.byKey(const Key('ask_about'));
+    // رمز في سطر كلام يظهر مربعًا فارغًا على هاتف قديم لا يعرفه.
+    expect(
+        find.descendant(of: box, matching: find.byType(Image)), findsOneWidget);
+    expect(find.descendant(of: box, matching: find.textContaining('الإجابة:')),
+        findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('الإجابة: 🌙')), findsOneWidget);
   });
 
   testWidgets('report screen shows the week, sections and the retake button',

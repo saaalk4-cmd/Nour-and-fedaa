@@ -180,6 +180,21 @@ void main() {
     await t.pump(const Duration(milliseconds: 300));
   }
 
+  testWidgets('says what a child writes stays on this phone', (t) async {
+    await phone(t, const ParentsCornerScreen());
+    final summary = find.byKey(const Key('privacy_summary'));
+    await t.scrollUntilVisible(summary, 300,
+        scrollable: find.byType(Scrollable).first);
+    final local = t
+        .widget<Text>(summary)
+        .data!
+        .split('\n')
+        .singleWhere((l) => l.contains('على هذا الهاتف فقط'));
+    for (final what in ['سمّعني', 'دفتره', 'أسئلته لك وردودك']) {
+      expect(local, contains(what));
+    }
+  });
+
   testWidgets('settings come first in the parents corner, no scrolling needed',
       (t) async {
     await phone(t, const ParentsCornerScreen());

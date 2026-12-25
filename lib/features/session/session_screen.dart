@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/tactile.dart';
+import '../../core/widgets/text_fit.dart';
 import '../../data/providers.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/course_session.dart';
@@ -219,22 +220,49 @@ class _LessonTile extends ConsumerWidget {
   final bool locked;
   final VoidCallback onTap;
 
+  /// اسم الدرس كله بأكبر خط لا تنقسم به كلمة منه ولا يزيد على ثلاثة أسطر.
+  /// والبطاقة تطول لما هو أطول، فلا يُقطع منه شيء.
+  Widget _name(String title) => LayoutBuilder(builder: (context, box) {
+        TextStyle style(double size) => TextStyle(
+            color: AppColors.navy.withValues(alpha: locked ? 0.5 : 1),
+            fontSize: size,
+            height: 1.25,
+            fontWeight: FontWeight.w800);
+        bool fits(double size) =>
+            title.split(' ').every(
+                (w) => textWidth(context, w, style(size)) <= box.maxWidth) &&
+            textHeight(context, title, style(size), box.maxWidth) <=
+                3.5 * textHeight(context, 'ا', style(size), box.maxWidth);
+        return Text(title,
+            style: style(const [23.0, 21.0, 19.0, 17.0, 16.0]
+                .firstWhere(fits, orElse: () => 15)));
+      });
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final lesson = ref.watch(lessonProvider(lessonId)).valueOrNull;
     final title =
         lesson != null && !lesson.textFreeForChild ? lesson.title : null;
+    // على هاتف ضيّق أو بخط كبير تصغر الصورة والزر، فيتسع المكان للعنوان.
+    final tight = title != null &&
+        MediaQuery.sizeOf(context).width <
+            MediaQuery.textScalerOf(context).scale(340);
+    final disc = tight ? 50.0 : 64.0;
     final Widget state = done
-        ? const _StateDisc(
-            color: AppColors.leaf, icon: Icons.check_rounded, label: 'تمّ')
+        ? _StateDisc(
+            color: AppColors.leaf,
+            icon: Icons.check_rounded,
+            label: 'تمّ',
+            size: disc)
         : locked
-            ? const _StateDisc(
-                color: Color(0xFFB9B2A5),
+            ? _StateDisc(
+                color: const Color(0xFFB9B2A5),
                 icon: Icons.lock_rounded,
-                label: 'مقفول')
+                label: 'مقفول',
+                size: disc)
             : next
-                ? const Breathing(child: PlayDisc(size: 64))
-                : const PlayDisc(size: 64);
+                ? Breathing(child: PlayDisc(size: disc))
+                : PlayDisc(size: disc);
     return Stack(
       clipBehavior: Clip.none,
       children: [
@@ -250,28 +278,19 @@ class _LessonTile extends ConsumerWidget {
           gradient: false,
           border: done ? AppColors.leaf : null,
           onTap: locked ? null : onTap,
-          child: SizedBox(
-            height: 150,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 150),
             child: Row(
               children: [
                 const SizedBox(width: 16),
                 Opacity(
                   opacity: locked ? 0.5 : 1,
-                  child: EmojiOrText(lesson?.icon ?? '⭐', size: 72),
+                  child:
+                      EmojiOrText(lesson?.icon ?? '⭐', size: tight ? 44 : 72),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
-                  child: title != null
-                      ? Text(title,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                              color: AppColors.navy
-                                  .withValues(alpha: locked ? 0.5 : 1),
-                              fontSize: 23,
-                              height: 1.25,
-                              fontWeight: FontWeight.w800))
-                      : const SizedBox.shrink(),
+                  child: title != null ? _name(title) : const SizedBox.shrink(),
                 ),
                 // مسافة تمنع العنوان من ملامسة الزر وهو ينبض.
                 const SizedBox(width: 10),
@@ -309,18 +328,22 @@ class _LessonTile extends ConsumerWidget {
 /// قرص الحالة: ✓ أخضر للدرس المكتمل، وقفل رمادي لما لم يُفتح بعد.
 class _StateDisc extends StatelessWidget {
   const _StateDisc(
-      {required this.color, required this.icon, required this.label});
+      {required this.color,
+      required this.icon,
+      required this.label,
+      required this.size});
 
   final Color color;
   final IconData icon;
   final String label;
+  final double size;
 
   @override
   Widget build(BuildContext context) => Semantics(
         label: label,
         child: Container(
-          width: 64,
-          height: 64,
+          width: size,
+          height: size,
           decoration: BoxDecoration(
             color: color,
             shape: BoxShape.circle,
@@ -332,7 +355,7 @@ class _StateDisc extends StatelessWidget {
                   offset: const Offset(0, 3)),
             ],
           ),
-          child: Icon(icon, color: Colors.white, size: 38),
+          child: Icon(icon, color: Colors.white, size: size * 0.6),
         ),
       );
 }

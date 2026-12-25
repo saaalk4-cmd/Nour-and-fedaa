@@ -145,6 +145,13 @@ void main() {
       expect(find.text('الثاني'), findsNothing);
     });
 
+    testWidgets('reads words clear of the edges of the card', (t) async {
+      await open(t, const AskParentScreen(), box: asked(['لماذا نصوم؟']));
+      final card = t.getRect(find.byKey(const Key('question_0')));
+      final words = t.getRect(find.text('لماذا نصوم؟'));
+      expect(card.right - words.right, greaterThanOrEqualTo(16));
+    });
+
     testWidgets('is told where to go when it cannot wait', (t) async {
       await open(t, const AskParentScreen());
       expect(at('ask_urgent'), findsOneWidget);

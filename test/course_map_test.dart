@@ -1,14 +1,19 @@
+import 'dart:io';
+
 import 'package:buraq/core/theme/app_theme.dart';
 import 'package:buraq/data/providers.dart';
 import 'package:buraq/domain/course_session.dart';
+import 'package:buraq/domain/lesson.dart';
 import 'package:buraq/features/session/course_map_screen.dart';
 import 'package:buraq/features/session/session_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:buraq/features/onboarding/ready_screen.dart';
 
+import 'helpers/app_font.dart';
 import 'helpers/emoji_finder.dart';
 
 List<CourseSession> _course() => [
@@ -120,7 +125,99 @@ Future<void> _showSession(WidgetTester t,
   await t.pumpAndSettle();
 }
 
+/// أطول أسماء الدروس في حصص من يقرؤون، وما فيه أطول الكلمات.
+List<Lesson> _longTitles() {
+  final all = <String, Lesson>{};
+  for (final f in Directory('assets/content/sessions').listSync()) {
+    if (f.path.contains('buraem')) continue;
+    for (final s
+        in CourseSession.listFromJsonString((f as File).readAsStringSync())) {
+      for (final id in s.lessons) {
+        final l = Lesson.fromJsonString(
+            File('assets/content/lessons/$id.json').readAsStringSync());
+        all[l.title] ??= l;
+      }
+    }
+  }
+  int word(Lesson l) =>
+      l.title.split(' ').fold(0, (a, w) => w.length > a ? w.length : a);
+  final titles = all.values.toList();
+  return {
+    ...(titles..sort((a, b) => b.title.length - a.title.length)).take(24),
+    ...(titles..sort((a, b) => word(b) - word(a))).take(16),
+  }.toList();
+}
+
 void sessionDoneTests() {
+  group('the lesson tile', () {
+    setUpAll(loadAppFont);
+    for (final (width, scale) in [(360.0, 1.0), (320.0, 1.0), (360.0, 1.3)]) {
+      testWidgets('shows its whole title at $width wide, text x$scale',
+          (t) async {
+        t.view.physicalSize = Size(width, 900);
+        t.view.devicePixelRatio = 1;
+        t.platformDispatcher.textScaleFactorTestValue = scale;
+        addTearDown(t.view.reset);
+        addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+        final wrong = <String>[];
+        final lessons = _longTitles();
+        for (var i = 0; i + 1 < lessons.length; i += 2) {
+          final pair = [lessons[i], lessons[i + 1]];
+          await t.pumpWidget(ProviderScope(
+            key: UniqueKey(),
+            overrides: [
+              sessionByNumberProvider(5).overrideWith((_) async => (
+                    session: CourseSession(
+                        n: 5,
+                        unit: 1,
+                        unitTitle: 'u',
+                        lessons: [for (final l in pair) l.id]),
+                    done: <String>{},
+                    total: 70,
+                    textFree: false,
+                    unitDone: false
+                  )),
+              for (final l in pair)
+                lessonProvider(l.id).overrideWith((_) async => l),
+            ],
+            child: MaterialApp(
+              theme: AppTheme.light(),
+              home: const Directionality(
+                  textDirection: TextDirection.rtl,
+                  child: SessionScreen(number: 5)),
+            ),
+          ));
+          await t.pump();
+          await t.pump(const Duration(seconds: 1));
+          for (final (n, l) in pair.indexed) {
+            final tile = find.byKey(Key('session_lesson_$n'));
+            final words = find.descendant(
+                of: tile,
+                matching: find.descendant(
+                    of: find.text(l.title), matching: find.byType(RichText)));
+            final p = t.renderObject<RenderParagraph>(words);
+            bool broken(Match m) =>
+                {
+                  for (final b in p.getBoxesForSelection(
+                      TextSelection(baseOffset: m.start, extentOffset: m.end)))
+                    b.top.round()
+                }.length >
+                1;
+            final inside = t.getRect(tile).contains(t.getTopLeft(words)) &&
+                t.getRect(tile).contains(t.getBottomLeft(words));
+            if (p.didExceedMaxLines) wrong.add('مقطوع: ${l.title}');
+            if (!inside) wrong.add('خارج البطاقة: ${l.title}');
+            if (RegExp(r'\S+').allMatches(l.title).any(broken)) {
+              wrong.add('كلمة منقسمة: ${l.title}');
+            }
+          }
+          expect(t.takeException(), isNull);
+        }
+        expect(wrong, isEmpty);
+      });
+    }
+  });
+
   testWidgets('no celebration while a lesson is left', (t) async {
     await _showSession(t, done: {'a'}, total: 70);
     expect(find.byKey(const Key('session_done')), findsNothing);

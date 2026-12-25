@@ -330,7 +330,13 @@ class ChildReportScreen extends ConsumerWidget {
                   const SizedBox(height: 6),
                   Text(r.askAbout!.question, style: t.titleSmall),
                   const SizedBox(height: 6),
-                  Text('الإجابة: ${r.askAbout!.answer}', style: t.bodyMedium),
+                  // الرمز صورة، فيقول قارئ الشاشة اسمه مع الجملة.
+                  Semantics(
+                    label: 'الإجابة: ${r.askAbout!.answer}',
+                    excludeSemantics: true,
+                    child: EmojiText('الإجابة: ${r.askAbout!.answer}',
+                        style: t.bodyMedium),
+                  ),
                 ],
               ),
             ),
@@ -670,10 +676,21 @@ Widget _hifzCard(
   );
 }
 
-/// القصص التي أتمّها، وعبرة آخرها ليتحدّث عنها ولي الأمر مع طفله.
+/// القصص التي أتمّها (آخرها، وعدد ما قبلها)، وعبرة الأخيرة ليتحدّث عنها ولي
+/// الأمر مع طفله.
 Widget _storiesCard(TextTheme t, ChildReport r) {
   final read = r.storiesRead;
   final last = read.isEmpty ? null : read.last;
+  // لا يُطوى أقل من ثلاث: مكانها مكان السطر الذي يقول إنها طُويت.
+  final shown = read.length > 8 ? 6 : read.length;
+  Widget chip(Widget child) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+        decoration: BoxDecoration(
+          color: const Color(0xFFEAF6E6),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: child,
+      );
   return _Card(
     emoji: '📖',
     title:
@@ -690,16 +707,20 @@ Widget _storiesCard(TextTheme t, ChildReport r) {
             spacing: 6,
             runSpacing: 6,
             children: [
-              for (final s in read.reversed)
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFEAF6E6),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Text('✓ ${s.title}', style: t.labelMedium),
-                ),
+              for (final s in read.reversed.take(shown))
+                chip(Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.check_rounded,
+                        size: 16, color: Color(0xFF3E7D2C)),
+                    const SizedBox(width: 4),
+                    Flexible(child: Text(s.title, style: t.labelMedium)),
+                  ],
+                )),
+              if (read.length > shown)
+                chip(Text(
+                    'و${counted(read.length - shown, 'قصة', 'قصتان', 'قصص', 'قصة')} غيرها',
+                    style: t.labelMedium)),
             ],
           ),
           if (last.lesson case final lesson?) ...[

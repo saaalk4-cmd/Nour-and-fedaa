@@ -238,6 +238,9 @@ class TodaySessionCard extends ConsumerWidget {
     if (ref.watch(levelUpProvider).valueOrNull != null) {
       return const LevelUpCard();
     }
+    if (ref.watch(courseDoneProvider).valueOrNull ?? false) {
+      return const CourseDoneCard();
+    }
     final today = ref.watch(todaySessionProvider).valueOrNull;
     if (today == null) return const SizedBox.shrink();
     final s = today.session;
