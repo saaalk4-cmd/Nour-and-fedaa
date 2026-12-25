@@ -6,6 +6,7 @@ import '../../core/widgets/celebration.dart';
 import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/more_below.dart';
 import '../../core/widgets/sound_ring.dart';
+import '../../core/widgets/text_fit.dart';
 import '../../data/providers.dart';
 import '../../data/quran/quran_player.dart';
 import '../../data/quran/quran_source.dart';
@@ -169,10 +170,18 @@ class _AyahCardState extends ConsumerState<AyahCard> {
         const SizedBox(height: 6),
         Semantics(
           hint: 'الكلمات الملوّنة: ${marked.join(' ')}',
-          child: Text.rich(
-            ayahSpan(a, widget.step.words, span: widget.step.span),
-            key: const Key('ayah_text'),
-            textAlign: TextAlign.center,
+          child: LayoutBuilder(
+            builder: (context, room) => Text.rich(
+              ayahSpan(a, widget.step.words,
+                  span: widget.step.span,
+                  numberApart: textWidth(
+                          context,
+                          '${ayahTokens(a.text).last.text}\u00A0${_number(a)}',
+                          _ayahStyle) >
+                      room.maxWidth),
+              key: const Key('ayah_text'),
+              textAlign: TextAlign.center,
+            ),
           ),
         ),
       ],
@@ -180,18 +189,22 @@ class _AyahCardState extends ConsumerState<AyahCard> {
   }
 }
 
+const _ayahStyle = TextStyle(
+    fontFamily: 'AmiriQuran', fontSize: 30, height: 2.1, color: AppColors.navy);
+
+String _number(Ayah a) => '﴿${displayDigits(a.numberInSurah)}﴾';
+
 /// نص الآية بخط المصحف ورقمها، وكلمات [words] ملوّنة. المسافة بين كلمتين
 /// ملوّنتين متتاليتين تتلوّن معهما فيظهر المثال قطعة واحدة.
 ///
 /// [span]: مقطع من الآية (أول كلمة وآخرها) يُعرض وحده، و«…» مكان المحذوف،
 /// ولا يُكتب رقم الآية إلا إذا وصل المقطع إلى آخرها. علامات الوقف بعد آخر
 /// كلمة في المقطع تبقى معها.
-TextSpan ayahSpan(Ayah a, List<int> words, {(int, int)? span}) {
-  const base = TextStyle(
-      fontFamily: 'AmiriQuran',
-      fontSize: 30,
-      height: 2.1,
-      color: AppColors.navy);
+///
+/// [numberApart]: السطر أضيق من آخر كلمة ورقم الآية معًا (بأكبر خط)، فينزل الرقم
+/// وحده كاملًا بدل أن ينكسر من وسطه.
+TextSpan ayahSpan(Ayah a, List<int> words,
+    {(int, int)? span, bool numberApart = false}) {
   const mark =
       TextStyle(color: kAyahMarkColor, backgroundColor: kAyahMarkBackground);
   final all = ayahTokens(a.text);
@@ -217,7 +230,7 @@ TextSpan ayahSpan(Ayah a, List<int> words, {(int, int)? span}) {
       tokens[i].word != null &&
       words.contains(tokens[i].word);
   // مسافات لا تنكسر: «…» ورقم الآية لا ينزل أيٌّ منهما وحده في سطر.
-  return TextSpan(style: base, children: [
+  return TextSpan(style: _ayahStyle, children: [
     if (cutStart) const TextSpan(text: '…\u00A0'),
     for (var i = 0; i < tokens.length; i++) ...[
       if (i > 0) TextSpan(text: ' ', style: on(i - 1) && on(i) ? mark : null),
@@ -226,7 +239,7 @@ TextSpan ayahSpan(Ayah a, List<int> words, {(int, int)? span}) {
     if (cutEnd)
       const TextSpan(text: '\u00A0…')
     else
-      TextSpan(text: '\u00A0﴿${displayDigits(a.numberInSurah)}﴾'),
+      TextSpan(text: '${numberApart ? ' ' : '\u00A0'}${_number(a)}'),
   ]);
 }
 

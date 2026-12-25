@@ -514,28 +514,37 @@ class _Header extends StatelessWidget {
             ),
           ]),
           const SizedBox(height: 14),
-          Row(children: [
-            for (final (e, v, l) in stats)
-              Expanded(
-                child: Container(
-                  margin: const EdgeInsets.symmetric(horizontal: 4),
-                  padding: const EdgeInsets.symmetric(vertical: 10),
-                  decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.10),
-                    borderRadius: BorderRadius.circular(16),
+          // المربعات الثلاثة بارتفاع واحد، ولو أخذ اسم أحدها سطرين.
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final (e, v, l) in stats)
+                  Expanded(
+                    child: Container(
+                      margin: const EdgeInsets.symmetric(horizontal: 4),
+                      padding: const EdgeInsets.symmetric(vertical: 10),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.10),
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: Column(children: [
+                        EmojiOrText(e, size: 22),
+                        const SizedBox(height: 2),
+                        Text(v,
+                            style: t.titleLarge?.copyWith(
+                                color: Colors.white,
+                                fontWeight: FontWeight.w800)),
+                        Text(l,
+                            textAlign: TextAlign.center,
+                            style:
+                                t.labelSmall?.copyWith(color: Colors.white70)),
+                      ]),
+                    ),
                   ),
-                  child: Column(children: [
-                    EmojiOrText(e, size: 22),
-                    const SizedBox(height: 2),
-                    Text(v,
-                        style: t.titleLarge?.copyWith(
-                            color: Colors.white, fontWeight: FontWeight.w800)),
-                    Text(l,
-                        style: t.labelSmall?.copyWith(color: Colors.white70)),
-                  ]),
-                ),
-              ),
-          ]),
+              ],
+            ),
+          ),
         ],
       ),
     );
@@ -548,6 +557,9 @@ class _WeekChart extends StatelessWidget {
   const _WeekChart(this.days);
 
   final List<(DateTime, int)> days;
+
+  /// طول عمود أكثر الأيام.
+  static const _tallest = 95.0;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(builder: (context, box) {
@@ -581,8 +593,13 @@ class _WeekChart extends StatelessWidget {
 
         if (columns) {
           final size = sizeToFit(context, _weekdays, name, width - 2);
+          // أعلى عمود وهو يصعد (يتجاوز طوله قليلًا ثم يستقر)، وفوقه الرقم وتحته
+          // الاسم.
           return SizedBox(
-            height: 150,
+            height: _tallest * 1.1 +
+                13 +
+                textHeight(context, '0', number, width) +
+                textHeight(context, 'الجمعة', name, width),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
@@ -596,7 +613,7 @@ class _WeekChart extends StatelessWidget {
                         bar(
                             i,
                             (part) => Container(
-                                height: 95 * part + 4,
+                                height: _tallest * part + 4,
                                 margin:
                                     const EdgeInsets.symmetric(horizontal: 5),
                                 decoration: paint(i))),
@@ -929,26 +946,35 @@ class _SkillRow extends StatelessWidget {
       key: Key('skill_${skill.id}'),
       padding: const EdgeInsets.only(bottom: 12),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
+          // الحالة في آخر السطر، أو تحت الاسم إن لم يسعهما.
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 8,
             children: [
-              Expanded(child: Text(skill.title, style: t.titleSmall)),
-              if (weakest)
-                Container(
-                  key: const Key('skill_focus'),
-                  margin: const EdgeInsetsDirectional.only(end: 8),
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFFFE9C7),
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: Text('نركّز عليها', style: t.labelSmall),
-                ),
-              Text(
-                  '${skillLevelLabel(skill)} (${displayDigits(skill.done)} من ${displayDigits(skill.total)})',
-                  style: t.bodySmall),
+              Text(skill.title, style: t.titleSmall),
+              Wrap(
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 8,
+                children: [
+                  if (weakest)
+                    Container(
+                      key: const Key('skill_focus'),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 8, vertical: 2),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFFFE9C7),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Text('نركّز عليها', style: t.labelSmall),
+                    ),
+                  Text(
+                      '${skillLevelLabel(skill)} (${displayDigits(skill.done)} من ${displayDigits(skill.total)})',
+                      style: t.bodySmall),
+                ],
+              ),
             ],
           ),
           const SizedBox(height: 6),

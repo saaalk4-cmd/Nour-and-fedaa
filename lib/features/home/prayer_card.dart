@@ -8,6 +8,7 @@ import '../../core/widgets/celebration.dart';
 import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/text_fit.dart';
+import '../../core/widgets/whole_words.dart';
 import '../../data/models/child.dart';
 import '../../data/providers.dart';
 import '../../domain/arabic_digits.dart';
@@ -116,12 +117,13 @@ class _PrayerTodayCardState extends ConsumerState<PrayerTodayCard> {
                   const EmojiOrText('🕌', size: 26),
                   const SizedBox(width: 8),
                   const Expanded(
-                    child: Text('صلواتي اليوم',
+                    child: WholeWords('صلواتي اليوم',
                         style: TextStyle(
                             color: AppColors.navy,
                             fontSize: 20,
                             fontWeight: FontWeight.w800)),
                   ),
+                  const SizedBox(width: 8),
                   Container(
                     padding:
                         const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
@@ -156,15 +158,22 @@ class _PrayerTodayCardState extends ConsumerState<PrayerTodayCard> {
               ),
               const SizedBox(height: 4),
               LayoutBuilder(builder: (context, box) {
+                final names = Prayer.values.map((p) => p.label);
+                double inside(int inRow) => box.maxWidth / inRow - 6;
+                // صف واحد، أو صفّان إن كبرت الأسماء عنه.
+                final inRow = roomFor(context, names, _PrayerDot.nameStyle,
+                            inside(total)) >=
+                        nearFull
+                    ? total
+                    : 3;
                 final nameSize = sizeToFit(
-                    context,
-                    Prayer.values.map((p) => p.label),
-                    _PrayerDot.nameStyle,
-                    box.maxWidth / Prayer.values.length - 6);
-                return Row(
+                    context, names, _PrayerDot.nameStyle, inside(inRow));
+                return Wrap(
+                  alignment: WrapAlignment.center,
                   children: [
                     for (final p in Prayer.values)
-                      Expanded(
+                      SizedBox(
+                        width: box.maxWidth / inRow,
                         child: _PrayerDot(
                           prayer: p,
                           nameSize: nameSize,

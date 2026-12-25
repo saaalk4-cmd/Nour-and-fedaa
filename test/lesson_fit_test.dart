@@ -2,8 +2,10 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
+import 'dart:ui' show BoxHeightStyle;
 
 import 'package:buraq/core/theme/app_theme.dart';
+import 'package:buraq/core/widgets/app_text_scaler.dart';
 import 'package:buraq/core/widgets/emoji3d.dart';
 import 'package:buraq/core/widgets/more_below.dart';
 import 'package:buraq/data/lesson_audio.dart';
@@ -21,6 +23,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'helpers/app_font.dart';
 import 'helpers/emoji_finder.dart';
+import 'helpers/large_text.dart';
 
 /// خطوات الدروس على الموبايل الصغير، بخط التطبيق نفسه ومن ملفات الدروس نفسها:
 /// الاختيارات كلها ظاهرة بلا تمرير، والألعاب على قدّ الشاشة، والأزرار لا
@@ -93,6 +96,23 @@ class _Source implements QuranSource {
       parseSurah(n, _file(n), fatiha: n == 1 ? null : _file(1));
 }
 
+/// سورة من جمل عادية، آخر كلمة في كل منها طويلة ورقم آخرها من ثلاثة أرقام.
+class _LongWords implements QuranSource {
+  static const last = 'والمستمعونهما';
+
+  @override
+  Future<Surah> surah(int n) async => Surah(
+      number: n,
+      name: 'سورة للتجربة',
+      ayahs: List.generate(
+          108,
+          (i) => Ayah(
+              number: i + 1,
+              numberInSurah: i + 1,
+              text: 'جملة عادية $last',
+              audioUrl: '$i')));
+}
+
 /// قارئ وهمي: كل آية تنتظر أن ينهيها الاختبار.
 class _Reciter implements QuranPlayer {
   final started = <List<String>>[];
@@ -144,7 +164,10 @@ class _Narrator implements LessonAudio {
 }
 
 Future<void> _open(WidgetTester t, _Case c, Size size,
-    {QuranPlayer? reciter, LessonAudio? narrator, double font = 1}) async {
+    {QuranPlayer? reciter,
+    LessonAudio? narrator,
+    QuranSource? quran,
+    double font = 1}) async {
   t.view.devicePixelRatio = 1;
   t.view.physicalSize = size;
   addTearDown(t.view.reset);
@@ -159,7 +182,7 @@ Future<void> _open(WidgetTester t, _Case c, Size size,
     key: UniqueKey(),
     overrides: [
       lessonProvider('fit').overrideWith((_) async => lesson),
-      quranSourceProvider.overrideWithValue(_Source()),
+      quranSourceProvider.overrideWithValue(quran ?? _Source()),
       quranPlayerProvider.overrideWithValue(reciter ?? _Reciter()),
       if (narrator != null) lessonAudioProvider.overrideWithValue(narrator),
       hadithProvider.overrideWith((_, id) async => Hadith.fromJsonString(
@@ -170,7 +193,8 @@ Future<void> _open(WidgetTester t, _Case c, Size size,
       theme: AppTheme.light(),
       // [font]: تكبير الخط من إعدادات الجهاز.
       builder: (c, page) => MediaQuery(
-        data: MediaQuery.of(c).copyWith(textScaler: TextScaler.linear(font)),
+        data: MediaQuery.of(c).copyWith(
+            textScaler: AppTextScaler(TextScaler.linear(font), larger: false)),
         child: Directionality(textDirection: TextDirection.rtl, child: page!),
       ),
       home: const LessonScreen(lessonId: 'fit'),
@@ -366,7 +390,7 @@ void main() {
           await _open(t, c, _small, font: font);
           final why = '×$font ${c.lesson['id']}: ${c.step['question']}';
           expect(t.takeException(), isNull, reason: why);
-          expect(_cut(t), isEmpty, reason: why);
+          expect(spoiledText(t), isEmpty, reason: why);
           final all = [
             for (var i = 0; i < _options(c).length; i++)
               _inView(t, 'option_$i'),
@@ -376,6 +400,70 @@ void main() {
             expect(font, 2.0, reason: why);
             expect(_more, findsOneWidget, reason: why);
           }
+        }
+      }
+    });
+
+    testWidgets('words too wide for their tiles get wide rows', (t) async {
+      final all = _longest(
+        _all('choose').where((c) =>
+            c.step['ayah'] == null &&
+            c.lesson['band'] != 'buraem' &&
+            _options(c).every((o) => o.runes.length <= 8) &&
+            _options(c).any((o) => o.length > 5 && emojiAsset(o) == null)),
+        shape: (c) => '${_options(c).length} ${c.step['prompt'] != null}',
+        length: (c) => _options(c).map((o) => o.length).reduce(max),
+        n: 12,
+      );
+      expect(all, hasLength(greaterThan(20)));
+      for (final (font, least) in [(1.0, 16), (2.0, 24)]) {
+        for (final c in all) {
+          await _open(t, c, _small, font: font);
+          for (final (i, o) in _options(c).indexed) {
+            final why = '×$font ${c.lesson['id']}: $o';
+            expect(_drawnSize(t, find.byKey(Key('option_$i')), o),
+                greaterThan(least),
+                reason: why);
+            expect(_inView(t, 'option_$i'), isTrue, reason: why);
+          }
+          expect(spoiledText(t), isEmpty, reason: '${c.lesson['id']}');
+        }
+      }
+    });
+
+    testWidgets('a word with a letter missing stays on one line', (t) async {
+      final all = _all('choose')
+          .where((c) => '${c.step['question']}'.contains('…ـ'))
+          .toList();
+      expect(all, isNotEmpty);
+      for (final c in all) {
+        for (final (size, font) in const [
+          (Size(320, 520), 1.0),
+          (Size(320, 520), 2.0),
+          (_small, 1.0),
+        ]) {
+          await _open(t, c, size, font: font);
+          expect(spoiledText(t), isEmpty,
+              reason: '${c.lesson['id']} $size ×$font');
+        }
+      }
+    });
+
+    testWidgets('names under pictures and numbers stay whole in big text',
+        (t) async {
+      final all = [
+        for (final c in _all('choose'))
+          if (c.lesson['band'] != 'buraem' &&
+              (c.step['option_labels'] != null ||
+                  _options(c).every((o) => RegExp(r'^\d+$').hasMatch(o))))
+            c,
+      ];
+      expect(all, hasLength(greaterThan(25)));
+      for (final size in [_small, _phone]) {
+        for (final c in all) {
+          await _open(t, c, size, font: 2);
+          expect(spoiledText(t), isEmpty,
+              reason: '$size ${c.lesson['id']}: ${c.step['question']}');
         }
       }
     });
@@ -439,6 +527,23 @@ void main() {
         expect(find.byKey(const Key('game_done')), findsOneWidget);
         expect(
             find.byKey(const Key('next_button')).hitTestable(), findsOneWidget);
+      }
+    });
+
+    testWidgets('in the largest text no word of any game is broken', (t) async {
+      final all = {
+        for (final type in ['match', 'order', 'memory'])
+          for (final c in _all(type))
+            if (type != 'order' || c.step['items'] != null)
+              jsonEncode(Map.of(c.step)..remove('audio')): c,
+      };
+      expect(all.length, greaterThan(50));
+      for (final c in all.values) {
+        for (final size in const [Size(320, 520), _small]) {
+          await _open(t, c, size, font: 2);
+          expect(spoiledText(t), isEmpty, reason: '${c.lesson['id']} $size');
+          expect(t.takeException(), isNull, reason: '${c.lesson['id']} $size');
+        }
       }
     });
 
@@ -668,6 +773,39 @@ void main() {
         await t.pumpAndSettle();
       }
       expect(next, findsOneWidget);
+    });
+
+    testWidgets('the number of an ayah is never split over two lines',
+        (t) async {
+      final step = {
+        'type': 'ayah',
+        'surah': 9,
+        'ayah': 108,
+        'words': [0],
+        'prompt': 'شرح',
+      };
+      // بجوار آخر كلمة ما وسعهما السطر، وإلا نزل وحده كاملًا.
+      for (final (size, font, together) in const [
+        (_phone, 1.0, true),
+        (Size(320, 520), 2.0, false),
+      ]) {
+        await _open(t, (lesson: _lesson('nashia'), step: step), size,
+            quran: _LongWords(), font: font);
+        expect(spoiledText(t), isEmpty, reason: '$size ×$font');
+        final p = t.renderObject<RenderParagraph>(find.descendant(
+            of: find.byKey(const Key('ayah_text')),
+            matching: find.byType(RichText)));
+        final text = p.text.toPlainText();
+        double line(int at) => p
+            .getBoxesForSelection(
+                TextSelection(baseOffset: at, extentOffset: at + 1),
+                boxHeightStyle: BoxHeightStyle.max)
+            .first
+            .top;
+        expect(line(text.indexOf('﴿')) == line(text.indexOf(_LongWords.last)),
+            together,
+            reason: '$size ×$font');
+      }
     });
 
     testWidgets('one ayah: a second tap stops it', (t) async {

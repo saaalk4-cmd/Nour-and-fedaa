@@ -1,8 +1,24 @@
+import 'package:buraq/core/theme/app_theme.dart';
+import 'package:buraq/core/widgets/app_text_scaler.dart';
+import 'package:buraq/core/widgets/parent_gate.dart';
 import 'package:buraq/core/widgets/pin_entry.dart';
+import 'package:buraq/data/providers.dart';
+import 'package:buraq/data/repositories/settings_repository.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'helpers/app_font.dart';
+import 'helpers/large_text.dart';
+
+class _OnePin extends SettingsRepository {
+  @override
+  Future<bool> verifyPin(String pin) async => pin == '1234';
+}
+
 void main() {
+  setUpAll(loadAppFont);
+
   Future<void> pump(WidgetTester t, ValueChanged<String> onDone,
       {String? error}) async {
     await t.pumpWidget(MaterialApp(
@@ -51,4 +67,97 @@ void main() {
     await pump(t, (_) {}, error: 'الرمز غير صحيح');
     expect(find.text('الرمز غير صحيح'), findsOneWidget);
   });
+
+  for (final (size, font) in const [
+    (Size(320, 568), 1.0),
+    (Size(320, 568), 2.0),
+    (Size(360, 640), 1.0),
+    (Size(360, 640), 1.3),
+    (Size(360, 640), 2.0),
+    (Size(411, 890), 1.0),
+    (Size(800, 1280), 1.0),
+  ]) {
+    testWidgets(
+        'the window that asks for it shows the whole keypad on '
+        '${size.width}×${size.height}, text ×$font', (t) async {
+      t.view.physicalSize = size;
+      t.view.devicePixelRatio = 1;
+      // شريطا الهاتف: الساعة فوق، والأزرار الثلاثة تحت.
+      t.view.padding = const FakeViewPadding(top: 24, bottom: 48);
+      addTearDown(t.view.reset);
+      Future<bool>? answer;
+      await t.pumpWidget(ProviderScope(
+        overrides: [settingsRepositoryProvider.overrideWithValue(_OnePin())],
+        child: MaterialApp(
+          theme: AppTheme.light(),
+          builder: (c, page) => MediaQuery(
+            data: MediaQuery.of(c).copyWith(
+                textScaler:
+                    AppTextScaler(TextScaler.linear(font), larger: false)),
+            child:
+                Directionality(textDirection: TextDirection.rtl, child: page!),
+          ),
+          home: Consumer(
+            builder: (context, ref, _) => TextButton(
+              onPressed: () => answer = askParentPin(context, ref,
+                  reason: 'هل سمعت سورة المطففين من طفلك غيبًا؟ '
+                      'اكتب رمزك لتضع ختم الحفظ.'),
+              child: const Text('افتح'),
+            ),
+          ),
+        ),
+      ));
+
+      Future<void> open() async {
+        await t.tap(find.text('افتح'));
+        await t.pumpAndSettle();
+      }
+
+      Future<void> type(String pin) async {
+        for (final d in pin.split('')) {
+          await t.tap(find.byKey(ValueKey('key_$d')));
+          await t.pump();
+        }
+        await t.pumpAndSettle();
+      }
+
+      void whole() {
+        final seen = const EdgeInsets.only(top: 24, bottom: 48)
+            .deflateRect(Offset.zero & size);
+        for (final key in [
+          for (var d = 0; d < 10; d++) 'key_$d',
+          'key_back',
+          'key_cancel',
+        ]) {
+          final it = find.byKey(ValueKey(key));
+          expect(it.hitTestable(), findsOneWidget, reason: key);
+          final at = t.getRect(it);
+          expect(seen.expandToInclude(at), seen, reason: key);
+          expect(at.shortestSide, greaterThanOrEqualTo(48), reason: key);
+        }
+        // والكلام فوقها له مكان سطرين على الأقل، ويظهر كله بالخط المعتاد.
+        final words = t
+            .state<ScrollableState>(find.descendant(
+                of: find.byType(Dialog), matching: find.byType(Scrollable)))
+            .position;
+        expect(words.viewportDimension, greaterThan(70));
+        if (font <= 1.3) expect(words.maxScrollExtent, 0);
+        expect(spoiledText(t), isEmpty);
+        expect(t.takeException(), isNull);
+      }
+
+      await open();
+      whole();
+      await type('9999');
+      expect(find.text('الرمز غير صحيح'), findsOneWidget);
+      whole();
+      await type('1234');
+      expect(await answer, isTrue);
+
+      await open();
+      await t.tap(find.text('إلغاء'));
+      await t.pumpAndSettle();
+      expect(await answer, isFalse);
+    });
+  }
 }

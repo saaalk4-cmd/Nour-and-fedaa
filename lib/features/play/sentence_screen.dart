@@ -13,6 +13,7 @@ import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/entry_card.dart';
 import '../../core/widgets/read_along_text.dart';
 import '../../core/widgets/speak_button.dart';
+import '../../core/widgets/stars_won.dart';
 import '../../core/widgets/tactile.dart';
 import '../../data/lesson_audio.dart';
 import '../../data/providers.dart';
@@ -891,20 +892,7 @@ class _DonePanel extends StatelessWidget {
           children: [
             const Mascot(size: 58, pose: MascotPose.cheer),
             const SizedBox(width: 6),
-            Expanded(
-              child: Row(
-                children: [
-                  for (var s = 1; s <= 3; s++)
-                    s <= stars
-                        ? PopIn(
-                            delayMs: 120 * s,
-                            child: const Icon3D('star', size: 34))
-                        : Icon(Icons.star_rounded,
-                            size: 34,
-                            color: AppColors.navy.withValues(alpha: 0.15)),
-                ],
-              ),
-            ),
+            Expanded(child: StarsWon(stars)),
             _PanelButton(
               key: const Key('sentence_again'),
               icon: Icons.refresh_rounded,

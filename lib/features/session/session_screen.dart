@@ -8,6 +8,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/text_fit.dart';
+import '../../core/widgets/whole_words.dart';
 import '../../data/providers.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/course_session.dart';
@@ -92,7 +93,8 @@ class SessionScreen extends ConsumerWidget {
   }
 }
 
-/// رأس الحصة: لوحة أرض الوحدة من رحلة براق، ورقم الحصة ووحدتها فوقها.
+/// رأس الحصة: لوحة أرض الوحدة من رحلة براق، ورقم الحصة ووحدتها فوقها. وتطول
+/// اللوحة لاسم الوحدة إن أخذ مع الخط الكبير أكثر من سطر.
 class _SessionBanner extends StatelessWidget {
   const _SessionBanner({required this.session});
 
@@ -107,17 +109,17 @@ class _SessionBanner extends StatelessWidget {
     final land = landForUnit(session.unit);
     return ClipRRect(
       borderRadius: const BorderRadius.vertical(bottom: Radius.circular(36)),
-      child: SizedBox(
-        height: 236,
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            Image.asset(land.asset,
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: Image.asset(land.asset,
                 fit: BoxFit.cover,
                 cacheWidth: 900,
                 excludeFromSemantics: true,
                 errorBuilder: (_, __, ___) => ColoredBox(color: land.tint)),
-            DecoratedBox(
+          ),
+          Positioned.fill(
+            child: DecoratedBox(
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
@@ -131,48 +133,50 @@ class _SessionBanner extends StatelessWidget {
                 ),
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(22, 0, 22, 20),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.end,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-                    decoration: BoxDecoration(
-                      color: Colors.black.withValues(alpha: 0.28),
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(
-                          color: Colors.white.withValues(alpha: 0.35)),
-                    ),
-                    child: EmojiText('📍 ${land.name}',
-                        style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 13,
-                            fontWeight: FontWeight.w800)),
+          ),
+          Container(
+            constraints:
+                const BoxConstraints(minHeight: 236, minWidth: double.infinity),
+            // فوقه زر الرجوع.
+            padding: EdgeInsets.fromLTRB(
+                22, MediaQuery.paddingOf(context).top, 22, 20),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.end,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                  decoration: BoxDecoration(
+                    color: Colors.black.withValues(alpha: 0.28),
+                    borderRadius: BorderRadius.circular(12),
+                    border:
+                        Border.all(color: Colors.white.withValues(alpha: 0.35)),
                   ),
-                  const SizedBox(height: 4),
-                  Text('الحصة ${displayDigits(session.n)}',
+                  child: EmojiText('📍 ${land.name}',
                       style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 34,
-                          height: 1.15,
-                          fontWeight: FontWeight.w800,
-                          shadows: _shadow)),
-                  Text(session.unitTitle,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 18,
-                          fontWeight: FontWeight.w700,
-                          shadows: _shadow)),
-                ],
-              ),
+                          fontSize: 13,
+                          fontWeight: FontWeight.w800)),
+                ),
+                const SizedBox(height: 4),
+                Text('الحصة ${displayDigits(session.n)}',
+                    style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 34,
+                        height: 1.15,
+                        fontWeight: FontWeight.w800,
+                        shadows: _shadow)),
+                WholeWords(session.unitTitle,
+                    style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 18,
+                        fontWeight: FontWeight.w700,
+                        shadows: _shadow)),
+              ],
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -235,9 +239,9 @@ class _LessonTile extends ConsumerWidget {
                 (w) => textWidth(context, w, style(size)) <= box.maxWidth) &&
             textHeight(context, title, style(size), box.maxWidth) <=
                 3.5 * textHeight(context, 'ا', style(size), box.maxWidth);
-        return Text(title,
-            style: style(const [23.0, 21.0, 19.0, 17.0, 16.0]
-                .firstWhere(fits, orElse: () => 15)));
+        final size = const [23.0, 21.0, 19.0, 17.0, 16.0]
+            .firstWhere(fits, orElse: () => 15);
+        return WholeWords(title, style: style(size));
       });
 
   @override

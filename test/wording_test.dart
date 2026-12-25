@@ -1,25 +1,7 @@
-import 'dart:io';
-
 import 'package:buraq/domain/arabic_count.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// كلام التطبيق كله في lib/، بمكانه (التعليقات ليست منه).
-Iterable<(String, String)> _words() sync* {
-  final literal =
-      RegExp("'(?:\\\\.|[^'\\\\\\n])*'" '|"(?:\\\\.|[^"\\\\\\n])*"');
-  final files = Directory('lib')
-      .listSync(recursive: true)
-      .whereType<File>()
-      .where((f) => f.path.endsWith('.dart'));
-  for (final f in files) {
-    for (final (i, line) in f.readAsLinesSync().indexed) {
-      if (line.trimLeft().startsWith('//')) continue;
-      for (final m in literal.allMatches(line)) {
-        yield ('${f.path}:${i + 1}', m[0]!);
-      }
-    }
-  }
-}
+import 'helpers/code_words.dart';
 
 void main() {
   test('a counted word follows its number', () {
@@ -73,7 +55,7 @@ void main() {
         'كمان|الجاي|الجاية|مش|دلوقتي|عايز|ابعتوا|هنطلب|خلّص|خلّصت|خلّصها|'
         'رجع بعد|قربت|ركن الوالدين)(?![ء-ي])');
     expect([
-      for (final (at, text) in _words())
+      for (final (at, text) in codeWords())
         if (spoken.firstMatch(text) case final m?) '$at: ${m[0]} في $text'
     ], isEmpty);
   });
@@ -88,7 +70,7 @@ void main() {
         'منه|بجانبه|أمامه|اسأله|حدّثه|شجّعه|شاركه|ناقشه|دعه|يخطئ|يحفظ|ملّ|'
         'تعثّر|أنجزها|تعلّمه)(?![ء-ي])');
     expect([
-      for (final (at, text) in _words())
+      for (final (at, text) in codeWords())
         if (report.hasMatch(at) && !text.contains('طفلك'))
           if (him.firstMatch(text) case final m?) '$at: ${m[0]} في $text'
     ], isEmpty);
@@ -99,7 +81,7 @@ void main() {
     // [forParents] فيه الاسم ليستبدله، وسجل المصادر نفسه في parents_corner_test.
     const swapped = "'صاحب المشروع'";
     expect([
-      for (final (at, text) in _words())
+      for (final (at, text) in codeWords())
         if (text != swapped &&
             arabic.hasMatch(text) &&
             RegExp(r'\$e\b|Firebase|في المشروع|صاحب المشروع').hasMatch(text))

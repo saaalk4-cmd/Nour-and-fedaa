@@ -18,10 +18,13 @@ import 'package:buraq/data/recitation/recitation_store.dart';
 import 'package:buraq/data/recitation/voice.dart';
 import 'package:buraq/data/repositories/usage_repository.dart';
 import 'package:buraq/domain/friday.dart';
+import 'package:buraq/domain/lesson.dart';
 import 'package:buraq/domain/occasions.dart';
 import 'package:buraq/domain/ramadan.dart';
 import 'package:buraq/features/home/home_screen.dart';
 import 'package:buraq/features/home/prayer_card.dart';
+import 'package:buraq/features/lesson/game_steps.dart';
+import 'package:buraq/features/lesson/quran_hadith_steps.dart';
 import 'package:buraq/features/teen/goal_journal_screens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -195,6 +198,7 @@ Future<void> goTo(WidgetTester t, String path) async {
 /// التطبيق.
 Future<void> openApp(WidgetTester t, int age, DateTime at,
     {String path = '/home',
+    String name = 'نجمة',
     required Finder shows,
     Size screen = const Size(400, 3600),
     int used = 0,
@@ -229,7 +233,7 @@ Future<void> openApp(WidgetTester t, int age, DateTime at,
     await settings.setPin('1234');
     await settings.setDailyLimitMinutes(10);
     child = await app.read(childRepositoryProvider).add(ChildDraft(
-        nickname: 'نجمة', birthYear: DateTime.now().year - age, birthMonth: 1));
+        nickname: name, birthYear: DateTime.now().year - age, birthMonth: 1));
     await first?.call();
   });
   app.read(selectedChildIdProvider.notifier).state = child;
@@ -243,6 +247,85 @@ Future<void> openApp(WidgetTester t, int age, DateTime at,
   app.read(routerProvider).go(path);
   await sees(t, shows);
   await settle(t);
+}
+
+/// يلعب الطفل درس [id] كله، ويعود إلى الشاشة التي فتحه منها. و[hurried] لا ينتظر:
+/// يخرج من شاشة النجوم أول ما تظهر، والحفظ لم ينتهِ. و[seen] يُنادى عند كل ما يتغيّر
+/// أمام الطفل: الخطوة، ثم خطؤه فيها، ثم حلّها، حتى النجوم.
+Future<void> playLesson(WidgetTester t, String id,
+    {bool hurried = false, Future<void> Function(String at)? seen}) async {
+  // على الهاتف الصغير قد يكون الزر تحت آخر الشاشة.
+  Future<void> tap(String name) async {
+    if (seen != null) {
+      // حتى يهدأ ما تحرّك بعد اللمسة السابقة.
+      await t.pump(const Duration(milliseconds: 500));
+      await t.ensureVisible(key(name));
+    }
+    await t.pump();
+    await t.tap(key(name));
+  }
+
+  work.again.clear();
+  app.read(routerProvider).push('/lesson/$id');
+  await settle(t);
+  final lesson = (await t.runAsync(() => app.read(lessonProvider(id).future)))!;
+  for (final (i, step) in lesson.steps.indexed) {
+    final at = '$id، الخطوة ${i + 1} (${step.type.name})';
+    await seen?.call(at);
+    switch (step.type) {
+      case StepType.listen:
+        await tap('listen_button');
+      case StepType.repeat:
+        while (key('next_button').evaluate().isEmpty) {
+          await tap('repeat_button');
+          await t.pump();
+        }
+      case StepType.choose:
+        if (seen != null) {
+          await tap('option_${(step.answer + 1) % step.options.length}');
+          await settle(t);
+          await seen('$at بعد خطأ');
+        }
+        await tap('option_${step.answer}');
+      case StepType.surah:
+        t.widget<SurahStepView>(find.byType(SurahStepView)).onDone();
+      // الألعاب غير مخلوطة في الاختبارات (GameShuffle).
+      case StepType.match:
+        for (var i = 0; i < step.pairs.length; i++) {
+          await tap('match_a_$i');
+          await tap('match_b_$i');
+        }
+      case StepType.order:
+        final pieces = step.items.isEmpty ? step.count : step.items.length;
+        for (var i = 0; i < pieces; i++) {
+          await tap('order_item_$i');
+        }
+      case StepType.memory:
+        for (var i = 0; i < step.cards.length; i++) {
+          await tap('memory_$i');
+          await tap('memory_${i + step.cards.length}');
+        }
+      case StepType.trace:
+        t.widget<TraceStepView>(find.byType(TraceStepView)).onSolved();
+      case StepType.hadith || StepType.ayah || StepType.read:
+        break;
+      case StepType.reward:
+        await tap('finish_button');
+        if (hurried) {
+          // أُغلقت الشاشة قبل أن يردّ الحفظ.
+          await t.pump();
+          await t.pump(const Duration(seconds: 1));
+        }
+        // حتى يصل ما حُفظ إلى الشاشات التي تحت الدرس.
+        await until(t, () => work.again.contains(selectedChildProvider));
+        await settle(t);
+        return;
+    }
+    await settle(t);
+    await seen?.call('$at بعد حلّها');
+    await tap('next_button');
+    hurried ? await t.pump() : await settle(t);
+  }
 }
 
 /// آخر ما في الاختبار.

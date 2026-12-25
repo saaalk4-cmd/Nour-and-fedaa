@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:buraq/core/widgets/whole_words.dart';
 import 'package:buraq/data/lesson_audio.dart';
 import 'package:buraq/data/providers.dart';
 import 'package:buraq/data/quran/quran_player.dart';
@@ -984,7 +985,8 @@ void main() {
       await _settle(t);
     }
     expect(find.text('انتهت القصة'), findsOneWidget);
-    expect(t.widget<Text>(find.byKey(const Key('story_next_up_title'))).data,
+    expect(
+        t.widget<WholeWords>(find.byKey(const Key('story_next_up_title'))).text,
         'موسى عليه السلام في النهر');
     expect(StoryShelf.decode(settings.data[StoryShelf.key(1)]).done,
         ['s_ibrahim', 's_nuh']);

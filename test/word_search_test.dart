@@ -16,6 +16,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import 'helpers/app_font.dart';
+import 'helpers/narrow_phone.dart';
 
 class _MemSettings extends SettingsRepository {
   final data = <String, String>{};
@@ -301,6 +302,7 @@ void main() {
               .starsOf(SearchLevel.easy),
           3);
 
+      await fitsNarrowPhone(t, 'ws_done');
       // مستوى أصعب: شبكة 8×8 وست كلمات.
       await t.tap(find.byKey(const Key('ws_harder')));
       await t.pump(const Duration(milliseconds: 100));

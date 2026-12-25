@@ -20,6 +20,11 @@ double textGrowth(BuildContext context) {
   return MediaQuery.textScalerOf(context).scale(plain) / plain;
 }
 
+/// ارتفاع شريط علوي فيه سطران: يعلو مع الخط الكبير بقدر ما يكبر العنوان فيه.
+/// (الشريط لا يحدّ طول عنوانه، بل يقصّ ما زاد: أول ما يضيع همزة «أ» من فوق.)
+double twoLineBar(BuildContext context) =>
+    kToolbarHeight * textGrowth(context).clamp(1, 1.34);
+
 /// عرض أعرض كلمة في [texts]. وإن ضاق عنها السطر انكسرت من وسطها.
 double widestWord(
         BuildContext context, Iterable<String> texts, TextStyle? style) =>
@@ -95,11 +100,12 @@ double _shrunk(BuildContext context, double size, double part) {
 
 Size _measure(BuildContext context, String text, TextStyle? style, double width,
     [TextScaler? scaler]) {
+  final plain = DefaultTextStyle.of(context);
   final p = TextPainter(
-    text: TextSpan(
-        text: text, style: DefaultTextStyle.of(context).style.merge(style)),
+    text: TextSpan(text: text, style: plain.style.merge(style)),
     textDirection: Directionality.of(context),
     textScaler: scaler ?? MediaQuery.textScalerOf(context),
+    textHeightBehavior: plain.textHeightBehavior,
   )..layout(maxWidth: width);
   final size = p.size;
   p.dispose();

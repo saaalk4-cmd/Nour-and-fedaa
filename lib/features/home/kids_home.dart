@@ -6,6 +6,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/brand_mark.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/tactile.dart';
+import '../../core/widgets/whole_words.dart';
 import '../../core/widgets/world_sky.dart';
 import '../../data/models/child.dart';
 import '../../domain/friday.dart';
@@ -71,7 +72,7 @@ class KidsHome extends StatelessWidget {
                                 color: WorldSky.accent(part),
                                 fontSize: 18,
                                 fontWeight: FontWeight.w700)),
-                        EmojiText(
+                        WholeWords(
                           'يا ${child.nickname} 👋',
                           style: TextStyle(
                             color: ink,
@@ -218,10 +219,8 @@ class _ContinueCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title,
+                WholeWords(title,
                     key: const Key('continue_title'),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
                         color: AppColors.navy,
                         fontSize: 20,

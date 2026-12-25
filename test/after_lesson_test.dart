@@ -1,10 +1,7 @@
 import 'package:buraq/core/router/app_router.dart';
 import 'package:buraq/data/providers.dart';
-import 'package:buraq/domain/lesson.dart';
 import 'package:buraq/domain/my_goal.dart';
 import 'package:buraq/features/home/home_screen.dart';
-import 'package:buraq/features/lesson/game_steps.dart';
-import 'package:buraq/features/lesson/quran_hadith_steps.dart';
 import 'package:buraq/features/teen/goal_journal_screens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -41,54 +38,6 @@ List<String> _less(List<String> these, List<String> others) {
     for (final x in these)
       if (!left.remove(x)) x
   ];
-}
-
-/// يلعب الطفل درس [id] كله، ويعود إلى الشاشة التي فتحه منها. و[hurried] لا ينتظر:
-/// يخرج من شاشة النجوم أول ما تظهر، والحفظ لم ينتهِ.
-Future<void> _play(WidgetTester t, String id, {required bool hurried}) async {
-  work.again.clear();
-  app.read(routerProvider).push('/lesson/$id');
-  await settle(t);
-  final lesson = (await t.runAsync(() => app.read(lessonProvider(id).future)))!;
-  for (final step in lesson.steps) {
-    switch (step.type) {
-      case StepType.listen:
-        await t.tap(key('listen_button'));
-      case StepType.repeat:
-        while (key('next_button').evaluate().isEmpty) {
-          await t.tap(key('repeat_button'));
-          await t.pump();
-        }
-      case StepType.choose:
-        await t.tap(key('option_${step.answer}'));
-      case StepType.surah:
-        t.widget<SurahStepView>(find.byType(SurahStepView)).onDone();
-      case StepType.match:
-        t.widget<MatchStepView>(find.byType(MatchStepView)).onSolved();
-      case StepType.order:
-        t.widget<OrderStepView>(find.byType(OrderStepView)).onSolved();
-      case StepType.memory:
-        t.widget<MemoryStepView>(find.byType(MemoryStepView)).onSolved();
-      case StepType.trace:
-        t.widget<TraceStepView>(find.byType(TraceStepView)).onSolved();
-      case StepType.hadith || StepType.ayah || StepType.read:
-        break;
-      case StepType.reward:
-        await t.tap(key('finish_button'));
-        if (hurried) {
-          // أُغلقت الشاشة قبل أن يردّ الحفظ.
-          await t.pump();
-          await t.pump(const Duration(seconds: 1));
-        }
-        // حتى يصل ما حُفظ إلى الشاشات التي تحت الدرس.
-        await until(t, () => work.again.contains(selectedChildProvider));
-        await settle(t);
-        return;
-    }
-    await settle(t);
-    await t.tap(key('next_button'));
-    hurried ? await t.pump() : await settle(t);
-  }
 }
 
 /// الشاشات تبقى مفتوحة تحت الدرس، فما أتمّه الطفل يجب أن يظهر عليها حين يعود.
@@ -143,7 +92,7 @@ void main() {
       final before = await leave();
       await enter();
       for (final id in session.lessons) {
-        await _play(t, id, hurried: hurried);
+        await playLesson(t, id, hurried: hurried);
       }
       final after = await leave();
       // كما تظهر لمن يفتحها الآن.

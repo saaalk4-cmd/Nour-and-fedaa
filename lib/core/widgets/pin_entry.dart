@@ -4,12 +4,15 @@ import '../../domain/arabic_digits.dart';
 import '../theme/app_theme.dart';
 
 /// أربع نقاط ولوحة أرقام.
-/// يستدعي [onCompleted] عند اكتمال 4 أرقام ثم يفرّغ الحقل.
+/// يستدعي [onCompleted] عند اكتمال 4 أرقام ثم يفرّغ الحقل. و[onCancel] مفتاح
+/// «إلغاء» في الخانة الفارغة بجوار الصفر.
 class PinEntry extends StatefulWidget {
-  const PinEntry({super.key, required this.onCompleted, this.error});
+  const PinEntry(
+      {super.key, required this.onCompleted, this.error, this.onCancel});
 
   final ValueChanged<String> onCompleted;
   final String? error;
+  final VoidCallback? onCancel;
 
   @override
   State<PinEntry> createState() => _PinEntryState();
@@ -38,6 +41,9 @@ class _PinEntryState extends State<PinEntry> {
 
   @override
   Widget build(BuildContext context) {
+    // على الشاشة القصيرة تقصر المفاتيح، فتبقى اللوحة كلها ظاهرة.
+    final height = (MediaQuery.sizeOf(context).height / 10).clamp(54.0, 72.0);
+    final cancel = widget.onCancel;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -59,15 +65,15 @@ class _PinEntryState extends State<PinEntry> {
               ),
           ],
         ),
-        SizedBox(
-          height: 36,
+        Container(
+          constraints: const BoxConstraints(minHeight: 36),
+          alignment: Alignment.center,
           child: widget.error == null
               ? null
-              : Center(
-                  child: Text(
-                    widget.error!,
-                    style: const TextStyle(color: AppColors.terracotta),
-                  ),
+              : Text(
+                  widget.error!,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(color: AppColors.terracotta),
                 ),
         ),
         // لوحة الأرقام من اليمين للشمال: 1 على اليمين، والمسح تحت على الشمال.
@@ -78,11 +84,13 @@ class _PinEntryState extends State<PinEntry> {
               ['4', '5', '6'],
               ['7', '8', '9'],
             ])
-              _KeyRow(children: [
+              _KeyRow(height, [
                 for (final d in row) _DigitKey(d, onTap: () => _tap(d)),
               ]),
-            _KeyRow(children: [
-              const SizedBox(width: 84, height: 72),
+            _KeyRow(height, [
+              cancel == null
+                  ? const SizedBox(width: _Key.width)
+                  : _CancelKey(onTap: cancel),
               _DigitKey('0', onTap: () => _tap('0')),
               _BackKey(onTap: _back),
             ]),
@@ -94,14 +102,45 @@ class _PinEntryState extends State<PinEntry> {
 }
 
 class _KeyRow extends StatelessWidget {
-  const _KeyRow({required this.children});
+  const _KeyRow(this.height, this.children);
+  final double height;
   final List<Widget> children;
 
   @override
-  Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 6),
+  Widget build(BuildContext context) => Container(
+        height: height,
+        margin: EdgeInsets.symmetric(vertical: height / 12),
         child: Row(
             mainAxisAlignment: MainAxisAlignment.center, children: children),
+      );
+}
+
+/// مفتاح يملأ ارتفاع صفّه.
+class _Key extends StatelessWidget {
+  const _Key(this.name,
+      {required this.color, required this.onTap, required this.child});
+
+  static const width = 72.0;
+
+  final String name;
+  final Color color;
+  final VoidCallback onTap;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        width: width,
+        margin: const EdgeInsets.symmetric(horizontal: 6),
+        child: Material(
+          color: color,
+          borderRadius: BorderRadius.circular(20),
+          child: InkWell(
+            key: ValueKey('key_$name'),
+            borderRadius: BorderRadius.circular(20),
+            onTap: onTap,
+            child: Center(child: child),
+          ),
+        ),
       );
 }
 
@@ -112,34 +151,20 @@ class _DigitKey extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 6),
-      child: Material(
+  Widget build(BuildContext context) => _Key(
+        digit,
         color: AppColors.cream,
-        borderRadius: BorderRadius.circular(20),
-        child: InkWell(
-          key: ValueKey('key_$digit'),
-          borderRadius: BorderRadius.circular(20),
-          onTap: onTap,
-          child: SizedBox(
-            width: 72,
-            height: 72,
-            child: Center(
-              child: Text(
-                displayDigits(digit),
-                style: const TextStyle(
-                  fontSize: 30,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.navy,
-                ),
-              ),
-            ),
+        onTap: onTap,
+        child: Text(
+          displayDigits(digit),
+          style: const TextStyle(
+            fontSize: 30,
+            height: 1,
+            fontWeight: FontWeight.w700,
+            color: AppColors.navy,
           ),
         ),
-      ),
-    );
-  }
+      );
 }
 
 class _BackKey extends StatelessWidget {
@@ -147,23 +172,27 @@ class _BackKey extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 6),
-      child: Material(
+  Widget build(BuildContext context) => _Key(
+        'back',
         color: AppColors.terracotta,
-        borderRadius: BorderRadius.circular(20),
-        child: InkWell(
-          key: const ValueKey('key_back'),
-          borderRadius: BorderRadius.circular(20),
-          onTap: onTap,
-          child: const SizedBox(
-            width: 72,
-            height: 72,
-            child: Icon(Icons.backspace_outlined, color: Colors.white),
-          ),
-        ),
-      ),
-    );
-  }
+        onTap: onTap,
+        child: const Icon(Icons.backspace_outlined, color: Colors.white),
+      );
+}
+
+class _CancelKey extends StatelessWidget {
+  const _CancelKey({required this.onTap});
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => _Key(
+        'cancel',
+        color: Colors.transparent,
+        onTap: onTap,
+        child: const Text('إلغاء',
+            style: TextStyle(
+                color: AppColors.navy,
+                fontSize: 16,
+                fontWeight: FontWeight.w700)),
+      );
 }

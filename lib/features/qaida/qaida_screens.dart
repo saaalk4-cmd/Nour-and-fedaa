@@ -10,6 +10,7 @@ import '../../core/widgets/celebration.dart';
 import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
+import '../../core/widgets/text_fit.dart';
 import '../../data/providers.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/qaida.dart';
@@ -382,6 +383,14 @@ class _RoundState extends ConsumerState<QaidaRoundScreen> {
         body: _mastered != null ? _result() : _question(_qs[_i]),
       );
 
+  /// خط الاختيارات المكتوبة، كلها بحجم واحد: في سطر على قدّ البلاطة ([width]
+  /// داخلها)، أو في سطرين إن ضاق عنها.
+  TextStyle _wordsStyle(
+          BuildContext context, List<String> options, double width) =>
+      options
+          .map((o) => nameStyle(context, o, _Option.words, width))
+          .reduce((a, b) => a.fontSize! < b.fontSize! ? a : b);
+
   Widget _question(QaidaQuestion q) {
     final picked = _picked != null;
     final right = picked && _picked == q.answer;
@@ -459,6 +468,13 @@ class _RoundState extends ConsumerState<QaidaRoundScreen> {
                               child: _Option(
                                 index: j,
                                 text: o,
+                                style: _wordsStyle(
+                                    context,
+                                    q.options,
+                                    (box.maxWidth - 40 + 10) /
+                                            q.options.length -
+                                        10 -
+                                        _Option.around),
                                 state: !picked
                                     ? _OptionState.idle
                                     : j == q.answer
@@ -698,12 +714,27 @@ class _Option extends StatelessWidget {
   const _Option({
     required this.index,
     required this.text,
+    required this.style,
     required this.state,
     required this.onTap,
   });
 
+  /// خط الكلام إن وسعته البلاطة.
+  static const words = TextStyle(
+      fontSize: 22,
+      height: 1.45,
+      color: AppColors.navy,
+      fontWeight: FontWeight.w700);
+
+  /// ما على جانبي ما في البلاطة: الفراغ والحدّ.
+  static const around = 2 * (_side + 1.5);
+  static const _side = 6.0;
+
   final int index;
   final String text;
+
+  /// خط الكلام في الاختيارات كلها.
+  final TextStyle style;
   final _OptionState state;
   final VoidCallback onTap;
 
@@ -731,21 +762,21 @@ class _Option extends StatelessWidget {
               radius: 22,
               depth: 6,
               border: edge,
-              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 16),
+              padding:
+                  const EdgeInsets.symmetric(horizontal: _side, vertical: 16),
               onTap: onTap,
-              child: SizedBox(
+              child: Container(
                 width: double.infinity,
-                height: short ? 70 : 56,
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(text,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                          fontSize: short ? 46 : 22,
-                          height: 1.45,
-                          color: AppColors.navy,
-                          fontWeight: FontWeight.w700)),
-                ),
+                constraints: BoxConstraints(
+                    minHeight: short ? 70 : 56,
+                    maxHeight: short ? 70 : double.infinity),
+                alignment: Alignment.center,
+                child: short
+                    // شكل الحرف كبير، ومكانه ثابت.
+                    ? FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(text, style: words.copyWith(fontSize: 46)))
+                    : Text(text, textAlign: TextAlign.center, style: style),
               ),
             ),
           ),

@@ -1,3 +1,4 @@
+import 'package:buraq/core/theme/app_theme.dart';
 import 'package:buraq/data/models/child.dart';
 import 'package:buraq/data/providers.dart';
 import 'package:buraq/data/repositories/settings_repository.dart';
@@ -6,6 +7,9 @@ import 'package:buraq/features/qaida/qaida_screens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'helpers/app_font.dart';
+import 'helpers/large_text.dart';
 
 class _MemSettings extends SettingsRepository {
   final data = <String, String>{};
@@ -19,6 +23,8 @@ const _kid = Child(
     id: 4, nickname: 'سلمى', avatar: 'star', birthYear: 2020, birthMonth: 1);
 
 void main() {
+  setUpAll(loadAppFont);
+
   test('28 letters and the letter forms use tatweel', () {
     expect(arabicLetters, hasLength(28));
     expect(letterForm('ب', LetterPosition.start), 'بـ');
@@ -91,6 +97,7 @@ void main() {
           settingsRepositoryProvider.overrideWithValue(s),
         ],
         child: MaterialApp(
+          theme: AppTheme.light(),
           home: Directionality(textDirection: TextDirection.rtl, child: home),
         ),
       );
@@ -170,6 +177,45 @@ void main() {
     await settle(t);
     expect(find.text('أحسنت!'), findsOneWidget);
     expect(find.text('أحسنت! التالي'), findsOneWidget);
+  });
+
+  testWidgets('the places of a shape are named at one size, as large as asked',
+      (t) async {
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+    final places = LetterPosition.values.map(positionLabel).toList();
+    await t.pumpWidget(app(
+        const QaidaRoundScreen(stage: QaidaStage.forms, seed: 3),
+        _MemSettings()));
+    await settle(t);
+    for (final q in buildQaidaRound(QaidaStage.forms, seed: 3)
+        .takeWhile((q) => !q.options.contains(places.first))) {
+      await t.tap(find.byKey(Key('qaida_option_${q.answer}')));
+      await settle(t);
+      await t.tap(find.byKey(const Key('qaida_next')));
+      await settle(t);
+    }
+    Future<double> size(Size screen, double text) async {
+      t.view.physicalSize = screen;
+      t.platformDispatcher.textScaleFactorTestValue = text;
+      await settle(t);
+      expect(spoiledText(t), isEmpty, reason: '$screen ×$text');
+      final shown = textSizes(t);
+      final one = {for (final p in places) shown[p]!.toStringAsFixed(1)};
+      expect(one, hasLength(1), reason: '$screen ×$text: $one');
+      final tall = {for (final p in places) t.getSize(find.text(p)).height};
+      expect(tall, hasLength(1), reason: '$screen ×$text: عدد السطور');
+      return shown[places.first]!;
+    }
+
+    const phone = Size(360, 640), narrow = Size(320, 568);
+    final usual = await size(phone, 1);
+    expect(usual, greaterThan(15));
+    expect(await size(phone, 1.3), greaterThan(usual * 1.15));
+    expect(await size(phone, 2), greaterThan(usual * 1.25));
+    expect(await size(narrow, 1), greaterThan(13));
+    expect(await size(narrow, 2), greaterThan(22));
   });
 
   testWidgets('after a weak round the child can try again right away',

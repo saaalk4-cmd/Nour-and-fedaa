@@ -23,6 +23,7 @@ List<String> screensForAge(int age) => [
         < 5 => ['t_listen_112', 'bs_s010_t', 'bs_s001_q'],
         < 8 => [
             'a_akhlaq_clean',
+            'a_arabic_letters_1',
             'a2_ar_01',
             'a2_ar_05',
             'a2_ar_08',

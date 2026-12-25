@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../widgets/text_fit.dart';
+
 class AppColors {
   // هوية براق
   static const Color navy = Color(0xFF0E1630);
@@ -19,13 +21,14 @@ class AppColors {
 class AppTheme {
   static const _button = ButtonStyle(foregroundBuilder: _buttonWords);
 
-  /// كلام الزر في وسطه ولو أخذ أكثر من سطر، وبعيد عن حافتيه.
+  /// كلام الزر في وسطه ولو أخذ أكثر من سطر، وبعيد عن حافتيه مهما كبر.
   static Widget _buttonWords(
-          BuildContext _, Set<WidgetState> __, Widget? words) =>
+          BuildContext context, Set<WidgetState> _, Widget? words) =>
       DefaultTextStyle.merge(
         textAlign: TextAlign.center,
         child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 4), child: words),
+            padding: EdgeInsets.symmetric(vertical: 4 * textGrowth(context)),
+            child: words),
       );
 
   static ThemeData light() {

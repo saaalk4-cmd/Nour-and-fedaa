@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../data/providers.dart';
+import '../theme/app_theme.dart';
+import 'more_below.dart';
 import 'pin_entry.dart';
 
 /// بوابة ولي الأمر قبل أي رابط خارجي (شرط سياسة Google Play للأسر)، وقبل كل ما
@@ -47,16 +49,37 @@ class _GateDialogState extends State<_GateDialog> {
 
   @override
   Widget build(BuildContext context) {
-    return AlertDialog(
-      title: const Text('لولي الأمر', textAlign: TextAlign.center),
-      content: SingleChildScrollView(
+    const words = TextStyle(color: AppColors.navy, height: 1.35);
+    return Dialog(
+      insetPadding: const EdgeInsets.all(16),
+      child: Container(
+        constraints: const BoxConstraints(maxWidth: 340),
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(widget.reason, textAlign: TextAlign.center),
-            const SizedBox(height: 12),
+            // لوحة الأرقام ظاهرة كلها دائمًا، وما لم يسعه المكان من الكلام يُمرَّر.
+            Flexible(
+              child: MoreBelow(
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      Text('لولي الأمر',
+                          style: words.copyWith(
+                              fontSize: 20, fontWeight: FontWeight.w800)),
+                      const SizedBox(height: 4),
+                      Text(widget.reason,
+                          textAlign: TextAlign.center,
+                          style: words.copyWith(fontSize: 16)),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 14),
             PinEntry(
               error: _error,
+              onCancel: () => Navigator.pop(context, false),
               onCompleted: (pin) async {
                 final ok = await widget.ref
                     .read(settingsRepositoryProvider)
@@ -72,11 +95,6 @@ class _GateDialogState extends State<_GateDialog> {
           ],
         ),
       ),
-      actions: [
-        TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('إلغاء')),
-      ],
     );
   }
 }

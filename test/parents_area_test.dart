@@ -1,5 +1,6 @@
 import 'package:buraq/core/router/app_router.dart';
 import 'package:buraq/core/widgets/pin_entry.dart';
+import 'package:buraq/core/widgets/whole_words.dart';
 import 'package:buraq/data/models/parent_account.dart';
 import 'package:buraq/data/providers.dart';
 import 'package:buraq/data/repositories/account_repository.dart';
@@ -331,11 +332,11 @@ void main() {
         await settle(t);
       }
       childAtHome();
-      final now = t.widget<Text>(key('continue_title')).data;
+      final now = t.widget<WholeWords>(key('continue_title')).text;
       // كما تظهر لمن يفتحها من جديد.
       await goTo(t, '/who');
       await goTo(t, '/home');
-      expect(t.widget<Text>(key('continue_title')).data, now);
+      expect(t.widget<WholeWords>(key('continue_title')).text, now);
       await closeApp(t);
     });
 

@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:buraq/core/theme/app_theme.dart';
+import 'package:buraq/core/widgets/app_text_scaler.dart';
 import 'package:buraq/data/db/app_database.dart';
 import 'package:buraq/data/models/child.dart';
 import 'package:buraq/data/providers.dart';
@@ -248,8 +249,14 @@ void main() {
 
   group('the finished level card', () {
     setUpAll(loadAppFont);
-    for (final width in [320.0, 360.0]) {
-      testWidgets('keeps the name of the level on one line at $width',
+    // بالخط المعتاد في سطر واحد، وبأكبر خط لا تنكسر فيه كلمة ولا «(2–3)».
+    for (final (width, font) in [
+      (320.0, 1.0),
+      (360.0, 1.0),
+      (320.0, 2.0),
+      (360.0, 2.0)
+    ]) {
+      testWidgets('keeps the name of the level whole at $width ×$font',
           (t) async {
         t.view.physicalSize = Size(width, 700);
         t.view.devicePixelRatio = 1;
@@ -273,6 +280,11 @@ void main() {
             ],
             child: MaterialApp(
               theme: AppTheme.light(),
+              builder: (c, page) => MediaQuery(
+                data: MediaQuery.of(c).copyWith(
+                    textScaler: AppTextScaler(TextScaler.linear(font))),
+                child: page!,
+              ),
               home: const Directionality(
                 textDirection: TextDirection.rtl,
                 child: Scaffold(
@@ -290,14 +302,16 @@ void main() {
           ]) {
             final p = t.renderObject<RenderParagraph>(find.descendant(
                 of: find.byKey(Key(key)), matching: find.byType(RichText)));
-            final at = p.text.toPlainText().indexOf(label);
-            expect(at, greaterThan(0), reason: label);
-            final lines = {
-              for (final b in p.getBoxesForSelection(TextSelection(
-                  baseOffset: at, extentOffset: at + label.length)))
-                b.top.round()
-            };
-            expect(lines, hasLength(1), reason: label);
+            for (final part in font == 1 ? [label] : label.split(' ')) {
+              final at = p.text.toPlainText().indexOf(part);
+              expect(at, greaterThan(0), reason: part);
+              final lines = {
+                for (final b in p.getBoxesForSelection(TextSelection(
+                    baseOffset: at, extentOffset: at + part.length)))
+                  b.top.round()
+              };
+              expect(lines, hasLength(1), reason: '$part في «$label»');
+            }
           }
         }
         expect(t.takeException(), isNull);

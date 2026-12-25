@@ -3,8 +3,9 @@ import 'age_band.dart';
 /// مستويات منهج براق بالترتيب: كل مستوى سنة دراسية، والطفل ينتقل
 /// للي بعده لما يخلّص مستواه، من غير ما يستنى عيد ميلاده.
 enum CourseLevel {
-  buraemSmall('buraem_small', AgeBand.buraem, 'براعم صغار (2–3)'),
-  buraem('buraem', AgeBand.buraem, 'براعم (3–4)'),
+  // بعد الشرطة واصل لا يُرى: لا ينقسم السطر بين العددين.
+  buraemSmall('buraem_small', AgeBand.buraem, 'براعم صغار (2–\u200D3)'),
+  buraem('buraem', AgeBand.buraem, 'براعم (3–\u200D4)'),
   atfal('atfal', AgeBand.atfal, 'أطفال 1'),
   atfal2('atfal2', AgeBand.atfal, 'أطفال 2'),
   nashia('nashia', AgeBand.nashia, 'ناشئة 1'),

@@ -9,6 +9,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'helpers/narrow_phone.dart';
+
 class _MemSettings extends SettingsRepository {
   final data = <String, String>{};
   @override
@@ -132,6 +134,7 @@ void main() {
       await t.pump(const Duration(seconds: 1));
       expect(find.byKey(const Key('memory_done')), findsOneWidget);
       expect(find.text('وجدت كل الأزواج!'), findsOneWidget);
+      await fitsNarrowPhone(t, 'memory_done');
       expect(
           MemoryBook.decode(s.data[MemoryBook.key(8)])
               .starsOf(MemoryLevel.medium),

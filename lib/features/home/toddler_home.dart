@@ -10,6 +10,7 @@ import '../../core/widgets/fill_or_scroll.dart';
 import '../../data/models/child.dart';
 import '../../data/providers.dart';
 import '../../core/widgets/tactile.dart';
+import '../../core/widgets/text_fit.dart';
 import '../session/journey_lands.dart';
 import 'level_up_card.dart';
 import 'daily_routine.dart';
@@ -50,50 +51,7 @@ class ToddlerHome extends StatelessWidget {
                     const ParentLockButton(),
                   ],
                 ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    GreetingMascot(size: 76, part: DayPart.now),
-                    const SizedBox(width: 6),
-                    Flexible(
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 16, vertical: 8),
-                        decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.9),
-                          borderRadius: BorderRadius.circular(24),
-                          boxShadow: [
-                            BoxShadow(
-                                color: AppColors.navy.withValues(alpha: 0.08),
-                                blurRadius: 10,
-                                offset: const Offset(0, 4)),
-                          ],
-                        ),
-                        child: Row(mainAxisSize: MainAxisSize.min, children: [
-                          EmojiOrText(child.avatarEmoji, size: 30),
-                          const SizedBox(width: 8),
-                          Flexible(
-                            // الاسم يصغر على الهاتف الصغير ولا يُقصّ.
-                            child: FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: Text(
-                                'أهلًا يا ${child.nickname}',
-                                style: const TextStyle(
-                                  color: AppColors.navy,
-                                  fontSize: 28,
-                                  fontWeight: FontWeight.w800,
-                                ),
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 6),
-                          // الصغار لا يقرؤون: الشمس أو القمر تقول الوقت.
-                          EmojiOrText(DayPart.now.emoji, size: 26),
-                        ]),
-                      ),
-                    ),
-                  ],
-                ),
+                _Greeting(child, width: box.maxWidth - padding.horizontal),
                 const SizedBox(height: 12),
                 // أهم زر للصغار فوق: حصة اليوم، وكل درس فيها زهرة تتفتّح.
                 const _TodaySessionButton(),
@@ -109,6 +67,61 @@ class ToddlerHome extends StatelessWidget {
           );
         }),
       ]),
+    );
+  }
+}
+
+/// الفانوس يحيّي الطفل باسمه، ومعه الرمز الذي اختاره.
+class _Greeting extends StatelessWidget {
+  const _Greeting(this.child, {required this.width});
+
+  final Child child;
+
+  /// عرض السطر كله. (لا يقاس هنا: الشاشة تسأل عن طول ما فيها قبل أن ترسمه.)
+  final double width;
+
+  @override
+  Widget build(BuildContext context) {
+    final greeting = 'أهلًا يا ${child.nickname}';
+    const style = TextStyle(
+        color: AppColors.navy, fontSize: 28, fontWeight: FontWeight.w800);
+    const mascot = 76.0, side = 16.0, avatar = 30.0, sun = 26.0;
+    // ما يبقى للكلام. (وصورة الرمز أعرض من حجمه.)
+    final room =
+        width - mascot - 6 - 2 * side - 1.3 * avatar - 8 - 6 - 1.3 * sun;
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        GreetingMascot(size: mascot, part: DayPart.now),
+        const SizedBox(width: 6),
+        Flexible(
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: side, vertical: 8),
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.9),
+              borderRadius: BorderRadius.circular(24),
+              boxShadow: [
+                BoxShadow(
+                    color: AppColors.navy.withValues(alpha: 0.08),
+                    blurRadius: 10,
+                    offset: const Offset(0, 4)),
+              ],
+            ),
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              EmojiOrText(child.avatarEmoji, size: avatar),
+              const SizedBox(width: 8),
+              Flexible(
+                child: Text(greeting,
+                    textAlign: TextAlign.center,
+                    style: nameStyle(context, greeting, style, room)),
+              ),
+              const SizedBox(width: 6),
+              // الصغار لا يقرؤون: الشمس أو القمر تقول الوقت.
+              EmojiOrText(DayPart.now.emoji, size: sun),
+            ]),
+          ),
+        ),
+      ],
     );
   }
 }

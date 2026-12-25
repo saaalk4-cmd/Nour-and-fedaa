@@ -15,6 +15,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
+import 'helpers/narrow_phone.dart';
+
 class _MemSettings extends SettingsRepository {
   final data = <String, String>{};
   @override
@@ -342,6 +344,7 @@ void main() {
       await t.pump(const Duration(milliseconds: 100));
       expect(find.byKey(const Key('confetti')), findsOneWidget);
       expect(find.text('أحسنت! فرقعت كل بالونات الحرف'), findsOneWidget);
+      await fitsNarrowPhone(t, 'balloon_done');
       expect(
           BalloonBook.decode(s.data[BalloonBook.key(8)])
               .starsOf(BalloonLevel.medium),

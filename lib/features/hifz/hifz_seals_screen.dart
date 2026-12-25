@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
+import '../../core/widgets/whole_words.dart';
 import '../../data/models/child.dart';
 import '../../data/providers.dart';
 import '../../domain/arabic_digits.dart';
@@ -184,17 +185,17 @@ class _SealRow extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(l.name,
-                    style: t.titleMedium
-                        ?.copyWith(fontWeight: FontWeight.w800, height: 1.3)),
-                Text(
+                WholeWords(l.name,
+                    style: t.titleMedium!
+                        .copyWith(fontWeight: FontWeight.w800, height: 1.3)),
+                WholeWords(
                     l.sealed
                         ? 'خُتمت في ${shortDate(l.sealedOn!)}'
                         : l.days > 0
                             ? 'أيام التدريب: ${displayDigits(l.days)}'
                                 '${l.midway ? '، والمقاطع المكتملة: ${displayDigits(l.done.length)} من ${displayDigits(l.parts)}' : ''}'
                             : ayahCount(l.ayahs),
-                    style: t.bodySmall?.copyWith(
+                    style: t.bodySmall!.copyWith(
                         color: l.sealed
                             ? const Color(0xFF1F7F55)
                             : AppColors.navy.withValues(alpha: 0.7))),

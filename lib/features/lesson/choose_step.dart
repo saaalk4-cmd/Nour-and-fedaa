@@ -59,22 +59,20 @@ class _ChooseStepViewState extends State<ChooseStepView> {
   ChooseLayout? _fit;
   Object? _fitFor;
 
-  /// حجم كلام الاختيارات القصيرة ([ChooseLayout.wordSize]).
-  double _words = 0;
+  /// حجم كلام الاختيارات القصيرة، وحجم الأسماء تحت صورها.
+  double _words = 0, _labels = 0;
 
   ChooseLayout _fitTo(BuildContext context, Size area) {
     final key = (widget.step, area, MediaQuery.textScalerOf(context));
     if (_fitFor != key) {
       _fitFor = key;
-      _fit = ChooseLayout.fit(context, widget.step, area,
-          long: _isLong(widget.step),
+      final fit = _fit = ChooseLayout.fit(context, widget.step, area,
           textFree: widget.textFree,
           panel: widget.below != null,
           question: Theme.of(context).textTheme.headlineSmall);
-      _words = _isLong(widget.step)
-          ? _fit!.longSize
-          : _fit!.wordSize(context, widget.step,
-              _fit!.shortWidth(area.width - _fit!.padding.horizontal));
+      final tile = fit.shortWidth(area.width - fit.padding.horizontal);
+      _words = fit.wordSize(context, widget.step, tile);
+      _labels = fit.labelSize(context, widget.step, tile);
     }
     return _fit!;
   }
@@ -197,7 +195,7 @@ class _ChooseStepViewState extends State<ChooseStepView> {
       required BuildContext tile,
       required BuildContext all}) {
     final solved = widget.solved;
-    final long = _isLong(step);
+    final long = fit.long;
     final labels = step.optionLabels.isNotEmpty && !widget.textFree;
     final isRight = solved && i == step.answer;
     final isWrong = widget.wrong.contains(i);
@@ -229,8 +227,7 @@ class _ChooseStepViewState extends State<ChooseStepView> {
         if (labels)
           Text(step.optionLabels[i],
               textAlign: TextAlign.center,
-              style:
-                  const TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
+              style: ChooseLayout.labelStyle.copyWith(fontSize: _labels)),
       ],
     );
     final button = Shake(
@@ -320,10 +317,6 @@ class _ChooseStepViewState extends State<ChooseStepView> {
       ],
     );
   }
-
-  /// خيارات الجُمل الطويلة (مواقف الأخلاق) تُعرض صفًّا عريضًا يلتفّ نصّه.
-  static bool _isLong(LessonStep step) =>
-      step.options.any((o) => o.runes.length > 8);
 }
 
 /// السؤال جوه فقاعة بيضا جنب الفانوس، كأنه هو اللي بيسأل، وفوقه زر السماع.

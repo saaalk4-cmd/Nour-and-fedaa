@@ -16,6 +16,7 @@ import '../../core/widgets/speak_button.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/text_fit.dart';
+import '../../core/widgets/whole_words.dart';
 import '../../data/lesson_audio.dart';
 import '../../data/models/child.dart';
 import '../../data/providers.dart';
@@ -141,8 +142,10 @@ class StoriesScreen extends ConsumerWidget {
         ? ref.watch(allStoriesProvider)
         : ref.watch(storiesProvider(band));
     return Scaffold(
-      appBar:
-          AppBar(title: Text(drafts ? 'القصص (معاينة المراجع)' : 'قصص مصوّرة')),
+      appBar: AppBar(
+          title: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(drafts ? 'القصص (معاينة المراجع)' : 'قصص مصوّرة'))),
       body: LayoutBuilder(
           builder: (context, box) => stories.when(
                 loading: () => const Center(child: CircularProgressIndicator()),
@@ -589,7 +592,7 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
       backgroundColor: const Color(0xFFFFF8EA),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
-        toolbarHeight: _BarTitle.barHeight(context),
+        toolbarHeight: twoLineBar(context),
         title: _BarTitle(loaded?.title ?? ''),
         actions: [
           if (loaded != null && loaded.narrated)
@@ -672,23 +675,24 @@ class _BarTitle extends StatelessWidget {
 
   final String title;
 
-  /// الشريط يعلو مع الخط الكبير، بقدر ما يكبر العنوان فيه.
-  static double barHeight(BuildContext context) =>
-      kToolbarHeight * textGrowth(context).clamp(1, 1.34);
-
   @override
-  Widget build(BuildContext context) => SizedBox(
-        // الشريط لا يحدّ طول عنوانه، بل يقصّ ما زاد.
-        height: barHeight(context) - 6,
+  Widget build(BuildContext context) => Container(
+        height: twoLineBar(context),
+        padding: const EdgeInsets.only(bottom: 2),
         child: Center(
           widthFactor: 1,
-          child: LayoutBuilder(
-              builder: (context, box) => Text(title,
-                  textAlign: TextAlign.center,
-                  softWrap: true,
-                  overflow: TextOverflow.visible,
-                  style: styleToFill(context, title,
-                      const TextStyle(fontSize: 22, height: 1.2), box))),
+          // السطران متقاربان، وفوق أولهما مكان همزة «أ»، وتحت آخرهما ذيل «ي».
+          child: DefaultTextStyle.merge(
+            textHeightBehavior:
+                const TextHeightBehavior(applyHeightToFirstAscent: false),
+            child: LayoutBuilder(
+                builder: (context, box) => Text(title,
+                    textAlign: TextAlign.center,
+                    softWrap: true,
+                    overflow: TextOverflow.visible,
+                    style: styleToFill(context, title,
+                        const TextStyle(fontSize: 22, height: 1.2), box))),
+          ),
         ),
       );
 }
@@ -1209,10 +1213,8 @@ class _NextStory extends ConsumerWidget {
                             color: _ink.withValues(alpha: 0.65),
                             fontSize: 14,
                             fontWeight: FontWeight.w700)),
-                    Text(next.title,
+                    WholeWords(next.title,
                         key: const Key('story_next_up_title'),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                             color: _ink,
                             fontSize: 18,

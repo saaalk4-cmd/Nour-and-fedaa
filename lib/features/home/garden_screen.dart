@@ -479,11 +479,18 @@ class _ShopBar extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.only(bottom: 6),
                       child: sel && can && !textFree
-                          ? const Text('اشترِ ✓',
-                              style: TextStyle(
-                                  color: AppColors.leaf,
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w800))
+                          ? const FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Row(children: [
+                                Text('اشترِ',
+                                    style: TextStyle(
+                                        color: AppColors.leaf,
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.w800)),
+                                Icon(Icons.check_rounded,
+                                    size: 18, color: AppColors.leaf),
+                              ]),
+                            )
                           : Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [

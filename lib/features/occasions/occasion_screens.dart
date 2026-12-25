@@ -9,6 +9,8 @@ import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/parent_gate.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
+import '../../core/widgets/text_fit.dart';
+import '../../core/widgets/whole_words.dart';
 import '../../data/providers.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/hijri.dart';
@@ -137,7 +139,7 @@ class OccasionCard extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(o.title,
+                    WholeWords(o.title,
                         key: const Key('occasion_card_title'),
                         style: const TextStyle(
                             color: Colors.white,
@@ -453,7 +455,7 @@ class _Header extends StatelessWidget {
                         Row(
                           children: [
                             Flexible(
-                              child: Text(o.title,
+                              child: WholeWords(o.title,
                                   key: const Key('occasion_title'),
                                   style: const TextStyle(
                                       color: Colors.white,
@@ -641,7 +643,10 @@ class OccasionsReviewScreen extends ConsumerWidget {
     final today = OccasionCalendar.now();
     final h = OccasionCalendar.today(offset, today);
     return Scaffold(
-      appBar: AppBar(title: const Text('المناسبات (معاينة المراجع)')),
+      appBar: AppBar(
+          title: const FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text('المناسبات (معاينة المراجع)'))),
       body: list.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, __) => const Center(child: Text('تعذّر تحميل المناسبات')),
@@ -694,6 +699,25 @@ class _ReviewTile extends StatelessWidget {
     final o = occasion;
     final d = dates;
     final p = _paletteOf(o.id);
+    final status = Container(
+      key: Key('occasion_status_${o.id}'),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        color: o.contentVerified
+            ? const Color(0xFFDDF3E4)
+            : const Color(0xFFFFE7C2),
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Text(o.contentVerified ? 'معتمدة' : 'مسودة',
+          style: TextStyle(
+              color: o.contentVerified
+                  ? const Color(0xFF2E7D32)
+                  : const Color(0xFF9A5B00),
+              fontSize: 13,
+              fontWeight: FontWeight.w800)),
+    );
+    // بالخط الكبير تنزل الحالة تحت الكلام، فلا يضيق مكانه بينها وبين الرمز.
+    final below = textGrowth(context) > 1.3;
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Tactile(
@@ -719,7 +743,7 @@ class _ReviewTile extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(o.title,
+                  WholeWords(o.title,
                       style: const TextStyle(
                           color: AppColors.navy,
                           fontSize: 19,
@@ -741,27 +765,13 @@ class _ReviewTile extends StatelessWidget {
                         color: AppColors.navy.withValues(alpha: 0.6),
                         fontSize: 13),
                   ),
+                  if (below)
+                    Padding(
+                        padding: const EdgeInsets.only(top: 6), child: status),
                 ],
               ),
             ),
-            const SizedBox(width: 6),
-            Container(
-              key: Key('occasion_status_${o.id}'),
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              decoration: BoxDecoration(
-                color: o.contentVerified
-                    ? const Color(0xFFDDF3E4)
-                    : const Color(0xFFFFE7C2),
-                borderRadius: BorderRadius.circular(14),
-              ),
-              child: Text(o.contentVerified ? 'معتمدة' : 'مسودة',
-                  style: TextStyle(
-                      color: o.contentVerified
-                          ? const Color(0xFF2E7D32)
-                          : const Color(0xFF9A5B00),
-                      fontSize: 13,
-                      fontWeight: FontWeight.w800)),
-            ),
+            if (!below) ...[const SizedBox(width: 6), status],
           ],
         ),
       ),

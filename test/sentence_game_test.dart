@@ -19,6 +19,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
+import 'helpers/narrow_phone.dart';
+
 class _MemSettings extends SettingsRepository {
   final data = <String, String>{};
   @override
@@ -416,6 +418,7 @@ void main() {
               .starsOf(SentenceLevel.easy),
           3);
 
+      await fitsNarrowPhone(t, 'sentence_done');
       // مستوى أصعب: جمل أطول ومعها كلمة زائدة، وبلا سماعة قبل الحل.
       await t.tap(find.byKey(const Key('sentence_harder')));
       await t.pump(const Duration(milliseconds: 100));

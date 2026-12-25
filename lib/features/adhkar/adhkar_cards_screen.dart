@@ -11,6 +11,7 @@ import '../../core/widgets/more_below.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/text_fit.dart';
+import '../../core/widgets/whole_words.dart';
 import '../../data/lesson_audio.dart';
 import '../../data/providers.dart';
 import '../../domain/adhkar_card.dart';
@@ -236,7 +237,7 @@ class _CardState extends ConsumerState<_Card> {
                 EmojiOrText(c.icon ?? '🤲', size: 40),
                 const SizedBox(width: 12),
                 Expanded(
-                  child: Text(c.title,
+                  child: WholeWords(c.title,
                       style: const TextStyle(
                           color: Colors.white,
                           fontSize: 22,

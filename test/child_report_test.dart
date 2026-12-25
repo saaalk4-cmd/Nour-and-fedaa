@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import 'package:buraq/core/theme/app_theme.dart';
+import 'package:buraq/core/widgets/app_text_scaler.dart';
 import 'package:buraq/data/db/app_database.dart';
 import 'package:buraq/data/models/child.dart';
 import 'package:buraq/data/repositories/badge_repository.dart';
@@ -13,15 +15,21 @@ import 'package:buraq/domain/letter_trace.dart';
 import 'package:buraq/domain/sentence_builder.dart';
 import 'package:buraq/domain/story.dart';
 import 'package:buraq/domain/story_shelf.dart';
+import 'package:buraq/domain/skills.dart';
 import 'package:buraq/features/parent/child_report_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+import 'helpers/app_font.dart';
+import 'helpers/large_text.dart';
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  setUpAll(() {
+  setUpAll(() async {
+    await loadAppFont();
     sqfliteFfiInit();
     databaseFactory = databaseFactoryFfi;
   });
@@ -327,5 +335,129 @@ void main() {
     expect(find.text('درسان'), findsOneWidget);
     expect(find.text('حروفي 1'), findsOneWidget);
     expect(find.byKey(const Key('retake_check')), findsOneWidget);
+  });
+
+  /// التقرير على شاشة عرضها [width]، وخط الهاتف [font] من المعتاد.
+  Future<void> show(WidgetTester t, double width, double font,
+      {List<SkillStat> skills = const []}) async {
+    final today = DateTime(2026, 12, 6, 12);
+    t.view.physicalSize = Size(width, 5000);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(ProviderScope(
+      key: UniqueKey(),
+      overrides: [
+        childReportProvider(1).overrideWith((_) async => ChildReport(
+              child: Child(
+                  id: 1,
+                  nickname: 'نجمة',
+                  avatar: 'star',
+                  birthYear: today.year - 6,
+                  birthMonth: 1),
+              days: [
+                for (var i = 6; i >= 0; i--)
+                  (DateTime(2026, 12, 6 - i), 125 - i)
+              ],
+              bySection: const {'عربيتي': 2},
+              skills: skills,
+              recent: const [('حروفي 1', null)],
+              badges: const [],
+            )),
+      ],
+      child: MaterialApp(
+        theme: AppTheme.light(),
+        builder: (c, page) => MediaQuery(
+          data: MediaQuery.of(c).copyWith(
+              textScaler:
+                  AppTextScaler(TextScaler.linear(font), larger: false)),
+          child: Directionality(textDirection: TextDirection.rtl, child: page!),
+        ),
+        home: const ChildReportScreen(childId: 1),
+      ),
+    ));
+    // ومنها لحظات صعود الأعمدة.
+    await t.pumpAndSettle(const Duration(milliseconds: 40));
+    expect(t.takeException(), isNull, reason: '$width ×$font');
+    expect(spoiledText(t), isEmpty, reason: '$width ×$font');
+  }
+
+  testWidgets('the numbers at the top stand in equal boxes, names centred',
+      (t) async {
+    for (final (width, font) in [(360.0, 1.0), (320.0, 2.0)]) {
+      await show(t, width, font);
+      final boxes = <Rect>[];
+      for (final name in ['دقائق', 'أيام نشاط', 'شارات']) {
+        boxes.add(t.getRect(find
+            .ancestor(of: find.text(name), matching: find.byType(DecoratedBox))
+            .first));
+        expect(
+            t.getCenter(find.text(name)).dx, closeTo(boxes.last.center.dx, 1),
+            reason: name);
+        expect(
+            t
+                .renderObject<RenderParagraph>(find.descendant(
+                    of: find.text(name), matching: find.byType(RichText)))
+                .textAlign,
+            TextAlign.center);
+      }
+      expect({
+        for (final b in boxes) (b.top.round(), b.height.round())
+      }, hasLength(1), reason: '$width ×$font');
+    }
+  });
+
+  testWidgets('the week keeps its numbers and names, on any screen and text',
+      (t) async {
+    for (final (width, font) in [
+      (360.0, 1.0),
+      (360.0, 1.15),
+      (360.0, 1.3),
+      (360.0, 2.0),
+      (320.0, 2.0),
+      (411.0, 1.3),
+      (411.0, 1.5),
+      (800.0, 1.0),
+      (800.0, 1.5),
+      (800.0, 2.0),
+    ]) {
+      await show(t, width, font);
+      expect(find.text('125'), findsOneWidget);
+      expect(find.text('الجمعة'), findsOneWidget);
+      final asked = AppTextScaler(TextScaler.linear(font)).scale(11);
+      expect(textSizes(t)['الجمعة'], greaterThanOrEqualTo(asked * 0.79),
+          reason: '$width ×$font');
+    }
+  });
+
+  testWidgets('a track is named in full size, its state beside or under it',
+      (t) async {
+    const name = 'أحكام التجويد', other = 'فقه عباداتي';
+    const skills = [
+      SkillStat(id: 'tajweed', title: name, done: 1, total: 14),
+      SkillStat(id: 'fiqh', title: other, done: 9, total: 14),
+    ];
+    const state = 'في البداية (1 من 14)';
+    for (final (width, font, beside) in [
+      (411.0, 1.0, true),
+      (360.0, 1.0, true),
+      (360.0, 2.0, false),
+      (320.0, 2.0, false),
+      (800.0, 2.0, true),
+    ]) {
+      await show(t, width, font, skills: skills);
+      final reason = '$width ×$font';
+      final sizes = textSizes(t);
+      final full = AppTextScaler(TextScaler.linear(font)).scale(14);
+      expect(sizes[name], full, reason: reason);
+      expect(sizes[other], full, reason: reason);
+      final title = t.getRect(find.text(name));
+      final under = t.getRect(find.text(state));
+      expect(under.top < title.bottom, beside, reason: reason);
+      if (!beside) continue;
+      // الاسم في أول السطر، والحالة في آخره فوق آخر الشريط.
+      final row = t.getRect(find.byKey(const Key('skill_tajweed')));
+      expect(title.right, closeTo(row.right, 0.1), reason: reason);
+      expect(under.left, closeTo(row.left, 0.1), reason: reason);
+    }
   });
 }

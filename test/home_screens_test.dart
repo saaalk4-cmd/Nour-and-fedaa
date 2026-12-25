@@ -101,8 +101,11 @@ void main() {
     final lesson = Lesson.fromJsonString(
         File('assets/content/lessons/a_arabic_letters_1.json')
             .readAsStringSync());
-    String text(WidgetTester t, String key) =>
-        t.widget<Text>(find.byKey(Key(key))).data!;
+    String text(WidgetTester t, String key) => t
+        .widget<RichText>(find.descendant(
+            of: find.byKey(Key(key)), matching: find.byType(RichText)))
+        .text
+        .toPlainText();
 
     testWidgets('is called by its name, however little was done', (t) async {
       // من أتمّ حصصًا كثيرة ولم يفتح الأقسام بعد لا يُقال له «ابدأ أول درس».

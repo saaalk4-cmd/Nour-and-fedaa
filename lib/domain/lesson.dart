@@ -266,7 +266,7 @@ class LessonStep {
       times: (j['times'] as int?) ?? 0,
       stars: (j['stars'] as int?) ?? 0,
       prompt: j['prompt'] as String?,
-      question: j['question'] as String?,
+      question: _unbroken(j['question'] as String?),
       options: options,
       optionLabels: labels,
       answer: answer,
@@ -287,6 +287,10 @@ class LessonStep {
       meaning: meaning == true,
     );
   }
+
+  /// كلمة نقص من وسطها حرف («بَـ…ـتٌ») تبقى في سطر واحد: ينقسم السطر بعد النقاط
+  /// لولا حرف الوصل هذا، وهو لا يُرى.
+  static String? _unbroken(String? text) => text?.replaceAll('…ـ', '…\u200Dـ');
 }
 
 class Lesson {

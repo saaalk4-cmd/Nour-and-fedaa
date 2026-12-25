@@ -2,10 +2,13 @@ import 'package:buraq/app.dart';
 import 'package:buraq/core/theme/app_theme.dart';
 import 'package:buraq/core/widgets/app_text_scaler.dart';
 import 'package:buraq/core/widgets/chip_wrap.dart';
+import 'package:buraq/core/widgets/emoji3d.dart';
 import 'package:buraq/core/widgets/name_chip.dart';
 import 'package:buraq/core/widgets/side_by_side.dart';
 import 'package:buraq/core/widgets/text_fit.dart';
+import 'package:buraq/core/widgets/whole_words.dart';
 import 'package:buraq/domain/parent_questions.dart';
+import 'package:buraq/domain/prayer_log.dart';
 import 'package:buraq/features/home/home_screen.dart';
 import 'package:buraq/features/home/home_shared.dart';
 import 'package:buraq/features/home/sections.dart';
@@ -13,6 +16,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'helpers/large_text.dart';
 import 'helpers/whole_app.dart';
 
 /// أندرويد 14 على أكبر خط: الكبير فيه يكبر أقل من الصغير.
@@ -48,6 +52,9 @@ void main() {
     expect(text.scale(14), 28);
     expect(text.scale(17), 31);
     expect(text.scale(30), 44);
+    const middle = AppTextScaler(TextScaler.linear(1.5));
+    expect(middle.scale(14), 21);
+    expect(middle.scale(30), 37);
   });
 
   test('nothing is larger than what the phone asked for', () {
@@ -113,6 +120,34 @@ void main() {
       final context = await at(t, TextScaler.noScaling);
       expect(widestWord(context, ['هدف اليوم', 'أيام متتالية'], style),
           textWidth(context, 'متتالية', style));
+    });
+
+    testWidgets('of a title take the lines they need before they shrink',
+        (t) async {
+      const title = 'أهلًا يا عبد الرحمن';
+      final word =
+          widestWord(await at(t, const AppTextScaler(largest)), [title], style);
+      Future<(double, int)> inside(double width) async {
+        await t.pumpWidget(MediaQuery(
+          data: const MediaQueryData(textScaler: AppTextScaler(largest)),
+          child: Directionality(
+            textDirection: TextDirection.rtl,
+            child: Center(
+              child: SizedBox(
+                  width: width, child: const WholeWords(title, style: style)),
+            ),
+          ),
+        ));
+        final shown = t.widget<EmojiText>(find.byType(EmojiText)).style!;
+        final line = textHeight(
+            t.element(find.byType(EmojiText)), 'أهلًا', shown, word * 4);
+        final lines = t.getSize(find.byType(EmojiText)).height / line;
+        return (shown.fontSize!, lines.round());
+      }
+
+      expect(await inside(word * 4), (20, 1));
+      expect(await inside(word + 1), (20, 3));
+      expect((await inside(word / 2)).$1, inInclusiveRange(7, 10));
     });
 
     testWidgets('go under each other when half the width is not enough',
@@ -396,6 +431,91 @@ void main() {
     expect(now().scale(30), closeTo(34.2 * 1.15, 1e-9));
     await closeApp(t);
   });
+
+  testWidgets('the five prayers share one row, or two when their names grow',
+      (t) async {
+    addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+    await openApp(t, 9, DateTime(2026, 12, 6, 12),
+        shows: find.byType(HomeScreen));
+    Future<(int, double)> at(double width, double text) async {
+      t.view.physicalSize = Size(width, 3600);
+      t.platformDispatcher.textScaleFactorTestValue = text;
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 300));
+      final places = [
+        for (final p in Prayer.values) t.getCenter(key('prayer_${p.name}')),
+      ];
+      final sizes = textSizes(t);
+      final shown = {for (final p in Prayer.values) sizes[p.label]!};
+      expect(shown, hasLength(1));
+      for (final (i, place) in places.indexed.skip(1)) {
+        // من اليمين إلى اليسار، ثم الصف الذي تحته.
+        final before = places[i - 1];
+        expect(
+            place.dy == before.dy ? place.dx < before.dx : place.dy > before.dy,
+            isTrue);
+      }
+      return ({for (final p in places) p.dy}.length, shown.single);
+    }
+
+    for (final width in [320.0, 360.0, 411.0]) {
+      expect(await at(width, 1), (1, 14));
+      final (rows, size) = await at(width, 2);
+      expect(rows, 2);
+      expect(size, greaterThan(24));
+      // وعنوان البطاقة لا يلمس العدد الذي بجانبه.
+      final count = t.getRect(find
+          .ancestor(
+              of: key('prayer_today_count'), matching: find.byType(Container))
+          .first);
+      expect(t.getRect(find.text('صلواتي اليوم')).left - count.right,
+          greaterThanOrEqualTo(6));
+    }
+    expect((await at(411, 1.3)).$1, 1);
+    expect((await at(800, 2)).$1, 1);
+    await closeApp(t);
+  });
+
+  testWidgets('the dates of an occasion have the width of its card', (t) async {
+    addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+    await openApp(t, 9, DateTime(2026, 12, 6, 12),
+        shows: find.byType(HomeScreen));
+    await goTo(t, '/parent/occasions');
+    Future<double> lines(double width, double text) async {
+      t.view.physicalSize = Size(width, 3600);
+      t.platformDispatcher.textScaleFactorTestValue = text;
+      await t.pump();
+      final dates = t.renderObject<RenderParagraph>(find.descendant(
+          of: find.textContaining('مارس 2027').first,
+          matching: find.byType(RichText)));
+      return dates.size.height / dates.textScaler.scale(14) / 1.5;
+    }
+
+    expect((await lines(360, 1)).round(), lessThanOrEqualTo(2));
+    expect((await lines(320, 2)).round(), lessThanOrEqualTo(5));
+    await closeApp(t);
+  });
+
+  // اللقب حتى 12 حرفًا، وقد يكون كلمة واحدة.
+  for (final age in [3, 6, 9, 13]) {
+    for (final name in ['عبد الرحمن', 'عبدالرحمن']) {
+      testWidgets('at age $age "$name" is greeted by the whole name',
+          (t) async {
+        t.platformDispatcher.textScaleFactorTestValue = 2;
+        addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+        await openApp(t, age, DateTime(2026, 12, 6, 12),
+            name: name,
+            shows: find.byType(HomeScreen),
+            screen: const Size(320, 568));
+        expect(spoiledText(t).where((s) => s.contains(name)), isEmpty);
+        final greeting = textSizes(t)
+            .entries
+            .singleWhere((s) => s.key.replaceAll('\n', ' ').contains(name));
+        expect(greeting.value, greaterThan(17), reason: greeting.key);
+        await closeApp(t);
+      });
+    }
+  }
 
   testWidgets('a size chosen while the app is open reaches the screens',
       (t) async {

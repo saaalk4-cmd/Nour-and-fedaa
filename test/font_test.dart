@@ -5,6 +5,7 @@ import 'package:buraq/core/widgets/emoji3d.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'helpers/code_words.dart';
 import 'helpers/font_glyphs.dart';
 
 /// كل كلام التطبيق بخطه: حرف ليس فيه يرسمه كل هاتف بخط مختلف وسط الكلمة، ومن
@@ -33,6 +34,14 @@ void main() {
       }
     }
     expect(missing, isEmpty);
+  });
+
+  test('and of the words written in the code', () {
+    expect({
+      for (final (at, text) in codeWords())
+        if (_missing(text).isNotEmpty)
+          at: '${_missing(text).join(' ')} في $text'
+    }, isEmpty);
   });
 
   test('and of the surah names as the Quran source writes them', () {

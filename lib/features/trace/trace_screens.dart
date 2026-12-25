@@ -12,6 +12,7 @@ import '../../core/widgets/celebration.dart';
 import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/entry_card.dart';
 import '../../core/widgets/speak_button.dart';
+import '../../core/widgets/stars_won.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/text_fit.dart';
@@ -914,23 +915,7 @@ class _DonePanel extends StatelessWidget {
         child: Row(
           children: [
             const SizedBox(width: 4),
-            Expanded(
-              child: Row(
-                children: [
-                  for (var s = 1; s <= 3; s++)
-                    Padding(
-                      padding: const EdgeInsetsDirectional.only(end: 4),
-                      child: s <= stars
-                          ? PopIn(
-                              delayMs: 120 * s,
-                              child: const Icon3D('star', size: 40))
-                          : Icon(Icons.star_rounded,
-                              size: 40,
-                              color: AppColors.navy.withValues(alpha: 0.15)),
-                    ),
-                ],
-              ),
-            ),
+            Expanded(child: StarsWon(stars, size: 40, gap: 4)),
             if (stars < 3)
               _RoundButton(
                 key: const Key('trace_again'),

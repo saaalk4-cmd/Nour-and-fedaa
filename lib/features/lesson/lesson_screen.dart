@@ -12,6 +12,8 @@ import '../../core/widgets/more_below.dart';
 import '../../core/widgets/paused_content.dart';
 import '../../core/widgets/read_along_text.dart';
 import '../../core/widgets/tactile.dart';
+import '../../core/widgets/text_fit.dart';
+import '../../core/widgets/whole_words.dart';
 import '../../data/providers.dart';
 import '../../domain/course_session.dart';
 import '../../domain/arabic_digits.dart';
@@ -47,6 +49,10 @@ class LessonScreen extends ConsumerWidget {
     final String? section = lesson.maybeWhen(
         data: (l) => lessonArt(section: l.section, sourceType: l.sourceType),
         orElse: () => null);
+    final named = switch (lesson.valueOrNull) {
+      final l? when !l.textFreeForChild => l,
+      _ => null,
+    };
     return LessonBackdrop(
         section: section,
         child: Scaffold(
@@ -54,12 +60,10 @@ class LessonScreen extends ConsumerWidget {
           appBar: AppBar(
             backgroundColor: Colors.transparent,
             surfaceTintColor: Colors.transparent,
-            title: lesson.maybeWhen(
-              data: (l) => l.textFreeForChild
-                  ? const SizedBox.shrink()
-                  : _LessonTitle(l.title, l.subtitle),
-              orElse: () => const SizedBox.shrink(),
-            ),
+            toolbarHeight: named?.subtitle == null ? null : twoLineBar(context),
+            title: named == null
+                ? const SizedBox.shrink()
+                : _LessonTitle(named.title, named.subtitle),
           ),
           body: lesson.when(
             loading: () => const Center(child: CircularProgressIndicator()),
@@ -623,8 +627,8 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner>
             pose: MascotPose.cheer,
             label: _textFree
                 ? EmojiOrText('⭐', size: 34)
-                : Text('أحسنت!',
-                    style: t.headlineSmall?.copyWith(
+                : WholeWords('أحسنت!',
+                    style: t.headlineSmall!.copyWith(
                         color: shade(AppColors.leaf, -0.2),
                         fontWeight: FontWeight.w800)),
             action: _nextButton(compact: true),

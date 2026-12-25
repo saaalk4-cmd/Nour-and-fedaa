@@ -376,6 +376,7 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
               filled: true,
               fillColor: AppColors.cream,
               hintText: 'مثلًا: أصلّي السنن الرواتب',
+              hintMaxLines: 3,
               counterStyle: const TextStyle(color: AppColors.cream),
               border:
                   OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
@@ -624,8 +625,12 @@ class _NewEntrySheetState extends ConsumerState<_NewEntrySheet> {
             const SizedBox(height: 12),
             DropdownButtonFormField<int>(
               key: const Key('tadabbur_surah'),
+              // المضغوطة يحسب لها فلاتر طولًا أقل من الخط الكبير، فيُقصّ كلامها.
+              isDense: false,
               initialValue: _surah?.surah,
-              decoration: deco('اختر السورة'),
+              decoration: deco('اختر السورة').copyWith(
+                  contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 12, vertical: 5.5)),
               items: [
                 for (final s in surahs)
                   DropdownMenuItem(value: s.surah, child: Text(s.title)),

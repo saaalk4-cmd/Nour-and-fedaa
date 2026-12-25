@@ -15,6 +15,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
+import 'helpers/narrow_phone.dart';
+
 class _MemSettings extends SettingsRepository {
   final data = <String, String>{};
   @override
@@ -242,6 +244,7 @@ void main() {
       expect(
           WordBook.decode(s.data[WordBook.key(5)]).starsOf(WordLevel.easy), 3);
 
+      await fitsNarrowPhone(t, 'word_done');
       // مستوى أصعب: كلمات من أربعة حروف ومعها حرف زائد.
       await t.tap(find.byKey(const Key('word_harder')));
       await t.pump(const Duration(milliseconds: 100));

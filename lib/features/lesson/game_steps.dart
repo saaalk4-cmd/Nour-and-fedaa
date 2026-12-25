@@ -132,6 +132,17 @@ class _GameFrame extends StatelessWidget {
       );
 }
 
+/// كلام البلاطة. [font]: لنص المصحف.
+TextStyle _tileWords(double size, [String? font]) => TextStyle(
+    fontFamily: font,
+    fontSize: size,
+    height: font == null ? 1.2 : 1.9,
+    color: AppColors.navy,
+    fontWeight: FontWeight.w800);
+
+/// ما تأخذه حافة البلاطة وحشوتها من عرضها.
+const _tileEdge = 23.0;
+
 /// بلاطة لعب صغيرة: رمز كبير أو كلمة.
 Widget _tile(
   String text, {
@@ -154,13 +165,7 @@ Widget _tile(
       padding: EdgeInsets.symmetric(horizontal: 10, vertical: padding),
       onTap: onTap,
       child: Center(
-        child: EmojiOrText(text,
-            size: size,
-            style: TextStyle(
-                fontFamily: font,
-                height: font == null ? 1.2 : 1.9,
-                color: AppColors.navy,
-                fontWeight: FontWeight.w800)),
+        child: EmojiOrText(text, size: size, style: _tileWords(size, font)),
       ),
     );
 
@@ -235,6 +240,9 @@ class _MatchStepViewState extends State<MatchStepView> {
         final tight = room.height < pairs.length * 100;
         final gap = tight ? 8.0 : 12.0;
         final pad = tight ? 8.0 : 12.0;
+        const between = 18.0;
+        final shrink = _shrink(context, (room.width - between) / 2 - _tileEdge);
+        double sizeOf(String s) => _size(s) * (isEmoji(s) ? 1 : shrink);
         return Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -248,14 +256,14 @@ class _MatchStepViewState extends State<MatchStepView> {
                       key: Key('match_a_$i'),
                       color: colorFor(i, left: true),
                       border: _picked == i ? AppColors.gold : null,
-                      size: _size(pairs[i].$1),
+                      size: sizeOf(pairs[i].$1),
                       padding: pad,
                       onTap: () => _pickLeft(i),
                     ),
                   ),
               ]),
             ),
-            const SizedBox(width: 18),
+            const SizedBox(width: between),
             Expanded(
               child: Column(children: [
                 for (final j in _rightOrder)
@@ -267,7 +275,7 @@ class _MatchStepViewState extends State<MatchStepView> {
                         pairs[j].$2,
                         key: Key('match_b_$j'),
                         color: colorFor(j, left: false),
-                        size: _size(pairs[j].$2),
+                        size: sizeOf(pairs[j].$2),
                         padding: pad,
                         onTap: () => _pickRight(j),
                       ),
@@ -287,6 +295,16 @@ class _MatchStepViewState extends State<MatchStepView> {
         <= 8 => 28,
         _ => 22,
       };
+
+  /// ما يصغر به الكلام كله معًا إن كان عرض البلاطة [room] أضيق من أطول كلمة
+  /// (مع الخط الكبير)، فلا تنكسر.
+  double _shrink(BuildContext context, double room) => [
+        for (final (a, b) in widget.step.pairs)
+          for (final s in [a, b])
+            if (!isEmoji(s))
+              sizeToFit(context, s.split(' '), _tileWords(_size(s)), room) /
+                  _size(s),
+      ].fold(1, min);
 }
 
 // ───────────────────────────── الترتيب
@@ -381,7 +399,8 @@ class _OrderGameState extends State<_OrderGame> {
   int _wrongTick = 0;
   int? _wrong;
 
-  /// العناصر المتبقية، لتبقى ظاهرة كلما نزلت من تحت الخانات التي تمتلئ.
+  /// عناصر الكلام المتبقية، لتبقى ظاهرة كلما نزلت من تحت الخانات التي تمتلئ.
+  /// (والبطاقات المصوّرة لا يتغيّر مكانها.)
   final _left = GlobalKey();
 
   void _tap(int i) {
@@ -403,31 +422,30 @@ class _OrderGameState extends State<_OrderGame> {
     }
   }
 
-  /// وجه بطاقة الصورة: الصورة كبيرة، واسمها تحتها (من غير كلام للصغار).
-  Widget _face(int i, double w) => Padding(
+  static const _name = TextStyle(
+      color: AppColors.navy,
+      fontSize: 15,
+      height: 1.15,
+      fontWeight: FontWeight.w800);
+
+  /// ما يأخذه إطار البطاقة وحافتها من ارتفاعها. ومن عرضها 16.
+  static const _edge = 20.0;
+
+  /// وجه بطاقة الصورة: الصورة كبيرة، واسمها تحتها (من غير كلام للصغار). [share]:
+  /// ما تأخذه الصورة من الارتفاع، وما يأخذه الاسم.
+  Widget _face(int i, TextStyle name, (int, int) share) => Padding(
         padding: const EdgeInsets.all(6),
         child: Column(children: [
           Expanded(
-            flex: 5,
+            flex: share.$1,
             child: FittedBox(child: EmojiOrText(widget.pictures[i], size: 48)),
           ),
           if (!widget.textFree)
             Expanded(
-              flex: 4,
+              flex: share.$2,
               child: Center(
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: SizedBox(
-                    width: w - 16,
-                    child: Text(widget.items[i],
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                            color: AppColors.navy,
-                            fontSize: 15,
-                            height: 1.15,
-                            fontWeight: FontWeight.w800)),
-                  ),
-                ),
+                child: Text(widget.items[i],
+                    textAlign: TextAlign.center, style: name),
               ),
             ),
         ]),
@@ -435,109 +453,191 @@ class _OrderGameState extends State<_OrderGame> {
 
   /// لعبة الصور: خانات مرقّمة فوق، والبطاقات المخلوطة تحت. مكان البطاقة اللي
   /// اتحطت بيفضل فاضي، فالباقي ما يتحركش من تحت صباع الطفل.
-  Widget _pictureBoard(Size room) {
+  Widget _pictureBoard(BuildContext context, Size room) {
     final items = widget.items;
     final ratio = widget.textFree ? 1.0 : 1.2;
     // صفوف الخانات وصفوف البطاقات معًا على الشاشة، ما بقيت البطاقة سهلة اللمس.
     final rows = 2 * (items.length / 3).ceil();
     final fits = ((room.height - 18) / rows - 10) / ratio;
+    // تلات بطاقات في السطر دايمًا، حتى على التابلت، فالسطور متوازنة.
     final w = min(min(150.0, (room.width - 20) / 3), max(84.0, fits));
     final h = w * ratio;
-    // تلات بطاقات في السطر دايمًا، حتى على التابلت، فالسطور متوازنة.
-    return Center(
-        child: SizedBox(
+    bool whole(String name) =>
+        widestWord(context, [name], _name) <= w - 16 &&
+        textHeight(context, name, _name, w - 16) <= (h - _edge) * 4 / 9;
+    if (!widget.textFree && !items.every(whole))
+      return _wordyBoard(context, room);
+    return _board(
       width: 3 * w + 20,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Wrap(
-            alignment: WrapAlignment.center,
-            spacing: 10,
-            runSpacing: 10,
-            children: [
-              for (var i = 0; i < items.length; i++)
-                Container(
-                  key: Key('order_slot_$i'),
-                  width: w,
-                  height: h,
-                  decoration: BoxDecoration(
-                    color: i < _placed
-                        ? const Color(0xFFDDF2D6)
-                        : AppColors.navy.withValues(alpha: 0.04),
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(
-                        color: i < _placed
-                            ? AppColors.leaf
-                            : AppColors.navy.withValues(alpha: 0.25),
-                        width: 2),
-                  ),
-                  child: i < _placed
-                      ? Stack(children: [
-                          Positioned.fill(child: PopIn(child: _face(i, w))),
-                          PositionedDirectional(
-                            top: 4,
-                            start: 4,
-                            child: IconBubble(
-                              color: AppColors.leaf,
-                              size: 26,
-                              child: Text(displayDigits(i + 1),
-                                  style: const TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 13,
-                                      fontWeight: FontWeight.w800)),
-                            ),
-                          ),
-                        ])
-                      : Center(
-                          child: Text(displayDigits(i + 1),
-                              style: TextStyle(
-                                  color: AppColors.navy.withValues(alpha: 0.3),
-                                  fontSize: w * 0.4,
-                                  fontWeight: FontWeight.w900)),
-                        ),
-                ),
-            ],
-          ),
-          const SizedBox(height: 18),
-          Wrap(
-            key: _left,
-            alignment: WrapAlignment.center,
-            spacing: 10,
-            runSpacing: 10,
-            children: [
-              for (final i in _pool)
-                SizedBox(
-                  width: w,
-                  height: h,
-                  child: i < _placed
-                      ? DecoratedBox(
-                          decoration: BoxDecoration(
-                            color: AppColors.navy.withValues(alpha: 0.05),
-                            borderRadius: BorderRadius.circular(20),
-                          ),
-                        )
-                      : Shake(
-                          trigger: _wrong == i ? _wrongTick : 0,
-                          child: Tactile(
-                            tapKey: Key('order_item_$i'),
-                            color: Colors.white,
-                            gradient: false,
-                            radius: 20,
-                            depth: 5,
-                            sound: false,
-                            padding: EdgeInsets.zero,
-                            onTap: () => _tap(i),
-                            child: SizedBox(
-                                width: w, height: h - 5, child: _face(i, w)),
-                          ),
-                        ),
-                ),
-            ],
-          ),
-        ],
-      ),
-    ));
+      slots: [
+        for (var i = 0; i < items.length; i++)
+          _pictureSlot(i, Size(w, h), _name, (5, 4)),
+      ],
+      card: Size(w, h),
+      name: _name,
+      share: (5, 4),
+    );
   }
+
+  /// على الهاتف الصغير، أو بخط كبير، لا تسع البطاقة اسمها: فالخانات صف واحد من
+  /// الصور، والبطاقات تأخذ بقية الشاشة وتتسع لأسمائها. وفي الآخر تظهر الخطوات كلها
+  /// بأسمائها مرتّبة.
+  Widget _wordyBoard(BuildContext context, Size room) {
+    final items = widget.items, n = items.length;
+    final words = [for (final name in items) ...name.split(' ')];
+    final per =
+        roomFor(context, words, _name, (room.width - 20) / 3 - 16) >= nearFull
+            ? 3
+            : 2;
+    final w = min(190.0, (room.width - 10 * (per - 1)) / per);
+    final name =
+        _name.copyWith(fontSize: sizeToFit(context, words, _name, w - 16));
+    final lines = [
+      for (final s in items) textHeight(context, s, name, w - 16),
+    ].reduce(max).ceil();
+    final slot = min(48.0, (room.width - 6 * (n - 1)) / n);
+    final rows = (n / per).ceil();
+    final free = (room.height - slot - 18 + 10) / rows - 10 - _edge - lines;
+    final share = (free.clamp(w * 0.42, w * 0.7).round(), lines);
+    final card = Size(w, _edge + share.$1 + share.$2);
+    final solved = _placed == n;
+    return _board(
+      width: per * w + 10 * (per - 1),
+      slots: [
+        for (var i = 0; i < n; i++)
+          solved
+              ? _pictureSlot(i, card, name, share)
+              : _pictureSlot(i, Size.square(slot), null, (1, 0)),
+      ],
+      space: solved ? 10 : 6,
+      card: solved ? null : card,
+      name: name,
+      share: share,
+    );
+  }
+
+  /// خانة لما يأتي في موضع [i]: رقمها، ثم ما وُضع فيها. و[name] إن كان لاسمه مكان.
+  Widget _pictureSlot(int i, Size size, TextStyle? name, (int, int) share) {
+    final done = i < _placed;
+    return Container(
+      key: Key('order_slot_$i'),
+      width: size.width,
+      height: size.height,
+      decoration: BoxDecoration(
+        color: done
+            ? const Color(0xFFDDF2D6)
+            : AppColors.navy.withValues(alpha: 0.04),
+        borderRadius: BorderRadius.circular(name == null ? 14 : 20),
+        border: Border.all(
+            color:
+                done ? AppColors.leaf : AppColors.navy.withValues(alpha: 0.25),
+            width: 2),
+      ),
+      child: !done
+          ? Center(
+              child: FittedBox(
+                child: Text(displayDigits(i + 1),
+                    style: TextStyle(
+                        color: AppColors.navy.withValues(alpha: 0.3),
+                        fontSize: size.width * 0.4,
+                        fontWeight: FontWeight.w900)),
+              ),
+            )
+          : name == null
+              ? PopIn(
+                  child: Padding(
+                    padding: const EdgeInsets.all(4),
+                    child: FittedBox(
+                      child: Semantics(
+                        label: widget.items[i],
+                        excludeSemantics: true,
+                        child: EmojiOrText(widget.pictures[i], size: 48),
+                      ),
+                    ),
+                  ),
+                )
+              : Stack(children: [
+                  Positioned.fill(child: PopIn(child: _face(i, name, share))),
+                  PositionedDirectional(
+                    top: 4,
+                    start: 4,
+                    child: IconBubble(
+                      color: AppColors.leaf,
+                      size: 26,
+                      child: Text(displayDigits(i + 1),
+                          style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 13,
+                              fontWeight: FontWeight.w800)),
+                    ),
+                  ),
+                ]),
+    );
+  }
+
+  /// الخانات [slots] فوق، وتحتها البطاقات المخلوطة بمقاس [card] (أو لا شيء بعد
+  /// أن رُتّبت كلها).
+  Widget _board({
+    required double width,
+    required List<Widget> slots,
+    required Size? card,
+    required TextStyle name,
+    required (int, int) share,
+    double space = 10,
+  }) =>
+      Center(
+          child: SizedBox(
+        width: width,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Wrap(
+              alignment: WrapAlignment.center,
+              spacing: space,
+              runSpacing: space,
+              children: slots,
+            ),
+            const SizedBox(height: 18),
+            if (card case Size(width: final w, height: final h))
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 10,
+                runSpacing: 10,
+                children: [
+                  for (final i in _pool)
+                    SizedBox(
+                      width: w,
+                      height: h,
+                      child: i < _placed
+                          ? DecoratedBox(
+                              decoration: BoxDecoration(
+                                color: AppColors.navy.withValues(alpha: 0.05),
+                                borderRadius: BorderRadius.circular(20),
+                              ),
+                            )
+                          : Shake(
+                              trigger: _wrong == i ? _wrongTick : 0,
+                              child: Tactile(
+                                tapKey: Key('order_item_$i'),
+                                color: Colors.white,
+                                gradient: false,
+                                radius: 20,
+                                depth: 5,
+                                sound: false,
+                                padding: EdgeInsets.zero,
+                                onTap: () => _tap(i),
+                                child: SizedBox(
+                                    width: w,
+                                    height: h - 5,
+                                    child: _face(i, name, share)),
+                              ),
+                            ),
+                    ),
+                ],
+              ),
+          ],
+        ),
+      ));
 
   @override
   Widget build(BuildContext context) => _GameFrame(
@@ -547,20 +647,23 @@ class _OrderGameState extends State<_OrderGame> {
         solved: _placed == widget.items.length,
         next: widget.next,
         board: (context, room) => widget.pictures.isNotEmpty
-            ? _pictureBoard(room)
+            ? _pictureBoard(context, room)
             : _textBoard(context, room),
       );
 
-  TextStyle _style(double size) => TextStyle(
-      fontFamily: widget.quran ? 'AmiriQuran' : null,
-      fontSize: size,
-      height: widget.quran ? 1.9 : 1.2,
-      color: AppColors.navy,
-      fontWeight: FontWeight.w800);
+  TextStyle _style(double size) =>
+      _tileWords(size, widget.quran ? 'AmiriQuran' : null);
 
   /// أوسع عرض لبطاقة العنصر الطويل، والحروف والرموز القصيرة بلاطات متجاورة.
   double get _widest => widget.quran ? 600 : 260;
   static bool _short(String s) => s.characters.length <= 3;
+
+  /// عرض البلاطات القصيرة كلها: ما يسع أوسعها.
+  double _narrow(BuildContext context, TextStyle style) {
+    final short = widget.items.where(_short);
+    if (short.isEmpty) return 88;
+    return max(88, widestWord(context, short, style) + _tileEdge + 1);
+  }
 
   /// ارتفاع العناصر كلها تحت الخانات في أول اللعبة.
   double _poolHeight(BuildContext context, double width, TextStyle style,
@@ -572,12 +675,12 @@ class _OrderGameState extends State<_OrderGame> {
       if (_short(s)) {
         short++;
       } else {
-        h += textHeight(context, s, style, min(width, _widest) - 23) +
+        h += textHeight(context, s, style, min(width, _widest) - _tileEdge) +
             2 * pad +
             around;
       }
     }
-    final perRow = max(1, (width + 10) ~/ 98);
+    final perRow = max(1, (width + 10) ~/ (_narrow(context, style) + 10));
     return h +
         (short / perRow).ceil() * (style.fontSize! * 1.3 + 2 * pad + around);
   }
@@ -600,6 +703,7 @@ class _OrderGameState extends State<_OrderGame> {
             ? (6.0, 10.0)
             : (4.0, 7.0);
     final waiting = roomy ? items.length : min(_placed + 1, items.length);
+    final narrow = _narrow(context, style);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -636,7 +740,7 @@ class _OrderGameState extends State<_OrderGame> {
                   trigger: _wrong == i ? _wrongTick : 0,
                   child: ConstrainedBox(
                     constraints: _short(items[i])
-                        ? const BoxConstraints.tightFor(width: 88)
+                        ? BoxConstraints.tightFor(width: narrow)
                         : BoxConstraints(minWidth: 90, maxWidth: _widest),
                     child: _tile(items[i],
                         key: Key('order_item_$i'),
@@ -829,9 +933,17 @@ class _MemoryCard extends StatelessWidget {
                 child: Center(
                   child: showFace
                       ? EmojiOrText(face, size: 40)
-                      : const Text('✦',
-                          style:
-                              TextStyle(fontSize: 30, color: AppColors.gold)),
+                      : Semantics(
+                          label: 'بطاقة مقلوبة',
+                          child: Padding(
+                            padding: const EdgeInsets.all(12),
+                            child: Image.asset('assets/brand/mark_gold.png',
+                                cacheWidth: 200,
+                                excludeFromSemantics: true,
+                                errorBuilder: (_, __, ___) =>
+                                    const SizedBox.shrink()),
+                          ),
+                        ),
                 ),
               ),
             ),

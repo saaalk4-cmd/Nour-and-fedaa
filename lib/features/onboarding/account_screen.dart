@@ -167,9 +167,17 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
             SegmentedButton<bool>(
               // علامة ✓ تضيّق المكان على الاسم مع الخط الكبير. واللون يكفي.
               showSelectedIcon: textGrowth(context) < 1.3,
-              segments: const [
-                ButtonSegment(value: true, label: Text('حساب جديد')),
-                ButtonSegment(value: false, label: Text('لدي حساب')),
+              segments: [
+                for (final (value, label) in const [
+                  (true, 'حساب جديد'),
+                  (false, 'لدي حساب'),
+                ])
+                  ButtonSegment(
+                      value: value,
+                      // الاسم على سطرين لا يلمس حافة الزر.
+                      label: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 6),
+                          child: Text(label, textAlign: TextAlign.center))),
               ],
               selected: {_newAccount},
               onSelectionChanged: (s) => setState(() {

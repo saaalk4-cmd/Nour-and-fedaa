@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:buraq/core/theme/app_theme.dart';
+import 'package:buraq/core/widgets/app_text_scaler.dart';
 import 'package:buraq/core/widgets/more_below.dart';
 import 'package:buraq/data/providers.dart';
 import 'package:buraq/domain/adhkar_card.dart';
@@ -12,6 +13,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'helpers/app_font.dart';
+import 'helpers/large_text.dart';
+import 'helpers/narrow_phone.dart';
 
 Lesson _lesson(String id, String hadith, {bool verified = true}) =>
     Lesson.fromJson({
@@ -79,6 +82,39 @@ void main() {
     });
   }
 
+  /// البطاقة [c] وحدها، وخط الهاتف [text] من المعتاد.
+  Future<void> show(WidgetTester t, AdhkarCard c, {double text = 1}) async {
+    await t.pumpWidget(ProviderScope(
+      key: UniqueKey(),
+      overrides: [
+        selectedChildProvider.overrideWith((_) async => null),
+        adhkarCardsProvider.overrideWith((_, __) async => [c]),
+      ],
+      child: MaterialApp(
+        theme: AppTheme.light(),
+        builder: (context, page) => MediaQuery(
+          data: MediaQuery.of(context)
+              .copyWith(textScaler: AppTextScaler(TextScaler.linear(text))),
+          child: page!,
+        ),
+        home: const Directionality(
+            textDirection: TextDirection.rtl, child: AdhkarCardsScreen()),
+      ),
+    ));
+    await t.pumpAndSettle();
+  }
+
+  testWidgets('in the largest text no word is broken, on the narrowest phone',
+      (t) async {
+    t.view.devicePixelRatio = 1;
+    t.view.physicalSize = narrowPhone;
+    addTearDown(t.view.reset);
+    for (final c in realCards()) {
+      await show(t, c, text: 2);
+      expect(spoiledText(t), isEmpty, reason: c.title);
+    }
+  });
+
   for (final (name, size) in [
     ('the smallest phone', const Size(360, 592)),
     ('a usual phone', const Size(393, 780)),
@@ -91,19 +127,7 @@ void main() {
       final cards = realCards();
       expect(cards.length, greaterThan(4));
       for (final c in cards) {
-        await t.pumpWidget(ProviderScope(
-          key: UniqueKey(),
-          overrides: [
-            selectedChildProvider.overrideWith((_) async => null),
-            adhkarCardsProvider.overrideWith((_, __) async => [c]),
-          ],
-          child: MaterialApp(
-            theme: AppTheme.light(),
-            home: const Directionality(
-                textDirection: TextDirection.rtl, child: AdhkarCardsScreen()),
-          ),
-        ));
-        await t.pumpAndSettle();
+        await show(t, c);
         final page = t
             .state<ScrollableState>(find
                 .descendant(

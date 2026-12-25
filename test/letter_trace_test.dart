@@ -11,6 +11,8 @@ import 'package:buraq/domain/letter_trace.dart';
 import 'package:buraq/domain/qaida.dart';
 import 'package:buraq/features/trace/trace_screens.dart';
 
+import 'helpers/narrow_phone.dart';
+
 class _MemSettings extends SettingsRepository {
   final data = <String, String>{};
   @override
@@ -203,6 +205,33 @@ void main() {
       expect(find.text('اكتب حرف التاء'), findsOneWidget);
       expect(find.byKey(const Key('trace_done')), findsNothing);
       expect(audio.played, [letterSoundClip('ب'), letterSoundClip('ت')]);
+    });
+
+    testWidgets('fewer stars: the letter can be written again', (t) async {
+      final s = await open(t, const TraceLetterScreen(index: 1));
+      final canvas = find.byKey(const Key('trace_canvas'));
+      final origin = t.getTopLeft(canvas);
+      final side = t.getSize(canvas).width;
+      Offset at(double x, double y) => origin + Offset(x * side, y * side);
+
+      final g = await t.startGesture(at(0.5, 0.15));
+      for (var y = 0.17; y <= 0.75; y += 0.02) {
+        await g.moveTo(at(0.5, y));
+      }
+      await g.up();
+      // وخط صغير بعيد عن الحرف.
+      final away = await t.startGesture(at(0.1, 0.3));
+      await away.moveTo(at(0.1, 0.4));
+      await away.up();
+      await t.tapAt(at(0.5, 0.86));
+      await settle(t);
+      expect(TraceBook.decode(s.data[TraceBook.key(6)]).starsOf('ب'), 2);
+      await fitsNarrowPhone(t, 'trace_done');
+
+      await t.tap(find.byKey(const Key('trace_again')));
+      await settle(t);
+      expect(find.text('اكتب حرف الباء'), findsOneWidget);
+      expect(find.byKey(const Key('trace_done')), findsNothing);
     });
 
     testWidgets('little ones trace without words', (t) async {

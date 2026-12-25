@@ -10,6 +10,7 @@ import '../../core/widgets/celebration.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/text_fit.dart';
+import '../../core/widgets/whole_words.dart';
 import '../../data/providers.dart';
 import '../../data/repositories/settings_repository.dart';
 import '../../domain/arabic_count.dart';
@@ -415,7 +416,7 @@ class _TitleTile extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(lesson.title,
+                  WholeWords(lesson.title,
                       style: const TextStyle(
                           color: AppColors.navy,
                           fontSize: 22,

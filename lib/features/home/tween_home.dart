@@ -8,6 +8,7 @@ import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/side_by_side.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/text_fit.dart';
+import '../../core/widgets/whole_words.dart';
 import '../../core/widgets/world_sky.dart';
 import '../../data/models/child.dart';
 import '../../domain/friday.dart';
@@ -98,8 +99,7 @@ class TweenHome extends StatelessWidget {
                                 color: WorldSky.accent(part),
                                 fontSize: 17,
                                 fontWeight: FontWeight.w700)),
-                        Text('يا ${child.nickname}',
-                            overflow: TextOverflow.ellipsis,
+                        WholeWords('يا ${child.nickname}',
                             style: TextStyle(
                                 color: ink,
                                 fontSize: 30,

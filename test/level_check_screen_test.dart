@@ -23,6 +23,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import 'helpers/app_font.dart';
+import 'helpers/large_text.dart';
 
 /// شاشة «اختبار المستوى» من أولها إلى الحفظ، بالأسئلة نفسها التي في التطبيق.
 
@@ -527,6 +528,7 @@ void main() {
     ('narrow old phone', const Size(320, 568), 1.0),
     ('small phone, large text', const Size(360, 592), 1.3),
     ('usual phone, largest text', _phone, 2.0),
+    ('narrow old phone, largest text', const Size(320, 568), 2.0),
     ('tablet', const Size(800, 1232), 1.0),
     ('sideways tablet', const Size(1280, 752), 1.0),
   ]) {
@@ -536,6 +538,7 @@ void main() {
         final why = '$name، عمر $age';
         expect(t.takeException(), isNull, reason: why);
         expect(_cut(t), isEmpty, reason: why);
+        expect(spoiledText(t), isEmpty, reason: why);
         expect(_reachable(t, _next, size), isTrue, reason: why);
         final hidden = [
           for (final l in _check(age).surahs)
@@ -556,6 +559,7 @@ void main() {
           final at = '$why: ${step.question}';
           expect(t.takeException(), isNull, reason: at);
           expect(_cut(t), isEmpty, reason: at);
+          expect(spoiledText(t), isEmpty, reason: at);
           expect(_reachable(t, _skip, size), isTrue, reason: at);
           final page = t.getRect(find.byType(MoreBelow));
           final all = [

@@ -1,9 +1,16 @@
-import 'helpers/emoji_finder.dart';
+import 'dart:math';
+
+import 'package:buraq/core/theme/app_theme.dart';
+import 'package:buraq/core/widgets/app_text_scaler.dart';
 import 'package:buraq/domain/lesson.dart';
 import 'package:buraq/features/lesson/game_steps.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'helpers/app_font.dart';
+import 'helpers/emoji_finder.dart';
+import 'helpers/large_text.dart';
 
 const _pics = ['🤲', '💧', '🙂', '💪', '💦', '🦶'];
 
@@ -22,20 +29,26 @@ const _wudu = {
 };
 
 Future<void> _pump(WidgetTester t, Map<String, dynamic> json,
-    {bool textFree = false, VoidCallback? onSolved, Size? size}) async {
-  t.view.physicalSize = size ?? const Size(1080, 2340);
-  t.view.devicePixelRatio = 3;
+    {bool textFree = false,
+    VoidCallback? onSolved,
+    Size size = const Size(360, 780),
+    double font = 1}) async {
+  t.view.physicalSize = size;
+  t.view.devicePixelRatio = 1;
   addTearDown(t.view.reset);
   await t.pumpWidget(ProviderScope(
     child: MaterialApp(
-      home: Directionality(
-        textDirection: TextDirection.rtl,
-        child: Scaffold(
-          body: OrderStepView(
-            step: LessonStep.fromJson(json),
-            textFree: textFree,
-            onSolved: onSolved ?? () {},
-          ),
+      theme: AppTheme.light(),
+      builder: (c, page) => MediaQuery(
+        data: MediaQuery.of(c).copyWith(
+            textScaler: AppTextScaler(TextScaler.linear(font), larger: false)),
+        child: Directionality(textDirection: TextDirection.rtl, child: page!),
+      ),
+      home: Scaffold(
+        body: OrderStepView(
+          step: LessonStep.fromJson(json),
+          textFree: textFree,
+          onSolved: onSolved ?? () {},
         ),
       ),
     ),
@@ -44,6 +57,8 @@ Future<void> _pump(WidgetTester t, Map<String, dynamic> json,
 }
 
 void main() {
+  setUpAll(loadAppFont);
+
   group('parsing', () {
     test('one picture per item, only for order steps', () {
       final s = LessonStep.fromJson(_wudu);
@@ -141,7 +156,7 @@ void main() {
   });
 
   testWidgets('three cards a row fit a small phone and a tablet', (t) async {
-    for (final size in const [Size(640, 1136), Size(2048, 2732)]) {
+    for (final size in const [Size(320, 568), Size(1024, 1366)]) {
       await _pump(t, _wudu, size: size);
       final a = t.getRect(find.byKey(const Key('order_item_0')));
       final b = t.getRect(find.byKey(const Key('order_item_1')));
@@ -151,6 +166,66 @@ void main() {
       // من اليمين للشمال.
       expect(a.left, greaterThan(b.left), reason: '$size');
       expect(t.takeException(), isNull);
+    }
+  });
+
+  // الشاشة تحت شريط الدرس وعلامة تقدّمه.
+  const small = Size(360, 500);
+
+  for (final (font, least) in [(1.0, 14.0), (1.3, 17.0), (2.0, 24.0)]) {
+    testWidgets('every name is whole on a small phone, its text ×$font',
+        (t) async {
+      await _pump(t, _wudu, size: small, font: font);
+      final names = _wudu['items']! as List<String>;
+      void readable(String when) {
+        expect(spoiledText(t), isEmpty, reason: when);
+        final sizes = textSizes(t);
+        final shown = {for (final n in names) sizes[n]?.toStringAsFixed(2)};
+        expect(shown, hasLength(1), reason: '$when: $shown');
+        expect(names.map((n) => sizes[n] ?? 0).reduce(min),
+            greaterThanOrEqualTo(least),
+            reason: when);
+      }
+
+      readable('before');
+      for (var i = 0; i < 6; i++) {
+        final item = find.byKey(Key('order_item_$i'));
+        await t.ensureVisible(item);
+        await t.pump();
+        await t.tap(item);
+        await t.pumpAndSettle();
+        // ما رُتّب بقيت صورته في خانته، وقارئ الشاشة يقول ما هو.
+        final slot = find.byKey(Key('order_slot_$i'));
+        expect(find.descendant(of: slot, matching: findEmoji(_pics[i])),
+            findsOneWidget);
+        expect(
+            find.descendant(
+                of: slot, matching: find.bySemanticsLabel(names[i])),
+            findsOneWidget);
+      }
+      // وفي الآخر الخطوات كلها بأسمائها، بترتيبها.
+      readable('after');
+      for (final (i, name) in names.indexed) {
+        expect(
+            find.descendant(
+                of: find.byKey(Key('order_slot_$i')),
+                matching: find.text(name)),
+            findsOneWidget);
+      }
+    });
+  }
+
+  testWidgets('placing a card moves nothing under the finger, big text or not',
+      (t) async {
+    for (final font in [1.0, 2.0]) {
+      await _pump(t, _wudu, size: small, font: font);
+      final before = t.getTopLeft(find.byKey(const Key('order_item_1')));
+      await t.tap(find.byKey(const Key('order_item_0')));
+      await t.pumpAndSettle();
+      expect(find.byKey(const Key('order_item_0')), findsNothing);
+      expect(t.getTopLeft(find.byKey(const Key('order_item_1'))), before,
+          reason: '×$font');
+      await t.pumpWidget(const SizedBox());
     }
   });
 }

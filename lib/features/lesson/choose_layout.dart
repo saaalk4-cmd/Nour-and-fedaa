@@ -11,10 +11,13 @@ import '../../domain/lesson.dart';
 /// الاختيارات كلها بلا تمرير. اختيار مختفٍ تحت الشاشة لا يعرف الطفل أنه موجود،
 /// فيظن الظاهر كل ما هناك.
 class ChooseLayout {
-  const ChooseLayout(this.tight, {this.row = false});
+  const ChooseLayout(this.tight, {this.row = false, this.long = false});
 
   /// 0 = المقاس المريح، و1 = أصغر ما يبقى سهل اللمس والقراءة.
   final double tight;
+
+  /// الاختيارات صفوف عريضة يلتفّ كلامها، لا بلاطات.
+  final bool long;
 
   /// الاختيارات القصيرة الثلاثة في صف واحد بدل صفين.
   final bool row;
@@ -46,15 +49,28 @@ class ChooseLayout {
   /// أعرضها، فلا تبدو كلمة أهم من أختها. والحروف وحدها كبيرة كالصور.
   double wordSize(BuildContext context, LessonStep step, double tile) {
     final words = step.options.where((o) => emojiAsset(o) == null);
-    if (words.every((o) => o.runes.length <= 2)) {
-      return emojiSize(labels: step.optionLabels.isNotEmpty);
-    }
-    return sizeToFit(context, words, shortStyle.copyWith(fontSize: _at(30, 26)),
+    if (words.isEmpty) return 0;
+    final letters = words.every((o) => o.runes.length <= 2);
+    return sizeToFit(
+        context,
+        words,
+        shortStyle.copyWith(
+            fontSize: letters
+                ? emojiSize(labels: step.optionLabels.isNotEmpty)
+                : _at(30, 26)),
         tile - 2 * shortPadding);
   }
 
+  /// حجم الأسماء تحت صور الاختيارات، على بلاطات عرضها [tile].
+  double labelSize(BuildContext context, LessonStep step, double tile) =>
+      step.optionLabels.isEmpty
+          ? 0
+          : sizeToFit(context, step.optionLabels, labelStyle, tile);
+
   static const shortPadding = 10.0;
   static const shortStyle = TextStyle(fontWeight: FontWeight.w700);
+  static const labelStyle =
+      TextStyle(fontSize: 22, fontWeight: FontWeight.w700);
 
   static const longWidth = 300.0;
   static const _shortWidth = 130.0;
@@ -85,13 +101,45 @@ class ChooseLayout {
     BuildContext context,
     LessonStep step,
     Size area, {
-    required bool long,
     required bool textFree,
     required TextStyle? question,
     bool panel = true,
   }) {
+    ChooseLayout roomiest({required bool long}) =>
+        _roomiest(context, step, area,
+            long: long, textFree: textFree, question: question, panel: panel);
+
+    // خيارات الجُمل (مواقف الأخلاق) صفوف عريضة دائمًا.
+    if (step.options.any((o) => o.runes.length > 8))
+      return roomiest(long: true);
+    final tiles = roomiest(long: false);
+    final words = tiles.wordSize(
+        context, step, tiles.shortWidth(area.width - tiles.padding.horizontal));
+    if (textFree || words == 0) return tiles;
+    // وكلمات ضاقت عنها البلاطات فصغرت: الصف العريض أوضح لها إن اتسعت له الشاشة.
+    final rows = roomiest(long: true);
+    final scaler = MediaQuery.textScalerOf(context);
+    return scaler.scale(words) < scaler.scale(rows.longSize) * nearFull &&
+            rows._height(context, step, area.width,
+                    textFree: textFree, question: question) <=
+                area.height
+        ? rows
+        : tiles;
+  }
+
+  static ChooseLayout _roomiest(
+    BuildContext context,
+    LessonStep step,
+    Size area, {
+    required bool long,
+    required bool textFree,
+    required TextStyle? question,
+    required bool panel,
+  }) {
     // نص الآية يصل من المصدر بعد فتح الخطوة، فطول بطاقتها غير معروف هنا.
-    if (step.ayah > 0) return ChooseLayout(area.height < 700 ? 1 : 0.4);
+    if (step.ayah > 0) {
+      return ChooseLayout(area.height < 700 ? 1 : 0.4, long: long);
+    }
     final three = !long && step.options.length == 3;
     // نترك من الأول مكان لوحة الرد إن اتسعت له الشاشة، فلا يتحرك السؤال من
     // مكانه بعد الخطأ. والحرف أو الكلمة فوق السؤال جزء منه («ذ» بلا نقطتها
@@ -103,26 +151,25 @@ class ChooseLayout {
     ]) {
       for (final row in [false, if (three) true]) {
         for (var i = 0; i <= 8; i++) {
-          final l = ChooseLayout(i / 8, row: row);
+          final l = ChooseLayout(i / 8, row: row, long: long);
           if (l.tight > tightest) break;
           // قبل أن نصغّر الكل: ثلاث بلاطات في صف أرحم من بلاطتين وتحتهما واحدة.
           if (three && !row && l.tight > 0.25) break;
           if (l._height(context, step, area.width,
-                  long: long, textFree: textFree, question: question) <=
+                  textFree: textFree, question: question) <=
               room) {
             return l;
           }
         }
       }
     }
-    return ChooseLayout(1, row: three);
+    return ChooseLayout(1, row: three, long: long);
   }
 
   double _height(
     BuildContext context,
     LessonStep step,
     double screen, {
-    required bool long,
     required bool textFree,
     required TextStyle? question,
   }) {

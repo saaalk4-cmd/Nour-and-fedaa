@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/side_by_side.dart';
 import '../../core/widgets/text_fit.dart';
+import '../../core/widgets/whole_words.dart';
 import '../../data/models/child.dart';
 import '../../data/providers.dart';
 import '../../domain/age_band.dart';
@@ -117,11 +118,10 @@ class _AddChildScreenState extends ConsumerState<AddChildScreen> {
                 ),
                 const SizedBox(width: 12),
                 Flexible(
-                  child: Text(
+                  child: WholeWords(
                     draft.nickname.trim().isEmpty
                         ? 'طفلك'
                         : draft.nickname.trim(),
-                    overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
                         color: Colors.white,
                         fontSize: 26,

@@ -11,6 +11,7 @@ import '../../core/widgets/name_chip.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/world_sky.dart';
 import '../../core/widgets/text_fit.dart';
+import '../../core/widgets/whole_words.dart';
 import '../hifz/hifz_tile.dart';
 import '../qaida/qaida_screens.dart' show qaidaKey;
 import 'garden_screen.dart';
@@ -221,7 +222,7 @@ class AchievementsScreen extends ConsumerWidget {
                           GardenPeek(size: 46),
                           SizedBox(width: 12),
                           Expanded(
-                            child: Text('حديقتي',
+                            child: WholeWords('حديقتي',
                                 style: TextStyle(
                                     color: Colors.white,
                                     fontSize: 24,
