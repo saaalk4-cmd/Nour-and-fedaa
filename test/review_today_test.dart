@@ -12,11 +12,11 @@ import 'package:flutter_test/flutter_test.dart';
 
 /// مستودع مراجعة في الذاكرة: يسجّل النتائج بلا قاعدة بيانات.
 class _MemReview extends ReviewRepository {
-  final recorded = <String, bool>{};
+  final recorded = <(Set<String>, bool)>[];
   @override
-  Future<void> recordReview(int childId, String lessonId,
+  Future<void> recordDue(int childId, Iterable<String> lessons,
           {required bool remembered, DateTime? now}) async =>
-      recorded[lessonId] = remembered;
+      recorded.add((lessons.toSet(), remembered));
 }
 
 const _kid = Child(
@@ -141,8 +141,7 @@ void main() {
 
   Future<_MemReview> playQuiz(WidgetTester t, {required bool allRight}) async {
     final repo = _MemReview();
-    await t.pumpWidget(
-        app(const NextAyahQuizScreen(surah: 112, lessonId: 'q_ikhlas'), [
+    await t.pumpWidget(app(const NextAyahQuizScreen(surah: 112, due: true), [
       surahProvider.overrideWith((_, __) async => _surah),
       reviewRepositoryProvider.overrideWithValue(repo),
       dueReviewProvider.overrideWith((_) async => const []),
@@ -181,12 +180,18 @@ void main() {
       (t) async {
     final repo = await playQuiz(t, allRight: true);
     expect(find.text('5 من 5'), findsOneWidget);
-    expect(repo.recorded, {'q_ikhlas': true});
+    // كل دروس السورة، لا درس واحد: اللعبة نفسها لا تُعاد لكل درس منها.
+    final (lessons, remembered) = repo.recorded.single;
+    expect(remembered, isTrue);
+    expect(lessons, containsAll(['bs_s001_q', 'bs_s002_q']));
+    expect(lessons, hasLength(greaterThan(20)));
+    // درس سورة أخرى يراجع الإخلاص في آخره ليس من دروسها.
+    expect(lessons, isNot(contains('a2_s002_q')));
   });
 
   testWidgets('a weak quiz sends the surah back for tomorrow', (t) async {
     final repo = await playQuiz(t, allRight: false);
     expect(find.text('0 من 5'), findsOneWidget);
-    expect(repo.recorded, {'q_ikhlas': false});
+    expect(repo.recorded.single.$2, isFalse);
   });
 }

@@ -61,11 +61,7 @@ class HifzRepository {
       }
     }
     final sealed = await seals(childId);
-    final dueOf = <int, String>{};
-    for (final id in due) {
-      final surahs = idx.lessons[id];
-      if (surahs != null) dueOf.putIfAbsent(surahs.first, () => id);
-    }
+    final dueNow = {for (final id in due) idx.lessons[id]?.first};
     int? current;
     for (final id in today) {
       current ??= idx.lessons[id]?.first;
@@ -83,7 +79,7 @@ class HifzRepository {
           },
           lastPart: own.last[n],
           sealedOn: sealed[n],
-          dueLesson: dueOf[n],
+          due: dueNow.contains(n),
         ),
     ], current: current);
   }

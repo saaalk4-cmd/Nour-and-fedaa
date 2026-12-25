@@ -28,7 +28,7 @@ class _SurahSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     void pick(SurahAction a) => Navigator.pop(context, a);
-    final due = light.dueLesson != null;
+    final due = light.due;
     return SafeArea(
       top: false,
       child: SingleChildScrollView(

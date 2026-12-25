@@ -15,6 +15,9 @@ class SurahIndex {
   /// معرّف الدرس ← أرقام سوره. أولها سورة الدرس التي تُراجَع معه.
   final Map<String, List<int>> lessons;
 
+  /// السورة التي يعلّمها الدرس (null = ليس درس حفظ).
+  int? of(String lesson) => lessons[lesson]?.first;
+
   /// ترتيب الحفظ المعتاد للصغار: الفاتحة، ثم من الناس صعودًا إلى النبأ.
   List<int> get order => [
         if (names.containsKey(1)) 1,
@@ -132,7 +135,7 @@ class SurahLight {
     this.done = const {},
     this.lastPart,
     this.sealedOn,
-    this.dueLesson,
+    this.due = false,
   });
 
   final int surah;
@@ -152,8 +155,8 @@ class SurahLight {
   /// يوم ختمها ولي الأمر (null = لم تُختم).
   final DateTime? sealedOn;
 
-  /// درسها المستحق في «مراجعة اليوم» إن وُجد.
-  final String? dueLesson;
+  /// هي في «مراجعة اليوم».
+  final bool due;
 
   /// بعد هذا العدد من الأيام يكتمل النور.
   static const fullAfter = 7;

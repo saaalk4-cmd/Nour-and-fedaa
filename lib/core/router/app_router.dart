@@ -24,6 +24,8 @@ import '../../features/ramadan/ramadan_screen.dart';
 import '../../features/qaida/qaida_screens.dart';
 import '../../domain/qaida.dart';
 import '../../features/review/review_today_screen.dart';
+import '../../features/parent/questions_screen.dart';
+import '../../features/teen/ask_parent_screen.dart';
 import '../../features/teen/goal_journal_screens.dart';
 import '../../features/home/achievements_screen.dart';
 import '../../features/home/home_screen.dart';
@@ -171,11 +173,16 @@ final routerProvider = Provider<GoRouter>((ref) {
               stage: QaidaStage.values.byName(state.pathParameters['stage']!))),
       GoRoute(path: '/goal', builder: (_, __) => const GoalScreen()),
       GoRoute(path: '/tadabbur', builder: (_, __) => const TadabburScreen()),
+      GoRoute(path: '/ask', builder: (_, __) => const AskParentScreen()),
+      GoRoute(
+          path: '/parent/questions/:id',
+          builder: (_, state) =>
+              QuestionsScreen(childId: int.parse(state.pathParameters['id']!))),
       GoRoute(
           path: '/review/quiz/:surah',
           builder: (_, state) => NextAyahQuizScreen(
               surah: int.parse(state.pathParameters['surah']!),
-              lessonId: state.uri.queryParameters['lesson'])),
+              due: state.uri.queryParameters['due'] == '1')),
       GoRoute(
           path: '/recite/:surah',
           builder: (_, state) =>

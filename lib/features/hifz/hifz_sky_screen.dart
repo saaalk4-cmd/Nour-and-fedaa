@@ -27,15 +27,13 @@ class HifzSkyScreen extends ConsumerWidget {
     final pick = await showSurahSheet(context, light);
     if (pick == null || !context.mounted) return;
     final n = light.surah;
-    final lesson = light.dueLesson;
     switch (pick) {
       case SurahAction.listen:
         await context.push('/hifz/$n');
       case SurahAction.recite:
         await context.push('/recite/$n');
       case SurahAction.quiz:
-        await context
-            .push('/review/quiz/$n${lesson == null ? '' : '?lesson=$lesson'}');
+        await context.push('/review/quiz/$n${light.due ? '?due=1' : ''}');
       case SurahAction.seal:
         await _seal(context, ref, childId, light);
         return;
@@ -148,7 +146,7 @@ class _Greeting extends StatelessWidget {
     if (sky.complete) {
       return 'ما شاء الله! كل الفوانيس مختومة: الفاتحة وجزء عمّ كاملًا.';
     }
-    final due = sky.lights.where((l) => l.dueLesson != null).toList();
+    final due = sky.lights.where((l) => l.due).toList();
     if (due.length == 1) {
       return 'فانوس سورة ${due.single.name} ينتظر مراجعتك اليوم.';
     }
@@ -354,7 +352,7 @@ class _LanternTile extends StatelessWidget {
         container: true,
         button: true,
         label: 'سورة ${light.name}، ${ayahCount(light.ayahs)}، ${light.status}'
-            '${light.dueLesson == null ? '' : '، حان وقت مراجعتها'}'
+            '${light.due ? '، حان وقت مراجعتها' : ''}'
             '${current ? '، سورة اليوم' : ''}',
         child: Bouncy(
           child: GestureDetector(

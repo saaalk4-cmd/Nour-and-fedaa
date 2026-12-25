@@ -22,7 +22,7 @@ class SurahLantern extends StatelessWidget {
   SurahLantern.of(SurahLight l, {super.key, this.width = 56})
       : glow = l.glow,
         sealed = l.sealed,
-        due = l.dueLesson != null;
+        due = l.due;
 
   final double glow;
   final bool sealed;

@@ -71,7 +71,10 @@ jobs:
       - name: Generate launcher icons
         run: dart run flutter_launcher_icons
       - run: flutter analyze --no-fatal-infos
+      # بتوقيت القاهرة: تتغيّر فيه الساعة صيفًا وشتاءً، فتُجرَّب الأيام القصيرة والطويلة.
       - run: flutter test
+        env:
+          TZ: Africa/Cairo
       # التوقيع بمفتاح الرفع إن وُجدت الأسرار الأربعة (docs/RELEASE.md) لملفات APK
       # والـAAB معًا، فتثبت بصمة SHA-1 اللي محتاجها الدخول بجوجل.
       # من غير الأسرار يُبنى بمفتاح تصحيح جديد كل مرة: للتجربة فقط، والدخول بجوجل ما يشتغلش فيه.

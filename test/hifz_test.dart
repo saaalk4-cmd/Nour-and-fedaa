@@ -82,9 +82,7 @@ class _MemHifz extends HifzRepository {
             done: {...?done[n]},
             lastPart: last[n],
             sealedOn: sealed[n],
-            dueLesson: due.where((l) => _index.lessons[l]?.first == n).isEmpty
-                ? null
-                : due.firstWhere((l) => _index.lessons[l]?.first == n),
+            due: due.any((l) => _index.lessons[l]?.first == n),
           ),
       ], current: today.isEmpty ? null : _index.lessons[today.first]?.first);
 
@@ -122,11 +120,15 @@ class _MemSettings extends SettingsRepository {
 }
 
 class _MemReview extends ReviewRepository {
-  final recorded = <String, bool>{};
+  final recorded = <(Set<String>, bool)>[];
   @override
   Future<void> recordReview(int childId, String lessonId,
           {required bool remembered, DateTime? now}) async =>
-      recorded[lessonId] = remembered;
+      recorded.add(({lessonId}, remembered));
+  @override
+  Future<void> recordDue(int childId, Iterable<String> lessons,
+          {required bool remembered, DateTime? now}) async =>
+      recorded.add((lessons.toSet(), remembered));
 }
 
 /// قارئ وهمي: كل آية تنتظر أن ينهيها الاختبار، أو يتعذّر صوتها.
@@ -286,7 +288,7 @@ Future<void> _open(WidgetTester t, _World w, String location,
         path: '/review/quiz/:surah',
         builder: (_, s) => NextAyahQuizScreen(
             surah: int.parse(s.pathParameters['surah']!),
-            lessonId: s.uri.queryParameters['lesson'])),
+            due: s.uri.queryParameters['due'] == '1')),
     GoRoute(
         path: '/parent/hifz/:id',
         builder: (_, s) =>
@@ -724,8 +726,12 @@ void main() {
       final due = lessonOf(113), today = lessonOf(108);
       final sky = await HifzRepository()
           .sky(id, due: ['no_surah', due], today: ['no_surah', today]);
-      expect(sky.bySurah(113)!.dueLesson, due);
-      expect(sky.lights.where((l) => l.dueLesson != null), hasLength(1));
+      expect([
+        for (final l in sky.lights)
+          if (l.due) l.surah
+      ], [
+        113
+      ]);
       expect(sky.current, 108);
       expect((await HifzRepository().sky(id)).current, isNull);
     });
@@ -762,10 +768,10 @@ void main() {
       }
 
       final open = await box().read(hifzSkyProvider(id).future);
-      expect(open.bySurah(113)!.dueLesson, lesson);
+      expect(open.bySurah(113)!.due, isTrue);
       expect(open.bySurah(113)!.days, 1);
       final shut = await box(paused: {lesson}).read(hifzSkyProvider(id).future);
-      expect(shut.bySurah(113)!.dueLesson, isNull);
+      expect(shut.bySurah(113)!.due, isFalse);
     });
   });
 
@@ -896,7 +902,7 @@ void main() {
           await _topText(t, 'hifz_words'), startsWith('نوّرت فانوسًا واحدًا!'));
     });
 
-    testWidgets('each choice opens its screen, a due surah with its lesson',
+    testWidgets('each choice opens its screen, a due surah as a review',
         (t) async {
       final lesson =
           _index.lessons.entries.firstWhere((e) => e.value.first == 112).key;
@@ -915,11 +921,8 @@ void main() {
           findsOneWidget);
       await _tap(t, 'sheet_quiz');
       expect(w.at, '/review/quiz/112');
-      expect(
-          t
-              .widget<NextAyahQuizScreen>(find.byType(NextAyahQuizScreen))
-              .lessonId,
-          lesson);
+      expect(t.widget<NextAyahQuizScreen>(find.byType(NextAyahQuizScreen)).due,
+          isTrue);
     });
 
     testWidgets('a full sky congratulates', (t) async {
@@ -1299,14 +1302,15 @@ void main() {
       }
     }
 
-    testWidgets('the game counts as practice and keeps the review dates',
+    testWidgets('the game counts as practice, and as a review if one is due',
         (t) async {
       final w = _World();
       await _open(t, w, '/review/quiz/112');
       await play(t, right: true);
       expect(_text(t, 'quiz_verdict'), contains('كل تدريب يثبّت السورة'));
       expect(w.hifz.practicedNow, [112]);
-      expect(w.review.recorded, isEmpty);
+      // لو كانت مستحقة ولم تتسع لها قائمة اليوم فقد راجعها الآن.
+      expect(w.review.recorded.single.$2, isTrue);
     });
 
     testWidgets('a weak game asks to listen again and counts nothing',
@@ -1316,14 +1320,15 @@ void main() {
       await play(t, right: false);
       expect(_text(t, 'quiz_verdict'), contains('ثم أعد اللعبة'));
       expect(w.hifz.practicedNow, isEmpty);
-      expect(w.review.recorded, isEmpty);
+      expect(w.review.recorded.single.$2, isFalse);
     });
 
-    testWidgets('a due surah moves in the review schedule as well', (t) async {
+    testWidgets('a due surah says when it comes back', (t) async {
       final w = _World();
-      await _open(t, w, '/review/quiz/112?lesson=q_x');
+      await _open(t, w, '/review/quiz/112?due=1');
       await play(t, right: true);
-      expect(w.review.recorded, {'q_x': true});
+      expect(_text(t, 'quiz_verdict'), contains('نراجعها بعد مدة أطول'));
+      expect(w.review.recorded.single.$1, contains('bs_s001_q'));
       expect(w.hifz.practicedNow, [112]);
     });
   });
@@ -1464,7 +1469,9 @@ void main() {
       final w = _World();
       await finish(t, w, review: true);
       expect(w.hifz.practicedNow, [112]);
-      expect(w.review.recorded, {'q_x': true});
+      // مراجعة الدرس نفسه للدرس وحده.
+      expect(w.review.recorded.single.$1, {'q_x'});
+      expect(w.review.recorded.single.$2, isTrue);
     });
   });
 

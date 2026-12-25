@@ -8,6 +8,7 @@ import 'package:buraq/data/providers.dart';
 import 'package:buraq/data/recitation/recitation_store.dart';
 import 'package:buraq/data/recitation/voice.dart';
 import 'package:buraq/data/repositories/child_repository.dart';
+import 'package:buraq/data/repositories/progress_repository.dart';
 import 'package:buraq/data/repositories/settings_repository.dart';
 import 'package:buraq/data/repositories/usage_repository.dart';
 import 'package:buraq/data/notifications/reminder_scheduler.dart';
@@ -210,6 +211,38 @@ void main() {
         findsOneWidget);
     expect(find.textContaining('العمر 11 سنة   •   المستوى: ناشئة 1   •   '),
         findsOneWidget);
+  });
+
+  testWidgets(
+      'a child\'s card says what is left to review today, not all of it',
+      (t) async {
+    t.view.physicalSize = const Size(1080, 4000);
+    t.view.devicePixelRatio = 2.5;
+    addTearDown(t.view.reset);
+    await t.runAsync(() async {
+      final id = await ChildRepository().add(ChildDraft(
+          nickname: 'أ',
+          avatar: 'star',
+          birthYear: DateTime.now().year - 9,
+          birthMonth: 1));
+      final long = DateTime.now().subtract(const Duration(days: 60));
+      for (var i = 0; i < 30; i++) {
+        await ProgressRepository()
+            .complete(childId: id, lessonId: 'x$i', stars: 1, now: long);
+      }
+    });
+    await t.pumpWidget(ProviderScope(
+      overrides: [
+        reminderSchedulerProvider.overrideWithValue(NoopReminderScheduler()),
+      ],
+      child: const MaterialApp(home: ParentDashboardScreen()),
+    ));
+    for (var i = 0; i < 10; i++) {
+      await t.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 50)));
+      await t.pump(const Duration(milliseconds: 50));
+    }
+    expect(find.text('باقٍ من مراجعة اليوم: 4 دروس'), findsOneWidget);
   });
 
   testWidgets('deleting a child also deletes their «سمّعني» recordings only',

@@ -35,7 +35,7 @@ int? surahOf(Lesson l) {
   return null;
 }
 
-/// قائمة «مراجعة اليوم» للطفل المختار: الدروس المستحقة حسب التكرار المتباعد.
+/// قائمة «مراجعة اليوم» للطفل المختار: دروس قليلة كل يوم حسب التكرار المتباعد.
 final reviewTodayProvider =
     FutureProvider.autoDispose<List<DueItem>>((ref) async {
   final ids = await ref.watch(dueReviewProvider.future);
@@ -137,8 +137,7 @@ class ReviewTodayScreen extends ConsumerWidget {
                         gradient: false,
                         border: _teal.withValues(alpha: 0.4),
                         onTap: () => d.surah != null
-                            ? context.push(
-                                '/review/quiz/${d.surah}?lesson=${d.lesson.id}')
+                            ? context.push('/review/quiz/${d.surah}?due=1')
                             : context.push('/lesson/${d.lesson.id}?review=1'),
                         child: Row(
                           children: [
@@ -189,7 +188,8 @@ class _AllDone extends StatelessWidget {
           children: [
             Mascot(size: 150, pose: MascotPose.cheer),
             SizedBox(height: 12),
-            Text('لا مراجعة اليوم، أحسنت!',
+            Text('لا شيء باقٍ للمراجعة اليوم، أحسنت!',
+                textAlign: TextAlign.center,
                 key: Key('review_all_done'),
                 style: TextStyle(
                     color: AppColors.navy,
@@ -203,10 +203,12 @@ class _AllDone extends StatelessWidget {
 /// لعبة «أكمل الآية»: تُعرض آية من السورة، ويختار الطفل الآية التالية.
 /// النجاح بنسبة 80% يرفع السورة صندوقًا في جدول المراجعة، وغيره يعيدها للبداية.
 class NextAyahQuizScreen extends ConsumerStatefulWidget {
-  const NextAyahQuizScreen({super.key, required this.surah, this.lessonId});
+  const NextAyahQuizScreen({super.key, required this.surah, this.due = false});
 
   final int surah;
-  final String? lessonId;
+
+  /// من «مراجعة اليوم»: للسورة موعد تالٍ يعرفه الطفل من نتيجته.
+  final bool due;
 
   @override
   ConsumerState<NextAyahQuizScreen> createState() => _QuizState();
@@ -249,16 +251,15 @@ class _QuizState extends ConsumerState<NextAyahQuizScreen> {
     final childId = ref.read(selectedChildIdProvider);
     if (childId == null) return;
     final passed = nextAyahPassed(_correct, _qs!.length);
-    if (passed) {
-      unawaited(logHifzPractice(
-          ProviderScope.containerOf(context, listen: false), [widget.surah]));
-    }
-    if (widget.lessonId == null) return;
-    await ref
-        .read(reviewRepositoryProvider)
-        .recordReview(childId, widget.lessonId!, remembered: passed);
-    ref.invalidate(dueReviewProvider);
-    ref.read(syncServiceProvider)?.pushChildInBackground(childId);
+    // تُحفظ النتيجة ولو أغلق الطفل الشاشة في الحال.
+    final phone = ProviderScope.containerOf(context, listen: false);
+    if (passed) unawaited(logHifzPractice(phone, [widget.surah]));
+    final surahs = await phone.read(hifzRepositoryProvider).index();
+    await phone.read(reviewRepositoryProvider).recordDue(
+        childId, surahs.lessons.keys.where((l) => surahs.of(l) == widget.surah),
+        remembered: passed);
+    phone.invalidate(dueReviewProvider);
+    phone.read(syncServiceProvider)?.pushChildInBackground(childId);
   }
 
   @override
@@ -495,7 +496,7 @@ class _QuizState extends ConsumerState<NextAyahQuizScreen> {
               const SizedBox(height: 8),
               Text(
                 // من «سماء حفظي» بلا موعد مراجعة: تدريب لا يغيّر المواعيد.
-                switch ((passed, widget.lessonId != null)) {
+                switch ((passed, widget.due)) {
                   (true, true) =>
                     'ما شاء الله! السورة ثابتة في ذاكرتك، نراجعها بعد مدة أطول',
                   (false, true) =>

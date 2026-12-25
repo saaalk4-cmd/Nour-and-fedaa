@@ -1,5 +1,6 @@
 import 'course_level.dart';
 import 'course_session.dart';
+import 'whole_days.dart';
 
 /// ملخص التجربة المقفولة لطفل واحد: نفس مقاييس النجاح اللي في الخطة،
 /// محسوبة على الجهاز من غير ما حاجة تطلع منه. ولي الأمر هو اللي يقرر يبعته.
@@ -72,10 +73,7 @@ TrialSummary computeTrialSummary({
   required List<CourseSession> courses,
   required DateTime now,
 }) {
-  final today = DateTime(now.year, now.month, now.day);
-  final weekAgo = today.subtract(const Duration(days: 6));
-  bool inWeek(DateTime d) =>
-      !DateTime(d.year, d.month, d.day).isBefore(weekAgo);
+  bool inWeek(DateTime d) => daysBetween(d, now) < 7;
 
   final active30 = usage.where((u) => u.$2 > 0).toList();
   final active7 = active30.where((u) => inWeek(u.$1)).toList();
@@ -88,9 +86,7 @@ TrialSummary computeTrialSummary({
   ]) {
     if (first == null || t.isBefore(first)) first = t;
   }
-  final since = first == null
-      ? null
-      : today.difference(DateTime(first.year, first.month, first.day)).inDays;
+  final since = first == null ? null : daysBetween(first, now);
 
   var sessionsDone = 0, sessions7 = 0, checks = 0, passed = 0;
   for (final s in courses) {

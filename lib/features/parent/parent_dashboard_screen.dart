@@ -41,7 +41,8 @@ final _childStatsProvider =
       .secondsOn(childId, DateTime.now());
   final placement = await ref.watch(placementRepositoryProvider).of(childId);
   final badges = await ref.watch(badgeRepositoryProvider).earned(childId);
-  final due = (await ref.watch(reviewRepositoryProvider).due(childId)).length;
+  final child = await repo.byId(childId);
+  final due = child == null ? 0 : (await reviewsToday(ref, child)).length;
   return _ChildStats(
       lessons, seconds ~/ 60, today ~/ 60, placement, badges, due);
 });
@@ -234,6 +235,7 @@ class _ChildCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final stats = ref.watch(_childStatsProvider(child.id));
     final auto = bandForAge(child.ageYears());
+    final questions = ref.watch(questionBoxProvider(child.id)).valueOrNull;
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
@@ -287,8 +289,7 @@ class _ChildCard extends ConsumerWidget {
                       'الإجمالي: ${displayDigits(s.totalMinutes)} د'),
                   if (s.dueReviews > 0) ...[
                     const SizedBox(height: 6),
-                    Text(
-                        'مراجعات مستحقة اليوم: ${displayDigits(s.dueReviews)}'),
+                    Text('باقٍ من مراجعة اليوم: ${lessonCount(s.dueReviews)}'),
                   ],
                   if (s.badges.isNotEmpty) ...[
                     const SizedBox(height: 6),
@@ -311,6 +312,22 @@ class _ChildCard extends ConsumerWidget {
                 ],
               ),
             ),
+            if (questions != null &&
+                (child.band() == AgeBand.murahiqun || questions.all.isNotEmpty))
+              Material(
+                type: MaterialType.transparency,
+                child: ListTile(
+                  key: Key('questions_${child.id}'),
+                  contentPadding: EdgeInsets.zero,
+                  leading: Icon(questions.waiting == 0
+                      ? Icons.chat_bubble_outline
+                      : Icons.mark_chat_unread_outlined),
+                  title: Text('أسئلة ${child.nickname}'),
+                  subtitle: Text(questions.forParent),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.push('/parent/questions/${child.id}'),
+                ),
+              ),
             const SizedBox(height: 10),
             const Text('الفئة'),
             Wrap(

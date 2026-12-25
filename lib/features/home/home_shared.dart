@@ -8,6 +8,7 @@ import '../../core/widgets/tactile.dart';
 import '../../data/providers.dart';
 import '../../domain/arabic_count.dart';
 import '../../domain/arabic_digits.dart';
+import '../../domain/parent_questions.dart';
 import '../session/journey_lands.dart';
 import 'level_up_card.dart';
 
@@ -103,16 +104,33 @@ class HomeTabs extends StatelessWidget {
 
 /// زر القفل الذي يفتح لوحة ولي الأمر.
 class ParentLockButton extends StatelessWidget {
-  const ParentLockButton({super.key, this.color = AppColors.navy});
+  const ParentLockButton(
+      {super.key,
+      this.color = AppColors.navy,
+      this.questions = const QuestionBox([])});
 
   final Color color;
 
+  /// أسئلة تنتظر ولي الأمر في لوحته: عددها على القفل.
+  final QuestionBox questions;
+
   @override
   Widget build(BuildContext context) {
+    final lock = Icon(Icons.lock_outline, color: color);
     return IconButton(
-      tooltip: 'لوحة ولي الأمر',
+      tooltip: questions.waiting == 0
+          ? 'لوحة ولي الأمر'
+          : 'لوحة ولي الأمر: ${questions.forParent}',
       onPressed: () => context.push('/parent'),
-      icon: Icon(Icons.lock_outline, color: color),
+      icon: questions.waiting == 0
+          ? lock
+          : Badge(
+              key: const Key('lock_waiting'),
+              backgroundColor: AppColors.gold,
+              textColor: AppColors.navy,
+              label: Text(displayDigits(questions.waiting)),
+              child: lock,
+            ),
     );
   }
 }

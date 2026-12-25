@@ -35,6 +35,8 @@ import 'repositories/hifz_repository.dart';
 import 'repositories/occasion_repository.dart';
 import 'repositories/story_repository.dart';
 import '../domain/occasions.dart';
+import '../domain/parent_questions.dart';
+import '../domain/spaced_review.dart';
 import '../domain/story.dart';
 import '../domain/story_shelf.dart';
 import 'sync/cloud_store.dart';
@@ -158,16 +160,37 @@ final sectionLessonsProvider = FutureProvider.autoDispose
 
 final reviewRepositoryProvider = Provider((_) => ReviewRepository());
 
-/// الدروس المستحقة للمراجعة اليوم للطفل المختار.
-final dueReviewProvider = FutureProvider.autoDispose<List<String>>((ref) async {
-  final id = ref.watch(selectedChildIdProvider);
-  if (id == null) return const [];
+/// ما بقي من مراجعة اليوم لطفل بعينه: عدد يناسب عمره، ولو تراكم أكثر منه.
+Future<List<String>> reviewsToday(Ref ref, Child child) async {
+  final reviews = ref.watch(reviewRepositoryProvider);
   final paused = ref.watch(pausedLessonsProvider);
-  return [
-    for (final l in await ref.watch(reviewRepositoryProvider).due(id))
-      if (!paused.contains(l)) l
-  ];
+  final surahs = await ref.watch(hifzRepositoryProvider).index();
+  return reviews.today(child.id,
+      limit: dailyReviews(child.band()), skip: paused, surahOf: surahs.of);
+}
+
+/// ما بقي من مراجعة اليوم للطفل المختار.
+final dueReviewProvider = FutureProvider.autoDispose<List<String>>((ref) async {
+  final child = await ref.watch(selectedChildProvider.future);
+  if (child == null) return const [];
+  return reviewsToday(ref, child);
 });
+
+/// أسئلة المراهق لولي أمره وردودها، على هذا الهاتف فقط.
+final questionBoxProvider = FutureProvider.autoDispose.family<QuestionBox, int>(
+    (ref, childId) async => QuestionBox.decode(await ref
+        .watch(settingsRepositoryProvider)
+        .read(QuestionBox.key(childId))));
+
+/// يغيّر صندوق الأسئلة ويحفظه، ولو أُغلقت الشاشة أثناء الحفظ.
+Future<void> changeQuestions(ProviderContainer phone, int childId,
+    QuestionBox Function(QuestionBox) change) async {
+  final settings = phone.read(settingsRepositoryProvider);
+  final key = QuestionBox.key(childId);
+  final box = QuestionBox.decode(await settings.read(key));
+  await settings.write(key, change(box).encode());
+  phone.invalidate(questionBoxProvider(childId));
+}
 
 final hifzRepositoryProvider = Provider((_) => HifzRepository());
 
@@ -188,9 +211,7 @@ final bandSurahsProvider =
 /// «سماء حفظي» لطفل بعينه: نور كل سورة وختمها، وما يُراجَع منها اليوم.
 final hifzSkyProvider =
     FutureProvider.autoDispose.family<HifzSky, int>((ref, childId) async {
-  final paused = ref.watch(pausedLessonsProvider);
   final child = await ref.watch(childRepositoryProvider).byId(childId);
-  final due = await ref.watch(reviewRepositoryProvider).due(childId);
   CourseSession? today;
   if (child != null) {
     final all = await ref.watch(sessionRepositoryProvider).forChild(child);
@@ -202,10 +223,7 @@ final hifzSkyProvider =
   }
   return ref.watch(hifzRepositoryProvider).sky(
         childId,
-        due: [
-          for (final l in due)
-            if (!paused.contains(l)) l
-        ],
+        due: child == null ? const [] : await reviewsToday(ref, child),
         today: today?.lessons ?? const [],
       );
 });

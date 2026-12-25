@@ -9,8 +9,10 @@ import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/world_sky.dart';
 import '../../data/models/child.dart';
+import '../../data/providers.dart';
 import '../../domain/friday.dart';
 import '../../domain/arabic_digits.dart';
+import '../../domain/parent_questions.dart';
 import '../../domain/skills.dart';
 import 'prayer_card.dart';
 import 'home_shared.dart';
@@ -54,7 +56,13 @@ class TeenHome extends StatelessWidget {
                 children: [
                   const BrandMark(width: 66),
                   const Spacer(),
-                  ParentLockButton(color: ink),
+                  Consumer(
+                      builder: (_, ref, __) => ParentLockButton(
+                          color: ink,
+                          questions: ref
+                                  .watch(questionBoxProvider(child.id))
+                                  .valueOrNull ??
+                              const QuestionBox([]))),
                 ],
               ),
               const SizedBox(height: 8),
@@ -130,22 +138,44 @@ class TeenHome extends StatelessWidget {
                 );
               }),
               const SizedBox(height: 8),
-              _Card(
-                onTap: () => ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('قريبًا إن شاء الله')),
-                ),
-                child: const Row(
-                  children: [
-                    Icon(Icons.chat_bubble_outline, color: AppColors.navy),
-                    SizedBox(width: 12),
-                    Text('اسأل ولي أمرك',
-                        style: TextStyle(
-                            color: AppColors.navy,
-                            fontSize: 20,
-                            fontWeight: FontWeight.w800)),
-                  ],
-                ),
-              ),
+              Consumer(builder: (context, ref, _) {
+                final box =
+                    ref.watch(questionBoxProvider(child.id)).valueOrNull ??
+                        const QuestionBox([]);
+                return _Card(
+                  key: const Key('open_ask'),
+                  onTap: () => context.push('/ask'),
+                  child: Row(
+                    children: [
+                      Icon(
+                          box.news == 0
+                              ? Icons.chat_bubble_outline
+                              : Icons.mark_chat_unread_outlined,
+                          color: AppColors.navy),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text('اسأل ولي أمرك',
+                                style: TextStyle(
+                                    color: AppColors.navy,
+                                    fontSize: 20,
+                                    fontWeight: FontWeight.w800)),
+                            Text(box.line,
+                                style: TextStyle(
+                                    color:
+                                        AppColors.navy.withValues(alpha: 0.7),
+                                    fontWeight: box.news == 0
+                                        ? FontWeight.w400
+                                        : FontWeight.w800)),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              }),
             ],
           ),
         ),
