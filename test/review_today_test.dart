@@ -1,3 +1,4 @@
+import 'package:buraq/core/theme/app_theme.dart';
 import 'package:buraq/data/models/child.dart';
 import 'package:buraq/data/providers.dart';
 import 'package:buraq/data/quran/quran_source.dart';
@@ -9,6 +10,9 @@ import 'package:buraq/features/review/review_today_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'helpers/app_font.dart';
+import 'helpers/ink.dart';
 
 /// مستودع مراجعة في الذاكرة: يسجّل النتائج بلا قاعدة بيانات.
 class _MemReview extends ReviewRepository {
@@ -187,6 +191,49 @@ void main() {
     expect(lessons, hasLength(greaterThan(20)));
     // درس سورة أخرى يراجع الإخلاص في آخره ليس من دروسها.
     expect(lessons, isNot(contains('a2_s002_q')));
+  });
+
+  testWidgets('every mark of an ayah stays on its card', (t) async {
+    await loadAppFont();
+    // كلام عادي بخط المصحف: تنوين تحت ميم، وميمه الصغيرة تحتها، وعلامة وقف.
+    const texts = ['نسيمٍ', 'نسيمٌۭ', 'كلمةٌ ۖ ثم كلمةٌ', 'نجومٍ', 'مزيجٌۭ'];
+    final surah = Surah(number: 112, name: 'سورة للتجربة', ayahs: [
+      for (final (i, text) in texts.indexed)
+        Ayah(number: i + 1, numberInSurah: i + 1, text: text, audioUrl: ''),
+    ]);
+    t.view.devicePixelRatio = 1;
+    t.view.physicalSize = const Size(360, 1200);
+    addTearDown(t.view.reset);
+    for (final scale in const [1.0, 2.0]) {
+      await t.pumpWidget(ProviderScope(
+        key: UniqueKey(),
+        overrides: [
+          selectedChildProvider.overrideWith((_) async => _kid),
+          surahProvider.overrideWith((_, __) async => surah),
+          reviewRepositoryProvider.overrideWithValue(_MemReview()),
+          dueReviewProvider.overrideWith((_) async => const []),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.light(),
+          builder: (c, page) => MediaQuery(
+              data: MediaQuery.of(c)
+                  .copyWith(textScaler: TextScaler.linear(scale)),
+              child: Directionality(
+                  textDirection: TextDirection.rtl, child: page!)),
+          home: const NextAyahQuizScreen(surah: 112),
+        ),
+      ));
+      await settle(t);
+      for (var i = 0; i < texts.length - 1; i++) {
+        expect(find.byKey(const Key('quiz_prompt')), findsOneWidget);
+        expect(await outsideCards(t), isEmpty, reason: '$i ×$scale');
+        await t.tap(find.byKey(const Key('quiz_option_0')));
+        await settle(t);
+        expect(await outsideCards(t), isEmpty, reason: '$i ×$scale بعد');
+        await t.tap(find.byKey(const Key('quiz_next')));
+        await settle(t);
+      }
+    }
   });
 
   testWidgets('a weak quiz sends the surah back for tomorrow', (t) async {

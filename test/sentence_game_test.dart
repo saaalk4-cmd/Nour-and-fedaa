@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:math';
 
+import 'package:buraq/core/theme/app_theme.dart';
 import 'package:buraq/core/widgets/emoji3d.dart';
 import 'package:buraq/core/widgets/read_along_text.dart';
 import 'package:buraq/core/widgets/tactile.dart';
@@ -19,6 +20,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
+import 'helpers/app_font.dart';
+import 'helpers/ink.dart';
 import 'helpers/narrow_phone.dart';
 
 class _MemSettings extends SettingsRepository {
@@ -339,7 +342,10 @@ void main() {
     late _Audio audio;
 
     Future<_MemSettings> open(WidgetTester t,
-        {required int age, Size size = const Size(1080, 2340)}) async {
+        {required int age,
+        Size size = const Size(1080, 2340),
+        SentenceBank? bank,
+        ThemeData? theme}) async {
       t.view.physicalSize = size;
       t.view.devicePixelRatio = 3;
       addTearDown(t.view.reset);
@@ -352,10 +358,11 @@ void main() {
           selectedChildIdProvider.overrideWith((_) => k.id),
           settingsRepositoryProvider.overrideWithValue(s),
           lessonAudioProvider.overrideWithValue(audio),
-          sentenceBankProvider.overrideWith((_) async => _bank),
+          sentenceBankProvider.overrideWith((_) async => bank ?? _bank),
         ],
-        child: const MaterialApp(
-          home: Directionality(
+        child: MaterialApp(
+          theme: theme,
+          home: const Directionality(
               textDirection: TextDirection.rtl,
               child: SentenceGameScreen(seed: 1)),
         ),
@@ -428,6 +435,39 @@ void main() {
       expect(find.byKey(Key('sentence_tile_$n')), findsOneWidget);
       expect(find.byKey(const Key('sentence_listen')), findsNothing);
       await t.pump(const Duration(milliseconds: 500));
+    });
+
+    testWidgets('every mark of a word stays on its card, loose and placed',
+        (t) async {
+      await loadAppFont();
+      final easy = _bank.of(SentenceLevel.easy);
+      for (var i = 0; i < easy.length; i += 5) {
+        await t.pumpWidget(const SizedBox());
+        await open(t,
+            age: 7,
+            size: const Size(1080, 2220),
+            theme: AppTheme.light(),
+            bank: SentenceBank(
+                easy.sublist(min(i, easy.length - 5)).take(5).toList()));
+        for (var n = 0; n < 5; n++) {
+          expect(await outsideCards(t), isEmpty, reason: '$i.$n');
+          for (var w = 0; w < 3; w++) {
+            await tapTile(t, w);
+            expect(await outsideCards(t), isEmpty, reason: '$i.$n ← $w');
+            if (w == 2) break;
+            // والمكان الممتلئ بارتفاع الفارغ، فلا يتحرك ما تحته.
+            expect({
+              for (var j = 0; j < 3; j++)
+                t.getSize(find.byKey(Key('sentence_slot_$j'))).height
+            }, hasLength(1));
+          }
+          if (n < 4) {
+            await t.tap(find.byKey(const Key('sentence_next')));
+            await t.pump(const Duration(milliseconds: 500));
+          }
+        }
+        await t.pump(const Duration(seconds: 1));
+      }
     });
 
     testWidgets('a wrong word shakes, then the right one glows', (t) async {

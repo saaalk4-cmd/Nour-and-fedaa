@@ -410,7 +410,7 @@ class HadithStepView extends ConsumerWidget {
         child: Column(children: [
           Expanded(
             child: LayoutBuilder(builder: (context, area) {
-              final narrator = Text('عن ${h.narrator}',
+              final narrator = Text(h.fromNarrator,
                   textAlign: TextAlign.center, style: t.titleMedium);
               // الرسمة الكبيرة حين يظهر معها الحديث كله ومرجعه، وإلا فصغيرة
               // بجانب الراوي، والمساحة لكلام الحديث.

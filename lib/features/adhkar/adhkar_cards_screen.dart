@@ -151,7 +151,7 @@ class _CardState extends ConsumerState<_Card> {
   Widget _words(BuildContext context, BoxConstraints box) {
     final c = widget.card;
     const intro = 'قال رسول الله ﷺ:';
-    final source = 'عن ${c.narrator} • ${c.reference}';
+    final source = '${c.fromNarrator} • ${c.reference}';
     final width = box.maxWidth - 2 * _pad;
     double height(double size) =>
         2 * _pad +

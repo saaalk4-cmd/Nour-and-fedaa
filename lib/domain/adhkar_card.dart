@@ -8,7 +8,7 @@ class AdhkarCard {
     required this.title,
     required this.icon,
     required this.phrases,
-    required this.narrator,
+    required this.fromNarrator,
     required this.reference,
     this.audio,
   });
@@ -17,7 +17,7 @@ class AdhkarCard {
   final String title;
   final String? icon;
   final List<String> phrases;
-  final String narrator;
+  final String fromNarrator;
   final String reference;
 
   /// ملف صوت للذكر إن وُجد (assets/audio/adhkar/<hadith>.mp3) بعد مراجعته.
@@ -55,7 +55,7 @@ class AdhkarCard {
           title: l.title,
           icon: l.icon,
           phrases: phrases,
-          narrator: h.narrator,
+          fromNarrator: h.fromNarrator,
           reference: h.reference,
           audio: audioAssets.contains(audio) ? audio : null,
         ));

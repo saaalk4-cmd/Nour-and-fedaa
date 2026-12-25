@@ -16,6 +16,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'helpers/ink.dart';
 import 'helpers/large_text.dart';
 import 'helpers/whole_app.dart';
 
@@ -531,5 +532,67 @@ void main() {
     await t.pump();
     expect(name(), usual);
     await closeApp(t);
+  });
+
+  testWidgets('the marks of a word stay on its card, in both fonts', (t) async {
+    // كلام عادي بخط المصحف أيضًا: فوقه علامة وقف، أو تحته تنوين أو ميم صغيرة.
+    const words = {
+      'Baloo': [
+        'قلم',
+        'النبأ',
+        'أُحِبُّ',
+        'صفًّا',
+        'خطأً',
+        'هدفًا',
+        'تَوَقَّفَ',
+        'بِوُضُوحٍ'
+      ],
+      'AmiriQuran': [
+        'قلم',
+        'كلمةٌ ۖ ثم كلمةٌ',
+        'قلمٍ',
+        'نسيمٍ',
+        'نسيمٌۭ',
+        'مزيجٌۭ',
+        'خطأٌۭ',
+      ],
+    };
+    for (final MapEntry(key: font, value: all) in words.entries) {
+      for (final (size, height) in const [
+        (20.0, 1.2),
+        (34.0, 1.2),
+        (22.0, 1.9)
+      ]) {
+        for (final scale in const [1.0, 2.0]) {
+          final style = TextStyle(
+              fontFamily: font,
+              fontSize: size,
+              height: height,
+              fontWeight: FontWeight.w800);
+          await t.pumpWidget(MaterialApp(
+            theme: AppTheme.light(),
+            builder: (context, page) => MediaQuery(
+                data: MediaQuery.of(context)
+                    .copyWith(textScaler: TextScaler.linear(scale)),
+                child: page!),
+            home: Scaffold(
+              body: Wrap(children: [
+                for (final word in all)
+                  Builder(
+                    builder: (context) => Container(
+                      margin: const EdgeInsets.all(20),
+                      padding: roomForMarks(context, [word], style, 0) +
+                          const EdgeInsets.symmetric(horizontal: 20),
+                      decoration: const BoxDecoration(color: Colors.white),
+                      child: Text(word, style: style),
+                    ),
+                  ),
+              ]),
+            ),
+          ));
+          expect(await outsideCards(t), isEmpty, reason: '$font $size ×$scale');
+        }
+      }
+    }
   });
 }

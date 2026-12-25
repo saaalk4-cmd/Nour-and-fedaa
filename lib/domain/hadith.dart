@@ -24,6 +24,10 @@ class Hadith {
   final String? isnad;
   final String? grade;
 
+  /// مثل: «عن أبي هريرة رضي الله عنه». الاسم محفوظ «أبو هريرة»، وبعد «عن» يُجرّ.
+  String get fromNarrator =>
+      'عن ${narrator.replaceFirst(RegExp('^أبو '), 'أبي ')}';
+
   /// مثل: «صحيح البخاري 6224».
   String get reference => '$collection ${displayDigits(number)}';
 

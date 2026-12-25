@@ -146,12 +146,17 @@ class _Header extends StatelessWidget {
                   const SizedBox(width: 14),
                   Expanded(
                     child: ExcludeSemantics(
-                      child: Text(s?.title ?? 'براق',
-                          style: const TextStyle(
-                              color: AppColors.cream,
-                              fontSize: 30,
-                              fontWeight: FontWeight.w800,
-                              height: 1.25)),
+                      // همزة «أ» فوق سطرها، والشريط العلوي يغطي ما خرج من هنا.
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(
+                            vertical: 6 * textGrowth(context)),
+                        child: Text(s?.title ?? 'براق',
+                            style: const TextStyle(
+                                color: AppColors.cream,
+                                fontSize: 30,
+                                fontWeight: FontWeight.w800,
+                                height: 1.25)),
+                      ),
                     ),
                   ),
                 ],

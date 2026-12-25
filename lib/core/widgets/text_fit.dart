@@ -14,6 +14,52 @@ double textHeight(
 double textWidth(BuildContext context, String text, TextStyle? style) =>
     _measure(context, text, style, double.infinity).width;
 
+/// الحشوة فوق الكلام وتحته في بطاقته: [least]، أو أكثر إن احتاجها تشكيل [texts].
+/// فالضمة على «أُ» والتنوين تحت «ـحٍ» يخرجان عن مربع السطر، ولا يعلم بهما Flutter.
+/// (المقاسات من رسم كلمات الدروس كلها بخطّي التطبيق: `test/helpers/ink.dart`.)
+EdgeInsets roomForMarks(
+    BuildContext context, Iterable<String> texts, TextStyle style, double least,
+    {TextScaler? scaler}) {
+  final (above, below) =
+      _painted(context, 'ا', style, double.infinity, scaler, (p) {
+    final line = p.computeDistanceToActualBaseline(TextBaseline.alphabetic);
+    return (line, p.height - line);
+  });
+  final all = texts.join(' ');
+  // أبعد ما يصل إليه الحبر فوق السطر وتحته، بمقدار حجم الخط.
+  final (up, down) = style.fontFamily == 'AmiriQuran'
+      ? (
+          all.contains(_pauses) ? 1.82 : 1.44,
+          all.contains(_lowest) ? 0.97 : 0.8
+        )
+      : (
+          all.contains(_highMarks)
+              ? 1.32
+              : all.contains(_marksAbove)
+                  ? 1.2
+                  : 1.0,
+          all.contains(_marksBelow) ? 0.7 : 0.48
+        );
+  final size =
+      (scaler ?? MediaQuery.textScalerOf(context)).scale(style.fontSize!);
+  // ويبقى بينه وبين الحافة هذا القدر.
+  const free = 2.0;
+  return EdgeInsets.only(
+      top: max(least, up * size - above + free),
+      bottom: max(least, down * size - below + free));
+}
+
+/// علامات الوقف في المصحف: فوق كل ما في السطر. وميمه الصغيرة تحت الحرف، ومعها
+/// تنوين الكسر: أنزل ما فيه.
+final _pauses = RegExp('[\u06D6-\u06DC]');
+final _lowest = RegExp('[\u064D\u06ED]');
+final _marksAbove = RegExp('[\u064B\u064C\u064E\u064F\u0651\u0652]');
+final _marksBelow = RegExp('[\u064D\u0650]');
+
+/// علامة فوق همزة، أو فوق شدة.
+final _highMarks = RegExp('[أآؤئ\u0651][\u064B\u064C\u064E\u064F\u0651\u0652]'
+    '|[\u064B\u064C\u064E\u064F]\u0651');
+
 /// كم كبر الكلام العادي على هذا الهاتف: 1 كما هو، و2 ضعفه. لما يكبر معه.
 double textGrowth(BuildContext context) {
   const plain = 14.0;
@@ -99,7 +145,12 @@ double _shrunk(BuildContext context, double size, double part) {
 }
 
 Size _measure(BuildContext context, String text, TextStyle? style, double width,
-    [TextScaler? scaler]) {
+        [TextScaler? scaler]) =>
+    _painted(context, text, style, width, scaler, (p) => p.size);
+
+/// ما يقرؤه [read] من [text] بعد أن يُرتّب كما سيرتّبه `Text` في هذا الموضع.
+T _painted<T>(BuildContext context, String text, TextStyle? style, double width,
+    TextScaler? scaler, T Function(TextPainter) read) {
   final plain = DefaultTextStyle.of(context);
   final p = TextPainter(
     text: TextSpan(text: text, style: plain.style.merge(style)),
@@ -107,7 +158,7 @@ Size _measure(BuildContext context, String text, TextStyle? style, double width,
     textScaler: scaler ?? MediaQuery.textScalerOf(context),
     textHeightBehavior: plain.textHeightBehavior,
   )..layout(maxWidth: width);
-  final size = p.size;
+  final out = read(p);
   p.dispose();
-  return size;
+  return out;
 }

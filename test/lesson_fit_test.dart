@@ -8,6 +8,7 @@ import 'package:buraq/core/theme/app_theme.dart';
 import 'package:buraq/core/widgets/app_text_scaler.dart';
 import 'package:buraq/core/widgets/emoji3d.dart';
 import 'package:buraq/core/widgets/more_below.dart';
+import 'package:buraq/core/widgets/tactile.dart';
 import 'package:buraq/data/lesson_audio.dart';
 import 'package:buraq/data/providers.dart';
 import 'package:buraq/data/quran/quran_player.dart';
@@ -23,6 +24,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'helpers/app_font.dart';
 import 'helpers/emoji_finder.dart';
+import 'helpers/ink.dart';
 import 'helpers/large_text.dart';
 
 /// خطوات الدروس على الموبايل الصغير، بخط التطبيق نفسه ومن ملفات الدروس نفسها:
@@ -98,6 +100,10 @@ class _Source implements QuranSource {
 
 /// سورة من جمل عادية، آخر كلمة في كل منها طويلة ورقم آخرها من ثلاثة أرقام.
 class _LongWords implements QuranSource {
+  _LongWords([this.end = last]);
+
+  /// آخر كلمة في كل آية.
+  final String end;
   static const last = 'والمستمعونهما';
 
   @override
@@ -109,7 +115,7 @@ class _LongWords implements QuranSource {
           (i) => Ayah(
               number: i + 1,
               numberInSurah: i + 1,
-              text: 'جملة عادية $last',
+              text: 'جملة عادية $end',
               audioUrl: '$i')));
 }
 
@@ -547,6 +553,95 @@ void main() {
       }
     });
 
+    testWidgets('every mark of a word stays on its tile', (t) async {
+      final marks = RegExp('[\u064B-\u0652]');
+      // آيات السورة نفسها: ما له ملف محفوظ منها.
+      final all = {
+        for (final type in ['match', 'order'])
+          for (final c in _all(type))
+            if (c.step['surah'] == 1 ||
+                c.step['surah'] == 112 ||
+                marks.hasMatch(jsonEncode([c.step['items'], c.step['pairs']])))
+              jsonEncode(Map.of(c.step)..remove('audio')): c,
+      };
+      expect(all.length, greaterThan(10));
+      for (final c in all.values) {
+        for (final (size, font) in const [
+          (_small, 1.0),
+          (_phone, 1.0),
+          (Size(320, 520), 2.0),
+        ]) {
+          final at = '${c.lesson['id']} $size ×$font';
+          await _open(t, c, size, font: font);
+          expect(await outsideCards(t), isEmpty, reason: at);
+          for (var i = 0;
+              find.byKey(Key('order_item_$i')).evaluate().isNotEmpty;
+              i++) {
+            await t.ensureVisible(find.byKey(Key('order_item_$i')));
+            await t.pump();
+            await t.tap(find.byKey(Key('order_item_$i')));
+            await t.pumpAndSettle();
+          }
+          expect(await outsideCards(t), isEmpty, reason: '$at بعد الترتيب');
+        }
+      }
+    });
+
+    testWidgets('ordering: a taller phone never has more to scroll', (t) async {
+      // البطاقات الأوسع لا تظهر إلا إن وسعتها الشاشة، فلا يزيد معها ما تحتها.
+      for (final (id, count, font) in [
+        ('q_a_01', 4, 1.0),
+        ('q_a_01', 5, 1.0),
+        ('q_a_01', 5, 1.3),
+        ('q_a_04', 4, 1.3),
+        ('a2_ar_14', null, 1.0),
+        ('a2_ar_06', null, 1.0),
+        ('fq_n_08', null, 1.0),
+      ]) {
+        final c = _all('order').firstWhere((c) => c.lesson['id'] == id);
+        final step = {...c.step, if (count != null) 'count': count};
+        var below = double.infinity;
+        for (var tall = 440.0; tall <= 860; tall += 8) {
+          await _open(t, (lesson: c.lesson, step: step), Size(360, tall),
+              font: font);
+          final more = _position(t).maxScrollExtent;
+          // بلا ما فوق اللعبة: للصفحة نفسها هوامش تتسع على الشاشة الأطول.
+          final now =
+              more - t.getTopLeft(find.byKey(const Key('order_slot_0'))).dy;
+          expect(now, lessThanOrEqualTo(below),
+              reason: '$id $count ×$font: $tall');
+          below = now;
+          if (tall >= 600 && font == 1) expect(more, 0, reason: '$id $tall');
+        }
+      }
+    });
+
+    testWidgets('a word that moves up to its place pushes nothing down',
+        (t) async {
+      final c = _all('order').firstWhere((c) => c.lesson['id'] == 'a2_ar_14');
+      Rect at(int i) => t.getRect(find.byKey(Key('order_slot_$i')));
+      await _open(t, c, _phone);
+      final before = [for (var i = 0; i < 3; i++) at(i)];
+      // والكلمات المتجاورة بارتفاع واحد، علا تشكيلها أو لم يعلُ.
+      expect({
+        for (var i = 0; i < 3; i++)
+          t.getSize(find.byKey(Key('order_item_$i'))).height
+      }, hasLength(1));
+      for (var i = 0; i < 3; i++) {
+        await t.tap(find.byKey(Key('order_item_$i')));
+        await t.pumpAndSettle();
+        expect([for (var i = 0; i < 3; i++) at(i)], before, reason: '← $i');
+        // ورقمها في وسطها.
+        Finder within(Type type) => find
+            .descendant(
+                of: find.byKey(Key('order_slot_$i')),
+                matching: find.byType(type))
+            .first;
+        expect(t.getCenter(within(IconBubble)).dy,
+            closeTo(t.getCenter(within(DecoratedBox)).dy, 0.6));
+      }
+    });
+
     testWidgets('tracing: the pad never scrolls under the finger', (t) async {
       final all = _all('trace');
       expect(all, isNotEmpty);
@@ -555,6 +650,52 @@ void main() {
         expect(_position(t).maxScrollExtent, 0, reason: '${c.lesson['id']}');
       }
     });
+  });
+
+  testWidgets('every mark of a long answer stays in its row', (t) async {
+    // أعلى التشكيل: ما فوق همزة أو شدة.
+    final high = RegExp('[أآؤئ\u0651][\u064B-\u0652]');
+    final all = {
+      for (final c in _all('choose'))
+        if (_options(c).any((o) => o.length > 8) &&
+            _options(c).any((o) => o.contains(high)))
+          '${_options(c)}': c,
+    };
+    expect(all.length, greaterThan(30));
+    for (final c in all.values) {
+      for (final (size, font) in const [
+        (_small, 1.0),
+        (Size(320, 520), 2.0),
+      ]) {
+        await _open(t, c, size, font: font);
+        expect(await outsideCards(t), isEmpty,
+            reason: '${c.lesson['id']} $size ×$font');
+      }
+    }
+  });
+
+  // «حروفي 5» فوق «ظ ع غ ف»: نقطتا الياء لا تختلطان بنقطة الغين.
+  testWidgets('the dots of a title stay clear of the line under it', (t) async {
+    final titled = {
+      for (final l in _lessons)
+        if (l['subtitle'] != null) '${l['title']} / ${l['subtitle']}': l,
+    };
+    expect(titled.length, greaterThan(40));
+    final step =
+        _questions.firstWhere((c) => _chars([c.step['audio']]) == 0).step;
+    final near = <String>{};
+    for (final font in [1.0, 2.0]) {
+      for (final MapEntry(key: both, value: l) in titled.entries) {
+        await _open(t, (lesson: l, step: step), _small, font: font);
+        Future<Rect> ink(String line) => inkOnScreen(
+            t,
+            find.descendant(
+                of: find.byType(AppBar), matching: find.text(l[line])));
+        final title = await ink('title'), under = await ink('subtitle');
+        if (title.bottom + 1 > under.top) near.add('$both ×$font');
+      }
+    }
+    expect(near, isEmpty);
   });
 
   group('listening and reading', () {
@@ -805,6 +946,28 @@ void main() {
         expect(line(text.indexOf('﴿')) == line(text.indexOf(_LongWords.last)),
             together,
             reason: '$size ×$font');
+      }
+    });
+
+    testWidgets('the lowest marks of an ayah stay on its card', (t) async {
+      final step = {
+        'type': 'ayah',
+        'surah': 9,
+        'ayah': 60,
+        'words': [0],
+        'prompt': 'شرح',
+      };
+      // تنوين تحت ميم، وميم المصحف الصغيرة تحتها: أنزل ما في خطه.
+      for (final end in ['نسيمٍ', 'نسيمٌۭ']) {
+        for (final (size, font) in const [
+          (_phone, 1.0),
+          (Size(320, 1400), 2.0),
+        ]) {
+          await _open(t, (lesson: _lesson('nashia'), step: step), size,
+              quran: _LongWords(end), font: font);
+          expect(find.byKey(const Key('ayah_text')), findsOneWidget);
+          expect(await outsideCards(t), isEmpty, reason: '$end $size ×$font');
+        }
       }
     });
 

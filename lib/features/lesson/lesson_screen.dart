@@ -87,7 +87,9 @@ class _LessonTitle extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           FittedBox(fit: BoxFit.scaleDown, child: Text(title)),
-          if (subtitle case final s?)
+          if (subtitle case final s?) ...[
+            // «حروفي 5» فوق «ظ ع غ ف»: لا تختلط نقطتا الياء بنقطة الغين.
+            SizedBox(height: 5 * textGrowth(context)),
             FittedBox(
               fit: BoxFit.scaleDown,
               child: Text(s,
@@ -97,6 +99,7 @@ class _LessonTitle extends StatelessWidget {
                       color: AppColors.navy.withValues(alpha: 0.75),
                       fontWeight: FontWeight.w600)),
             ),
+          ],
         ],
       );
 }

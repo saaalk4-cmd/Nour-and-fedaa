@@ -541,7 +541,7 @@ class _HadithCard extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text('عن ${h.narrator}',
+              Text(h.fromNarrator,
                   style: TextStyle(
                       color: color, fontSize: 15, fontWeight: FontWeight.w800)),
               const SizedBox(height: 6),

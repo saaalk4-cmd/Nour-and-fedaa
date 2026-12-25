@@ -578,8 +578,8 @@ class _ShelfState extends ConsumerState<_Shelf> {
                   picture,
                   const SizedBox(height: 6),
                   Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+                    padding: roomForMarks(context, [name], style, 1) +
+                        const EdgeInsets.symmetric(horizontal: 6),
                     decoration: on
                         ? BoxDecoration(
                             color: AppColors.gold,

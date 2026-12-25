@@ -1,8 +1,11 @@
+import 'dart:io';
+
 import 'package:buraq/data/providers.dart';
 import 'package:buraq/data/quran/quran_source.dart';
 import 'package:buraq/data/repositories/hadith_repository.dart';
 import 'package:buraq/data/repositories/lesson_repository.dart';
 import 'package:buraq/domain/age_band.dart';
+import 'package:buraq/domain/hadith.dart';
 import 'package:buraq/domain/lesson.dart';
 import 'package:buraq/features/lesson/lesson_screen.dart';
 import 'package:flutter/material.dart';
@@ -181,6 +184,24 @@ void main() {
     expect((await repo.bySection('adhkar', AgeBand.murahiqun)).length, 6);
   });
 
+  test('after «عن» the narrator is «أبي هريرة», on every screen', () {
+    final all = [
+      for (final f in Directory('assets/content/hadith').listSync())
+        Hadith.fromJsonString((f as File).readAsStringSync()),
+    ];
+    final said = [for (final h in all) h.fromNarrator];
+    expect(said, contains('عن أبي هريرة رضي الله عنه'));
+    expect(said, contains('عن أنس بن مالك رضي الله عنه'));
+    expect(said.where((s) => s.contains('أبو ')), isEmpty);
+    // كل شاشة تأخذ الجملة من هنا، ولا تركّبها بنفسها.
+    for (final f in Directory('lib').listSync(recursive: true)) {
+      if (f is! File || !f.path.endsWith('.dart')) continue;
+      if (f.path.endsWith('domain/hadith.dart')) continue;
+      expect(f.readAsStringSync(), isNot(matches(r'عن \$\{?\w*\.?narrator')),
+          reason: f.path);
+    }
+  });
+
   testWidgets('hadith step shows the text, narrator and reference', (t) async {
     t.view.physicalSize = const Size(1080, 2400);
     t.view.devicePixelRatio = 2.5;
@@ -209,7 +230,7 @@ void main() {
     await t.pumpAndSettle();
     expect(find.byKey(const Key('hadith_matn')), findsOneWidget);
     expect(find.textContaining('صحيح البخاري 6224'), findsOneWidget);
-    expect(find.text('عن أبو هريرة رضي الله عنه'), findsOneWidget);
+    expect(find.text('عن أبي هريرة رضي الله عنه'), findsOneWidget);
     expect(find.byKey(const Key('hadith_source')), findsOneWidget);
     expect(find.byKey(const Key('next_button')), findsOneWidget);
   });

@@ -10,6 +10,7 @@ import '../../core/widgets/celebration.dart';
 import '../../core/widgets/parent_gate.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
+import '../../core/widgets/text_fit.dart';
 import '../../data/providers.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/hifz_sky.dart';
@@ -349,55 +350,56 @@ class _LanternTile extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) => Semantics(
-        container: true,
-        button: true,
-        label: 'سورة ${light.name}، ${ayahCount(light.ayahs)}، ${light.status}'
-            '${light.due ? '، حان وقت مراجعتها' : ''}'
-            '${current ? '، سورة اليوم' : ''}',
-        child: Bouncy(
-          child: GestureDetector(
-            key: Key('hifz_${light.surah}'),
-            behavior: HitTestBehavior.opaque,
-            onTap: () {
-              Sfx.play(SfxSound.tap);
-              onTap();
-            },
-            child: ExcludeSemantics(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  SurahLantern.of(light, width: lantern),
-                  const SizedBox(height: 4),
-                  Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
-                    decoration: current
-                        ? BoxDecoration(
-                            color: AppColors.gold,
-                            borderRadius: BorderRadius.circular(12))
-                        : null,
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Text(light.name,
-                          maxLines: 1,
-                          style: TextStyle(
-                              color: current
-                                  ? AppColors.navy
-                                  : light.started
-                                      ? const Color(0xFFFFE9BE)
-                                      : const Color(0xFFB9C2E6),
-                              fontSize: lantern > 70 ? 21 : 16,
-                              height: 1.4,
-                              fontWeight: FontWeight.w800)),
-                    ),
+  Widget build(BuildContext context) {
+    final name = TextStyle(
+        color: current
+            ? AppColors.navy
+            : light.started
+                ? const Color(0xFFFFE9BE)
+                : const Color(0xFFB9C2E6),
+        fontSize: lantern > 70 ? 21 : 16,
+        height: 1.4,
+        fontWeight: FontWeight.w800);
+    return Semantics(
+      container: true,
+      button: true,
+      label: 'سورة ${light.name}، ${ayahCount(light.ayahs)}، ${light.status}'
+          '${light.due ? '، حان وقت مراجعتها' : ''}'
+          '${current ? '، سورة اليوم' : ''}',
+      child: Bouncy(
+        child: GestureDetector(
+          key: Key('hifz_${light.surah}'),
+          behavior: HitTestBehavior.opaque,
+          onTap: () {
+            Sfx.play(SfxSound.tap);
+            onTap();
+          },
+          child: ExcludeSemantics(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SurahLantern.of(light, width: lantern),
+                const SizedBox(height: 4),
+                Container(
+                  padding: roomForMarks(context, [light.name], name, 1) +
+                      const EdgeInsets.symmetric(horizontal: 6),
+                  decoration: current
+                      ? BoxDecoration(
+                          color: AppColors.gold,
+                          borderRadius: BorderRadius.circular(12))
+                      : null,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(light.name, maxLines: 1, style: name),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ),
-      );
+      ),
+    );
+  }
 }
 
 /// الحبل المتدلي بين طرفي الشاشة، وخيط كل فانوس، وخرز صغير بينها.

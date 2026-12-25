@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:buraq/core/theme/app_theme.dart';
 import 'package:buraq/core/widgets/whole_words.dart';
 import 'package:buraq/data/lesson_audio.dart';
 import 'package:buraq/data/providers.dart';
@@ -19,6 +20,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+
+import 'helpers/app_font.dart';
+import 'helpers/ink.dart';
 
 /// عدد آيات السور المستخدمة في القصص، للتحقق من المراجع.
 const _ayahCounts = {
@@ -242,6 +246,7 @@ Widget _reader(String id,
         Child? child,
         Surah? surah,
         _MemSettings? settings,
+        ThemeData? theme,
         Story? story}) =>
     ProviderScope(
       overrides: [
@@ -255,6 +260,7 @@ Widget _reader(String id,
             story ?? _assetStories().firstWhere((s) => s.id == id)),
       ],
       child: MaterialApp(
+        theme: theme,
         home: Directionality(
             textDirection: TextDirection.rtl, child: StoryScreen(storyId: id)),
       ),
@@ -1300,6 +1306,32 @@ void main() {
     await _settle(t);
     expect(audio.played.last, 'assets/audio/stories/s_elephant_spring_2.mp3');
   });
+
+  for (final scale in [1.0, 2.0]) {
+    testWidgets('the lowest mark of a verse stays off its reference, ×$scale',
+        (t) async {
+      await loadAppFont();
+      t.view.physicalSize = const Size(360, 2400);
+      t.view.devicePixelRatio = 1;
+      t.platformDispatcher.textScaleFactorTestValue = scale;
+      addTearDown(t.view.reset);
+      addTearDown(t.platformDispatcher.clearAllTestValues);
+      const verse = 'جملة عادية نسيمٌۭ';
+      await t.pumpWidget(_reader('s_yunus',
+          audio: _Audio(),
+          quran: _Quran(),
+          child: _kid(9),
+          theme: AppTheme.light(),
+          surah: Surah(number: 37, name: 'الصافات', ayahs: [
+            for (var i = 1; i <= 182; i++)
+              Ayah(number: i, numberInSurah: i, text: verse, audioUrl: 'u$i'),
+          ])));
+      await _settle(t);
+      final mark = await inkOnScreen(t, find.textContaining(verse));
+      final reference = await inkOnScreen(t, find.textContaining('الصافات'));
+      expect(mark.bottom, lessThan(reference.top));
+    });
+  }
 
   testWidgets('a prophet story recites its verse with the reciter', (t) async {
     t.view.physicalSize = const Size(824, 1830); // هاتف 412×915

@@ -18,6 +18,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'helpers/app_font.dart';
 import 'helpers/buttons_tappable.dart';
+import 'helpers/ink.dart';
 
 /// مشغّل وهمي: يسجّل ما طلبته الشاشة، ويعرض ما يقوله الاختبار.
 class _Player extends ListeningPlayer {
@@ -242,6 +243,22 @@ void main() {
     await t.pumpAndSettle();
     expect(status(t), 'انتهى الاستماع. ليلة سعيدة!');
   });
+
+  for (final font in const [1.0, 2.0]) {
+    testWidgets('the name of what plays stays on its label, text ×$font',
+        (t) async {
+      // الهمزة فوق «أ» أعلى ما في أسماء السور.
+      const naba = ListeningShelf(surahs: [
+        SurahPiece(78, 'النبأ'),
+        SurahPiece(80, 'عبس'),
+      ], today: 78);
+      await open(t, shelf: naba, font: font);
+      await t.scrollUntilVisible(find.text('النبأ'), 100,
+          scrollable: find.byType(Scrollable).first);
+      await t.pump();
+      expect(await outsideCards(t), isEmpty);
+    });
+  }
 
   testWidgets('teenagers find surahs only, and no empty shelf', (t) async {
     await open(t,

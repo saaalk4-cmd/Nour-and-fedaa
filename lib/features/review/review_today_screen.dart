@@ -10,6 +10,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
+import '../../core/widgets/text_fit.dart';
 import '../../data/providers.dart';
 import '../../domain/arabic_count.dart';
 import '../../domain/arabic_digits.dart';
@@ -296,13 +297,23 @@ class _QuizState extends ConsumerState<NextAyahQuizScreen> {
                     style: TextStyle(fontSize: 20, color: AppColors.navy)));
           }
           if (_finished) return _result(qs.length);
-          return _question(qs[_i], qs.length);
+          // قياس السطر يحتاج خط الصفحة نفسها، وهذا ما تحت الـScaffold.
+          return Builder(
+              builder: (context) => _question(context, qs[_i], qs.length));
         },
       ),
     );
   }
 
-  Widget _question(NextAyahQuestion q, int total) {
+  static const _promptStyle = TextStyle(
+      fontFamily: 'AmiriQuran',
+      fontSize: 25,
+      height: 2.1,
+      color: AppColors.navy);
+  static const _optionStyle = TextStyle(
+      fontFamily: 'AmiriQuran', fontSize: 21, height: 2, color: AppColors.navy);
+
+  Widget _question(BuildContext context, NextAyahQuestion q, int total) {
     final right = _picked == q.answer;
     return SafeArea(
       top: false,
@@ -314,14 +325,11 @@ class _QuizState extends ConsumerState<NextAyahQuizScreen> {
             padding: const EdgeInsets.fromLTRB(18, 16, 18, 24),
             children: [
               _AyahFrame(
+                room: roomForMarks(context, [q.prompt], _promptStyle, 8),
                 child: Text('${q.prompt} ﴿${displayDigits(q.promptNumber)}﴾',
                     key: const Key('quiz_prompt'),
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
-                        fontFamily: 'AmiriQuran',
-                        fontSize: 25,
-                        height: 2.1,
-                        color: AppColors.navy)),
+                    style: _promptStyle),
               ),
               const SizedBox(height: 14),
               Row(
@@ -354,7 +362,9 @@ class _QuizState extends ConsumerState<NextAyahQuizScreen> {
                       sound: false,
                       radius: 22,
                       depth: 5,
-                      padding: const EdgeInsets.fromLTRB(12, 6, 12, 6),
+                      padding:
+                          roomForMarks(context, q.options, _optionStyle, 6) +
+                              const EdgeInsets.symmetric(horizontal: 12),
                       border: _optionBorder(q, j),
                       onTap: () => _pick(j),
                       child: Row(
@@ -371,11 +381,7 @@ class _QuizState extends ConsumerState<NextAyahQuizScreen> {
                           Expanded(
                             child: Text(o,
                                 textAlign: TextAlign.center,
-                                style: const TextStyle(
-                                    fontFamily: 'AmiriQuran',
-                                    fontSize: 21,
-                                    height: 2,
-                                    color: AppColors.navy)),
+                                style: _optionStyle),
                           ),
                           // مساحة مقابلة للعلامة، فيبقى النص في المنتصف.
                           const SizedBox(width: 34),
@@ -606,8 +612,10 @@ class _ProgressBand extends StatelessWidget {
 
 /// إطار مزدوج بلون ذهبي كحاشية المصحف حول الآية.
 class _AyahFrame extends StatelessWidget {
-  const _AyahFrame({required this.child});
+  const _AyahFrame({required this.room, required this.child});
 
+  /// ما فوق الآية وتحتها داخل الإطار.
+  final EdgeInsets room;
   final Widget child;
 
   @override
@@ -625,7 +633,7 @@ class _AyahFrame extends StatelessWidget {
           ],
         ),
         child: Container(
-          padding: const EdgeInsets.fromLTRB(14, 8, 14, 8),
+          padding: room + const EdgeInsets.symmetric(horizontal: 14),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
             border: Border.all(

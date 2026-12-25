@@ -15,6 +15,7 @@ import '../../core/widgets/read_along_text.dart';
 import '../../core/widgets/speak_button.dart';
 import '../../core/widgets/stars_won.dart';
 import '../../core/widgets/tactile.dart';
+import '../../core/widgets/text_fit.dart';
 import '../../data/lesson_audio.dart';
 import '../../data/providers.dart';
 import '../../domain/age_band.dart';
@@ -437,6 +438,20 @@ class _Bar extends StatelessWidget implements PreferredSizeWidget {
 String _shown(SentenceRound r, String word) =>
     r.level.voweled ? word : withoutHarakat(word);
 
+/// كلمة على بطاقتها أو في مكانها: بحجمها مهما كبر خط الجهاز.
+TextStyle _wordStyle(double size) => TextStyle(
+    color: AppColors.navy,
+    fontSize: size,
+    height: 1.5,
+    fontWeight: FontWeight.w800);
+
+/// الحشوة فوق كلمات الجملة وتحتها، ومعها مكان تشكيلها: واحدة لها كلها.
+EdgeInsets _wordRoom(
+        BuildContext context, SentenceRound r, double size, double least) =>
+    roomForMarks(context, [for (final t in r.tiles) _shown(r, t.word)],
+        _wordStyle(size), least,
+        scaler: TextScaler.noScaling);
+
 /// خمس نقاط: الجمل التي رتّبها الطفل في هذا الدور.
 class _Progress extends StatelessWidget {
   const _Progress({required this.round});
@@ -537,6 +552,13 @@ class _Slots extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final r = round;
+    const size = 23.0;
+    final room = _wordRoom(context, r, size, 5.5);
+    // المكان الفارغ بارتفاع الممتلئ، فلا يتحرك ما تحته حين تنزل فيه الكلمة.
+    final height = textHeight(context, 'ا', _wordStyle(size), double.infinity,
+            scaler: TextScaler.noScaling) +
+        room.vertical +
+        4;
     return Wrap(
       key: const Key('sentence_slots'),
       alignment: WrapAlignment.center,
@@ -546,7 +568,8 @@ class _Slots extends StatelessWidget {
         for (var i = 0; i < r.length; i++)
           Container(
             key: Key('sentence_slot_$i'),
-            constraints: const BoxConstraints(minWidth: 60, minHeight: 50),
+            constraints:
+                BoxConstraints(minWidth: 60, minHeight: max(50, height)),
             padding: const EdgeInsets.symmetric(horizontal: 12),
             decoration: BoxDecoration(
               color: i < r.filled ? Colors.white : const Color(0xFFDCE6FA),
@@ -566,13 +589,12 @@ class _Slots extends StatelessWidget {
               heightFactor: 1,
               child: i < r.filled
                   ? PopIn(
-                      child: Text(_shown(r, r.placed[i].word),
-                          textScaler: TextScaler.noScaling,
-                          style: const TextStyle(
-                              color: AppColors.navy,
-                              fontSize: 23,
-                              height: 1.5,
-                              fontWeight: FontWeight.w800)),
+                      child: Padding(
+                        padding: room,
+                        child: Text(_shown(r, r.placed[i].word),
+                            textScaler: TextScaler.noScaling,
+                            style: _wordStyle(size)),
+                      ),
                     )
                   : null,
             ),
@@ -686,6 +708,8 @@ class _Tiles extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final hint = round.hint;
+    const size = 24.0;
+    final room = _wordRoom(context, round, size, 4);
     return Wrap(
       alignment: WrapAlignment.center,
       spacing: 10,
@@ -717,16 +741,11 @@ class _Tiles extends StatelessWidget {
                     radius: 18,
                     depth: 5,
                     sound: false,
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                    padding: room + const EdgeInsets.symmetric(horizontal: 16),
                     onTap: t.used ? null : () => onTap(t),
                     child: Text(_shown(round, t.word),
                         textScaler: TextScaler.noScaling,
-                        style: const TextStyle(
-                            color: AppColors.navy,
-                            fontSize: 24,
-                            height: 1.5,
-                            fontWeight: FontWeight.w800)),
+                        style: _wordStyle(size)),
                   ),
                 ),
               ),

@@ -253,9 +253,7 @@ class _ChooseStepViewState extends State<ChooseStepView> {
             height: long ? null : fit.shortHeight,
             constraints:
                 long ? BoxConstraints(minHeight: fit.longHeight) : null,
-            padding: long
-                ? EdgeInsets.symmetric(vertical: fit.longPadding)
-                : EdgeInsets.zero,
+            padding: long ? fit.longPadding(context, step) : EdgeInsets.zero,
             // البلاطة القصيرة ثابتة المقاس: ما كبّره خط الجهاز يصغر حتى تسعه.
             child: long
                 ? content

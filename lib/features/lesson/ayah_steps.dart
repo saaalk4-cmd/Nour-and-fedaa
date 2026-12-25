@@ -107,10 +107,12 @@ class _AyahCardState extends ConsumerState<AyahCard> {
     );
   }
 
+  static const _below = 14.0;
+
   Widget _box(Widget child) => Container(
         key: const Key('ayah_card'),
         width: double.infinity,
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, _below),
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(24),
@@ -184,6 +186,10 @@ class _AyahCardState extends ConsumerState<AyahCard> {
             ),
           ),
         ),
+        // ما يزيد على حشوة البطاقة لتبقى فيها أنزل علامات الآية.
+        SizedBox(
+            height: roomForMarks(context, [a.text], _ayahStyle, _below).bottom -
+                _below),
       ],
     ));
   }

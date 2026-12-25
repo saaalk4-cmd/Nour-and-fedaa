@@ -151,7 +151,7 @@ Widget _tile(
   required VoidCallback? onTap,
   Color? border,
   double size = 34,
-  double padding = 12,
+  required EdgeInsets padding,
   String? font,
 }) =>
     Tactile(
@@ -162,7 +162,7 @@ Widget _tile(
       depth: 5,
       sound: false,
       border: border,
-      padding: EdgeInsets.symmetric(horizontal: 10, vertical: padding),
+      padding: padding + const EdgeInsets.symmetric(horizontal: 10),
       onTap: onTap,
       child: Center(
         child: EmojiOrText(text, size: size, style: _tileWords(size, font)),
@@ -239,7 +239,7 @@ class _MatchStepViewState extends State<MatchStepView> {
       board: (context, room) {
         final tight = room.height < pairs.length * 100;
         final gap = tight ? 8.0 : 12.0;
-        final pad = tight ? 8.0 : 12.0;
+        final pad = EdgeInsets.symmetric(vertical: tight ? 8 : 12);
         const between = 18.0;
         final shrink = _shrink(context, (room.width - between) / 2 - _tileEdge);
         double sizeOf(String s) => _size(s) * (isEmoji(s) ? 1 : shrink);
@@ -665,24 +665,42 @@ class _OrderGameState extends State<_OrderGame> {
     return max(88, widestWord(context, short, style) + _tileEdge + 1);
   }
 
+  /// الحشوة فوق [item] وتحته: [pad]، أو أكثر ليبقى التشكيل داخل البطاقة. وكلمات
+  /// الجملة متجاورة، فحشوتها واحدة.
+  EdgeInsets _room(
+          BuildContext context, String item, TextStyle style, double pad) =>
+      roomForMarks(context, widget.quran ? [item] : widget.items, style, pad);
+
+  /// ارتفاع خانة [item] وفيها سطر واحد: كما هي قبل أن تمتلئ، فلا يتحرك ما تحتها.
+  double _slotHeight(BuildContext context, String item, TextStyle style,
+          {required bool roomy}) =>
+      max(
+          roomy ? 56.0 : 46.0,
+          textHeight(context, 'ا', style, double.infinity) +
+              _room(context, item, style, _slotPad(roomy)).vertical +
+              2 * _slotBorder);
+  static double _slotPad(bool roomy) => roomy ? 8 : 3;
+  static const _slotBorder = 2.0;
+
   /// ارتفاع العناصر كلها تحت الخانات في أول اللعبة.
   double _poolHeight(BuildContext context, double width, TextStyle style,
       {required double pad, required double space}) {
     final around = 8 + space; // إطار البطاقة وحافتها، والمسافة بعدها
     var h = 0.0;
     var short = 0;
+    var tallest = 0.0;
     for (final s in widget.items) {
+      final high = _room(context, s, style, pad).vertical + around;
       if (_short(s)) {
         short++;
+        tallest = max(tallest, style.fontSize! * 1.3 + high);
       } else {
         h += textHeight(context, s, style, min(width, _widest) - _tileEdge) +
-            2 * pad +
-            around;
+            high;
       }
     }
     final perRow = max(1, (width + 10) ~/ (_narrow(context, style) + 10));
-    return h +
-        (short / perRow).ceil() * (style.fontSize! * 1.3 + 2 * pad + around);
+    return h + (short / perRow).ceil() * tallest;
   }
 
   /// خانات مرقّمة فوق، والعناصر المخلوطة تحت. وإن لم تتسع الشاشة لها كلها تظهر
@@ -695,11 +713,17 @@ class _OrderGameState extends State<_OrderGame> {
             _poolHeight(context, room.width, _style(size),
                 pad: pad, space: space) <=
         room.height;
-    final roomy = fits(items.length * 66 + 14, big ? 34 : 22, 12, 10);
-    final style = _style(big ? 34 : (roomy ? 22 : 20));
+    final large = _style(big ? 34 : 22);
+    final slots = [
+      for (final s in items) _slotHeight(context, s, large, roomy: true) + 10,
+    ].fold(14.0, (sum, h) => sum + h);
+    final roomy = fits(slots, large.fontSize!, 12, 10);
+    final style = roomy ? large : _style(big ? 34 : 20);
+    // الخانة الجارية، وتحتها صف الأرقام وما حوله.
+    final slot = _slotHeight(context, items.first, style, roomy: false) + 44;
     final (pad, space) = roomy
         ? (12.0, 10.0)
-        : fits(90, style.fontSize!, 6, 10)
+        : fits(slot, style.fontSize!, 6, 10)
             ? (6.0, 10.0)
             : (4.0, 7.0);
     final waiting = roomy ? items.length : min(_placed + 1, items.length);
@@ -708,7 +732,8 @@ class _OrderGameState extends State<_OrderGame> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         // الخانات
-        for (var i = 0; i < waiting; i++) _slot(i, style, roomy: roomy),
+        for (var i = 0; i < waiting; i++)
+          _slot(context, i, style, roomy: roomy),
         if (waiting < items.length)
           Padding(
             padding: const EdgeInsets.only(top: 2),
@@ -747,7 +772,7 @@ class _OrderGameState extends State<_OrderGame> {
                         color: Colors.white,
                         size: style.fontSize!,
                         font: style.fontFamily,
-                        padding: pad,
+                        padding: _room(context, items[i], style, pad),
                         onTap: () => _tap(i)),
                   ),
                 ),
@@ -766,13 +791,16 @@ class _OrderGameState extends State<_OrderGame> {
       );
 
   /// خانة بعرض الشاشة: خضراء بعد أن تمتلئ، وذهبية حين يأتي دورها.
-  Widget _slot(int i, TextStyle style, {required bool roomy}) {
+  Widget _slot(BuildContext context, int i, TextStyle style,
+      {required bool roomy}) {
     final done = i < _placed;
     return Container(
       key: Key('order_slot_$i'),
       margin: EdgeInsets.only(bottom: roomy ? 10 : 6),
-      constraints: BoxConstraints(minHeight: roomy ? 56 : 46),
-      padding: EdgeInsets.symmetric(horizontal: 12, vertical: roomy ? 8 : 3),
+      constraints: BoxConstraints(
+          minHeight:
+              _slotHeight(context, widget.items[i], style, roomy: roomy)),
+      padding: const EdgeInsets.symmetric(horizontal: 12),
       decoration: BoxDecoration(
         color: done
             ? const Color(0xFFDDF2D6)
@@ -784,7 +812,7 @@ class _OrderGameState extends State<_OrderGame> {
                 : i == _placed
                     ? AppColors.gold
                     : AppColors.navy.withValues(alpha: 0.25),
-            width: 2),
+            width: _slotBorder),
       ),
       child: Row(children: [
         _number(i, done ? AppColors.leaf : AppColors.navy, roomy ? 34 : 30),
@@ -792,9 +820,13 @@ class _OrderGameState extends State<_OrderGame> {
         Expanded(
           child: done
               ? PopIn(
-                  child: Text(widget.items[i],
-                      textAlign: TextAlign.center,
-                      style: style.copyWith(fontWeight: FontWeight.w700)),
+                  child: Padding(
+                    padding:
+                        _room(context, widget.items[i], style, _slotPad(roomy)),
+                    child: Text(widget.items[i],
+                        textAlign: TextAlign.center,
+                        style: style.copyWith(fontWeight: FontWeight.w700)),
+                  ),
                 )
               : const SizedBox.shrink(),
         ),

@@ -38,8 +38,11 @@ class ChooseLayout {
 
   /// الاختيار الطويل: صف عريض يلتفّ نصه.
   double get longHeight => _at(92, 58);
-  double get longPadding => _at(12, 6);
   double get longSize => _at(22, 20);
+
+  /// ما فوق كلام الصفوف وتحته: واحد لها كلها، ويبقى فيه التشكيل داخل الصف.
+  EdgeInsets longPadding(BuildContext context, LessonStep step) =>
+      roomForMarks(context, step.options, longStyle, _at(12, 6));
 
   /// الاختيار القصير: بلاطة لكلمة أو رمز، وقد يكون تحت الرمز اسمه.
   double get shortHeight => _at(136, 96);
@@ -205,10 +208,10 @@ class ChooseLayout {
     double options;
     if (long) {
       options = spacing * (n - 1);
+      final around = longPadding(context, step).vertical;
       for (final o in step.options) {
-        final h = text(o, longStyle, longWidth - 20) +
-            (labels ? 34 : 0) +
-            2 * longPadding;
+        final h =
+            text(o, longStyle, longWidth - 20) + (labels ? 34 : 0) + around;
         options += max(h, longHeight) + _border + depth;
       }
     } else {

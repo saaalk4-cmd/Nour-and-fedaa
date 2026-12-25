@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'ink.dart';
 import 'whole_app.dart';
 
 /// كلمة، لا رمز ولا حرف مفرد (ولو مُدّ طرفاه «ـجـ»).
@@ -220,11 +221,11 @@ Future<void> readsWell(
   }
 
   // حتى آخر الصفحة، شاشة بعد شاشة.
-  Future<void> eachPage(void Function() look) async {
+  Future<void> eachPage(Future<void> Function() look) async {
     toTop();
     await shown();
     while (true) {
-      look();
+      await look();
       final below = lists().where((p) => p.pixels < p.maxScrollExtent);
       if (below.isEmpty) break;
       final p = below.first;
@@ -251,11 +252,12 @@ Future<void> readsWell(
       t.platformDispatcher.textScaleFactorTestValue = scale;
       await shown();
       if (name == null) break;
-      await eachPage(() {
+      await eachPage(() async {
         final sizes = textSizes(t);
         lost.addAll(spoiledText(t)
             .followedBy(_uneven(sizes))
             .followedBy(_untidy(t))
+            .followedBy(await outsideCards(t))
             .map((found) => '$at: $found'));
         if (screen != _phone) return;
         if (scale == 1) return usual.addAll(sizes);

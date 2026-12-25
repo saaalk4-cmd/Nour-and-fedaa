@@ -975,6 +975,9 @@ class _AyahBoxState extends ConsumerState<_AyahBox> {
   bool _sounding = false;
   int _run = 0;
 
+  static const _verse = TextStyle(
+      fontFamily: 'AmiriQuran', fontSize: 23, height: 2.1, color: _ink);
+
   Future<void> _tap(List<String> urls) async {
     final quran = ref.read(quranPlayerProvider);
     final run = ++_run;
@@ -1026,13 +1029,12 @@ class _AyahBoxState extends ConsumerState<_AyahBox> {
                     .join(' '),
                 textAlign: TextAlign.center,
                 textDirection: TextDirection.rtl,
-                style: const TextStyle(
-                    fontFamily: 'AmiriQuran',
-                    fontSize: 23,
-                    height: 2.1,
-                    color: _ink),
+                style: _verse,
               ),
-              const SizedBox(height: 6),
+              SizedBox(
+                  height: roomForMarks(
+                          context, [for (final a in ayahs) a.text], _verse, 6)
+                      .bottom),
               Text(
                 '${s.name} '
                 '${displayDigits(at.from)}${at.to > at.from ? '–${displayDigits(at.to)}' : ''}',
