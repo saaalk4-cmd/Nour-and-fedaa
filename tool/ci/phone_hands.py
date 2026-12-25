@@ -156,6 +156,11 @@ def sound() -> int:
     return int(ours[1]) if ours else 0
 
 
+def keys_go_to() -> str:
+    """The window that gets what is typed."""
+    return ' '.join(re.findall(r'mCurrentFocus=(.*)', phone('dumpsys window')))
+
+
 def obeys(where: str, press: str) -> None:
     """A headset's button stops the sound, and starts it again."""
     for button, state in ('pause', 2), ('play', 3):
@@ -166,7 +171,9 @@ def obeys(where: str, press: str) -> None:
 def night(seconds: int) -> str:
     try:
         # A wired headset's button is a key like any other: Android gives it to the
-        # app on the screen, and that app must hand it on.
+        # app on the screen, and that app must hand it on. Any other window does,
+        # so none may be in front: a phone's "not responding", for one.
+        until('the keys go to the app', 20, lambda: APP in keys_go_to())
         obeys('with the app on the screen', 'input keyevent KEYCODE_MEDIA_{0}')
         phone('input keyevent KEYCODE_SLEEP')
         until('the screen goes off', 30, lambda: not awake())
@@ -185,6 +192,7 @@ def night(seconds: int) -> str:
             time.sleep(5)
         return f'{asleep}, {phone("dumpsys deviceidle get deep || true")}'
     except RuntimeError:
+        print('the keys go to', keys_go_to())
         print(phone('dumpsys media_session')[:6000])
         print(phone(f'dumpsys activity services {APP}')[:3000])
         raise

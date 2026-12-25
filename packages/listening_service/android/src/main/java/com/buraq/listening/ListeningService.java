@@ -1,5 +1,6 @@
 package com.buraq.listening;
 
+import android.app.Activity;
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -39,6 +40,9 @@ public final class ListeningService extends Service {
   /** التطبيق (null: أُغلق). */
   static MethodChannel app;
 
+  /** شاشته (null: أُغلقت). */
+  private static Activity screen;
+
   private static ListeningService now;
   private static boolean wanted;
   private static String title = "";
@@ -72,6 +76,7 @@ public final class ListeningService extends Service {
     if (now == null) return; // لم تبدأ بعد، وتعرف حين تبدأ
     ListeningService ending = now;
     now = null; // من طلبها بعد الآن بدأ غيرها
+    giveKeys();
     ending.stopForeground(STOP_FOREGROUND_REMOVE);
     ending.stopSelf();
   }
@@ -137,6 +142,7 @@ public final class ListeningService extends Service {
     registerReceiver(unplugged, new IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY));
     askForSound();
     becomeKnown();
+    giveKeys();
   }
 
   @Override
@@ -158,6 +164,7 @@ public final class ListeningService extends Service {
       session.release();
     }
     if (now == this) now = null;
+    giveKeys();
     super.onDestroy();
   }
 
@@ -174,6 +181,21 @@ public final class ListeningService extends Service {
   }
 
   // ---------- الأزرار ----------
+
+  static void onScreen(Activity activity) {
+    screen = activity;
+    giveKeys();
+  }
+
+  /**
+   * زر السماعة السلكية مفتاح كأي مفتاح: يعطيه أندرويد للشاشة المفتوحة، وعليها أن تردّه إن لم
+   * تعرفه. ومحرّك Flutter لا يردّه، فلا يصل إلى أحد. فتسلّمه الشاشة إلينا ما دمنا نعمل، ومعه
+   * زرا الصوت.
+   */
+  private static void giveKeys() {
+    if (screen == null) return;
+    screen.setMediaController(now == null ? null : now.session.getController());
+  }
 
   private void pressed(String what) {
     cutOff = false;
