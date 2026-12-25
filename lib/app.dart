@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
+import 'core/widgets/app_text_scaler.dart';
 import 'core/widgets/day_watch.dart';
 import 'core/widgets/phone_width.dart';
 import 'core/widgets/recitation_notice.dart';
@@ -38,9 +39,7 @@ class BuraqApp extends ConsumerWidget {
         return MediaQuery(
           data: mq.copyWith(
             disableAnimations: mq.disableAnimations || calm,
-            textScaler: big
-                ? TextScaler.linear(mq.textScaler.scale(1) * 1.15)
-                : mq.textScaler,
+            textScaler: AppTextScaler(mq.textScaler, larger: big),
           ),
           child: PortraitPhones(
             child: StayAwake(

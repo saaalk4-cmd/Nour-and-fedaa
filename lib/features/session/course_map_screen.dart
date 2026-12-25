@@ -318,7 +318,7 @@ class _LandBanner extends StatelessWidget {
       art = ColorFiltered(colorFilter: saturationFilter(0.15), child: art);
     }
     return Container(
-      height: 156,
+      constraints: const BoxConstraints(minHeight: 156),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(24),
         border: here ? Border.all(color: AppColors.gold, width: 3) : null,
@@ -331,75 +331,91 @@ class _LandBanner extends StatelessWidget {
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(here ? 21 : 24),
+        // الرسمة وراء الكلام، واللافتة تطول له إن كبر.
         child: Stack(
-          fit: StackFit.expand,
+          fit: StackFit.passthrough,
           children: [
-            ColoredBox(color: land.tint),
-            art,
-            const DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  stops: [0.3, 1],
-                  colors: [Color(0x000E1630), Color(0xD90E1630)],
+            Positioned.fill(child: ColoredBox(color: land.tint)),
+            Positioned.fill(child: art),
+            const Positioned.fill(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    stops: [0.3, 1],
+                    colors: [Color(0x000E1630), Color(0xD90E1630)],
+                  ),
                 ),
               ),
             ),
-            if (locked) ColoredBox(color: Colors.white.withValues(alpha: 0.15)),
-            PositionedDirectional(
-              top: 10,
-              start: 10,
-              child: _chip(Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const EmojiOrText('📍', size: 15),
-                  const SizedBox(width: 4),
-                  Text(land.name,
-                      style: const TextStyle(
-                          color: AppColors.navy,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w800)),
-                ],
-              )),
-            ),
-            PositionedDirectional(
-              top: 10,
-              end: 10,
-              child: _chip(locked
-                  ? const EmojiOrText('🔒', size: 17)
-                  : all
-                      ? const EmojiOrText('🏅', size: 19)
-                      : Text(
-                          '${displayDigits(finished)}/${displayDigits(total)}',
-                          style: const TextStyle(
-                              color: AppColors.navy,
-                              fontSize: 15,
-                              fontWeight: FontWeight.w800))),
-            ),
-            PositionedDirectional(
-              start: 14,
-              end: 14,
-              bottom: 10,
+            if (locked)
+              Positioned.fill(
+                  child:
+                      ColoredBox(color: Colors.white.withValues(alpha: 0.15))),
+            Padding(
+              padding: const EdgeInsets.all(10),
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text('الوحدة ${displayDigits(unit)}',
-                      style: TextStyle(
-                          color: Colors.white.withValues(alpha: 0.85),
-                          fontSize: 14,
-                          fontWeight: FontWeight.w700)),
-                  Text(title,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 21,
-                          fontWeight: FontWeight.w800,
-                          shadows: [
-                            Shadow(color: Color(0x66000000), blurRadius: 6)
-                          ])),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Flexible(
+                        child: _chip(Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const EmojiOrText('📍', size: 15),
+                            const SizedBox(width: 4),
+                            Flexible(
+                              child: Text(land.name,
+                                  style: const TextStyle(
+                                      color: AppColors.navy,
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w800)),
+                            ),
+                          ],
+                        )),
+                      ),
+                      const SizedBox(width: 8),
+                      _chip(locked
+                          ? const EmojiOrText('🔒', size: 17)
+                          : all
+                              ? const EmojiOrText('🏅', size: 19)
+                              : Text(
+                                  '${displayDigits(finished)}/${displayDigits(total)}',
+                                  style: const TextStyle(
+                                      color: AppColors.navy,
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.w800))),
+                    ],
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(4, 8, 4, 0),
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('الوحدة ${displayDigits(unit)}',
+                              style: TextStyle(
+                                  color: Colors.white.withValues(alpha: 0.85),
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w700)),
+                          Text(title,
+                              style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 21,
+                                  fontWeight: FontWeight.w800,
+                                  shadows: [
+                                    Shadow(
+                                        color: Color(0x66000000), blurRadius: 6)
+                                  ])),
+                        ],
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ),

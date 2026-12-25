@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import '../../core/widgets/emoji3d.dart';
 import 'package:flutter/material.dart';
@@ -14,6 +15,7 @@ import '../../core/widgets/sound_ring.dart';
 import '../../core/widgets/speak_button.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
+import '../../core/widgets/text_fit.dart';
 import '../../data/lesson_audio.dart';
 import '../../data/models/child.dart';
 import '../../data/providers.dart';
@@ -141,58 +143,68 @@ class StoriesScreen extends ConsumerWidget {
     return Scaffold(
       appBar:
           AppBar(title: Text(drafts ? 'القصص (معاينة المراجع)' : 'قصص مصوّرة')),
-      body: stories.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, __) => const Center(child: Text('تعذّر تحميل القصص')),
-        data: (list) {
-          // أقسام الرفّ بترتيبها، وكل قسم بقصصه بترتيبها فيه.
-          final groups = [
-            for (final c in StoryCollection.values) (c, c.storiesOf(list)),
-          ].where((g) => g.$2.isNotEmpty);
-          return CustomScrollView(
-            slivers: [
-              if (drafts)
-                const SliverPadding(
-                  padding: EdgeInsets.fromLTRB(20, 16, 20, 0),
-                  sliver: SliverToBoxAdapter(
-                    child: Text(
-                      'المسودات لا تظهر للأطفال حتى يوافق المراجع الشرعي عليها. '
-                      'نص الآيات يُعرض من المصحف بالمرجع، والسرد هو ما يحتاج المراجعة.',
-                      style: TextStyle(fontSize: 15, height: 1.6),
-                    ),
-                  ),
-                )
-              else
-                const SliverToBoxAdapter(
-                    child: ListeningTile(
-                        margin: EdgeInsets.fromLTRB(16, 16, 16, 0))),
-              for (final (c, group) in groups) ...[
-                SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
-                  sliver: SliverToBoxAdapter(
-                      child: _GroupHeader(collection: c, count: group.length)),
-                ),
-                SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
-                  sliver: SliverGrid.count(
-                    crossAxisCount: 2,
-                    mainAxisSpacing: 16,
-                    crossAxisSpacing: 14,
-                    childAspectRatio: 0.8,
-                    children: [
-                      for (final s in group)
-                        _StoryCard(story: s, read: shelf.has(s.id)),
+      body: LayoutBuilder(
+          builder: (context, box) => stories.when(
+                loading: () => const Center(child: CircularProgressIndicator()),
+                error: (_, __) =>
+                    const Center(child: Text('تعذّر تحميل القصص')),
+                data: (list) {
+                  // أقسام الرفّ بترتيبها، وكل قسم بقصصه بترتيبها فيه.
+                  final groups = [
+                    for (final c in StoryCollection.values)
+                      (c, c.storiesOf(list)),
+                  ].where((g) => g.$2.isNotEmpty);
+                  const gap = 14.0;
+                  final width = (box.maxWidth - 32 - gap) / 2;
+                  return CustomScrollView(
+                    slivers: [
+                      if (drafts)
+                        const SliverPadding(
+                          padding: EdgeInsets.fromLTRB(20, 16, 20, 0),
+                          sliver: SliverToBoxAdapter(
+                            child: Text(
+                              'المسودات لا تظهر للأطفال حتى يوافق المراجع الشرعي عليها. '
+                              'نص الآيات يُعرض من المصحف بالمرجع، والسرد هو ما يحتاج المراجعة.',
+                              style: TextStyle(fontSize: 15, height: 1.6),
+                            ),
+                          ),
+                        )
+                      else
+                        const SliverToBoxAdapter(
+                            child: ListeningTile(
+                                margin: EdgeInsets.fromLTRB(16, 16, 16, 0))),
+                      for (final (c, group) in groups) ...[
+                        SliverPadding(
+                          padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
+                          sliver: SliverToBoxAdapter(
+                              child: _GroupHeader(
+                                  collection: c, count: group.length)),
+                        ),
+                        SliverPadding(
+                          padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+                          sliver: SliverGrid(
+                            gridDelegate:
+                                SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: 2,
+                              mainAxisSpacing: 16,
+                              crossAxisSpacing: gap,
+                              mainAxisExtent:
+                                  _StoryCard.heightFor(context, group, width),
+                            ),
+                            delegate: SliverChildListDelegate([
+                              for (final s in group)
+                                _StoryCard(story: s, read: shelf.has(s.id)),
+                            ]),
+                          ),
+                        ),
+                      ],
+                      SliverPadding(
+                          padding: const EdgeInsets.only(bottom: 24)
+                              .clearOfSystemBar(context)),
                     ],
-                  ),
-                ),
-              ],
-              SliverPadding(
-                  padding: const EdgeInsets.only(bottom: 24)
-                      .clearOfSystemBar(context)),
-            ],
-          );
-        },
-      ),
+                  );
+                },
+              )),
     );
   }
 }
@@ -247,13 +259,38 @@ class _StoryCard extends StatelessWidget {
   /// أتمّها الطفل من قبل.
   final bool read;
 
+  static const _padding = 8.0;
+  static const _titleSize = 17.0;
+  static const _titleLine = 1.25;
+  static const _title = TextStyle(
+      color: AppColors.navy,
+      fontSize: _titleSize,
+      height: _titleLine,
+      fontWeight: FontWeight.w800);
+  static const _count = TextStyle(fontSize: 13);
+
+  /// ارتفاع بطاقات [stories] بعرض [width]: الغلاف كما هو مهما كبر الخط، وتحته
+  /// أطول أسمائها كاملًا.
+  static double heightFor(
+      BuildContext context, List<Story> stories, double width) {
+    final inside = width - 2 * (_padding + Tactile.borderWidth);
+    final title = stories
+        .map((s) => textHeight(context, s.title, _title, inside))
+        .reduce(max);
+    final count = textHeight(context, '0', _count, inside);
+    // في الحجم العادي: سطران للاسم وسطر لعدد المشاهد.
+    final usual = 2 * _titleSize * _titleLine +
+        textHeight(context, '0', _count, inside, scaler: TextScaler.noScaling);
+    return width / 0.8 + max(0, title + count - usual);
+  }
+
   @override
   Widget build(BuildContext context) => Tactile(
         tapKey: Key('story_${story.id}'),
         color: Colors.white,
         border: const Color(0xFFE3DCCB),
         gradient: false,
-        padding: const EdgeInsets.all(8),
+        padding: const EdgeInsets.all(_padding),
         onTap: () => context.push('/story/${story.id}'),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -275,18 +312,10 @@ class _StoryCard extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 8),
-            Text(story.title,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                    color: AppColors.navy,
-                    fontSize: 17,
-                    height: 1.25,
-                    fontWeight: FontWeight.w800)),
+            Text(story.title, style: _title),
             Text('${displayDigits(story.scenes.length)} مشاهد',
-                style: TextStyle(
-                    color: AppColors.navy.withValues(alpha: 0.6),
-                    fontSize: 13)),
+                style: _count.copyWith(
+                    color: AppColors.navy.withValues(alpha: 0.6))),
           ],
         ),
       );
@@ -560,14 +589,18 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
       backgroundColor: const Color(0xFFFFF8EA),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
-        title: Text(loaded?.title ?? ''),
+        toolbarHeight: _BarTitle.barHeight(context),
+        title: _BarTitle(loaded?.title ?? ''),
         actions: [
           if (loaded != null && loaded.narrated)
             Padding(
-              padding: const EdgeInsetsDirectional.only(end: 12),
-              child: _ReadAloudToggle(
-                on: _readAloud ?? false,
-                onTap: () => _toggleReadAloud(loaded),
+              padding: const EdgeInsetsDirectional.fromSTEB(0, 4, 12, 4),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: _ReadAloudToggle(
+                  on: _readAloud ?? false,
+                  onTap: () => _toggleReadAloud(loaded),
+                ),
               ),
             ),
         ],
@@ -631,6 +664,33 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
       ),
     );
   }
+}
+
+/// اسم القصة في الشريط: كاملًا ولو في سطرين، بأكبر خط يتسع له الشريط.
+class _BarTitle extends StatelessWidget {
+  const _BarTitle(this.title);
+
+  final String title;
+
+  /// الشريط يعلو مع الخط الكبير، بقدر ما يكبر العنوان فيه.
+  static double barHeight(BuildContext context) =>
+      kToolbarHeight * textGrowth(context).clamp(1, 1.34);
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+        // الشريط لا يحدّ طول عنوانه، بل يقصّ ما زاد.
+        height: barHeight(context) - 6,
+        child: Center(
+          widthFactor: 1,
+          child: LayoutBuilder(
+              builder: (context, box) => Text(title,
+                  textAlign: TextAlign.center,
+                  softWrap: true,
+                  overflow: TextOverflow.visible,
+                  style: styleToFill(context, title,
+                      const TextStyle(fontSize: 22, height: 1.2), box))),
+        ),
+      );
 }
 
 /// مفتاح «اقرأ لي» في أعلى القصة: ذهبي حين يقرأ الراوي.

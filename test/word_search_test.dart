@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:buraq/core/theme/app_theme.dart';
 import 'package:buraq/core/widgets/emoji3d.dart';
 import 'package:buraq/data/models/child.dart';
 import 'package:buraq/data/providers.dart';
@@ -13,6 +14,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+
+import 'helpers/app_font.dart';
 
 class _MemSettings extends SettingsRepository {
   final data = <String, String>{};
@@ -215,6 +218,8 @@ void main() {
   });
 
   group('screen', () {
+    setUpAll(loadAppFont);
+
     Future<_MemSettings> open(WidgetTester t,
         {required int age, Size size = const Size(1080, 2340)}) async {
       t.view.physicalSize = size;
@@ -228,8 +233,9 @@ void main() {
           selectedChildIdProvider.overrideWith((_) => k.id),
           settingsRepositoryProvider.overrideWithValue(s),
         ],
-        child: const MaterialApp(
-          home: Directionality(
+        child: MaterialApp(
+          theme: AppTheme.light(),
+          home: const Directionality(
               textDirection: TextDirection.rtl,
               child: WordSearchScreen(seed: 1)),
         ),
@@ -338,8 +344,7 @@ void main() {
       await t.tap(find.byKey(const Key('ws_level_hard')));
       await t.pump(const Duration(milliseconds: 100));
       final board = t.getRect(find.byKey(const Key('ws_board')));
-      // خط الاختبار أعرض من الخط العربي، فالكلمات فوقها تأخذ سطرًا زائدًا.
-      expect(board.width, greaterThan(180));
+      expect(board.width, greaterThan(220));
       expect(board.right, lessThanOrEqualTo(320));
       expect(board.bottom, lessThanOrEqualTo(568));
       expect(find.byKey(const Key('ws_cell_9_9')), findsOneWidget);

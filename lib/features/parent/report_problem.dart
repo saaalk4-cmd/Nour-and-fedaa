@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/widgets/chip_wrap.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/providers.dart';
@@ -68,9 +69,7 @@ class _ReportDialogState extends ConsumerState<_ReportDialog> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Wrap(
-              spacing: 8,
-              runSpacing: 4,
+            ChipWrap(
               children: [
                 for (final e in reportKinds.entries)
                   ChoiceChip(

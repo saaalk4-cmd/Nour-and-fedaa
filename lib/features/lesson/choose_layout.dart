@@ -49,12 +49,8 @@ class ChooseLayout {
     if (words.every((o) => o.runes.length <= 2)) {
       return emojiSize(labels: step.optionLabels.isNotEmpty);
     }
-    final size = _at(30, 26);
-    final widest = [
-      for (final o in words)
-        textWidth(context, o, shortStyle.copyWith(fontSize: size))
-    ].reduce(max);
-    return size * min(1, (tile - 2 * shortPadding) / widest);
+    return sizeToFit(context, words, shortStyle.copyWith(fontSize: _at(30, 26)),
+        tile - 2 * shortPadding);
   }
 
   static const shortPadding = 10.0;

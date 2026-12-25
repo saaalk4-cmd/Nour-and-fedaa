@@ -247,8 +247,7 @@ class _LessonTile extends ConsumerWidget {
         lesson != null && !lesson.textFreeForChild ? lesson.title : null;
     // على هاتف ضيّق أو بخط كبير تصغر الصورة والزر، فيتسع المكان للعنوان.
     final tight = title != null &&
-        MediaQuery.sizeOf(context).width <
-            MediaQuery.textScalerOf(context).scale(340);
+        MediaQuery.sizeOf(context).width < 340 * textGrowth(context);
     final disc = tight ? 50.0 : 64.0;
     final Widget state = done
         ? _StateDisc(
@@ -315,11 +314,14 @@ class _LessonTile extends ConsumerWidget {
               shape: BoxShape.circle,
               border: Border.all(color: Colors.white, width: 3),
             ),
-            child: Text(displayDigits(index + 1),
-                style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 15,
-                    fontWeight: FontWeight.w800)),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(displayDigits(index + 1),
+                  style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w800)),
+            ),
           ),
         ),
       ],

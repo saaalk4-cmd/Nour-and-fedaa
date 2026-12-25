@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import '../../core/widgets/emoji3d.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -7,6 +9,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
+import '../../core/widgets/text_fit.dart';
 import '../../data/providers.dart';
 import '../../data/repositories/settings_repository.dart';
 import '../../domain/arabic_count.dart';
@@ -484,7 +487,8 @@ class _IconTile extends StatelessWidget {
 }
 
 /// مداخل ألعاب العربية صفًّا واحدًا من بطاقات صغيرة. أربع بطاقات تضيق على
-/// الهاتف الصغير جدًّا (أقل من 72 لكل بطاقة)، فتصير صفّين من اثنتين.
+/// الهاتف الصغير جدًّا (أقل من 72 لكل بطاقة) وعلى الخط الكبير، فتصير صفّين من
+/// اثنتين.
 class _GamesRow extends StatelessWidget {
   const _GamesRow({required this.tiles});
 
@@ -508,7 +512,9 @@ class _GamesRow extends StatelessWidget {
         child: LayoutBuilder(builder: (context, box) {
           final n = tiles.length;
           final each = (box.maxWidth - _gap * (n - 1)) / n;
-          if (n < 4 || each >= 72) return _row(tiles);
+          if (n < 4 || each >= max(72, 54 * textGrowth(context))) {
+            return _row(tiles);
+          }
           return Column(
             children: [
               _row(tiles.sublist(0, 2)),

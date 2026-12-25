@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/side_by_side.dart';
+import '../../core/widgets/text_fit.dart';
 import '../../data/models/child.dart';
 import '../../data/providers.dart';
 import '../../domain/age_band.dart';
@@ -142,36 +144,36 @@ class _AddChildScreenState extends ConsumerState<AddChildScreen> {
           Text('شهر الميلاد وسنته',
               style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 8),
-          Row(
-            children: [
-              Expanded(
-                child: DropdownButtonFormField<int>(
-                  key: const ValueKey('birth_month'),
-                  isExpanded: true,
-                  initialValue: draft.birthMonth,
-                  decoration: _fieldDecoration('الشهر'),
-                  items: [
-                    for (var i = 1; i <= 12; i++)
-                      DropdownMenuItem(value: i, child: Text(_months[i - 1])),
-                  ],
-                  onChanged: (v) => _update((d) => d.copyWith(birthMonth: v)),
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: DropdownButtonFormField<int>(
-                  key: const ValueKey('birth_year'),
-                  isExpanded: true,
-                  initialValue: draft.birthYear,
-                  decoration: _fieldDecoration('السنة'),
-                  items: [
-                    for (var y = thisYear; y >= thisYear - 17; y--)
-                      DropdownMenuItem(value: y, child: Text(displayDigits(y))),
-                  ],
-                  onChanged: (v) => _update((d) => d.copyWith(birthYear: v)),
-                ),
-              ),
-            ],
+          SideBySide(
+            // أعرض شهر، وسهم القائمة، وما على الجانبين (وفلاتر يزيد عليه).
+            least: widestWord(
+                    context, _months, Theme.of(context).textTheme.titleMedium) +
+                24 +
+                2 * (_sides + const OutlineInputBorder().gapPadding),
+            DropdownButtonFormField<int>(
+              key: const ValueKey('birth_month'),
+              isExpanded: true,
+              isDense: false,
+              initialValue: draft.birthMonth,
+              decoration: _listDecoration('الشهر'),
+              items: [
+                for (var i = 1; i <= 12; i++)
+                  DropdownMenuItem(value: i, child: Text(_months[i - 1])),
+              ],
+              onChanged: (v) => _update((d) => d.copyWith(birthMonth: v)),
+            ),
+            DropdownButtonFormField<int>(
+              key: const ValueKey('birth_year'),
+              isExpanded: true,
+              isDense: false,
+              initialValue: draft.birthYear,
+              decoration: _listDecoration('السنة'),
+              items: [
+                for (var y = thisYear; y >= thisYear - 17; y--)
+                  DropdownMenuItem(value: y, child: Text(displayDigits(y))),
+              ],
+              onChanged: (v) => _update((d) => d.copyWith(birthYear: v)),
+            ),
           ),
           if (ageMessage != null) ...[
             const SizedBox(height: 12),
@@ -208,8 +210,18 @@ class _AddChildScreenState extends ConsumerState<AddChildScreen> {
     );
   }
 
+  static const _sides = 12.0;
+
+  /// للقائمة، وهي بطول خانة الكتابة. نتركها غير مضغوطة ونصغّر ما حولها:
+  /// المضغوطة يحسب لها فلاتر طولًا أقل من الخط الكبير، فيُقصّ كلامها.
+  InputDecoration _listDecoration(String hint) =>
+      _fieldDecoration(hint).copyWith(
+          contentPadding:
+              const EdgeInsets.symmetric(horizontal: _sides, vertical: 5.5));
+
   InputDecoration _fieldDecoration(String hint) => InputDecoration(
         hintText: hint,
+        hintMaxLines: 3,
         counterText: '',
         filled: true,
         fillColor: Colors.white,

@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/brand_mark.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/emoji3d.dart';
+import '../../core/widgets/side_by_side.dart';
 import '../../core/widgets/tactile.dart';
+import '../../core/widgets/text_fit.dart';
 import '../../core/widgets/world_sky.dart';
 import '../../data/models/child.dart';
 import '../../domain/friday.dart';
@@ -123,36 +124,31 @@ class TweenHome extends StatelessWidget {
                 final a = ref.watch(childActivityProvider).valueOrNull ??
                     const ChildActivity();
                 final done = a.today > _dailyGoal ? _dailyGoal : a.today;
-                return Row(
-                  children: [
-                    Expanded(
-                      child: _StatCard(
-                        dark: dark,
-                        title: 'هدف اليوم',
-                        value:
-                            '${displayDigits(done)} من ${displayDigits(_dailyGoal)}',
-                        leading: SizedBox(
-                          width: 56,
-                          height: 56,
-                          child: CircularProgressIndicator(
-                            value: done / _dailyGoal,
-                            strokeWidth: 7,
-                            backgroundColor: const Color(0x33DDAF68),
-                            color: AppColors.gold,
-                          ),
-                        ),
+                const goal = 'هدف اليوم';
+                const streak = 'أيام متتالية';
+                return SideBySide(
+                  least: _StatCard.widthFor(context, [goal, streak]),
+                  _StatCard(
+                    dark: dark,
+                    title: goal,
+                    value:
+                        '${displayDigits(done)} من ${displayDigits(_dailyGoal)}',
+                    leading: SizedBox.square(
+                      dimension: _StatCard.picture,
+                      child: CircularProgressIndicator(
+                        value: done / _dailyGoal,
+                        strokeWidth: 7,
+                        backgroundColor: const Color(0x33DDAF68),
+                        color: AppColors.gold,
                       ),
                     ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: _StatCard(
-                        dark: dark,
-                        title: 'أيام متتالية',
-                        value: displayDigits(a.streak),
-                        leading: const Icon3D('flame', size: 48),
-                      ),
-                    ),
-                  ],
+                  ),
+                  _StatCard(
+                    dark: dark,
+                    title: streak,
+                    value: displayDigits(a.streak),
+                    leading: const Icon3D('flame', size: 48),
+                  ),
                 );
               }),
               const SizedBox(height: 14),
@@ -205,38 +201,12 @@ class TweenHome extends StatelessWidget {
                 );
               }),
               const SizedBox(height: 14),
-              GridView.count(
-                crossAxisCount: 2,
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                mainAxisSpacing: 12,
-                crossAxisSpacing: 12,
-                childAspectRatio: 1.25,
-                children: [
-                  for (final s in visible)
-                    s.soon
-                        ? SectionCard(
-                            emoji: s.emoji,
-                            title: s.title,
-                            color: AppColors.cream,
-                            accent: s.color,
-                            iconAsset: s.iconAsset,
-                            soon: true,
-                            emojiSize: 26,
-                            titleSize: 16,
-                            onTap: () {},
-                          )
-                        : WorldTile(
-                            emoji: s.emoji,
-                            title: s.title,
-                            color: s.tile,
-                            iconAsset: s.iconAsset,
-                            iconSize: 58,
-                            titleSize: 17,
-                            onTap: () => context.push('/section/${s.id}'),
-                          ),
-                ],
-              ),
+              WorldGrid(
+                  sections: visible,
+                  iconSize: 58,
+                  titleSize: 17,
+                  gap: 12,
+                  ratio: 1.25),
             ],
           ),
         ),
@@ -258,9 +228,22 @@ class _StatCard extends StatelessWidget {
   final Widget leading;
   final bool dark;
 
+  static const picture = 56.0;
+  static const _title = TextStyle(fontWeight: FontWeight.w700, fontSize: 15);
+  static const _padding = 14.0;
+  static const _gap = 12.0;
+  static const _border = 1.0;
+
+  /// أقل عرض لبطاقة لا تنكسر فيه كلمة من [titles].
+  static double widthFor(BuildContext context, List<String> titles) =>
+      2 * (_padding + _border) +
+      picture +
+      _gap +
+      widestWord(context, titles, _title);
+
   @override
   Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.all(14),
+        padding: const EdgeInsets.all(_padding),
         decoration: BoxDecoration(
           color: dark
               ? Colors.white.withValues(alpha: 0.07)
@@ -274,17 +257,15 @@ class _StatCard extends StatelessWidget {
         child: Row(
           children: [
             leading,
-            const SizedBox(width: 12),
+            const SizedBox(width: _gap),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(title,
-                      style: TextStyle(
+                      style: _title.copyWith(
                           color:
-                              dark ? AppColors.gold : const Color(0xFF9A5A1C),
-                          fontWeight: FontWeight.w700,
-                          fontSize: 15)),
+                              dark ? AppColors.gold : const Color(0xFF9A5A1C))),
                   FittedBox(
                     fit: BoxFit.scaleDown,
                     alignment: AlignmentDirectional.centerStart,

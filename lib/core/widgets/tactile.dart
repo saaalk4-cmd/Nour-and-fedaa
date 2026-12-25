@@ -46,6 +46,8 @@ class Tactile extends StatefulWidget {
   /// نقرة صوتية عند اللمس (تُطفأ حين يصدر صاحبها صوتًا خاصًا).
   final bool sound;
 
+  static const borderWidth = 1.5;
+
   @override
   State<Tactile> createState() => _TactileState();
 }
@@ -117,7 +119,8 @@ class _TactileState extends State<Tactile> {
                         )
                       : null,
                   border: Border.all(
-                      color: widget.border ?? shade(c, 0.12), width: 1.5),
+                      color: widget.border ?? shade(c, 0.12),
+                      width: Tactile.borderWidth),
                 ),
                 child: widget.child,
               ),

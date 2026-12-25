@@ -513,6 +513,14 @@ void main() {
     });
   });
 
+  testWidgets('the names of the surahs grow with the text', (t) async {
+    final name = find.text(_check(9).surahs.first.title);
+    await _open(t, age: 9);
+    final usual = t.getRect(name).height;
+    await _open(t, age: 9, font: 2);
+    expect(t.getRect(name).height, greaterThan(usual * 1.5));
+  });
+
   // ما يبقى للتطبيق بعد شريطي النظام.
   for (final (name, size, font) in [
     ('smallest phone', const Size(360, 592), 1.0),

@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/chip_wrap.dart';
 import '../../core/widgets/system_bar.dart';
+import '../../core/widgets/text_fit.dart';
 import '../../data/providers.dart';
 import '../../data/repositories/content_catalog.dart';
 import '../../domain/arabic_digits.dart';
@@ -104,6 +106,7 @@ class _ContentSourcesScreenState extends ConsumerState<ContentSourcesScreen> {
                 ]),
             decoration: InputDecoration(
               hintText: 'ابحث باسم الدرس أو المصدر',
+              hintMaxLines: 3,
               prefixIcon: const Icon(Icons.search),
               filled: true,
               fillColor: Colors.white,
@@ -113,8 +116,7 @@ class _ContentSourcesScreenState extends ConsumerState<ContentSourcesScreen> {
             ),
           ),
           const SizedBox(height: 10),
-          Wrap(
-            spacing: 8,
+          ChipWrap(
             children: [
               for (final f in SourceFilter.values)
                 ChoiceChip(
@@ -147,16 +149,27 @@ class _SourceTile extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(entry.title,
-                        style: const TextStyle(fontWeight: FontWeight.w700)),
-                  ),
-                  const SizedBox(width: 8),
-                  _ReviewBadge(done: entry.verified),
-                ],
-              ),
+              LayoutBuilder(builder: (context, line) {
+                const style = TextStyle(fontWeight: FontWeight.w700);
+                const gap = 8.0;
+                final name = Text(entry.title, style: style);
+                final badge = _ReviewBadge(done: entry.verified);
+                final room = line.maxWidth - gap - badge.width(context);
+                // مع الخط الكبير لا يبقى للاسم بجانب العلامة مكان، فتنزل تحته.
+                if (room < widestWord(context, [entry.title], style)) {
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [name, badge, const SizedBox(height: gap)],
+                  );
+                }
+                return Row(
+                  children: [
+                    Expanded(child: name),
+                    const SizedBox(width: gap),
+                    badge,
+                  ],
+                );
+              }),
               Text('النوع: ${entry.typesLabel}'
                   '${entry.note == null ? '' : ' • ${entry.note}'}'),
               if (entry.sources.isNotEmpty)
@@ -175,19 +188,26 @@ class _ReviewBadge extends StatelessWidget {
 
   final bool done;
 
+  static const _sides = 10.0;
+  static const _style = TextStyle(fontSize: 13, fontWeight: FontWeight.w700);
+
+  String get _label =>
+      (done ? SourceFilter.reviewed : SourceFilter.waiting).label;
+
+  double width(BuildContext context) =>
+      textWidth(context, _label, _style) + 2 * _sides;
+
   @override
   Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+        padding: const EdgeInsets.symmetric(horizontal: _sides, vertical: 3),
         decoration: BoxDecoration(
           color: done ? const Color(0xFFDDF3E6) : const Color(0xFFFFF0C2),
           borderRadius: BorderRadius.circular(12),
         ),
         child: Text(
-          (done ? SourceFilter.reviewed : SourceFilter.waiting).label,
-          style: TextStyle(
-              color: done ? const Color(0xFF14603F) : const Color(0xFF6B4A00),
-              fontSize: 13,
-              fontWeight: FontWeight.w700),
+          _label,
+          style: _style.copyWith(
+              color: done ? const Color(0xFF14603F) : const Color(0xFF6B4A00)),
         ),
       );
 }

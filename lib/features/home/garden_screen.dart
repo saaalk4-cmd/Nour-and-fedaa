@@ -10,6 +10,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/tactile.dart';
+import '../../core/widgets/text_fit.dart';
 import '../../data/providers.dart';
 import '../../domain/age_band.dart';
 import '../../domain/arabic_digits.dart';
@@ -117,7 +118,12 @@ class _GardenScreenState extends ConsumerState<GardenScreen> {
         foregroundColor: AppColors.navy,
         title: textFree ? null : const Text('حديقتي'),
         actions: [
-          _WalletChip(stars: world.wallet(earned)),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: _WalletChip(stars: world.wallet(earned))),
+          ),
           const SizedBox(width: 14),
         ],
       ),
@@ -382,21 +388,28 @@ class _ShopBar extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          // سطر واحد ثابت الارتفاع: الحديقة لا تقفز وهو يتغير أثناء السحب.
-          if (note != null)
+          // ارتفاع ثابت، سطر أو سطران مع الخط الكبير: الحديقة لا تقفز وهو يتغير
+          // أثناء السحب.
+          if (returning ? 'اتركها هنا لتعود إلى المتجر' : note case final note?)
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 6),
               child: SizedBox(
-                height: 24,
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(returning ? 'اتركها هنا لتعود إلى المتجر' : note!,
-                      key: const Key('garden_note'),
-                      maxLines: 1,
-                      style: TextStyle(
-                          color: AppColors.navy.withValues(alpha: 0.8),
-                          fontSize: 16,
-                          fontWeight: FontWeight.w700)),
+                height: 24 + 30 * (textGrowth(context) - 1),
+                child: Center(
+                  child: LayoutBuilder(
+                    builder: (context, box) => Text(note,
+                        key: const Key('garden_note'),
+                        textAlign: TextAlign.center,
+                        style: styleToFill(
+                            context,
+                            note,
+                            TextStyle(
+                                color: AppColors.navy.withValues(alpha: 0.8),
+                                fontSize: 16,
+                                height: 1.2,
+                                fontWeight: FontWeight.w700),
+                            box)),
+                  ),
                 ),
               ),
             ),

@@ -235,12 +235,14 @@ class _StageTile extends StatelessWidget {
                   : null,
             ),
             child: open
-                ? EmojiOrText(stage.icon,
-                    size: 30,
-                    style: const TextStyle(
-                        fontSize: 30,
-                        color: Colors.white,
-                        fontWeight: FontWeight.w800))
+                ? FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: EmojiOrText(stage.icon,
+                        size: 30,
+                        style: const TextStyle(
+                            fontSize: 30,
+                            color: Colors.white,
+                            fontWeight: FontWeight.w800)))
                 : const Icon(Icons.lock_rounded,
                     color: Color(0xFF9C917D), size: 28),
           ),

@@ -14,6 +14,7 @@ import '../../core/widgets/entry_card.dart';
 import '../../core/widgets/speak_button.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
+import '../../core/widgets/text_fit.dart';
 import '../../data/lesson_audio.dart';
 import '../../data/providers.dart';
 import '../../domain/age_band.dart';
@@ -543,8 +544,7 @@ class _TraceLetterState extends ConsumerState<TraceLetterScreen>
           child: LayoutBuilder(builder: (context, box) {
             // اللوحة مربعة بأكبر حجم يترك مكانًا للأزرار تحتها، ولجملة
             // الفانوس التي تطول سطرًا مع الخط الكبير.
-            final grow = MediaQuery.textScalerOf(context).scale(100) / 100 - 1;
-            final reserve = 270 + 80 * grow.clamp(0.0, 1.0);
+            final reserve = 270 + 80 * max(0, textGrowth(context) - 1);
             final side = min(box.maxWidth - 32, box.maxHeight - reserve)
                 .clamp(160.0, 560.0);
             return Column(

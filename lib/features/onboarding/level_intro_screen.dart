@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/widgets/emoji3d.dart';
+import '../../core/widgets/fill_or_scroll.dart';
 import '../../data/providers.dart';
 import '../../domain/age_band.dart';
 import 'onboarding_scaffold.dart';
@@ -23,26 +24,29 @@ class LevelIntroScreen extends ConsumerWidget {
       subtitle: noCheck
           ? 'فئة البراعم بلا اختبار، يتعلّم الطفل بالاستماع واللعب'
           : 'دقيقتان فقط، بلا درجات ولا ضغط',
-      child: Column(
-        children: [
-          const Spacer(),
-          EmojiOrText(noCheck ? '🌱' : '📝', size: 96),
-          const Spacer(),
-          SizedBox(
-            width: double.infinity,
-            child: GoldButton(
-              label: noCheck ? 'متابعة' : 'ابدأ التعرّف',
-              onPressed: () => context
-                  .go(noCheck ? '/onboarding/ready' : '/onboarding/check'),
+      child: FillOrScroll(
+        padding: EdgeInsets.zero,
+        child: Column(
+          children: [
+            const Spacer(),
+            EmojiOrText(noCheck ? '🌱' : '📝', size: 96),
+            const Spacer(),
+            SizedBox(
+              width: double.infinity,
+              child: GoldButton(
+                label: noCheck ? 'متابعة' : 'ابدأ التعرّف',
+                onPressed: () => context
+                    .go(noCheck ? '/onboarding/ready' : '/onboarding/check'),
+              ),
             ),
-          ),
-          const SizedBox(height: 8),
-          if (!noCheck)
-            TextButton(
-              onPressed: () => context.go('/onboarding/ready'),
-              child: const Text('تخطَّ الآن', style: TextStyle(fontSize: 18)),
-            ),
-        ],
+            const SizedBox(height: 8),
+            if (!noCheck)
+              TextButton(
+                onPressed: () => context.go('/onboarding/ready'),
+                child: const Text('تخطَّ الآن', style: TextStyle(fontSize: 18)),
+              ),
+          ],
+        ),
       ),
     );
   }

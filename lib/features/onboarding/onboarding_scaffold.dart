@@ -38,15 +38,12 @@ class OnboardingScaffold extends StatelessWidget {
             Row(
               children: [
                 const BrandMark(width: 72),
-                const Spacer(),
-                if (step != null)
-                  Flexible(
-                    child: Text(step!,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                            color: fg.withValues(alpha: 0.75), fontSize: 16)),
-                  ),
+                Expanded(
+                  child: Text(step ?? '',
+                      textAlign: TextAlign.end,
+                      style: TextStyle(
+                          color: fg.withValues(alpha: 0.75), fontSize: 16)),
+                ),
                 if (canGoBack && Navigator.of(context).canPop())
                   IconButton(
                     tooltip: 'رجوع',
@@ -96,6 +93,8 @@ class GoldButton extends StatelessWidget {
   final String label;
   final VoidCallback? onPressed;
 
+  static const _size = 22.0;
+
   @override
   Widget build(BuildContext context) => AnimatedOpacity(
         duration: const Duration(milliseconds: 200),
@@ -106,14 +105,15 @@ class GoldButton extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
           onTap: onPressed,
           child: SizedBox(
-            height: 30,
+            // يكبر الزر بقدر ما يكبر اسمه.
+            height: 30 * MediaQuery.textScalerOf(context).scale(_size) / _size,
             child: Center(
               child: FittedBox(
                 fit: BoxFit.scaleDown,
                 child: Text(label,
                     style: const TextStyle(
                         color: AppColors.navy,
-                        fontSize: 22,
+                        fontSize: _size,
                         fontWeight: FontWeight.w800)),
               ),
             ),

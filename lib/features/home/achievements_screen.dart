@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -5,8 +7,10 @@ import 'package:go_router/go_router.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/emoji3d.dart';
+import '../../core/widgets/name_chip.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/world_sky.dart';
+import '../../core/widgets/text_fit.dart';
 import '../hifz/hifz_tile.dart';
 import '../qaida/qaida_screens.dart' show qaidaKey;
 import 'garden_screen.dart';
@@ -171,32 +175,25 @@ class AchievementsScreen extends ConsumerWidget {
                   child: Mascot(
                       size: 120, pose: MascotPose.cheer, interactive: true)),
               const SizedBox(height: 8),
-              Row(
-                children: [
-                  Expanded(
-                      child: _Stat(
-                          icon: const Icon3D('star', size: 40),
-                          value: displayDigits(a.stars),
-                          label: 'نجوم',
-                          color: AppColors.gold,
-                          dark: true)),
-                  const SizedBox(width: 10),
-                  Expanded(
-                      child: _Stat(
-                          icon: const Icon3D('flame', size: 40),
-                          value: displayDigits(a.streak),
-                          label: 'أيام متتالية',
-                          color: const Color(0xFFF08A3C))),
-                  const SizedBox(width: 10),
-                  Expanded(
-                      child: _Stat(
-                          icon: const Icon3D('trophy', size: 40),
-                          value:
-                              '${displayDigits(a.earned.length)}/${displayDigits(badgeDefs.length)}',
-                          label: 'شارات',
-                          color: const Color(0xFF8662CF))),
-                ],
-              ),
+              _Stats([
+                _Stat(
+                    icon: const Icon3D('star', size: 40),
+                    value: displayDigits(a.stars),
+                    label: 'نجوم',
+                    color: AppColors.gold,
+                    dark: true),
+                _Stat(
+                    icon: const Icon3D('flame', size: 40),
+                    value: displayDigits(a.streak),
+                    label: 'أيام متتالية',
+                    color: const Color(0xFFF08A3C)),
+                _Stat(
+                    icon: const Icon3D('trophy', size: 40),
+                    value:
+                        '${displayDigits(a.earned.length)}/${displayDigits(badgeDefs.length)}',
+                    label: 'شارات',
+                    color: const Color(0xFF8662CF)),
+              ]),
               const SizedBox(height: 16),
               Tactile(
                 tapKey: const Key('open_garden'),
@@ -303,7 +300,13 @@ class AchievementsScreen extends ConsumerWidget {
                 accent: const Color(0xFF8662CF),
                 child: LayoutBuilder(builder: (context, c) {
                   const gap = 8.0;
-                  final w = (c.maxWidth - 3 * gap) / 4;
+                  double width(int inRow) =>
+                      (c.maxWidth - (inRow - 1) * gap) / inRow;
+                  // أربع في الصف، أو أقل إن كبر الكلام حتى تظهر أسماؤها كاملة.
+                  final word = widestWord(
+                      context, badgeDefs.map((b) => b.title), _Medal.nameStyle);
+                  final w = width([4, 3]
+                      .firstWhere((n) => width(n) >= word, orElse: () => 2));
                   return Wrap(
                     spacing: gap,
                     runSpacing: 12,
@@ -324,8 +327,37 @@ class AchievementsScreen extends ConsumerWidget {
   }
 }
 
+/// ثلاثة أرقام متجاورة، وطولها واحد ولو أخذ اسم أحدها سطرين.
+class _Stats extends StatelessWidget {
+  const _Stats(this.stats);
+
+  final List<_Stat> stats;
+
+  static const _gap = 10.0;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(builder: (context, box) {
+        final width = (box.maxWidth - (stats.length - 1) * _gap) / stats.length;
+        final inside = width - 2 * (_Stat._padding + _Stat._border);
+        final names = [
+          for (final s in stats)
+            nameStyle(context, s.label, _Stat._name, inside),
+        ];
+        final tallest = [
+          for (final (i, s) in stats.indexed)
+            textHeight(context, s.label, names[i], inside),
+        ].reduce(max);
+        return Row(children: [
+          for (final (i, s) in stats.indexed) ...[
+            if (i > 0) const SizedBox(width: _gap),
+            Expanded(child: s._build(names[i], tallest)),
+          ],
+        ]);
+      });
+}
+
 /// رقم كبير على بلاطة ملوّنة بحافة: نجوم، أيام، شارات.
-class _Stat extends StatelessWidget {
+class _Stat {
   const _Stat({
     required this.icon,
     required this.value,
@@ -341,18 +373,21 @@ class _Stat extends StatelessWidget {
   /// نص كحلي (على الذهبي) بدل الأبيض.
   final bool dark;
 
-  @override
-  Widget build(BuildContext context) {
+  static const _padding = 8.0;
+  static const _border = 1.5;
+  static const _name = TextStyle(fontSize: 14, fontWeight: FontWeight.w700);
+
+  Widget _build(TextStyle name, double nameHeight) {
     final fg = dark ? AppColors.navy : Colors.white;
     return Container(
-      padding: const EdgeInsets.fromLTRB(8, 12, 8, 12),
+      padding: const EdgeInsets.symmetric(horizontal: _padding, vertical: 12),
       decoration: BoxDecoration(
         gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [shade(color, 0.08), color]),
         borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: shade(color, 0.14), width: 1.5),
+        border: Border.all(color: shade(color, 0.14), width: _border),
         boxShadow: [
           BoxShadow(color: shade(color, -0.18), offset: const Offset(0, 5)),
         ],
@@ -365,10 +400,12 @@ class _Stat extends StatelessWidget {
               style: TextStyle(
                   color: fg, fontSize: 28, fontWeight: FontWeight.w800)),
         ),
-        FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Text(label,
-              style: TextStyle(color: fg, fontWeight: FontWeight.w700)),
+        SizedBox(
+          height: nameHeight,
+          child: Center(
+            child: Text(label,
+                textAlign: TextAlign.center, style: name.copyWith(color: fg)),
+          ),
         ),
       ]),
     );
@@ -446,20 +483,13 @@ class _ChipsState extends State<_Chips> {
       runSpacing: 8,
       children: [
         for (final t in widget.items.take(shown))
-          Chip(
-            label: Text(t, style: _name),
-            backgroundColor: widget.color,
-            side: BorderSide.none,
-          ),
+          NameChip(t, style: _name, color: widget.color, side: BorderSide.none),
         if (shown < n)
-          ActionChip(
-            label: Text('و${displayDigits(n - shown)} غيرها', style: _name),
-            avatar: const Icon(Icons.expand_more_rounded,
-                color: AppColors.navy, size: 20),
-            backgroundColor: Colors.white,
-            side: BorderSide(color: widget.color, width: 2),
-            onPressed: () => setState(() => _all = true),
-          ),
+          NameChip('و${displayDigits(n - shown)} غيرها',
+              style: _name,
+              icon: Icons.expand_more_rounded,
+              side: BorderSide(color: widget.color, width: 2),
+              onTap: () => setState(() => _all = true)),
       ],
     );
   }
@@ -607,6 +637,9 @@ class _Medal extends StatelessWidget {
   final BadgeDef badge;
   final bool earned;
 
+  static const nameStyle =
+      TextStyle(fontSize: 13, height: 1.2, fontWeight: FontWeight.w700);
+
   @override
   Widget build(BuildContext context) => Semantics(
         label: earned
@@ -650,12 +683,8 @@ class _Medal extends StatelessWidget {
             const SizedBox(height: 4),
             Text(badge.title,
                 textAlign: TextAlign.center,
-                maxLines: 2,
-                style: TextStyle(
-                    color: AppColors.navy.withValues(alpha: earned ? 1 : 0.5),
-                    fontSize: 13,
-                    height: 1.2,
-                    fontWeight: FontWeight.w700)),
+                style: nameStyle.copyWith(
+                    color: AppColors.navy.withValues(alpha: earned ? 1 : 0.5))),
           ],
         ),
       );

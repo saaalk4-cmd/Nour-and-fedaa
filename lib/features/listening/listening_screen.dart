@@ -8,6 +8,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
+import '../../core/widgets/text_fit.dart';
 import '../../data/listening/listening_player.dart';
 import '../../data/providers.dart';
 import '../../data/repositories/settings_repository.dart';
@@ -532,15 +533,19 @@ class _ShelfState extends ConsumerState<_Shelf> {
     final sky = widget.childId == null
         ? null
         : ref.watch(hifzSkyProvider(widget.childId!)).valueOrNull;
+    const style =
+        TextStyle(fontSize: 15, height: 1.35, fontWeight: FontWeight.w800);
+    const around = 2 * (4.0 + 6.0);
     final (width, picture, name) = switch (piece) {
       SurahPiece(:final surah, :final name) => (
-          76.0,
+          // اسم السورة في سطر واحد مهما كبر الخط: الرفّ يُمرَّر.
+          max(76.0, textWidth(context, name, style).ceilToDouble() + around),
           SurahLantern(
               glow: on ? 1 : sky?.bySurah(surah)?.glow ?? 0, width: 46),
           name,
         ),
       StoryPiece(:final story) => (
-          136.0,
+          68 * (1 + textGrowth(context)),
           Container(
             height: 100,
             decoration: BoxDecoration(
@@ -581,15 +586,10 @@ class _ShelfState extends ConsumerState<_Shelf> {
                             borderRadius: BorderRadius.circular(12))
                         : null,
                     child: Text(name,
-                        maxLines: 2,
                         textAlign: TextAlign.center,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
+                        style: style.copyWith(
                             color:
-                                on ? AppColors.navy : const Color(0xFFFFE9BE),
-                            fontSize: 15,
-                            height: 1.35,
-                            fontWeight: FontWeight.w800)),
+                                on ? AppColors.navy : const Color(0xFFFFE9BE))),
                   ),
                 ],
               ),

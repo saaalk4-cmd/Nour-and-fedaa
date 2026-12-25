@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/tactile.dart';
+import '../../core/widgets/text_fit.dart';
 import '../../domain/arabic_digits.dart';
 import '../play/balloon_screen.dart';
 import '../play/word_screen.dart';
@@ -266,6 +267,9 @@ class _PlayCard extends StatelessWidget {
   /// شارة صغيرة في ركن الرسمة (نجوم الحديقة للبراعم).
   final Widget? badge;
 
+  static const _name = TextStyle(
+      color: AppColors.navy, fontSize: 20, fontWeight: FontWeight.w800);
+
   @override
   Widget build(BuildContext context) => Semantics(
         label: title,
@@ -310,13 +314,13 @@ class _PlayCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 4),
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(title,
-                    style: const TextStyle(
-                        color: AppColors.navy,
-                        fontSize: 20,
-                        fontWeight: FontWeight.w800)),
+              // مكان الاسم ثابت، فلا تقصر بطاقة عن أختها إن صغر اسمها ليسعها.
+              SizedBox(
+                height: textHeight(context, title, _name, double.infinity),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(title, style: _name),
+                ),
               ),
             ],
           ),

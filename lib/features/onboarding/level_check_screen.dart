@@ -306,9 +306,6 @@ class _SurahLanterns extends StatelessWidget {
   final Set<int> known;
   final ValueChanged<Lesson> onTap;
 
-  /// تحت كل فانوس اسمه.
-  static const _name = 34.0;
-
   @override
   Widget build(BuildContext context) => LayoutBuilder(builder: (context, box) {
         final big = MediaQuery.textScalerOf(context).scale(10) > 13;
@@ -319,9 +316,11 @@ class _SurahLanterns extends StatelessWidget {
                 ? 3
                 : 4;
         final rows = (lessons.length / per).ceil();
+        // تحت كل فانوس اسمه.
+        final name = big ? 44.0 : 34.0;
         // على قدّ الشاشة: كلها أمام الطفل، فلا تفوته سورة تحت.
-        final lantern = ((box.maxHeight / rows - _name) / SurahLantern.ratio)
-            .clamp(36.0, min(64.0, width / per * 0.62))
+        final lantern = ((box.maxHeight / rows - name) / SurahLantern.ratio)
+            .clamp(32.0, min(64.0, width / per * 0.62))
             .toDouble();
         return MoreBelow(
           child: SingleChildScrollView(
@@ -334,7 +333,7 @@ class _SurahLanterns extends StatelessWidget {
                     for (final l in lessons)
                       SizedBox(
                         width: width / per,
-                        child: _tile(l, lantern),
+                        child: _tile(l, lantern, name),
                       ),
                   ],
                 ),
@@ -344,7 +343,7 @@ class _SurahLanterns extends StatelessWidget {
         );
       });
 
-  Widget _tile(Lesson l, double lantern) {
+  Widget _tile(Lesson l, double lantern, double name) {
     final on = known.containsAll(l.surahs);
     return Semantics(
       container: true,
@@ -365,7 +364,7 @@ class _SurahLanterns extends StatelessWidget {
               children: [
                 SurahLantern(glow: on ? 1 : 0, width: lantern),
                 SizedBox(
-                  height: _name,
+                  height: name,
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
                     child: Text(l.title,

@@ -17,6 +17,17 @@ class AppColors {
 }
 
 class AppTheme {
+  static const _button = ButtonStyle(foregroundBuilder: _buttonWords);
+
+  /// كلام الزر في وسطه ولو أخذ أكثر من سطر، وبعيد عن حافتيه.
+  static Widget _buttonWords(
+          BuildContext _, Set<WidgetState> __, Widget? words) =>
+      DefaultTextStyle.merge(
+        textAlign: TextAlign.center,
+        child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 4), child: words),
+      );
+
   static ThemeData light() {
     final scheme = ColorScheme.fromSeed(
       seedColor: AppColors.navy,
@@ -54,6 +65,9 @@ class AppTheme {
         centerTitle: true,
         foregroundColor: AppColors.ink,
       ),
+      filledButtonTheme: const FilledButtonThemeData(style: _button),
+      outlinedButtonTheme: const OutlinedButtonThemeData(style: _button),
+      textButtonTheme: const TextButtonThemeData(style: _button),
     );
   }
 }

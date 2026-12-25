@@ -7,6 +7,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/system_bar.dart';
+import '../../core/widgets/text_fit.dart';
 import '../../data/models/child.dart';
 import '../../data/providers.dart';
 import '../../domain/arabic_digits.dart';
@@ -154,28 +155,36 @@ class _PrayerTodayCardState extends ConsumerState<PrayerTodayCard> {
                 ],
               ),
               const SizedBox(height: 4),
-              Row(
-                children: [
-                  for (final p in Prayer.values)
-                    Expanded(
-                      child: _PrayerDot(
-                        prayer: p,
-                        done: log.done(today, p),
-                        onTap: () {
-                          final was = log.done(today, p);
-                          final completes = !was && count == total - 1;
-                          Sfx.play(completes
-                              ? SfxSound.cheer
-                              : was
-                                  ? SfxSound.tap
-                                  : SfxSound.correct);
-                          if (completes) setState(() => _celebrations++);
-                          togglePrayer(context, child.id, today, p);
-                        },
+              LayoutBuilder(builder: (context, box) {
+                final nameSize = sizeToFit(
+                    context,
+                    Prayer.values.map((p) => p.label),
+                    _PrayerDot.nameStyle,
+                    box.maxWidth / Prayer.values.length - 6);
+                return Row(
+                  children: [
+                    for (final p in Prayer.values)
+                      Expanded(
+                        child: _PrayerDot(
+                          prayer: p,
+                          nameSize: nameSize,
+                          done: log.done(today, p),
+                          onTap: () {
+                            final was = log.done(today, p);
+                            final completes = !was && count == total - 1;
+                            Sfx.play(completes
+                                ? SfxSound.cheer
+                                : was
+                                    ? SfxSound.tap
+                                    : SfxSound.correct);
+                            if (completes) setState(() => _celebrations++);
+                            togglePrayer(context, child.id, today, p);
+                          },
+                        ),
                       ),
-                    ),
-                ],
-              ),
+                  ],
+                );
+              }),
               if (all) ...[
                 const SizedBox(height: 8),
                 const PopIn(
@@ -197,9 +206,17 @@ class _PrayerTodayCardState extends ConsumerState<PrayerTodayCard> {
 
 class _PrayerDot extends StatelessWidget {
   const _PrayerDot(
-      {required this.prayer, required this.done, required this.onTap});
+      {required this.prayer,
+      required this.nameSize,
+      required this.done,
+      required this.onTap});
+
+  static const nameStyle = TextStyle(fontSize: 14, fontWeight: FontWeight.w800);
 
   final Prayer prayer;
+
+  /// حجم واحد لأسماء الصلوات الخمس.
+  final double nameSize;
   final bool done;
   final VoidCallback onTap;
 
@@ -274,14 +291,11 @@ class _PrayerDot extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 6),
-                FittedBox(
-                  child: Text(prayer.label,
-                      style: TextStyle(
-                          color:
-                              AppColors.navy.withValues(alpha: done ? 1 : 0.7),
-                          fontSize: 14,
-                          fontWeight: FontWeight.w800)),
-                ),
+                Text(prayer.label,
+                    style: nameStyle.copyWith(
+                        fontSize: nameSize,
+                        color:
+                            AppColors.navy.withValues(alpha: done ? 1 : 0.7))),
               ],
             ),
           ),
@@ -302,7 +316,6 @@ class PrayerWeekScreen extends ConsumerWidget {
         : ref.watch(prayerLogProvider(child.id)).valueOrNull ??
             const PrayerLog();
     final today = PrayerClock.now();
-    final days = PrayerLog.week(today).reversed.toList();
     return Scaffold(
       backgroundColor: const Color(0xFFFFF6E6),
       appBar: AppBar(
@@ -362,139 +375,209 @@ class PrayerWeekScreen extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 14),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            child: Row(
-              children: [
-                const SizedBox(width: 66),
-                for (final p in Prayer.values)
-                  Expanded(
-                    child: Column(
-                      children: [
-                        EmojiOrText(p.emoji, size: 20),
-                        FittedBox(
-                          child: Text(p.label,
-                              style: const TextStyle(
-                                  color: AppColors.navy,
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.w800)),
-                        ),
-                      ],
-                    ),
-                  ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 6),
-          for (var i = 0; i < days.length; i++)
-            _DayRow(
-              day: days[i],
-              label: i == 0
-                  ? 'اليوم'
-                  : i == 1
-                      ? 'أمس'
-                      : _weekdays[days[i].weekday - 1],
-              log: log,
-              editable: i <= 1 && child != null,
-              onToggle: child == null
+          _WeekTable(
+            today: today,
+            // لونه من بطاقته.
+            dayStyle:
+                const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+            prayerStyle: const TextStyle(
+                color: AppColors.navy,
+                fontSize: 13,
+                fontWeight: FontWeight.w800),
+            sides: _DayCard.sides,
+            head: (p, name) =>
+                Column(children: [EmojiOrText(p.emoji, size: 20), name]),
+            row: (day, row) => _DayCard(
+                full: log.fullOn(day.date),
+                editable: day.ago <= 1 && child != null,
+                child: row),
+            cell: (day, p) => _PrayerMark(
+              day: day,
+              prayer: p,
+              done: log.done(day.date, p),
+              onTap: day.ago > 1 || child == null
                   ? null
-                  : (p) {
-                      Sfx.play(log.done(days[i], p)
+                  : () {
+                      Sfx.play(log.done(day.date, p)
                           ? SfxSound.tap
                           : SfxSound.correct);
-                      togglePrayer(context, child.id, days[i], p);
+                      togglePrayer(context, child.id, day.date, p);
                     },
             ),
+          ),
         ],
       ),
     );
   }
 }
 
-class _DayRow extends StatelessWidget {
-  const _DayRow({
-    required this.day,
-    required this.label,
-    required this.log,
-    required this.editable,
-    required this.onToggle,
+/// يوم في جدول الأسبوع: كم مضى عليه، واسمه («اليوم» و«أمس» ثم أسماء الأيام).
+typedef _Day = ({int ago, DateTime date, String name});
+
+/// أسبوع من الصلوات: لكل يوم صف (اليوم أولًا)، ولكل صلاة عمود. واسم اليوم بجوار
+/// صلواته، أو فوقها إن كبر الخط فضاق عنه مكانه.
+class _WeekTable extends StatelessWidget {
+  const _WeekTable({
+    required this.today,
+    required this.dayStyle,
+    required this.prayerStyle,
+    required this.head,
+    required this.row,
+    required this.cell,
+    this.sides = 0,
   });
 
-  final DateTime day;
-  final String label;
-  final PrayerLog log;
-  final bool editable;
-  final void Function(Prayer)? onToggle;
+  final DateTime today;
+  final TextStyle dayStyle, prayerStyle;
+  final Widget Function(Prayer, Widget name) head;
+  final Widget Function(_Day, Widget row) row;
+  final Widget Function(_Day, Prayer) cell;
+
+  /// ما يتركه [row] على جانبي الصف، فتقف أسماء الصلوات فوق أعمدتها.
+  final double sides;
+
+  static const _nameWidth = 66.0;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(builder: (context, box) {
+        final days = <_Day>[
+          for (final (ago, d) in PrayerLog.week(today).reversed.indexed)
+            (
+              ago: ago,
+              date: d,
+              name: switch (ago) {
+                0 => 'اليوم',
+                1 => 'أمس',
+                _ => _weekdays[d.weekday - 1],
+              }
+            ),
+        ];
+        final names = days.map((d) => d.name);
+        final beside =
+            roomFor(context, names, dayStyle, _nameWidth) >= nearFull;
+        final name = beside
+            ? dayStyle.copyWith(
+                fontSize: sizeToFit(context, names, dayStyle, _nameWidth))
+            : dayStyle;
+        final column = (box.maxWidth - 2 * sides - (beside ? _nameWidth : 0)) /
+            Prayer.values.length;
+        final prayer = prayerStyle.copyWith(
+            fontSize: sizeToFit(context, Prayer.values.map((p) => p.label),
+                prayerStyle, column - 4));
+        Widget line(Widget Function(Prayer) cell, [Widget? name]) =>
+            Row(children: [
+              if (beside) SizedBox(width: _nameWidth, child: name),
+              for (final p in Prayer.values) Expanded(child: cell(p)),
+            ]);
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: sides),
+              child: line(
+                  (p) => Center(child: head(p, Text(p.label, style: prayer)))),
+            ),
+            const SizedBox(height: 6),
+            for (final d in days)
+              row(
+                d,
+                beside
+                    ? line((p) => cell(d, p), Text(d.name, style: name))
+                    : Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(d.name, style: name),
+                          line((p) => cell(d, p)),
+                        ],
+                      ),
+              ),
+          ],
+        );
+      });
+}
+
+/// بطاقة يوم في صفحة الطفل: بيضاء إن أمكن تصحيحه، وخضراء إن اكتملت صلواته. وما
+/// لا يُصحَّح أهدأ لونًا.
+class _DayCard extends StatelessWidget {
+  const _DayCard(
+      {required this.full, required this.editable, required this.child});
+
+  final bool full, editable;
+  final Widget child;
+
+  static const _padding = 12.0;
+  static const _border = 2.0;
+  static const sides = _padding + _border;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        margin: const EdgeInsets.only(bottom: 10),
+        padding: const EdgeInsets.symmetric(horizontal: _padding, vertical: 6),
+        decoration: BoxDecoration(
+          color: full
+              ? const Color(0xFFEFF9E9)
+              : editable
+                  ? Colors.white
+                  : Colors.white.withValues(alpha: 0.6),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(
+              color: full
+                  ? AppColors.leaf
+                  : editable
+                      ? const Color(0xFFE8D9B8)
+                      : const Color(0xFFEFE4CC),
+              width: _border),
+        ),
+        child: DefaultTextStyle.merge(
+          style: TextStyle(
+              color: AppColors.navy.withValues(alpha: editable ? 1 : 0.8)),
+          child: child,
+        ),
+      );
+}
+
+/// علامة صلاة في يومها. و[onTap] لليوم الذي يمكن تصحيحه.
+class _PrayerMark extends StatelessWidget {
+  const _PrayerMark(
+      {required this.day,
+      required this.prayer,
+      required this.done,
+      required this.onTap});
+
+  final _Day day;
+  final Prayer prayer;
+  final bool done;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
-    final full = log.fullOn(day);
-    return Container(
-      margin: const EdgeInsets.only(bottom: 10),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      decoration: BoxDecoration(
-        color: full
-            ? const Color(0xFFEFF9E9)
-            : editable
-                ? Colors.white
-                : Colors.white.withValues(alpha: 0.6),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-            color: full
-                ? AppColors.leaf
-                : editable
-                    ? const Color(0xFFE8D9B8)
-                    : const Color(0xFFEFE4CC),
-            width: 2),
-      ),
-      child: Row(
-        children: [
-          SizedBox(
-            width: 66,
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: AlignmentDirectional.centerStart,
-              child: Text(label,
-                  maxLines: 1,
-                  style: TextStyle(
-                      color:
-                          AppColors.navy.withValues(alpha: editable ? 1 : 0.8),
-                      fontSize: 16,
-                      fontWeight: FontWeight.w800)),
-            ),
+    final editable = onTap != null;
+    return Semantics(
+      container: true,
+      label: '${day.name}: ${prayer.label}',
+      checked: done,
+      button: editable,
+      excludeSemantics: true,
+      onTap: onTap,
+      child: GestureDetector(
+        key: Key('prayer_${PrayerLog.dayKey(day.date)}_${prayer.name}'),
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: SizedBox(
+          height: 48,
+          child: Center(
+            child: done
+                ? const Icon(Icons.check_circle_rounded,
+                    color: AppColors.leaf, size: 30)
+                : Icon(
+                    editable
+                        ? Icons.radio_button_unchecked_rounded
+                        : Icons.remove_rounded,
+                    color:
+                        AppColors.navy.withValues(alpha: editable ? 0.35 : 0.2),
+                    size: 28),
           ),
-          for (final p in Prayer.values)
-            Expanded(
-              child: Semantics(
-                container: true,
-                label: '$label: ${p.label}',
-                checked: log.done(day, p),
-                button: editable,
-                excludeSemantics: true,
-                onTap: editable ? () => onToggle?.call(p) : null,
-                child: GestureDetector(
-                  key: Key('prayer_${PrayerLog.dayKey(day)}_${p.name}'),
-                  behavior: HitTestBehavior.opaque,
-                  onTap: editable ? () => onToggle?.call(p) : null,
-                  child: SizedBox(
-                    height: 48,
-                    child: Center(
-                      child: log.done(day, p)
-                          ? const Icon(Icons.check_circle_rounded,
-                              color: AppColors.leaf, size: 30)
-                          : Icon(
-                              editable
-                                  ? Icons.radio_button_unchecked_rounded
-                                  : Icons.remove_rounded,
-                              color: AppColors.navy
-                                  .withValues(alpha: editable ? 0.35 : 0.2),
-                              size: 28),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-        ],
+        ),
       ),
     );
   }
@@ -551,59 +634,40 @@ class PrayerReportCard extends ConsumerWidget {
             Text('آخر سبعة أيام: ${prayersCountText(week)}',
                 key: const Key('report_prayers_total'), style: t.titleMedium),
             const SizedBox(height: 12),
-            Row(
-              children: [
-                const SizedBox(width: 56),
-                for (final d in days)
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 2),
-                      child: Center(
-                        child: FittedBox(
-                          child: Text(_weekdays[d.weekday - 1],
-                              style: t.labelSmall),
-                        ),
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-            const SizedBox(height: 4),
-            for (final p in Prayer.values)
-              Semantics(
+            _WeekTable(
+              today: today,
+              dayStyle: t.labelLarge!,
+              prayerStyle: t.labelLarge!.copyWith(fontWeight: FontWeight.w800),
+              head: (p, name) => Semantics(
                 container: true,
                 label:
                     '${p.label}: ${displayDigits(days.where((d) => log.done(d, p)).length)} من ${displayDigits(days.length)} أيام',
                 excludeSemantics: true,
+                child: name,
+              ),
+              row: (day, row) => Semantics(
+                container: true,
+                label:
+                    '${day.name}: ${displayDigits(log.countOn(day.date))} من ${displayDigits(Prayer.values.length)} صلوات',
+                excludeSemantics: true,
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 3),
-                  child: Row(
-                    children: [
-                      SizedBox(
-                        width: 56,
-                        child: Text(p.label,
-                            style: t.labelLarge
-                                ?.copyWith(fontWeight: FontWeight.w800)),
-                      ),
-                      for (final d in days)
-                        Expanded(
-                          child: Center(
-                            child: Container(
-                              width: 16,
-                              height: 16,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: log.done(d, p)
-                                    ? AppColors.leaf
-                                    : const Color(0xFFEFE6D4),
-                              ),
-                            ),
-                          ),
-                        ),
-                    ],
+                    padding: const EdgeInsets.symmetric(vertical: 2),
+                    child: row),
+              ),
+              cell: (day, p) => Center(
+                child: Container(
+                  width: 16,
+                  height: 16,
+                  margin: const EdgeInsets.symmetric(vertical: 3),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: log.done(day.date, p)
+                        ? AppColors.leaf
+                        : const Color(0xFFEFE6D4),
                   ),
                 ),
               ),
+            ),
           ],
           const SizedBox(height: 10),
           Text('لا نجوم على الصلاة في التطبيق؛ كلمة تشجيع منك تصنع العادة.',

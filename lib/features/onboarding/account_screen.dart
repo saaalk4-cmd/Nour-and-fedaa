@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/text_fit.dart';
 import '../../data/models/parent_account.dart';
 import '../../data/providers.dart';
 import '../../data/repositories/account_repository.dart';
@@ -119,8 +120,9 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
   Widget build(BuildContext context) {
     final repo = ref.watch(accountRepositoryProvider);
     final isReal = repo.isReal;
-    InputDecoration deco(String label) => InputDecoration(
+    InputDecoration deco(String label, {String? hint}) => InputDecoration(
           labelText: label,
+          helperText: hint,
           filled: true,
           fillColor: Colors.white,
           border: OutlineInputBorder(borderRadius: BorderRadius.circular(18)),
@@ -163,6 +165,8 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
               const SizedBox(height: 16),
             ],
             SegmentedButton<bool>(
+              // علامة ✓ تضيّق المكان على الاسم مع الخط الكبير. واللون يكفي.
+              showSelectedIcon: textGrowth(context) < 1.3,
               segments: const [
                 ButtonSegment(value: true, label: Text('حساب جديد')),
                 ButtonSegment(value: false, label: Text('لدي حساب')),
@@ -192,7 +196,8 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
               autofillHints: [
                 _newAccount ? AutofillHints.newPassword : AutofillHints.password
               ],
-              decoration: deco('كلمة المرور (6 أحرف على الأقل)'),
+              decoration: deco('كلمة المرور',
+                  hint: _newAccount ? '6 أحرف على الأقل' : null),
             ),
             if (_error != null) ...[
               const SizedBox(height: 10),

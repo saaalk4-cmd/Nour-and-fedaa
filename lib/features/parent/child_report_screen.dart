@@ -1,11 +1,15 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/emoji3d.dart';
+import '../../core/widgets/name_chip.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
+import '../../core/widgets/text_fit.dart';
 import '../../data/models/child.dart';
 import '../../data/providers.dart';
 import '../../domain/age_band.dart';
@@ -214,7 +218,6 @@ class ChildReportScreen extends ConsumerWidget {
 
   Widget _body(BuildContext context, WidgetRef ref, ChildReport r) {
     final t = Theme.of(context).textTheme;
-    final maxMin = r.days.fold(1, (m, d) => d.$2 > m ? d.$2 : m);
     final hasCheck = r.child.band() != AgeBand.buraem;
     final activeDays = r.days.where((d) => d.$2 > 0).length;
     return ListView(
@@ -234,50 +237,7 @@ class ChildReportScreen extends ConsumerWidget {
         _Card(
           emoji: '📊',
           title: 'وقت الاستخدام: ${minuteCount(r.weekMinutes)} هذا الأسبوع',
-          child: SizedBox(
-            height: 150,
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                for (final (i, (d, m)) in r.days.indexed)
-                  Expanded(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
-                        Text(displayDigits(m),
-                            style: t.labelSmall
-                                ?.copyWith(fontWeight: FontWeight.w800)),
-                        const SizedBox(height: 2),
-                        TweenAnimationBuilder<double>(
-                          tween: Tween(begin: 0, end: m / maxMin),
-                          duration: Duration(milliseconds: 500 + 80 * i),
-                          curve: Curves.easeOutBack,
-                          builder: (_, v, __) => Container(
-                            height: 95 * v.clamp(0, 1.1) + 4,
-                            margin: const EdgeInsets.symmetric(horizontal: 5),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(10),
-                              gradient: LinearGradient(
-                                begin: Alignment.topCenter,
-                                end: Alignment.bottomCenter,
-                                colors: i == r.days.length - 1
-                                    ? [const Color(0xFF8BD67A), AppColors.leaf]
-                                    : [const Color(0xFFF2CE8E), AppColors.gold],
-                              ),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 6),
-                        FittedBox(
-                          child: Text(_weekdays[d.weekday - 1],
-                              style: t.labelSmall),
-                        ),
-                      ],
-                    ),
-                  ),
-              ],
-            ),
-          ),
+          child: _WeekChart(r.days),
         ),
         if (r.course != null)
           _Card(
@@ -415,26 +375,22 @@ class ChildReportScreen extends ConsumerWidget {
             title: 'الشهادات',
             child: Wrap(spacing: 8, runSpacing: 8, children: [
               for (final l in r.levelsDone)
-                ActionChip(
-                  key: Key('level_certificate_${l.key}'),
-                  avatar: const EmojiOrText('🎓', size: 16),
-                  label: Text('مستوى ${l.label}'),
-                  onPressed: () => showCertificate(context,
-                      nickname: r.child.nickname,
-                      unitTitle: l.label,
-                      bandLabel: l.band.genitive,
-                      kind: CertificateKind.level),
-                ),
+                NameChip('مستوى ${l.label}',
+                    key: Key('level_certificate_${l.key}'),
+                    emoji: '🎓',
+                    onTap: () => showCertificate(context,
+                        nickname: r.child.nickname,
+                        unitTitle: l.label,
+                        bandLabel: l.band.genitive,
+                        kind: CertificateKind.level)),
               for (final u in r.unitsDone)
-                ActionChip(
-                  key: Key('certificate_$u'),
-                  avatar: const EmojiOrText('🏅', size: 16),
-                  label: Text(u),
-                  onPressed: () => showCertificate(context,
-                      nickname: r.child.nickname,
-                      unitTitle: u,
-                      bandLabel: r.child.band().genitive),
-                ),
+                NameChip(u,
+                    key: Key('certificate_$u'),
+                    emoji: '🏅',
+                    onTap: () => showCertificate(context,
+                        nickname: r.child.nickname,
+                        unitTitle: u,
+                        bandLabel: r.child.band().genitive)),
             ]),
           ),
         if (r.badges.isNotEmpty)
@@ -584,6 +540,108 @@ class _Header extends StatelessWidget {
       ),
     );
   }
+}
+
+/// دقائق كل يوم من الأسبوع: أعمدة تحتها أسماء الأيام، أو صفوف إن كبر الخط فضاق
+/// العمود عن اسم يومه.
+class _WeekChart extends StatelessWidget {
+  const _WeekChart(this.days);
+
+  final List<(DateTime, int)> days;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(builder: (context, box) {
+        final most = days.fold(1, (m, d) => max(m, d.$2));
+        final name = Theme.of(context).textTheme.labelSmall!;
+        final number = name.copyWith(fontWeight: FontWeight.w800);
+        final width = box.maxWidth / days.length;
+        final columns = roomFor(context, _weekdays, name, width) >= nearFull;
+
+        Widget bar(int i, Widget Function(double part) shape) =>
+            TweenAnimationBuilder<double>(
+              tween: Tween(begin: 0, end: days[i].$2 / most),
+              duration: Duration(milliseconds: 500 + 80 * i),
+              curve: Curves.easeOutBack,
+              builder: (_, part, __) => shape(part.clamp(0, 1.1)),
+            );
+        BoxDecoration paint(int i) => BoxDecoration(
+              borderRadius: BorderRadius.circular(10),
+              gradient: LinearGradient(
+                begin: columns
+                    ? Alignment.topCenter
+                    : AlignmentDirectional.centerEnd,
+                end: columns
+                    ? Alignment.bottomCenter
+                    : AlignmentDirectional.centerStart,
+                colors: i == days.length - 1
+                    ? [const Color(0xFF8BD67A), AppColors.leaf]
+                    : [const Color(0xFFF2CE8E), AppColors.gold],
+              ),
+            );
+
+        if (columns) {
+          final size = sizeToFit(context, _weekdays, name, width - 2);
+          return SizedBox(
+            height: 150,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                for (final (i, (day, minutes)) in days.indexed)
+                  Expanded(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        Text(displayDigits(minutes), style: number),
+                        const SizedBox(height: 2),
+                        bar(
+                            i,
+                            (part) => Container(
+                                height: 95 * part + 4,
+                                margin:
+                                    const EdgeInsets.symmetric(horizontal: 5),
+                                decoration: paint(i))),
+                        const SizedBox(height: 6),
+                        Text(_weekdays[day.weekday - 1],
+                            style: name.copyWith(fontSize: size)),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+          );
+        }
+        final names = widestWord(context, _weekdays, name);
+        final numbers = widestWord(
+            context, [for (final d in days) displayDigits(d.$2)], number);
+        return Column(children: [
+          for (final (i, (day, minutes)) in days.indexed)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 2),
+              child: Row(children: [
+                SizedBox(
+                    width: names + 2,
+                    child: Text(_weekdays[day.weekday - 1], style: name)),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: bar(
+                        i,
+                        (part) => FractionallySizedBox(
+                            widthFactor: (0.03 + 0.97 * part).clamp(0, 1),
+                            child:
+                                Container(height: 18, decoration: paint(i)))),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                SizedBox(
+                    width: numbers + 2,
+                    child: Text(displayDigits(minutes),
+                        textAlign: TextAlign.end, style: number)),
+              ]),
+            ),
+        ]);
+      });
 }
 
 /// بطاقة قسم في التقرير: رمز وعنوان ثم المحتوى.

@@ -35,74 +35,79 @@ class ToddlerHome extends StatelessWidget {
             alignment: Alignment.bottomCenter,
             excludeFromSemantics: true,
             errorBuilder: (_, __, ___) => const SizedBox.shrink()),
-        FillOrScroll(
-          key: const Key('toddler_scroll'),
-          padding: MediaQuery.paddingOf(context) +
-              const EdgeInsets.fromLTRB(20, 8, 20, 16),
-          child: Column(
-            children: [
-              Row(
-                children: [
-                  const BrandMark(width: 70),
-                  const Spacer(),
-                  const ParentLockButton(),
-                ],
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  GreetingMascot(size: 76, part: DayPart.now),
-                  const SizedBox(width: 6),
-                  Flexible(
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 16, vertical: 8),
-                      decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.9),
-                        borderRadius: BorderRadius.circular(24),
-                        boxShadow: [
-                          BoxShadow(
-                              color: AppColors.navy.withValues(alpha: 0.08),
-                              blurRadius: 10,
-                              offset: const Offset(0, 4)),
-                        ],
-                      ),
-                      child: Row(mainAxisSize: MainAxisSize.min, children: [
-                        EmojiOrText(child.avatarEmoji, size: 30),
-                        const SizedBox(width: 8),
-                        Flexible(
-                          // الاسم يصغر على الهاتف الصغير ولا يُقصّ.
-                          child: FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: Text(
-                              'أهلًا يا ${child.nickname}',
-                              style: const TextStyle(
-                                color: AppColors.navy,
-                                fontSize: 28,
-                                fontWeight: FontWeight.w800,
+        LayoutBuilder(builder: (context, box) {
+          final padding = MediaQuery.paddingOf(context) +
+              const EdgeInsets.fromLTRB(20, 8, 20, 16);
+          return FillOrScroll(
+            key: const Key('toddler_scroll'),
+            padding: padding,
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    const BrandMark(width: 70),
+                    const Spacer(),
+                    const ParentLockButton(),
+                  ],
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    GreetingMascot(size: 76, part: DayPart.now),
+                    const SizedBox(width: 6),
+                    Flexible(
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 16, vertical: 8),
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: 0.9),
+                          borderRadius: BorderRadius.circular(24),
+                          boxShadow: [
+                            BoxShadow(
+                                color: AppColors.navy.withValues(alpha: 0.08),
+                                blurRadius: 10,
+                                offset: const Offset(0, 4)),
+                          ],
+                        ),
+                        child: Row(mainAxisSize: MainAxisSize.min, children: [
+                          EmojiOrText(child.avatarEmoji, size: 30),
+                          const SizedBox(width: 8),
+                          Flexible(
+                            // الاسم يصغر على الهاتف الصغير ولا يُقصّ.
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                'أهلًا يا ${child.nickname}',
+                                style: const TextStyle(
+                                  color: AppColors.navy,
+                                  fontSize: 28,
+                                  fontWeight: FontWeight.w800,
+                                ),
                               ),
                             ),
                           ),
-                        ),
-                        const SizedBox(width: 6),
-                        // الصغار لا يقرؤون: الشمس أو القمر تقول الوقت.
-                        EmojiOrText(DayPart.now.emoji, size: 26),
-                      ]),
+                          const SizedBox(width: 6),
+                          // الصغار لا يقرؤون: الشمس أو القمر تقول الوقت.
+                          EmojiOrText(DayPart.now.emoji, size: 26),
+                        ]),
+                      ),
                     ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 12),
-              // أهم زر للصغار فوق: حصة اليوم، وكل درس فيها زهرة تتفتّح.
-              const _TodaySessionButton(),
-              const _ReviewButton(),
-              const Expanded(child: _SectionTiles()),
-              const SizedBox(height: 10),
-              const DailyRoutineStrip(),
-              PlayCorner(stars: child.stars, words: false),
-            ],
-          ),
-        ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                // أهم زر للصغار فوق: حصة اليوم، وكل درس فيها زهرة تتفتّح.
+                const _TodaySessionButton(),
+                const _ReviewButton(),
+                Expanded(
+                    child: _SectionTiles(
+                        width: box.maxWidth - padding.horizontal)),
+                const SizedBox(height: 10),
+                const DailyRoutineStrip(),
+                PlayCorner(stars: child.stars, words: false),
+              ],
+            ),
+          );
+        }),
       ]),
     );
   }
@@ -111,13 +116,21 @@ class ToddlerHome extends StatelessWidget {
 /// أقسام البراعم الستة: صفّان في كل صف ثلاث بلاطات، فتظهر كلها مع ركن اللعب
 /// على الهاتف، وتكبر أيقوناتها على التابلت.
 class _SectionTiles extends StatelessWidget {
-  const _SectionTiles();
+  const _SectionTiles({required this.width});
+
+  /// عرض الصف. (لا يقاس هنا: الشاشة تسأل عن طول ما فيها قبل أن ترسمه.)
+  final double width;
 
   static const _perRow = 3;
+  static const _gap = 10.0;
+
+  /// أقل طول لبلاطة اسمها في سطر واحد، فلا تلتصق حافتها بالرسمة.
+  static const _least = 125.0;
 
   @override
   Widget build(BuildContext context) {
     final big = MediaQuery.sizeOf(context).width >= 520;
+    final each = (width - (_perRow - 1) * _gap) / _perRow;
     Widget tile(AppSection t) {
       final word = t.emoji.length > 2; // «أ ب ت» تُكتب ولا تُرسم
       return SectionCard(
@@ -129,6 +142,7 @@ class _SectionTiles extends StatelessWidget {
         iconAsset: t.iconAsset,
         emojiSize: big ? (word ? 44 : 42) : (word ? 30 : 29),
         titleSize: big ? 24 : 16,
+        width: each,
         onTap: () => context.push('/section/${t.id}'),
       );
     }
@@ -137,15 +151,18 @@ class _SectionTiles extends StatelessWidget {
       for (var i = 0; i < toddlerTiles.length; i += _perRow) ...[
         if (i > 0) const SizedBox(height: 12),
         Expanded(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              for (final (j, t)
-                  in toddlerTiles.skip(i).take(_perRow).indexed) ...[
-                if (j > 0) const SizedBox(width: 10),
-                Expanded(child: tile(t)),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: _least),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final (j, t)
+                    in toddlerTiles.skip(i).take(_perRow).indexed) ...[
+                  if (j > 0) const SizedBox(width: _gap),
+                  Expanded(child: tile(t)),
+                ],
               ],
-            ],
+            ),
           ),
         ),
       ],

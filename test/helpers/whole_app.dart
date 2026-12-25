@@ -191,13 +191,15 @@ Future<void> goTo(WidgetTester t, String path) async {
 }
 
 /// [path] لطفل عمره [age]، على شاشة تسعها كلها، بعد أن يظهر [shows]. [also]: ما
-/// يُبدَّل في هذا الاختبار وحده، كحساب ولي الأمر.
+/// يُبدَّل في هذا الاختبار وحده، كحساب ولي الأمر. و[first]: ما حُفظ قبل أن يُفتح
+/// التطبيق.
 Future<void> openApp(WidgetTester t, int age, DateTime at,
     {String path = '/home',
     required Finder shows,
     Size screen = const Size(400, 3600),
     int used = 0,
-    List<Override> also = const []}) async {
+    List<Override> also = const [],
+    Future<void> Function()? first}) async {
   setClocks(at);
   t.view.physicalSize = screen;
   t.view.devicePixelRatio = 1;
@@ -228,6 +230,7 @@ Future<void> openApp(WidgetTester t, int age, DateTime at,
     await settings.setDailyLimitMinutes(10);
     child = await app.read(childRepositoryProvider).add(ChildDraft(
         nickname: 'نجمة', birthYear: DateTime.now().year - age, birthMonth: 1));
+    await first?.call();
   });
   app.read(selectedChildIdProvider.notifier).state = child;
   await t.pumpWidget(

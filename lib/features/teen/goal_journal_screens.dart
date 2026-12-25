@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/feedback/sfx.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/chip_wrap.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
 import '../../data/providers.dart';
@@ -145,8 +146,6 @@ class _MiniCard extends StatelessWidget {
                       fontWeight: FontWeight.w800)),
               const SizedBox(height: 4),
               Text(line,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                       color: AppColors.navy.withValues(alpha: 0.7),
                       fontSize: 14,
@@ -391,7 +390,7 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
                 fontSize: 18,
                 fontWeight: FontWeight.w700)),
         const SizedBox(height: 8),
-        Wrap(
+        ChipWrap(
           spacing: 10,
           children: [
             for (final t in targets)

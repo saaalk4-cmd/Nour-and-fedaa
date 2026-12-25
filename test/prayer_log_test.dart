@@ -6,6 +6,7 @@ import 'package:buraq/data/repositories/settings_repository.dart';
 import 'package:buraq/domain/prayer_log.dart';
 import 'package:buraq/features/home/prayer_card.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -207,6 +208,12 @@ void main() {
       expect(find.text('السبت'), findsOneWidget); // ١٢ ديسمبر
       expect(find.text('الثلاثاء'), findsOneWidget); // ٨ ديسمبر
       expect(find.bySemanticsLabel('أمس: العشاء'), findsOneWidget);
+      // وما لا يُصحَّح أهدأ لونًا.
+      double strength(String day) =>
+          t.renderObject<RenderParagraph>(find.text(day)).text.style!.color!.a;
+      expect(strength('اليوم'), 1);
+      expect(strength('أمس'), 1);
+      expect(strength('السبت'), lessThan(0.9));
 
       await tap(t, 'prayer_2026-12-13_isha');
       expect(saved(s).done(DateTime(2026, 12, 13), Prayer.isha), isTrue);

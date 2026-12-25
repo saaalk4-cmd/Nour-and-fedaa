@@ -12,6 +12,7 @@ import '../../core/widgets/celebration.dart';
 import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/entry_card.dart';
 import '../../core/widgets/tactile.dart';
+import '../../core/widgets/text_fit.dart';
 import '../../data/providers.dart';
 import '../../domain/age_band.dart';
 import '../../domain/arabic_digits.dart';
@@ -377,8 +378,6 @@ class _WordSearchState extends ConsumerState<WordSearchScreen> {
                   child: Text('اسحب إصبعك على كل كلمة تجدها',
                       key: Key('ws_how'),
                       textAlign: TextAlign.center,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                           color: AppColors.navy,
                           fontSize: 15,
@@ -425,18 +424,18 @@ class _Banner extends StatelessWidget {
         children: [
           ExcludeSemantics(child: EmojiOrText(theme.emoji, size: 22)),
           const SizedBox(width: 8),
-          // الاسم الطويل يصغر قليلًا على الهاتف الصغير بدل أن يُقصّ.
           Expanded(
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: AlignmentDirectional.centerStart,
-              child: Text(theme.title,
+            child: LayoutBuilder(
+              builder: (context, box) => Text(theme.title,
                   key: const Key('ws_theme'),
-                  maxLines: 1,
-                  style: const TextStyle(
-                      color: AppColors.navy,
-                      fontSize: 20,
-                      fontWeight: FontWeight.w800)),
+                  style: nameStyle(
+                      context,
+                      theme.title,
+                      const TextStyle(
+                          color: AppColors.navy,
+                          fontSize: 20,
+                          fontWeight: FontWeight.w800),
+                      box.maxWidth)),
             ),
           ),
           Semantics(
@@ -598,6 +597,8 @@ class _Board extends StatelessWidget {
     final p = game.puzzle;
     final n = p.size;
     final cell = side / n;
+    // الحرف نصف خانته، ويأخذ منها أكثر مع الخط الكبير: الشبكة لا تكبر معه.
+    final letter = cell * min(0.5 * textGrowth(context), 0.72);
     return GestureDetector(
       key: const Key('ws_board'),
       behavior: HitTestBehavior.opaque,
@@ -645,7 +646,7 @@ class _Board extends StatelessWidget {
                           textScaler: TextScaler.noScaling,
                           style: TextStyle(
                               color: AppColors.navy,
-                              fontSize: cell * 0.5,
+                              fontSize: letter,
                               height: 1.25,
                               fontWeight: FontWeight.w800)),
                     ),

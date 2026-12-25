@@ -1,7 +1,6 @@
 import '../../core/widgets/emoji3d.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/brand_mark.dart';
@@ -128,26 +127,12 @@ class KidsHome extends StatelessWidget {
               FamilyChallengeCard(dark: dark),
               _SectionsTitle('عالمي', color: ink),
               const SizedBox(height: 10),
-              GridView.count(
-                crossAxisCount: 2,
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                mainAxisSpacing: 14,
-                crossAxisSpacing: 14,
-                childAspectRatio: 1.1,
-                children: [
-                  for (final s in open)
-                    WorldTile(
-                      emoji: s.emoji,
-                      title: s.title,
-                      color: s.tile,
-                      iconAsset: s.iconAsset,
-                      iconSize: 70,
-                      titleSize: 19,
-                      onTap: () => context.push('/section/${s.id}'),
-                    ),
-                ],
-              ),
+              WorldGrid(
+                  sections: open,
+                  iconSize: 70,
+                  titleSize: 19,
+                  gap: 14,
+                  ratio: 1.1),
               if (soon.isNotEmpty) ...[
                 const SizedBox(height: 14),
                 Row(

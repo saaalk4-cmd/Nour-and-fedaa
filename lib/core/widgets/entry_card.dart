@@ -26,6 +26,8 @@ class EntryCard extends StatelessWidget {
   final String second;
   final VoidCallback onTap;
 
+  static const _size = 16.0;
+
   @override
   Widget build(BuildContext context) => Tactile(
         tapKey: tapKey,
@@ -41,16 +43,22 @@ class EntryCard extends StatelessWidget {
             children: [
               EmojiOrText(emoji, size: 34),
               const SizedBox(height: 6),
-              Text('$first\n$second',
-                  semanticsLabel: '$first $second',
-                  textAlign: TextAlign.center,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 16,
-                      height: 1.25,
-                      fontWeight: FontWeight.w800)),
+              // السطران كاملان دائمًا: يصغران إن ضاقت البطاقة بأطولهما، ومكانهما
+              // ثابت فلا تختلف عن أختها.
+              SizedBox(
+                height: MediaQuery.textScalerOf(context).scale(_size) * 2.5,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text('$first\n$second',
+                      semanticsLabel: '$first $second',
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: _size,
+                          height: 1.25,
+                          fontWeight: FontWeight.w800)),
+                ),
+              ),
             ],
           ),
         ),

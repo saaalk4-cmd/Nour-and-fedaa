@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../app.dart';
 import '../../core/feedback/sfx.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/chip_wrap.dart';
 import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../data/models/child.dart';
@@ -129,8 +130,7 @@ class _ParentDashboardScreenState extends ConsumerState<ParentDashboardScreen> {
                   'الموصى به للصغار نصف ساعة أو أقل، والأفضل المشاركة مع الطفل. '
                   'و«ركن الاستماع» لا يُحسب منه، فهو يُسمع والشاشة مطفأة.'),
               const SizedBox(height: 8),
-              Wrap(
-                spacing: 8,
+              ChipWrap(
                 children: [
                   for (final m in SettingsRepository.dailyLimitChoices)
                     ChoiceChip(
@@ -289,8 +289,8 @@ class _ChildCard extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text('دروس مكتملة: ${displayDigits(s.lessons)}   •   '
-                      'اليوم: ${displayDigits(s.todayMinutes)} د   •   '
-                      'الإجمالي: ${displayDigits(s.totalMinutes)} د'),
+                      'اليوم: ${displayDigits(s.todayMinutes)}\u00A0د   •   '
+                      'الإجمالي: ${displayDigits(s.totalMinutes)}\u00A0د'),
                   if (s.dueReviews > 0) ...[
                     const SizedBox(height: 6),
                     Text('باقٍ من مراجعة اليوم: ${lessonCount(s.dueReviews)}'),
@@ -334,8 +334,7 @@ class _ChildCard extends ConsumerWidget {
               ),
             const SizedBox(height: 10),
             const Text('الفئة'),
-            Wrap(
-              spacing: 8,
+            ChipWrap(
               children: [
                 ChoiceChip(
                   key: Key('band_auto_${child.id}'),
@@ -406,8 +405,7 @@ class _RemindersSection extends ConsumerWidget {
           onChanged: (v) => _save(context, ref, s.copyWith(daily: v)),
         ),
         if (s.daily)
-          Wrap(
-            spacing: 8,
+          ChipWrap(
             children: [
               for (final h in ReminderSettings.hourChoices)
                 ChoiceChip(

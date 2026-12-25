@@ -116,10 +116,10 @@ class _GoldCard extends StatelessWidget {
             const SizedBox(height: 14),
             SizedBox(
               width: double.infinity,
-              height: 60,
               child: FilledButton(
                 key: buttonKey,
                 style: FilledButton.styleFrom(
+                  minimumSize: const Size.fromHeight(60),
                   backgroundColor: AppColors.navy,
                   foregroundColor: AppColors.cream,
                   shape: RoundedRectangleBorder(

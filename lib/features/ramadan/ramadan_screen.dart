@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/feedback/sfx.dart';
 import '../../core/widgets/celebration.dart';
+import '../../core/widgets/chip_wrap.dart';
 import '../../core/widgets/day_watch.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
@@ -327,8 +328,7 @@ class _FastPicker extends StatelessWidget {
                   fontSize: 16,
                   fontWeight: FontWeight.w700)),
           const SizedBox(height: 6),
-          Wrap(
-            spacing: 8,
+          ChipWrap(
             children: [
               for (final f in RamadanFast.values)
                 ChoiceChip(
@@ -406,12 +406,16 @@ class _MoonCell extends StatelessWidget {
                 color: selected ? _moon : Colors.transparent, width: 2.5),
           ),
           alignment: Alignment.center,
-          child: EmojiOrText(
-            deeds >= 3 ? '🌕' : displayDigits(day),
-            size: deeds >= 3 ? 22 : 15,
-            style: TextStyle(
-                color: Colors.white.withValues(alpha: onTap == null ? 0.35 : 1),
-                fontWeight: FontWeight.w800),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: EmojiOrText(
+              deeds >= 3 ? '🌕' : displayDigits(day),
+              size: deeds >= 3 ? 22 : 15,
+              style: TextStyle(
+                  color:
+                      Colors.white.withValues(alpha: onTap == null ? 0.35 : 1),
+                  fontWeight: FontWeight.w800),
+            ),
           ),
         ),
       );
