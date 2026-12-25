@@ -15,8 +15,9 @@ nothing is guessed:
     /impatient      from now on the screen goes off after 15 seconds
     /awake/40       watch the screen for 40 seconds: it must stay on
     /asleep         wait until the screen goes off by itself, then wake the phone
-    /night/100      turn the screen off and put the phone in its deepest sleep: for
-                    100 seconds the sound must go on, and obey a headset's button
+    /night/100      the sound must obey a headset's button; then turn the screen off
+                    and put the phone in its deepest sleep: the sound must obey the
+                    button there too, and go on for 100 seconds
     /silent         nothing of the app may be left playing, nor its service
     /reminder/17    move the clock to 5 pm: the parents' reminder must appear,
                     or when the hour is over where Android may hold it back
@@ -155,18 +156,28 @@ def sound() -> int:
     return int(ours[1]) if ours else 0
 
 
+def obeys(where: str, press: str) -> None:
+    """A headset's button stops the sound, and starts it again."""
+    for button, state in ('pause', 2), ('play', 3):
+        phone(press.format(button.upper(), button))
+        until(f'the button {button} works {where}', 20, lambda: sound() == state)
+
+
 def night(seconds: int) -> str:
-    phone('input keyevent KEYCODE_SLEEP')
-    until('the screen goes off', 30, lambda: not awake())
-    # Android sleeps deeply only away from the charger, and after hours. Not here.
-    phone('dumpsys battery unplug')
-    asleep = phone('dumpsys deviceidle force-idle')
     try:
-        for button, state in ('pause', 2), ('play', 3):
-            # Not `input keyevent`: with the screen off, Android gives a key typed
-            # by a program to the app on the screen, and none is there.
-            phone(f'media dispatch {button} || cmd media_session dispatch {button}')
-            until(f'the button {button} works', 20, lambda: sound() == state)
+        # A wired headset's button is a key like any other: Android gives it to the
+        # app on the screen, and that app must hand it on.
+        obeys('with the app on the screen', 'input keyevent KEYCODE_MEDIA_{0}')
+        phone('input keyevent KEYCODE_SLEEP')
+        until('the screen goes off', 30, lambda: not awake())
+        # Android sleeps deeply only away from the charger, and after hours. Not here.
+        phone('dumpsys battery unplug')
+        asleep = phone('dumpsys deviceidle force-idle')
+        # With the screen off a typed key reaches nobody, so Android is told itself.
+        # Its command for that is broken in 12: "packageName may not be empty".
+        if API not in (31, 32):
+            obeys('with the screen off',
+                  'media dispatch {1} || cmd media_session dispatch {1}')
         since = time.monotonic()
         while (so_far := time.monotonic() - since) < seconds:
             if sound() != 3:
