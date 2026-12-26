@@ -28,6 +28,44 @@ class _Cdn {
 
 String _ayah(int i) => 'https://cdn.example/ayah/$i.mp3';
 
+/// هاتف مشغول: ما دام [answer] لم يكتمل، يصل ردّه على «هل الآية محفوظة؟» متأخرًا.
+final class _BusyPhone extends IOOverrides {
+  Completer<void>? answer;
+  var looked = 0;
+
+  @override
+  File createFile(String path) => _LateFile(this, super.createFile(path));
+}
+
+class _LateFile extends Fake implements File {
+  _LateFile(this.phone, this.file);
+
+  final _BusyPhone phone;
+  final File file;
+
+  @override
+  String get path => file.path;
+
+  @override
+  Future<bool> exists() async {
+    final there = await file.exists();
+    phone.looked++;
+    await phone.answer?.future;
+    return there;
+  }
+
+  @override
+  Future<int> length() => file.length();
+
+  @override
+  Future<File> writeAsBytes(List<int> bytes,
+          {FileMode mode = FileMode.write, bool flush = false}) =>
+      file.writeAsBytes(bytes, mode: mode, flush: flush);
+
+  @override
+  Future<File> rename(String newPath) => file.rename(newPath);
+}
+
 void main() {
   late Directory dir;
   late _Cdn cdn;
@@ -77,6 +115,31 @@ void main() {
     expect(paths.toSet(), hasLength(1));
     expect(await ahead, 2);
     expect(cdn.asked, [_ayah(1), _ayah(2)]);
+  });
+
+  test('an ayah that arrives while the phone looks for it is not fetched again',
+      () async {
+    final phone = _BusyPhone();
+    await IOOverrides.runWithIOOverrides(() async {
+      final c = cache();
+      cdn.gate = Completer();
+      final playing = c.ready(_ayah(1));
+      while (cdn.asked.isEmpty) {
+        await Future<void>.delayed(const Duration(milliseconds: 1));
+      }
+      phone
+        ..looked = 0
+        ..answer = Completer();
+      final ahead = c.prefetch([_ayah(1)]);
+      while (phone.looked == 0) {
+        await Future<void>.delayed(const Duration(milliseconds: 1));
+      }
+      cdn.gate!.complete();
+      await playing;
+      phone.answer!.complete();
+      await ahead;
+    }, phone);
+    expect(cdn.asked, [_ayah(1)]);
   });
 
   test('an ayah that does not arrive says so, and saves nothing', () async {

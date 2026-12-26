@@ -131,6 +131,8 @@ class AyahAudioCache {
   /// null = لا تلاوة عند المصدر لهذا الرابط. ويرمي خطأ إن انقطع الاتصال.
   Future<File?> _download(String url) => _running[url] ??= () async {
         try {
+          // ربما وصلت بتنزيل آخر انتهى بينما نبحث عنها.
+          if (await _saved(url) case final kept?) return kept;
           final res = await _client
               .send(http.Request('GET', Uri.parse(url)))
               .timeout(stall);
