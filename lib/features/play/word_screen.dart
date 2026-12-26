@@ -10,6 +10,7 @@ import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/speak_button.dart';
 import '../../core/widgets/stars_won.dart';
 import '../../core/widgets/tactile.dart';
+import '../../core/widgets/text_fit.dart';
 import '../../data/lesson_audio.dart';
 import '../../data/providers.dart';
 import '../../domain/age_band.dart';
@@ -381,11 +382,18 @@ class _Solved extends StatelessWidget {
 
   final PictureWord word;
 
+  static const _style = TextStyle(
+      color: Color(0xFF2E7D32),
+      fontSize: 44,
+      height: 1.5,
+      fontWeight: FontWeight.w800);
+
   @override
   Widget build(BuildContext context) => PopIn(
         child: Container(
           key: const Key('word_solved'),
-          padding: const EdgeInsets.fromLTRB(26, 4, 26, 4),
+          padding: const EdgeInsets.symmetric(horizontal: 26) +
+              roomForMarks(context, [word.voweled], _style, 4),
           decoration: BoxDecoration(
             color: const Color(0xFFE3F6DC),
             borderRadius: BorderRadius.circular(22),
@@ -394,12 +402,7 @@ class _Solved extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(word.voweled,
-                  style: const TextStyle(
-                      color: Color(0xFF2E7D32),
-                      fontSize: 44,
-                      height: 1.5,
-                      fontWeight: FontWeight.w800)),
+              Text(word.voweled, style: _style),
               const SizedBox(width: 10),
               const Icon(Icons.check_circle_rounded, color: _green, size: 34),
             ],

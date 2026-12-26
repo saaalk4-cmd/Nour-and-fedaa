@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:buraq/core/theme/app_theme.dart';
+import 'package:buraq/core/widgets/app_text_scaler.dart';
 import 'package:buraq/core/widgets/emoji3d.dart';
 import 'package:buraq/data/models/child.dart';
 import 'package:buraq/data/providers.dart';
@@ -16,6 +17,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import 'helpers/app_font.dart';
+import 'helpers/ink.dart';
 import 'helpers/narrow_phone.dart';
 
 class _MemSettings extends SettingsRepository {
@@ -222,7 +224,10 @@ void main() {
     setUpAll(loadAppFont);
 
     Future<_MemSettings> open(WidgetTester t,
-        {required int age, Size size = const Size(1080, 2340)}) async {
+        {required int age,
+        Size size = const Size(1080, 2340),
+        int seed = 1,
+        double bigger = 1}) async {
       t.view.physicalSize = size;
       t.view.devicePixelRatio = 3;
       addTearDown(t.view.reset);
@@ -236,9 +241,13 @@ void main() {
         ],
         child: MaterialApp(
           theme: AppTheme.light(),
-          home: const Directionality(
+          home: Directionality(
               textDirection: TextDirection.rtl,
-              child: WordSearchScreen(seed: 1)),
+              child: WordSearchScreen(seed: seed)),
+          builder: (context, page) => MediaQuery(
+              data: MediaQuery.of(context).copyWith(
+                  textScaler: AppTextScaler(TextScaler.linear(bigger))),
+              child: page!),
         ),
       ));
       await t.pump(const Duration(milliseconds: 100));
@@ -264,6 +273,17 @@ void main() {
 
     bool found(WidgetTester t, int i) =>
         find.byKey(ValueKey('ws_chip_${i}_true')).evaluate().isNotEmpty;
+
+    // الهمزة فوق الألف أعلى ما في كلمات اللعبة، ولا تأتي في كل شبكة.
+    testWidgets('a hamza stays inside its card in the largest text', (t) async {
+      final seed = [for (var i = 0; i < 99; i++) i].firstWhere((i) =>
+          WordSearchPuzzle.start(SearchLevel.easy, random: Random(i))
+              .words
+              .any((w) => w.word.contains('أ')));
+      await open(t, age: 9, seed: seed, bigger: 2);
+      expect(find.textContaining('أ'), findsWidgets);
+      expect(await outsideCards(t), isEmpty);
+    });
 
     testWidgets('a 9-year-old swipes every word of an easy grid', (t) async {
       final s = await open(t, age: 9);

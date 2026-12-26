@@ -1,6 +1,8 @@
 import 'dart:io';
 import 'dart:math';
 
+import 'package:buraq/core/theme/app_theme.dart';
+import 'package:buraq/core/widgets/app_text_scaler.dart';
 import 'package:buraq/data/lesson_audio.dart';
 import 'package:buraq/data/models/child.dart';
 import 'package:buraq/data/providers.dart';
@@ -15,6 +17,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
+import 'helpers/app_font.dart';
+import 'helpers/ink.dart';
 import 'helpers/narrow_phone.dart';
 
 class _MemSettings extends SettingsRepository {
@@ -181,9 +185,12 @@ void main() {
   });
 
   group('word screen', () {
+    setUpAll(loadAppFont);
+
     late _Audio audio;
 
-    Future<_MemSettings> open(WidgetTester t, {Child? kid}) async {
+    Future<_MemSettings> open(WidgetTester t,
+        {Child? kid, double bigger = 1}) async {
       t.view.physicalSize = const Size(1080, 2340);
       t.view.devicePixelRatio = 3;
       addTearDown(t.view.reset);
@@ -197,9 +204,14 @@ void main() {
           settingsRepositoryProvider.overrideWithValue(s),
           lessonAudioProvider.overrideWithValue(audio),
         ],
-        child: const MaterialApp(
-          home: Directionality(
+        child: MaterialApp(
+          theme: AppTheme.light(),
+          home: const Directionality(
               textDirection: TextDirection.rtl, child: WordGameScreen(seed: 1)),
+          builder: (context, page) => MediaQuery(
+              data: MediaQuery.of(context).copyWith(
+                  textScaler: AppTextScaler(TextScaler.linear(bigger))),
+              child: page!),
         ),
       ));
       await t.pump(const Duration(milliseconds: 100));
@@ -221,6 +233,27 @@ void main() {
             (w.key! as ValueKey<String>).value.startsWith('word_slot_'))
         .evaluate()
         .length;
+
+    for (final bigger in [1.0, 2.0]) {
+      testWidgets('a finished word keeps its marks inside its card (x$bigger)',
+          (t) async {
+        await open(t, bigger: bigger);
+        await t.tap(find.byKey(const Key('word_level_medium')));
+        await t.pump(const Duration(milliseconds: 100));
+        for (var w = 0; w < 5; w++) {
+          await spell(t, slots());
+          // حتى تكبر البطاقة إلى حجمها.
+          await t.pump(const Duration(milliseconds: 600));
+          expect(find.byKey(const Key('word_solved')), findsOneWidget);
+          expect(await outsideCards(t), isEmpty);
+          if (w < 4) {
+            await t.tap(find.byKey(const Key('word_next')));
+            await t.pump(const Duration(milliseconds: 100));
+          }
+        }
+        await t.pump(const Duration(seconds: 1));
+      });
+    }
 
     testWidgets('a 6-year-old builds five words and wins three stars',
         (t) async {

@@ -521,7 +521,8 @@ class _WordChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final chip = Container(
       key: Key('ws_word_$index'),
-      padding: const EdgeInsetsDirectional.fromSTEB(6, 0, 10, 0),
+      // الهمزة فوق الألف أعلى من السطر بقليل: مكانها فوقه، ولا تصغر الشبكة تحته.
+      padding: EdgeInsetsDirectional.fromSTEB(6, textGrowth(context), 10, 0),
       decoration: BoxDecoration(
         color: found ? _markOf(index) : Colors.white,
         borderRadius: BorderRadius.circular(14),
