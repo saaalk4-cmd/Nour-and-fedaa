@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -29,10 +30,15 @@ List<Map<String, dynamic>> _fixture(int n) =>
 Surah _ikhlas() => parseSurah(112, _fixture(112), fatiha: _fixture(1));
 
 class _FakeSource implements QuranSource {
-  _FakeSource({this.fail = false});
+  _FakeSource({this.fail = false, this.arrives});
   bool fail;
+
+  /// إنترنت بطيء: لا تصل السورة إلا معه.
+  final Future<void>? arrives;
+
   @override
   Future<Surah> surah(int n) async {
+    await arrives;
     if (fail) throw const QuranDataException('offline');
     return parseSurah(n, _fixture(n), fatiha: n == 1 ? null : _fixture(1));
   }
@@ -232,7 +238,7 @@ void main() {
 
   group('ayah step on screen', () {
     Future<_FakePlayer> show(WidgetTester t, Lesson lesson,
-        {_FakeSource? source}) async {
+        {_FakeSource? source, Duration? after}) async {
       final player = _FakePlayer();
       final router = GoRouter(routes: [
         GoRoute(
@@ -246,30 +252,31 @@ void main() {
         ],
         child: MaterialApp.router(routerConfig: router),
       ));
-      await t.pumpAndSettle();
+      // دائرة الانتظار تدور ولا تهدأ.
+      after == null ? await t.pumpAndSettle() : await t.pump();
+      if (after != null) await t.pump(after);
       return player;
     }
 
-    final lesson = Lesson.fromJson(_lessonJson([
-      {
-        'type': 'ayah',
-        'surah': 112,
-        'ayah': 4,
-        'words': [1, 2],
-        'rule': 'idgham_no_ghunnah',
-        'prompt': 'نون ساكنة بعدها لام: إدغام بلا غنّة.',
-      },
-      {
-        'type': 'choose',
-        'question': 'ما نوع القلقلة في الكلمة الملوّنة؟',
-        'options': ['قلقلة كبرى', 'قلقلة صغرى'],
-        'answer': 0,
-        'surah': 112,
-        'ayah': 1,
-        'words': [3],
-        'rule': 'qalqalah_kubra',
-      },
-    ]));
+    const explained = {
+      'type': 'ayah',
+      'surah': 112,
+      'ayah': 4,
+      'words': [1, 2],
+      'rule': 'idgham_no_ghunnah',
+      'prompt': 'نون ساكنة بعدها لام: إدغام بلا غنّة.',
+    };
+    const asked = {
+      'type': 'choose',
+      'question': 'ما نوع القلقلة في الكلمة الملوّنة؟',
+      'options': ['قلقلة كبرى', 'قلقلة صغرى'],
+      'answer': 0,
+      'surah': 112,
+      'ayah': 1,
+      'words': [3],
+      'rule': 'qalqalah_kubra',
+    };
+    final lesson = Lesson.fromJson(_lessonJson([explained, asked]));
 
     List<TextSpan> spans(WidgetTester t) {
       final rich = t.widget<Text>(find.byKey(const Key('ayah_text'))).textSpan!
@@ -316,6 +323,41 @@ void main() {
       await t.pumpAndSettle();
       expect(find.byKey(const Key('well_done')), findsOneWidget);
     });
+
+    // ما تحت الآية لا يظهر قبلها، فلا تدفعه حين تصل والطفل يهمّ بلمسه.
+    for (final (what, step) in [
+      ('ayah_explain', explained),
+      ('option_0', asked),
+    ]) {
+      final alone = Lesson.fromJson(_lessonJson([step]));
+      final under = find.byKey(Key(what));
+      final ayah = find.byKey(const Key('ayah_text'));
+
+      testWidgets('$what comes with its ayah', (t) async {
+        final arrives = Completer<void>();
+        await show(t, alone,
+            source: _FakeSource(arrives: arrives.future),
+            after: const Duration(seconds: 1));
+        expect(under, findsNothing);
+        arrives.complete();
+        await t.pumpAndSettle();
+        expect(ayah, findsOneWidget);
+        expect(under, findsOneWidget);
+      });
+
+      // إنترنت بطيء: لا معنى له بلا آيته، فينتظرها حتى تصل أو يتعذّر تحميلها.
+      testWidgets('$what waits for its ayah as long as it may come', (t) async {
+        final arrives = Completer<void>();
+        await show(t, alone,
+            source: _FakeSource(arrives: arrives.future),
+            after: const Duration(seconds: 15));
+        expect(under, findsNothing);
+        arrives.completeError(const QuranDataException('offline'));
+        await t.pumpAndSettle();
+        expect(find.byKey(const Key('ayah_error')), findsOneWidget);
+        expect(under, findsOneWidget);
+      });
+    }
 
     testWidgets('offline: a clear message and a retry button', (t) async {
       final source = _FakeSource(fail: true);

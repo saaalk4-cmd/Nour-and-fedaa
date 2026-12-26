@@ -247,8 +247,12 @@ class _SurahStepViewState extends ConsumerState<SurahStepView> {
   @override
   Widget build(BuildContext context) {
     final async = ref.watch(surahProvider(widget.step.surah));
+    // معانيها تظهر معها، لا بعدها.
+    final meanings =
+        widget.meanings ? ref.watch(meaningsProvider(widget.step.surah)) : null;
+    const waiting = Center(child: CircularProgressIndicator());
     return async.when(
-      loading: () => const Center(child: CircularProgressIndicator()),
+      loading: () => waiting,
       error: (e, _) => Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -269,7 +273,11 @@ class _SurahStepViewState extends ConsumerState<SurahStepView> {
           ],
         ),
       ),
-      data: (s) => widget.textFree ? _toddler(s) : _withText(context, s),
+      data: (s) => meanings?.isLoading ?? false
+          ? waiting
+          : widget.textFree
+              ? _toddler(s)
+              : _withText(context, s),
     );
   }
 

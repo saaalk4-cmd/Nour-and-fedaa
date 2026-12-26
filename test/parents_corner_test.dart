@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:buraq/core/theme/app_theme.dart';
 import 'package:buraq/core/widgets/pin_entry.dart';
+import 'package:buraq/core/widgets/when_ready.dart';
 import 'package:buraq/data/db/app_database.dart';
 import 'package:buraq/data/providers.dart';
 import 'package:buraq/data/repositories/content_catalog.dart';
@@ -180,8 +181,14 @@ void main() {
     await t.pump(const Duration(milliseconds: 300));
   }
 
-  testWidgets('says what a child writes stays on this phone', (t) async {
+  /// صفحة «قسم الوالدين» وبياناتها لم تصل: لا تنتظرها طويلًا.
+  Future<void> corner(WidgetTester t) async {
     await phone(t, const ParentsCornerScreen());
+    await t.pump(WhenReady.usual);
+  }
+
+  testWidgets('says what a child writes stays on this phone', (t) async {
+    await corner(t);
     final summary = find.byKey(const Key('privacy_summary'));
     await t.scrollUntilVisible(summary, 300,
         scrollable: find.byType(Scrollable).first);
@@ -197,7 +204,7 @@ void main() {
 
   testWidgets('settings come first in the parents corner, no scrolling needed',
       (t) async {
-    await phone(t, const ParentsCornerScreen());
+    await corner(t);
     expect(find.text('قسم الوالدين'), findsOneWidget);
     for (final key in [
       'offline_quran_tile',

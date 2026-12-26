@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:buraq/core/widgets/usage_tracker.dart';
+import 'package:buraq/core/widgets/when_ready.dart';
 import 'package:buraq/data/db/app_database.dart';
 import 'package:buraq/data/models/child.dart';
 import 'package:buraq/data/providers.dart';
@@ -206,6 +207,7 @@ void main() {
       child: const MaterialApp(home: ParentDashboardScreen()),
     ));
     await t.pump();
+    await t.pump(WhenReady.usual);
     // مستواه كما في تقريره وشهاداته، لا رقم من عدد نجومه.
     expect(find.textContaining('العمر 6 سنوات   •   المستوى: أطفال 1   •   '),
         findsOneWidget);

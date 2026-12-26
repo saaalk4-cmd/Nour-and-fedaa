@@ -104,6 +104,21 @@ final selectedChildProvider = FutureProvider<Child?>((ref) async {
   return ref.watch(childRepositoryProvider).byId(id);
 });
 
+/// الطفل المختار، وما حُفظ له في الإعدادات باسم [key]، معًا: تفتح اللعبة على نجومه
+/// لا على نجوم فارغة تمتلئ بعد لحظة.
+final savedForChildProvider =
+    screenDataFor<(Child?, String?), String Function(int childId)>(
+        (ref, key) async {
+  final child = await ref.watch(selectedChildProvider.future);
+  if (child == null) return (null, null);
+  final settings = ref.watch(settingsRepositoryProvider);
+  return (child, await settings.read(key(child.id)));
+});
+
+/// بعد كم دقيقة يتوقف «ركن الاستماع» وحده: آخر ما اختير.
+final listeningMinutesProvider = screenData<int>(
+    (ref) => ref.watch(settingsRepositoryProvider).listeningMinutes());
+
 final sectionStatesProvider = FutureProvider<Map<String, bool>>(
   (ref) => ref.watch(settingsRepositoryProvider).sectionStates(),
 );

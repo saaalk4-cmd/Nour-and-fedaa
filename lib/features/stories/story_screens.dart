@@ -16,6 +16,7 @@ import '../../core/widgets/speak_button.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/text_fit.dart';
+import '../../core/widgets/when_ready.dart';
 import '../../core/widgets/whole_words.dart';
 import '../../data/lesson_audio.dart';
 import '../../data/models/child.dart';
@@ -146,68 +147,76 @@ class StoriesScreen extends ConsumerWidget {
           title: FittedBox(
               fit: BoxFit.scaleDown,
               child: Text(drafts ? 'القصص (معاينة المراجع)' : 'قصص مصوّرة'))),
-      body: LayoutBuilder(
-          builder: (context, box) => stories.when(
-                loading: () => const Center(child: CircularProgressIndicator()),
-                error: (_, __) =>
-                    const Center(child: Text('تعذّر تحميل القصص')),
-                data: (list) {
-                  // أقسام الرفّ بترتيبها، وكل قسم بقصصه بترتيبها فيه.
-                  final groups = [
-                    for (final c in StoryCollection.values)
-                      (c, c.storiesOf(list)),
-                  ].where((g) => g.$2.isNotEmpty);
-                  const gap = 14.0;
-                  final width = (box.maxWidth - 32 - gap) / 2;
-                  return CustomScrollView(
-                    slivers: [
-                      if (drafts)
-                        const SliverPadding(
-                          padding: EdgeInsets.fromLTRB(20, 16, 20, 0),
-                          sliver: SliverToBoxAdapter(
-                            child: Text(
-                              'المسودات لا تظهر للأطفال حتى يوافق المراجع الشرعي عليها. '
-                              'نص الآيات يُعرض من المصحف بالمرجع، والسرد هو ما يحتاج المراجعة.',
-                              style: TextStyle(fontSize: 15, height: 1.6),
+      // باب «ركن الاستماع» فوق القصص فلا يأتي بعدها، ومعها علامات ما أتمّه.
+      body: WhenReady(
+          data: [
+            if (!drafts) listeningShelfProvider,
+            if (kid != null && !drafts) storyShelfProvider(kid.id),
+          ],
+          child: LayoutBuilder(
+              builder: (context, box) => stories.when(
+                    loading: () =>
+                        const Center(child: CircularProgressIndicator()),
+                    error: (_, __) =>
+                        const Center(child: Text('تعذّر تحميل القصص')),
+                    data: (list) {
+                      // أقسام الرفّ بترتيبها، وكل قسم بقصصه بترتيبها فيه.
+                      final groups = [
+                        for (final c in StoryCollection.values)
+                          (c, c.storiesOf(list)),
+                      ].where((g) => g.$2.isNotEmpty);
+                      const gap = 14.0;
+                      final width = (box.maxWidth - 32 - gap) / 2;
+                      return CustomScrollView(
+                        slivers: [
+                          if (drafts)
+                            const SliverPadding(
+                              padding: EdgeInsets.fromLTRB(20, 16, 20, 0),
+                              sliver: SliverToBoxAdapter(
+                                child: Text(
+                                  'المسودات لا تظهر للأطفال حتى يوافق المراجع الشرعي عليها. '
+                                  'نص الآيات يُعرض من المصحف بالمرجع، والسرد هو ما يحتاج المراجعة.',
+                                  style: TextStyle(fontSize: 15, height: 1.6),
+                                ),
+                              ),
+                            )
+                          else
+                            const SliverToBoxAdapter(
+                                child: ListeningTile(
+                                    margin:
+                                        EdgeInsets.fromLTRB(16, 16, 16, 0))),
+                          for (final (c, group) in groups) ...[
+                            SliverPadding(
+                              padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
+                              sliver: SliverToBoxAdapter(
+                                  child: _GroupHeader(
+                                      collection: c, count: group.length)),
                             ),
-                          ),
-                        )
-                      else
-                        const SliverToBoxAdapter(
-                            child: ListeningTile(
-                                margin: EdgeInsets.fromLTRB(16, 16, 16, 0))),
-                      for (final (c, group) in groups) ...[
-                        SliverPadding(
-                          padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
-                          sliver: SliverToBoxAdapter(
-                              child: _GroupHeader(
-                                  collection: c, count: group.length)),
-                        ),
-                        SliverPadding(
-                          padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
-                          sliver: SliverGrid(
-                            gridDelegate:
-                                SliverGridDelegateWithFixedCrossAxisCount(
-                              crossAxisCount: 2,
-                              mainAxisSpacing: 16,
-                              crossAxisSpacing: gap,
-                              mainAxisExtent:
-                                  _StoryCard.heightFor(context, group, width),
+                            SliverPadding(
+                              padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+                              sliver: SliverGrid(
+                                gridDelegate:
+                                    SliverGridDelegateWithFixedCrossAxisCount(
+                                  crossAxisCount: 2,
+                                  mainAxisSpacing: 16,
+                                  crossAxisSpacing: gap,
+                                  mainAxisExtent: _StoryCard.heightFor(
+                                      context, group, width),
+                                ),
+                                delegate: SliverChildListDelegate([
+                                  for (final s in group)
+                                    _StoryCard(story: s, read: shelf.has(s.id)),
+                                ]),
+                              ),
                             ),
-                            delegate: SliverChildListDelegate([
-                              for (final s in group)
-                                _StoryCard(story: s, read: shelf.has(s.id)),
-                            ]),
-                          ),
-                        ),
-                      ],
-                      SliverPadding(
-                          padding: const EdgeInsets.only(bottom: 24)
-                              .clearOfSystemBar(context)),
-                    ],
-                  );
-                },
-              )),
+                          ],
+                          SliverPadding(
+                              padding: const EdgeInsets.only(bottom: 24)
+                                  .clearOfSystemBar(context)),
+                        ],
+                      );
+                    },
+                  ))),
     );
   }
 }
@@ -643,13 +652,21 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
                             s.scenes[i].audio == null ? null : () => _say(s, i),
                         beforeAyah: _hush,
                       ),
-                    _EndView(
-                      story: s,
-                      word: _wordOn(s.scenes.length),
-                      onSpeak: s.endAudio == null
-                          ? null
-                          : () => _say(s, s.scenes.length),
-                    ),
+                    // «القصة التالية» فوق زر «تم»، فلا تأتي بعده.
+                    WhenReady(
+                        data: [
+                          if (_kid case final kid? when s.contentVerified) ...[
+                            storyShelfProvider(kid.id),
+                            storiesProvider(kid.band()),
+                          ],
+                        ],
+                        child: _EndView(
+                          story: s,
+                          word: _wordOn(s.scenes.length),
+                          onSpeak: s.endAudio == null
+                              ? null
+                              : () => _say(s, s.scenes.length),
+                        )),
                   ],
                 ),
               ),

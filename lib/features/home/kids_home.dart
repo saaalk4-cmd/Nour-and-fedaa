@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/brand_mark.dart';
 import '../../core/widgets/celebration.dart';
+import '../../core/widgets/steady_list.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/whole_words.dart';
 import '../../core/widgets/world_sky.dart';
@@ -24,10 +25,15 @@ import 'sections.dart';
 
 /// رئيسية الأطفال (5–7): بطاقات ملوّنة وقصص، شريط تبويب، عدّاد نجوم.
 class KidsHome extends StatelessWidget {
-  const KidsHome({super.key, required this.child, required this.enabled});
+  const KidsHome(
+      {super.key,
+      required this.child,
+      required this.enabled,
+      this.ready = true});
 
   final Child child;
   final Map<String, bool> enabled;
+  final bool ready;
 
   @override
   Widget build(BuildContext context) {
@@ -46,7 +52,7 @@ class KidsHome extends StatelessWidget {
         part: part,
         child: SafeArea(
           bottom: false,
-          child: ListView(
+          child: SteadyList(
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 110),
             children: [
               Row(
@@ -90,74 +96,76 @@ class KidsHome extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 14),
-              const TodaySessionCard(),
-              // مكانهما محفوظ حين يغيبان، فلا يُبنى ما تحتهما من جديد إن ظهرا.
-              part.dark
-                  ? const ListeningTile(margin: EdgeInsets.only(bottom: 14))
-                  : const SizedBox.shrink(),
-              FridayChallenge.isFriday()
-                  ? const FridayChallengeCard()
-                  : const SizedBox.shrink(),
-              const RamadanCard(),
-              const OccasionCard(),
-              const StoriesShelf(),
-              Consumer(
-                builder: (context, ref, _) {
-                  final next = ref.watch(nextLessonProvider).valueOrNull;
-                  if (next?.nothing ?? false) return const SizedBox.shrink();
-                  // دروس الأقسام غير دروس الحصص: من أتمّ حصصًا كثيرة قد لا
-                  // يكون بدأها بعد، فلا يُقال له «ابدأ أول درس».
-                  return Padding(
-                    key: const Key('extra_lesson'),
-                    padding: const EdgeInsets.only(top: 14),
-                    child: _ContinueCard(
-                      title: next == null
-                          ? 'درس إضافي'
-                          : next.lesson == null
-                              ? 'أحسنت! أكملت كل الدروس الإضافية'
-                              : 'درس إضافي: ${next.lesson!.title}',
-                      progress: next?.fraction ?? 0,
-                      onTap: () => openNextLesson(context, ref),
-                    ),
-                  );
-                },
-              ),
-              const PrayerTodayCard(padding: EdgeInsets.only(top: 14)),
-              const PlayCorner(),
-              const SizedBox(height: 16),
-              FamilyChallengeCard(dark: dark),
-              _SectionsTitle('عالمي', color: ink),
-              const SizedBox(height: 10),
-              WorldGrid(
-                  sections: open,
-                  iconSize: 70,
-                  titleSize: 19,
-                  gap: 14,
-                  ratio: 1.1),
-              if (soon.isNotEmpty) ...[
-                const SizedBox(height: 14),
-                Row(
-                  children: [
-                    for (final s in soon)
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsetsDirectional.only(end: 10),
-                          child: SizedBox(
-                            height: 116,
-                            child: SectionCard(
-                              emoji: s.emoji,
-                              title: s.title,
-                              color: AppColors.cream,
-                              soon: true,
-                              emojiSize: 28,
-                              titleSize: 17,
-                              onTap: () {},
+              if (ready) ...[
+                const TodaySessionCard(),
+                // مكانهما محفوظ حين يغيبان، فلا يُبنى ما تحتهما من جديد إن ظهرا.
+                part.dark
+                    ? const ListeningTile(margin: EdgeInsets.only(bottom: 14))
+                    : const SizedBox.shrink(),
+                FridayChallenge.isFriday()
+                    ? const FridayChallengeCard()
+                    : const SizedBox.shrink(),
+                const RamadanCard(),
+                const OccasionCard(),
+                const StoriesShelf(),
+                Consumer(
+                  builder: (context, ref, _) {
+                    final next = ref.watch(nextLessonProvider).valueOrNull;
+                    if (next?.nothing ?? false) return const SizedBox.shrink();
+                    // دروس الأقسام غير دروس الحصص: من أتمّ حصصًا كثيرة قد لا
+                    // يكون بدأها بعد، فلا يُقال له «ابدأ أول درس».
+                    return Padding(
+                      key: const Key('extra_lesson'),
+                      padding: const EdgeInsets.only(top: 14),
+                      child: _ContinueCard(
+                        title: next == null
+                            ? 'درس إضافي'
+                            : next.lesson == null
+                                ? 'أحسنت! أكملت كل الدروس الإضافية'
+                                : 'درس إضافي: ${next.lesson!.title}',
+                        progress: next?.fraction ?? 0,
+                        onTap: () => openNextLesson(context, ref),
+                      ),
+                    );
+                  },
+                ),
+                const PrayerTodayCard(padding: EdgeInsets.only(top: 14)),
+                const PlayCorner(),
+                const SizedBox(height: 16),
+                FamilyChallengeCard(dark: dark),
+                _SectionsTitle('عالمي', color: ink),
+                const SizedBox(height: 10),
+                WorldGrid(
+                    sections: open,
+                    iconSize: 70,
+                    titleSize: 19,
+                    gap: 14,
+                    ratio: 1.1),
+                if (soon.isNotEmpty) ...[
+                  const SizedBox(height: 14),
+                  Row(
+                    children: [
+                      for (final s in soon)
+                        Expanded(
+                          child: Padding(
+                            padding: const EdgeInsetsDirectional.only(end: 10),
+                            child: SizedBox(
+                              height: 116,
+                              child: SectionCard(
+                                emoji: s.emoji,
+                                title: s.title,
+                                color: AppColors.cream,
+                                soon: true,
+                                emojiSize: 28,
+                                titleSize: 17,
+                                onTap: () {},
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                  ],
-                ),
+                    ],
+                  ),
+                ],
               ],
             ],
           ),

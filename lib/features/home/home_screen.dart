@@ -3,10 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/widgets/day_watch.dart';
+import '../../core/widgets/when_ready.dart';
 import '../../data/models/child.dart';
 import '../../data/providers.dart';
 import '../../domain/age_band.dart';
 import 'graduation_screen.dart';
+import 'home_data.dart';
 import 'kids_home.dart';
 import 'time_up_screen.dart';
 import 'teen_home.dart';
@@ -20,7 +22,8 @@ class HomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final child = ref.watch(selectedChildProvider);
-    ref.watch(momentProvider); // التحية والسماء وما يُقترح مع اليوم ووقته
+    // التحية والسماء وما يُقترح مع اليوم ووقته.
+    final part = ref.watch(momentProvider).part;
     ref.watch(reminderBootProvider);
     ref.watch(reportsBootProvider);
     ref.watch(contentPauseBootProvider);
@@ -45,22 +48,28 @@ class HomeScreen extends ConsumerWidget {
         if (grad != null && !ref.watch(graduationSeenProvider).contains(c.id)) {
           return GraduationScreen(child: c, band: grad);
         }
-        return homeForBand(c, states);
+        return WhenReady(
+          key: ValueKey((c.id, c.band())),
+          data: homeData(c, evening: part.dark),
+          waiting: homeForBand(c, states, ready: false),
+          child: homeForBand(c, states),
+        );
       },
     );
   }
 }
 
-/// تُستخدم أيضًا في الاختبارات.
-Widget homeForBand(Child c, Map<String, bool> enabled) {
+/// تُستخدم أيضًا في الاختبارات. [ready]: وصلت بيانات البطاقات، وقبلها لا يظهر إلا
+/// التحية.
+Widget homeForBand(Child c, Map<String, bool> enabled, {bool ready = true}) {
   switch (c.band()) {
     case AgeBand.buraem:
-      return ToddlerHome(child: c);
+      return ToddlerHome(child: c, ready: ready);
     case AgeBand.atfal:
-      return KidsHome(child: c, enabled: enabled);
+      return KidsHome(child: c, enabled: enabled, ready: ready);
     case AgeBand.nashia:
-      return TweenHome(child: c, enabled: enabled);
+      return TweenHome(child: c, enabled: enabled, ready: ready);
     case AgeBand.murahiqun:
-      return TeenHome(child: c, enabled: enabled);
+      return TeenHome(child: c, enabled: enabled, ready: ready);
   }
 }

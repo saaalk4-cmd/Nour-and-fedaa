@@ -9,6 +9,7 @@ import '../../core/widgets/celebration.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/text_fit.dart';
 import '../../core/widgets/whole_words.dart';
+import '../../core/widgets/when_ready.dart';
 import '../../data/providers.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/course_session.dart';
@@ -44,49 +45,54 @@ class SessionScreen extends ConsumerWidget {
               final s = d.session;
               // أول درس لم يكتمل: هو الذي ينبض زرّه.
               final next = s.lessons.indexWhere((l) => !d.done.contains(l));
-              return ListView(
-                padding: EdgeInsets.zero,
-                children: [
-                  _SessionBanner(session: s),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(24, 22, 24, 24),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        for (var i = 0; i < s.lessons.length; i++) ...[
-                          if (i > 0) const _PathDots(),
-                          _LessonTile(
-                            key: Key('session_lesson_$i'),
-                            index: i,
-                            lessonId: s.lessons[i],
-                            done: d.done.contains(s.lessons[i]),
-                            next: i == next,
-                            // الدرس التالي يُفتح بعد إتمام الذي قبله.
-                            locked: i > 0 && !d.done.contains(s.lessons[i - 1]),
-                            onTap: () async {
-                              await context.push('/lesson/${s.lessons[i]}');
-                              if (!context.mounted) return;
-                              ref.invalidate(sessionByNumberProvider(number));
-                              ref.invalidate(todaySessionProvider);
-                              ref.invalidate(courseMapProvider);
-                            },
-                          ),
-                        ],
-                        if (s.isDone(d.done)) ...[
-                          const SizedBox(height: 20),
-                          ConfettiBurst(
-                              child: _SessionDone(
-                            number: s.n,
-                            hasNext: s.n < d.total,
-                            textFree: d.textFree,
-                            unitTitle: d.unitDone ? s.unitTitle : null,
-                          )),
-                        ],
-                      ],
-                    ),
-                  ),
-                ],
-              );
+              // أسماء دروسها وصورها معها.
+              return WhenReady(
+                  data: [for (final l in s.lessons) lessonProvider(l)],
+                  child: ListView(
+                    padding: EdgeInsets.zero,
+                    children: [
+                      _SessionBanner(session: s),
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(24, 22, 24, 24),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            for (var i = 0; i < s.lessons.length; i++) ...[
+                              if (i > 0) const _PathDots(),
+                              _LessonTile(
+                                key: Key('session_lesson_$i'),
+                                index: i,
+                                lessonId: s.lessons[i],
+                                done: d.done.contains(s.lessons[i]),
+                                next: i == next,
+                                // الدرس التالي يُفتح بعد إتمام الذي قبله.
+                                locked:
+                                    i > 0 && !d.done.contains(s.lessons[i - 1]),
+                                onTap: () async {
+                                  await context.push('/lesson/${s.lessons[i]}');
+                                  if (!context.mounted) return;
+                                  ref.invalidate(
+                                      sessionByNumberProvider(number));
+                                  ref.invalidate(todaySessionProvider);
+                                  ref.invalidate(courseMapProvider);
+                                },
+                              ),
+                            ],
+                            if (s.isDone(d.done)) ...[
+                              const SizedBox(height: 20),
+                              ConfettiBurst(
+                                  child: _SessionDone(
+                                number: s.n,
+                                hasNext: s.n < d.total,
+                                textFree: d.textFree,
+                                unitTitle: d.unitDone ? s.unitTitle : null,
+                              )),
+                            ],
+                          ],
+                        ),
+                      ),
+                    ],
+                  ));
             },
           ),
         ));

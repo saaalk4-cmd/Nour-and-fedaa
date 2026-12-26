@@ -21,9 +21,10 @@ import 'sections.dart';
 /// رئيسية البراعم (2–4): بلاطات كبيرة بأيقونات وكلمات قليلة، بلا شريط تبويب.
 /// تملأ الشاشة حين تتسع، وتُمرَّر حين تقصر: البلاطات لا تنكمش أبدًا.
 class ToddlerHome extends StatelessWidget {
-  const ToddlerHome({super.key, required this.child});
+  const ToddlerHome({super.key, required this.child, this.ready = true});
 
   final Child child;
+  final bool ready;
 
   @override
   Widget build(BuildContext context) {
@@ -53,15 +54,17 @@ class ToddlerHome extends StatelessWidget {
                 ),
                 _Greeting(child, width: box.maxWidth - padding.horizontal),
                 const SizedBox(height: 12),
-                // أهم زر للصغار فوق: حصة اليوم، وكل درس فيها زهرة تتفتّح.
-                const _TodaySessionButton(),
-                const _ReviewButton(),
-                Expanded(
-                    child: _SectionTiles(
-                        width: box.maxWidth - padding.horizontal)),
-                const SizedBox(height: 10),
-                const DailyRoutineStrip(),
-                PlayCorner(stars: child.stars, words: false),
+                if (ready) ...[
+                  // أهم زر للصغار فوق: حصة اليوم، وكل درس فيها زهرة تتفتّح.
+                  const _TodaySessionButton(),
+                  const _ReviewButton(),
+                  Expanded(
+                      child: _SectionTiles(
+                          width: box.maxWidth - padding.horizontal)),
+                  const SizedBox(height: 10),
+                  const DailyRoutineStrip(),
+                  PlayCorner(stars: child.stars, words: false),
+                ],
               ],
             ),
           );

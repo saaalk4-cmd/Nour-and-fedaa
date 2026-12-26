@@ -8,6 +8,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/chip_wrap.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
+import '../../core/widgets/when_ready.dart';
 import '../../data/providers.dart';
 import '../../domain/age_band.dart';
 import '../../domain/arabic_count.dart';
@@ -215,12 +216,14 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
         foregroundColor: AppColors.cream,
         title: const Text('هدفي'),
       ),
-      body: goal.when(
-        skipLoadingOnReload: true,
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, __) => const Center(child: Text('تعذّر التحميل')),
-        data: (g) => g == null || _editing ? _picker() : _current(g),
-      ),
+      body: WhenReady(
+          data: [myGoalProgressProvider],
+          child: goal.when(
+            skipLoadingOnReload: true,
+            loading: () => const Center(child: CircularProgressIndicator()),
+            error: (_, __) => const Center(child: Text('تعذّر التحميل')),
+            data: (g) => g == null || _editing ? _picker() : _current(g),
+          )),
     );
   }
 

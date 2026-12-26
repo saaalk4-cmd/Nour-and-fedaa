@@ -29,7 +29,6 @@ class GardenScreen extends ConsumerStatefulWidget {
 
 class _GardenScreenState extends ConsumerState<GardenScreen> {
   GardenWorld? _world;
-  int? _loadedFor;
 
   /// القطعة المختارة في المتجر (لمسة تختار، والثانية تشتري).
   String? _picked;
@@ -45,22 +44,6 @@ class _GardenScreenState extends ConsumerState<GardenScreen> {
   /// رسالة قصيرة تحت المتجر.
   String? _note;
 
-  Future<void> _load(int childId) async {
-    _loadedFor = childId;
-    // طفل آخر: لا نعرض حديقة غيره ولا نشتري قبل أن تُقرأ حديقته.
-    _world = null;
-    _picked = null;
-    _note = null;
-    String? raw;
-    try {
-      raw = await ref.read(settingsRepositoryProvider).read(
-            GardenWorld.key(childId),
-          );
-    } catch (_) {}
-    if (!mounted) return;
-    setState(() => _world = GardenWorld.decode(raw));
-  }
-
   void _save(int childId, GardenWorld w) {
     ref
         .read(settingsRepositoryProvider)
@@ -69,7 +52,7 @@ class _GardenScreenState extends ConsumerState<GardenScreen> {
   }
 
   void _tapShop(GardenItem item, int earned, int childId) {
-    final world = _world ?? const GardenWorld();
+    final world = _world!;
     if (world.full) {
       setState(() => _note = 'حديقتك امتلأت! حرّك القطع لترتّبها');
       return;
@@ -103,14 +86,22 @@ class _GardenScreenState extends ConsumerState<GardenScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final child = ref.watch(selectedChildProvider).valueOrNull;
-    if (child != null && _loadedFor != child.id) _load(child.id);
+    final kept = ref.watch(savedForChildProvider(GardenWorld.key));
+    const sky = Color(0xFFBFE3F5);
+    // ما بقي من النجوم يُعرف من الحديقة، فننتظرها.
+    if (_world == null && kept.isLoading) {
+      return const Scaffold(
+        backgroundColor: sky,
+        body: Center(child: CircularProgressIndicator()),
+      );
+    }
+    final (child, saved) = kept.valueOrNull ?? (null, null);
+    final world = _world ??= GardenWorld.decode(saved);
     final earned = child?.stars ?? 0;
     final textFree = child?.band() == AgeBand.buraem;
-    final world = _world ?? const GardenWorld();
     final returning = _dragging != null && _rawY > 1.0;
     return Scaffold(
-      backgroundColor: const Color(0xFFBFE3F5),
+      backgroundColor: sky,
       extendBodyBehindAppBar: true,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
@@ -174,7 +165,7 @@ class _GardenScreenState extends ConsumerState<GardenScreen> {
                 ? null
                 : (_note ?? 'المس القطعة مرتين لتشتريها بنجومك'),
             returning: returning,
-            onTap: child == null || _world == null
+            onTap: child == null
                 ? null
                 : (item) => _tapShop(item, earned, child.id),
           ),

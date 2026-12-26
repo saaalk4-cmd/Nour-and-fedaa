@@ -6,6 +6,7 @@ import '../../core/widgets/brand_mark.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/side_by_side.dart';
+import '../../core/widgets/steady_list.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/text_fit.dart';
 import '../../core/widgets/whole_words.dart';
@@ -55,10 +56,15 @@ final childActivityProvider = screenData<ChildActivity>((ref) async {
 
 /// رئيسية الناشئة (8–11): لوحة بهدف اليوم والتحدّيات والشارات.
 class TweenHome extends StatelessWidget {
-  const TweenHome({super.key, required this.child, required this.enabled});
+  const TweenHome(
+      {super.key,
+      required this.child,
+      required this.enabled,
+      this.ready = true});
 
   final Child child;
   final Map<String, bool> enabled;
+  final bool ready;
 
   static const _dailyGoal = 3;
 
@@ -77,7 +83,7 @@ class TweenHome extends StatelessWidget {
         part: part,
         child: SafeArea(
           bottom: false,
-          child: ListView(
+          child: SteadyList(
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 110),
             children: [
               Row(
@@ -114,99 +120,102 @@ class TweenHome extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 12),
-              const TodaySessionCard(),
-              // مكانه محفوظ حين يغيب، فلا يُبنى ما تحته من جديد إن ظهر.
-              part.dark
-                  ? const ListeningTile(margin: EdgeInsets.only(bottom: 14))
-                  : const SizedBox.shrink(),
-              FamilyChallengeCard(dark: dark),
-              Consumer(builder: (context, ref, _) {
-                final a = ref.watch(childActivityProvider).valueOrNull ??
-                    const ChildActivity();
-                final done = a.today > _dailyGoal ? _dailyGoal : a.today;
-                const goal = 'هدف اليوم';
-                const streak = 'أيام متتالية';
-                return SideBySide(
-                  least: _StatCard.widthFor(context, [goal, streak]),
-                  _StatCard(
-                    dark: dark,
-                    title: goal,
-                    value:
-                        '${displayDigits(done)} من ${displayDigits(_dailyGoal)}',
-                    leading: SizedBox.square(
-                      dimension: _StatCard.picture,
-                      child: CircularProgressIndicator(
-                        value: done / _dailyGoal,
-                        strokeWidth: 7,
-                        backgroundColor: const Color(0x33DDAF68),
-                        color: AppColors.gold,
+              if (ready) ...[
+                const TodaySessionCard(),
+                // مكانه محفوظ حين يغيب، فلا يُبنى ما تحته من جديد إن ظهر.
+                part.dark
+                    ? const ListeningTile(margin: EdgeInsets.only(bottom: 14))
+                    : const SizedBox.shrink(),
+                FamilyChallengeCard(dark: dark),
+                Consumer(builder: (context, ref, _) {
+                  final a = ref.watch(childActivityProvider).valueOrNull ??
+                      const ChildActivity();
+                  final done = a.today > _dailyGoal ? _dailyGoal : a.today;
+                  const goal = 'هدف اليوم';
+                  const streak = 'أيام متتالية';
+                  return SideBySide(
+                    least: _StatCard.widthFor(context, [goal, streak]),
+                    _StatCard(
+                      dark: dark,
+                      title: goal,
+                      value:
+                          '${displayDigits(done)} من ${displayDigits(_dailyGoal)}',
+                      leading: SizedBox.square(
+                        dimension: _StatCard.picture,
+                        child: CircularProgressIndicator(
+                          value: done / _dailyGoal,
+                          strokeWidth: 7,
+                          backgroundColor: const Color(0x33DDAF68),
+                          color: AppColors.gold,
+                        ),
                       ),
                     ),
-                  ),
-                  _StatCard(
-                    dark: dark,
-                    title: streak,
-                    value: displayDigits(a.streak),
-                    leading: const Icon3D('flame', size: 48),
-                  ),
-                );
-              }),
-              const SizedBox(height: 14),
-              const PrayerTodayCard(),
-              FridayChallenge.isFriday()
-                  ? const FridayChallengeCard()
-                  : Consumer(
-                      builder: (context, ref, _) => _ChallengeCard(
-                          onTap: () => openNextLesson(context, ref)),
+                    _StatCard(
+                      dark: dark,
+                      title: streak,
+                      value: displayDigits(a.streak),
+                      leading: const Icon3D('flame', size: 48),
                     ),
-              const RamadanCard(),
-              const OccasionCard(),
-              const ReviewTodayCard(),
-              const StoriesShelf(),
-              const PlayCorner(),
-              const SizedBox(height: 14),
-              Consumer(builder: (context, ref, _) {
-                final earned =
-                    ref.watch(childActivityProvider).valueOrNull?.badges ??
-                        const {};
-                return SizedBox(
-                  height: 64,
-                  child: ListView(
-                    scrollDirection: Axis.horizontal,
-                    children: [
-                      for (final b in badgeDefs)
-                        Tooltip(
-                          message: b.title,
-                          child: Container(
-                            key: Key('badge_${b.id}'),
-                            width: 56,
-                            margin: const EdgeInsetsDirectional.only(end: 10),
-                            decoration: BoxDecoration(
-                              color: dark
-                                  ? Colors.white.withValues(alpha: 0.07)
-                                  : Colors.white.withValues(alpha: 0.8),
-                              borderRadius: BorderRadius.circular(18),
-                              border: Border.all(
-                                  color: AppColors.gold.withValues(
-                                      alpha: earned.contains(b.id) ? 1 : 0.4)),
+                  );
+                }),
+                const SizedBox(height: 14),
+                const PrayerTodayCard(),
+                FridayChallenge.isFriday()
+                    ? const FridayChallengeCard()
+                    : Consumer(
+                        builder: (context, ref, _) => _ChallengeCard(
+                            onTap: () => openNextLesson(context, ref)),
+                      ),
+                const RamadanCard(),
+                const OccasionCard(),
+                const ReviewTodayCard(),
+                const StoriesShelf(),
+                const PlayCorner(),
+                const SizedBox(height: 14),
+                Consumer(builder: (context, ref, _) {
+                  final earned =
+                      ref.watch(childActivityProvider).valueOrNull?.badges ??
+                          const {};
+                  return SizedBox(
+                    height: 64,
+                    child: ListView(
+                      scrollDirection: Axis.horizontal,
+                      children: [
+                        for (final b in badgeDefs)
+                          Tooltip(
+                            message: b.title,
+                            child: Container(
+                              key: Key('badge_${b.id}'),
+                              width: 56,
+                              margin: const EdgeInsetsDirectional.only(end: 10),
+                              decoration: BoxDecoration(
+                                color: dark
+                                    ? Colors.white.withValues(alpha: 0.07)
+                                    : Colors.white.withValues(alpha: 0.8),
+                                borderRadius: BorderRadius.circular(18),
+                                border: Border.all(
+                                    color: AppColors.gold.withValues(
+                                        alpha:
+                                            earned.contains(b.id) ? 1 : 0.4)),
+                              ),
+                              alignment: Alignment.center,
+                              child: EmojiOrText(
+                                  earned.contains(b.id) ? b.emoji : '🔒',
+                                  size: 22),
                             ),
-                            alignment: Alignment.center,
-                            child: EmojiOrText(
-                                earned.contains(b.id) ? b.emoji : '🔒',
-                                size: 22),
                           ),
-                        ),
-                    ],
-                  ),
-                );
-              }),
-              const SizedBox(height: 14),
-              WorldGrid(
-                  sections: visible,
-                  iconSize: 58,
-                  titleSize: 17,
-                  gap: 12,
-                  ratio: 1.25),
+                      ],
+                    ),
+                  );
+                }),
+                const SizedBox(height: 14),
+                WorldGrid(
+                    sections: visible,
+                    iconSize: 58,
+                    titleSize: 17,
+                    gap: 12,
+                    ratio: 1.25),
+              ],
             ],
           ),
         ),

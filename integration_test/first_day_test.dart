@@ -82,6 +82,19 @@ Future<void> tap(WidgetTester t, Finder f) async {
   await wait(t, 500);
 }
 
+/// يكتب في السجل كم انتظر الطفل بعد [open] حتى ظهر [what]: بطاقات الصفحة تنتظر
+/// آخرها، وتظهر كلها معًا.
+Future<void> timed(WidgetTester t, String page, Finder what,
+    FutureOr<void> Function() open) async {
+  final since = Stopwatch()..start();
+  await open();
+  while (what.evaluate().isEmpty && since.elapsed.inSeconds < 20) {
+    await t.pump(const Duration(milliseconds: 10));
+  }
+  debugPrint('BURAQ $page came whole in ${since.elapsedMilliseconds} ms');
+  await seen(t, what);
+}
+
 Future<void> typePin(WidgetTester t) async {
   await seen(t, find.byType(PinEntry));
   for (final d in ['1', '2', '3', '4']) {
@@ -147,8 +160,11 @@ void main() {
     await tap(t, find.text('التالي'));
     await tap(t, find.text('تأكيد'));
     await tap(t, find.text('تخطَّ الآن'));
-    await tap(t, find.text('ادخل إلى الرئيسية'));
-    await seen(t, find.text('حصة اليوم'));
+    final enter = find.text('ادخل إلى الرئيسية');
+    await seen(t, enter);
+    await wait(t, 800);
+    await timed(
+        t, 'the first home', find.text('حصة اليوم'), () => t.tap(enter));
     await shot(t, 'home');
 
     // صوت الدرس من داخل التطبيق: زر «التالي» يظهر بعد سماعه كله. وفي المساء
@@ -194,6 +210,18 @@ void main() {
       await wait(t, 900);
       if (album[path] case final name?) await shot(t, name);
       note(path);
+    }
+
+    for (final (path, what) in [
+      ('/home', find.text('حصة اليوم')),
+      ('/section/quran', find.byKey(const Key('open_recite'))),
+      ('/stories', find.byKey(const Key('story_icon_s_nuh'))),
+      ('/parent/about', find.byKey(const Key('offline_quran_tile'))),
+      ('/parent/dashboard', find.byKey(const Key('reminder_daily'))),
+    ]) {
+      router.go('/who');
+      await wait(t, 900);
+      await timed(t, path, what, () => router.go(path));
     }
 
     // «اسمع وردّد»: سورة الإخلاص كلها، ثم الفانوس المنوّر. وفي وسطها ما يحدث في

@@ -11,6 +11,7 @@ import '../../core/widgets/celebration.dart';
 import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
+import '../../core/widgets/when_ready.dart';
 import '../../data/providers.dart';
 import '../../domain/age_band.dart';
 import '../../domain/coloring.dart';
@@ -24,68 +25,24 @@ final regionMapProvider =
       data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes));
 });
 
-/// يقرأ ويحفظ كتاب تلوين الطفل في الإعدادات (على الجهاز فقط).
-mixin _BookStore<T extends ConsumerStatefulWidget> on ConsumerState<T> {
-  ColoringBook? book;
-  int? _loadedFor;
-
-  void loadBookFor(int? childId) {
-    if (childId == null || _loadedFor == childId) return;
-    _loadedFor = childId;
-    book = null;
-    ref
-        .read(settingsRepositoryProvider)
-        .read(ColoringBook.key(childId))
-        .then((raw) => ColoringBook.decode(raw))
-        .catchError((Object _) => const ColoringBook())
-        .then((b) {
-      if (mounted) setState(() => book = b);
-    });
-  }
-
-  /// يعيد القراءة بلا تفريغ (بعد الرجوع من صفحة)، فلا تومض المصغّرات.
-  Future<void> reloadBook(int childId) async {
-    ColoringBook b;
-    try {
-      b = ColoringBook.decode(await ref
-          .read(settingsRepositoryProvider)
-          .read(ColoringBook.key(childId)));
-    } catch (_) {
-      return;
-    }
-    if (mounted) setState(() => book = b);
-  }
-
-  void saveBook(int childId, ColoringBook b) {
-    ref
-        .read(settingsRepositoryProvider)
-        .write(ColoringBook.key(childId), b.encode())
-        .catchError((Object _) {});
-  }
-}
-
 /// كتاب التلوين: صفحات بحالتها الحالية، يختار الطفل واحدة ويلوّنها.
-class ColoringBookScreen extends ConsumerStatefulWidget {
+class ColoringBookScreen extends ConsumerWidget {
   const ColoringBookScreen({super.key});
 
-  @override
-  ConsumerState<ColoringBookScreen> createState() => _ColoringBookState();
-}
-
-class _ColoringBookState extends ConsumerState<ColoringBookScreen>
-    with _BookStore {
-  Future<void> _open(String id, int childId) async {
+  Future<void> _open(BuildContext context, WidgetRef ref, String id) async {
     await context.push('/coloring/$id');
-    // رجع من الصفحة: نقرأ آخر ما حُفظ.
-    if (mounted) await reloadBook(childId);
+    // رجع من الصفحة: نقرأ آخر ما حُفظ، وما على الشاشة يبقى حتى يصل فلا تومض.
+    if (context.mounted) {
+      ref.invalidate(savedForChildProvider(ColoringBook.key));
+    }
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final child = ref.watch(selectedChildProvider).valueOrNull;
-    loadBookFor(child?.id);
+    final saved = savedForChildProvider(ColoringBook.key);
     final textFree = child?.band() == AgeBand.buraem;
-    final b = book ?? const ColoringBook();
+    final b = ColoringBook.decode(ref.watch(saved).valueOrNull?.$2);
     return Scaffold(
       backgroundColor: const Color(0xFFFFF6E6),
       appBar: AppBar(
@@ -94,68 +51,71 @@ class _ColoringBookState extends ConsumerState<ColoringBookScreen>
         foregroundColor: AppColors.navy,
         title: textFree ? null : const Text('لوّن'),
       ),
-      body: GridView.builder(
-        padding:
-            const EdgeInsets.fromLTRB(16, 4, 16, 24).clearOfSystemBar(context),
-        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2,
-          mainAxisSpacing: 14,
-          crossAxisSpacing: 14,
-          childAspectRatio: textFree ? 1 : 0.84,
-        ),
-        itemCount: coloringPages.length,
-        itemBuilder: (context, i) {
-          final p = coloringPages[i];
-          final fills = b.page(p.id);
-          return Semantics(
-            label: p.name,
-            button: true,
-            excludeSemantics: true,
-            onTap: child == null ? null : () => _open(p.id, child.id),
-            child: Tactile(
-              tapKey: Key('coloring_page_${p.id}'),
-              color: Colors.white,
-              gradient: false,
-              radius: 24,
-              depth: 5,
-              padding: const EdgeInsets.all(8),
-              onTap: child == null ? null : () => _open(p.id, child.id),
-              child: Column(
-                children: [
-                  Expanded(
-                    child: Stack(
-                      children: [
-                        Positioned.fill(
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(16),
-                            child: _PageArt(
-                                page: p, fills: fills.fills, stride: 4),
-                          ),
-                        ),
-                        if (fills.done)
-                          const PositionedDirectional(
-                            top: 4,
-                            end: 4,
-                            child: Icon3D('star', size: 30),
-                          ),
-                      ],
-                    ),
-                  ),
-                  if (!textFree)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 6),
-                      child: Text(p.name,
-                          style: const TextStyle(
-                              color: AppColors.navy,
-                              fontSize: 17,
-                              fontWeight: FontWeight.w800)),
-                    ),
-                ],
-              ),
+      // تفتح الصفحات بألوان الطفل، لا بيضاء ثم تتلوّن.
+      body: WhenReady(
+          data: [saved, for (final p in coloringPages) regionMapProvider(p.id)],
+          child: GridView.builder(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 24)
+                .clearOfSystemBar(context),
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              mainAxisSpacing: 14,
+              crossAxisSpacing: 14,
+              childAspectRatio: textFree ? 1 : 0.84,
             ),
-          );
-        },
-      ),
+            itemCount: coloringPages.length,
+            itemBuilder: (context, i) {
+              final p = coloringPages[i];
+              final fills = b.page(p.id);
+              return Semantics(
+                label: p.name,
+                button: true,
+                excludeSemantics: true,
+                onTap: child == null ? null : () => _open(context, ref, p.id),
+                child: Tactile(
+                  tapKey: Key('coloring_page_${p.id}'),
+                  color: Colors.white,
+                  gradient: false,
+                  radius: 24,
+                  depth: 5,
+                  padding: const EdgeInsets.all(8),
+                  onTap: child == null ? null : () => _open(context, ref, p.id),
+                  child: Column(
+                    children: [
+                      Expanded(
+                        child: Stack(
+                          children: [
+                            Positioned.fill(
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(16),
+                                child: _PageArt(
+                                    page: p, fills: fills.fills, stride: 4),
+                              ),
+                            ),
+                            if (fills.done)
+                              const PositionedDirectional(
+                                top: 4,
+                                end: 4,
+                                child: Icon3D('star', size: 30),
+                              ),
+                          ],
+                        ),
+                      ),
+                      if (!textFree)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 6),
+                          child: Text(p.name,
+                              style: const TextStyle(
+                                  color: AppColors.navy,
+                                  fontSize: 17,
+                                  fontWeight: FontWeight.w800)),
+                        ),
+                    ],
+                  ),
+                ),
+              );
+            },
+          )),
     );
   }
 }
@@ -265,8 +225,9 @@ class ColoringPageScreen extends ConsumerStatefulWidget {
   ConsumerState<ColoringPageScreen> createState() => _ColoringPageState();
 }
 
-class _ColoringPageState extends ConsumerState<ColoringPageScreen>
-    with _BookStore {
+class _ColoringPageState extends ConsumerState<ColoringPageScreen> {
+  /// null حتى يُقرأ ما لوّنه.
+  ColoringBook? _book;
   int _color = 0;
 
   /// للرجوع خطوة: (المنطقة، لونها قبل اللمسة أو null لو كانت بيضاء).
@@ -275,8 +236,15 @@ class _ColoringPageState extends ConsumerState<ColoringPageScreen>
 
   ColoringPage get _page => coloringPageById(widget.pageId)!;
 
+  void _save(int childId, ColoringBook b) {
+    ref
+        .read(settingsRepositoryProvider)
+        .write(ColoringBook.key(childId), b.encode())
+        .catchError((Object _) {});
+  }
+
   void _paint(RegionMap map, Offset local, double side, int childId) {
-    final b = book;
+    final b = _book;
     if (b == null) return;
     final region = map.at(local.dx / side, local.dy / side);
     final page = b.page(_page.id);
@@ -292,25 +260,25 @@ class _ColoringPageState extends ConsumerState<ColoringPageScreen>
     Sfx.play(celebrate ? SfxSound.cheer : SfxSound.tap);
     final nb = b.withPage(_page.id, next);
     setState(() {
-      book = nb;
+      _book = nb;
       _undo.add((region, before));
       if (celebrate) _celebrate = true;
     });
-    saveBook(childId, nb);
+    _save(childId, nb);
   }
 
   void _stepBack(int childId) {
-    final b = book;
+    final b = _book;
     if (b == null || _undo.isEmpty) return;
     final (region, prev) = _undo.removeLast();
     final page = b.page(_page.id);
     final nb = b.withPage(_page.id, page.paint(region, prev ?? coloringEraser));
     Sfx.play(SfxSound.step);
     setState(() {
-      book = nb;
+      _book = nb;
       _celebrate = false;
     });
-    saveBook(childId, nb);
+    _save(childId, nb);
   }
 
   Future<void> _startOver(int childId, bool textFree) async {
@@ -337,25 +305,26 @@ class _ColoringPageState extends ConsumerState<ColoringPageScreen>
         ],
       ),
     );
-    final b = book;
+    final b = _book;
     if (ok != true || b == null || !mounted) return;
     final nb = b.withPage(_page.id, const PageFills());
     setState(() {
-      book = nb;
+      _book = nb;
       _undo.clear();
       _celebrate = false;
     });
-    saveBook(childId, nb);
+    _save(childId, nb);
   }
 
   @override
   Widget build(BuildContext context) {
     final child = ref.watch(selectedChildProvider).valueOrNull;
-    loadBookFor(child?.id);
+    final kept = ref.watch(savedForChildProvider(ColoringBook.key));
+    if (!kept.isLoading) _book ??= ColoringBook.decode(kept.valueOrNull?.$2);
     final textFree = child?.band() == AgeBand.buraem;
     final map = ref.watch(regionMapProvider(_page.id)).valueOrNull;
-    final fills = (book ?? const ColoringBook()).page(_page.id).fills;
-    final ready = child != null && map != null && book != null;
+    final fills = (_book ?? const ColoringBook()).page(_page.id).fills;
+    final ready = child != null && map != null && _book != null;
     return Scaffold(
       backgroundColor: const Color(0xFFFFF6E6),
       appBar: AppBar(
@@ -404,20 +373,21 @@ class _ColoringPageState extends ConsumerState<ColoringPageScreen>
                       ],
                     ),
                     clipBehavior: Clip.antiAlias,
-                    child: InteractiveViewer(
-                      maxScale: 4,
-                      child: LayoutBuilder(
-                        builder: (context, box) => GestureDetector(
-                          key: const Key('coloring_canvas'),
-                          behavior: HitTestBehavior.opaque,
-                          onTapUp: ready
-                              ? (d) => _paint(
-                                  map, d.localPosition, box.maxWidth, child.id)
-                              : null,
-                          child: _PageArt(page: _page, fills: fills),
-                        ),
-                      ),
-                    ),
+                    // تظهر بألوان الطفل، لا بيضاء ثم تتلوّن.
+                    child: !ready
+                        ? const Center(child: CircularProgressIndicator())
+                        : InteractiveViewer(
+                            maxScale: 4,
+                            child: LayoutBuilder(
+                              builder: (context, box) => GestureDetector(
+                                key: const Key('coloring_canvas'),
+                                behavior: HitTestBehavior.opaque,
+                                onTapUp: (d) => _paint(map, d.localPosition,
+                                    box.maxWidth, child.id),
+                                child: _PageArt(page: _page, fills: fills),
+                              ),
+                            ),
+                          ),
                   ),
                 ),
               ),

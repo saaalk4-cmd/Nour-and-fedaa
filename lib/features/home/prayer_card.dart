@@ -8,6 +8,7 @@ import '../../core/widgets/celebration.dart';
 import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/text_fit.dart';
+import '../../core/widgets/when_ready.dart';
 import '../../core/widgets/whole_words.dart';
 import '../../data/models/child.dart';
 import '../../data/providers.dart';
@@ -333,89 +334,91 @@ class PrayerWeekScreen extends ConsumerWidget {
         foregroundColor: AppColors.navy,
         title: const Text('صلواتي هذا الأسبوع'),
       ),
-      body: ListView(
-        padding:
-            const EdgeInsets.fromLTRB(16, 4, 16, 24).clearOfSystemBar(context),
-        children: [
-          Container(
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                begin: Alignment.topRight,
-                end: Alignment.bottomLeft,
-                colors: [Color(0xFF2E9D8F), Color(0xFF1F6F8B)],
-              ),
-              borderRadius: BorderRadius.circular(24),
-              boxShadow: [
-                BoxShadow(
-                    color: const Color(0xFF1F6F8B).withValues(alpha: 0.3),
-                    blurRadius: 14,
-                    offset: const Offset(0, 6)),
-              ],
-            ),
-            child: Row(
-              children: [
-                const Mascot(size: 66, pose: MascotPose.cheer),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                          log.weekTotal(today) == 0
-                              ? 'ابدأ من اليوم'
-                              : '${prayersCountText(log.weekTotal(today))} هذا الأسبوع',
-                          key: const Key('prayer_week_total'),
-                          style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 21,
-                              fontWeight: FontWeight.w800)),
-                      const SizedBox(height: 4),
-                      Text('علّم على كل صلاة تصلّيها، ويمكنك تصحيح أمس.',
-                          key: const Key('prayer_week_hint'),
-                          style: TextStyle(
-                              color: Colors.white.withValues(alpha: 0.9),
-                              fontSize: 15,
-                              fontWeight: FontWeight.w700)),
-                    ],
+      body: WhenReady(
+          data: [if (child != null) prayerLogProvider(child.id)],
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 24)
+                .clearOfSystemBar(context),
+            children: [
+              Container(
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    begin: Alignment.topRight,
+                    end: Alignment.bottomLeft,
+                    colors: [Color(0xFF2E9D8F), Color(0xFF1F6F8B)],
                   ),
+                  borderRadius: BorderRadius.circular(24),
+                  boxShadow: [
+                    BoxShadow(
+                        color: const Color(0xFF1F6F8B).withValues(alpha: 0.3),
+                        blurRadius: 14,
+                        offset: const Offset(0, 6)),
+                  ],
                 ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 14),
-          _WeekTable(
-            today: today,
-            // لونه من بطاقته.
-            dayStyle:
-                const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
-            prayerStyle: const TextStyle(
-                color: AppColors.navy,
-                fontSize: 13,
-                fontWeight: FontWeight.w800),
-            sides: _DayCard.sides,
-            head: (p, name) =>
-                Column(children: [EmojiOrText(p.emoji, size: 20), name]),
-            row: (day, row) => _DayCard(
-                full: log.fullOn(day.date),
-                editable: day.ago <= 1 && child != null,
-                child: row),
-            cell: (day, p) => _PrayerMark(
-              day: day,
-              prayer: p,
-              done: log.done(day.date, p),
-              onTap: day.ago > 1 || child == null
-                  ? null
-                  : () {
-                      Sfx.play(log.done(day.date, p)
-                          ? SfxSound.tap
-                          : SfxSound.correct);
-                      togglePrayer(context, child.id, day.date, p);
-                    },
-            ),
-          ),
-        ],
-      ),
+                child: Row(
+                  children: [
+                    const Mascot(size: 66, pose: MascotPose.cheer),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                              log.weekTotal(today) == 0
+                                  ? 'ابدأ من اليوم'
+                                  : '${prayersCountText(log.weekTotal(today))} هذا الأسبوع',
+                              key: const Key('prayer_week_total'),
+                              style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 21,
+                                  fontWeight: FontWeight.w800)),
+                          const SizedBox(height: 4),
+                          Text('علّم على كل صلاة تصلّيها، ويمكنك تصحيح أمس.',
+                              key: const Key('prayer_week_hint'),
+                              style: TextStyle(
+                                  color: Colors.white.withValues(alpha: 0.9),
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w700)),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 14),
+              _WeekTable(
+                today: today,
+                // لونه من بطاقته.
+                dayStyle:
+                    const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+                prayerStyle: const TextStyle(
+                    color: AppColors.navy,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w800),
+                sides: _DayCard.sides,
+                head: (p, name) =>
+                    Column(children: [EmojiOrText(p.emoji, size: 20), name]),
+                row: (day, row) => _DayCard(
+                    full: log.fullOn(day.date),
+                    editable: day.ago <= 1 && child != null,
+                    child: row),
+                cell: (day, p) => _PrayerMark(
+                  day: day,
+                  prayer: p,
+                  done: log.done(day.date, p),
+                  onTap: day.ago > 1 || child == null
+                      ? null
+                      : () {
+                          Sfx.play(log.done(day.date, p)
+                              ? SfxSound.tap
+                              : SfxSound.correct);
+                          togglePrayer(context, child.id, day.date, p);
+                        },
+                ),
+              ),
+            ],
+          )),
     );
   }
 }

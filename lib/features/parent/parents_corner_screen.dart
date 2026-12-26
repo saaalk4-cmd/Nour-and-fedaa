@@ -3,9 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/widgets/system_bar.dart';
+import '../../core/widgets/when_ready.dart';
 import '../../data/account_deletion.dart';
 import '../../data/models/parent_account.dart';
 import '../../data/providers.dart';
+import '../../data/quran/quran_download.dart';
 import '../../data/recitation/voice.dart';
 import '../../data/repositories/account_repository.dart';
 import '../../domain/age_band.dart';
@@ -27,146 +29,153 @@ class ParentsCornerScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: const Color(0xFFF4EEE2),
       appBar: AppBar(title: const Text('قسم الوالدين')),
-      body: ListView(
-        padding:
-            const EdgeInsets.fromLTRB(16, 0, 16, 32).clearOfSystemBar(context),
-        children: [
-          const ParentHeading('⚙️', 'الإعدادات'),
-          ParentCard(
-            child: Column(
-              children: [
-                const QuranDownloadTile(),
-                _Tile(
-                  key: const Key('change_pin_tile'),
-                  icon: Icons.lock_outline,
-                  title: 'تغيير الرمز السري',
-                  onTap: () => context.push('/parent/pin'),
-                ),
-                _Tile(
-                  key: const Key('ramadan_start_tile'),
-                  icon: Icons.nightlight_round,
-                  title: 'أول أيام رمضان',
-                  subtitle: gregorianLabel(
-                      ref.watch(ramadanStartProvider).valueOrNull ??
-                          Ramadan.expectedStart),
-                  onTap: () => _pickRamadanStart(context, ref),
-                ),
-                _Tile(
-                  key: const Key('hijri_offset_tile'),
-                  icon: Icons.event_note_outlined,
-                  title: 'التاريخ الهجري للمناسبات',
-                  subtitle:
-                      'اليوم: ${OccasionCalendar.today(ref.watch(hijriOffsetProvider).valueOrNull ?? 0)?.label ?? '—'}',
-                  onTap: () => pickHijriOffset(context, ref),
-                ),
-              ],
-            ),
-          ),
-          const ParentHeading('📚', 'المنهج ومصادره'),
-          ParentCard(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                    'مسار واحد من سنتين إلى 14 سنة. العمر يحدد شكل التطبيق، واختبار قصير يحدد نقطة البداية، ويمكنك تغيير الفئة من لوحتك في أي وقت.'),
-                const SizedBox(height: 10),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
+      body: WhenReady(
+          data: [
+            quranCountProvider,
+            ramadanStartProvider,
+            hijriOffsetProvider,
+            accountProvider,
+          ],
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 32)
+                .clearOfSystemBar(context),
+            children: [
+              const ParentHeading('⚙️', 'الإعدادات'),
+              ParentCard(
+                child: Column(
                   children: [
-                    for (final b in AgeBand.values) _BandPill(band: b),
+                    const QuranDownloadTile(),
+                    _Tile(
+                      key: const Key('change_pin_tile'),
+                      icon: Icons.lock_outline,
+                      title: 'تغيير الرمز السري',
+                      onTap: () => context.push('/parent/pin'),
+                    ),
+                    _Tile(
+                      key: const Key('ramadan_start_tile'),
+                      icon: Icons.nightlight_round,
+                      title: 'أول أيام رمضان',
+                      subtitle: gregorianLabel(
+                          ref.watch(ramadanStartProvider).valueOrNull ??
+                              Ramadan.expectedStart),
+                      onTap: () => _pickRamadanStart(context, ref),
+                    ),
+                    _Tile(
+                      key: const Key('hijri_offset_tile'),
+                      icon: Icons.event_note_outlined,
+                      title: 'التاريخ الهجري للمناسبات',
+                      subtitle:
+                          'اليوم: ${OccasionCalendar.today(ref.watch(hijriOffsetProvider).valueOrNull ?? 0)?.label ?? '—'}',
+                      onTap: () => pickHijriOffset(context, ref),
+                    ),
                   ],
                 ),
-                const SizedBox(height: 6),
-                _Tile(
-                  key: const Key('sources_tile'),
-                  icon: Icons.fact_check_outlined,
-                  title: 'سجل المصادر وحالة المراجعة',
-                  subtitle: 'مصدر كل درس، وهل راجعه المراجع الشرعي',
-                  onTap: () => context.push('/parent/sources'),
-                ),
-                const _Tile(
-                  key: Key('tafsir_source'),
-                  icon: Icons.auto_stories_outlined,
-                  title: 'معاني الآيات (للناشئة والمراهقين)',
-                  subtitle:
-                      'التفسير الميسّر، مجمع الملك فهد لطباعة المصحف الشريف، منقول حرفيًا عبر AlQuran Cloud لسور المنهج.',
-                ),
-                const _Tile(
-                  icon: Icons.balance_outlined,
-                  title: 'الخلاف الفقهي',
-                  subtitle:
-                      'نقتصر على ما اتُّفق عليه وما ثبت بمصدره، ولا ندخل في المسائل الخلافية مع الصغار. وكل الدروس الدينية راجعها مراجع شرعي قبل نشرها.',
-                ),
-                const _Tile(
-                  key: Key('voices_credit'),
-                  icon: Icons.record_voice_over_outlined,
-                  title: 'الأصوات',
-                  subtitle:
-                      'تلاوة القرآن بصوت الشيخ محمد أيوب. أصوات الدروس والأسئلة وراوي القصص مولّدة بتقنية ElevenLabs.',
-                ),
-              ],
-            ),
-          ),
-          const ParentHeading('🔒', 'الخصوصية'),
-          const ParentCard(
-            child: Text(
-                '• لا إعلانات ولا تتبّع ولا أدوات تحليل.\n'
-                '• نحفظ لقب الطفل (لا اسمه الحقيقي) وشهر ميلاده وسنته وتقدّمه في الدروس فقط.\n'
-                '• تسجيلات «سمّعني» وما يكتبه الطفل في دفتره وأسئلته لك وردودك عليها تبقى على هذا الهاتف فقط ولا تُرفع لأي مكان، وتُحذف مع ملف الطفل.\n'
-                '• لا موقع دقيق ولا صور ولا كاميرا ولا معرّفات جهاز.\n'
-                '• حساب ولي الأمر هو الأساس، وإعدادات الطفل خلف رمزك السري.',
-                key: Key('privacy_summary')),
-          ),
-          const ParentHeading('👤', 'الحساب'),
-          ParentCard(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                ref.watch(accountProvider).maybeWhen(
-                      data: (a) => Text(a == null
-                          ? 'لا يوجد حساب'
-                          : a.isLocal
-                              ? 'وضع تجريبي على هذا الجهاز: ${a.email ?? ''}'
-                              : 'مسجّل الدخول: ${a.email ?? ''}'),
-                      orElse: () => const SizedBox.shrink(),
+              ),
+              const ParentHeading('📚', 'المنهج ومصادره'),
+              ParentCard(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                        'مسار واحد من سنتين إلى 14 سنة. العمر يحدد شكل التطبيق، واختبار قصير يحدد نقطة البداية، ويمكنك تغيير الفئة من لوحتك في أي وقت.'),
+                    const SizedBox(height: 10),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        for (final b in AgeBand.values) _BandPill(band: b),
+                      ],
                     ),
-                _Tile(
-                  key: const Key('sign_out'),
-                  icon: Icons.logout,
-                  title: 'تسجيل الخروج',
-                  onTap: () => _signOut(context, ref),
+                    const SizedBox(height: 6),
+                    _Tile(
+                      key: const Key('sources_tile'),
+                      icon: Icons.fact_check_outlined,
+                      title: 'سجل المصادر وحالة المراجعة',
+                      subtitle: 'مصدر كل درس، وهل راجعه المراجع الشرعي',
+                      onTap: () => context.push('/parent/sources'),
+                    ),
+                    const _Tile(
+                      key: Key('tafsir_source'),
+                      icon: Icons.auto_stories_outlined,
+                      title: 'معاني الآيات (للناشئة والمراهقين)',
+                      subtitle:
+                          'التفسير الميسّر، مجمع الملك فهد لطباعة المصحف الشريف، منقول حرفيًا عبر AlQuran Cloud لسور المنهج.',
+                    ),
+                    const _Tile(
+                      icon: Icons.balance_outlined,
+                      title: 'الخلاف الفقهي',
+                      subtitle:
+                          'نقتصر على ما اتُّفق عليه وما ثبت بمصدره، ولا ندخل في المسائل الخلافية مع الصغار. وكل الدروس الدينية راجعها مراجع شرعي قبل نشرها.',
+                    ),
+                    const _Tile(
+                      key: Key('voices_credit'),
+                      icon: Icons.record_voice_over_outlined,
+                      title: 'الأصوات',
+                      subtitle:
+                          'تلاوة القرآن بصوت الشيخ محمد أيوب. أصوات الدروس والأسئلة وراوي القصص مولّدة بتقنية ElevenLabs.',
+                    ),
+                  ],
                 ),
-                _Tile(
-                  key: const Key('delete_account'),
-                  icon: Icons.delete_forever_outlined,
-                  title: 'حذف الحساب وكل البيانات',
-                  onTap: () => _deleteAccount(context, ref),
+              ),
+              const ParentHeading('🔒', 'الخصوصية'),
+              const ParentCard(
+                child: Text(
+                    '• لا إعلانات ولا تتبّع ولا أدوات تحليل.\n'
+                    '• نحفظ لقب الطفل (لا اسمه الحقيقي) وشهر ميلاده وسنته وتقدّمه في الدروس فقط.\n'
+                    '• تسجيلات «سمّعني» وما يكتبه الطفل في دفتره وأسئلته لك وردودك عليها تبقى على هذا الهاتف فقط ولا تُرفع لأي مكان، وتُحذف مع ملف الطفل.\n'
+                    '• لا موقع دقيق ولا صور ولا كاميرا ولا معرّفات جهاز.\n'
+                    '• حساب ولي الأمر هو الأساس، وإعدادات الطفل خلف رمزك السري.',
+                    key: Key('privacy_summary')),
+              ),
+              const ParentHeading('👤', 'الحساب'),
+              ParentCard(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    ref.watch(accountProvider).maybeWhen(
+                          data: (a) => Text(a == null
+                              ? 'لا يوجد حساب'
+                              : a.isLocal
+                                  ? 'وضع تجريبي على هذا الجهاز: ${a.email ?? ''}'
+                                  : 'مسجّل الدخول: ${a.email ?? ''}'),
+                          orElse: () => const SizedBox.shrink(),
+                        ),
+                    _Tile(
+                      key: const Key('sign_out'),
+                      icon: Icons.logout,
+                      title: 'تسجيل الخروج',
+                      onTap: () => _signOut(context, ref),
+                    ),
+                    _Tile(
+                      key: const Key('delete_account'),
+                      icon: Icons.delete_forever_outlined,
+                      title: 'حذف الحساب وكل البيانات',
+                      onTap: () => _deleteAccount(context, ref),
+                    ),
+                  ],
                 ),
-              ],
-            ),
-          ),
-          const ParentHeading('📝', 'للمراجع الشرعي'),
-          ParentCard(
-            child: Column(
-              children: [
-                _Tile(
-                  key: const Key('story_drafts_tile'),
-                  icon: Icons.menu_book_outlined,
-                  title: 'القصص ومسوداتها',
-                  onTap: () => context.push('/parent/stories'),
+              ),
+              const ParentHeading('📝', 'للمراجع الشرعي'),
+              ParentCard(
+                child: Column(
+                  children: [
+                    _Tile(
+                      key: const Key('story_drafts_tile'),
+                      icon: Icons.menu_book_outlined,
+                      title: 'القصص ومسوداتها',
+                      onTap: () => context.push('/parent/stories'),
+                    ),
+                    _Tile(
+                      key: const Key('occasion_drafts_tile'),
+                      icon: Icons.celebration_outlined,
+                      title: 'المناسبات ومسوداتها',
+                      onTap: () => context.push('/parent/occasions'),
+                    ),
+                  ],
                 ),
-                _Tile(
-                  key: const Key('occasion_drafts_tile'),
-                  icon: Icons.celebration_outlined,
-                  title: 'المناسبات ومسوداتها',
-                  onTap: () => context.push('/parent/occasions'),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
+              ),
+            ],
+          )),
     );
   }
 }

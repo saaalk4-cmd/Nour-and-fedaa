@@ -6,6 +6,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/brand_mark.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/emoji3d.dart';
+import '../../core/widgets/steady_list.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/world_sky.dart';
 import '../../data/models/child.dart';
@@ -28,10 +29,15 @@ import 'track_progress.dart';
 
 /// رئيسية المراهقين (12–14): بسيطة وراقية، قوائم ونسب بلا رسوم طفولية.
 class TeenHome extends StatelessWidget {
-  const TeenHome({super.key, required this.child, required this.enabled});
+  const TeenHome(
+      {super.key,
+      required this.child,
+      required this.enabled,
+      this.ready = true});
 
   final Child child;
   final Map<String, bool> enabled;
+  final bool ready;
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +55,7 @@ class TeenHome extends StatelessWidget {
         part: part,
         child: SafeArea(
           bottom: false,
-          child: ListView(
+          child: SteadyList(
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 110),
             children: [
               Row(
@@ -72,114 +78,116 @@ class TeenHome extends StatelessWidget {
               const SizedBox(height: 4),
               DayGreetingLine(color: ink),
               const SizedBox(height: 14),
-              const TodaySessionCard(),
-              // مكانهما محفوظ حين يغيبان، فلا يُبنى ما تحتهما من جديد إن ظهرا.
-              part.dark
-                  ? const ListeningTile(margin: EdgeInsets.only(bottom: 14))
-                  : const SizedBox.shrink(),
-              const PrayerTodayCard(),
-              FridayChallenge.isFriday()
-                  ? const FridayChallengeCard()
-                  : const SizedBox.shrink(),
-              const RamadanCard(),
-              const OccasionCard(),
-              const ReviewTodayCard(),
-              const TeenGrowthCards(),
-              FamilyChallengeCard(dark: dark),
-              Consumer(builder: (context, ref, _) {
-                final next = ref.watch(nextLessonProvider).valueOrNull;
-                if (next?.nothing ?? false) return const SizedBox.shrink();
-                final status = next == null
-                    ? ''
-                    : next.lesson?.title ?? 'أكملت كل الدروس الإضافية';
-                return _Card(
-                  key: const Key('extra_lesson'),
-                  onTap: () => openNextLesson(context, ref),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text('درس إضافي',
-                          style: TextStyle(
-                              color: AppColors.navy,
-                              fontSize: 22,
-                              fontWeight: FontWeight.w800)),
-                      const SizedBox(height: 10),
-                      LinearProgressIndicator(
-                        value: next?.fraction ?? 0,
-                        minHeight: 8,
-                        backgroundColor: const Color(0xFFEBDDBE),
-                        color: AppColors.gold,
-                      ),
-                      const SizedBox(height: 8),
-                      Text(status,
-                          key: const Key('teen_next_status'),
-                          style: TextStyle(
-                              color: AppColors.navy.withValues(alpha: 0.7))),
-                    ],
-                  ),
-                );
-              }),
-              const SizedBox(height: 22),
-              Text('مساراتي',
-                  style: TextStyle(
-                      color: dark ? AppColors.gold : AppColors.navy,
-                      fontSize: 20,
-                      fontWeight: FontWeight.w800)),
-              const SizedBox(height: 10),
-              Consumer(builder: (context, ref, _) {
-                final done = ref.watch(trackProgressProvider).valueOrNull;
-                return Column(
-                  children: [
-                    for (final t in tracks)
-                      _Track(
-                        key: Key('track_${t.id}'),
-                        section: t,
-                        done: done?[t.id],
-                        dark: dark,
-                        ink: ink,
-                      ),
-                  ],
-                );
-              }),
-              const SizedBox(height: 8),
-              Consumer(builder: (context, ref, _) {
-                final box =
-                    ref.watch(questionBoxProvider(child.id)).valueOrNull ??
-                        const QuestionBox([]);
-                return _Card(
-                  key: const Key('open_ask'),
-                  onTap: () => context.push('/ask'),
-                  child: Row(
-                    children: [
-                      Icon(
-                          box.news == 0
-                              ? Icons.chat_bubble_outline
-                              : Icons.mark_chat_unread_outlined,
-                          color: AppColors.navy),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text('اسأل ولي أمرك',
-                                style: TextStyle(
-                                    color: AppColors.navy,
-                                    fontSize: 20,
-                                    fontWeight: FontWeight.w800)),
-                            Text(box.line,
-                                style: TextStyle(
-                                    color:
-                                        AppColors.navy.withValues(alpha: 0.7),
-                                    fontWeight: box.news == 0
-                                        ? FontWeight.w400
-                                        : FontWeight.w800)),
-                          ],
+              if (ready) ...[
+                const TodaySessionCard(),
+                // مكانهما محفوظ حين يغيبان، فلا يُبنى ما تحتهما من جديد إن ظهرا.
+                part.dark
+                    ? const ListeningTile(margin: EdgeInsets.only(bottom: 14))
+                    : const SizedBox.shrink(),
+                const PrayerTodayCard(),
+                FridayChallenge.isFriday()
+                    ? const FridayChallengeCard()
+                    : const SizedBox.shrink(),
+                const RamadanCard(),
+                const OccasionCard(),
+                const ReviewTodayCard(),
+                const TeenGrowthCards(),
+                FamilyChallengeCard(dark: dark),
+                Consumer(builder: (context, ref, _) {
+                  final next = ref.watch(nextLessonProvider).valueOrNull;
+                  if (next?.nothing ?? false) return const SizedBox.shrink();
+                  final status = next == null
+                      ? ''
+                      : next.lesson?.title ?? 'أكملت كل الدروس الإضافية';
+                  return _Card(
+                    key: const Key('extra_lesson'),
+                    onTap: () => openNextLesson(context, ref),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text('درس إضافي',
+                            style: TextStyle(
+                                color: AppColors.navy,
+                                fontSize: 22,
+                                fontWeight: FontWeight.w800)),
+                        const SizedBox(height: 10),
+                        LinearProgressIndicator(
+                          value: next?.fraction ?? 0,
+                          minHeight: 8,
+                          backgroundColor: const Color(0xFFEBDDBE),
+                          color: AppColors.gold,
                         ),
-                      ),
+                        const SizedBox(height: 8),
+                        Text(status,
+                            key: const Key('teen_next_status'),
+                            style: TextStyle(
+                                color: AppColors.navy.withValues(alpha: 0.7))),
+                      ],
+                    ),
+                  );
+                }),
+                const SizedBox(height: 22),
+                Text('مساراتي',
+                    style: TextStyle(
+                        color: dark ? AppColors.gold : AppColors.navy,
+                        fontSize: 20,
+                        fontWeight: FontWeight.w800)),
+                const SizedBox(height: 10),
+                Consumer(builder: (context, ref, _) {
+                  final done = ref.watch(trackProgressProvider).valueOrNull;
+                  return Column(
+                    children: [
+                      for (final t in tracks)
+                        _Track(
+                          key: Key('track_${t.id}'),
+                          section: t,
+                          done: done?[t.id],
+                          dark: dark,
+                          ink: ink,
+                        ),
                     ],
-                  ),
-                );
-              }),
+                  );
+                }),
+                const SizedBox(height: 8),
+                Consumer(builder: (context, ref, _) {
+                  final box =
+                      ref.watch(questionBoxProvider(child.id)).valueOrNull ??
+                          const QuestionBox([]);
+                  return _Card(
+                    key: const Key('open_ask'),
+                    onTap: () => context.push('/ask'),
+                    child: Row(
+                      children: [
+                        Icon(
+                            box.news == 0
+                                ? Icons.chat_bubble_outline
+                                : Icons.mark_chat_unread_outlined,
+                            color: AppColors.navy),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text('اسأل ولي أمرك',
+                                  style: TextStyle(
+                                      color: AppColors.navy,
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.w800)),
+                              Text(box.line,
+                                  style: TextStyle(
+                                      color:
+                                          AppColors.navy.withValues(alpha: 0.7),
+                                      fontWeight: box.news == 0
+                                          ? FontWeight.w400
+                                          : FontWeight.w800)),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                }),
+              ],
             ],
           ),
         ),

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -94,8 +95,8 @@ void main() {
       expect(_tafsir(112).groupOf(2), (2, 2));
     });
 
-    Future<void> showStep(
-        WidgetTester t, Map<String, dynamic> step, SurahMeanings m) async {
+    Future<void> showStep(WidgetTester t, Map<String, dynamic> step,
+        FutureOr<SurahMeanings> m) async {
       final lesson = Lesson.fromJson({
         'id': 'td',
         'title': 'درس',
@@ -121,8 +122,26 @@ void main() {
         ],
         child: MaterialApp.router(routerConfig: router),
       ));
-      await t.pumpAndSettle();
+      if (m is SurahMeanings) {
+        await t.pumpAndSettle();
+      } else {
+        // دائرة الانتظار تدور ولا تهدأ.
+        for (var i = 0; i < 4; i++) {
+          await t.pump(const Duration(seconds: 5));
+        }
+      }
     }
+
+    testWidgets('the meaning comes with its ayah', (t) async {
+      final arrives = Completer<SurahMeanings>();
+      await showStep(t, ok, arrives.future);
+      final explain = find.byKey(const Key('ayah_explain'));
+      expect(explain, findsNothing);
+      arrives.complete(_tafsir(112));
+      await t.pumpAndSettle();
+      expect(explain, findsOneWidget);
+      expect(find.byKey(const Key('tafsir_meaning')), findsOneWidget);
+    });
 
     testWidgets('the Muyassar text and its source under the explanation',
         (t) async {

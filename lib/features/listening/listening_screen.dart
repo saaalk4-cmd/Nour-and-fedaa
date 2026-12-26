@@ -32,16 +32,13 @@ class _ListeningScreenState extends ConsumerState<ListeningScreen> {
   // حد الوقت اليومي للشاشة، وهذه تُطفأ.
   late final UsagePause _childTime;
 
-  /// يتوقف وحده بعدها.
-  var _minutes = 30;
+  /// يتوقف وحده بعدها. null حتى يُقرأ آخر ما اختير.
+  int? _minutes;
 
   @override
   void initState() {
     super.initState();
     _childTime = ref.read(usagePauseProvider)..hold();
-    ref.read(settingsRepositoryProvider).listeningMinutes().then((m) {
-      if (mounted) setState(() => _minutes = m);
-    });
   }
 
   @override
@@ -66,7 +63,7 @@ class _ListeningScreenState extends ConsumerState<ListeningScreen> {
           : player.resume();
     }
     final (queue, at) = shelf.from(piece);
-    player.play(queue, at: at, stopAfter: Duration(minutes: _minutes));
+    player.play(queue, at: at, stopAfter: Duration(minutes: _minutes!));
   }
 
   @override
@@ -76,6 +73,9 @@ class _ListeningScreenState extends ConsumerState<ListeningScreen> {
     final now = ref.watch(listeningProvider);
     final words = child?.band() != AgeBand.buraem;
     final piece = now.now ?? shelf?.first;
+    final saved = ref.watch(listeningMinutesProvider);
+    if (!saved.isLoading) _minutes ??= saved.valueOrNull ?? 30;
+    final minutes = _minutes;
     return _SleepyLight(
       on: now.step == ListeningStep.playing,
       child: Scaffold(
@@ -89,9 +89,9 @@ class _ListeningScreenState extends ConsumerState<ListeningScreen> {
           title: words ? const Text('ركن الاستماع') : null,
         ),
         body: NightSky(
-          child: shelf == null || piece == null
+          child: shelf == null || piece == null || minutes == null
               ? Center(
-                  child: shelf == null
+                  child: shelf == null || minutes == null
                       ? const CircularProgressIndicator(color: AppColors.gold)
                       : const Mascot(pose: MascotPose.sleep))
               : words
@@ -113,7 +113,7 @@ class _ListeningScreenState extends ConsumerState<ListeningScreen> {
                         const SizedBox(height: 16),
                         _StopTime(
                             until: now.running ? now.until : null,
-                            minutes: _minutes,
+                            minutes: minutes,
                             onPick: _stopAfter),
                         if (shelf.stories.isNotEmpty)
                           _Shelf(

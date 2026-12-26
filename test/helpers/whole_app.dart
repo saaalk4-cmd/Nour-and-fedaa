@@ -69,12 +69,15 @@ class TodayUsage extends UsageRepository {
   Future<int> secondsOn(int childId, DateTime day) async => today;
 }
 
+/// ما أخّره [WatchedApp.delay] عن الشاشات: حُسب، ولا يُنتظر.
+const _heldBack = 'held back';
+
 /// ما يُحسب الآن من بيانات التطبيق، وما أُعيد حسابه.
 class Work extends ProviderObserver {
   final now = <ProviderBase<Object?>>{}, again = <ProviderBase<Object?>>{};
 
   void _see(ProviderBase<Object?> provider, Object? value) =>
-      value is AsyncValue && value.isLoading
+      value is AsyncValue && value.isLoading && provider.name != _heldBack
           ? now.add(provider)
           : now.remove(provider);
 
@@ -96,7 +99,53 @@ class Work extends ProviderObserver {
       now.remove(provider);
 }
 
-late ProviderContainer app;
+// ignore: subtype_of_sealed_class
+/// التطبيق، وما تسأل عنه شاشاته، وما يتأخر عنها. كل ما تراقبه شاشة تسأل عنه
+/// [listen].
+class WatchedApp extends ProviderContainer {
+  WatchedApp({super.overrides, super.observers});
+
+  /// ما سألت عنه الشاشات من بيانات تُنتظر.
+  final asked = <ProviderBase<Object?>>{};
+
+  var _late = <ProviderListenable<Object?>>{};
+  var _come = StateProvider((_) => true);
+
+  /// لا يصل إلى الشاشات من [late] شيء حتى [arrive]، ولو كان جاهزًا.
+  void delay(Set<ProviderBase<Object?>> late) {
+    _late = late;
+    _come = StateProvider((_) => false);
+  }
+
+  void arrive() {
+    _late = {};
+    read(_come.notifier).state = true;
+  }
+
+  @override
+  ProviderSubscription<T> listen<T>(ProviderListenable<T> provider,
+      void Function(T? previous, T next) listener,
+      {bool fireImmediately = false,
+      void Function(Object error, StackTrace stackTrace)? onError}) {
+    final come = _come;
+    final heard = super.listen(
+        _late.contains(provider)
+            ? Provider.autoDispose<T>((ref) {
+                final now = ref.watch(provider);
+                return ref.watch(come) ? now : const AsyncLoading<Never>() as T;
+              }, name: _heldBack)
+            : provider,
+        listener,
+        fireImmediately: fireImmediately,
+        onError: onError);
+    if (heard.read() is AsyncValue) {
+      asked.add(provider as ProviderBase<Object?>);
+    }
+    return heard;
+  }
+}
+
+late WatchedApp app;
 late FakePhoneAudio phone;
 late TodayUsage usage;
 late Work work;
@@ -213,7 +262,7 @@ Future<void> openApp(WidgetTester t, int age, DateTime at,
   phone = FakePhoneAudio();
   usage = TodayUsage()..today = used;
   work = Work();
-  app = ProviderContainer(observers: [
+  app = WatchedApp(observers: [
     work
   ], overrides: [
     quranSourceProvider.overrideWithValue(_Quran()),
@@ -249,9 +298,9 @@ Future<void> openApp(WidgetTester t, int age, DateTime at,
   await settle(t);
 }
 
-/// يلعب الطفل درس [id] كله، ويعود إلى الشاشة التي فتحه منها. و[hurried] لا ينتظر:
-/// يخرج من شاشة النجوم أول ما تظهر، والحفظ لم ينتهِ. و[seen] يُنادى عند كل ما يتغيّر
-/// أمام الطفل: الخطوة، ثم خطؤه فيها، ثم حلّها، حتى النجوم.
+/// يلعب الطفل درس [id] كله، ويعود إلى الشاشة التي فتحه منها. و[hurried] لا ينتظر
+/// نجومه: يرجع بعد آخر خطوة، والحفظ لم ينتهِ. و[seen] يُنادى عند كل ما يتغيّر أمام
+/// الطفل: الخطوة، ثم خطؤه فيها، ثم حلّها، حتى النجوم.
 Future<void> playLesson(WidgetTester t, String id,
     {bool hurried = false, Future<void> Function(String at)? seen}) async {
   // على الهاتف الصغير قد يكون الزر تحت آخر الشاشة.
@@ -271,6 +320,11 @@ Future<void> playLesson(WidgetTester t, String id,
   final lesson = (await t.runAsync(() => app.read(lessonProvider(id).future)))!;
   for (final (i, step) in lesson.steps.indexed) {
     final at = '$id، الخطوة ${i + 1} (${step.type.name})';
+    // النجوم تظهر بعد الحفظ.
+    if (step.type == StepType.reward && !hurried) {
+      await sees(t, key('finish_button'));
+      await settle(t);
+    }
     await seen?.call(at);
     switch (step.type) {
       case StepType.listen:
@@ -310,11 +364,14 @@ Future<void> playLesson(WidgetTester t, String id,
       case StepType.hadith || StepType.ayah || StepType.read:
         break;
       case StepType.reward:
-        await tap('finish_button');
         if (hurried) {
           // أُغلقت الشاشة قبل أن يردّ الحفظ.
+          expect(key('finish_button'), findsNothing);
+          await t.binding.handlePopRoute();
           await t.pump();
           await t.pump(const Duration(seconds: 1));
+        } else {
+          await tap('finish_button');
         }
         // حتى يصل ما حُفظ إلى الشاشات التي تحت الدرس.
         await until(t, () => work.again.contains(selectedChildProvider));

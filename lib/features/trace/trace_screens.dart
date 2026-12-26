@@ -16,6 +16,7 @@ import '../../core/widgets/stars_won.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/text_fit.dart';
+import '../../core/widgets/when_ready.dart';
 import '../../data/lesson_audio.dart';
 import '../../data/providers.dart';
 import '../../domain/age_band.dart';
@@ -141,33 +142,6 @@ class GlyphShape {
 final glyphShapeProvider = FutureProvider.family<GlyphShape, String>(
     (ref, letter) => GlyphShape.build(letter));
 
-/// يقرأ ويحفظ دفتر الحروف للطفل (على الجهاز فقط).
-mixin _TraceStore<T extends ConsumerStatefulWidget> on ConsumerState<T> {
-  TraceBook? book;
-  int? _loadedFor;
-
-  void loadBookFor(int? childId) {
-    if (childId == null || childId == _loadedFor) return;
-    _loadedFor = childId;
-    ref
-        .read(settingsRepositoryProvider)
-        .read(TraceBook.key(childId))
-        .then(TraceBook.decode)
-        .catchError((Object _) => const TraceBook())
-        .then((b) {
-      if (mounted && _loadedFor == childId) setState(() => book = b);
-    });
-  }
-
-  void saveBook(int childId, TraceBook b) {
-    setState(() => book = b);
-    ref
-        .read(settingsRepositoryProvider)
-        .write(TraceBook.key(childId), b.encode())
-        .catchError((Object _) {});
-  }
-}
-
 /// مدخل «اكتب الحروف» في قسم العربية.
 class TraceEntryTile extends StatelessWidget {
   const TraceEntryTile({super.key, this.compact = false});
@@ -211,28 +185,22 @@ class TraceEntryTile extends StatelessWidget {
 }
 
 /// «اكتب الحروف»: الحروف الثمانية والعشرون، وعلى كل حرف نجومه.
-class TraceLettersScreen extends ConsumerStatefulWidget {
+class TraceLettersScreen extends ConsumerWidget {
   const TraceLettersScreen({super.key});
 
-  @override
-  ConsumerState<TraceLettersScreen> createState() => _LettersState();
-}
-
-class _LettersState extends ConsumerState<TraceLettersScreen> with _TraceStore {
-  Future<void> _open(int i, int childId) async {
+  Future<void> _open(BuildContext context, WidgetRef ref, int i) async {
     Sfx.play(SfxSound.tap);
     await context.push('/trace/$i');
     // نعيد القراءة لتظهر النجوم الجديدة.
-    _loadedFor = null;
-    if (mounted) loadBookFor(childId);
+    if (context.mounted) ref.invalidate(savedForChildProvider(TraceBook.key));
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final child = ref.watch(selectedChildProvider).valueOrNull;
-    loadBookFor(child?.id);
+    final saved = savedForChildProvider(TraceBook.key);
     final textFree = child?.band() == AgeBand.buraem;
-    final b = book ?? const TraceBook();
+    final b = TraceBook.decode(ref.watch(saved).valueOrNull?.$2);
     return Scaffold(
       backgroundColor: const Color(0xFFFFF6E6),
       appBar: AppBar(
@@ -241,34 +209,37 @@ class _LettersState extends ConsumerState<TraceLettersScreen> with _TraceStore {
         foregroundColor: AppColors.navy,
         title: textFree ? null : const Text('اكتب الحروف'),
       ),
-      body: CustomScrollView(
-        slivers: [
-          SliverPadding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-            sliver: SliverToBoxAdapter(
-              child: _Header(done: b.done, textFree: textFree),
-            ),
-          ),
-          SliverPadding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 24)
-                .clearOfSystemBar(context),
-            sliver: SliverGrid.count(
-              crossAxisCount: 4,
-              mainAxisSpacing: 12,
-              crossAxisSpacing: 12,
-              childAspectRatio: 0.82,
-              children: [
-                for (var i = 0; i < arabicLetters.length; i++)
-                  _LetterTile(
-                    index: i,
-                    stars: b.starsOf(arabicLetters[i]),
-                    onTap: child == null ? null : () => _open(i, child.id),
-                  ),
-              ],
-            ),
-          ),
-        ],
-      ),
+      body: WhenReady(
+          data: [saved],
+          child: CustomScrollView(
+            slivers: [
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                sliver: SliverToBoxAdapter(
+                  child: _Header(done: b.done, textFree: textFree),
+                ),
+              ),
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 24)
+                    .clearOfSystemBar(context),
+                sliver: SliverGrid.count(
+                  crossAxisCount: 4,
+                  mainAxisSpacing: 12,
+                  crossAxisSpacing: 12,
+                  childAspectRatio: 0.82,
+                  children: [
+                    for (var i = 0; i < arabicLetters.length; i++)
+                      _LetterTile(
+                        index: i,
+                        stars: b.starsOf(arabicLetters[i]),
+                        onTap:
+                            child == null ? null : () => _open(context, ref, i),
+                      ),
+                  ],
+                ),
+              ),
+            ],
+          )),
     );
   }
 }
@@ -407,8 +378,9 @@ class TraceLetterScreen extends ConsumerStatefulWidget {
   ConsumerState<TraceLetterScreen> createState() => _TraceLetterState();
 }
 
-class _TraceLetterState extends ConsumerState<TraceLetterScreen>
-    with _TraceStore {
+class _TraceLetterState extends ConsumerState<TraceLetterScreen> {
+  /// null حتى تُقرأ نجوم حروفه.
+  TraceBook? _book;
   late int _i = widget.index.clamp(0, arabicLetters.length - 1);
   final _strokes = <List<Offset>>[];
   TraceAttempt? _attempt;
@@ -483,10 +455,14 @@ class _TraceLetterState extends ConsumerState<TraceLetterScreen>
     _stars = a.stars;
     Sfx.play(SfxSound.cheer);
     if (childId != null) {
-      saveBook(childId, (book ?? const TraceBook()).record(_letter, _stars));
-    } else {
-      setState(() {});
+      final book = _book!.record(_letter, _stars);
+      _book = book;
+      ref
+          .read(settingsRepositoryProvider)
+          .write(TraceBook.key(childId), book.encode())
+          .catchError((Object _) {});
     }
+    setState(() {});
   }
 
   void _clear() {
@@ -519,7 +495,9 @@ class _TraceLetterState extends ConsumerState<TraceLetterScreen>
   @override
   Widget build(BuildContext context) {
     final child = ref.watch(selectedChildProvider).valueOrNull;
-    loadBookFor(child?.id);
+    final kept = ref.watch(savedForChildProvider(TraceBook.key));
+    if (!kept.isLoading) _book ??= TraceBook.decode(kept.valueOrNull?.$2);
+    final book = _book;
     final textFree = child?.band() == AgeBand.buraem;
     final shape = ref.watch(glyphShapeProvider(_letter)).valueOrNull;
     final ink = inkFor(_i);
@@ -527,7 +505,6 @@ class _TraceLetterState extends ConsumerState<TraceLetterScreen>
     final progress = a == null
         ? 0.0
         : (a.coverage / TraceAttempt.passCoverage).clamp(0.0, 1.0);
-    final best = (book ?? const TraceBook()).starsOf(_letter);
     _sayOnce();
     return Scaffold(
       backgroundColor: const Color(0xFFFFF6E6),
@@ -537,84 +514,87 @@ class _TraceLetterState extends ConsumerState<TraceLetterScreen>
         foregroundColor: AppColors.navy,
         title: textFree ? null : Text('اكتب حرف ال${arabicLetterNames[_i]}'),
       ),
-      body: ConfettiBurst(
-        key: ValueKey('trace_confetti_${_i}_$_stars'),
-        play: _stars > 0,
-        child: SafeArea(
-          top: false,
-          child: LayoutBuilder(builder: (context, box) {
-            // اللوحة مربعة بأكبر حجم يترك مكانًا للأزرار تحتها، ولجملة
-            // الفانوس التي تطول سطرًا مع الخط الكبير.
-            final reserve = 270 + 80 * max(0, textGrowth(context) - 1);
-            final side = min(box.maxWidth - 32, box.maxHeight - reserve)
-                .clamp(160.0, 560.0);
-            return Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                _Hint(done: _stars > 0, textFree: textFree, onSpeak: _say),
-                const SizedBox(height: 8),
-                Center(
-                  child: _Paper(
-                    side: side,
-                    child: shape == null
-                        ? const Center(child: CircularProgressIndicator())
-                        : Listener(
-                            key: const Key('trace_canvas'),
-                            behavior: HitTestBehavior.opaque,
-                            onPointerDown: (e) => _down(e, side, shape),
-                            onPointerMove: (e) => _move(e, side),
-                            onPointerUp: (e) => _up(e, child?.id),
-                            onPointerCancel: (e) => _up(e, child?.id),
-                            child: Stack(
-                              children: [
-                                RepaintBoundary(
-                                  child: CustomPaint(
-                                    size: Size.square(side),
-                                    painter: _GlyphPainter(shape),
+      body: book == null
+          ? const Center(child: CircularProgressIndicator())
+          : ConfettiBurst(
+              key: ValueKey('trace_confetti_${_i}_$_stars'),
+              play: _stars > 0,
+              child: SafeArea(
+                top: false,
+                child: LayoutBuilder(builder: (context, box) {
+                  // اللوحة مربعة بأكبر حجم يترك مكانًا للأزرار تحتها، ولجملة
+                  // الفانوس التي تطول سطرًا مع الخط الكبير.
+                  final reserve = 270 + 80 * max(0, textGrowth(context) - 1);
+                  final side = min(box.maxWidth - 32, box.maxHeight - reserve)
+                      .clamp(160.0, 560.0);
+                  return Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      _Hint(
+                          done: _stars > 0, textFree: textFree, onSpeak: _say),
+                      const SizedBox(height: 8),
+                      Center(
+                        child: _Paper(
+                          side: side,
+                          child: shape == null
+                              ? const Center(child: CircularProgressIndicator())
+                              : Listener(
+                                  key: const Key('trace_canvas'),
+                                  behavior: HitTestBehavior.opaque,
+                                  onPointerDown: (e) => _down(e, side, shape),
+                                  onPointerMove: (e) => _move(e, side),
+                                  onPointerUp: (e) => _up(e, child?.id),
+                                  onPointerCancel: (e) => _up(e, child?.id),
+                                  child: Stack(
+                                    children: [
+                                      RepaintBoundary(
+                                        child: CustomPaint(
+                                          size: Size.square(side),
+                                          painter: _GlyphPainter(shape),
+                                        ),
+                                      ),
+                                      CustomPaint(
+                                        size: Size.square(side),
+                                        painter: _InkPainter(
+                                          shape: shape,
+                                          strokes: _strokes,
+                                          ink: ink,
+                                          done: _stars > 0,
+                                          rev: _rev,
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ),
-                                CustomPaint(
-                                  size: Size.square(side),
-                                  painter: _InkPainter(
-                                    shape: shape,
-                                    strokes: _strokes,
-                                    ink: ink,
-                                    done: _stars > 0,
-                                    rev: _rev,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                  ),
-                ),
-                const SizedBox(height: 14),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24),
-                  child: _stars > 0
-                      ? _DonePanel(
-                          stars: _stars,
-                          textFree: textFree,
-                          last: _i == arabicLetters.length - 1,
-                          onNext: () => _go(_i + 1),
-                          onAgain: _clear,
-                        )
-                      : _Controls(
-                          progress: progress,
-                          best: best,
-                          ink: ink,
-                          canPrev: _i > 0,
-                          canNext: _i < arabicLetters.length - 1,
-                          onPrev: () => _go(_i - 1),
-                          onNext: () => _go(_i + 1),
-                          onClear: _strokes.isEmpty ? null : _clear,
                         ),
-                ),
-              ],
-            );
-          }),
-        ),
-      ),
+                      ),
+                      const SizedBox(height: 14),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 24),
+                        child: _stars > 0
+                            ? _DonePanel(
+                                stars: _stars,
+                                textFree: textFree,
+                                last: _i == arabicLetters.length - 1,
+                                onNext: () => _go(_i + 1),
+                                onAgain: _clear,
+                              )
+                            : _Controls(
+                                progress: progress,
+                                best: book.starsOf(_letter),
+                                ink: ink,
+                                canPrev: _i > 0,
+                                canNext: _i < arabicLetters.length - 1,
+                                onPrev: () => _go(_i - 1),
+                                onNext: () => _go(_i + 1),
+                                onClear: _strokes.isEmpty ? null : _clear,
+                              ),
+                      ),
+                    ],
+                  );
+                }),
+              ),
+            ),
     );
   }
 }

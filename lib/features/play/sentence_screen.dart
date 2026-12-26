@@ -108,8 +108,7 @@ class _SentenceState extends ConsumerState<SentenceGameScreen> {
   late final LessonAudio _audio;
   StreamSubscription<Duration>? _progress;
   SentenceRound? _round;
-  SentenceBook _book = const SentenceBook();
-  int? _loadedFor;
+  SentenceBook? _book;
 
   /// عدد الهزّات لكل كلمة: كل لمسة خطأ هزّة جديدة.
   final _shakes = <int, int>{};
@@ -160,19 +159,6 @@ class _SentenceState extends ConsumerState<SentenceGameScreen> {
   /// جملة جديدة تبدأ من أعلى الصفحة وصورتها ظاهرة.
   void _toTop() {
     if (_scroll.hasClients) _scroll.jumpTo(0);
-  }
-
-  void _load(int childId) {
-    if (_loadedFor == childId) return;
-    _loadedFor = childId;
-    ref
-        .read(settingsRepositoryProvider)
-        .read(SentenceBook.key(childId))
-        .then(SentenceBook.decode)
-        .catchError((Object _) => const SentenceBook())
-        .then((b) {
-      if (mounted && _loadedFor == childId) setState(() => _book = b);
-    });
   }
 
   SentenceRound _deal(SentenceBank bank, SentenceLevel l,
@@ -255,7 +241,7 @@ class _SentenceState extends ConsumerState<SentenceGameScreen> {
         if (r.done) {
           Sfx.play(SfxSound.cheer);
           if (childId != null) {
-            final book = _book.record(r.level, r.stars);
+            final book = _book!.record(r.level, r.stars);
             _book = book;
             ref
                 .read(settingsRepositoryProvider)
@@ -269,11 +255,11 @@ class _SentenceState extends ConsumerState<SentenceGameScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final kid = ref.watch(selectedChildProvider);
+    final kept = ref.watch(savedForChildProvider(SentenceBook.key));
     final bank = ref.watch(sentenceBankProvider);
     const bar = _Bar();
-    // المستوى الأول حسب العمر، فننتظر معرفة الطفل والجمل قبل أول دور.
-    if ((kid.isLoading && !kid.hasValue) ||
+    // المستوى الأول حسب العمر، وعليه نجومه من قبل: ننتظرهما والجمل قبل أول دور.
+    if ((_book == null && kept.isLoading) ||
         (bank.isLoading && !bank.hasValue)) {
       return const Scaffold(
         backgroundColor: _paper,
@@ -289,8 +275,8 @@ class _SentenceState extends ConsumerState<SentenceGameScreen> {
         body: Center(child: Text('تعذّر تحميل الجمل')),
       );
     }
-    final child = kid.valueOrNull;
-    if (child != null) _load(child.id);
+    final (child, saved) = kept.valueOrNull ?? (null, null);
+    final book = _book ??= SentenceBook.decode(saved);
     final r = _round ??= _deal(b, sentenceLevelFor(child?.band()));
     final done = r.sentenceDone;
     // رتّبها الطفل ترتيبًا صحيحًا آخر: تبقى جملته، وتحتها الترتيب الأول بصوته.
@@ -314,7 +300,7 @@ class _SentenceState extends ConsumerState<SentenceGameScreen> {
                         child: _LevelChip(
                           level: l,
                           selected: l == r.level,
-                          stars: _book.starsOf(l),
+                          stars: book.starsOf(l),
                           onTap: () => _start(b, l),
                         ),
                       ),

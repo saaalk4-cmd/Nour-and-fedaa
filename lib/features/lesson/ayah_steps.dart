@@ -7,6 +7,7 @@ import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/more_below.dart';
 import '../../core/widgets/sound_ring.dart';
 import '../../core/widgets/text_fit.dart';
+import '../../core/widgets/when_ready.dart';
 import '../../data/providers.dart';
 import '../../data/quran/quran_player.dart';
 import '../../data/quran/quran_source.dart';
@@ -265,52 +266,60 @@ class AyahStepView extends StatelessWidget {
       child: Column(
         children: [
           Expanded(
-            child: MoreBelow(
-                child: ListView(
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
-              children: [
-                AyahCard(step: step),
-                const SizedBox(height: 14),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    const Mascot(size: 64, pose: MascotPose.explain),
-                    const SizedBox(width: 6),
-                    Expanded(
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 16, vertical: 12),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: const BorderRadiusDirectional.only(
-                            topStart: Radius.circular(22),
-                            topEnd: Radius.circular(22),
-                            bottomEnd: Radius.circular(22),
-                            bottomStart: Radius.circular(6),
-                          ).resolve(Directionality.of(context)),
-                          boxShadow: [
-                            BoxShadow(
-                                color: AppColors.navy.withValues(alpha: 0.08),
-                                blurRadius: 10,
-                                offset: const Offset(0, 4)),
-                          ],
-                        ),
-                        child: Text(step.prompt!,
-                            key: const Key('ayah_explain'),
-                            style: t.titleLarge
-                                ?.copyWith(color: AppColors.navy, height: 1.6)),
-                      ),
-                    ),
-                  ],
-                ),
-                if (step.meaning) ...[
-                  const SizedBox(height: 14),
-                  TafsirMeaningCard(surah: step.surah, ayah: step.ayah),
+            // الشرح يظهر مع آيته، فلا تدفعه حين تصل.
+            child: WhenReady(
+                patience: null,
+                data: [
+                  surahProvider(step.surah),
+                  if (step.meaning) meaningsProvider(step.surah),
                 ],
-                const SizedBox(height: 16),
-                const QuranCredit(),
-              ],
-            )),
+                child: MoreBelow(
+                    child: ListView(
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+                  children: [
+                    AyahCard(step: step),
+                    const SizedBox(height: 14),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        const Mascot(size: 64, pose: MascotPose.explain),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 16, vertical: 12),
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: const BorderRadiusDirectional.only(
+                                topStart: Radius.circular(22),
+                                topEnd: Radius.circular(22),
+                                bottomEnd: Radius.circular(22),
+                                bottomStart: Radius.circular(6),
+                              ).resolve(Directionality.of(context)),
+                              boxShadow: [
+                                BoxShadow(
+                                    color:
+                                        AppColors.navy.withValues(alpha: 0.08),
+                                    blurRadius: 10,
+                                    offset: const Offset(0, 4)),
+                              ],
+                            ),
+                            child: Text(step.prompt!,
+                                key: const Key('ayah_explain'),
+                                style: t.titleLarge?.copyWith(
+                                    color: AppColors.navy, height: 1.6)),
+                          ),
+                        ),
+                      ],
+                    ),
+                    if (step.meaning) ...[
+                      const SizedBox(height: 14),
+                      TafsirMeaningCard(surah: step.surah, ayah: step.ayah),
+                    ],
+                    const SizedBox(height: 16),
+                    const QuranCredit(),
+                  ],
+                ))),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),

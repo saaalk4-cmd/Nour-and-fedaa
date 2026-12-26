@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/system_bar.dart';
+import '../../core/widgets/when_ready.dart';
 import '../../data/providers.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/parent_questions.dart';
@@ -97,57 +98,62 @@ class _AskParentScreenState extends ConsumerState<AskParentScreen> {
         foregroundColor: Colors.white,
         title: const Text('اسأل ولي أمرك'),
       ),
-      body: ListView(
-        padding:
-            const EdgeInsets.fromLTRB(18, 16, 18, 24).clearOfSystemBar(context),
-        children: [
-          TextField(
-            key: const Key('ask_text'),
-            controller: _text,
-            minLines: 2,
-            maxLines: 5,
-            maxLength: QuestionBox.maxQuestion,
-            style: const TextStyle(color: AppColors.navy, fontSize: 18),
-            decoration: InputDecoration(
-              hintText: 'ماذا تريد أن تسأل؟',
-              filled: true,
-              fillColor: Colors.white,
-              border:
-                  OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
-            ),
-            onChanged: (_) => setState(() {}),
-          ),
-          FilledButton(
-            key: const Key('ask_send'),
-            style: FilledButton.styleFrom(
-                backgroundColor: _ink, minimumSize: const Size.fromHeight(54)),
-            onPressed: _text.text.trim().isEmpty ? null : _send,
-            child: const Text('أرسل السؤال',
-                style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800)),
-          ),
-          const SizedBox(height: 14),
-          const _Line(Icons.lock_outline,
-              'يقرأ ولي أمرك سؤالك في لوحته، ويصلك رده هنا. ويبقى كل ذلك على هذا الهاتف فقط.'),
-          const SizedBox(height: 8),
-          const _Line(Icons.favorite_outline,
-              'إن كان الأمر عاجلًا أو كان أحد يؤذيك، فلا تنتظر ردًّا هنا: كلّم ولي أمرك الآن، أو كبيرًا تثق به.',
-              key: Key('ask_urgent')),
-          const SizedBox(height: 18),
-          for (final (i, q) in box.all.indexed)
-            _Question(
-              key: Key('question_$i'),
-              question: q,
-              isNew: _new.contains((q.askedAt, q.text)),
-              delete: IconButton(
-                key: Key('question_delete_$i'),
-                tooltip: 'حذف',
-                icon: const Icon(Icons.delete_outline),
-                color: AppColors.navy.withValues(alpha: 0.5),
-                onPressed: () => _delete(i),
+      body: WhenReady(
+          data: [if (id != null) questionBoxProvider(id)],
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(18, 16, 18, 24)
+                .clearOfSystemBar(context),
+            children: [
+              TextField(
+                key: const Key('ask_text'),
+                controller: _text,
+                minLines: 2,
+                maxLines: 5,
+                maxLength: QuestionBox.maxQuestion,
+                style: const TextStyle(color: AppColors.navy, fontSize: 18),
+                decoration: InputDecoration(
+                  hintText: 'ماذا تريد أن تسأل؟',
+                  filled: true,
+                  fillColor: Colors.white,
+                  border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(16)),
+                ),
+                onChanged: (_) => setState(() {}),
               ),
-            ),
-        ],
-      ),
+              FilledButton(
+                key: const Key('ask_send'),
+                style: FilledButton.styleFrom(
+                    backgroundColor: _ink,
+                    minimumSize: const Size.fromHeight(54)),
+                onPressed: _text.text.trim().isEmpty ? null : _send,
+                child: const Text('أرسل السؤال',
+                    style:
+                        TextStyle(fontSize: 19, fontWeight: FontWeight.w800)),
+              ),
+              const SizedBox(height: 14),
+              const _Line(Icons.lock_outline,
+                  'يقرأ ولي أمرك سؤالك في لوحته، ويصلك رده هنا. ويبقى كل ذلك على هذا الهاتف فقط.'),
+              const SizedBox(height: 8),
+              const _Line(Icons.favorite_outline,
+                  'إن كان الأمر عاجلًا أو كان أحد يؤذيك، فلا تنتظر ردًّا هنا: كلّم ولي أمرك الآن، أو كبيرًا تثق به.',
+                  key: Key('ask_urgent')),
+              const SizedBox(height: 18),
+              for (final (i, q) in box.all.indexed)
+                _Question(
+                  key: Key('question_$i'),
+                  question: q,
+                  isNew: !q.waiting && !q.seen ||
+                      _new.contains((q.askedAt, q.text)),
+                  delete: IconButton(
+                    key: Key('question_delete_$i'),
+                    tooltip: 'حذف',
+                    icon: const Icon(Icons.delete_outline),
+                    color: AppColors.navy.withValues(alpha: 0.5),
+                    onPressed: () => _delete(i),
+                  ),
+                ),
+            ],
+          )),
     );
   }
 }

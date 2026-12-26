@@ -9,6 +9,7 @@ import '../../core/widgets/chip_wrap.dart';
 import '../../core/widgets/day_watch.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
+import '../../core/widgets/when_ready.dart';
 import '../../data/providers.dart';
 import '../../domain/age_band.dart';
 import '../../domain/arabic_digits.dart';
@@ -148,58 +149,63 @@ class _RamadanScreenState extends ConsumerState<RamadanScreen> {
         foregroundColor: Colors.white,
         title: const Text('رمضان'),
       ),
-      body: start == null || child == null || log == null
-          ? const Center(child: CircularProgressIndicator())
-          : ListView(
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 32)
-                  .clearOfSystemBar(context),
-              children: [
-                if (today == null)
-                  _Countdown(until: Ramadan.daysUntil(start))
-                else ...[
-                  _DayHeader(day: day!, isToday: day == today, log: log),
-                  const SizedBox(height: 14),
-                  for (final d in RamadanDeed.values)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 10),
-                      child: _DeedTile(
-                        deed: d,
-                        done: log.on(day).contains(d),
-                        onTap: () {
-                          final next = log.toggle(day, d);
-                          if (next.on(day).contains(d)) {
-                            Sfx.play(SfxSound.correct);
-                          }
-                          _save(child.id, start, next);
-                        },
-                      ),
+      body: WhenReady(
+          data: [
+            ramadanLengthProvider,
+            sectionLessonsProvider((section: 'ramadan', band: band))
+          ],
+          child: start == null || child == null || log == null
+              ? const Center(child: CircularProgressIndicator())
+              : ListView(
+                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 32)
+                      .clearOfSystemBar(context),
+                  children: [
+                    if (today == null)
+                      _Countdown(until: Ramadan.daysUntil(start))
+                    else ...[
+                      _DayHeader(day: day!, isToday: day == today, log: log),
+                      const SizedBox(height: 14),
+                      for (final d in RamadanDeed.values)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 10),
+                          child: _DeedTile(
+                            deed: d,
+                            done: log.on(day).contains(d),
+                            onTap: () {
+                              final next = log.toggle(day, d);
+                              if (next.on(day).contains(d)) {
+                                Sfx.play(SfxSound.correct);
+                              }
+                              _save(child.id, start, next);
+                            },
+                          ),
+                        ),
+                      if (canFast) ...[
+                        const SizedBox(height: 8),
+                        _FastPicker(
+                          value: log.fasts[day] ?? RamadanFast.none,
+                          onChanged: (f) =>
+                              _save(child.id, start, log.setFast(day, f)),
+                        ),
+                      ],
+                    ],
+                    const SizedBox(height: 20),
+                    _MonthGrid(
+                      log: log,
+                      length: length,
+                      today: today,
+                      selected: day,
+                      onPick: (d) => setState(() => _selected = d),
                     ),
-                  if (canFast) ...[
-                    const SizedBox(height: 8),
-                    _FastPicker(
-                      value: log.fasts[day] ?? RamadanFast.none,
-                      onChanged: (f) =>
-                          _save(child.id, start, log.setFast(day, f)),
-                    ),
+                    if (today != null) ...[
+                      const SizedBox(height: 14),
+                      _Totals(log: log, canFast: canFast),
+                      const SizedBox(height: 20),
+                      _Lanterns(log: log, today: today),
+                    ],
+                    _RamadanLessons(band: band),
                   ],
-                ],
-                const SizedBox(height: 20),
-                _MonthGrid(
-                  log: log,
-                  length: length,
-                  today: today,
-                  selected: day,
-                  onPick: (d) => setState(() => _selected = d),
-                ),
-                if (today != null) ...[
-                  const SizedBox(height: 14),
-                  _Totals(log: log, canFast: canFast),
-                  const SizedBox(height: 20),
-                  _Lanterns(log: log, today: today),
-                ],
-                _RamadanLessons(band: band),
-              ],
-            ),
+                )),
     );
   }
 }

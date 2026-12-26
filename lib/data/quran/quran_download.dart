@@ -120,3 +120,11 @@ class QuranDownload extends Notifier<QuranDownloadState> {
 
 final quranDownloadProvider =
     NotifierProvider<QuranDownload, QuranDownloadState>(QuranDownload.new);
+
+/// يعدّ ما على الهاتف كلما فُتحت شاشته، ولا تنتظره إلا أول مرة: ما عُدّ من قبل
+/// يظهر في الحال.
+final quranCountProvider = screenData<void>((ref) async {
+  final known = ref.read(quranDownloadProvider).surahs.isNotEmpty;
+  final count = ref.read(quranDownloadProvider.notifier).count();
+  if (!known) await count;
+});

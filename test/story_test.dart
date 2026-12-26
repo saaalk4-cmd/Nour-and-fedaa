@@ -258,6 +258,8 @@ Widget _reader(String id,
         if (surah != null) surahProvider.overrideWith((_, __) async => surah),
         storyProvider.overrideWith((_, id) async =>
             story ?? _assetStories().firstWhere((s) => s.id == id)),
+        storiesProvider.overrideWith((_, band) async =>
+            _assetStories().where((s) => s.visibleFor(band)).toList()),
       ],
       child: MaterialApp(
         theme: theme,

@@ -40,8 +40,7 @@ class MemoryGameScreen extends ConsumerStatefulWidget {
 
 class _MemoryState extends ConsumerState<MemoryGameScreen> {
   MemoryRound? _round;
-  MemoryBook _book = const MemoryBook();
-  int? _loadedFor;
+  MemoryBook? _book;
   Timer? _hide;
 
   /// آخر زوج متطابق (للمعة الفرح عليه).
@@ -51,20 +50,6 @@ class _MemoryState extends ConsumerState<MemoryGameScreen> {
   void dispose() {
     _hide?.cancel();
     super.dispose();
-  }
-
-  void _load(int childId, AgeBand? band) {
-    if (_loadedFor == childId) return;
-    _loadedFor = childId;
-    _round ??= _deal(memoryLevelFor(band));
-    ref
-        .read(settingsRepositoryProvider)
-        .read(MemoryBook.key(childId))
-        .then(MemoryBook.decode)
-        .catchError((Object _) => const MemoryBook())
-        .then((b) {
-      if (mounted && _loadedFor == childId) setState(() => _book = b);
-    });
   }
 
   MemoryRound _deal(MemoryLevel l) =>
@@ -94,7 +79,7 @@ class _MemoryState extends ConsumerState<MemoryGameScreen> {
         if (r.done) {
           Sfx.play(SfxSound.cheer);
           if (childId != null) {
-            final b = _book.record(r.level, r.stars);
+            final b = _book!.record(r.level, r.stars);
             _book = b;
             ref
                 .read(settingsRepositoryProvider)
@@ -115,17 +100,17 @@ class _MemoryState extends ConsumerState<MemoryGameScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final async = ref.watch(selectedChildProvider);
-    // المستوى الأول حسب العمر، فننتظر معرفة الطفل قبل توزيع البطاقات.
-    if (async.isLoading && !async.hasValue) {
+    final kept = ref.watch(savedForChildProvider(MemoryBook.key));
+    // المستوى الأول حسب العمر، وعليه نجومه من قبل: ننتظرهما قبل توزيع البطاقات.
+    if (_book == null && kept.isLoading) {
       return const Scaffold(
         backgroundColor: Color(0xFFF4EFFC),
         body: Center(child: CircularProgressIndicator()),
       );
     }
-    final child = async.valueOrNull;
+    final (child, saved) = kept.valueOrNull ?? (null, null);
+    final book = _book ??= MemoryBook.decode(saved);
     final band = child?.band();
-    if (child != null) _load(child.id, band);
     final textFree = band == AgeBand.buraem;
     final r = _round ??= _deal(memoryLevelFor(band));
     return Scaffold(
@@ -152,7 +137,7 @@ class _MemoryState extends ConsumerState<MemoryGameScreen> {
                         child: _LevelChip(
                           level: l,
                           selected: l == r.level,
-                          stars: _book.starsOf(l),
+                          stars: book.starsOf(l),
                           onTap: () => _start(l),
                         ),
                       ),

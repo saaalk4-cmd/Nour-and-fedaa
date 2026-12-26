@@ -7,21 +7,8 @@ import '../hifz/lantern.dart' show hifzGreen;
 
 /// «التلاوة بلا إنترنت»: كم سورة من سور الحفظ على الهاتف، وتحميل الباقي مرة
 /// واحدة على الواي فاي.
-class QuranDownloadTile extends ConsumerStatefulWidget {
+class QuranDownloadTile extends ConsumerWidget {
   const QuranDownloadTile({super.key});
-
-  @override
-  ConsumerState<QuranDownloadTile> createState() => _QuranDownloadTileState();
-}
-
-class _QuranDownloadTileState extends ConsumerState<QuranDownloadTile> {
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) ref.read(quranDownloadProvider.notifier).count();
-    });
-  }
 
   static String _words(QuranDownloadState d) {
     final saved = 'محفوظ على الهاتف ${displayDigits(d.saved.length)} '
@@ -41,7 +28,8 @@ class _QuranDownloadTileState extends ConsumerState<QuranDownloadTile> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    ref.watch(quranCountProvider);
     final d = ref.watch(quranDownloadProvider);
     final download = ref.read(quranDownloadProvider.notifier);
     return Column(

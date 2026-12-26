@@ -115,8 +115,7 @@ class _BalloonState extends ConsumerState<BalloonGameScreen>
   Duration _last = Duration.zero;
 
   BalloonRound? _round;
-  BalloonBook _book = const BalloonBook();
-  int? _loadedFor;
+  BalloonBook? _book;
 
   /// الدور الذي نُطق حرفه: يُسمع الحرف مرة أول كل دور.
   BalloonRound? _spoken;
@@ -165,19 +164,6 @@ class _BalloonState extends ConsumerState<BalloonGameScreen>
     if (r.done && r.balloons.isEmpty) _ticker.stop();
   }
 
-  void _load(int childId) {
-    if (_loadedFor == childId) return;
-    _loadedFor = childId;
-    ref
-        .read(settingsRepositoryProvider)
-        .read(BalloonBook.key(childId))
-        .then(BalloonBook.decode)
-        .catchError((Object _) => const BalloonBook())
-        .then((b) {
-      if (mounted && _loadedFor == childId) setState(() => _book = b);
-    });
-  }
-
   BalloonRound _deal(BalloonLevel l, {String? avoid}) =>
       BalloonRound.start(l, avoid: avoid, random: _rnd);
 
@@ -204,7 +190,7 @@ class _BalloonState extends ConsumerState<BalloonGameScreen>
         if (r.done) {
           Sfx.play(SfxSound.cheer);
           if (childId != null) {
-            final book = _book.record(r.level, r.stars);
+            final book = _book!.record(r.level, r.stars);
             _book = book;
             ref
                 .read(settingsRepositoryProvider)
@@ -218,18 +204,18 @@ class _BalloonState extends ConsumerState<BalloonGameScreen>
 
   @override
   Widget build(BuildContext context) {
-    final async = ref.watch(selectedChildProvider);
+    final kept = ref.watch(savedForChildProvider(BalloonBook.key));
     final part = DayPart.now;
-    // المستوى الأول حسب العمر، فننتظر معرفة الطفل قبل أول دور.
-    if (async.isLoading && !async.hasValue) {
+    // المستوى الأول حسب العمر، وعليه نجومه من قبل: ننتظرهما قبل أول دور.
+    if (_book == null && kept.isLoading) {
       return Scaffold(
         backgroundColor: WorldSky.base(part),
         body: const Center(child: CircularProgressIndicator()),
       );
     }
-    final child = async.valueOrNull;
+    final (child, saved) = kept.valueOrNull ?? (null, null);
+    final book = _book ??= BalloonBook.decode(saved);
     final band = child?.band();
-    if (child != null) _load(child.id);
     final textFree = band == AgeBand.buraem;
     final r = _round ??= _deal(balloonLevelFor(band));
     _sayOnce(r);
@@ -261,7 +247,7 @@ class _BalloonState extends ConsumerState<BalloonGameScreen>
                           child: _LevelChip(
                             level: l,
                             selected: l == r.level,
-                            stars: _book.starsOf(l),
+                            stars: book.starsOf(l),
                             onTap: () => _start(l),
                           ),
                         ),

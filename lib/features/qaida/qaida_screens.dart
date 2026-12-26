@@ -11,6 +11,7 @@ import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/text_fit.dart';
+import '../../core/widgets/when_ready.dart';
 import '../../data/providers.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/qaida.dart';
@@ -73,18 +74,20 @@ class QaidaScreen extends ConsumerWidget {
         foregroundColor: AppColors.navy,
         title: const Text('القاعدة'),
       ),
-      body: ListView(
-        padding:
-            const EdgeInsets.fromLTRB(16, 4, 16, 24).clearOfSystemBar(context),
-        children: [
-          _MapHeader(mastered: mastered, total: QaidaStage.values.length),
-          const SizedBox(height: 18),
-          for (final s in QaidaStage.values) ...[
-            _StageTile(stage: s, progress: p),
-            if (s != QaidaStage.values.last) _PathDots(lit: p.mastered(s)),
-          ],
-        ],
-      ),
+      body: WhenReady(
+          data: [qaidaProgressProvider],
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 24)
+                .clearOfSystemBar(context),
+            children: [
+              _MapHeader(mastered: mastered, total: QaidaStage.values.length),
+              const SizedBox(height: 18),
+              for (final s in QaidaStage.values) ...[
+                _StageTile(stage: s, progress: p),
+                if (s != QaidaStage.values.last) _PathDots(lit: p.mastered(s)),
+              ],
+            ],
+          )),
     );
   }
 }

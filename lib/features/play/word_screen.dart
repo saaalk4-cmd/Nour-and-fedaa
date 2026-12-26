@@ -51,8 +51,7 @@ class WordGameScreen extends ConsumerStatefulWidget {
 class _WordState extends ConsumerState<WordGameScreen> {
   late final Random _rnd = widget.seed == null ? Random() : Random(widget.seed);
   WordRound? _round;
-  WordBook _book = const WordBook();
-  int? _loadedFor;
+  WordBook? _book;
   LessonAudio? _audio;
 
   /// عدد الهزّات لكل حرف: كل لمسة خطأ هزّة جديدة.
@@ -62,19 +61,6 @@ class _WordState extends ConsumerState<WordGameScreen> {
   void dispose() {
     _audio?.stop();
     super.dispose();
-  }
-
-  void _load(int childId) {
-    if (_loadedFor == childId) return;
-    _loadedFor = childId;
-    ref
-        .read(settingsRepositoryProvider)
-        .read(WordBook.key(childId))
-        .then(WordBook.decode)
-        .catchError((Object _) => const WordBook())
-        .then((b) {
-      if (mounted && _loadedFor == childId) setState(() => _book = b);
-    });
   }
 
   WordRound _deal(WordLevel l, {Set<String> avoid = const {}}) =>
@@ -122,7 +108,7 @@ class _WordState extends ConsumerState<WordGameScreen> {
         if (r.done) {
           Sfx.play(SfxSound.cheer);
           if (childId != null) {
-            final book = _book.record(r.level, r.stars);
+            final book = _book!.record(r.level, r.stars);
             _book = book;
             ref
                 .read(settingsRepositoryProvider)
@@ -136,16 +122,16 @@ class _WordState extends ConsumerState<WordGameScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final async = ref.watch(selectedChildProvider);
-    // المستوى الأول حسب العمر، فننتظر معرفة الطفل قبل أول دور.
-    if (async.isLoading && !async.hasValue) {
+    final kept = ref.watch(savedForChildProvider(WordBook.key));
+    // المستوى الأول حسب العمر، وعليه نجومه من قبل: ننتظرهما قبل أول دور.
+    if (_book == null && kept.isLoading) {
       return const Scaffold(
         backgroundColor: _paper,
         body: Center(child: CircularProgressIndicator()),
       );
     }
-    final child = async.valueOrNull;
-    if (child != null) _load(child.id);
+    final (child, saved) = kept.valueOrNull ?? (null, null);
+    final book = _book ??= WordBook.decode(saved);
     final band = child?.band();
     // من لا يقرأ بعد يلعب بالصورة والصوت بلا جمل.
     final textFree = band == AgeBand.buraem;
@@ -174,7 +160,7 @@ class _WordState extends ConsumerState<WordGameScreen> {
                         child: _LevelChip(
                           level: l,
                           selected: l == r.level,
-                          stars: _book.starsOf(l),
+                          stars: book.starsOf(l),
                           onTap: () => _start(l),
                         ),
                       ),

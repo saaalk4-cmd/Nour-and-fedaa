@@ -6,6 +6,8 @@ import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/more_below.dart';
 import '../../core/widgets/read_along_text.dart';
 import '../../core/widgets/tactile.dart';
+import '../../core/widgets/when_ready.dart';
+import '../../data/providers.dart';
 import '../../domain/lesson.dart';
 import 'ayah_steps.dart';
 import 'choose_layout.dart';
@@ -92,13 +94,17 @@ class _ChooseStepViewState extends State<ChooseStepView> {
         return Column(
           children: [
             Expanded(
+                // سؤال على آية: يظهر معها، فلا تدفع اختياراته حين تصل.
+                child: WhenReady(
+              patience: null,
+              data: [if (step.ayah > 0) surahProvider(step.surah)],
               child: MoreBelow(
                 show: !widget.solved,
                 child: SingleChildScrollView(
                   padding: fit.padding,
                   child: Column(
                     children: [
-                      // سؤال على آية: الآية من المصدر وكلماتها الملوّنة فوق السؤال.
+                      // الآية من المصدر وكلماتها الملوّنة فوق السؤال.
                       if (step.ayah > 0)
                         Padding(
                           padding: const EdgeInsets.only(bottom: 16),
@@ -140,7 +146,7 @@ class _ChooseStepViewState extends State<ChooseStepView> {
                   ),
                 ),
               ),
-            ),
+            )),
             if (widget.below case final below?) below,
           ],
         );

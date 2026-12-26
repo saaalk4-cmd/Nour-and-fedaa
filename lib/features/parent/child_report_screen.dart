@@ -10,6 +10,7 @@ import '../../core/widgets/name_chip.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/text_fit.dart';
+import '../../core/widgets/when_ready.dart';
 import '../../data/models/child.dart';
 import '../../data/providers.dart';
 import '../../domain/age_band.dart';
@@ -23,6 +24,7 @@ import '../../domain/game_report.dart';
 import '../../domain/hifz_sky.dart';
 import '../../domain/lesson.dart';
 import '../../domain/letter_trace.dart';
+import '../../domain/prayer_log.dart';
 import '../../domain/sentence_builder.dart';
 import '../../domain/skills.dart';
 import '../../domain/story.dart';
@@ -211,7 +213,14 @@ class ChildReportScreen extends ConsumerWidget {
         skipLoadingOnReload: true,
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, __) => const Center(child: Text('تعذّر تحميل التقرير')),
-        data: (r) => _body(context, ref, r),
+        // بطاقة الصلوات تأتي مع باقي البطاقات.
+        data: (r) => WhenReady(
+          data: [
+            if (r.child.ageYears() >= prayerTrackerMinAge)
+              prayerLogProvider(childId),
+          ],
+          child: _body(context, ref, r),
+        ),
       ),
     );
   }

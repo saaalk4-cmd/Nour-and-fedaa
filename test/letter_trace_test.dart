@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:buraq/data/lesson_audio.dart';
 import 'package:buraq/data/models/child.dart';
 import 'package:buraq/data/providers.dart';
@@ -146,6 +147,14 @@ void main() {
       final s = _MemSettings();
       if (saved != null) s.data[TraceBook.key(k.id)] = saved.encode();
       audio = _Audio();
+      final router = GoRouter(routes: [
+        GoRoute(path: '/', builder: (_, __) => screen),
+        GoRoute(
+            path: '/trace/:letter',
+            builder: (_, at) => TraceLetterScreen(
+                index: int.parse(at.pathParameters['letter']!))),
+      ]);
+      addTearDown(router.dispose);
       await t.pumpWidget(ProviderScope(
         overrides: [
           selectedChildProvider.overrideWith((_) async => k),
@@ -155,13 +164,42 @@ void main() {
           glyphShapeProvider.overrideWith(
               (ref, letter) async => GlyphShape.withGrid(letter, _barAndDot())),
         ],
-        child: MaterialApp(
-          home: Directionality(textDirection: TextDirection.rtl, child: screen),
+        child: MaterialApp.router(
+          routerConfig: router,
+          builder: (_, page) =>
+              Directionality(textDirection: TextDirection.rtl, child: page!),
         ),
       ));
       await settle(t);
       return s;
     }
+
+    /// يكتب الحرف كله على الشاشة: العمود ثم النقطة.
+    Future<void> write(WidgetTester t) async {
+      final canvas = find.byKey(const Key('trace_canvas'));
+      final origin = t.getTopLeft(canvas);
+      final side = t.getSize(canvas).width;
+      final g = await t.startGesture(origin + const Offset(0.5, 0.15) * side);
+      for (var y = 0.17; y <= 0.75; y += 0.02) {
+        await g.moveTo(origin + Offset(0.5, y) * side);
+      }
+      await g.up();
+      await t.tapAt(origin + const Offset(0.5, 0.86) * side);
+      await settle(t);
+    }
+
+    testWidgets('the letters show the stars just earned', (t) async {
+      await open(t, const TraceLettersScreen(),
+          saved: const TraceBook({'ت': 1}));
+      expect(find.text('1/28'), findsOneWidget);
+      await t.tap(find.byKey(const Key('trace_letter_1')));
+      await settle(t);
+      await write(t);
+      expect(find.byKey(const Key('trace_done')), findsOneWidget);
+      await t.pageBack();
+      await settle(t);
+      expect(find.text('2/28'), findsOneWidget);
+    });
 
     testWidgets('all 28 letters with the stars already earned', (t) async {
       await open(t, const TraceLettersScreen(),
@@ -176,7 +214,8 @@ void main() {
 
     testWidgets('tracing the body and the dot earns stars and saves them',
         (t) async {
-      final s = await open(t, const TraceLetterScreen(index: 1));
+      final s = await open(t, const TraceLetterScreen(index: 1),
+          saved: const TraceBook({'ت': 2}));
       expect(find.text('اكتب حرف الباء'), findsOneWidget);
       // صوت الحرف يُسمع حين يظهر.
       expect(audio.played, [letterSoundClip('ب')]);
@@ -198,7 +237,8 @@ void main() {
       await settle(t);
       expect(find.byKey(const Key('trace_done')), findsOneWidget);
       expect(find.text('أحسنت!'), findsOneWidget);
-      expect(TraceBook.decode(s.data[TraceBook.key(6)]).starsOf('ب'), 3);
+      // ونجوم بقية الحروف كما هي.
+      expect(TraceBook.decode(s.data[TraceBook.key(6)]).best, {'ت': 2, 'ب': 3});
 
       await t.tap(find.byKey(const Key('trace_next_done')));
       await settle(t);

@@ -10,6 +10,7 @@ import 'package:buraq/features/coloring/coloring_screens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 
 class _MemSettings extends SettingsRepository {
   final data = <String, String>{};
@@ -152,14 +153,24 @@ void main() {
       final k = kid ?? _kid();
       final s = _MemSettings();
       if (saved != null) s.data[ColoringBook.key(k.id)] = saved.encode();
+      final router = GoRouter(routes: [
+        GoRoute(path: '/', builder: (_, __) => screen),
+        GoRoute(
+            path: '/coloring/:page',
+            builder: (_, at) =>
+                ColoringPageScreen(pageId: at.pathParameters['page']!)),
+      ]);
+      addTearDown(router.dispose);
       await t.pumpWidget(ProviderScope(
         overrides: [
           selectedChildProvider.overrideWith((_) async => k),
           selectedChildIdProvider.overrideWith((_) => k.id),
           settingsRepositoryProvider.overrideWithValue(s),
         ],
-        child: MaterialApp(
-          home: Directionality(textDirection: TextDirection.rtl, child: screen),
+        child: MaterialApp.router(
+          routerConfig: router,
+          builder: (_, page) =>
+              Directionality(textDirection: TextDirection.rtl, child: page!),
         ),
       ));
       await settle(t);
@@ -181,6 +192,24 @@ void main() {
           matching: find.byType(Image)));
       expect(img.image, isA<ResizeImage>());
       expect((img.image as ResizeImage).width, 512);
+    });
+
+    testWidgets('the book shows what was just colored', (t) async {
+      final s = await open(t, const ColoringBookScreen());
+      final page = find.byKey(const Key('coloring_page_mosque'));
+      Map<int, int> colors() => t
+          .widget<FillLayer>(
+              find.descendant(of: page, matching: find.byType(FillLayer)))
+          .fills;
+      expect(colors(), isEmpty);
+      await t.tap(page);
+      await settle(t);
+      await t.tap(find.byKey(const Key('coloring_canvas')));
+      await settle(t);
+      await t.pageBack();
+      await settle(t);
+      expect(colors(), isNotEmpty);
+      expect(colors(), stored(s, 'mosque').fills);
     });
 
     testWidgets('little ones see the pictures without words', (t) async {

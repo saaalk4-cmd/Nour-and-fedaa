@@ -136,8 +136,7 @@ class WordSearchScreen extends ConsumerStatefulWidget {
 class _WordSearchState extends ConsumerState<WordSearchScreen> {
   late final Random _rnd = widget.seed == null ? Random() : Random(widget.seed);
   WordSearchGame? _game;
-  WordSearchBook _book = const WordSearchBook();
-  int? _loadedFor;
+  WordSearchBook? _book;
 
   /// أول خانة لمسها الطفل حين يلمس أول الكلمة ثم آخرها بدل السحب.
   SearchCell? _anchor;
@@ -157,19 +156,6 @@ class _WordSearchState extends ConsumerState<WordSearchScreen> {
   void dispose() {
     _missTimer?.cancel();
     super.dispose();
-  }
-
-  void _load(int childId) {
-    if (_loadedFor == childId) return;
-    _loadedFor = childId;
-    ref
-        .read(settingsRepositoryProvider)
-        .read(WordSearchBook.key(childId))
-        .then(WordSearchBook.decode)
-        .catchError((Object _) => const WordSearchBook())
-        .then((b) {
-      if (mounted && _loadedFor == childId) setState(() => _book = b);
-    });
   }
 
   WordSearchGame _deal(SearchLevel l, {Set<String> avoid = const {}}) =>
@@ -247,7 +233,7 @@ class _WordSearchState extends ConsumerState<WordSearchScreen> {
         if (g.done) {
           Sfx.play(SfxSound.cheer);
           if (childId != null) {
-            final book = _book.record(g.puzzle.level, g.stars);
+            final book = _book!.record(g.puzzle.level, g.stars);
             _book = book;
             ref
                 .read(settingsRepositoryProvider)
@@ -275,18 +261,18 @@ class _WordSearchState extends ConsumerState<WordSearchScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final kid = ref.watch(selectedChildProvider);
+    final kept = ref.watch(savedForChildProvider(WordSearchBook.key));
     const bar = _Bar();
-    // المستوى الأول حسب العمر، فننتظر معرفة الطفل قبل أول شبكة.
-    if (kid.isLoading && !kid.hasValue) {
+    // المستوى الأول حسب العمر، وعليه نجومه من قبل: ننتظرهما قبل أول شبكة.
+    if (_book == null && kept.isLoading) {
       return const Scaffold(
         backgroundColor: _paper,
         appBar: bar,
         body: Center(child: CircularProgressIndicator()),
       );
     }
-    final child = kid.valueOrNull;
-    if (child != null) _load(child.id);
+    final (child, saved) = kept.valueOrNull ?? (null, null);
+    final book = _book ??= WordSearchBook.decode(saved);
     final g = _game ??= _deal(searchLevelFor(child?.band()));
     final p = g.puzzle;
     return Scaffold(
@@ -308,7 +294,7 @@ class _WordSearchState extends ConsumerState<WordSearchScreen> {
                         child: _LevelChip(
                           level: l,
                           selected: l == p.level,
-                          stars: _book.starsOf(l),
+                          stars: book.starsOf(l),
                           onTap: () => _start(l),
                         ),
                       ),

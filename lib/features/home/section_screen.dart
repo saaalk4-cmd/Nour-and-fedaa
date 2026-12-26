@@ -7,9 +7,11 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
+import '../../core/widgets/steady_list.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/text_fit.dart';
+import '../../core/widgets/when_ready.dart';
 import '../../core/widgets/whole_words.dart';
 import '../../data/providers.dart';
 import '../../data/repositories/settings_repository.dart';
@@ -227,104 +229,117 @@ class _LessonList extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return ListView(
-      padding:
-          const EdgeInsets.fromLTRB(20, 20, 20, 32).clearOfSystemBar(context),
-      children: [
-        if (recite && childId != null)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 14),
-            child: HifzSkyTile(childId: childId!),
-          ),
-        if (recite) const ListeningTile(margin: EdgeInsets.only(bottom: 14)),
-        if (recite)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 18),
-            child: Tactile(
-              tapKey: const Key('open_recite'),
-              color: const Color(0xFF2F6B55),
-              onTap: () => context.push('/recite'),
-              child: const Row(
-                children: [
-                  Icon(Icons.mic_rounded, color: Colors.white, size: 44),
-                  SizedBox(width: 12),
-                  Expanded(
-                    child: Text('سمّعني',
-                        style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 22,
-                            fontWeight: FontWeight.w800)),
-                  ),
-                  Icon(Icons.chevron_right_rounded,
-                      color: Colors.white, size: 34),
-                ],
+    return WhenReady(
+        data: [
+          if (childId case final id?) ...[
+            for (final l in lessons)
+              _doneProvider((childId: id, lessonId: l.id)),
+          ],
+          if (recite) listeningShelfProvider,
+          if (subBand case final band?)
+            for (final id in subIds)
+              sectionLessonsProvider((section: id, band: band)),
+        ],
+        child: SteadyList(
+          padding: const EdgeInsets.fromLTRB(20, 20, 20, 32)
+              .clearOfSystemBar(context),
+          children: [
+            if (recite && childId != null)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 14),
+                child: HifzSkyTile(childId: childId!),
               ),
-            ),
-          ),
-        if (subBand != null)
-          for (final id in subIds) SubSectionEntryTile(id: id, band: subBand!),
-        if (qaida) const QaidaEntryTile(),
-        // ألعاب العربية صفّ واحد من بطاقات صغيرة، فتظهر الدروس في أول الشاشة.
-        if (qaida)
-          _GamesRow(tiles: [
-            const TraceEntryTile(compact: true),
-            const BalloonEntryTile(compact: true),
-            if (sentences) const SentenceEntryTile(compact: true),
-            if (wordSearch) const WordSearchEntryTile(compact: true),
-          ])
-        else if (sentences && wordSearch)
-          const _GamesRow(tiles: [
-            SentenceEntryTile(compact: true),
-            WordSearchEntryTile(compact: true),
-          ])
-        else if (sentences)
-          const SentenceEntryTile()
-        else if (wordSearch)
-          const WordSearchEntryTile(),
-        if (cards)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 18),
-            child: Tactile(
-              tapKey: const Key('open_adhkar_cards'),
-              color: color ?? AppColors.navy,
-              onTap: () => context.push('/adhkar-cards'),
-              child: const Row(
-                children: [
-                  Icon3D('adhkar', size: 48),
-                  SizedBox(width: 12),
-                  Expanded(
-                    child: Text('بطاقات أذكاري',
-                        style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 22,
-                            fontWeight: FontWeight.w800)),
+            if (recite)
+              const ListeningTile(margin: EdgeInsets.only(bottom: 14)),
+            if (recite)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 18),
+                child: Tactile(
+                  tapKey: const Key('open_recite'),
+                  color: const Color(0xFF2F6B55),
+                  onTap: () => context.push('/recite'),
+                  child: const Row(
+                    children: [
+                      Icon(Icons.mic_rounded, color: Colors.white, size: 44),
+                      SizedBox(width: 12),
+                      Expanded(
+                        child: Text('سمّعني',
+                            style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 22,
+                                fontWeight: FontWeight.w800)),
+                      ),
+                      Icon(Icons.chevron_right_rounded,
+                          color: Colors.white, size: 34),
+                    ],
                   ),
-                  Icon(Icons.chevron_right_rounded,
-                      color: Colors.white, size: 34),
-                ],
+                ),
               ),
-            ),
-          ),
-        for (var i = 0; i < lessons.length; i++)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 14),
-            child: lessons[i].textFreeForChild
-                ? _IconTile(
-                    lesson: lessons[i],
-                    done: _isDone(ref, lessons[i]),
-                    color: color,
-                    onTap: () => _open(context, ref, lessons[i]),
-                  )
-                : _TitleTile(
-                    lesson: lessons[i],
-                    number: i + 1,
-                    done: _isDone(ref, lessons[i]),
-                    color: color ?? AppColors.navy,
-                    onTap: () => _open(context, ref, lessons[i]),
+            if (subBand != null)
+              for (final id in subIds)
+                SubSectionEntryTile(id: id, band: subBand!),
+            if (qaida) const QaidaEntryTile(),
+            // ألعاب العربية صفّ واحد من بطاقات صغيرة، فتظهر الدروس في أول الشاشة.
+            if (qaida)
+              _GamesRow(tiles: [
+                const TraceEntryTile(compact: true),
+                const BalloonEntryTile(compact: true),
+                if (sentences) const SentenceEntryTile(compact: true),
+                if (wordSearch) const WordSearchEntryTile(compact: true),
+              ])
+            else if (sentences && wordSearch)
+              const _GamesRow(tiles: [
+                SentenceEntryTile(compact: true),
+                WordSearchEntryTile(compact: true),
+              ])
+            else if (sentences)
+              const SentenceEntryTile()
+            else if (wordSearch)
+              const WordSearchEntryTile(),
+            if (cards)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 18),
+                child: Tactile(
+                  tapKey: const Key('open_adhkar_cards'),
+                  color: color ?? AppColors.navy,
+                  onTap: () => context.push('/adhkar-cards'),
+                  child: const Row(
+                    children: [
+                      Icon3D('adhkar', size: 48),
+                      SizedBox(width: 12),
+                      Expanded(
+                        child: Text('بطاقات أذكاري',
+                            style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 22,
+                                fontWeight: FontWeight.w800)),
+                      ),
+                      Icon(Icons.chevron_right_rounded,
+                          color: Colors.white, size: 34),
+                    ],
                   ),
-          ),
-      ],
-    );
+                ),
+              ),
+            for (var i = 0; i < lessons.length; i++)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 14),
+                child: lessons[i].textFreeForChild
+                    ? _IconTile(
+                        lesson: lessons[i],
+                        done: _isDone(ref, lessons[i]),
+                        color: color,
+                        onTap: () => _open(context, ref, lessons[i]),
+                      )
+                    : _TitleTile(
+                        lesson: lessons[i],
+                        number: i + 1,
+                        done: _isDone(ref, lessons[i]),
+                        color: color ?? AppColors.navy,
+                        onTap: () => _open(context, ref, lessons[i]),
+                      ),
+              ),
+          ],
+        ));
   }
 }
 

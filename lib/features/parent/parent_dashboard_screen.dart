@@ -8,6 +8,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/chip_wrap.dart';
 import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/system_bar.dart';
+import '../../core/widgets/when_ready.dart';
 import '../../data/models/child.dart';
 import '../../data/providers.dart';
 import '../../data/recitation/voice.dart';
@@ -92,95 +93,106 @@ class _ParentDashboardScreenState extends ConsumerState<ParentDashboardScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFFF4EEE2),
       appBar: AppBar(title: const Text('لوحة ولي الأمر')),
-      body: ListView(
-        padding:
-            const EdgeInsets.fromLTRB(16, 8, 16, 32).clearOfSystemBar(context),
-        children: [
-          ParentCard(
-              child: ListTile(
-            key: const Key('parents_corner_tile'),
-            contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.menu_book_outlined),
-            title: const Text('قسم الوالدين'),
-            subtitle: const Text(
-                'الرمز السري، التلاوة بلا إنترنت، المنهج ومصادره، الخصوصية'),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => context.push('/parent/about'),
-          )),
-          const ParentHeading('👨‍👩‍👧', 'الأطفال'),
-          children.when(
-            loading: () => const Center(child: CircularProgressIndicator()),
-            error: (_, __) => const Text('تعذّر تحميل البيانات'),
-            data: (list) => Column(
-              children: [for (final c in list) _ChildCard(child: c)],
-            ),
-          ),
-          OutlinedButton.icon(
-            key: const Key('add_child'),
-            onPressed: () => context.push('/onboarding/child'),
-            icon: const Icon(Icons.add),
-            label: const Text('إضافة طفل'),
-          ),
-          const ParentHeading('⏱️', 'الحد اليومي للاستخدام'),
-          ParentCard(
-              child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+      body: WhenReady(
+          data: [
+            childrenProvider,
+            sectionStatesProvider,
+            dailyLimitProvider,
+            reminderSettingsProvider,
+            for (final c in children.valueOrNull ?? const <Child>[]) ...[
+              _childStatsProvider(c.id),
+              questionBoxProvider(c.id),
+            ],
+          ],
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 32)
+                .clearOfSystemBar(context),
             children: [
-              const Text(
-                  'الموصى به للصغار نصف ساعة أو أقل، والأفضل المشاركة مع الطفل. '
-                  'و«ركن الاستماع» لا يُحسب منه، فهو يُسمع والشاشة مطفأة.'),
-              const SizedBox(height: 8),
-              ChipWrap(
-                children: [
-                  for (final m in SettingsRepository.dailyLimitChoices)
-                    ChoiceChip(
-                      key: Key('limit_$m'),
-                      label: Text(limitLabel(m)),
-                      selected: limit == m,
-                      onSelected: (_) async {
-                        final app = ref.app;
-                        await app
-                            .read(settingsRepositoryProvider)
-                            .setDailyLimitMinutes(m);
-                        app.invalidate(dailyLimitProvider);
-                        app
-                            .read(syncServiceProvider)
-                            ?.pushSettingsInBackground();
-                      },
-                    ),
-                ],
+              ParentCard(
+                  child: ListTile(
+                key: const Key('parents_corner_tile'),
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.menu_book_outlined),
+                title: const Text('قسم الوالدين'),
+                subtitle: const Text(
+                    'الرمز السري، التلاوة بلا إنترنت، المنهج ومصادره، الخصوصية'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => context.push('/parent/about'),
+              )),
+              const ParentHeading('👨‍👩‍👧', 'الأطفال'),
+              children.when(
+                loading: () => const Center(child: CircularProgressIndicator()),
+                error: (_, __) => const Text('تعذّر تحميل البيانات'),
+                data: (list) => Column(
+                  children: [for (final c in list) _ChildCard(child: c)],
+                ),
               ),
+              OutlinedButton.icon(
+                key: const Key('add_child'),
+                onPressed: () => context.push('/onboarding/child'),
+                icon: const Icon(Icons.add),
+                label: const Text('إضافة طفل'),
+              ),
+              const ParentHeading('⏱️', 'الحد اليومي للاستخدام'),
+              ParentCard(
+                  child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                      'الموصى به للصغار نصف ساعة أو أقل، والأفضل المشاركة مع الطفل. '
+                      'و«ركن الاستماع» لا يُحسب منه، فهو يُسمع والشاشة مطفأة.'),
+                  const SizedBox(height: 8),
+                  ChipWrap(
+                    children: [
+                      for (final m in SettingsRepository.dailyLimitChoices)
+                        ChoiceChip(
+                          key: Key('limit_$m'),
+                          label: Text(limitLabel(m)),
+                          selected: limit == m,
+                          onSelected: (_) async {
+                            final app = ref.app;
+                            await app
+                                .read(settingsRepositoryProvider)
+                                .setDailyLimitMinutes(m);
+                            app.invalidate(dailyLimitProvider);
+                            app
+                                .read(syncServiceProvider)
+                                ?.pushSettingsInBackground();
+                          },
+                        ),
+                    ],
+                  ),
+                ],
+              )),
+              const ParentHeading('🔔', 'التذكيرات والأصوات'),
+              const ParentCard(
+                  child: Column(children: [
+                _RemindersSection(),
+                _SfxSwitch(),
+                ComfortSwitches(),
+              ])),
+              const ParentHeading('🧩', 'الأقسام الظاهرة للأطفال'),
+              ParentCard(
+                  child: Column(children: [
+                for (final s in appSections)
+                  SwitchListTile(
+                    title: EmojiText('${s.emoji}  ${s.title}'),
+                    subtitle: ref.watch(pausedSectionsProvider).contains(s.id)
+                        ? const Text('موقوف مؤقتًا من فريق براق للمراجعة')
+                        : null,
+                    value: states[s.id] ?? true,
+                    onChanged: (v) async {
+                      final app = ref.app;
+                      await app
+                          .read(settingsRepositoryProvider)
+                          .setSectionEnabled(s.id, v);
+                      app.invalidate(sectionStatesProvider);
+                      app.read(syncServiceProvider)?.pushSettingsInBackground();
+                    },
+                  ),
+              ])),
             ],
           )),
-          const ParentHeading('🔔', 'التذكيرات والأصوات'),
-          const ParentCard(
-              child: Column(children: [
-            _RemindersSection(),
-            _SfxSwitch(),
-            ComfortSwitches(),
-          ])),
-          const ParentHeading('🧩', 'الأقسام الظاهرة للأطفال'),
-          ParentCard(
-              child: Column(children: [
-            for (final s in appSections)
-              SwitchListTile(
-                title: EmojiText('${s.emoji}  ${s.title}'),
-                subtitle: ref.watch(pausedSectionsProvider).contains(s.id)
-                    ? const Text('موقوف مؤقتًا من فريق براق للمراجعة')
-                    : null,
-                value: states[s.id] ?? true,
-                onChanged: (v) async {
-                  final app = ref.app;
-                  await app
-                      .read(settingsRepositoryProvider)
-                      .setSectionEnabled(s.id, v);
-                  app.invalidate(sectionStatesProvider);
-                  app.read(syncServiceProvider)?.pushSettingsInBackground();
-                },
-              ),
-          ])),
-        ],
-      ),
     );
   }
 }

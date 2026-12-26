@@ -12,6 +12,7 @@ import '../../core/widgets/tactile.dart';
 import '../../core/widgets/world_sky.dart';
 import '../../core/widgets/text_fit.dart';
 import '../../core/widgets/whole_words.dart';
+import '../../core/widgets/when_ready.dart';
 import '../hifz/hifz_tile.dart';
 import '../qaida/qaida_screens.dart' show qaidaKey;
 import 'garden_screen.dart';
@@ -138,6 +139,7 @@ class AchievementsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final a = ref.watch(achievementsProvider);
+    final kid = ref.watch(selectedChildIdProvider);
     // نفس سماء الرئيسية: الشاشة تكمّل عالم الطفل ولا تقطعه.
     final part = DayPart.now;
     final ink = WorldSky.ink(part);
@@ -152,13 +154,16 @@ class AchievementsScreen extends ConsumerWidget {
         part: part,
         // العنوان في الوسط: الشمس على الجانب.
         sunX: 0.13,
-        child: a.when(
-          skipLoadingOnReload: true,
-          loading: () => const Center(child: CircularProgressIndicator()),
-          error: (_, __) => Center(
-              child: Text('تعذّر التحميل', style: TextStyle(color: ink))),
-          data: (a) => _body(context, a),
-        ),
+        // ومعها عدد فوانيس «سماء حفظي».
+        child: WhenReady(
+            data: [if (kid != null) hifzSkyProvider(kid)],
+            child: a.when(
+              skipLoadingOnReload: true,
+              loading: () => const Center(child: CircularProgressIndicator()),
+              error: (_, __) => Center(
+                  child: Text('تعذّر التحميل', style: TextStyle(color: ink))),
+              data: (a) => _body(context, a),
+            )),
       ),
     );
   }

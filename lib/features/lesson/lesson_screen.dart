@@ -13,6 +13,7 @@ import '../../core/widgets/paused_content.dart';
 import '../../core/widgets/read_along_text.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/text_fit.dart';
+import '../../core/widgets/when_ready.dart';
 import '../../core/widgets/whole_words.dart';
 import '../../data/providers.dart';
 import '../../domain/course_session.dart';
@@ -123,6 +124,9 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner>
   int _earned = 0;
   List<BadgeDef> _newBadges = const [];
   bool _saved = false;
+
+  /// الدرس يُحفظ الآن، وتُعرف نجومه وشاراته الجديدة، ثم تظهر المكافأة كلها مرة واحدة.
+  bool _saving = false;
   final Set<int> _wrong = {};
   bool _solved = false;
 
@@ -156,10 +160,20 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner>
       _solved = false;
       if (_step.type == StepType.reward) {
         Sfx.play(SfxSound.cheer);
-        _complete();
+        _reward();
       }
     });
     readQuestionTo(widget.lesson.band);
+  }
+
+  /// تُفتح المكافأة بعد الحفظ، ولا ينتظر الطفل حفظًا تعثّر.
+  Future<void> _reward() async {
+    _saving = true;
+    try {
+      await _complete().timeout(WhenReady.usual, onTimeout: () {});
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
   }
 
   Future<void> _complete() async {
@@ -386,6 +400,7 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner>
           next: _solved ? _nextButton() : null,
         );
       case StepType.reward:
+        if (_saving) return const RewardBackdrop(child: SizedBox.shrink());
         return RewardBackdrop(
             child: ConfettiBurst(
                 child: _page(
