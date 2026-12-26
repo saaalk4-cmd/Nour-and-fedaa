@@ -162,7 +162,9 @@ void main() {
     await tap(t, find.text('تخطَّ الآن'));
     final enter = find.text('ادخل إلى الرئيسية');
     await seen(t, enter);
-    await wait(t, 800);
+    await wait(t, 500);
+    await t.ensureVisible(enter);
+    await wait(t, 300);
     await timed(
         t, 'the first home', find.text('حصة اليوم'), () => t.tap(enter));
     await shot(t, 'home');
@@ -217,7 +219,7 @@ void main() {
       ('/section/quran', find.byKey(const Key('open_recite'))),
       ('/stories', find.byKey(const Key('story_icon_s_nuh'))),
       ('/parent/about', find.byKey(const Key('offline_quran_tile'))),
-      ('/parent/dashboard', find.byKey(const Key('reminder_daily'))),
+      ('/parent/dashboard', find.byKey(const Key('parents_corner_tile'))),
     ]) {
       router.go('/who');
       await wait(t, 900);
