@@ -9,6 +9,7 @@ nothing is guessed:
     /look           give the phone another look, as a new wallpaper does
     /mic            allow the microphone, as a parent would
     /notifications  allow notifications, as a parent would
+    /tours          answers "only" if the walk is to end once every screen was open
     /offline        turn Wi-Fi and mobile data off
     /back           press Android's Back button
     /away/30        press Home, and open the app again after 30 seconds
@@ -25,6 +26,10 @@ nothing is guessed:
 
 When the walk has passed, Android is restarted: the reminders still to come must
 be back without anybody opening the app.
+
+With TOURS=10 in the environment the walk is made ten times instead, each from an
+empty phone and only as far as every screen: to meet a rare fault once more, and
+to read in the log where it is.
 
 The walk needs no debug build this way, and no Flutter on the machine: the phone
 gets a release build, shrunk like the one families download.
@@ -45,6 +50,7 @@ API = int(os.environ.get('API') or 99)
 # Android 10 and older cut the internet only for root.
 ROOT = 'su 0 ' if API < 30 else ''
 OUT = Path(sys.argv[2])
+TOURS = int(os.environ.get('TOURS') or 0)
 # No step of the walk is this quiet, unless the app is stuck or gone.
 SILENCE = 330
 # And it says its first word within seconds.
@@ -292,6 +298,7 @@ DEEDS = {
     'notifications': lambda: phone(
         f'pm grant {APP} android.permission.POST_NOTIFICATIONS')
     if API >= 33 else 'no need before Android 13',
+    'tours': lambda: 'only' if TOURS else 'no',
     'offline': lambda: phone(f'{ROOT}svc wifi disable 2>&1;'
                              f'{ROOT}svc data disable 2>&1'),
     'back': lambda: phone('input keyevent KEYCODE_BACK', twice=False),
@@ -340,9 +347,8 @@ class Hands(BaseHTTPRequestHandler):
         pass
 
 
-def main() -> int:
-    server = HTTPServer(('127.0.0.1', int(sys.argv[1])), Hands)
-    server.timeout = 10
+def walk(server: HTTPServer) -> str:
+    opened.clear()
     server.verdict = ''
     open_app()
     server.heard = time.monotonic()
@@ -364,10 +370,23 @@ def main() -> int:
             server.heard = time.monotonic()
         elif not phone(f'pidof {APP} || true'):
             server.verdict = 'the app is gone'
-    if server.verdict == 'passed':
+    return server.verdict
+
+
+def main() -> int:
+    server = HTTPServer(('127.0.0.1', int(sys.argv[1])), Hands)
+    server.timeout = 10
+    verdict = walk(server)
+    for tour in range(1, TOURS):
+        if verdict != 'passed':
+            break
+        print(f'BURAQ tours done: {tour}')
+        phone(f'pm clear {APP}')
+        verdict = walk(server)
+    if verdict == 'passed' and not TOURS:
         print(restart())
-    print(f'BURAQ the walk: {server.verdict}')
-    return server.verdict != 'passed'
+    print(f'BURAQ the walk: {verdict}')
+    return verdict != 'passed'
 
 
 if __name__ == '__main__':

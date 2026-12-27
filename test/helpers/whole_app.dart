@@ -31,6 +31,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+// ignore: depend_on_referenced_packages, implementation_imports
+import 'package:sqflite_common/src/mixin/import_mixin.dart'
+    show SqfliteInvokeHandler, buildDatabaseFactory;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import 'app_font.dart';
@@ -70,12 +73,34 @@ class TodayUsage extends UsageRepository {
   Future<int> secondsOn(int childId, DateTime day) async => today;
 }
 
+/// كم يتأخر كل جواب من قاعدة البيانات: هاتف بطيء، أو جهاز بناء مشغول.
+var slowness = Duration.zero;
+
+/// قاعدة البيانات الحقيقية نفسها، ويعرف [Work] ما سُئلت عنه ولم تُجب.
+final _disk = buildDatabaseFactory(
+    tag: 'whole app',
+    invokeMethod: (method, [arguments]) async {
+      final asking = work..disk += 1;
+      try {
+        final answer = await (databaseFactoryFfi as SqfliteInvokeHandler)
+            .invokeMethod<Object?>(method, arguments);
+        if (slowness > Duration.zero) await Future<void>.delayed(slowness);
+        return answer;
+      } finally {
+        asking.disk -= 1;
+      }
+    });
+
 /// ما أخّره [WatchedApp.delay] عن الشاشات: حُسب، ولا يُنتظر.
 const _heldBack = 'held back';
 
-/// ما يُحسب الآن من بيانات التطبيق، وما أُعيد حسابه.
+/// ما يُحسب الآن من بيانات التطبيق، وما أُعيد حسابه، وما يُقرأ من قاعدة البيانات
+/// ويُحفظ فيها.
 class Work extends ProviderObserver {
   final now = <ProviderBase<Object?>>{}, again = <ProviderBase<Object?>>{};
+  var disk = 0;
+
+  bool get isDone => now.isEmpty && disk == 0;
 
   void _see(ProviderBase<Object?> provider, Object? value) =>
       value is AsyncValue && value.isLoading && provider.name != _heldBack
@@ -149,7 +174,7 @@ class WatchedApp extends ProviderContainer {
 late WatchedApp app;
 late FakePhoneAudio phone;
 late TodayUsage usage;
-late Work work;
+var work = Work();
 
 /// رقم الطفل في قاعدة البيانات.
 late int child;
@@ -164,7 +189,7 @@ void useWholeApp() {
   setUpAll(() async {
     await loadAppFont();
     sqfliteFfiInit();
-    databaseFactory = databaseFactoryFfi;
+    databaseFactory = _disk;
     // مكتبة الصوت تبدأ مرة واحدة. لو بدأت داخل اختبار لانتظرها ما بعده بلا نهاية.
     FakePhoneAudio();
     await AudioPlayer.global.ensureInitialized();
@@ -209,9 +234,8 @@ Future<void> settle(WidgetTester t) {
     final n = t.allElements.length;
     final waiting = find.byWidgetPredicate(
         (w) => w is CircularProgressIndicator && w.value == null);
-    same = n == last && work.now.isEmpty && waiting.evaluate().isEmpty
-        ? same + 1
-        : 0;
+    same =
+        n == last && work.isDone && waiting.evaluate().isEmpty ? same + 1 : 0;
     last = n;
     return same > 3;
   }, step: 300);

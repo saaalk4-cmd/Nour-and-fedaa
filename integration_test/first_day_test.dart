@@ -26,13 +26,14 @@ Future<void> wait(WidgetTester t, int ms) async {
 }
 
 /// يطلب من `tool/ci/phone_hands.py` ما لا يستطيعه التطبيق: لقطة للشاشة كلها،
-/// أو قطع الإنترنت، أو زر الرئيسية… وينتظر حتى يتم.
-Future<void> outside(String what, {int seconds = 70}) async {
+/// أو قطع الإنترنت، أو زر الرئيسية… وينتظر حتى يتم، ويعيد ما قاله.
+Future<String> outside(String what, {int seconds = 70}) async {
   final res = await http
       .get(Uri.parse('http://127.0.0.1:8765/$what'))
       .timeout(Duration(seconds: seconds));
   debugPrint('BURAQ $what: ${res.body}');
   expect(res.statusCode, 200, reason: '$what: ${res.body}');
+  return res.body;
 }
 
 Future<void> shot(WidgetTester t, String name) async {
@@ -213,6 +214,8 @@ void main() {
       if (album[path] case final name?) await shot(t, name);
       note(path);
     }
+    // حين يُبحث عن عطل نادر تُعاد الرحلة إلى هنا مرات، كل مرة من هاتف فارغ.
+    if (await outside('tours') == 'only') return expect(problems, isEmpty);
 
     for (final (path, what) in [
       ('/home', find.text('حصة اليوم')),

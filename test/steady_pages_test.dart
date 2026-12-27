@@ -96,7 +96,7 @@ Future<void> _quiet(WidgetTester t) async {
   var same = 0, last = -1;
   await _arrives(t, () {
     final n = t.allElements.length;
-    same = n == last && work.now.isEmpty ? same + 1 : 0;
+    same = n == last && work.isDone ? same + 1 : 0;
     last = n;
     return same > 6;
   });

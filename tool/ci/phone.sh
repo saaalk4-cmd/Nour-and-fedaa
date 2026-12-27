@@ -134,7 +134,13 @@ walk() {
 # ماذا حدث للهاتف والتطبيق: السجل كاملًا في build/phone، والمهم منه هنا.
 story() {
   timeout 30 adb logcat -d > "$OUT/$1.log" || echo 'الهاتف لا يرد'
+  # إن توقف محرك الرسم نفسه، كتب أندرويد بعد لحظة أين توقف.
+  if grep -aq 'Fatal signal' "$OUT/$1.log"; then
+    sleep 8
+    timeout 30 adb logcat -d > "$OUT/$1.log" || true
+  fi
   grep -aE -A3 'FATAL EXCEPTION|Fatal signal|E/flutter|E flutter|ANR in|lowmemorykiller: Kill' "$OUT/$1.log" | tail -40 || true
+  grep -aoE 'DEBUG +: +(pid: |signal |Abort message|#[0-9]+ pc ).*' "$OUT/$1.log" | head -60 || true
   grep -aoE 'Using the Impeller rendering backend.*' "$OUT/$1.log" | head -1 || true
   grep -iE 'renderer|vulkan|gles|angle|crash|abort|fatal' "$OUT/emulator.log" | head -20 || true
   tail -15 "$OUT/emulator.log" || true

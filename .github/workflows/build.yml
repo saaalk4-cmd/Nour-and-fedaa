@@ -213,6 +213,7 @@ jobs:
   # بالإضافات الحقيقية كلها (الملفات والصوت والإنترنت والإشعارات)، وبحساب محلي
   # فلا يُنشأ شيء في Firebase. اللقطات في ملف phone-….
   # في inputs.phones هواتف غيرها، ولكل هاتف إن لزم apk وgpu (tool/ci/phone.sh).
+  # وللعطل النادر tours: كم مرة تُعاد الرحلة من أولها إلى آخر شاشة، ثم تنتهي.
   phone:
     needs: walk-app
     runs-on: ubuntu-latest
@@ -230,6 +231,7 @@ jobs:
       SIZE: ${{ matrix.phone.size }}
       DPI: ${{ matrix.phone.dpi }}
       GPU: ${{ matrix.phone.gpu }}
+      TOURS: ${{ matrix.phone.tours }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
