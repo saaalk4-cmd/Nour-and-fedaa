@@ -4,6 +4,7 @@ import 'package:buraq/core/widgets/whole_words.dart';
 import 'package:buraq/data/models/parent_account.dart';
 import 'package:buraq/data/providers.dart';
 import 'package:buraq/data/repositories/account_repository.dart';
+import 'package:buraq/domain/pin_tries.dart';
 import 'package:buraq/features/home/home_screen.dart';
 import 'package:buraq/features/lesson/choose_step.dart';
 import 'package:buraq/features/onboarding/level_check_screen.dart';
@@ -153,6 +154,41 @@ void main() {
       expect(key('confirm_delete'), findsNothing);
       await closeApp(t);
     });
+  });
+
+  testWidgets('a child who tries numbers waits, wherever the PIN is asked for',
+      (t) async {
+    var at = _noon;
+    PinTries.now = () => at;
+    addTearDown(() => PinTries.now = DateTime.now);
+    final wait = find.textContaining('ثم حاول');
+    await openHome(t);
+    await _open(t, '/parent');
+    for (final pin in ['0000', '1111', '2222', '2018', '4321']) {
+      expect(wait, findsNothing);
+      await _type(t, pin);
+    }
+    expect(wait, findsOneWidget);
+    await _type(t, '1234');
+    expect(find.byType(ParentDashboardScreen), findsNothing);
+
+    // ولا ينفعه أن يخرج ويعود، ولا أن يجرّب من باب آخر.
+    await goTo(t, '/hifz');
+    await t.tap(key('hifz_112'));
+    await settle(t);
+    await t.tap(key('sheet_seal'));
+    await settle(t);
+    expect(find.text('انتظر 1:00 ثم حاول'), findsOneWidget);
+    await goTo(t, '/parent/pin');
+    expect(wait, findsOneWidget);
+    await goTo(t, '/parent');
+    expect(wait, findsOneWidget);
+
+    at = at.add(const Duration(minutes: 1));
+    await until(t, () => wait.evaluate().isEmpty);
+    await _type(t, '1234');
+    expect(find.byType(ParentDashboardScreen), findsOneWidget);
+    await closeApp(t);
   });
 
   testWidgets('a child is not asked on their own pages', (t) async {

@@ -35,6 +35,8 @@ class _MemSettings extends SettingsRepository {
   @override
   Future<bool> verifyPin(String p) async => p == pin;
   @override
+  Future<Duration> pinWait() async => Duration.zero;
+  @override
   Future<void> setPin(String p) async => pin = p;
 }
 

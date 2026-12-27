@@ -3,11 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
-import '../../core/widgets/pin_entry.dart';
+import '../../core/widgets/parent_gate.dart';
 import '../../data/providers.dart';
 
 /// بوابة لوحة ولي الأمر: التحقق من الرمز (يُنشأ أثناء التسجيل).
-class ParentGateScreen extends ConsumerStatefulWidget {
+class ParentGateScreen extends ConsumerWidget {
   const ParentGateScreen({super.key, this.again = false});
 
   /// تُرك الهاتف وصفحات الأهل مفتوحة تحت هذه: الرمز يعيد ولي الأمر إليها كما
@@ -15,28 +15,9 @@ class ParentGateScreen extends ConsumerStatefulWidget {
   final bool again;
 
   @override
-  ConsumerState<ParentGateScreen> createState() => _ParentGateScreenState();
-}
-
-class _ParentGateScreenState extends ConsumerState<ParentGateScreen> {
-  String? _error;
-
-  Future<void> _verify(String pin) async {
-    final ok = await ref.read(settingsRepositoryProvider).verifyPin(pin);
-    if (!mounted) return;
-    if (ok) {
-      widget.again
-          ? context.pop()
-          : context.pushReplacement('/parent/dashboard');
-    } else {
-      setState(() => _error = 'الرمز غير صحيح');
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return PopScope(
-      canPop: !widget.again,
+      canPop: !again,
       onPopInvokedWithResult: (left, _) {
         if (!left) context.go('/home');
       },
@@ -57,7 +38,11 @@ class _ParentGateScreenState extends ConsumerState<ParentGateScreen> {
                   ),
                 ),
                 const SizedBox(height: 20),
-                PinEntry(onCompleted: _verify, error: _error),
+                ParentPin(
+                  onRight: () => again
+                      ? context.pop()
+                      : context.pushReplacement('/parent/dashboard'),
+                ),
                 // الحساب المحلي لا يؤكده أحد.
                 if (ref.watch(accountProvider).valueOrNull?.isLocal == false)
                   TextButton(

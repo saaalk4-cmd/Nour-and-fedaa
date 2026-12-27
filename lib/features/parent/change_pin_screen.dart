@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/parent_gate.dart';
 import '../../core/widgets/pin_entry.dart';
 import '../../data/providers.dart';
 
@@ -24,38 +25,27 @@ class _ChangePinScreenState extends ConsumerState<ChangePinScreen> {
   String? _error;
 
   Future<void> _onPin(String pin) async {
-    final repo = ref.read(settingsRepositoryProvider);
-    switch (_step) {
-      case _Step.current:
-        if (await repo.verifyPin(pin)) {
-          setState(() {
-            _step = _Step.fresh;
-            _error = null;
-          });
-        } else {
-          setState(() => _error = 'الرمز الحالي غير صحيح');
-        }
-      case _Step.fresh:
-        setState(() {
-          _fresh = pin;
-          _step = _Step.confirm;
-          _error = null;
-        });
-      case _Step.confirm:
-        if (pin != _fresh) {
-          setState(() {
-            _fresh = null;
-            _step = _Step.fresh;
-            _error = 'الرمزان غير متطابقين، حاول من جديد';
-          });
-          return;
-        }
-        await repo.setPin(pin);
-        if (!mounted) return;
-        ScaffoldMessenger.of(context)
-            .showSnackBar(const SnackBar(content: Text('تم تغيير الرمز')));
-        Navigator.of(context).maybePop();
+    if (_step == _Step.fresh) {
+      setState(() {
+        _fresh = pin;
+        _step = _Step.confirm;
+        _error = null;
+      });
+      return;
     }
+    if (pin != _fresh) {
+      setState(() {
+        _fresh = null;
+        _step = _Step.fresh;
+        _error = 'الرمزان غير متطابقين، حاول من جديد';
+      });
+      return;
+    }
+    await ref.read(settingsRepositoryProvider).setPin(pin);
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('تم تغيير الرمز')));
+    Navigator.of(context).maybePop();
   }
 
   @override
@@ -79,7 +69,13 @@ class _ChangePinScreenState extends ConsumerState<ChangePinScreen> {
                       fontSize: 24,
                       fontWeight: FontWeight.w800)),
               const SizedBox(height: 20),
-              PinEntry(onCompleted: _onPin, error: _error),
+              if (_step == _Step.current)
+                ParentPin(
+                  wrong: 'الرمز الحالي غير صحيح',
+                  onRight: () => setState(() => _step = _Step.fresh),
+                )
+              else
+                PinEntry(onCompleted: _onPin, error: _error),
             ],
           ),
         ),

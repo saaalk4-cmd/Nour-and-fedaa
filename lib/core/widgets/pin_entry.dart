@@ -4,13 +4,13 @@ import '../../domain/arabic_digits.dart';
 import '../theme/app_theme.dart';
 
 /// أربع نقاط ولوحة أرقام.
-/// يستدعي [onCompleted] عند اكتمال 4 أرقام ثم يفرّغ الحقل. و[onCancel] مفتاح
-/// «إلغاء» في الخانة الفارغة بجوار الصفر.
+/// يستدعي [onCompleted] عند اكتمال 4 أرقام ثم يفرّغ الحقل. وبلا [onCompleted]
+/// لا تُلمس الأرقام. و[onCancel] مفتاح «إلغاء» في الخانة الفارغة بجوار الصفر.
 class PinEntry extends StatefulWidget {
   const PinEntry(
       {super.key, required this.onCompleted, this.error, this.onCancel});
 
-  final ValueChanged<String> onCompleted;
+  final ValueChanged<String>? onCompleted;
   final String? error;
   final VoidCallback? onCancel;
 
@@ -29,7 +29,7 @@ class _PinEntryState extends State<PinEntry> {
       Future.microtask(() {
         if (!mounted) return;
         setState(() => _value = '');
-        widget.onCompleted(done);
+        widget.onCompleted?.call(done);
       });
     }
   }
@@ -44,6 +44,8 @@ class _PinEntryState extends State<PinEntry> {
     // على الشاشة القصيرة تقصر المفاتيح، فتبقى اللوحة كلها ظاهرة.
     final height = (MediaQuery.sizeOf(context).height / 10).clamp(54.0, 72.0);
     final cancel = widget.onCancel;
+    VoidCallback? open(VoidCallback tap) =>
+        widget.onCompleted == null ? null : tap;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -85,14 +87,14 @@ class _PinEntryState extends State<PinEntry> {
               ['7', '8', '9'],
             ])
               _KeyRow(height, [
-                for (final d in row) _DigitKey(d, onTap: () => _tap(d)),
+                for (final d in row) _DigitKey(d, onTap: open(() => _tap(d))),
               ]),
             _KeyRow(height, [
               cancel == null
                   ? const SizedBox(width: _Key.width)
                   : _CancelKey(onTap: cancel),
-              _DigitKey('0', onTap: () => _tap('0')),
-              _BackKey(onTap: _back),
+              _DigitKey('0', onTap: open(() => _tap('0'))),
+              _BackKey(onTap: open(_back)),
             ]),
           ],
         ),
@@ -115,7 +117,7 @@ class _KeyRow extends StatelessWidget {
       );
 }
 
-/// مفتاح يملأ ارتفاع صفّه.
+/// مفتاح يملأ ارتفاع صفّه. وبلا [onTap] باهت لا يُلمس.
 class _Key extends StatelessWidget {
   const _Key(this.name,
       {required this.color, required this.onTap, required this.child});
@@ -124,21 +126,24 @@ class _Key extends StatelessWidget {
 
   final String name;
   final Color color;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
   final Widget child;
 
   @override
   Widget build(BuildContext context) => Container(
         width: width,
         margin: const EdgeInsets.symmetric(horizontal: 6),
-        child: Material(
-          color: color,
-          borderRadius: BorderRadius.circular(20),
-          child: InkWell(
-            key: ValueKey('key_$name'),
+        child: Opacity(
+          opacity: onTap == null ? 0.35 : 1,
+          child: Material(
+            color: color,
             borderRadius: BorderRadius.circular(20),
-            onTap: onTap,
-            child: Center(child: child),
+            child: InkWell(
+              key: ValueKey('key_$name'),
+              borderRadius: BorderRadius.circular(20),
+              onTap: onTap,
+              child: Center(child: child),
+            ),
           ),
         ),
       );
@@ -148,7 +153,7 @@ class _DigitKey extends StatelessWidget {
   const _DigitKey(this.digit, {required this.onTap});
 
   final String digit;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) => _Key(
@@ -169,7 +174,7 @@ class _DigitKey extends StatelessWidget {
 
 class _BackKey extends StatelessWidget {
   const _BackKey({required this.onTap});
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) => _Key(

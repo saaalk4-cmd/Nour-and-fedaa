@@ -12,6 +12,8 @@ const _source = 'https://sunnah.com/bukhari:6224';
 class _Settings extends SettingsRepository {
   @override
   Future<bool> verifyPin(String pin) async => pin == '1234';
+  @override
+  Future<Duration> pinWait() async => Duration.zero;
 }
 
 /// يلمس «المصدر» ويكتب الرمز، ويعيد الروابط التي وصلت إلى متصفح الهاتف.

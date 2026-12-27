@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:crypto/crypto.dart';
 import 'package:sqflite/sqflite.dart';
 
+import '../../domain/pin_tries.dart';
 import '../../domain/reminders.dart';
 import '../db/app_database.dart';
 
@@ -69,14 +70,29 @@ class SettingsRepository {
     );
     await _set('pin_salt', salt);
     await _set('pin_hash', _hash(pin, salt));
+    await remove(_tries);
   }
 
+  /// هل هو رمز ولي الأمر؟ لا يُقبل شيء حتى يمضي [pinWait].
   Future<bool> verifyPin(String pin) async {
+    if (await pinWait() > Duration.zero) return false;
     final salt = await _get('pin_salt');
     final hash = await _get('pin_hash');
     if (salt == null || hash == null) return false;
-    return _hash(pin, salt) == hash;
+    if (_hash(pin, salt) == hash) {
+      await remove(_tries);
+      return true;
+    }
+    final before = PinTries.decode(await _get(_tries))?.wrong ?? 0;
+    await _set(_tries, PinTries(before + 1, PinTries.now()).encode());
+    return false;
   }
+
+  /// كم بقي حتى المحاولة التالية، بعد رموز خاطئة كثيرة.
+  Future<Duration> pinWait() async =>
+      PinTries.decode(await _get(_tries))?.left ?? Duration.zero;
+
+  static const _tries = 'pin_tries';
 
   String _hash(String pin, String salt) =>
       sha256.convert(utf8.encode('$salt:$pin')).toString();

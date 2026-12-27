@@ -12,8 +12,11 @@ import 'helpers/app_font.dart';
 import 'helpers/large_text.dart';
 
 class _OnePin extends SettingsRepository {
+  Duration wait = Duration.zero;
   @override
   Future<bool> verifyPin(String pin) async => pin == '1234';
+  @override
+  Future<Duration> pinWait() async => wait;
 }
 
 void main() {
@@ -86,8 +89,9 @@ void main() {
       t.view.padding = const FakeViewPadding(top: 24, bottom: 48);
       addTearDown(t.view.reset);
       Future<bool>? answer;
+      final settings = _OnePin();
       await t.pumpWidget(ProviderScope(
-        overrides: [settingsRepositoryProvider.overrideWithValue(_OnePin())],
+        overrides: [settingsRepositoryProvider.overrideWithValue(settings)],
         child: MaterialApp(
           theme: AppTheme.light(),
           builder: (c, page) => MediaQuery(
@@ -151,6 +155,22 @@ void main() {
       await type('9999');
       expect(find.text('الرمز غير صحيح'), findsOneWidget);
       whole();
+
+      // محاولات كثيرة: المفاتيح تنتظر، ثم تعود.
+      settings.wait = const Duration(minutes: 5);
+      await type('9999');
+      expect(find.text('انتظر 5:00 ثم حاول'), findsOneWidget);
+      whole();
+      await type('1234');
+      expect(find.byType(PinEntry), findsOneWidget);
+      settings.wait = const Duration(seconds: 7);
+      await t.pump(const Duration(seconds: 1));
+      await t.pump();
+      expect(find.text('انتظر 0:07 ثم حاول'), findsOneWidget);
+      settings.wait = Duration.zero;
+      await t.pump(const Duration(seconds: 1));
+      await t.pump();
+      expect(find.textContaining('ثم حاول'), findsNothing);
       await type('1234');
       expect(await answer, isTrue);
 

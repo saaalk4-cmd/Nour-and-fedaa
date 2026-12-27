@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -17,7 +19,7 @@ Future<bool> askParentPin(
 }) async {
   final ok = await showDialog<bool>(
     context: context,
-    builder: (ctx) => _GateDialog(ref: ref, reason: reason),
+    builder: (_) => _GateDialog(reason),
   );
   return ok == true;
 }
@@ -35,17 +37,78 @@ Future<void> openExternalForParent(
   }
 }
 
-class _GateDialog extends StatefulWidget {
-  const _GateDialog({required this.ref, required this.reason});
-  final WidgetRef ref;
-  final String reason;
+/// يسأل عن رمز ولي الأمر، ويستدعي [onRight] إن كان هو. وبعد رموز خاطئة كثيرة
+/// ([PinTries]) تنتظر الأرقام، ويقول كم بقي.
+class ParentPin extends ConsumerStatefulWidget {
+  const ParentPin(
+      {super.key,
+      required this.onRight,
+      this.wrong = 'الرمز غير صحيح',
+      this.onCancel});
+
+  final VoidCallback onRight;
+
+  /// ما يُقال لمن أخطأ.
+  final String wrong;
+  final VoidCallback? onCancel;
 
   @override
-  State<_GateDialog> createState() => _GateDialogState();
+  ConsumerState<ParentPin> createState() => _ParentPinState();
 }
 
-class _GateDialogState extends State<_GateDialog> {
+class _ParentPinState extends ConsumerState<ParentPin> {
   String? _error;
+  var _wait = Duration.zero;
+  Timer? _again;
+
+  @override
+  void initState() {
+    super.initState();
+    _askWait();
+  }
+
+  @override
+  void dispose() {
+    _again?.cancel();
+    super.dispose();
+  }
+
+  Future<void> _askWait() async {
+    final left = await ref.read(settingsRepositoryProvider).pinWait();
+    if (!mounted) return;
+    _again?.cancel();
+    if (left > Duration.zero) {
+      _again = Timer(const Duration(seconds: 1), _askWait);
+      _error = null;
+    }
+    setState(() => _wait = left);
+  }
+
+  Future<void> _check(String pin) async {
+    final right = await ref.read(settingsRepositoryProvider).verifyPin(pin);
+    if (!mounted) return;
+    if (right) return widget.onRight();
+    setState(() => _error = widget.wrong);
+    await _askWait();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final wait = _wait > Duration.zero;
+    // الثانية التي لم تكتمل ثانية باقية.
+    final seconds = (_wait.inMilliseconds / 1000).ceil();
+    final left = '${seconds ~/ 60}:${'${seconds % 60}'.padLeft(2, '0')}';
+    return PinEntry(
+      onCompleted: wait ? null : _check,
+      error: wait ? 'انتظر $left ثم حاول' : _error,
+      onCancel: widget.onCancel,
+    );
+  }
+}
+
+class _GateDialog extends StatelessWidget {
+  const _GateDialog(this.reason);
+  final String reason;
 
   @override
   Widget build(BuildContext context) {
@@ -68,7 +131,7 @@ class _GateDialogState extends State<_GateDialog> {
                           style: words.copyWith(
                               fontSize: 20, fontWeight: FontWeight.w800)),
                       const SizedBox(height: 4),
-                      Text(widget.reason,
+                      Text(reason,
                           textAlign: TextAlign.center,
                           style: words.copyWith(fontSize: 16)),
                     ],
@@ -77,20 +140,9 @@ class _GateDialogState extends State<_GateDialog> {
               ),
             ),
             const SizedBox(height: 14),
-            PinEntry(
-              error: _error,
+            ParentPin(
+              onRight: () => Navigator.pop(context, true),
               onCancel: () => Navigator.pop(context, false),
-              onCompleted: (pin) async {
-                final ok = await widget.ref
-                    .read(settingsRepositoryProvider)
-                    .verifyPin(pin);
-                if (!context.mounted) return;
-                if (ok) {
-                  Navigator.pop(context, true);
-                } else {
-                  setState(() => _error = 'الرمز غير صحيح');
-                }
-              },
             ),
           ],
         ),

@@ -117,6 +117,8 @@ class _MemSettings extends SettingsRepository {
   Future<void> write(String key, String value) async => data[key] = value;
   @override
   Future<bool> verifyPin(String pin) async => pin == '1234';
+  @override
+  Future<Duration> pinWait() async => Duration.zero;
 }
 
 class _MemReview extends ReviewRepository {
