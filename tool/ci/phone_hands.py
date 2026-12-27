@@ -373,10 +373,27 @@ def walk(server: HTTPServer) -> str:
     return server.verdict
 
 
+def emulator_fell() -> str:
+    """Where the app fell, if that was inside the emulator's own drawing library.
+
+    Old ones keep one list of textures for all threads, with no lock, and Flutter
+    draws from two: about one walk in a hundred on Android 7 ends there. A real phone
+    has a library of its own maker instead, so a fall anywhere else is ours.
+    """
+    time.sleep(8)  # Android writes it down a moment later
+    place = re.search(r'#00 pc .*', phone('logcat -d -s DEBUG'))
+    return place[0] if place and 'libEGL_emulation.so' in place[0] else ''
+
+
 def main() -> int:
     server = HTTPServer(('127.0.0.1', int(sys.argv[1])), Hands)
     server.timeout = 10
     verdict = walk(server)
+    if verdict == 'the app is gone' and (place := emulator_fell()):
+        print('::warning::the emulator itself fell while drawing, so the walk is '
+              f'made once more, from an empty phone: {place}')
+        phone(f'pm clear {APP}')
+        verdict = walk(server)
     for tour in range(1, TOURS):
         if verdict != 'passed':
             break
