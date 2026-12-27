@@ -91,7 +91,7 @@ class _PinEntryState extends State<PinEntry> {
               ]),
             _KeyRow(height, [
               cancel == null
-                  ? const SizedBox(width: _Key.width)
+                  ? const SizedBox(width: _Key.width + 2 * _Key.gap)
                   : _CancelKey(onTap: cancel),
               _DigitKey('0', onTap: open(() => _tap('0'))),
               _BackKey(onTap: open(_back)),
@@ -120,24 +120,29 @@ class _KeyRow extends StatelessWidget {
 /// مفتاح يملأ ارتفاع صفّه. وبلا [onTap] باهت لا يُلمس.
 class _Key extends StatelessWidget {
   const _Key(this.name,
-      {required this.color, required this.onTap, required this.child});
+      {required this.color,
+      this.edge = BorderSide.none,
+      required this.onTap,
+      required this.child});
 
-  static const width = 72.0;
+  static const width = 72.0, gap = 6.0;
 
   final String name;
   final Color color;
+  final BorderSide edge;
   final VoidCallback? onTap;
   final Widget child;
 
   @override
   Widget build(BuildContext context) => Container(
         width: width,
-        margin: const EdgeInsets.symmetric(horizontal: 6),
+        margin: const EdgeInsets.symmetric(horizontal: gap),
         child: Opacity(
           opacity: onTap == null ? 0.35 : 1,
           child: Material(
             color: color,
-            borderRadius: BorderRadius.circular(20),
+            shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(20), side: edge),
             child: InkWell(
               key: ValueKey('key_$name'),
               borderRadius: BorderRadius.circular(20),
@@ -158,7 +163,9 @@ class _DigitKey extends StatelessWidget {
   @override
   Widget build(BuildContext context) => _Key(
         digit,
-        color: AppColors.cream,
+        color: Colors.white,
+        edge: BorderSide(
+            color: AppColors.navy.withValues(alpha: 0.14), width: 1.5),
         onTap: onTap,
         child: Text(
           displayDigits(digit),

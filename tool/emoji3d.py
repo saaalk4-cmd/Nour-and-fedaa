@@ -1,13 +1,22 @@
 """يجمع الإيموجي المستخدم في المحتوى والكود ويحطّ له صورة 3D من Fluent Emoji (رخصة MIT).
 
 الاستخدام: python3 tool/emoji3d.py <مجلد assets في حزمة @lobehub/fluent-emoji-3d>
+
+مفاتيح الحروف في الحزمة مكتوب عليها «abc»، فنمسحها ونكتب عليها حروفنا بخط التطبيق.
 """
 import glob, os, re, sys
-from PIL import Image
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 SRC = sys.argv[1]
 OUT = 'assets/emoji'
 SIZE = 160
+FONT = 'assets/fonts/BalooBhaijaan2-800.ttf'
+
+# المفتاح: سطوره، ومقاس الحرف، والمسافة بين الحروف، وبين السطور (من 256).
+LETTERS = {
+    '1f524': (['أبت'], 84, 7, 0),
+    '1f521': (['أب', 'جد'], 84, 18, 76),
+}
 
 # كل رمز يبدأ به ملف في الحزمة، عدا الأرقام و# و* (تبدأ بها رموز المفاتيح) و© و®.
 STARTS = {int(f.split('-')[0].split('.')[0], 16) for f in os.listdir(SRC) if f.endswith('.webp')}
@@ -34,6 +43,54 @@ def graphemes(text):
 def code(g):
     return '-'.join(f'{ord(c):04x}' for c in g)
 
+def blank(key):
+    """المفتاح بلا حروفه: ما تحتها يُكمَّل في كل صف مما على يمينها ويسارها."""
+    letters = key.getchannel('R').point(lambda v: 255 * (v > 125)).filter(ImageFilter.MaxFilter(9))
+    inside = Image.new('L', key.size)
+    inside.paste(255, (32, 32, 228, 224))
+    on = ImageChops.multiply(letters, inside).load()
+    out = key.copy()
+    px = out.load()
+    for y in range(key.height):
+        xs = [x for x in range(key.width) if on[x, y]]
+        if not xs:
+            continue
+        a, b = xs[0] - 1, xs[-1] + 1
+        for x in range(a + 1, b):
+            t = (x - a) / (b - a)
+            px[x, y] = tuple(round(p + (q - p) * t) for p, q in zip(px[a, y], px[b, y]))
+    return out
+
+def with_letters(key, rows, em, gap, step):
+    big = 4
+    w = key.width * big
+    mask = Image.new('L', (w, w))
+    pen = ImageDraw.Draw(mask)
+    font = ImageFont.truetype(FONT, em * big)
+    box = {c: font.getbbox(c, anchor='ls') for row in rows for c in row}
+    # السطور فوق بعضها أعمدة: كل حرف في وسط عموده، والعمود بعرض أعرض حروفه.
+    wide = [max(box[c][2] - box[c][0] for c in column) for column in zip(*rows)]
+    for i, row in enumerate(rows):
+        right = (w + sum(wide) + gap * big * (len(row) - 1)) / 2
+        for c, column in zip(row, wide):
+            a, _, b, _ = box[c]
+            pen.text((right - (column + b - a) / 2 - a, w / 2 + i * step * big), c,
+                     font=font, fill=255, anchor='ls')
+            right -= column + gap * big
+    a, t, b, d = mask.getbbox()
+    mask = ImageChops.offset(mask, round((w - a - b) / 2), round((w - t - d) / 2))
+
+    # الحرف منفوخ كحروف الحزمة: أفتح عند حافة، وأغمق عند التي تقابلها.
+    def rim(shift):
+        moved = ImageChops.offset(mask, shift * big, shift * big).filter(ImageFilter.GaussianBlur(3 * big))
+        return ImageChops.multiply(ImageChops.invert(moved), mask)
+    face = Image.new('RGB', (w, w), (241, 235, 252))
+    face.paste((203, 193, 235), mask=rim(-3).point(lambda v: int(v * .75)))
+    face.paste((255, 255, 255), mask=rim(3).point(lambda v: int(v * .8)))
+    out = key.resize((w, w), Image.LANCZOS)
+    out.paste(face, mask=mask)
+    return out.resize(key.size, Image.LANCZOS)
+
 found = set()
 for f in glob.glob('assets/content/**/*.json', recursive=True) + glob.glob('lib/**/*.dart', recursive=True):
     if f.endswith('.g.dart'): continue
@@ -48,7 +105,10 @@ for g in sorted(found):
         if os.path.exists(p):
             dst = os.path.join(OUT, k + '.webp')
             if not os.path.exists(dst):
-                Image.open(p).convert('RGBA').resize((SIZE, SIZE), Image.LANCZOS).save(dst, 'WEBP', quality=88, method=6)
+                im = Image.open(p).convert('RGBA')
+                if k in LETTERS:
+                    im = with_letters(blank(im), *LETTERS[k])
+                im.resize((SIZE, SIZE), Image.LANCZOS).save(dst, 'WEBP', quality=88, method=6)
             have[k] = g
             break
     else:

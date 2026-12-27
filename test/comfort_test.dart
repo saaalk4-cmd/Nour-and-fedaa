@@ -2,6 +2,7 @@ import 'package:buraq/app.dart';
 import 'package:buraq/core/feedback/sfx.dart';
 import 'package:buraq/data/providers.dart';
 import 'package:buraq/data/repositories/settings_repository.dart';
+import 'package:buraq/features/parent/parent_card.dart';
 import 'package:buraq/features/parent/parent_dashboard_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -47,5 +48,42 @@ void main() {
     await t.tap(find.byKey(const Key('calm_switch')));
     await t.pump();
     expect(Sfx.enabled, isTrue);
+  });
+
+  testWidgets('every row of a parents\' card starts at the card\'s edge',
+      (t) async {
+    await t.pumpWidget(ProviderScope(
+      overrides: [settingsRepositoryProvider.overrideWithValue(_MemSettings())],
+      child: MaterialApp(
+        home: Directionality(
+          textDirection: TextDirection.rtl,
+          child: Scaffold(
+            body: ParentCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text('التذكير'),
+                  const ListTile(title: Text('قسم الوالدين')),
+                  SwitchListTile(
+                      title: const Text('ملخص الأسبوع'),
+                      value: true,
+                      onChanged: (_) {}),
+                  const ComfortSwitches(),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    ));
+    final heading = t.getTopRight(find.text('التذكير')).dx;
+    for (final row in [
+      find.text('قسم الوالدين'),
+      find.text('ملخص الأسبوع'),
+      find.text('يكبّر الكلام في كل التطبيق'),
+      find.textContaining('بلا حركة ولا أصوات تفاعل'),
+    ]) {
+      expect(t.getTopRight(row).dx, heading, reason: '$row');
+    }
   });
 }

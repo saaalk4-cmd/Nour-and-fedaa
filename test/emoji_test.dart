@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:buraq/core/widgets/emoji3d.dart';
+import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -48,6 +49,21 @@ void main() {
       }
     }
     expect(missing, isEmpty, reason: 'شغّل tool/emoji3d.py');
+  });
+
+  test('the letters drawn on the keys are ours, not «abc»', () {
+    // بصمات المفاتيح كما تأتي من الحزمة: عليها حروف لاتينية.
+    const latin = {
+      '🔠': '0d158e72a7731f6c1ac8ddd23db6a83bc81c1bff',
+      '🔡': 'bbc042cc89feb323563a7e086fde26a906d394d6',
+      '🔤': 'c10fa829d30492022dc16bf56d0b53454b681f41',
+    };
+    for (final MapEntry(key: sign, value: print) in latin.entries) {
+      if (emojiAsset(sign) case final picture?) {
+        final drawn = sha1.convert(File(picture).readAsBytesSync());
+        expect('$drawn', isNot(print), reason: sign);
+      }
+    }
   });
 
   test('no emoji is left to the phone\'s own font', () {

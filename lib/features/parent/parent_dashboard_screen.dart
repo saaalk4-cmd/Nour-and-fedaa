@@ -111,7 +111,6 @@ class _ParentDashboardScreenState extends ConsumerState<ParentDashboardScreen> {
               ParentCard(
                   child: ListTile(
                 key: const Key('parents_corner_tile'),
-                contentPadding: EdgeInsets.zero,
                 leading: const Icon(Icons.menu_book_outlined),
                 title: const Text('قسم الوالدين'),
                 subtitle: const Text(
@@ -411,7 +410,6 @@ class _RemindersSection extends ConsumerWidget {
             'وقد يؤخّره الهاتف إلى نحو ساعة ليوفّر بطاريته.'),
         SwitchListTile(
           key: const Key('reminder_daily'),
-          contentPadding: EdgeInsets.zero,
           title: const Text('تذكير يومي بحصة اليوم'),
           value: s.daily,
           onChanged: (v) => _save(context, ref, s.copyWith(daily: v)),
@@ -430,7 +428,6 @@ class _RemindersSection extends ConsumerWidget {
           ),
         SwitchListTile(
           key: const Key('reminder_weekly'),
-          contentPadding: EdgeInsets.zero,
           title: const Text('ملخص الأسبوع يوم الجمعة'),
           value: s.weekly,
           onChanged: (v) => _save(context, ref, s.copyWith(weekly: v)),
@@ -470,7 +467,7 @@ class ComfortSwitches extends ConsumerWidget {
           ),
           SwitchListTile(
             key: const Key('big_text_switch'),
-            title: const EmojiText('🔠  خط أكبر'),
+            title: const EmojiText('🔎  خط أكبر'),
             subtitle: const Text('يكبّر الكلام في كل التطبيق'),
             value: ref.watch(bigTextProvider),
             onChanged: (v) async {

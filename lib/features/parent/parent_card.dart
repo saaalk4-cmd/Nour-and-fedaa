@@ -42,7 +42,11 @@ class ParentCard extends StatelessWidget {
           color: Colors.white,
           borderRadius: BorderRadius.circular(22),
           clipBehavior: Clip.antiAlias,
-          child: Padding(padding: const EdgeInsets.all(14), child: child),
+          // كل صف في البطاقة يبدأ من حافتها، كالكلام الذي فوقه.
+          child: ListTileTheme.merge(
+            contentPadding: EdgeInsets.zero,
+            child: Padding(padding: const EdgeInsets.all(14), child: child),
+          ),
         ),
       );
 }

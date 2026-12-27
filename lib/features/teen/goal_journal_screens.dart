@@ -610,7 +610,7 @@ class _NewEntrySheetState extends ConsumerState<_NewEntrySheet> {
     InputDecoration deco(String hint) => InputDecoration(
           hintText: hint,
           filled: true,
-          fillColor: const Color(0xFFF4F1EA),
+          fillColor: Colors.white,
           border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
         );
     return Padding(

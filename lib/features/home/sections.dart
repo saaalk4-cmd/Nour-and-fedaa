@@ -43,7 +43,7 @@ const appSections = <AppSection>[
   AppSection(
       SectionIds.aqeedah, '🌙', 'ما لا يسع الطفل جهله', Color(0xFF4E7D6B),
       icon: 'aqeedah', tile: Color(0xFF8662CF)),
-  AppSection(SectionIds.arabic, 'ع', 'عربيتي', Color(0xFF3F5F9E),
+  AppSection(SectionIds.arabic, '🔤', 'عربيتي', Color(0xFF3F5F9E),
       icon: 'arabic', tile: Color(0xFFEE9530)),
   AppSection(SectionIds.adhkar, '🤲', 'أذكاري', Color(0xFF7A6BB0),
       icon: 'adhkar', tile: Color(0xFFE0628A)),

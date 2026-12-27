@@ -33,10 +33,13 @@ class AppTheme {
 
   static ThemeData light() {
     final scheme = ColorScheme.fromSeed(
-      seedColor: AppColors.navy,
+      // ما يختاره أندرويد من نفسه يُشتق من الذهبي، فيأتي دافئًا كصفحاتنا.
+      seedColor: AppColors.gold,
       primary: AppColors.navy,
       secondary: AppColors.gold,
       tertiary: AppColors.terracotta,
+      onSurface: AppColors.ink,
+      inverseSurface: AppColors.navy,
       brightness: Brightness.light,
     );
     return ThemeData(
@@ -68,6 +71,18 @@ class AppTheme {
         centerTitle: true,
         foregroundColor: AppColors.ink,
       ),
+      dialogTheme: const DialogThemeData(
+        backgroundColor: AppColors.cream,
+        titleTextStyle: TextStyle(
+          fontFamily: 'Baloo',
+          fontSize: 22,
+          height: 1.4,
+          fontWeight: FontWeight.w800,
+          color: AppColors.ink,
+        ),
+      ),
+      bottomSheetTheme:
+          const BottomSheetThemeData(backgroundColor: AppColors.cream),
       filledButtonTheme: const FilledButtonThemeData(style: _button),
       outlinedButtonTheme: const OutlinedButtonThemeData(style: _button),
       textButtonTheme: const TextButtonThemeData(style: _button),

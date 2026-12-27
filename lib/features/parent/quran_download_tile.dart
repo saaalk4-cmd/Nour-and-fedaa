@@ -37,7 +37,6 @@ class QuranDownloadTile extends ConsumerWidget {
       children: [
         ListTile(
           key: const Key('offline_quran_tile'),
-          contentPadding: EdgeInsets.zero,
           leading: Icon(
               d.complete
                   ? Icons.download_done_rounded
