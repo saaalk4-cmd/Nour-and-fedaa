@@ -19,6 +19,31 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+/// سجل الوقت، يُعرف منه متى انتهى كل ما بدأه العدّاد: على جهاز مشغول يبقى حفظ
+/// نبضة أو أكثر بعد إيقافه، والاختبار التالي يغلق القاعدة.
+class _Usage extends UsageRepository {
+  int _open = 0;
+
+  Future<T> _until<T>(Future<T> work) {
+    _open++;
+    return work.whenComplete(() => _open--);
+  }
+
+  @override
+  Future<void> add(int childId, int seconds, {DateTime? now}) =>
+      _until(super.add(childId, seconds, now: now));
+
+  @override
+  Future<int> secondsOn(int childId, DateTime day) =>
+      _until(super.secondsOn(childId, day));
+
+  Future<void> finished() async {
+    while (_open > 0) {
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+    }
+  }
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(() {
@@ -75,7 +100,9 @@ void main() {
     await tester.runAsync(() async {
       final id = await ChildRepository().add(const ChildDraft(
           nickname: 'ن', avatar: 'star', birthYear: 2018, birthMonth: 1));
-      final container = ProviderContainer();
+      final usage = _Usage();
+      final container = ProviderContainer(
+          overrides: [usageRepositoryProvider.overrideWithValue(usage)]);
       container.read(selectedChildIdProvider.notifier).state = id;
       await tester.pumpWidget(UncontrolledProviderScope(
         container: container,
@@ -96,6 +123,7 @@ void main() {
       expect(await UsageRepository().secondsOn(id, DateTime.now()), before);
       await tester.pumpWidget(const SizedBox());
       container.dispose();
+      await usage.finished();
     });
   });
 
@@ -104,8 +132,11 @@ void main() {
     await t.runAsync(() async {
       final id = await ChildRepository().add(const ChildDraft(
           nickname: 'ن', avatar: 'star', birthYear: 2018, birthMonth: 1));
-      final container = ProviderContainer(
-          overrides: [childrenProvider.overrideWith((_) async => const [])]);
+      final usage = _Usage();
+      final container = ProviderContainer(overrides: [
+        childrenProvider.overrideWith((_) async => const []),
+        usageRepositoryProvider.overrideWithValue(usage),
+      ]);
       addTearDown(container.dispose);
       container.read(selectedChildIdProvider.notifier).state = id;
       final nav = GlobalKey<NavigatorState>();
@@ -139,6 +170,7 @@ void main() {
       expect(t.takeException(), isNull);
       expect(await after(), greaterThan(inside));
       await t.pumpWidget(const SizedBox());
+      await usage.finished();
     });
   });
 

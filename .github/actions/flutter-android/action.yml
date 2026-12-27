@@ -14,6 +14,16 @@ runs:
         channel: stable
         cache: true
 
+    # مكتبات أندرويد من البناء السابق، فلا يطلبها كل بناء من مخازنها من جديد:
+    # المخازن ترفض أحيانًا أجهزة GitHub لكثرة ما تطلب.
+    - uses: actions/cache@v4
+      with:
+        path: |
+          ~/.gradle/caches/modules-2
+          ~/.gradle/wrapper
+        key: gradle-${{ github.job }}-${{ hashFiles('pubspec.yaml') }}
+        restore-keys: gradle-${{ github.job }}-
+
     # مجلد android يُولَّد تلقائيًا إن لم يكن موجودًا في المستودع
     - name: Generate Android scaffold if missing
       shell: bash
