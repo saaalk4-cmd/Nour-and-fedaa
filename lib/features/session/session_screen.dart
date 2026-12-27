@@ -247,7 +247,10 @@ class _LessonTile extends ConsumerWidget {
                 3.5 * textHeight(context, 'ا', style(size), box.maxWidth);
         final size = const [23.0, 21.0, 19.0, 17.0, 16.0]
             .firstWhere(fits, orElse: () => 15);
-        return WholeWords(title, style: style(size));
+        return Padding(
+          padding: roomForMarks(context, [title], style(size), 8),
+          child: WholeWords(title, style: style(size)),
+        );
       });
 
   @override

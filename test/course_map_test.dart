@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:buraq/core/theme/app_theme.dart';
+import 'package:buraq/core/widgets/app_text_scaler.dart';
 import 'package:buraq/data/providers.dart';
 import 'package:buraq/domain/course_session.dart';
 import 'package:buraq/domain/lesson.dart';
@@ -15,6 +16,7 @@ import 'package:buraq/features/onboarding/ready_screen.dart';
 
 import 'helpers/app_font.dart';
 import 'helpers/emoji_finder.dart';
+import 'helpers/ink.dart';
 
 List<CourseSession> _course() => [
       for (var n = 1; n <= 20; n++)
@@ -151,7 +153,12 @@ List<Lesson> _longTitles() {
 void sessionDoneTests() {
   group('the lesson tile', () {
     setUpAll(loadAppFont);
-    for (final (width, scale) in [(360.0, 1.0), (320.0, 1.0), (360.0, 1.3)]) {
+    for (final (width, scale) in [
+      (360.0, 1.0),
+      (320.0, 1.0),
+      (360.0, 1.3),
+      (320.0, 2.0),
+    ]) {
       testWidgets('shows its whole title at $width wide, text x$scale',
           (t) async {
         t.view.physicalSize = Size(width, 900);
@@ -182,6 +189,11 @@ void sessionDoneTests() {
             ],
             child: MaterialApp(
               theme: AppTheme.light(),
+              builder: (context, page) => MediaQuery(
+                  data: MediaQuery.of(context).copyWith(
+                      textScaler:
+                          AppTextScaler(MediaQuery.textScalerOf(context))),
+                  child: page!),
               home: const Directionality(
                   textDirection: TextDirection.rtl,
                   child: SessionScreen(number: 5)),
@@ -189,6 +201,7 @@ void sessionDoneTests() {
           ));
           await t.pump();
           await t.pump(const Duration(seconds: 1));
+          wrong.addAll(await outsideCards(t));
           for (final (n, l) in pair.indexed) {
             final tile = find.byKey(Key('session_lesson_$n'));
             final words = find.descendant(

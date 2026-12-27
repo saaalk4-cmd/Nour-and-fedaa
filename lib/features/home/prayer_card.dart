@@ -464,7 +464,8 @@ class _WeekTable extends StatelessWidget {
               }
             ),
         ];
-        final names = days.map((d) => d.name);
+        // الأسماء كلها، لا أسماء هذا الأسبوع: فلا يتغيّر شكله من يوم إلى يوم.
+        const names = ['اليوم', 'أمس', ..._weekdays];
         final beside =
             roomFor(context, names, dayStyle, _nameWidth) >= nearFull;
         final name = beside

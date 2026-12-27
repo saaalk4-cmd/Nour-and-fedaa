@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:buraq/core/theme/app_theme.dart';
+import 'package:buraq/core/widgets/app_text_scaler.dart';
 import 'package:buraq/data/models/child.dart';
 import 'package:buraq/data/providers.dart';
 import 'package:buraq/data/repositories/settings_repository.dart';
@@ -10,6 +12,9 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+
+import 'helpers/app_font.dart';
+import 'helpers/large_text.dart';
 
 class _Settings extends SettingsRepository {
   final data = <String, String>{};
@@ -261,6 +266,64 @@ void main() {
       expect(find.bySemanticsLabel('الفجر: 2 من 7 أيام'), findsOneWidget);
       expect(find.bySemanticsLabel('العشاء: 1 من 7 أيام'), findsOneWidget);
       expect(find.bySemanticsLabel('الظهر: 0 من 7 أيام'), findsOneWidget);
+    });
+
+    group('the text size', () {
+      setUpAll(loadAppFont);
+      for (final (where, table) in [
+        ('the report', ListView(children: [PrayerReportCard(child: _kid(9))])),
+        ('the week', const PrayerWeekScreen()),
+      ]) {
+        testWidgets('in $where the prayers grow with the text on every day',
+            (t) async {
+          t.view.physicalSize = const Size(360, 640);
+          t.view.devicePixelRatio = 1;
+          addTearDown(t.view.reset);
+          // حجم أسماء الصلوات حين يكون «اليوم» كل يوم من أيام الأسبوع.
+          Future<Set<String>> sizes(double text) async {
+            final out = <String>{};
+            for (var day = 7; day < 14; day++) {
+              final today = DateTime(2026, 12, day, 18);
+              PrayerClock.now = () => today;
+              final s = _Settings();
+              s.data[PrayerLog.key(5)] =
+                  const PrayerLog().toggle(today, Prayer.fajr).encode();
+              await t.pumpWidget(ProviderScope(
+                key: UniqueKey(),
+                overrides: [
+                  selectedChildProvider.overrideWith((_) async => _kid(9)),
+                  selectedChildIdProvider.overrideWith((_) => 5),
+                  settingsRepositoryProvider.overrideWithValue(s),
+                ],
+                child: MaterialApp(
+                  theme: AppTheme.light(),
+                  home: MediaQuery(
+                    data: MediaQueryData(
+                        size: const Size(360, 640),
+                        textScaler: AppTextScaler(TextScaler.linear(text))),
+                    child: Directionality(
+                        textDirection: TextDirection.rtl,
+                        child: Scaffold(body: table)),
+                  ),
+                ),
+              ));
+              await t.pump();
+              await t.pump(const Duration(seconds: 1));
+              final shown = textSizes(t);
+              out.addAll([
+                for (final p in Prayer.values)
+                  shown[p.label]!.toStringAsFixed(1)
+              ]);
+            }
+            return out;
+          }
+
+          final usual = await sizes(1), large = await sizes(2);
+          expect((usual.length, large.length), (1, 1), reason: '$usual $large');
+          expect(double.parse(large.single),
+              greaterThan(double.parse(usual.single) * 1.15));
+        });
+      }
     });
   });
 }

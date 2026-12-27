@@ -459,7 +459,9 @@ class _RoundState extends ConsumerState<QaidaRoundScreen> {
                         count: 26,
                         child: PopIn(
                           key: ValueKey('qaida_prompt_$_i'),
-                          child: _PromptCard(text: q.prompt),
+                          child: _PromptCard(
+                              text: q.prompt,
+                              round: [for (final q in _qs) q.prompt]),
                         ),
                       ),
                       const SizedBox(height: 20),
@@ -668,9 +670,18 @@ class _Coach extends StatelessWidget {
 }
 
 class _PromptCard extends StatelessWidget {
-  const _PromptCard({required this.text});
+  const _PromptCard({required this.text, required this.round});
 
   final String text;
+
+  /// ما يُعرض في الجولة كلها: فيها مكان تشكيله، وتبقى بارتفاع واحد في أسئلتها.
+  final List<String> round;
+
+  static const _style = TextStyle(
+      fontSize: 84,
+      height: 1.5,
+      color: AppColors.navy,
+      fontWeight: FontWeight.w700);
 
   @override
   Widget build(BuildContext context) => Container(
@@ -691,21 +702,23 @@ class _PromptCard extends StatelessWidget {
           ],
         ),
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          // على هاتف قصير يصغر الحرف قليلًا، فتبقى الاختيارات كلها تحته.
+          constraints: BoxConstraints(
+              maxHeight: MediaQuery.sizeOf(context).height * 0.24),
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(28),
           ),
           child: FittedBox(
             fit: BoxFit.scaleDown,
-            child: Text(text,
-                key: const Key('qaida_prompt'),
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                    fontSize: 84,
-                    height: 1.5,
-                    color: AppColors.navy,
-                    fontWeight: FontWeight.w700)),
+            child: Padding(
+              padding: roomForMarks(context, round, _style, 6),
+              child: Text(text,
+                  key: const Key('qaida_prompt'),
+                  textAlign: TextAlign.center,
+                  style: _style),
+            ),
           ),
         ),
       );

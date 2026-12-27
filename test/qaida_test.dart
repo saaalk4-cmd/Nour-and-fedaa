@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'helpers/app_font.dart';
+import 'helpers/ink.dart';
 import 'helpers/large_text.dart';
 
 class _MemSettings extends SettingsRepository {
@@ -216,6 +217,34 @@ void main() {
     expect(await size(phone, 2), greaterThan(usual * 1.25));
     expect(await size(narrow, 1), greaterThan(13));
     expect(await size(narrow, 2), greaterThan(22));
+  });
+
+  testWidgets('the letter and its mark stay inside their card', (t) async {
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+    for (final (stage, prompt) in [
+      (QaidaStage.harakat, 'فُ'),
+      (QaidaStage.harakat, 'فْ'),
+      (QaidaStage.harakat, 'يِ'),
+      (QaidaStage.blend, 'قَ  +  رَ  +  أَ'),
+    ]) {
+      final seed = [for (var i = 0; i < 2000; i++) i].firstWhere(
+          (i) => buildQaidaRound(stage, seed: i).first.prompt == prompt);
+      for (final (screen, text) in [
+        (const Size(360, 640), 1.0),
+        (const Size(320, 568), 2.0),
+      ]) {
+        t.view.physicalSize = screen;
+        t.platformDispatcher.textScaleFactorTestValue = text;
+        await t.pumpWidget(app(
+            QaidaRoundScreen(key: UniqueKey(), stage: stage, seed: seed),
+            _MemSettings()));
+        await settle(t);
+        expect(find.text(prompt), findsOneWidget);
+        expect(await outsideCards(t), isEmpty, reason: '$screen ×$text');
+      }
+    }
   });
 
   testWidgets('after a weak round the child can try again right away',
