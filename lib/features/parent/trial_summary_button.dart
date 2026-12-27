@@ -41,9 +41,12 @@ class TrialSummaryButton extends ConsumerWidget {
       icon: const Icon(Icons.ios_share),
       label: const Text('مشاركة ملخص التجربة'),
       onPressed: () async {
+        final app = ref.app;
         try {
-          final s = await ref.read(trialSummaryProvider(childId).future);
-          await SharePlus.instance.share(ShareParams(text: s.toText()));
+          final s = await app.read(trialSummaryProvider(childId).future);
+          final version = await app.read(appVersionProvider.future);
+          await SharePlus.instance
+              .share(ShareParams(text: s.toText(version: version)));
         } catch (_) {
           if (context.mounted) {
             ScaffoldMessenger.of(context).showSnackBar(const SnackBar(

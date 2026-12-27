@@ -1,10 +1,15 @@
 import 'dart:io';
 
 import 'package:buraq/data/db/app_database.dart';
+import 'package:buraq/data/providers.dart';
 import 'package:buraq/data/repositories/progress_repository.dart';
 import 'package:buraq/domain/course_level.dart';
 import 'package:buraq/domain/course_session.dart';
 import 'package:buraq/domain/trial_summary.dart';
+import 'package:buraq/features/parent/trial_summary_button.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
@@ -53,6 +58,9 @@ void main() {
     final text = s.toText();
     expect(text, contains('1 من 2'));
     expect(RegExp('[٠-٩]').hasMatch(text), isFalse);
+    // من أي نسخة جاءت الأرقام، إن عرفها الهاتف.
+    expect(text, isNot(contains('الإصدار')));
+    expect(s.toText(version: '0.1.455'), contains('الإصدار: 0.1.455'));
   });
 
   test('a new child has no start day and did not return', () {
@@ -65,6 +73,36 @@ void main() {
         now: now);
     expect(s.daysSinceStart, isNull);
     expect(s.returnedAfterMonth, isFalse);
+  });
+
+  testWidgets('what the parent sends says which version it came from',
+      (t) async {
+    const phone = MethodChannel('dev.fluttercommunity.plus/share');
+    final messenger = t.binding.defaultBinaryMessenger;
+    String? sent;
+    messenger.setMockMethodCallHandler(phone, (call) async {
+      sent = (call.arguments as Map)['text'] as String?;
+      return '';
+    });
+    addTearDown(() => messenger.setMockMethodCallHandler(phone, null));
+    final summary = computeTrialSummary(
+        level: CourseLevel.values.first,
+        done: const {},
+        mistakes: const {},
+        usage: const [],
+        courses: const [],
+        now: now);
+    await t.pumpWidget(ProviderScope(
+      overrides: [
+        trialSummaryProvider(1).overrideWith((_) async => summary),
+        appVersionProvider.overrideWith((_) async => '0.1.455'),
+      ],
+      child: const MaterialApp(
+          home: Scaffold(body: TrialSummaryButton(childId: 1))),
+    ));
+    await t.tap(find.byKey(const Key('trial_summary_share')));
+    await t.pump();
+    expect(sent, summary.toText(version: '0.1.455'));
   });
 
   group('database', () {

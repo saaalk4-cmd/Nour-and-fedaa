@@ -26,7 +26,7 @@ flutter run
 
 ## بناء APK
 
-تلقائيًا: كل رفع إلى GitHub يشغّل `.github/workflows/build.yml`، ثم **Actions** ← آخر تشغيل ← **Artifacts** ← `buraq-apk`.
+تلقائيًا: كل رفع إلى GitHub يشغّل `.github/workflows/build.yml`، ثم **Actions** ← آخر تشغيل ← **Artifacts** ← `buraq-apk-arm64` (أو `buraq-apk` لأي هاتف).
 
 يدويًا: `flutter build apk --release` (و`flutter build appbundle` لملف AAB على Google Play).
 

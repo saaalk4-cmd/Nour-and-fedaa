@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 import '../core/widgets/day_watch.dart';
 import 'models/child.dart';
@@ -530,6 +531,16 @@ final familyChallengeProvider = screenData<FamilyChallenge?>((ref) async {
 });
 
 final reportRepositoryProvider = Provider((_) => ReportRepository());
+
+/// إصدار النسخة التي على الهاتف، وآخره رقم بنائها على GitHub. ولا قيمة له إن لم
+/// يقله الهاتف.
+final appVersionProvider = FutureProvider<String?>((_) async {
+  try {
+    return (await PackageInfo.fromPlatform()).version;
+  } catch (_) {
+    return null;
+  }
+});
 
 /// يرسل بلاغات الأخطاء المعلّقة إن توفر الحساب (عند الفتح وبعد كل بلاغ).
 Future<void> flushReports(Ref ref) async {

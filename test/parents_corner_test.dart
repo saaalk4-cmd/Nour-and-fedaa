@@ -15,6 +15,7 @@ import 'package:buraq/features/parent/parents_corner_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import 'helpers/app_font.dart';
@@ -221,6 +222,35 @@ void main() {
         find.byKey(const Key('occasion_drafts_tile')), 300,
         scrollable: find.byType(Scrollable).first);
     expect(find.byKey(const Key('occasion_drafts_tile')), findsOneWidget);
+  });
+
+  testWidgets('the last line says which version is on the phone', (t) async {
+    // هاتف لا يقول إصدار التطبيق: لا سطر ناقصًا، والصفحة كما هي.
+    await corner(t);
+    final last = find.byKey(const Key('occasion_drafts_tile'));
+    final version = find.byKey(const Key('app_version'));
+    Future<void> toTheEnd() async {
+      await t.scrollUntilVisible(last, 300,
+          scrollable: find.byType(Scrollable).first);
+      final page = t.state<ScrollableState>(find.byType(Scrollable).first);
+      page.position.jumpTo(page.position.maxScrollExtent);
+      await t.pump();
+    }
+
+    await toTheEnd();
+    expect(version, findsNothing);
+
+    PackageInfo.setMockInitialValues(
+        appName: 'براق',
+        packageName: 'com.buraq.buraq',
+        version: '0.1.455',
+        buildNumber: '2455',
+        buildSignature: '');
+    await t.pumpWidget(const SizedBox());
+    await corner(t);
+    await toTheEnd();
+    expect(t.widget<Text>(version).data, 'الإصدار 0.1.455');
+    expect(t.getTopLeft(version).dy, greaterThan(t.getBottomLeft(last).dy));
   });
 
   testWidgets('the sources page builds only what is on screen, and finds',

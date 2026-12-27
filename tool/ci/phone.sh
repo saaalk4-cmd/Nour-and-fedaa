@@ -2,7 +2,7 @@
 # هاتف أندرويد (محاكي) على GitHub Actions، يُجرَّب عليه التطبيق قبل أن يصل لأحد.
 #
 #   phone.sh start 24 720x1280 320    يشغّل هاتفًا: إصدار أندرويد، والشاشة، وكثافتها
-#   phone.sh open app-release.apk     النسخة النهائية تُثبَّت وتفتح بلا أعطال
+#   phone.sh open buraq-0.1.455.apk   النسخة النهائية تُثبَّت وتفتح بلا أعطال
 #   phone.sh walk walk.apk            رحلة أسرة جديدة (integration_test/first_day_test.dart)
 #
 # اللقطات والسجلات في build/phone. وGPU في البيئة طريقة الرسم (emulator -gpu)،

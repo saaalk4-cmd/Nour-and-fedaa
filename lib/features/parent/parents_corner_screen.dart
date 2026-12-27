@@ -35,6 +35,7 @@ class ParentsCornerScreen extends ConsumerWidget {
             ramadanStartProvider,
             hijriOffsetProvider,
             accountProvider,
+            appVersionProvider,
           ],
           child: ListView(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 32)
@@ -174,6 +175,14 @@ class ParentsCornerScreen extends ConsumerWidget {
                   ],
                 ),
               ),
+              if (ref.watch(appVersionProvider).valueOrNull case final version?)
+                Padding(
+                  padding: const EdgeInsets.only(top: 24),
+                  child: Text('الإصدار $version',
+                      key: const Key('app_version'),
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.bodySmall),
+                ),
             ],
           )),
     );

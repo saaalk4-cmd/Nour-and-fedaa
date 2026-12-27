@@ -111,12 +111,22 @@ jobs:
           python3 tool/ci/enable_release_signing.py android/app/build.gradle.kts
           echo "signed=true" >> "$GITHUB_OUTPUT"
 
-      - run: flutter build apk --release
+      # رقم الإصدار: أول رقمين في pubspec.yaml ثم رقم هذا البناء. وهو في اسم الملف
+      # وفي آخر «قسم الوالدين»، فيُعرف أيّ نسخة على الهاتف.
+      - name: Version
+        run: |
+          echo "VERSION=$(sed -nE 's/^version: ([0-9]+\.[0-9]+)\..*/\1/p' pubspec.yaml).$GITHUB_RUN_NUMBER" |
+            tee -a "$GITHUB_ENV"
+
+      # فلاتر يزيد 2000 على الرقم الداخلي لنسخة arm64، فيُزاد هنا مثلها: أيّ الملفين
+      # يُثبَّت فوق الآخر، ولا يراه أندرويد أقدم منه.
+      - run: flutter build apk --release --build-name="$VERSION" --build-number=$((2000 + GITHUB_RUN_NUMBER))
+      - run: mv build/app/outputs/flutter-apk/app-release.apk "buraq-$VERSION.apk"
 
       - uses: actions/upload-artifact@v4
         with:
           name: buraq-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: buraq-${{ env.VERSION }}.apk
 
       # بصمة مفتاح التوقيع (مش سر) — تتضاف في Firebase عشان الدخول بجوجل يشتغل.
       - name: Signing fingerprints
@@ -125,32 +135,46 @@ jobs:
             echo "### بصمة مفتاح التوقيع (signed=${{ steps.signing.outputs.signed }})"
             echo '```'
             "$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner" verify --print-certs \
-              build/app/outputs/flutter-apk/app-release.apk | grep -E "SHA-1|SHA-256" || true
+              "buraq-$VERSION.apk" | grep -E "SHA-1|SHA-256" || true
             echo '```'
           } | tee -a "$GITHUB_STEP_SUMMARY"
 
       # نسخة أصغر لأغلب الهواتف الحديثة (arm64 فقط) للتحميل المباشر.
       # Google Play يوزّع من الـAAB لكل جهاز ما يناسبه فلا يحتاجها.
-      - run: flutter build apk --release --split-per-abi --target-platform android-arm64
+      - run: >-
+          flutter build apk --release --split-per-abi --target-platform android-arm64
+          --build-name="$VERSION" --build-number="$GITHUB_RUN_NUMBER"
+      - run: mv build/app/outputs/flutter-apk/app-arm64-v8a-release.apk "buraq-$VERSION-arm64.apk"
       - uses: actions/upload-artifact@v4
         with:
           name: buraq-apk-arm64
-          path: build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+          path: buraq-${{ env.VERSION }}-arm64.apk
 
       - name: Build app bundle
-        run: flutter build appbundle --release --build-number=${{ github.run_number }}
+        run: flutter build appbundle --release --build-name="$VERSION" --build-number="$GITHUB_RUN_NUMBER"
 
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ steps.signing.outputs.signed == 'true' && 'buraq-aab-play' || 'buraq-aab-debug-signed' }}
           path: build/app/outputs/bundle/release/app-release.aab
 
+      - name: One version for both files
+        run: |
+          aapt2="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/aapt2"
+          for apk in buraq-*.apk; do
+            "$aapt2" dump badging "$apk" | sed -nE "1s/.*versionCode='([0-9]+)' versionName='([^']*)'.*/\2 (\1)/p"
+          done | tee "$RUNNER_TEMP/versions.txt"
+          expected="$VERSION ($((2000 + GITHUB_RUN_NUMBER)))"
+          if [ "$(cat "$RUNNER_TEMP/versions.txt")" != "$expected"$'\n'"$expected" ]; then
+            echo "::error::الملفان ليسا بإصدار واحد: المتوقع $expected"; exit 1
+          fi
+
       # حراس الخصوصية، بعد رفع الملفات حتى لا يحجبوها: صلاحيات الـAPK مقابل
       # المعلن في docs/play-data-safety.md، وصفحة السياسة مطابقة لمصدرها.
       - name: Privacy guards
         run: |
           "$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/aapt2" dump permissions \
-            build/app/outputs/flutter-apk/app-arm64-v8a-release.apk > "$RUNNER_TEMP/perms.txt"
+            "buraq-$VERSION-arm64.apk" > "$RUNNER_TEMP/perms.txt"
           python3 tool/ci/check_permissions.py "$RUNNER_TEMP/perms.txt"
           python3 tool/gen_privacy_html.py --check
 
@@ -239,7 +263,7 @@ jobs:
         with:
           name: buraq-apk
       - run: bash tool/ci/phone.sh start ${{ matrix.api }} ${{ matrix.size }} ${{ matrix.dpi }}
-      - run: bash tool/ci/phone.sh open app-release.apk
+      - run: bash tool/ci/phone.sh open buraq-*.apk
       - uses: actions/upload-artifact@v4
         if: always()
         with:

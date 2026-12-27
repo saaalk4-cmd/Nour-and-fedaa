@@ -226,6 +226,15 @@ void main() {
       await timed(t, path, what, () => router.go(path));
     }
 
+    // آخر «قسم الوالدين»: إصدار النسخة، كما يقوله أندرويد نفسه.
+    router.go('/parent/about');
+    final version = find.byKey(const Key('app_version'));
+    await reach(t, version);
+    final says = t.widget<Text>(version).data!;
+    debugPrint('BURAQ version: $says');
+    expect(says, matches(r'^الإصدار \d+\.\d+\.\d+$'));
+    note('version');
+
     // «اسمع وردّد»: سورة الإخلاص كلها، ثم الفانوس المنوّر. وفي وسطها ما يحدث في
     // كل بيت. تعيد كم ثانية استغرقت.
     final done = find.byKey(const Key('practice_done'));

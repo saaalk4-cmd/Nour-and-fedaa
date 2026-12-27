@@ -43,9 +43,11 @@ class TrialSummary {
   static const passMistakes = 1;
 
   /// النص اللي ولي الأمر بيشاركه مع فريق التجربة. أرقام إنجليزي عشان تتقري في أي مكان.
-  String toText() {
+  /// و[version] إصدار التطبيق اللي على الهاتف.
+  String toText({String? version}) {
     final lines = [
       'ملخص تجربة «براق»',
+      if (version != null) 'الإصدار: $version',
       'المستوى: ${level.label}',
       'أيام من أول استخدام: ${daysSinceStart ?? '-'}',
       'أيام نشاط آخر 7 أيام: $activeDays7',

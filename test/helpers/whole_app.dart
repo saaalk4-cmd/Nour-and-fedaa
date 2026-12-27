@@ -30,6 +30,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import 'app_font.dart';
@@ -167,6 +168,12 @@ void useWholeApp() {
     // مكتبة الصوت تبدأ مرة واحدة. لو بدأت داخل اختبار لانتظرها ما بعده بلا نهاية.
     FakePhoneAudio();
     await AudioPlayer.global.ensureInitialized();
+    PackageInfo.setMockInitialValues(
+        appName: 'براق',
+        packageName: 'com.buraq.buraq',
+        version: '0.1.455',
+        buildNumber: '2455',
+        buildSignature: '');
   });
 
   setUp(() {
