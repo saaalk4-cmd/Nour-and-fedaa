@@ -46,7 +46,11 @@ class ChooseLayout {
 
   /// الاختيار القصير: بلاطة لكلمة أو رمز، وقد يكون تحت الرمز اسمه.
   double get shortHeight => _at(136, 96);
-  double emojiSize({required bool labels}) => _at(52, labels ? 38 : 48);
+
+  /// الصورة وحدها تملأ بلاطتها، ومع اسمها تترك له مكانه.
+  double pictureSize({required bool labels}) =>
+      labels ? _at(52, 38) : _at(76, 62);
+  double get letterSize => _at(52, 48);
 
   /// حجم واحد لكلام الاختيارات القصيرة كلها على بلاطات عرضها [tile]: على قدّ
   /// أعرضها، فلا تبدو كلمة أهم من أختها. والحروف وحدها كبيرة كالصور.
@@ -57,10 +61,7 @@ class ChooseLayout {
     return sizeToFit(
         context,
         words,
-        shortStyle.copyWith(
-            fontSize: letters
-                ? emojiSize(labels: step.optionLabels.isNotEmpty)
-                : _at(30, 26)),
+        shortStyle.copyWith(fontSize: letters ? letterSize : _at(30, 26)),
         tile - 2 * shortPadding);
   }
 

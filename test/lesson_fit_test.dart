@@ -483,6 +483,35 @@ void main() {
       expect(t.getSize(find.byKey(const Key('option_0'))).height,
           greaterThanOrEqualTo(136));
     });
+
+    // من لا يقرأ يختار بعينه: «الركوع» أم «السجود»؟
+    testWidgets('a picture to choose fills its tile', (t) async {
+      final all = _longest(
+        _all('choose').where((c) =>
+            c.step['ayah'] == null &&
+            c.step['option_labels'] == null &&
+            _options(c).every((o) => emojiAsset(o) != null)),
+        shape: (c) => '${c.lesson['band']} ${_options(c).length} '
+            '${c.step['audio'] != null}',
+        length: (c) => (c.step['question'] as String).length,
+      );
+      expect(all.map((c) => _options(c).length).toSet(), {2, 3});
+      for (final size in [const Size(320, 520), _small, _phone]) {
+        for (final c in all) {
+          await _open(t, c, size);
+          for (var i = 0; i < _options(c).length; i++) {
+            final tile = find.byKey(Key('option_$i'));
+            final picture = t.getSize(
+                find.descendant(of: tile, matching: find.byType(Image)));
+            final why = '$size ${c.lesson['id']} ← $i';
+            expect(
+                picture.width / t.getSize(tile).shortestSide, greaterThan(0.7),
+                reason: why);
+            expect(_inView(t, 'option_$i'), isTrue, reason: why);
+          }
+        }
+      }
+    });
   });
 
   group('games', () {

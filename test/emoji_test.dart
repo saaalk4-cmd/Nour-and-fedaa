@@ -1,8 +1,10 @@
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
+import 'dart:ui' as ui;
 
 import 'package:buraq/core/widgets/emoji3d.dart';
+import 'package:buraq/core/widgets/emoji_assets.g.dart';
 import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -51,19 +53,57 @@ void main() {
     expect(missing, isEmpty, reason: 'شغّل tool/emoji3d.py');
   });
 
-  test('the letters drawn on the keys are ours, not «abc»', () {
-    // بصمات المفاتيح كما تأتي من الحزمة: عليها حروف لاتينية.
-    const latin = {
-      '🔠': '0d158e72a7731f6c1ac8ddd23db6a83bc81c1bff',
-      '🔡': 'bbc042cc89feb323563a7e086fde26a906d394d6',
-      '🔤': 'c10fa829d30492022dc16bf56d0b53454b681f41',
+  test('the letters on the keys and the family are ours', () {
+    // بصمات رسوم الحزمة التي وضعنا مكانها رسومنا.
+    const theirs = {
+      // عليها «abc».
+      '🔠': '9f69caf0ef26e28cc11be26381cd8a5b5603a65a',
+      '🔡': '445d74b5fd77cc05b32e34abbfaff79b452e5c32',
+      '🔤': '5d34386572aa38b9b96ee9e1e370ce638fd31053',
+      // الأم فيها بلا حجاب.
+      '👨‍👩‍👧': '68e077be092845fd74bcb18f293c7e4ec1388a8f',
+      '👨‍👩‍👦': 'ffd93e93f5e4acde3500bbacc520323c6b00c86d',
     };
-    for (final MapEntry(key: sign, value: print) in latin.entries) {
+    for (final MapEntry(key: sign, value: print) in theirs.entries) {
       if (emojiAsset(sign) case final picture?) {
         final drawn = sha1.convert(File(picture).readAsBytesSync());
         expect('$drawn', isNot(print), reason: sign);
       }
     }
+  });
+
+  testWidgets('the pictures are sharp when drawn large', (t) async {
+    // صورة السؤال 143 نقطة، والهاتف العادي يرسم كل نقطة 2.6 بكسل.
+    final blurred = <String, int>{};
+    await t.runAsync(() async {
+      for (final key in emojiAssets) {
+        final file = await ui.ImmutableBuffer.fromUint8List(
+            File('assets/emoji/$key.webp').readAsBytesSync());
+        final picture = await ui.ImageDescriptor.encoded(file);
+        if (picture.width < 256) blurred[key] = picture.width;
+        picture.dispose();
+      }
+    });
+    expect(blurred, isEmpty, reason: 'مقاسها في الحزمة 256');
+  });
+
+  test('no picture that does not suit a Muslim child', () {
+    const unfit = {
+      'رموز أديان أخرى وأعيادها':
+          '⛪ ✝️ ☦️ 🕍 ✡️ 🔯 🕎 🛕 🕉️ ☸️ ☯️ ⛩️ 🎄 🎅 🤶 🎃',
+      'خمر وخنزير وقمار ودخان':
+          '🍷 🍺 🍻 🥂 🍾 🍸 🍹 🥃 🍶 🐷 🐖 🐽 🥓 🎰 🃏 🚬',
+      'سحر وتنجيم': '🔮 🧿 🧙 🧛 🧟 👻 😈 👿',
+      'رجل وامرأة متشابكا الأيدي وما فوقها': '👫 👬 👭 💏 💑 💋',
+      'امرأة بلا حجاب، ومكانها 🧕': '👩 👱‍♀️ 👩‍🦰 👩‍🦱 👸 👰 💃 👯 👙 🩱',
+    };
+    // لا تبقى في القائمة إلا صور ما يستعمله التطبيق (tool/emoji3d.py).
+    final found = {
+      for (final MapEntry(key: why, value: signs) in unfit.entries)
+        for (final sign in signs.split(' '))
+          if (emojiAsset(sign) != null) sign: why,
+    };
+    expect(found, isEmpty);
   });
 
   test('no emoji is left to the phone\'s own font', () {

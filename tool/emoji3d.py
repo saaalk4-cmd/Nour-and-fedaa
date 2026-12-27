@@ -3,13 +3,13 @@
 الاستخدام: python3 tool/emoji3d.py <مجلد assets في حزمة @lobehub/fluent-emoji-3d>
 
 مفاتيح الحروف في الحزمة مكتوب عليها «abc»، فنمسحها ونكتب عليها حروفنا بخط التطبيق.
+وعائلتها أمها بلا حجاب، فنركّب عائلتنا من رسومها: أم بخمار وأمامها أب وطفله.
 """
-import glob, os, re, sys
+import glob, os, shutil, sys
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 SRC = sys.argv[1]
 OUT = 'assets/emoji'
-SIZE = 160
 FONT = 'assets/fonts/BalooBhaijaan2-800.ttf'
 
 # المفتاح: سطوره، ومقاس الحرف، والمسافة بين الحروف، وبين السطور (من 256).
@@ -17,6 +17,13 @@ LETTERS = {
     '1f524': (['أبت'], 84, 7, 0),
     '1f521': (['أب', 'جد'], 84, 18, 76),
 }
+
+# العائلة: الأب وطفله الواقفان أمام الأم.
+FAMILIES = {
+    '1f468-200d-1f469-200d-1f467': '1f468-200d-1f467',
+    '1f468-200d-1f469-200d-1f466': '1f468-200d-1f466',
+}
+MOTHER = '1f9d5'
 
 # كل رمز يبدأ به ملف في الحزمة، عدا الأرقام و# و* (تبدأ بها رموز المفاتيح) و© و®.
 STARTS = {int(f.split('-')[0].split('.')[0], 16) for f in os.listdir(SRC) if f.endswith('.webp')}
@@ -42,6 +49,15 @@ def graphemes(text):
 
 def code(g):
     return '-'.join(f'{ord(c):04x}' for c in g)
+
+def theirs(k):
+    return Image.open(os.path.join(SRC, k + '.webp')).convert('RGBA')
+
+def family(front):
+    out = Image.new('RGBA', (256, 256))
+    out.alpha_composite(theirs(MOTHER).resize((230, 230), Image.LANCZOS), (48, 24))
+    out.alpha_composite(theirs(front), source=(37, 0))
+    return out
 
 def blank(key):
     """المفتاح بلا حروفه: ما تحتها يُكمَّل في كل صف مما على يمينها ويسارها."""
@@ -104,11 +120,12 @@ for g in sorted(found):
         p = os.path.join(SRC, cand + '.webp')
         if os.path.exists(p):
             dst = os.path.join(OUT, k + '.webp')
-            if not os.path.exists(dst):
-                im = Image.open(p).convert('RGBA')
-                if k in LETTERS:
-                    im = with_letters(blank(im), *LETTERS[k])
-                im.resize((SIZE, SIZE), Image.LANCZOS).save(dst, 'WEBP', quality=88, method=6)
+            if k not in LETTERS and k not in FAMILIES:
+                # كما هي في الحزمة (256): أوضح من نسخة نصغّرها، وأخف منها.
+                shutil.copyfile(p, dst)
+            elif not os.path.exists(dst):
+                im = family(FAMILIES[k]) if k in FAMILIES else with_letters(blank(theirs(k)), *LETTERS[k])
+                im.save(dst, 'WEBP', quality=88, method=6)
             have[k] = g
             break
     else:

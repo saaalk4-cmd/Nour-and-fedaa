@@ -227,7 +227,7 @@ class _ChooseStepViewState extends State<ChooseStepView> {
               : EmojiOrText(step.options[i],
                   size: emojiAsset(step.options[i]) == null
                       ? _words
-                      : fit.emojiSize(labels: labels),
+                      : fit.pictureSize(labels: labels),
                   style: ChooseLayout.shortStyle),
         ),
         if (labels)
