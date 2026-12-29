@@ -162,6 +162,13 @@ def sound() -> int:
     return int(ours[1]) if ours else 0
 
 
+def told() -> int:
+    """How much Android has to show of what is heard: its name, the corner's, a picture."""
+    ours = re.search(rf'package={re.escape(APP)}\s.*?metadata: ?size=(\d+)',
+                     phone('dumpsys media_session'), re.S)
+    return int(ours[1]) if ours else 0
+
+
 def keys_go_to() -> str:
     """The window that gets what is typed."""
     return ' '.join(re.findall(r'mCurrentFocus=(.*)', phone('dumpsys window')))
@@ -181,6 +188,7 @@ def night(seconds: int) -> str:
         # so none may be in front: a phone's "not responding", for one.
         until('the keys go to the app', 20, lambda: APP in keys_go_to())
         obeys('with the app on the screen', 'input keyevent KEYCODE_MEDIA_{0}')
+        until('the lock screen has the name and the picture', 20, lambda: told() == 3)
         phone('input keyevent KEYCODE_SLEEP')
         until('the screen goes off', 30, lambda: not awake())
         # Android sleeps deeply only away from the charger, and after hours. Not here.

@@ -10,6 +10,8 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.drawable.Icon;
 import android.media.AudioFormat;
 import android.media.AudioManager;
@@ -49,6 +51,10 @@ public final class ListeningService extends Service {
   private static boolean playing;
 
   private MediaSession session;
+
+  /** ليل الركن من رسوم التطبيق: وراء الأزرار، وعلى شاشة القفل كلها في أندرويد 10 وما قبله. */
+  private Bitmap night;
+
   private PowerManager.WakeLock awake;
   private AudioManager audio;
   private boolean hasSound;
@@ -123,6 +129,7 @@ public final class ListeningService extends Service {
             pressed(action);
           }
         });
+    night = BitmapFactory.decodeResource(getResources(), R.drawable.listening_night);
     describe();
     try {
       startForeground(ID, notification());
@@ -274,6 +281,7 @@ public final class ListeningService extends Service {
         new MediaMetadata.Builder()
             .putString(MediaMetadata.METADATA_KEY_TITLE, title)
             .putString(MediaMetadata.METADATA_KEY_ARTIST, getString(R.string.listening_corner))
+            .putBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART, night)
             .build());
     session.setPlaybackState(
         new PlaybackState.Builder()
@@ -302,6 +310,7 @@ public final class ListeningService extends Service {
       note.setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE);
     }
     return note.setSmallIcon(R.drawable.listening_moon)
+        .setLargeIcon(Icon.createWithResource(this, R.drawable.listening_night))
         .setContentTitle(title)
         .setContentText(getString(R.string.listening_corner))
         .setColor(0xFF0E1630)
