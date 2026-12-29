@@ -56,6 +56,8 @@ import '../../features/parent/parent_gate_screen.dart';
 final routerProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
     initialLocation: '/',
+    // صفحة غير موجودة: نرجع إلى البداية، فصفحة الخطأ في المكتبة إنجليزية.
+    onException: (_, __, router) => router.go('/'),
     routes: [
       GoRoute(path: '/', builder: (_, __) => const BootScreen()),
       GoRoute(path: '/welcome', builder: (_, __) => const WelcomeScreen()),

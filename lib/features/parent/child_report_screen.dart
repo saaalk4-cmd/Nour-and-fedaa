@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/emoji3d.dart';
+import '../../core/widgets/chip_wrap.dart';
 import '../../core/widgets/name_chip.dart';
 import '../../core/widgets/stars_won.dart';
 import '../../core/widgets/system_bar.dart';
@@ -381,7 +382,7 @@ class ChildReportScreen extends ConsumerWidget {
           _Card(
             emoji: '🎓',
             title: 'الشهادات',
-            child: Wrap(spacing: 8, runSpacing: 8, children: [
+            child: ChipWrap(children: [
               for (final l in r.levelsDone)
                 NameChip('مستوى ${l.label}',
                     key: Key('level_certificate_${l.key}'),

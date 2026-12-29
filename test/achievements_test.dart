@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:buraq/core/theme/app_theme.dart';
+import 'package:buraq/core/widgets/app_text_scaler.dart';
 import 'package:buraq/core/widgets/stars_won.dart';
 import 'package:buraq/data/db/app_database.dart';
 import 'package:buraq/data/models/child.dart';
@@ -17,7 +18,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
-Future<void> _show(WidgetTester t, Achievements a) async {
+import 'helpers/app_font.dart';
+
+Future<void> _show(WidgetTester t, Achievements a, {double text = 1}) async {
   t.view.physicalSize = const Size(1080, 2400);
   t.view.devicePixelRatio = 2.5;
   addTearDown(t.view.reset);
@@ -25,6 +28,10 @@ Future<void> _show(WidgetTester t, Achievements a) async {
     overrides: [achievementsProvider.overrideWith((_) async => a)],
     child: MaterialApp(
       theme: AppTheme.light(),
+      builder: (context, page) => MediaQuery(
+          data: MediaQuery.of(context)
+              .copyWith(textScaler: AppTextScaler(TextScaler.linear(text))),
+          child: page!),
       home: const Directionality(
           textDirection: TextDirection.rtl, child: AchievementsScreen()),
     ),
@@ -33,6 +40,26 @@ Future<void> _show(WidgetTester t, Achievements a) async {
 }
 
 void main() {
+  setUpAll(loadAppFont);
+
+  testWidgets('the three boxes are one height, however long the number',
+      (t) async {
+    for (final text in [1.0, 1.3, 2.0]) {
+      await _show(t, const Achievements(stars: 12450, streak: 5), text: text);
+      final heights = [
+        for (final name in ['نجوم', 'أيام متتالية', 'شارات'])
+          t
+              .getSize(find
+                  .ancestor(
+                      of: find.text(name), matching: find.byType(Container))
+                  .first)
+              .height,
+      ];
+      expect(heights.toSet(), hasLength(1), reason: '×$text $heights');
+      await t.pumpWidget(const SizedBox());
+    }
+  });
+
   testWidgets('a new child sees a welcoming empty state', (t) async {
     await _show(t, const Achievements());
     expect(find.byKey(const Key('achievements_empty')), findsOneWidget);

@@ -330,7 +330,7 @@ class AchievementsScreen extends ConsumerWidget {
   }
 }
 
-/// ثلاثة أرقام متجاورة، وطولها واحد ولو أخذ اسم أحدها سطرين.
+/// ثلاثة أرقام متجاورة، وطولها واحد ولو أخذ اسم أحدها سطرين أو صغر رقمه.
 class _Stats extends StatelessWidget {
   const _Stats(this.stats);
 
@@ -350,10 +350,11 @@ class _Stats extends StatelessWidget {
           for (final (i, s) in stats.indexed)
             textHeight(context, s.label, names[i], inside),
         ].reduce(max);
+        final number = textHeight(context, '0', _Stat._number, inside);
         return Row(children: [
           for (final (i, s) in stats.indexed) ...[
             if (i > 0) const SizedBox(width: _gap),
-            Expanded(child: s._build(names[i], tallest)),
+            Expanded(child: s._build(names[i], tallest, number)),
           ],
         ]);
       });
@@ -385,8 +386,9 @@ class _Stat {
   static const _padding = 8.0;
   static const _border = 1.5;
   static const _name = TextStyle(fontSize: 14, fontWeight: FontWeight.w700);
+  static const _number = TextStyle(fontSize: 28, fontWeight: FontWeight.w800);
 
-  Widget _build(TextStyle name, double nameHeight) {
+  Widget _build(TextStyle name, double nameHeight, double numberHeight) {
     final fg = dark ? AppColors.navy : Colors.white;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: _padding, vertical: 12),
@@ -403,11 +405,12 @@ class _Stat {
       ),
       child: Column(children: [
         icon,
-        FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Text(value,
-              style: TextStyle(
-                  color: fg, fontSize: 28, fontWeight: FontWeight.w800)),
+        SizedBox(
+          height: numberHeight,
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(value, style: _number.copyWith(color: fg)),
+          ),
         ),
         SizedBox(
           height: nameHeight,
