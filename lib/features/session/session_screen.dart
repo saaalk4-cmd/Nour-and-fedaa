@@ -413,7 +413,7 @@ class _SessionDone extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Mascot(size: 104, pose: MascotPose.cheer),
+              const Mascot(size: 104, pose: MascotPose.cheer, light: 1),
               PopIn(
                 child: EmojiOrText(unitTitle != null ? '🏅' : '🎉',
                     key: unitTitle != null ? const Key('unit_done') : null,

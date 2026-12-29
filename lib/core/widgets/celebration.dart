@@ -221,12 +221,17 @@ class Mascot extends StatefulWidget {
     super.key,
     this.size = 160,
     this.pose = MascotPose.wave,
+    this.light = 0,
     this.interactive = false,
     this.onTap,
   });
 
   final double size;
   final MascotPose pose;
+
+  /// نوره حوله، من 0 إلى 1، لما يقف على سماء الليل: يداه بلونها، ولا تُريان بلا
+  /// نور خلفهما. لا يأخذ مكانًا.
+  final double light;
 
   /// لو true: لمسة الطفل بتخليه ينطّ ويضحك.
   final bool interactive;
@@ -315,6 +320,9 @@ class _MascotState extends State<Mascot> with TickerProviderStateMixin {
         height: widget.size,
         gaplessPlayback: true,
         semanticLabel: 'فانوس براق');
+    final lit = widget.light == 0
+        ? img
+        : CustomPaint(painter: _LanternLight(widget.light), child: img);
     // الطفو شغّال طول الوقت: حدود رسم خاصة بيه، فكل إطار يعيد رسم الفانوس بس
     // مش الشاشة اللي حواليه.
     final body = RepaintBoundary(
@@ -336,7 +344,7 @@ class _MascotState extends State<Mascot> with TickerProviderStateMixin {
           ),
         );
       },
-      child: img,
+      child: lit,
     ));
     if (!widget.interactive) return body;
     return Semantics(
@@ -352,6 +360,33 @@ class _MascotState extends State<Mascot> with TickerProviderStateMixin {
       ),
     );
   }
+}
+
+/// نور الفانوس: يتجاوز صورته قليلًا، ويخفت حتى طرفه.
+class _LanternLight extends CustomPainter {
+  const _LanternLight(this.light);
+  final double light;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final o = size.center(Offset.zero);
+    final r = size.width * 0.57;
+    canvas.drawCircle(
+        o,
+        r,
+        Paint()
+          ..shader = RadialGradient(colors: [
+            for (final a in const [0.7, 0.4, 0.0])
+              const Color(0xFFFFD98A).withValues(alpha: a * light),
+          ], stops: const [
+            0,
+            0.55,
+            1
+          ]).createShader(Rect.fromCircle(center: o, radius: r)));
+  }
+
+  @override
+  bool shouldRepaint(_LanternLight old) => old.light != light;
 }
 
 /// فترات اليوم حسب ساعة الجهاز: الفانوس يستقبل الطفل الصبح بشكل وبالليل بشكل.
@@ -379,6 +414,13 @@ enum DayPart {
 
   /// حلّ المساء: يهدأ التطبيق، ويقترح ما قبل النوم.
   bool get dark => this == evening || this == night;
+
+  /// نور الفانوس على سمائها ([Mascot.light]): يُضاء مع الغروب.
+  double get lantern => switch (this) {
+        evening => 0.5,
+        night => 0.8,
+        _ => 0,
+      };
 }
 
 /// فانوس الاستقبال في الرئيسية: يلوّح الصبح، ويشاور على حصة اليوم الظهر،
@@ -422,7 +464,11 @@ class _GreetingMascotState extends State<GreetingMascot> {
       DayPart.night => _awake ? MascotPose.wave : MascotPose.sleep,
     };
     return Mascot(
-        size: widget.size, pose: pose, interactive: true, onTap: _tapped);
+        size: widget.size,
+        pose: pose,
+        light: widget.part.lantern,
+        interactive: true,
+        onTap: _tapped);
   }
 }
 

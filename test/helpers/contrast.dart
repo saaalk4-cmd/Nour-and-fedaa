@@ -4,6 +4,7 @@ library;
 
 import 'dart:math';
 
+import 'package:buraq/core/widgets/celebration.dart';
 import 'package:buraq/core/widgets/tactile.dart';
 import 'package:buraq/features/home/home_screen.dart';
 import 'package:flutter/material.dart';
@@ -275,6 +276,77 @@ Future<List<String>> dullBars(WidgetTester t, String at) async {
   return dull;
 }
 
+int _apart(Color a, Color b) =>
+    (((a.r - b.r).abs() + (a.g - b.g).abs() + (a.b - b.b).abs()) * 255).round();
+
+/// الفوانيس الظاهرة الآن، وكم من حدّ كل واحد يضيع في ما خلفه (0..1): يداه
+/// كحليتان، وسماء الليل كحلية.
+Future<List<double>> lostEdges(WidgetTester t) async {
+  final all = [
+    for (final e in find
+        .descendant(
+            of: find.byKey(const Key('mascot')),
+            matching: find.byType(RawImage))
+        .evaluate())
+      if (!_under(e) && !_faded(e).off) e.renderObject! as RenderImage
+  ];
+  if (all.isEmpty) return const [];
+  Future<Photo> painted(Color color) async {
+    for (final p in all) {
+      p
+        ..color = color
+        ..colorBlendMode = BlendMode.srcIn;
+    }
+    await t.pump();
+    return photo(t);
+  }
+
+  final now = await photo(t);
+  final behind = await painted(const Color(0x00000000));
+  final marked = await painted(const Color(0xFFFF00FF));
+  for (final p in all) {
+    p
+      ..color = null
+      ..colorBlendMode = null;
+  }
+  await t.pump();
+
+  final lost = <double>[];
+  for (final p in all) {
+    final it =
+        MatrixUtils.transformRect(p.getTransformTo(null), Offset.zero & p.size);
+    final left = (it.left * _ratio).floor(), right = (it.right * _ratio).ceil();
+    final top = (it.top * _ratio).floor(), bottom = (it.bottom * _ratio).ceil();
+    // الظاهر بعضه فقط لا يُحكم عليه.
+    if (left < 0 || top < 0 || right > now.width || bottom > now.height) {
+      continue;
+    }
+    bool bare(int dot) => marked.far(behind, dot) == 0;
+    bool full(int dot) =>
+        (marked.channel(dot, 0) - 255).abs() +
+            marked.channel(dot, 1) +
+            (marked.channel(dot, 2) - 255).abs() <
+        12;
+    var edge = 0, gone = 0;
+    for (var y = top + 3; y < bottom - 3; y++) {
+      for (var x = left + 3; x < right - 3; x++) {
+        final dot = y * now.width + x;
+        if (!full(dot)) continue;
+        for (final step in [-3, 3, -3 * now.width, 3 * now.width]) {
+          if (!bare(dot + step)) continue;
+          edge++;
+          // لا أفتح مما بجواره ولا أغمق، ولا لونه غير لونه.
+          final ink = now[dot], sky = behind[dot + step];
+          if (contrast(ink, sky) < 1.35 && _apart(ink, sky) < 120) gone++;
+          break;
+        }
+      }
+    }
+    if (edge > 0) lost.add(gone / edge);
+  }
+  return lost;
+}
+
 /// ما لا يُرى جيدًا في الشاشة المفتوحة، أو النافذة التي فوقها، من أولها إلى آخرها.
 /// و[at] اسمها في التقرير.
 Future<Set<String>> faintWords(WidgetTester t, String at) async {
@@ -285,6 +357,10 @@ Future<Set<String>> faintWords(WidgetTester t, String at) async {
       if (s.off || s.contrast >= least) continue;
       faint.add('$at: «${s.word}» ${s.contrast.toStringAsFixed(2)} من $least '
           '(${_hex(s.ink)} على ${_hex(s.behind)})');
+    }
+    for (final lost in await lostEdges(t)) {
+      if (lost < 0.2) continue;
+      faint.add('$at: الفانوس يضيع ${(lost * 100).round()}% من حدّه');
     }
   }
 
@@ -326,6 +402,11 @@ Future<void> staysClear(
       screen: const Size(360, 760),
       shows: find.byType(HomeScreen),
       first: first);
+  final home = t.element(find.byType(HomeScreen));
+  await t.runAsync(() => Future.wait([
+        for (final pose in MascotPose.values)
+          precacheImage(AssetImage(pose.asset), home),
+      ]));
   await walk((at) async => faint.addAll(await faintWords(t, at)));
   // قبل التأكد: قاعدة تبقى مفتوحة توقف الاختبار الذي بعده.
   await closeApp(t);

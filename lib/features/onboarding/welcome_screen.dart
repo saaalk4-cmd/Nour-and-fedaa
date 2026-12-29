@@ -21,6 +21,8 @@ class WelcomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: NightSky(
+        // النجوم أعلى السماء وعلى جانبي الكلام.
+        words: const Rect.fromLTRB(0.1, 0.34, 0.9, 1),
         child: SafeArea(
           child: Column(children: [
             Expanded(
@@ -39,7 +41,10 @@ class WelcomeScreen extends StatelessWidget {
                       children: [
                         BrandMark(width: short ? 96 : 130),
                         SizedBox(height: short ? 6 : 12),
-                        Mascot(size: short ? 104 : 170, interactive: true),
+                        Mascot(
+                            size: short ? 104 : 170,
+                            light: 1,
+                            interactive: true),
                         SizedBox(height: short ? 6 : 18),
                         Text(
                           'أهلًا بك في براق',

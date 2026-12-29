@@ -218,7 +218,7 @@ class _Countdown extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Column(
         children: [
-          const Mascot(size: 150, pose: MascotPose.wave),
+          const Mascot(size: 150, pose: MascotPose.wave, light: 1),
           const SizedBox(height: 10),
           Text(_untilText(until),
               key: const Key('ramadan_countdown'),
@@ -252,7 +252,10 @@ class _DayHeader extends StatelessWidget {
     final n = log.on(day).length;
     return Row(
       children: [
-        Mascot(size: 96, pose: n >= 3 ? MascotPose.clap : MascotPose.point),
+        Mascot(
+            size: 96,
+            pose: n >= 3 ? MascotPose.clap : MascotPose.point,
+            light: 1),
         const SizedBox(width: 10),
         Expanded(
           child: Column(

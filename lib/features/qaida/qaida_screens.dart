@@ -117,7 +117,13 @@ class _MapHeader extends StatelessWidget {
         ),
         child: Row(
           children: [
-            const Mascot(size: 72, pose: MascotPose.explain),
+            // إطار الفانوس قريب من لون البطاقة: قرص أبيض يبيّنه.
+            Container(
+              padding: const EdgeInsets.all(3),
+              decoration: const BoxDecoration(
+                  color: Colors.white, shape: BoxShape.circle),
+              child: const Mascot(size: 66, pose: MascotPose.explain),
+            ),
             const SizedBox(width: 10),
             Expanded(
               child: Column(

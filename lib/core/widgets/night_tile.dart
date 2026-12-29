@@ -34,7 +34,7 @@ class NightTile extends StatelessWidget {
         child: ClipRRect(
           borderRadius: BorderRadius.circular(25),
           child: CustomPaint(
-            painter: const NightSkyPainter(0),
+            painter: const _TileSky(),
             child: Padding(
               padding: const EdgeInsets.fromLTRB(12, 10, 16, 10),
               child: Row(
@@ -69,4 +69,45 @@ class NightTile extends StatelessWidget {
           ),
         ),
       );
+}
+
+/// نجوم الباب: حول الصورة وعند السهم، ولا نجمة خلف الكلام.
+class _TileSky extends CustomPainter {
+  const _TileSky();
+
+  /// (البعد عن طرف الباب، موضعها من ارتفاعه، حجمها)
+  static const _nearPicture = [
+    (9.0, 0.2, 1.5),
+    (11.0, 0.78, 1.0),
+    (33.0, 0.06, 0.9),
+    (47.0, 0.94, 1.2),
+    (72.0, 0.1, 1.7),
+    (84.0, 0.86, 0.9),
+  ];
+  static const _nearArrow = [
+    (10.0, 0.62, 1.0),
+    (17.0, 0.2, 1.9),
+    (30.0, 0.86, 1.4),
+    (46.0, 0.14, 1.1),
+    (74.0, 0.07, 0.9),
+  ];
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    paintOctagrams(canvas, size, AppColors.gold.withValues(alpha: 0.05));
+    void star(double x, double y, double s) => paintStar(
+        canvas,
+        Offset(x, y * size.height),
+        s,
+        Paint()..color = Colors.white.withValues(alpha: 0.3 + 0.28 * s));
+    for (final (x, y, s) in _nearPicture) {
+      star(size.width - x, y, s);
+    }
+    for (final (x, y, s) in _nearArrow) {
+      star(x, y, s);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_TileSky old) => false;
 }

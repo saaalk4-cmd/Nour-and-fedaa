@@ -168,7 +168,7 @@ class _DaySkyPainter extends CustomPainter {
     final r = Random(3);
     return [
       for (var i = 0; i < 18; i++)
-        (r.nextDouble(), r.nextDouble() * 0.28, 0.6 + r.nextDouble() * 1.2)
+        (r.nextDouble(), r.nextDouble() * 0.28, 0.5 + r.nextDouble() * 0.9)
     ];
   }();
 
@@ -181,7 +181,7 @@ class _DaySkyPainter extends CustomPainter {
       final p = Paint();
       for (final (x, y, s) in _stars) {
         p.color = Colors.white.withValues(alpha: 0.55);
-        canvas.drawCircle(Offset(x * w, y * size.height), s, p);
+        paintStar(canvas, Offset(x * w, y * size.height), s, p);
       }
       // بين القفل والشعار أعلى الرئيسية، فلا يقف خلف الفانوس ولا خلف كلام.
       _crescent(canvas, Offset(w * (sunX ?? 0.34), top + 36), 17);

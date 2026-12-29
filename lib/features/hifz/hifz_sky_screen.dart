@@ -173,6 +173,7 @@ class _Greeting extends StatelessWidget {
             Mascot(
                 size: 84,
                 pose: sky.started == 0 ? MascotPose.explain : MascotPose.cheer,
+                light: 1,
                 interactive: true),
             const SizedBox(width: 8),
             Expanded(

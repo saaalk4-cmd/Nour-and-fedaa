@@ -273,13 +273,36 @@ class NightSkyPainter extends CustomPainter {
       if (words?.contains(Offset(x, y)) ?? false) continue;
       final tw = 0.35 + 0.65 * (0.5 + 0.5 * sin((t + phase) * pi * 2));
       p.color = Colors.white.withValues(alpha: 0.25 + 0.55 * tw);
-      canvas.drawCircle(Offset(x * size.width, y * size.height), s, p);
+      paintStar(canvas, Offset(x * size.width, y * size.height), s, p);
     }
   }
 
   @override
   bool shouldRepaint(NightSkyPainter old) => old.t != t || old.words != words;
 }
+
+/// نجمة مركزها [at]، و[size] من 0.5 إلى 2.2. لها أربعة أطراف: المستديرة البيضاء
+/// تبدو بجوار الكلام نقطةً من حروفه. وأصغرها غبار أدقّ من نقطة أي حرف.
+void paintStar(Canvas canvas, Offset at, double size, Paint paint) {
+  if (size < 0.85) {
+    canvas.drawCircle(at, size, paint);
+    return;
+  }
+  canvas
+    ..save()
+    ..translate(at.dx, at.dy)
+    ..scale(size * 2.3)
+    ..drawPath(_star, paint)
+    ..restore();
+}
+
+final _star = Path()
+  ..moveTo(0, -1)
+  ..quadraticBezierTo(0.14, -0.14, 1, 0)
+  ..quadraticBezierTo(0.14, 0.14, 0, 1)
+  ..quadraticBezierTo(-0.14, 0.14, -1, 0)
+  ..quadraticBezierTo(-0.14, -0.14, 0, -1)
+  ..close();
 
 /// زخرفة: نجوم ثمانية في شبكة، بخطوط لونها [color].
 void paintOctagrams(Canvas canvas, Size size, Color color) {

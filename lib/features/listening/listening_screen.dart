@@ -89,11 +89,13 @@ class _ListeningScreenState extends ConsumerState<ListeningScreen> {
           title: words ? const Text('ركن الاستماع') : null,
         ),
         body: NightSky(
+          // تحت القمر ما يُسمع ووقت توقفه: لا نجمة بين كلامهما.
+          words: const Rect.fromLTRB(0.08, 0.38, 0.92, 0.72),
           child: shelf == null || piece == null || minutes == null
               ? Center(
                   child: shelf == null || minutes == null
                       ? const CircularProgressIndicator(color: AppColors.gold)
-                      : const Mascot(pose: MascotPose.sleep))
+                      : const Mascot(pose: MascotPose.sleep, light: 0.6))
               : words
                   ? ListView(
                       padding: const EdgeInsets.fromLTRB(16, 24, 16, 28)
@@ -232,7 +234,8 @@ class _Controls extends StatelessWidget {
                     size: size * 0.42,
                     pose: now.running || now.step == ListeningStep.ended
                         ? MascotPose.sleep
-                        : MascotPose.wave),
+                        : MascotPose.wave,
+                    light: 0.8),
               ),
             ),
           ),

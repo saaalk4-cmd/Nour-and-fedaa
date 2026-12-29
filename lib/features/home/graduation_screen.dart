@@ -81,7 +81,13 @@ class GraduationScreen extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   const Spacer(),
-                  const Center(child: PopIn(child: _Lantern())),
+                  const SizedBox(height: 12),
+                  const Center(
+                    child: PopIn(
+                        child: Mascot(
+                            size: 172, pose: MascotPose.cheer, light: 1)),
+                  ),
+                  const SizedBox(height: 12),
                   Text('كبرت يا ${child.nickname}!',
                       textAlign: TextAlign.center,
                       style: const TextStyle(
@@ -124,29 +130,6 @@ class GraduationScreen extends ConsumerWidget {
       ),
     );
   }
-}
-
-/// الفانوس فرحًا في نوره: يداه بلون السماء، ولا تُريان بلا نور خلفهما.
-class _Lantern extends StatelessWidget {
-  const _Lantern();
-
-  @override
-  Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.all(12),
-        decoration: const BoxDecoration(
-          shape: BoxShape.circle,
-          gradient: RadialGradient(colors: [
-            Color(0xB3FFD98A),
-            Color(0x66FFD98A),
-            Color(0x00FFD98A),
-          ], stops: [
-            0,
-            0.55,
-            1
-          ]),
-        ),
-        child: const Mascot(size: 172, pose: MascotPose.cheer),
-      );
 }
 
 /// ما ينتظره الآن، يظهر واحدًا بعد واحد.
