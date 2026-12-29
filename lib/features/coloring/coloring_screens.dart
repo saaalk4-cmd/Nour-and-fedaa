@@ -88,7 +88,7 @@ class ColoringBookScreen extends ConsumerWidget {
                             Positioned.fill(
                               child: ClipRRect(
                                 borderRadius: BorderRadius.circular(16),
-                                child: _PageArt(
+                                child: PageArt(
                                     page: p, fills: fills.fills, stride: 4),
                               ),
                             ),
@@ -121,8 +121,9 @@ class ColoringBookScreen extends ConsumerWidget {
 }
 
 /// الرسمة بألوانها: الألوان تحت، والخطوط فوقها.
-class _PageArt extends ConsumerWidget {
-  const _PageArt({required this.page, required this.fills, this.stride = 1});
+class PageArt extends ConsumerWidget {
+  const PageArt(
+      {super.key, required this.page, required this.fills, this.stride = 1});
 
   final ColoringPage page;
   final Map<int, int> fills;
@@ -384,7 +385,7 @@ class _ColoringPageState extends ConsumerState<ColoringPageScreen> {
                                 behavior: HitTestBehavior.opaque,
                                 onTapUp: (d) => _paint(map, d.localPosition,
                                     box.maxWidth, child.id),
-                                child: _PageArt(page: _page, fills: fills),
+                                child: PageArt(page: _page, fills: fills),
                               ),
                             ),
                           ),

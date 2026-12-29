@@ -167,7 +167,7 @@ void main() {
     }
     box.invalidate(levelUpProvider);
     final report = await box.read(childReportProvider(id).future);
-    expect(report.levelsDone, [CourseLevel.buraemSmall]);
+    expect(report.levelsDone.map((l) => l.$1), [CourseLevel.buraemSmall]);
     final up = await box.read(levelUpProvider.future);
     expect(up?.from, CourseLevel.buraemSmall);
     expect(up?.to, CourseLevel.buraem);

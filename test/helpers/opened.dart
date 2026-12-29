@@ -44,6 +44,7 @@ Future<void> parentsWindows(WidgetTester t, Look look) async {
     ('/parent/dashboard', 'delete_$child'),
     ('/parent/report/$child', 'report_problem_0'),
     ('/parent/report/$child', 'level_certificate_nashia'),
+    ('/parent/report/$child', 'art_mosque'),
     ('/parent/hifz/$child', 'juz_certificate'),
     ('/parent/hifz/$child', 'surah_certificate_112'),
     ('/parent/hifz/$child', 'unseal_112'),

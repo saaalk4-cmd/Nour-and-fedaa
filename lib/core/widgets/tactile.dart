@@ -241,8 +241,12 @@ class _NightSkyState extends State<NightSky>
 
 /// النجوم وزخرفة النجمة الثمانية. [t] موضع التلألؤ في دورته (0..1).
 class NightSkyPainter extends CustomPainter {
-  const NightSkyPainter(this.t);
+  const NightSkyPainter(this.t, {this.words});
   final double t;
+
+  /// حيث يُكتب الكلام، بالنسبة إلى السماء (0..1): لا نجمة فيه، فقد تبدو نقطةً
+  /// على حرف.
+  final Rect? words;
 
   static final _stars = () {
     final r = Random(11);
@@ -259,41 +263,42 @@ class NightSkyPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    // زخرفة: نجوم ثمانية خافتة في شبكة.
-    final pattern = Paint()
-      ..color = AppColors.gold.withValues(alpha: 0.05)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.2;
-    const cell = 92.0;
-    for (var y = -cell / 2; y < size.height + cell; y += cell) {
-      for (var x = -cell / 2; x < size.width + cell; x += cell) {
-        _octagram(canvas, Offset(x, y), cell * 0.32, pattern);
-      }
-    }
+    paintOctagrams(canvas, size, AppColors.gold.withValues(alpha: 0.05));
     // النجوم
     final p = Paint();
     for (final (x, y, s, phase) in _stars) {
+      if (words?.contains(Offset(x, y)) ?? false) continue;
       final tw = 0.35 + 0.65 * (0.5 + 0.5 * sin((t + phase) * pi * 2));
       p.color = Colors.white.withValues(alpha: 0.25 + 0.55 * tw);
       canvas.drawCircle(Offset(x * size.width, y * size.height), s, p);
     }
   }
 
-  void _octagram(Canvas c, Offset o, double r, Paint p) {
-    for (var k = 0; k < 2; k++) {
-      final path = Path();
-      for (var i = 0; i < 4; i++) {
-        final a = k * pi / 4 + i * pi / 2;
-        final pt = o + Offset(cos(a), sin(a)) * r;
-        i == 0 ? path.moveTo(pt.dx, pt.dy) : path.lineTo(pt.dx, pt.dy);
+  @override
+  bool shouldRepaint(NightSkyPainter old) => old.t != t || old.words != words;
+}
+
+/// زخرفة: نجوم ثمانية في شبكة، بخطوط لونها [color].
+void paintOctagrams(Canvas canvas, Size size, Color color) {
+  final line = Paint()
+    ..color = color
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = 1.2;
+  const cell = 92.0;
+  for (var y = -cell / 2; y < size.height + cell; y += cell) {
+    for (var x = -cell / 2; x < size.width + cell; x += cell) {
+      for (final turn in const [0, pi / 4]) {
+        canvas.drawPath(
+            Path()
+              ..addPolygon([
+                for (var i = 0; i < 4; i++)
+                  Offset(x, y) +
+                      Offset.fromDirection(turn + i * pi / 2, cell * 0.32)
+              ], true),
+            line);
       }
-      path.close();
-      c.drawPath(path, p);
     }
   }
-
-  @override
-  bool shouldRepaint(NightSkyPainter old) => old.t != t;
 }
 
 /// كبسولة زجاجية صغيرة (عدّاد النجوم، الأيام المتتالية…).

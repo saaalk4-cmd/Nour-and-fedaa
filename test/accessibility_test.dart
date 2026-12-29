@@ -107,7 +107,7 @@ void main() {
       bySection: const {'عربيتي': 2},
       recent: const [('حروفي 1', null)],
       recentIds: const ['x'],
-      unitsDone: const ['الوحدة الأولى'],
+      unitsDone: const [('الوحدة الأولى', null)],
       badges: const [],
     );
     await _check(t, const ChildReportScreen(childId: 1), overrides: [

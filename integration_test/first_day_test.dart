@@ -342,6 +342,25 @@ void main() {
             .secondsOn(child, DateTime.now()),
         greaterThan(60));
 
+    // ما اختفى التطبيق فيه عن الشاشة ثم عاد يُطلب بعده الرمز.
+    var hidden = false;
+    final leaving = AppLifecycleListener(onHide: () => hidden = true);
+
+    // يختم ولي الأمر سورة حفظها طفله، ويرسل شهادتها صورةً إلى العائلة.
+    router.go('/parent/hifz/$child');
+    await tap(t, find.byKey(const Key('seal_1')));
+    await tap(t, find.byKey(const Key('surah_certificate_1')));
+    final share = find.byKey(const Key('share_certificate'));
+    await seen(t, share);
+    await shot(t, 'certificate');
+    // بلا انتظار بعد اللمسة: نافذة المشاركة قد توقف رسم التطبيق.
+    await t.tap(share);
+    await outside('shared', seconds: 100);
+    await wait(t, 1000);
+    if (hidden) await typePin(t);
+    await tap(t, find.text('إغلاق'));
+    note('share');
+
     // تذكير ولي الأمر: يفعّله، فيصل في موعده. وساعة الهاتف تتقدّم إليه، فهو آخر
     // ما في الرحلة.
     await outside('notifications');
@@ -350,8 +369,7 @@ void main() {
     // ترك لوحته مفتوحة: من يفتح التطبيق بعده يُطلب منه الرمز. والهاتف المشغول قد
     // لا يكون أخفى التطبيق بعد ثانيتين، فيُترك أطول.
     await reach(t, daily);
-    var hidden = false;
-    final leaving = AppLifecycleListener(onHide: () => hidden = true);
+    hidden = false;
     for (final seconds in [2, 10, 30]) {
       if (!hidden) await outside('away/$seconds');
     }

@@ -15,11 +15,14 @@ nothing is guessed:
     /away/30        press Home, and open the app again after 30 seconds
     /impatient      from now on the screen goes off after 15 seconds
     /awake/40       watch the screen for 40 seconds: it must stay on
-    /asleep         wait until the screen goes off by itself, then wake the phone
+    /asleep         wait until the screen goes off by itself, then wake the phone:
+                    from now on it is patient again
     /night/100      the sound must obey a headset's button; then turn the screen off
                     and put the phone in its deepest sleep: the sound must obey the
                     button there too, and go on for 100 seconds
     /silent         nothing of the app may be left playing, nor its service
+    /shared         the picture a parent sends must be in Android's own window for
+                    sharing; that window is closed again
     /reminder/17    move the clock to 5 pm: the parents' reminder must appear,
                     or when the hour is over where Android may hold it back
     /finished/passed    the test's own verdict, and the exit code here
@@ -151,6 +154,7 @@ def stays_awake(seconds: int) -> None:
 def asleep() -> str:
     took = until('the screen goes off', 240, lambda: not awake())
     time.sleep(5)
+    phone('settings put system screen_off_timeout 600000')
     wake()
     return f'after {took:.0f} s'
 
@@ -219,6 +223,25 @@ def night(seconds: int) -> str:
 def silent() -> None:
     until('the sound is gone, and its service', 30, lambda: not sound() and
           'ListeningService' not in phone(f'dumpsys activity services {APP}'))
+
+
+def shared() -> str:
+    def window() -> str:
+        front = keys_go_to()
+        return '' if APP in front or '/' not in front else front
+
+    until('Android asks where to send it', 40, window)
+    time.sleep(3)  # it draws the picture
+    asked = f'{window()} {shot("share")}'
+    sent = phone(f'su 0 ls -l /data/data/{APP}/cache/share_plus')
+    if '.png' not in sent:
+        raise RuntimeError(f'{asked}, but there is no picture: {sent}')
+    for _ in range(4):  # one phone may open an app of its own at once
+        phone('input keyevent KEYCODE_BACK', twice=False)
+        time.sleep(3)
+        if APP in keys_go_to():
+            return f'{asked}: {sent}'
+    raise RuntimeError(f'the app is not back: {keys_go_to()}')
 
 
 def planned() -> list[str]:
@@ -317,6 +340,7 @@ DEEDS = {
     'asleep': asleep,
     'night': lambda seconds: night(int(seconds)),
     'silent': silent,
+    'shared': shared,
     'reminder': lambda hour: reminder(int(hour)),
 }
 

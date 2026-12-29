@@ -7,9 +7,12 @@ import 'package:buraq/data/models/child.dart';
 import 'package:buraq/data/repositories/badge_repository.dart';
 import 'package:buraq/data/repositories/child_repository.dart';
 import 'package:buraq/data/repositories/progress_repository.dart';
+import 'package:buraq/data/repositories/session_repository.dart';
 import 'package:buraq/data/repositories/settings_repository.dart';
 import 'package:buraq/data/repositories/usage_repository.dart';
 import 'package:buraq/domain/age_band.dart';
+import 'package:buraq/domain/coloring.dart';
+import 'package:buraq/domain/course_level.dart';
 import 'package:buraq/domain/game_report.dart';
 import 'package:buraq/domain/letter_trace.dart';
 import 'package:buraq/domain/sentence_builder.dart';
@@ -25,6 +28,7 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import 'helpers/app_font.dart';
 import 'helpers/large_text.dart';
+import 'helpers/shared_picture.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -86,6 +90,54 @@ void main() {
     expect(r.askAbout!.question, 'كسرتَ كوبًا بالخطأ. ماذا تفعل؟');
     expect(r.askAbout!.answer, 'أقول الحقيقة');
     expect(r.unitsDone, isEmpty);
+  });
+
+  test('a finished unit or level keeps the day of its last lesson', () async {
+    final id = await ChildRepository().add(ChildDraft(
+        nickname: 'نجمة',
+        avatar: 'star',
+        birthYear: DateTime.now().year - 2,
+        birthMonth: 1));
+    final level = await SessionRepository().forLevel(CourseLevel.buraemSmall);
+    final lessons = [for (final s in level) ...s.lessons];
+    // أُتم آخرها ترتيبًا أولًا: العبرة بآخر يوم، لا بآخر درس في المنهج.
+    final day = {
+      for (final (i, l) in lessons.reversed.indexed) l: DateTime(2026, 3, 1 + i)
+    };
+    for (final MapEntry(key: l, value: on) in day.entries) {
+      await ProgressRepository()
+          .complete(childId: id, lessonId: l, stars: 3, now: on);
+    }
+    final c = ProviderContainer();
+    addTearDown(c.dispose);
+    final r = await c.read(childReportProvider(id).future);
+    final first = level.where((s) => s.unit == level.first.unit);
+    expect(r.unitsDone.first,
+        (first.first.unitTitle, day[first.first.lessons.first]));
+    expect(r.levelsDone, [(CourseLevel.buraemSmall, day[lessons.first])]);
+  });
+
+  test('report shows the pages that are coloured now, in their order',
+      () async {
+    final id = await ChildRepository().add(ChildDraft(
+        nickname: 'نجمة',
+        avatar: 'star',
+        birthYear: DateTime.now().year - 6,
+        birthMonth: 1));
+    await SettingsRepository().write(
+        ColoringBook.key(id),
+        const ColoringBook()
+            .withPage('sea', const PageFills(fills: {1: 2}, done: true))
+            .withPage('mosque', const PageFills(fills: {1: 3}, done: true))
+            // بدأها ولم يتمّها، وأتمّها ثم مسحها ليبدأ من جديد.
+            .withPage('tree', const PageFills(fills: {1: 3}))
+            .withPage('oasis', const PageFills(done: true))
+            .encode());
+    final c = ProviderContainer();
+    addTearDown(c.dispose);
+    final r = await c.read(childReportProvider(id).future);
+    expect(r.art.map((a) => a.$1.id), ['mosque', 'sea']);
+    expect(r.art.first.$2, {1: 3});
   });
 
   test('report lists the stories the child finished, newest last', () async {
@@ -251,6 +303,74 @@ void main() {
     await t.pumpAndSettle();
     expect(find.text('القصص المصوّرة: 0 من 7'), findsOneWidget);
     expect(find.byKey(const Key('report_story_lesson')), findsNothing);
+  });
+
+  // تقرير فيه [report]، على شاشة طويلة تظهر فيها كل البطاقات.
+  Future<void> open(WidgetTester t, ChildReport report) async {
+    t.view.physicalSize = const Size(400, 3600);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(ProviderScope(
+      overrides: [childReportProvider(1).overrideWith((_) async => report)],
+      child: MaterialApp(
+        theme: AppTheme.light(),
+        builder: (_, page) =>
+            Directionality(textDirection: TextDirection.rtl, child: page!),
+        home: const ChildReportScreen(childId: 1),
+      ),
+    ));
+    await t.pumpAndSettle();
+  }
+
+  ChildReport ofStar(
+          {List<(String, DateTime?)> units = const [],
+          List<(ColoringPage, Map<int, int>)> art = const []}) =>
+      ChildReport(
+        child: Child(
+            id: 1,
+            nickname: 'نجمة',
+            avatar: 'star',
+            birthYear: DateTime.now().year - 6,
+            birthMonth: 1),
+        days: [
+          for (var i = 6; i >= 0; i--)
+            (DateTime.now().subtract(Duration(days: i)), 0)
+        ],
+        bySection: const {},
+        recent: const [],
+        badges: const [],
+        unitsDone: units,
+        art: art,
+      );
+
+  testWidgets('a certificate opened later still says when it was earned',
+      (t) async {
+    await open(t, ofStar(units: [('صلاتي نوري', DateTime(2026, 3, 9))]));
+    await t.tap(find.byKey(const Key('certificate_صلاتي نوري')));
+    await t.pumpAndSettle();
+    expect(find.textContaining('9/3/2026'), findsOneWidget);
+  });
+
+  testWidgets('the parent sends a page the child coloured', (t) async {
+    // بلا لوحات: لا بطاقة فارغة.
+    await open(t, ofStar());
+    expect(find.byKey(const Key('report_art')), findsNothing);
+
+    await t.pumpWidget(const SizedBox());
+    await open(
+        t,
+        ofStar(art: [
+          (coloringPageById('mosque')!, const {1: 2}),
+          (coloringPageById('sea')!, const {1: 3}),
+        ]));
+    expect(find.text('كتاب التلوين: 2 من 8'), findsOneWidget);
+    await t.tap(find.byKey(const Key('art_mosque')));
+    await t.pumpAndSettle();
+    expect(find.text('بألوان نجمة'), findsOneWidget);
+    final sent = await pictureSharedBy(t, find.byKey(const Key('share_art')));
+    expect(sent.text, 'لوحة «المسجد» بألوان نجمة، من تطبيق براق 🎨');
+    expect(sent.width, greaterThanOrEqualTo(1080));
+    expect(sent.seeThroughCorner, isFalse);
   });
 
   testWidgets('an answer that is a picture is drawn, not typed', (t) async {

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'helpers/emoji_finder.dart';
+import 'helpers/shared_picture.dart';
 
 void main() {
   testWidgets('certificate shows the child, the unit and the date', (t) async {
@@ -63,5 +64,71 @@ void main() {
     expect(find.text('«أطفال 1»'), findsOneWidget);
     expect(findEmoji('🎓'), findsOneWidget);
     expect(t.takeException(), isNull);
+  });
+
+  for (final kind in CertificateKind.values) {
+    testWidgets('the ${kind.name} certificate goes out sharp, without holes',
+        (t) async {
+      t.view.physicalSize = const Size(720, 1280);
+      t.view.devicePixelRatio = 2;
+      addTearDown(t.view.reset);
+      await t.pumpWidget(MaterialApp(
+        theme: AppTheme.light(),
+        home: Scaffold(
+          body: Builder(
+            builder: (context) => TextButton(
+              onPressed: () => showCertificate(context,
+                  nickname: 'يوسف', unitTitle: 'الإخلاص', kind: kind),
+              child: const Text('open'),
+            ),
+          ),
+        ),
+      ));
+      await t.tap(find.text('open'));
+      await t.pumpAndSettle();
+      final sent =
+          await pictureSharedBy(t, find.byKey(const Key('share_certificate')));
+      expect(sent.text, kind.message('يوسف', 'الإخلاص'));
+      // بعرض شاشة الهاتف الذي يستقبلها، وأطول من عرضها.
+      expect(sent.width, greaterThanOrEqualTo(1080));
+      expect(sent.height, greaterThan(sent.width));
+      expect(sent.seeThroughCorner, isFalse);
+    });
+  }
+
+  testWidgets('sent the moment it opens, it still has its pictures', (t) async {
+    imageCache
+      ..clear()
+      ..clearLiveImages();
+    await t.pumpWidget(MaterialApp(
+      theme: AppTheme.light(),
+      home: Scaffold(
+        body: Builder(
+          builder: (context) => TextButton(
+            onPressed: () => showCertificate(context,
+                nickname: 'يوسف',
+                unitTitle: 'براعم',
+                kind: CertificateKind.level),
+            child: const Text('open'),
+          ),
+        ),
+      ),
+    ));
+    await t.tap(find.text('open'));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 200));
+    final share = find.byKey(const Key('share_certificate'));
+    // الفانوس والوسام لم يُقرآ من ملفيهما بعد.
+    final atOnce = await pictureSharedBy(t, share);
+    for (var i = 0; i < 4; i++) {
+      await t.runAsync(() async {
+        for (final e in find.byType(Image).evaluate().toList()) {
+          await precacheImage((e.widget as Image).image, e);
+        }
+      });
+      await t.pumpAndSettle();
+    }
+    final later = await pictureSharedBy(t, share);
+    expect(atOnce.looksLike(later), isTrue);
   });
 }

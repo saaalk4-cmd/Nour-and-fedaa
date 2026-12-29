@@ -20,6 +20,7 @@ import '../../domain/arabic_count.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/badges.dart';
 import '../../domain/balloon_game.dart';
+import '../../domain/coloring.dart';
 import '../../domain/course_level.dart';
 import '../../domain/course_session.dart';
 import '../../domain/game_report.dart';
@@ -33,12 +34,14 @@ import '../../domain/story.dart';
 import '../../domain/story_shelf.dart';
 import '../../domain/word_builder.dart';
 import '../../domain/word_search.dart';
+import '../coloring/coloring_screens.dart' show PageArt, regionMapProvider;
 import '../hifz/lantern.dart' show hifzGreen;
 import '../home/prayer_card.dart';
 import '../home/sections.dart';
 import '../home/track_progress.dart';
 import '../qaida/qaida_screens.dart' show qaidaKey;
 import 'certificate.dart';
+import 'child_art.dart';
 import 'report_problem.dart';
 import 'trial_summary_button.dart';
 
@@ -68,13 +71,14 @@ class ChildReport {
     this.storiesRead = const [],
     this.storiesTotal = 0,
     this.games = const [],
+    this.art = const [],
     this.hifz,
   });
 
   final Child child;
 
-  /// المستويات اللي خلّص كل حصصها (لشهادة إتمام المستوى).
-  final List<CourseLevel> levelsDone;
+  /// المستويات التي أتمّ حصصها كلها، ويوم أتمّ آخر درس فيها: تاريخ الشهادة.
+  final List<(CourseLevel, DateTime?)> levelsDone;
 
   /// (اليوم، الدقائق) لآخر 7 أيام.
   final List<(DateTime, int)> days;
@@ -93,8 +97,8 @@ class ChildReport {
   /// يحوّل التعلّم إلى حديث في البيت، ويشعر الطفل أن أحدًا يهتم.
   final ({String question, String answer, String lesson})? askAbout;
 
-  /// وحدات المنهج المكتملة: لكل منها شهادة يشاركها ولي الأمر.
-  final List<String> unitsDone;
+  /// وحدات المنهج المكتملة: لكل منها شهادة يشاركها ولي الأمر، بتاريخ آخر درس.
+  final List<(String, DateTime?)> unitsDone;
 
   /// معرّفات «آخر الدروس» بنفس ترتيبها، لزر «أبلغ عن خطأ».
   final List<String> recentIds;
@@ -109,6 +113,9 @@ class ChildReport {
   /// ألعاب العربية التي تظهر له في فئته، وأفضل نجومه في كل مستوى.
   final List<GameStat> games;
 
+  /// صفحات كتاب التلوين التي أتمّها، بألوانها الآن: يشاركها ولي الأمر.
+  final List<(ColoringPage, Map<int, int>)> art;
+
   /// حفظ الفاتحة وجزء عمّ: أيام التدريب وأختام ولي الأمر.
   final HifzSky? hifz;
 
@@ -120,6 +127,7 @@ final childReportProvider = screenDataFor<ChildReport, int>((ref, id) async {
   if (child == null) throw StateError('الطفل غير موجود');
   final usage = await ref.watch(usageRepositoryProvider).lastDays(id, 7);
   final done = await ref.watch(progressRepositoryProvider).completed(id);
+  final doneOn = {for (final (lesson, on) in done) lesson: on};
   final lessons = ref.watch(lessonRepositoryProvider);
   final bySection = <String, int>{};
   final recent = <(String, DateTime?)>[];
@@ -142,9 +150,8 @@ final childReportProvider = screenDataFor<ChildReport, int>((ref, id) async {
       if (badgeById(b) != null) badgeById(b)!
   ];
   final sessions = await ref.watch(sessionRepositoryProvider).forChild(child);
-  final course = sessions.isEmpty
-      ? null
-      : courseProgress(sessions, {for (final (id, _) in done) id});
+  final course =
+      sessions.isEmpty ? null : courseProgress(sessions, doneOn.keys.toSet());
   final band = child.band();
   final stats = await sectionStats(ref, child);
   final skills = <SkillStat>[
@@ -171,10 +178,18 @@ final childReportProvider = screenDataFor<ChildReport, int>((ref, id) async {
     wordSearch: await settings.read(WordSearchBook.key(id)),
     qaida: await settings.read(qaidaKey(id)),
   );
+  final book = ColoringBook.decode(await settings.read(ColoringBook.key(id)));
   return ChildReport(
     child: child,
     skills: skills,
     games: games,
+    art: [
+      for (final p in coloringPages)
+        // ما مسحه ليلوّنه من جديد ليس لوحة بعد.
+        if (book.page(p.id) case PageFills(done: true, :final fills)
+            when fills.isNotEmpty)
+          (p, fills),
+    ],
     hifz: await ref.watch(hifzSkyProvider(id).future),
     storiesTotal: stories.length,
     storiesRead: [
@@ -183,12 +198,13 @@ final childReportProvider = screenDataFor<ChildReport, int>((ref, id) async {
     course: course,
     askAbout: askAbout,
     recentIds: recentIds,
-    unitsDone: _unitsDone(sessions, {for (final (id, _) in done) id}),
+    unitsDone: _unitsDone(sessions, doneOn),
     levelsDone: [
       for (final l in CourseLevel.values)
         if (await ref.watch(sessionRepositoryProvider).forLevel(l)
             case final all when all.isNotEmpty)
-          if (all.every((x) => x.isDone({for (final (id, _) in done) id}))) l
+          if (all.every((x) => x.isDone(doneOn.keys.toSet())))
+            (l, _finishedOn(all, doneOn)),
     ],
     days: [for (final (d, s) in usage) (d, s ~/ 60)],
     bySection: bySection,
@@ -215,11 +231,12 @@ class ChildReportScreen extends ConsumerWidget {
         skipLoadingOnReload: true,
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, __) => const Center(child: Text('تعذّر تحميل التقرير')),
-        // بطاقة الصلوات تأتي مع باقي البطاقات.
+        // بطاقة الصلوات واللوحات تأتي مع باقي البطاقات.
         data: (r) => WhenReady(
           data: [
             if (r.child.ageYears() >= prayerTrackerMinAge)
               prayerLogProvider(childId),
+            for (final (page, _) in r.art) regionMapProvider(page.id),
           ],
           child: _body(context, ref, r),
         ),
@@ -340,6 +357,7 @@ class ChildReportScreen extends ConsumerWidget {
         ),
         if (r.storiesTotal > 0) _storiesCard(t, r),
         if (r.games.isNotEmpty) _gamesCard(t, r),
+        if (r.art.isNotEmpty) _artCard(context, t, r),
         _Card(
           emoji: '💡',
           title: 'نصيحة الأسبوع',
@@ -383,7 +401,7 @@ class ChildReportScreen extends ConsumerWidget {
             emoji: '🎓',
             title: 'الشهادات',
             child: ChipWrap(children: [
-              for (final l in r.levelsDone)
+              for (final (l, on) in r.levelsDone)
                 NameChip('مستوى ${l.label}',
                     key: Key('level_certificate_${l.key}'),
                     emoji: '🎓',
@@ -391,14 +409,16 @@ class ChildReportScreen extends ConsumerWidget {
                         nickname: r.child.nickname,
                         unitTitle: l.label,
                         bandLabel: l.band.genitive,
+                        date: on,
                         kind: CertificateKind.level)),
-              for (final u in r.unitsDone)
+              for (final (u, on) in r.unitsDone)
                 NameChip(u,
                     key: Key('certificate_$u'),
                     emoji: '🏅',
                     onTap: () => showCertificate(context,
                         nickname: r.child.nickname,
                         unitTitle: u,
+                        date: on,
                         bandLabel: r.child.band().genitive)),
             ]),
           ),
@@ -767,6 +787,54 @@ Widget _hifzCard(
   );
 }
 
+/// لوحات كتاب التلوين: يلمس ولي الأمر واحدة فيراها كاملة ويرسلها للعائلة.
+Widget _artCard(BuildContext context, TextTheme t, ChildReport r) => _Card(
+      emoji: '🎨',
+      title: 'كتاب التلوين: ${displayDigits(r.art.length)} '
+          'من ${displayDigits(coloringPages.length)}',
+      child: Column(
+        key: const Key('report_art'),
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('المس لوحة لتراها كاملة وترسلها إلى العائلة.',
+              style: t.bodySmall),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 10,
+            runSpacing: 10,
+            children: [
+              for (final (page, fills) in r.art)
+                Semantics(
+                  button: true,
+                  label: 'لوحة «${page.name}»',
+                  excludeSemantics: true,
+                  onTap: () => showArt(context,
+                      page: page, fills: fills, nickname: r.child.nickname),
+                  child: Tactile(
+                    tapKey: Key('art_${page.id}'),
+                    color: Colors.white,
+                    gradient: false,
+                    radius: 16,
+                    depth: 4,
+                    border: AppColors.gold,
+                    padding: const EdgeInsets.all(3),
+                    onTap: () => showArt(context,
+                        page: page, fills: fills, nickname: r.child.nickname),
+                    child: SizedBox.square(
+                      dimension: 78,
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(12),
+                        child: PageArt(page: page, fills: fills, stride: 4),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+
 /// القصص التي أتمّها (آخرها، وعدد ما قبلها)، وعبرة الأخيرة ليتحدّث عنها ولي
 /// الأمر مع طفله.
 Widget _storiesCard(TextTheme t, ChildReport r) {
@@ -1007,14 +1075,26 @@ class _SkillRow extends StatelessWidget {
   return null;
 }
 
-List<String> _unitsDone(List<CourseSession> all, Set<String> done) {
-  final ok = <int, bool>{}, names = <int, String>{};
+List<(String, DateTime?)> _unitsDone(
+    List<CourseSession> all, Map<String, DateTime?> done) {
+  final units = <int, List<CourseSession>>{};
   for (final s in all) {
-    ok[s.unit] = (ok[s.unit] ?? true) && s.isDone(done);
-    names[s.unit] = s.unitTitle;
+    units.putIfAbsent(s.unit, () => []).add(s);
   }
   return [
-    for (final e in ok.entries)
-      if (e.value) names[e.key]!
+    for (final sessions in units.values)
+      if (sessions.every((s) => s.isDone(done.keys.toSet())))
+        (sessions.last.unitTitle, _finishedOn(sessions, done))
   ];
+}
+
+/// آخر يوم أُتمّ فيه درس من [sessions].
+DateTime? _finishedOn(
+    Iterable<CourseSession> sessions, Map<String, DateTime?> done) {
+  final days = [
+    for (final s in sessions)
+      for (final l in s.lessons)
+        if (done[l] case final on?) on
+  ];
+  return days.isEmpty ? null : days.reduce((a, b) => a.isAfter(b) ? a : b);
 }
