@@ -391,13 +391,14 @@ Future<Set<String>> faintWords(WidgetTester t, String at) async {
   return faint;
 }
 
-/// يفتح التطبيق لطفل عمره [age] في الساعة [hour]، ويمشي فيه [walk]. وكل كلمة وأيقونة
-/// في كل ما ينظر إليه تُرى على ما خلفها.
+/// يفتح التطبيق لطفل عمره [age] في الساعة [hour] من [day] (يوم عادي إن لم يُذكر)،
+/// ويمشي فيه [walk]. وكل كلمة وأيقونة في كل ما ينظر إليه تُرى على ما خلفها.
 Future<void> staysClear(
     WidgetTester t, int age, int hour, Future<void> Function(Look look) walk,
-    {Future<void> Function()? first}) async {
+    {Future<void> Function()? first, DateTime? day}) async {
   final faint = <String>{};
-  await openApp(t, age, DateTime(2026, 12, 6, hour),
+  final on = day ?? DateTime(2026, 12, 6);
+  await openApp(t, age, DateTime(on.year, on.month, on.day, hour),
       name: 'يوسف',
       screen: const Size(360, 760),
       shows: find.byType(HomeScreen),

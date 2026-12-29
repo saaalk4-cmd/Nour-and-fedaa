@@ -26,6 +26,18 @@ void main() {
     });
   }
 
+  // بطاقته في الرئيسية على سماء كل وقت.
+  for (final (age, hour, level) in const [
+    (6, 10, CourseLevel.atfal2),
+    (9, 18, CourseLevel.nashia2),
+    (13, 21, CourseLevel.murahiqun2),
+  ]) {
+    testWidgets('at age $age Ramadan is clear', (t) async {
+      await staysClear(t, age, hour, (look) => inRamadan(t, look),
+          first: () => monthsOfUse(level), day: fridayInRamadan);
+    });
+  }
+
   testWidgets('the end of a story is clear', (t) async {
     await staysClear(t, 9, 10, (look) => endOfAStory(t, look));
   });

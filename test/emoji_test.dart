@@ -108,15 +108,25 @@ void main() {
 
   test('no emoji is left to the phone\'s own font', () {
     final literal = RegExp("'([^'\\n]*)'");
-    final call = RegExp(r'(\w+)\(');
+    // اسم ما يقع الكلام بين قوسيه، ولو سبقه شرط فيه أقواس أُغلقت.
+    String? inside(String src, int at) {
+      var closed = 0;
+      for (var i = at - 1; i >= 0; i--) {
+        if (src[i] == ')') closed++;
+        if (src[i] == '(' && closed-- == 0) {
+          return RegExp(r'\w+$').stringMatch(src.substring(max(0, i - 40), i));
+        }
+      }
+      return null;
+    }
+
     final fromData = RegExp(r'\bText\([^,)]*\.(?:emoji|icon|\w+Emoji)\b');
     final flat = <String>[];
     for (final f in _code) {
       final src = f.readAsStringSync();
       for (final m in literal.allMatches(src)) {
         if (!m[1]!.characters.any(isEmoji)) continue;
-        final before = src.substring(max(0, m.start - 200), m.start);
-        if (call.allMatches(before).lastOrNull?[1] == 'Text') {
+        if (inside(src, m.start) == 'Text') {
           flat.add('${f.path}: ${m[1]}');
         }
       }

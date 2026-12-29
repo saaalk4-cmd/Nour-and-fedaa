@@ -333,13 +333,14 @@ class FridayChallengeCard extends ConsumerWidget {
                           value: done / FridayChallenge.goal,
                           height: 12,
                           color: AppColors.gold,
-                          track: AppColors.trackOnDark),
+                          track: AppColors.trackOnColor),
                     ),
                     const SizedBox(width: 8),
                     Text(
                         '${displayDigits(done)}/${displayDigits(FridayChallenge.goal)}',
                         style: const TextStyle(
-                            color: AppColors.gold,
+                            color: AppColors.cream,
+                            fontSize: 15,
                             fontWeight: FontWeight.w800)),
                   ]),
                 ],

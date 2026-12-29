@@ -5,6 +5,7 @@ library;
 import 'package:buraq/data/providers.dart';
 import 'package:buraq/domain/age_band.dart';
 import 'package:buraq/domain/garden_world.dart';
+import 'package:buraq/domain/ramadan.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -48,6 +49,28 @@ Future<void> wasYounger(int age) {
 Future<void> grownUp(WidgetTester t, Look look) async {
   await sees(t, key('graduation_continue'));
   await look('كبر الطفل');
+}
+
+/// جمعة في وسط رمضان 1448: في الرئيسية بطاقته، وتحدّي الجمعة.
+final fridayInRamadan = DateTime(2027, 2, 19, 12);
+
+/// رمضان: بطاقته في الرئيسية، ثم اليوم بلا عمل، وبأعماله كلها، ويوم مضى.
+Future<void> inRamadan(WidgetTester t, Look look) async {
+  await look('/home في رمضان');
+  await goTo(t, '/ramadan');
+  await look('/ramadan');
+  for (final deed in RamadanDeed.values) {
+    await t.scrollUntilVisible(key('deed_${deed.name}'), 100,
+        scrollable: find.byType(Scrollable).first);
+    await t.tap(key('deed_${deed.name}'));
+    await settle(t);
+  }
+  await look('يوم رمضان بأعماله كلها');
+  await t.scrollUntilVisible(key('moon_5'), 100,
+      scrollable: find.byType(Scrollable).first);
+  await t.tap(key('moon_5'));
+  await settle(t);
+  await look('يوم مضى من رمضان');
 }
 
 /// النوافذ التي يفتحها ولي الأمر.

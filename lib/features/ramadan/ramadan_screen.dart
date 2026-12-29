@@ -1,23 +1,33 @@
-import '../../core/widgets/emoji3d.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/feedback/sfx.dart';
+import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/chip_wrap.dart';
 import '../../core/widgets/day_watch.dart';
+import '../../core/widgets/emoji3d.dart';
+import '../../core/widgets/night_tile.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/when_ready.dart';
 import '../../data/providers.dart';
 import '../../domain/age_band.dart';
+import '../../domain/arabic_count.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/hijri.dart';
 import '../../domain/ramadan.dart';
+import '../hifz/lantern.dart';
+import '../listening/moon.dart';
+import 'garland.dart';
 
 const _night = Color(0xFF1F2A55);
+const _card = Color(0xFF2E3B70);
 const _moon = Color(0xFFF3C969);
+const _words = Color(0xFFFFE9BE);
+
+const _tens = ['العشر الأولى', 'العشر الثانية', 'العشر الأخيرة'];
 
 /// أول أيام رمضان: الموعد المتوقع، أو ما اختاره الأهل بعد رؤية الهلال.
 final ramadanStartProvider = FutureProvider<DateTime>((ref) async {
@@ -61,46 +71,41 @@ class RamadanCard extends ConsumerWidget {
     final until = Ramadan.daysUntil(start);
     return Padding(
       padding: const EdgeInsets.only(top: 14),
-      child: Tactile(
+      child: NightTile(
         tapKey: const Key('open_ramadan'),
         color: _night,
         onTap: () => context.push('/ramadan'),
-        child: Row(
-          children: [
-            EmojiOrText('🌙', size: 42),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    day != null
-                        ? 'اليوم ${displayDigits(day)} من رمضان'
-                        : _untilText(until),
-                    style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 21,
-                        fontWeight: FontWeight.w800),
-                  ),
-                  Text(
-                    day != null
-                        ? 'ماذا فعلت من خير اليوم؟'
-                        : 'استعدّ لشهر الخير',
-                    style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.8),
-                        fontSize: 15,
-                        fontWeight: FontWeight.w600),
-                  ),
-                ],
-              ),
-            ),
-            const Icon(Icons.chevron_right_rounded,
-                color: Colors.white, size: 34),
-          ],
-        ),
+        picture: const _DoorPicture(),
+        // أقصر مما في صفحته، ليكفيه سطر.
+        title: day != null
+            ? 'اليوم ${displayDigits(day)} من رمضان'
+            : until == 1
+                ? 'رمضان غدًا إن شاء الله'
+                : 'رمضان بعد ${dayCount(until)}',
+        line: day != null ? 'ماذا فعلت من خير اليوم؟' : 'استعدّ لشهر الخير',
       ),
     );
   }
+}
+
+/// هلال يتدلى منه فانوس.
+class _DoorPicture extends StatelessWidget {
+  const _DoorPicture();
+
+  @override
+  Widget build(BuildContext context) => const SizedBox(
+        width: 58,
+        height: 58,
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Positioned.fill(
+                child: FittedBox(child: EmojiOrText('🌙', size: 44))),
+            Positioned(
+                left: 6, top: 16, child: SurahLantern(glow: 1, width: 22)),
+          ],
+        ),
+      );
 }
 
 String _untilText(int n) => switch (n) {
@@ -121,6 +126,56 @@ class RamadanScreen extends ConsumerStatefulWidget {
 
 class _RamadanScreenState extends ConsumerState<RamadanScreen> {
   int? _selected;
+
+  /// كم مرة فرح الفانوس منذ اختير اليوم: حين تكتمل أعماله، أو يضيء بها فانوس.
+  var _parties = 0;
+
+  /// فانوس العشر الذي أضاء الآن.
+  int? _lit;
+  final _page = ScrollController();
+
+  @override
+  void dispose() {
+    _page.dispose();
+    super.dispose();
+  }
+
+  void _toggle(
+      int childId, DateTime start, RamadanLog log, int day, RamadanDeed deed) {
+    final next = log.toggle(day, deed);
+    final ten = (day - 1) ~/ 10;
+    final lit = next.lanternLit(ten) && !log.lanternLit(ten);
+    if (lit || next.on(day).length == RamadanDeed.values.length) {
+      Sfx.play(SfxSound.cheer);
+      setState(() {
+        _parties++;
+        _lit = lit ? ten : null;
+      });
+      _toTop();
+    } else if (next.on(day).contains(deed)) {
+      Sfx.play(SfxSound.correct);
+    }
+    _save(childId, start, next);
+  }
+
+  void _pick(int? day) {
+    setState(() {
+      _selected = day;
+      _parties = 0;
+      _lit = null;
+    });
+    _toTop();
+  }
+
+  /// أول الصفحة: الفانوس، واليوم المختار وأعماله.
+  void _toTop() {
+    if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) {
+      _page.jumpTo(0);
+    } else {
+      _page.animateTo(0,
+          duration: const Duration(milliseconds: 450), curve: Curves.easeInOut);
+    }
+  }
 
   Future<void> _save(int childId, DateTime start, RamadanLog log) async {
     final app = ref.app;
@@ -143,69 +198,79 @@ class _RamadanScreenState extends ConsumerState<RamadanScreen> {
     final today = start == null ? null : Ramadan.dayOf(start, null, length);
     final day = _selected ?? today;
     return Scaffold(
-      backgroundColor: _night,
+      backgroundColor: AppColors.navy,
+      extendBodyBehindAppBar: true,
       appBar: AppBar(
-        backgroundColor: _night,
         foregroundColor: Colors.white,
         title: const Text('رمضان'),
       ),
-      body: WhenReady(
-          data: [
-            ramadanLengthProvider,
-            sectionLessonsProvider((section: 'ramadan', band: band))
-          ],
-          child: start == null || child == null || log == null
-              ? const Center(child: CircularProgressIndicator())
-              : ListView(
-                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 32)
-                      .clearOfSystemBar(context),
-                  children: [
-                    if (today == null)
-                      _Countdown(until: Ramadan.daysUntil(start))
-                    else ...[
-                      _DayHeader(day: day!, isToday: day == today, log: log),
-                      const SizedBox(height: 14),
-                      for (final d in RamadanDeed.values)
+      body: NightSky(
+        // نجوم الصفحة في زينتها، فتصعد معها ولا يمرّ تحتها كلام.
+        words: const Rect.fromLTRB(0, 0, 1, 1),
+        child: SafeArea(
+          bottom: false,
+          child: WhenReady(
+              data: [
+                ramadanLengthProvider,
+                sectionLessonsProvider((section: 'ramadan', band: band))
+              ],
+              child: start == null || child == null || log == null
+                  ? const Center(child: CircularProgressIndicator())
+                  : ListView(
+                      controller: _page,
+                      padding: const EdgeInsets.only(bottom: 28)
+                          .clearOfSystemBar(context),
+                      children: [
+                        const Garland(),
                         Padding(
-                          padding: const EdgeInsets.only(bottom: 10),
-                          child: _DeedTile(
-                            deed: d,
-                            done: log.on(day).contains(d),
-                            onTap: () {
-                              final next = log.toggle(day, d);
-                              if (next.on(day).contains(d)) {
-                                Sfx.play(SfxSound.correct);
-                              }
-                              _save(child.id, start, next);
-                            },
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            spacing: 12,
+                            children: [
+                              if (today == null)
+                                _Countdown(until: Ramadan.daysUntil(start))
+                              else ...[
+                                _DayHeader(
+                                    day: day!,
+                                    log: log,
+                                    parties: _parties,
+                                    lit: _lit,
+                                    back: day == today
+                                        ? null
+                                        : () => _pick(null)),
+                                for (final d in RamadanDeed.values)
+                                  _DeedTile(
+                                    deed: d,
+                                    done: log.on(day).contains(d),
+                                    onTap: () =>
+                                        _toggle(child.id, start, log, day, d),
+                                  ),
+                                if (canFast)
+                                  _FastPicker(
+                                    day: day == today ? null : day,
+                                    value: log.fasts[day] ?? RamadanFast.none,
+                                    onChanged: (f) => _save(
+                                        child.id, start, log.setFast(day, f)),
+                                  ),
+                              ],
+                              _Month(
+                                log: log,
+                                length: length,
+                                today: today,
+                                selected: day,
+                                onPick: (d) => _pick(d == today ? null : d),
+                                canFast: canFast,
+                              ),
+                              if (today != null) _Lanterns(log: log),
+                              _RamadanLessons(band: band),
+                            ],
                           ),
                         ),
-                      if (canFast) ...[
-                        const SizedBox(height: 8),
-                        _FastPicker(
-                          value: log.fasts[day] ?? RamadanFast.none,
-                          onChanged: (f) =>
-                              _save(child.id, start, log.setFast(day, f)),
-                        ),
                       ],
-                    ],
-                    const SizedBox(height: 20),
-                    _MonthGrid(
-                      log: log,
-                      length: length,
-                      today: today,
-                      selected: day,
-                      onPick: (d) => setState(() => _selected = d),
-                    ),
-                    if (today != null) ...[
-                      const SizedBox(height: 14),
-                      _Totals(log: log, canFast: canFast),
-                      const SizedBox(height: 20),
-                      _Lanterns(log: log, today: today),
-                    ],
-                    _RamadanLessons(band: band),
-                  ],
-                )),
+                    )),
+        ),
+      ),
     );
   }
 }
@@ -241,47 +306,91 @@ class _Countdown extends StatelessWidget {
 
 class _DayHeader extends StatelessWidget {
   const _DayHeader(
-      {required this.day, required this.isToday, required this.log});
+      {required this.day,
+      required this.log,
+      required this.parties,
+      required this.lit,
+      required this.back});
 
   final int day;
-  final bool isToday;
   final RamadanLog log;
+
+  /// كل مرة تزيد يفرح الفانوس.
+  final int parties;
+
+  /// فانوس العشر الذي أضاء الآن.
+  final int? lit;
+
+  /// العودة إلى اليوم، من يوم مضى.
+  final VoidCallback? back;
 
   @override
   Widget build(BuildContext context) {
     final n = log.on(day).length;
-    return Row(
-      children: [
-        Mascot(
-            size: 96,
-            pose: n >= 3 ? MascotPose.clap : MascotPose.point,
-            light: 1),
-        const SizedBox(width: 10),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                isToday
-                    ? 'اليوم ${displayDigits(day)} من رمضان'
-                    : 'يوم ${displayDigits(day)} من رمضان',
-                key: const Key('ramadan_day'),
-                style: const TextStyle(
-                    color: _moon, fontSize: 24, fontWeight: FontWeight.w800),
-              ),
-              Text(
-                n == 0
-                    ? 'ماذا فعلت من خير؟'
-                    : 'ما شاء الله! ${displayDigits(n)} من الأعمال الطيبة',
-                style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.85),
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700),
-              ),
-            ],
+    final lantern = Mascot(
+        size: 108,
+        pose: lit != null || n == RamadanDeed.values.length
+            ? MascotPose.cheer
+            : n >= 3
+                ? MascotPose.clap
+                : MascotPose.explain,
+        light: 1);
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(
+        children: [
+          parties == 0
+              ? lantern
+              : ConfettiBurst(key: ValueKey(parties), child: lantern),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  back == null
+                      ? 'اليوم ${displayDigits(day)} من رمضان'
+                      : 'يوم ${displayDigits(day)} من رمضان',
+                  key: const Key('ramadan_day'),
+                  style: const TextStyle(
+                      color: _moon,
+                      fontSize: 25,
+                      height: 1.35,
+                      fontWeight: FontWeight.w800),
+                ),
+                Text(
+                  n == 0
+                      ? 'ماذا فعلت من خير؟'
+                      : 'ما شاء الله! ${displayDigits(n)} من الأعمال الطيبة',
+                  style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 16,
+                      height: 1.5,
+                      fontWeight: FontWeight.w700),
+                ),
+                if (lit case final ten?)
+                  Text('أضاء فانوس ${_tens[ten]}!',
+                      style: const TextStyle(
+                          color: _words,
+                          fontSize: 17,
+                          height: 1.5,
+                          fontWeight: FontWeight.w800)),
+                if (back != null)
+                  TextButton.icon(
+                    key: const Key('ramadan_today'),
+                    onPressed: back,
+                    style: TextButton.styleFrom(
+                        foregroundColor: _moon, padding: EdgeInsets.zero),
+                    icon: const Icon(Icons.today_rounded),
+                    label: const Text('العودة إلى اليوم',
+                        style: TextStyle(
+                            fontSize: 16, fontWeight: FontWeight.w800)),
+                  ),
+              ],
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
@@ -295,71 +404,115 @@ class _DeedTile extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) => Tactile(
-        tapKey: Key('deed_${deed.name}'),
-        color: done ? const Color(0xFF3E8E6A) : const Color(0xFF2E3B70),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        onTap: onTap,
-        child: Row(
+  Widget build(BuildContext context) => MergeSemantics(
+        child: Semantics(
+          checked: done,
+          child: Tactile(
+            tapKey: Key('deed_${deed.name}'),
+            color: done ? const Color(0xFF24724F) : _card,
+            border: done ? _moon : null,
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+            // للعمل صوته: انظر _toggle.
+            sound: done,
+            onTap: onTap,
+            child: Row(
+              children: [
+                EmojiOrText(deed.emoji, size: 32),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(deed.label,
+                      style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 19,
+                          fontWeight: FontWeight.w800)),
+                ),
+                Icon(
+                  done ? Icons.check_circle_rounded : Icons.circle_outlined,
+                  color: done ? _words : Colors.white54,
+                  size: 32,
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+}
+
+/// بطاقة من الليل، لها عنوان وسطر.
+class _NightCard extends StatelessWidget {
+  const _NightCard({required this.title, this.line, required this.child});
+
+  final String title;
+  final String? line;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        width: double.infinity,
+        padding: const EdgeInsets.fromLTRB(12, 10, 12, 14),
+        decoration: BoxDecoration(
+          color: const Color(0xFF1F2B5C),
+          borderRadius: BorderRadius.circular(26),
+          border: Border.all(color: _moon.withValues(alpha: 0.35), width: 1.5),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            EmojiOrText(deed.emoji, size: 32),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Text(deed.label,
-                  style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 19,
-                      fontWeight: FontWeight.w800)),
-            ),
-            Icon(
-              done ? Icons.check_circle_rounded : Icons.circle_outlined,
-              color: done ? _moon : Colors.white54,
-              size: 32,
-            ),
+            Text(title,
+                style: const TextStyle(
+                    color: _words, fontSize: 20, fontWeight: FontWeight.w800)),
+            if (line case final line?)
+              Text(line,
+                  style: TextStyle(
+                      color: Colors.white.withValues(alpha: 0.85),
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600)),
+            const SizedBox(height: 10),
+            child,
           ],
         ),
       );
 }
 
 class _FastPicker extends StatelessWidget {
-  const _FastPicker({required this.value, required this.onChanged});
+  const _FastPicker(
+      {required this.day, required this.value, required this.onChanged});
 
+  /// يوم مضى، أو null لليوم.
+  final int? day;
   final RamadanFast value;
   final ValueChanged<RamadanFast> onChanged;
 
   @override
-  Widget build(BuildContext context) => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text('صيامي اليوم (كما يرى أهلي)',
-              style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.85),
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700)),
-          const SizedBox(height: 6),
-          ChipWrap(
-            children: [
-              for (final f in RamadanFast.values)
-                ChoiceChip(
-                  key: Key('fast_${f.name}'),
-                  label: Text(f.label),
-                  selected: value == f,
-                  onSelected: (_) => onChanged(f),
-                ),
-            ],
-          ),
-        ],
+  Widget build(BuildContext context) => _NightCard(
+        title: '${switch (day) {
+          null => 'صيامي اليوم',
+          final day => 'صيامي في يوم ${displayDigits(day)}',
+        }} (كما يرى أهلي)',
+        child: ChipWrap(
+          children: [
+            for (final f in RamadanFast.values)
+              ChoiceChip(
+                key: Key('fast_${f.name}'),
+                label: Text(f.label),
+                selected: value == f,
+                onSelected: (_) => onChanged(f),
+              ),
+          ],
+        ),
       );
 }
 
-/// تقويم الشهر: قمر لكل يوم، يضيء بقدر ما فعل الطفل، بلا أي علامة لليوم الفارغ.
-class _MonthGrid extends StatelessWidget {
-  const _MonthGrid({
+/// أقمار الشهر: قمر لكل يوم، يضيء بقدر ما فعل الطفل، بلا أي علامة لوم على اليوم
+/// الفارغ. وتحتها ما جمعه.
+class _Month extends StatelessWidget {
+  const _Month({
     required this.log,
     required this.length,
     required this.today,
     required this.selected,
     required this.onPick,
+    required this.canFast,
   });
 
   final RamadanLog log;
@@ -367,24 +520,42 @@ class _MonthGrid extends StatelessWidget {
   final int? today;
   final int? selected;
   final ValueChanged<int> onPick;
+  final bool canFast;
 
   @override
-  Widget build(BuildContext context) => GridView.count(
-        crossAxisCount: 6,
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        mainAxisSpacing: 8,
-        crossAxisSpacing: 8,
-        children: [
-          for (var d = 1; d <= length; d++)
-            _MoonCell(
-              day: d,
-              deeds: log.on(d).length,
-              // يختار يومًا مضى ليكمل ما نسيه، ولا يختار أيامًا قادمة.
-              onTap: today != null && d <= today! ? () => onPick(d) : null,
-              selected: d == selected,
+  Widget build(BuildContext context) => _NightCard(
+        title: 'أقمار رمضان',
+        line: 'لكل يوم فيه خير قمر، وكلما زاد الخير زاد نوره.',
+        child: Column(
+          children: [
+            LayoutBuilder(
+              builder: (_, box) => GridView.count(
+                // على التابلت كل صف عشرة أيام: أيام فانوس واحد.
+                crossAxisCount: box.maxWidth > 480 ? 10 : 6,
+                shrinkWrap: true,
+                padding: EdgeInsets.zero,
+                physics: const NeverScrollableScrollPhysics(),
+                mainAxisSpacing: 6,
+                crossAxisSpacing: 6,
+                children: [
+                  for (var d = 1; d <= length; d++)
+                    _MoonCell(
+                      day: d,
+                      deeds: log.on(d).length,
+                      // يختار يومًا مضى ليكمل ما نسيه، ولا يختار أيامًا قادمة.
+                      onTap:
+                          today != null && d <= today! ? () => onPick(d) : null,
+                      selected: d == selected,
+                    ),
+                ],
+              ),
             ),
-        ],
+            if (today != null) ...[
+              const SizedBox(height: 12),
+              _Totals(log: log, canFast: canFast),
+            ],
+          ],
+        ),
       );
 }
 
@@ -402,97 +573,129 @@ class _MoonCell extends StatelessWidget {
   final VoidCallback? onTap;
 
   @override
-  Widget build(BuildContext context) => GestureDetector(
+  Widget build(BuildContext context) {
+    final calm = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    return Semantics(
+      container: true,
+      button: onTap != null,
+      selected: selected,
+      label: 'يوم ${displayDigits(day)}'
+          '${deeds > 0 ? '، ${displayDigits(deeds)} من الأعمال الطيبة' : ''}',
+      onTap: onTap,
+      excludeSemantics: true,
+      child: GestureDetector(
         key: Key('moon_$day'),
+        behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: Container(
+          padding: const EdgeInsets.all(3),
           decoration: BoxDecoration(
-            color: deeds == 0
-                ? Colors.white.withValues(alpha: 0.08)
-                : _moon.withValues(alpha: 0.25 + 0.12 * deeds.clamp(0, 6)),
             shape: BoxShape.circle,
             border: Border.all(
-                color: selected ? _moon : Colors.transparent, width: 2.5),
+                color: selected ? _words : Colors.transparent, width: 2),
           ),
-          alignment: Alignment.center,
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: EmojiOrText(
-              deeds >= 3 ? '🌕' : displayDigits(day),
-              size: deeds >= 3 ? 22 : 15,
-              style: TextStyle(
-                  color:
-                      Colors.white.withValues(alpha: onTap == null ? 0.55 : 1),
-                  fontWeight: FontWeight.w800),
+          child: TweenAnimationBuilder<double>(
+            tween: Tween(end: deeds / RamadanDeed.values.length),
+            duration: Duration(milliseconds: calm ? 0 : 600),
+            builder: (_, light, number) => light == 0
+                ? DecoratedBox(
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: Colors.white.withValues(alpha: 0.08),
+                      border: Border.all(
+                          color: Colors.white.withValues(alpha: 0.2)),
+                    ),
+                    child: number,
+                  )
+                : CustomPaint(
+                    painter: MoonPainter(light: light), child: number),
+            child: Center(
+              child: Padding(
+                padding: const EdgeInsets.all(3),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    displayDigits(day),
+                    style: TextStyle(
+                        color: deeds > 0
+                            ? AppColors.navy
+                            : Colors.white
+                                .withValues(alpha: onTap == null ? 0.6 : 1),
+                        fontSize: 16,
+                        height: 1.2,
+                        fontWeight: FontWeight.w800),
+                  ),
+                ),
+              ),
             ),
           ),
         ),
-      );
+      ),
+    );
+  }
 }
 
-/// تحدّي الفوانيس: فانوس لكل عشرة أيام، ينوّر بـ7 أيام فيها خير.
+/// تحدّي الفوانيس: فانوس لكل عشرة أيام، يزيد نوره مع كل يوم فيه خير، ويكتمل
+/// بـ7 أيام.
 class _Lanterns extends StatelessWidget {
-  const _Lanterns({required this.log, required this.today});
+  const _Lanterns({required this.log});
 
   final RamadanLog log;
-  final int today;
-
-  static const _names = ['العشر الأولى', 'العشر الثانية', 'العشر الأخيرة'];
 
   @override
-  Widget build(BuildContext context) => Column(
-        children: [
-          const Text('تحدّي الفوانيس',
-              style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 18,
-                  fontWeight: FontWeight.w800)),
-          const SizedBox(height: 4),
-          Text(
-              'نوّر كل فانوس بـ${displayDigits(RamadanLog.lanternDays)} أيام فيها خير',
-              style: TextStyle(color: Colors.white.withValues(alpha: 0.75))),
-          const SizedBox(height: 10),
-          Row(
-            children: [
-              for (var t = 0; t < 3; t++)
-                Expanded(
-                  child: Semantics(
-                    label: '${_names[t]}: '
-                        '${log.lanternLit(t) ? 'الفانوس منوّر' : '${displayDigits(log.activeDaysIn(t))} من ${displayDigits(RamadanLog.lanternDays)} أيام'}',
-                    excludeSemantics: true,
-                    child: Column(
-                      key: Key('lantern_$t'),
-                      children: [
-                        // فانوس براق نفسه: نايم لحد ما ينوّر، وبيفرح لما ينوّر.
-                        Opacity(
-                          opacity: log.lanternLit(t)
-                              ? 1
-                              : (today > t * 10 ? 0.6 : 0.3),
-                          child: Image.asset(
-                            log.lanternLit(t)
-                                ? 'assets/brand/mascot_cheer.png'
-                                : 'assets/brand/mascot_sleep.png',
-                            height: 64,
-                          ),
-                        ),
-                        Text(_names[t],
-                            style: const TextStyle(
-                                color: Colors.white, fontSize: 13)),
-                        Text(
-                          log.lanternLit(t)
-                              ? '✨'
-                              : '${displayDigits(log.activeDaysIn(t))}/${displayDigits(RamadanLog.lanternDays)}',
+  Widget build(BuildContext context) => _NightCard(
+        title: 'تحدّي الفوانيس',
+        line: 'نوّر كل فانوس بـ${displayDigits(RamadanLog.lanternDays)} أيام '
+            'فيها خير',
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            for (final (ten, name) in _tens.indexed)
+              Expanded(
+                child: Semantics(
+                  label: '$name: '
+                      '${log.lanternLit(ten) ? 'الفانوس منوّر' : '${_days(ten)} أيام'}',
+                  excludeSemantics: true,
+                  child: Column(
+                    key: Key('lantern_$ten'),
+                    children: [
+                      SurahLantern(glow: _glow(ten), width: 52),
+                      const SizedBox(height: 4),
+                      Text(name,
+                          textAlign: TextAlign.center,
                           style: const TextStyle(
-                              color: _moon, fontWeight: FontWeight.w800),
-                        ),
-                      ],
-                    ),
+                              color: Colors.white,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700)),
+                      log.lanternLit(ten)
+                          ? const Icon(Icons.check_circle_rounded,
+                              color: _moon, size: 24)
+                          : Text(_days(ten),
+                              style: const TextStyle(
+                                  color: _moon,
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w800)),
+                    ],
                   ),
                 ),
-            ],
-          ),
-        ],
+              ),
+          ],
+        ),
       );
+
+  String _days(int ten) => '${displayDigits(log.activeDaysIn(ten))} من '
+      '${displayDigits(RamadanLog.lanternDays)}';
+
+  /// أول يوم يوقده، ثم يزيد كل يوم حتى يكتمل.
+  double _glow(int ten) {
+    final days = log.activeDaysIn(ten).clamp(0, RamadanLog.lanternDays);
+    return days == 0
+        ? 0
+        : 1 -
+            0.7 *
+                (RamadanLog.lanternDays - days) /
+                (RamadanLog.lanternDays - 1);
+  }
 }
 
 /// دروس رمضان (أذكار الصيام والإفطار وآدابه): المعتمدة شرعيًا فقط.
@@ -510,32 +713,41 @@ class _RamadanLessons extends ConsumerWidget {
             .toList() ??
         const [];
     if (lessons.isEmpty) return const SizedBox.shrink();
-    return Padding(
-      padding: const EdgeInsets.only(top: 24),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          const Text('دروس رمضان',
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const Padding(
+          padding: EdgeInsets.fromLTRB(4, 8, 4, 8),
+          child: Text('دروس رمضان',
               style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 18,
-                  fontWeight: FontWeight.w800)),
-          const SizedBox(height: 8),
-          for (final l in lessons)
-            Card(
-              color: Colors.white.withValues(alpha: 0.1),
-              child: ListTile(
-                key: Key('ramadan_lesson_${l.id}'),
-                leading: EmojiOrText(l.icon ?? '🌙', size: 26),
-                title: Text(l.title,
-                    style: const TextStyle(
-                        color: Colors.white, fontWeight: FontWeight.w700)),
-                trailing: const Icon(Icons.play_arrow_rounded, color: _moon),
-                onTap: () => context.push('/lesson/${l.id}'),
+                  color: _words, fontSize: 20, fontWeight: FontWeight.w800)),
+        ),
+        for (final l in lessons)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: Tactile(
+              tapKey: Key('ramadan_lesson_${l.id}'),
+              color: _card,
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              onTap: () => context.push('/lesson/${l.id}'),
+              child: Row(
+                children: [
+                  EmojiOrText(l.icon ?? '🌙', size: 30),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(l.title,
+                        style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 18,
+                            fontWeight: FontWeight.w700)),
+                  ),
+                  const Icon(Icons.play_circle_fill_rounded,
+                      color: _moon, size: 32),
+                ],
               ),
             ),
-        ],
-      ),
+          ),
+      ],
     );
   }
 }
@@ -547,14 +759,18 @@ class _Totals extends StatelessWidget {
   final bool canFast;
 
   @override
-  Widget build(BuildContext context) => Text(
-        [
-          'أعمالك الطيبة: ${displayDigits(log.totalDeeds)}',
-          if (canFast) 'أيام صيامك: ${displayDigits(log.fastDays)}',
-        ].join('   •   '),
+  Widget build(BuildContext context) => Wrap(
         key: const Key('ramadan_totals'),
-        textAlign: TextAlign.center,
-        style: const TextStyle(
-            color: _moon, fontSize: 17, fontWeight: FontWeight.w800),
+        alignment: WrapAlignment.center,
+        spacing: 22,
+        children: [
+          for (final total in [
+            'أعمالك الطيبة: ${displayDigits(log.totalDeeds)}',
+            if (canFast) 'أيام صيامك: ${displayDigits(log.fastDays)}',
+          ])
+            Text(total,
+                style: const TextStyle(
+                    color: _moon, fontSize: 17, fontWeight: FontWeight.w800)),
+        ],
       );
 }

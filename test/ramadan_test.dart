@@ -3,6 +3,8 @@ import 'package:buraq/data/providers.dart';
 import 'package:buraq/data/repositories/settings_repository.dart';
 import 'package:buraq/domain/lesson.dart';
 import 'package:buraq/domain/ramadan.dart';
+import 'package:buraq/features/hifz/lantern.dart';
+import 'package:buraq/features/listening/moon.dart';
 import 'package:buraq/features/ramadan/ramadan_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -112,10 +114,17 @@ void main() {
   });
 
   Future<_MemSettings> show(WidgetTester t, DateTime now, int age,
-      {List<Lesson> lessons = const []}) async {
+      {List<Lesson> lessons = const [],
+      Map<int, int> deeds = const {},
+      Size screen = const Size(432, 960)}) async {
     Ramadan.now = () => now;
-    final settings = _MemSettings();
-    t.view.physicalSize = const Size(1080, 2400);
+    // [deeds]: كم عملًا في كل يوم.
+    final settings = _MemSettings()
+      ..m['ramadan_log_3_1448'] = RamadanLog(deeds: {
+        for (final MapEntry(key: day, value: n) in deeds.entries)
+          day: RamadanDeed.values.take(n).toSet()
+      }).toJson();
+    t.view.physicalSize = screen * 2.5;
     t.view.devicePixelRatio = 2.5;
     addTearDown(t.view.reset);
     await t.pumpWidget(ProviderScope(
@@ -163,6 +172,135 @@ void main() {
     }
     expect(RamadanLog.fromJson(settings.m['ramadan_log_3_1448']).fasts[5],
         RamadanFast.half);
+  });
+
+  Finder key(String name) => find.byKey(Key(name), skipOffstage: false);
+
+  testWidgets('a day keeps its number, and its moon is as bright as its good',
+      (t) async {
+    await show(t, DateTime(2027, 2, 12), 6, deeds: {1: 6, 2: 3, 3: 1});
+    double light(int day) => t
+        .widgetList<CustomPaint>(find.descendant(
+            of: key('moon_$day'),
+            matching: find.byType(CustomPaint, skipOffstage: false),
+            skipOffstage: false))
+        .map((w) => w.painter)
+        .whereType<MoonPainter>()
+        .fold(0, (_, moon) => moon.light);
+    expect([for (var d = 1; d <= 4; d++) light(d)], [1, 0.5, 1 / 6, 0]);
+    for (var d = 1; d <= 29; d++) {
+      expect(
+          find.descendant(
+              of: key('moon_$d'),
+              matching: find.text('$d', skipOffstage: false),
+              skipOffstage: false),
+          findsOneWidget);
+    }
+  });
+
+  testWidgets('a lantern grows brighter with every day of good', (t) async {
+    await show(t, DateTime(2027, 3, 1), 6, deeds: {
+      for (var d = 1; d <= 7; d++) d: 1, // أول عشر: اكتمل
+      for (var d = 11; d <= 14; d++) d: 2,
+      21: 1,
+    });
+    final lights = [
+      for (var ten = 0; ten < 3; ten++)
+        t
+            .widget<SurahLantern>(find.descendant(
+                of: key('lantern_$ten'),
+                matching: find.byType(SurahLantern, skipOffstage: false),
+                skipOffstage: false))
+            .glow
+    ];
+    expect(lights[0], 1);
+    expect(lights[1], inExclusiveRange(lights[2], 1));
+    expect(lights[2], greaterThan(0));
+  });
+
+  testWidgets('a day full of good is a party, once', (t) async {
+    await show(t, DateTime(2027, 2, 12), 6, deeds: {5: 5});
+    final party = find.byKey(const Key('confetti'));
+    expect(party, findsNothing);
+    await t.tap(key('deed_${RamadanDeed.values.last.name}'));
+    await t.pump(const Duration(milliseconds: 100));
+    await t.pump(const Duration(milliseconds: 100));
+    expect(party, findsOneWidget);
+    await t.pump(const Duration(seconds: 2));
+    await t.pump();
+    expect(party, findsNothing);
+  });
+
+  testWidgets('the seventh day of good lights a lantern, and the child is told',
+      (t) async {
+    // هاتف صغير: آخر الأعمال تحت حدّ الشاشة، والفرحة فوقه.
+    await show(t, DateTime(2027, 2, 14), 6,
+        screen: const Size(360, 560),
+        deeds: {for (var d = 1; d <= 6; d++) d: 1});
+    final news = find.text('أضاء فانوس العشر الأولى!');
+    await t.ensureVisible(key('deed_dua'));
+    await t.pump();
+    expect(key('ramadan_day').hitTestable(), findsNothing);
+    expect(news, findsNothing);
+    await t.tap(key('deed_dua'));
+    for (var i = 0; i < 8; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    expect(news.hitTestable(), findsOneWidget);
+    expect(find.byKey(const Key('confetti')), findsOneWidget);
+    // ولا يبقى الخبر ليوم آخر.
+    await t.ensureVisible(key('moon_2'));
+    await t.pump();
+    await t.tap(key('moon_2'));
+    for (var i = 0; i < 25; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    expect(news, findsNothing);
+  });
+
+  testWidgets('a past day opens at the top, with a way back to today',
+      (t) async {
+    await show(t, DateTime(2027, 2, 12), 6, deeds: {3: 2});
+    expect(key('ramadan_today'), findsNothing);
+    await t.ensureVisible(key('moon_3'));
+    await t.pump();
+    await t.tap(key('moon_3'));
+    await t.pump();
+    await t.pump(const Duration(seconds: 1));
+    expect(find.text('يوم 3 من رمضان').hitTestable(), findsOneWidget);
+    expect(find.text('ما شاء الله! 2 من الأعمال الطيبة'), findsOneWidget);
+    await t.tap(find.byKey(const Key('ramadan_today')));
+    await t.pump();
+    expect(find.text('اليوم 5 من رمضان'), findsOneWidget);
+    expect(find.text('ماذا فعلت من خير؟'), findsOneWidget);
+    expect(key('ramadan_today'), findsNothing);
+    await t.pump(const Duration(seconds: 1));
+  });
+
+  testWidgets('on a tablet a row of moons is the ten days of one lantern',
+      (t) async {
+    double row(int day) => t.getCenter(key('moon_$day')).dy;
+    await show(t, DateTime(2027, 2, 12), 6, screen: const Size(800, 1280));
+    expect([row(10), row(11) > row(10), row(20), row(21) > row(20)],
+        [row(1), true, row(11), true]);
+    // وعلى الهاتف ستة، ليبقى القمر بحجم الإصبع.
+    await t.pumpWidget(const SizedBox());
+    await show(t, DateTime(2027, 2, 12), 6, screen: const Size(360, 760));
+    expect(row(6), row(1));
+    expect(t.getSize(key('moon_1')).width, greaterThan(44));
+  });
+
+  testWidgets('the fast is named after the day the child picked', (t) async {
+    await show(t, DateTime(2027, 2, 12), 10);
+    expect(find.textContaining('صيامي اليوم'), findsOneWidget);
+    await t.ensureVisible(key('moon_3'));
+    await t.pump();
+    await t.tap(key('moon_3'));
+    await t.pump();
+    expect(
+        find.textContaining('صيامي اليوم', skipOffstage: false), findsNothing);
+    expect(find.textContaining('صيامي في يوم 3', skipOffstage: false),
+        findsOneWidget);
   });
 
   Lesson ramadanLesson(bool verified) => Lesson.fromJson({

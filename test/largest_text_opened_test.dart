@@ -25,6 +25,17 @@ void main() {
     });
   }
 
+  for (final (age, level) in const [
+    (6, CourseLevel.atfal2),
+    (9, CourseLevel.nashia2),
+    (13, CourseLevel.murahiqun2),
+  ]) {
+    testWidgets('at age $age Ramadan reads well', (t) async {
+      await readsWell(t, age, (look) => inRamadan(t, look),
+          first: () => monthsOfUse(level), day: fridayInRamadan);
+    });
+  }
+
   testWidgets('the end of a story reads well', (t) async {
     await readsWell(t, 9, (look) => endOfAStory(t, look));
   });

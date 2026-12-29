@@ -185,10 +185,10 @@ const _phone = Size(360, 640), _narrow = Size(320, 568);
 
 /// يفتح التطبيق على هاتف صغير لطفل عمره [age]، وينظر إلى ما يفتحه [walk]: بالخط
 /// المعتاد، ثم بأكبر خط في أندرويد (ضعف المعتاد). كل كلمة كاملة، ولا كلمة أصغر مما
-/// كانت. و[first]: ما حُفظ قبل أن يُفتح التطبيق.
+/// كانت. و[first]: ما حُفظ قبل أن يُفتح التطبيق. و[day]: يوم عادي إن لم يُذكر.
 Future<void> readsWell(
     WidgetTester t, int age, Future<void> Function(Look look) walk,
-    {Future<void> Function()? first}) async {
+    {Future<void> Function()? first, DateTime? day}) async {
   final lost = <String>{};
   var at = 'البداية';
   final report = FlutterError.onError;
@@ -272,7 +272,7 @@ Future<void> readsWell(
 
   try {
     addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
-    await openApp(t, age, DateTime(2026, 12, 6, 12),
+    await openApp(t, age, day ?? DateTime(2026, 12, 6, 12),
         name: 'عبد الرحمن', // أطول من أغلب الأسماء
         shows: find.byType(HomeScreen),
         screen: _phone,

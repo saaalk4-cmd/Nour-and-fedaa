@@ -4,12 +4,26 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_theme.dart';
 
-/// قمر «ركن الاستماع»: بدر بفوّهاته، وحوله هالة، وحلقة فيها ما سُمع.
+/// قمر «ركن الاستماع» وأيام رمضان: بدر بفوّهاته، وحوله هالة، وحلقة فيها ما سُمع.
 class MoonPainter extends CustomPainter {
-  const MoonPainter({this.heard});
+  const MoonPainter({this.heard, this.light = 1});
 
   /// ما سُمع من 0 إلى 1 (null = بلا حلقة).
   final double? heard;
+
+  /// نوره من 0 إلى 1: كلما قلّ خفت لونه وهالته.
+  final double light;
+
+  static const _bright = [
+    Color(0xFFFFFDF2),
+    Color(0xFFFBEBC0),
+    Color(0xFFDDB46C),
+  ];
+  static const _dim = [
+    Color(0xFFD9C69A),
+    Color(0xFFBDA069),
+    Color(0xFF94753F),
+  ];
 
   /// موضع كل فوّهة من مركز القمر، ونصف قطرها. ووسطه خالٍ لزر التشغيل.
   static const _craters = [
@@ -27,7 +41,7 @@ class MoonPainter extends CustomPainter {
     final o = size.center(Offset.zero);
     final all = size.shortestSide / 2;
     final r = heard == null ? all : all * 0.82;
-    Paint light(double radius, Alignment from, List<Color> colors,
+    Paint glow(double radius, Alignment from, List<Color> colors,
             [List<double>? stops]) =>
         Paint()
           ..shader = RadialGradient(center: from, colors: colors, stops: stops)
@@ -37,10 +51,10 @@ class MoonPainter extends CustomPainter {
       ..drawCircle(
           o,
           r * 1.55,
-          light(r * 1.55, Alignment.center, const [
-            Color(0x80FFE3A0),
-            Color(0x2EFFD98A),
-            Color(0x00FFD98A),
+          glow(r * 1.55, Alignment.center, [
+            const Color(0xFFFFE3A0).withValues(alpha: 0.5 * light),
+            const Color(0xFFFFD98A).withValues(alpha: 0.18 * light),
+            const Color(0x00FFD98A),
           ], const [
             0.55,
             0.78,
@@ -49,10 +63,8 @@ class MoonPainter extends CustomPainter {
       ..drawCircle(
           o,
           r,
-          light(r * 1.25, const Alignment(-0.35, -0.4), const [
-            Color(0xFFFFFDF2),
-            Color(0xFFFBEBC0),
-            Color(0xFFDDB46C),
+          glow(r * 1.25, const Alignment(-0.35, -0.4), [
+            for (var i = 0; i < 3; i++) Color.lerp(_dim[i], _bright[i], light)!,
           ], const [
             0,
             0.5,
@@ -82,5 +94,6 @@ class MoonPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(MoonPainter old) => old.heard != heard;
+  bool shouldRepaint(MoonPainter old) =>
+      old.heard != heard || old.light != light;
 }
