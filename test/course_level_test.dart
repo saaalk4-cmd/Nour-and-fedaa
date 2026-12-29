@@ -84,6 +84,50 @@ void main() {
     expect(c.band(now: now), AgeBand.murahiqun);
   });
 
+  test('a level the child outgrew is remembered for two months', () {
+    CourseLevel? outgrown(DateTime now,
+            {int month = 5, AgeBand? band, CourseLevel? level}) =>
+        Child(
+                id: 1,
+                nickname: 'ن',
+                avatar: 'star',
+                birthYear: 2018,
+                birthMonth: month,
+                bandOverride: band,
+                courseLevel: level)
+            .outgrown(now: now);
+    const two = CourseLevel.atfal2;
+    expect(outgrown(DateTime(2026, 4, 30), level: two), isNull); // 7 سنوات
+    expect(outgrown(DateTime(2026, 5, 1), level: two), two);
+    expect(outgrown(DateTime(2026, 6, 30), level: two), two);
+    expect(outgrown(DateTime(2026, 7, 1), level: two), isNull);
+    expect(outgrown(DateTime(2027, 1, 20), month: 12), CourseLevel.atfal);
+    // في الثالثة يتغيّر المستوى، والفئة واحدة.
+    expect(outgrown(DateTime(2021, 5, 1)), CourseLevel.buraemSmall);
+    expect(outgrown(DateTime(2022, 5, 1)), isNull);
+    // اختار ولي الأمر فئته بنفسه، أو سبق الطفل سنه إليها.
+    final may = DateTime(2026, 5, 2);
+    expect(outgrown(may, band: AgeBand.nashia), isNull);
+    expect(outgrown(may, level: CourseLevel.nashia), isNull);
+  });
+
+  test('the parent may let a child finish any level before moving on', () {
+    for (final (level, age) in [
+      (CourseLevel.buraemSmall, 3),
+      (CourseLevel.buraem, 5),
+      (CourseLevel.atfal, 8),
+      (CourseLevel.atfal2, 8),
+      (CourseLevel.nashia, 12),
+      (CourseLevel.nashia2, 12),
+    ]) {
+      final grown = _kid(now.year - age, level: level);
+      expect(grown.course(now: now), isNot(level));
+      final kept = _kid(now.year - age, level: level, band: level.band);
+      expect(kept.course(now: now), level);
+      expect(kept.outgrown(now: now), isNull);
+    }
+  });
+
   test('the level is saved, and choosing a band by hand resets it', () async {
     final repo = ChildRepository();
     final id = await repo.add(const ChildDraft(

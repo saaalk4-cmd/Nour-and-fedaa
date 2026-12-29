@@ -18,19 +18,39 @@ import '../../domain/age_band.dart';
 import '../../domain/arabic_count.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/badges.dart';
+import '../../domain/course_level.dart';
+import '../../domain/course_session.dart';
 import '../../domain/level_check.dart';
 import '../home/sections.dart';
 import 'parent_card.dart';
 
+/// مستوى انتقل عنه الطفل لأنه كبر، قبل أن يكمل حصصه.
+typedef _Unfinished = ({CourseLevel level, int completed, int total});
+
 class _ChildStats {
   const _ChildStats(this.lessons, this.totalMinutes, this.todayMinutes,
-      this.placement, this.badges, this.dueReviews);
+      this.placement, this.badges, this.dueReviews, this.unfinished);
   final int lessons;
   final int totalMinutes;
   final int todayMinutes;
   final Placement placement;
   final List<String> badges;
   final int dueReviews;
+  final _Unfinished? unfinished;
+}
+
+Future<_Unfinished?> _unfinished(Ref ref, Child child) async {
+  final level = child.outgrown();
+  if (level == null) return null;
+  final (:completed, :total, current: _) = courseProgress(
+      await ref.watch(sessionRepositoryProvider).forLevel(level), {
+    for (final (id, _)
+        in await ref.watch(progressRepositoryProvider).completed(child.id))
+      id
+  });
+  return completed == 0 || completed == total
+      ? null
+      : (level: level, completed: completed, total: total);
 }
 
 final _childStatsProvider =
@@ -45,8 +65,8 @@ final _childStatsProvider =
   final badges = await ref.watch(badgeRepositoryProvider).earned(childId);
   final child = await repo.byId(childId);
   final due = child == null ? 0 : (await reviewsToday(ref, child)).length;
-  return _ChildStats(
-      lessons, seconds ~/ 60, today ~/ 60, placement, badges, due);
+  return _ChildStats(lessons, seconds ~/ 60, today ~/ 60, placement, badges,
+      due, child == null ? null : await _unfinished(ref, child));
 });
 
 const _trackNames = {
@@ -201,13 +221,15 @@ class _ChildCard extends ConsumerWidget {
 
   final Child child;
 
-  Future<void> _changeBand(
-      BuildContext context, WidgetRef ref, AgeBand? b) async {
+  /// ويبدأ من أول مستوى في الفئة، إلا إن حُدّد [level].
+  Future<void> _changeBand(WidgetRef ref, AgeBand? b,
+      {CourseLevel? level}) async {
     final app = ref.app;
-    await app.read(childRepositoryProvider).setBand(child.id, b);
+    await app.read(childRepositoryProvider).setBand(child.id, b, level: level);
     app.read(syncServiceProvider)?.pushChildInBackground(child.id);
     app.invalidate(childrenProvider);
     app.invalidate(selectedChildProvider);
+    app.invalidate(_childStatsProvider(child.id));
   }
 
   Future<void> _delete(BuildContext context, WidgetRef ref) async {
@@ -324,6 +346,13 @@ class _ChildCard extends ConsumerWidget {
                       ].join(' • ')}',
                     ),
                   ],
+                  if (s.unfinished case final before?)
+                    _OutgrownNote(
+                      child: child,
+                      before: before,
+                      onFinishFirst: () => _changeBand(ref, before.level.band,
+                          level: before.level),
+                    ),
                 ],
               ),
             ),
@@ -351,19 +380,58 @@ class _ChildCard extends ConsumerWidget {
                   key: Key('band_auto_${child.id}'),
                   label: Text('تلقائي (${auto.label})'),
                   selected: child.bandOverride == null,
-                  onSelected: (_) => _changeBand(context, ref, null),
+                  onSelected: (_) => _changeBand(ref, null),
                 ),
                 for (final b in AgeBand.values)
                   ChoiceChip(
                     key: Key('band_${b.name}_${child.id}'),
                     label: Text(b.label),
                     selected: child.bandOverride == b,
-                    onSelected: (_) => _changeBand(context, ref, b),
+                    onSelected: (_) => _changeBand(ref, b),
                   ),
               ],
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// لماذا تغيّرت رئيسية الطفل حين كبر، وزر يعيده إلى مستواه حتى يكمله.
+class _OutgrownNote extends StatelessWidget {
+  _OutgrownNote(
+      {required this.child, required this.before, required this.onFinishFirst})
+      : super(key: Key('outgrown_${child.id}'));
+
+  final Child child;
+  final _Unfinished before;
+  final VoidCallback onFinishFirst;
+
+  @override
+  Widget build(BuildContext context) {
+    final (:level, :completed, :total) = before;
+    return Container(
+      margin: const EdgeInsets.only(top: 12),
+      padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
+      decoration: BoxDecoration(
+        color: const Color(0xFFFFF4DE),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          EmojiText('🎓 أتمّ طفلك ${yearCount(child.ageYears())}، فانتقل إلى '
+              '«${child.course().label}». وكان قد أتمّ '
+              '${displayDigits(completed)} من ${sessionCount(total)} في '
+              '«${level.label}»، ويمكنه أن يكمله أولًا ثم ينتقل.'),
+          const SizedBox(height: 10),
+          OutlinedButton(
+            key: Key('finish_outgrown_${child.id}'),
+            onPressed: onFinishFirst,
+            child: Text('إكمال «${level.label}» أولًا'),
+          ),
+        ],
       ),
     );
   }

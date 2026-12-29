@@ -31,12 +31,12 @@ class ChildRepository {
     });
   }
 
-  Future<void> setBand(int id, AgeBand? band) async {
+  /// تغيير الفئة يدويًا يرجّع الطفل لأول مستوى فيها، إلا إن حُدّد [level].
+  Future<void> setBand(int id, AgeBand? band, {CourseLevel? level}) async {
     final db = await AppDatabase.instance.database;
     await db.update(
       'children',
-      // تغيير الفئة يدويًا يرجّع الطفل لأول مستوى فيها.
-      {'band_override': band?.name, 'course_level': null},
+      {'band_override': band?.name, 'course_level': level?.key},
       where: 'id = ?',
       whereArgs: [id],
     );

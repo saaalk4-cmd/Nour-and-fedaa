@@ -18,6 +18,13 @@ void main() {
     });
   }
 
+  for (final age in [5, 8, 12]) {
+    testWidgets('a child who has grown to $age reads it well', (t) async {
+      await readsWell(t, age, (look) => grownUp(t, look),
+          first: () => wasYounger(age));
+    });
+  }
+
   testWidgets('the end of a story reads well', (t) async {
     await readsWell(t, 9, (look) => endOfAStory(t, look));
   });

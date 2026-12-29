@@ -2,6 +2,8 @@
 /// يفتحها زر. يمرّ عليها اختبار الخط الكبير واختبار الوضوح، وكل منهما ينظر بعينه.
 library;
 
+import 'package:buraq/data/providers.dart';
+import 'package:buraq/domain/age_band.dart';
 import 'package:buraq/domain/garden_world.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -32,6 +34,20 @@ Future<void> pickedInTheGarden(WidgetTester t, Look look) async {
   await settle(t);
   expect(find.textContaining('اشترِ'), findsOneWidget);
   await look('قطعة اختارها');
+}
+
+/// لم يفتح الطفل التطبيق منذ كان في الفئة التي قبل فئة عمره [age].
+Future<void> wasYounger(int age) {
+  final before = AgeBand.values[bandForAge(age).index - 1];
+  return app
+      .read(settingsRepositoryProvider)
+      .write('band_seen_$child', before.name);
+}
+
+/// ما يستقبله أول ما يفتحه وقد كبر ([wasYounger]).
+Future<void> grownUp(WidgetTester t, Look look) async {
+  await sees(t, key('graduation_continue'));
+  await look('كبر الطفل');
 }
 
 /// النوافذ التي يفتحها ولي الأمر.

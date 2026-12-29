@@ -178,9 +178,12 @@ class IconBubble extends StatelessWidget {
 
 /// سماء الليل: تدرّج كحلي، نجوم ثابتة تتلألأ بهدوء، وزخرفة نجمة ثمانية خافتة.
 class NightSky extends StatefulWidget {
-  const NightSky({super.key, required this.child});
+  const NightSky({super.key, required this.child, this.words});
 
   final Widget child;
+
+  /// انظر [NightSkyPainter.words].
+  final Rect? words;
 
   /// يُطفأ في الاختبارات لأن التلألؤ لا ينتهي.
   static bool animate = true;
@@ -229,8 +232,8 @@ class _NightSkyState extends State<NightSky>
             child: RepaintBoundary(
               child: AnimatedBuilder(
                 animation: _c,
-                builder: (_, __) =>
-                    CustomPaint(painter: NightSkyPainter(_c.value)),
+                builder: (_, __) => CustomPaint(
+                    painter: NightSkyPainter(_c.value, words: widget.words)),
               ),
             ),
           ),

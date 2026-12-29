@@ -19,6 +19,13 @@ void main() {
     });
   }
 
+  for (final age in [5, 8, 12]) {
+    testWidgets('what a child who has grown to $age sees is clear', (t) async {
+      await staysClear(t, age, 10, (look) => grownUp(t, look),
+          first: () => wasYounger(age));
+    });
+  }
+
   testWidgets('the end of a story is clear', (t) async {
     await staysClear(t, 9, 10, (look) => endOfAStory(t, look));
   });

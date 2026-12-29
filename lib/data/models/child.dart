@@ -59,7 +59,19 @@ class Child {
     final age = ageYears(now: now);
     final start = CourseLevel.startFor(bandOverride ?? bandForAge(age), age);
     final reached = courseLevel;
-    return reached == null || start.index > reached.index ? start : reached;
+    if (reached == null) return start;
+    // أبقاه ولي الأمر في مستواه حتى يكمله، ولو كبر عنه.
+    if (reached.band == bandOverride) return reached;
+    return start.index > reached.index ? start : reached;
+  }
+
+  /// المستوى الذي انتقل عنه لأنه كبر، في أول شهرين بعد انتقاله. (null: لم يتغيّر
+  /// شيء، أو اختار ولي الأمر فئته بنفسه.)
+  CourseLevel? outgrown({DateTime? now}) {
+    if (bandOverride != null) return null;
+    final today = now ?? DateTime.now();
+    final before = course(now: DateTime(today.year, today.month - 2));
+    return before == course(now: today) ? null : before;
   }
 
   String get avatarEmoji => Avatars.emoji(avatar);
