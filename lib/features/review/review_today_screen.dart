@@ -9,6 +9,7 @@ import '../../core/feedback/sfx.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/stars_won.dart';
+import '../../core/widgets/surah_missing.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/text_fit.dart';
@@ -281,14 +282,7 @@ class _QuizState extends ConsumerState<NextAyahQuizScreen> {
       ),
       body: surah.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, __) => Center(
-          child: IconButton.filled(
-            key: const Key('quiz_retry'),
-            iconSize: 40,
-            onPressed: () => ref.invalidate(surahProvider(widget.surah)),
-            icon: const Icon(Icons.refresh),
-          ),
-        ),
+        error: (_, __) => SurahMissing(widget.surah),
         data: (s) {
           _qs ??= buildNextAyahQuiz([for (final a in s.ayahs) a.text]);
           final qs = _qs!;

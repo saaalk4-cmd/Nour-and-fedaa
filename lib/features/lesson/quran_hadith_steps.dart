@@ -13,6 +13,7 @@ import 'meanings_view.dart';
 import 'quran_credit.dart';
 import '../../core/widgets/more_below.dart';
 import '../../core/widgets/parent_gate.dart';
+import '../../core/widgets/surah_missing.dart';
 import '../../core/widgets/text_fit.dart';
 import '../../data/providers.dart';
 import '../../data/quran/quran_player.dart';
@@ -253,26 +254,8 @@ class _SurahStepViewState extends ConsumerState<SurahStepView> {
     const waiting = Center(child: CircularProgressIndicator());
     return async.when(
       loading: () => waiting,
-      error: (e, _) => Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            EmojiOrText('📶', size: 64),
-            if (!widget.textFree)
-              const Padding(
-                padding: EdgeInsets.all(12),
-                child: Text('تعذّر تحميل السورة، تأكد من الاتصال بالإنترنت',
-                    textAlign: TextAlign.center),
-              ),
-            IconButton.filled(
-              key: const Key('surah_retry'),
-              iconSize: 40,
-              onPressed: () => ref.invalidate(surahProvider(widget.step.surah)),
-              icon: const Icon(Icons.refresh),
-            ),
-          ],
-        ),
-      ),
+      error: (_, __) =>
+          SurahMissing(widget.step.surah, textFree: widget.textFree),
       data: (s) => meanings?.isLoading ?? false
           ? waiting
           : widget.textFree

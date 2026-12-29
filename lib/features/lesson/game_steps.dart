@@ -10,6 +10,7 @@ import '../../core/feedback/sfx.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/more_below.dart';
+import '../../core/widgets/surah_missing.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/text_fit.dart';
 import '../../data/providers.dart';
@@ -359,14 +360,7 @@ class OrderStepView extends ConsumerWidget {
     final s = ref.watch(surahProvider(step.surah));
     return s.when(
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (_, __) => Center(
-        child: IconButton.filled(
-          key: const Key('order_retry'),
-          iconSize: 40,
-          onPressed: () => ref.invalidate(surahProvider(step.surah)),
-          icon: const Icon(Icons.refresh),
-        ),
-      ),
+      error: (_, __) => SurahMissing(step.surah, textFree: textFree),
       data: (surah) => _OrderGame(
         items: [
           for (final a in surah.ayahs.take(step.count))

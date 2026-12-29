@@ -13,6 +13,7 @@ import '../../core/widgets/paused_content.dart';
 import '../../core/widgets/read_along_text.dart';
 import '../../core/widgets/sound_ring.dart';
 import '../../core/widgets/speak_button.dart';
+import '../../core/widgets/surah_missing.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/text_fit.dart';
@@ -590,7 +591,7 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
   @override
   Widget build(BuildContext context) {
     if (ref.watch(pausedStoriesProvider).contains(widget.storyId)) {
-      return const PausedContentScreen();
+      return const PausedContentScreen.story();
     }
     final story = ref.watch(storyProvider(widget.storyId));
     final child = ref.watch(selectedChildProvider);
@@ -1029,9 +1030,8 @@ class _AyahBoxState extends ConsumerState<_AyahBox> {
       ),
       child: surah.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, __) => const Text(
-            'تعذّر تحميل الآيات، تأكد من الاتصال بالإنترنت',
-            textAlign: TextAlign.center),
+        error: (_, __) => SurahMissing(at.surah,
+            what: at.to > at.from ? 'الآيات' : 'الآية', inCard: true),
         data: (s) {
           final ayahs = [
             for (final a in s.ayahs)

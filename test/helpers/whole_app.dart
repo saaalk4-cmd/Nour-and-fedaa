@@ -45,10 +45,14 @@ List<Map<String, dynamic>> _editions(int n) =>
             as Map)['data'] as List)
         .cast<Map<String, dynamic>>();
 
+/// هل يصل نص السور؟ هاتف جديد بلا إنترنت لم يُحفظ عليه منها شيء.
+var internet = true;
+
 class _Quran implements QuranSource {
   final _one = parseSurah(112, _editions(112), fatiha: _editions(1));
   @override
-  Future<Surah> surah(int number) async => _one;
+  Future<Surah> surah(int number) async =>
+      internet ? _one : throw const SocketException('no internet');
 }
 
 /// هاتف بلا ميكروفون.
@@ -76,12 +80,37 @@ class TodayUsage extends UsageRepository {
 /// كم يتأخر كل جواب من قاعدة البيانات: هاتف بطيء، أو جهاز بناء مشغول.
 var slowness = Duration.zero;
 
+/// ذاكرة الهاتف: ممتلئة لا يُحفظ فيها شيء ([full])، أو تالفة لا يُقرأ منها أيضًا
+/// ([broken]).
+enum Storage { works, full, broken }
+
+var storage = Storage.works;
+
+/// هل يردّ الهاتف [method] بخطأ الآن؟ وبدء عملية وإنهاؤها يبقيان، كما في هاتف
+/// ممتلئ حقًّا.
+bool _refuses(String method, Object? arguments) {
+  bool writes(Object? asked) => switch (asked) {
+        {'sql': final String sql} => sql.trimLeft().startsWith(
+            RegExp('insert|update|delete|replace', caseSensitive: false)),
+        {'operations': final List<Object?> all} => all.any(writes),
+        _ => false,
+      };
+  return switch (storage) {
+    Storage.works => false,
+    Storage.full => writes(arguments),
+    Storage.broken => writes(arguments) || method == 'query',
+  };
+}
+
 /// قاعدة البيانات الحقيقية نفسها، ويعرف [Work] ما سُئلت عنه ولم تُجب.
 final _disk = buildDatabaseFactory(
     tag: 'whole app',
     invokeMethod: (method, [arguments]) async {
       final asking = work..disk += 1;
       try {
+        if (_refuses(method, arguments)) {
+          throw const FileSystemException('database or disk is full');
+        }
         final answer = await (databaseFactoryFfi as SqfliteInvokeHandler)
             .invokeMethod<Object?>(method, arguments);
         if (slowness > Duration.zero) await Future<void>.delayed(slowness);
@@ -202,6 +231,8 @@ void useWholeApp() {
   });
 
   setUp(() {
+    internet = true;
+    storage = Storage.works;
     final day = DayPart.clock, friday = FridayChallenge.now;
     addTearDown(() {
       DayPart.clock = day;

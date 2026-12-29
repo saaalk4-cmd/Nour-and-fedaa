@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:buraq/data/db/app_database.dart';
+import 'package:buraq/data/models/child.dart';
 import 'package:buraq/data/providers.dart';
 import 'package:buraq/data/repositories/content_pause_repository.dart';
 import 'package:buraq/data/repositories/session_repository.dart';
@@ -183,7 +184,41 @@ void main() {
       await t.pump(const Duration(milliseconds: 100));
     }
     expect(find.byKey(const Key('content_paused')), findsOneWidget);
+    expect(find.text('نراجع هذا الدرس الآن'), findsOneWidget);
     expect(find.text('درس'), findsNothing);
+  });
+
+  testWidgets('a toddler finds a picture there, and the phone reads it out',
+      (t) async {
+    final readsOut = t.ensureSemantics();
+    final now = DateTime.now();
+    await t.pumpWidget(ProviderScope(
+      overrides: [
+        contentPauseProvider
+            .overrideWith((_) async => const ContentPause(lessons: {'r'})),
+        selectedChildProvider.overrideWith((_) async => Child(
+            id: 1,
+            nickname: 'نجمة',
+            avatar: 'star',
+            birthYear: now.year - 3,
+            birthMonth: now.month)),
+      ],
+      child: const MaterialApp(
+        home: Directionality(
+            textDirection: TextDirection.rtl,
+            child: LessonScreen(lessonId: 'r')),
+      ),
+    ));
+    for (var i = 0; i < 5; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.byKey(const Key('content_paused')), findsOneWidget);
+    expect(find.byType(Text), findsNothing);
+    expect(
+        find.bySemanticsLabel('نراجع هذا الدرس الآن. يرجع قريبًا إن شاء الله.'),
+        findsOneWidget);
+    expect(find.bySemanticsLabel('رجوع'), findsOneWidget);
+    readsOut.dispose();
   });
 
   testWidgets('a paused story does not open', (t) async {
@@ -202,5 +237,7 @@ void main() {
       await t.pump(const Duration(milliseconds: 100));
     }
     expect(find.byKey(const Key('content_paused')), findsOneWidget);
+    expect(find.text('نراجع هذه القصة الآن'), findsOneWidget);
+    expect(find.text('ترجع قريبًا إن شاء الله.'), findsOneWidget);
   });
 }

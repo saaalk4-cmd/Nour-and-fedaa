@@ -45,7 +45,7 @@ class LessonScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     // أوقفه فريق براق مؤقتًا للمراجعة: لا يُعرض ولا يُحسب.
     if (ref.watch(pausedLessonsProvider).contains(lessonId)) {
-      return const PausedContentScreen();
+      return const PausedContentScreen.lesson();
     }
     final lesson = ref.watch(lessonProvider(lessonId));
     final String? section = lesson.maybeWhen(

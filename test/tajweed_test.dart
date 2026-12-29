@@ -365,7 +365,7 @@ void main() {
       expect(find.byKey(const Key('ayah_error')), findsOneWidget);
       expect(find.byKey(const Key('next_button')), findsOneWidget);
       source.fail = false;
-      await t.tap(find.byKey(const Key('ayah_retry')));
+      await t.tap(find.byKey(const Key('surah_retry')));
       await t.pumpAndSettle();
       expect(find.byKey(const Key('ayah_error')), findsNothing);
       expect(find.byKey(const Key('ayah_text')), findsOneWidget);

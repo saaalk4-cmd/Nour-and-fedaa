@@ -13,6 +13,7 @@ import '../../core/widgets/stars_won.dart';
 import '../../core/feedback/sfx.dart';
 import '../../core/widgets/more_below.dart';
 import '../../core/widgets/page_turner.dart';
+import '../../core/widgets/surah_missing.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
 import '../../data/models/child.dart';
@@ -159,9 +160,7 @@ class ReciteScreen extends ConsumerWidget {
       ),
       body: s.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, __) => const Center(
-            child: Text('تعذّر تحميل السورة، تأكد من الاتصال بالإنترنت',
-                style: TextStyle(fontSize: 18))),
+        error: (_, __) => SurahMissing(surah),
         data: (s) => kid.isLoading && !kid.hasValue
             ? const Center(child: CircularProgressIndicator())
             : _SurahRecite(surah: s, child: kid.valueOrNull),

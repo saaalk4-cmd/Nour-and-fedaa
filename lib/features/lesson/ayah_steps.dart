@@ -3,9 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
-import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/more_below.dart';
 import '../../core/widgets/sound_ring.dart';
+import '../../core/widgets/surah_missing.dart';
 import '../../core/widgets/text_fit.dart';
 import '../../core/widgets/when_ready.dart';
 import '../../data/providers.dart';
@@ -77,26 +77,8 @@ class _AyahCardState extends ConsumerState<AyahCard> {
     return async.when(
       loading: () => const SizedBox(
           height: 140, child: Center(child: CircularProgressIndicator())),
-      error: (_, __) => _box(
-        Column(
-          key: const Key('ayah_error'),
-          children: [
-            const EmojiOrText('📶', size: 48),
-            const Padding(
-              padding: EdgeInsets.all(8),
-              child: Text('تعذّر تحميل الآية، تأكد من الاتصال بالإنترنت',
-                  textAlign: TextAlign.center),
-            ),
-            IconButton.filled(
-              key: const Key('ayah_retry'),
-              tooltip: 'حاول مرة أخرى',
-              iconSize: 32,
-              onPressed: () => ref.invalidate(surahProvider(widget.step.surah)),
-              icon: const Icon(Icons.refresh),
-            ),
-          ],
-        ),
-      ),
+      error: (_, __) => _box(SurahMissing(widget.step.surah,
+          key: const Key('ayah_error'), what: 'الآية', inCard: true)),
       data: (s) {
         final n = widget.step.ayah;
         if (n < 1 || n > s.ayahs.length) {
