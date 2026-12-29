@@ -263,7 +263,7 @@ class _LevelChip extends StatelessWidget {
         onTap: onTap,
         child: Tactile(
           tapKey: Key('memory_level_${level.name}'),
-          color: selected ? const Color(0xFF8662CF) : Colors.white,
+          color: selected ? AppColors.violet : Colors.white,
           gradient: selected,
           radius: 20,
           depth: 5,
@@ -278,12 +278,10 @@ class _LevelChip extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   for (var s = 1; s <= 3; s++)
-                    s <= stars
-                        ? const Icon3D('star', size: 14)
-                        : Icon(Icons.star_rounded,
-                            size: 14,
-                            color: (selected ? Colors.white : AppColors.navy)
-                                .withValues(alpha: 0.25)),
+                    StarMark(
+                        won: s <= stars,
+                        size: 14,
+                        empty: selected ? Colors.white : null),
                 ],
               ),
             ],
@@ -444,7 +442,7 @@ class _DonePanel extends StatelessWidget {
               key: const Key('memory_again'),
               icon: Icons.refresh_rounded,
               label: 'العب مرة أخرى',
-              color: const Color(0xFFE0628A),
+              color: AppColors.pink,
               onTap: onAgain,
             ),
             if (onHarder != null) ...[
@@ -453,7 +451,7 @@ class _DonePanel extends StatelessWidget {
                 key: const Key('memory_harder'),
                 icon: Icons.trending_up_rounded,
                 label: 'مستوى أصعب',
-                color: const Color(0xFF8662CF),
+                color: AppColors.violet,
                 onTap: onHarder!,
               ),
             ],

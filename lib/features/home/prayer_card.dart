@@ -586,8 +586,7 @@ class _PrayerMark extends StatelessWidget {
                     editable
                         ? Icons.radio_button_unchecked_rounded
                         : Icons.remove_rounded,
-                    color:
-                        AppColors.navy.withValues(alpha: editable ? 0.35 : 0.2),
+                    color: AppColors.navy.withValues(alpha: 0.5),
                     size: 28),
           ),
         ),

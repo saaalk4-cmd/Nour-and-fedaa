@@ -28,11 +28,11 @@ BalloonLevel balloonLevelFor(AgeBand? band) => switch (band) {
       _ => BalloonLevel.hard,
     };
 
-/// ألوان البالونات، والحرف عليها أبيض.
+/// ألوان البالونات، والحرف عليها أبيض يُقرأ حتى على لمعتها.
 const _palette = [
   Color(0xFFE0485A),
-  Color(0xFFE9772E),
-  Color(0xFF2FA36B),
+  Color(0xFFC95F12),
+  Color(0xFF1F8A57),
   Color(0xFF2F7FD8),
   Color(0xFF8A5BD6),
   Color(0xFFD9488F),
@@ -483,7 +483,7 @@ class _BalloonPainter extends CustomPainter {
         ..shader = RadialGradient(
           center: const Alignment(-0.35, -0.45),
           radius: 1.0,
-          colors: [Color.lerp(color, Colors.white, 0.35)!, color, dark],
+          colors: [Color.lerp(color, Colors.white, 0.22)!, color, dark],
           stops: const [0, 0.55, 1],
         ).createShader(Rect.fromLTWH(0, 0, w, bh)),
     );
@@ -706,12 +706,10 @@ class _LevelChip extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   for (var s = 1; s <= 3; s++)
-                    s <= stars
-                        ? const Icon3D('star', size: 14)
-                        : Icon(Icons.star_rounded,
-                            size: 14,
-                            color: (selected ? Colors.white : AppColors.navy)
-                                .withValues(alpha: 0.25)),
+                    StarMark(
+                        won: s <= stars,
+                        size: 14,
+                        empty: selected ? Colors.white : null),
                 ],
               ),
             ],
@@ -749,7 +747,7 @@ class _DonePanel extends StatelessWidget {
               key: const Key('balloon_again'),
               icon: Icons.refresh_rounded,
               label: 'حرف جديد',
-              color: const Color(0xFFE0628A),
+              color: AppColors.pink,
               onTap: onAgain,
             ),
             if (onHarder != null) ...[

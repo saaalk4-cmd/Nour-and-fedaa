@@ -27,12 +27,12 @@ import '../../domain/qaida.dart';
 
 /// ألوان الأقلام: لكل حرف لون ثابت.
 const _inks = [
-  Color(0xFF3B8BDB),
-  Color(0xFFE0628A),
-  Color(0xFF55AE3F),
-  Color(0xFFEE9530),
-  Color(0xFF8662CF),
-  Color(0xFF14A08F),
+  AppColors.blue,
+  AppColors.pink,
+  AppColors.leaf,
+  AppColors.orange,
+  AppColors.violet,
+  AppColors.emerald,
 ];
 
 /// ألوان بلاطات الحروف الفاتحة.
@@ -153,7 +153,7 @@ class TraceEntryTile extends StatelessWidget {
   Widget build(BuildContext context) => compact
       ? EntryCard(
           tapKey: const Key('open_trace'),
-          color: const Color(0xFF3B8BDB),
+          color: AppColors.blue,
           emoji: '✍️',
           first: 'أكتب',
           second: 'الحروف',
@@ -163,7 +163,7 @@ class TraceEntryTile extends StatelessWidget {
           padding: const EdgeInsets.only(bottom: 18),
           child: Tactile(
             tapKey: const Key('open_trace'),
-            color: const Color(0xFF3B8BDB),
+            color: AppColors.blue,
             onTap: () => context.push('/trace'),
             child: const Row(
               children: [
@@ -290,7 +290,8 @@ class _Header extends StatelessWidget {
                     Expanded(
                       child: GlossyBar(
                           value: total == 0 ? 0 : done / total,
-                          color: AppColors.gold),
+                          color: Colors.white,
+                          track: AppColors.trackOnColor),
                     ),
                     const SizedBox(width: 8),
                     Text('${displayDigits(done)}/${displayDigits(total)}',
@@ -354,11 +355,7 @@ class _LetterTile extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 for (var s = 1; s <= 3; s++)
-                  s <= stars
-                      ? const Icon3D('star', size: 15)
-                      : Icon(Icons.star_rounded,
-                          size: 15,
-                          color: AppColors.navy.withValues(alpha: 0.15)),
+                  StarMark(won: s <= stars, size: 15),
               ],
             ),
           ],
@@ -734,18 +731,10 @@ class _Controls extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: GlossyBar(
-                    value: progress,
-                    color: ink,
-                    track: const Color(0xFFEBDDBE)),
+                child: GlossyBar(value: progress, color: ink),
               ),
               const SizedBox(width: 10),
-              for (var s = 1; s <= 3; s++)
-                s <= best
-                    ? const Icon3D('star', size: 20)
-                    : Icon(Icons.star_rounded,
-                        size: 20,
-                        color: AppColors.navy.withValues(alpha: 0.15)),
+              for (var s = 1; s <= 3; s++) StarMark(won: s <= best, size: 20),
             ],
           ),
           const SizedBox(height: 14),
@@ -763,7 +752,7 @@ class _Controls extends StatelessWidget {
                 key: const Key('trace_clear'),
                 icon: Icons.refresh_rounded,
                 label: 'امسح',
-                color: const Color(0xFFE0628A),
+                color: AppColors.pink,
                 onTap: onClear,
               ),
               _RoundButton(
@@ -808,7 +797,7 @@ class _RoundButton extends StatelessWidget {
             depth: 6,
             padding: const EdgeInsets.all(14),
             onTap: onTap,
-            child: Icon(icon, color: Colors.white, size: 34),
+            child: Icon(icon, color: AppColors.on(color), size: 34),
           ),
         ),
       );
@@ -901,7 +890,7 @@ class _DonePanel extends StatelessWidget {
                 key: const Key('trace_again'),
                 icon: Icons.refresh_rounded,
                 label: 'مرة أخرى',
-                color: const Color(0xFFE0628A),
+                color: AppColors.pink,
                 onTap: onAgain,
               ),
             const SizedBox(width: 8),

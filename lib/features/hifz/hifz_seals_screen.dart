@@ -124,8 +124,7 @@ class _Intro extends StatelessWidget {
           GlossyBar(
               value: sky.sealed / sky.lights.length,
               height: 16,
-              color: hifzGreen,
-              track: const Color(0xFFEFE6D4)),
+              color: hifzGreen),
           if (sky.complete && kid != null) ...[
             const SizedBox(height: 12),
             FilledButton.icon(
@@ -209,7 +208,7 @@ class _SealRow extends StatelessWidget {
                 tooltip: 'شهادة سورة ${l.name}',
                 onPressed: onCertificate,
                 icon: const Icon(Icons.workspace_premium_rounded,
-                    color: AppColors.gold, size: 30),
+                    color: AppColors.deepGold, size: 30),
               ),
             IconButton(
               key: Key('unseal_${l.surah}'),

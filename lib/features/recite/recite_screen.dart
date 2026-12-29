@@ -9,6 +9,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/sound_ring.dart';
+import '../../core/widgets/stars_won.dart';
 import '../../core/feedback/sfx.dart';
 import '../../core/widgets/more_below.dart';
 import '../../core/widgets/page_turner.dart';
@@ -609,10 +610,7 @@ class _SurahReciteState extends ConsumerState<_SurahRecite> {
                 // لقارئ الشاشة، وعند اللمس المطوّل.
                 tooltip: const ['نجمة', 'نجمتان', '3 نجوم'][n - 1],
                 onPressed: () => _rate(n),
-                icon: Icon(
-                  n <= stars ? Icons.star_rounded : Icons.star_border_rounded,
-                  color: AppColors.gold,
-                ),
+                icon: StarMark(won: n <= stars, size: 46),
               ),
           ],
         ),
@@ -746,7 +744,7 @@ class _RoundButton extends StatelessWidget {
                 padding: EdgeInsets.all(big ? 24 : 16),
                 onTap: onTap,
                 child: Icon(icon,
-                    color: Colors.white,
+                    color: AppColors.on(color),
                     size: big ? 48 : 36,
                     semanticLabel: label),
               ),

@@ -419,7 +419,7 @@ class _MoonCell extends StatelessWidget {
               size: deeds >= 3 ? 22 : 15,
               style: TextStyle(
                   color:
-                      Colors.white.withValues(alpha: onTap == null ? 0.35 : 1),
+                      Colors.white.withValues(alpha: onTap == null ? 0.55 : 1),
                   fontWeight: FontWeight.w800),
             ),
           ),

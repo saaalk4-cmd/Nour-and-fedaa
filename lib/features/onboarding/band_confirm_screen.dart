@@ -112,7 +112,7 @@ class _BandCard extends StatelessWidget {
             children: [
               Icon(
                 selected ? Icons.check_circle : Icons.circle_outlined,
-                color: selected ? AppColors.gold : Colors.black26,
+                color: AppColors.navy.withValues(alpha: selected ? 1 : 0.5),
                 size: 30,
               ),
               const SizedBox(width: 14),

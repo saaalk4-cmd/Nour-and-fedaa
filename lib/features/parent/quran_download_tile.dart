@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/widgets/tactile.dart';
 import '../../data/quran/quran_download.dart';
 import '../../domain/arabic_digits.dart';
 import '../hifz/lantern.dart' show hifzGreen;
@@ -58,16 +59,11 @@ class QuranDownloadTile extends ConsumerWidget {
         if (d.running)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(6),
-              child: LinearProgressIndicator(
+            child: GlossyBar(
                 key: const Key('offline_quran_bar'),
                 value: d.saved.length / d.surahs.length,
-                minHeight: 8,
-                color: hifzGreen,
-                backgroundColor: const Color(0xFFEFE6D4),
-              ),
-            ),
+                height: 12,
+                color: hifzGreen),
           ),
       ],
     );

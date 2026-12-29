@@ -329,11 +329,14 @@ Future<void> openApp(WidgetTester t, int age, DateTime at,
   await settle(t);
 }
 
+/// ينظر إلى ما هو مفتوح الآن حتى آخره، واسمه في التقرير [at].
+typedef Look = Future<void> Function(String at);
+
 /// يلعب الطفل درس [id] كله، ويعود إلى الشاشة التي فتحه منها. و[hurried] لا ينتظر
 /// نجومه: يرجع بعد آخر خطوة، والحفظ لم ينتهِ. و[seen] يُنادى عند كل ما يتغيّر أمام
 /// الطفل: الخطوة، ثم خطؤه فيها، ثم حلّها، حتى النجوم.
 Future<void> playLesson(WidgetTester t, String id,
-    {bool hurried = false, Future<void> Function(String at)? seen}) async {
+    {bool hurried = false, Look? seen}) async {
   // على الهاتف الصغير قد يكون الزر تحت آخر الشاشة.
   Future<void> tap(String name) async {
     if (seen != null) {
@@ -360,6 +363,8 @@ Future<void> playLesson(WidgetTester t, String id,
     switch (step.type) {
       case StepType.listen:
         await tap('listen_button');
+        // حتى يُسمع كله: درس بلا تسجيل ينتظر ثانيتين.
+        await sees(t, key('next_button'));
       case StepType.repeat:
         while (key('next_button').evaluate().isEmpty) {
           await tap('repeat_button');

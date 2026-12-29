@@ -14,8 +14,34 @@ class AppColors {
   static const Color teal = Color(0xFF2A9D8F);
   static const Color sun = Color(0xFFF4B942);
   static const Color rose = Color(0xFFE76F8B);
-  static const Color leaf = Color(0xFF6BBF59);
   static const Color ink = navy;
+
+  // ألوان زاهية يُكتب عليها بالأبيض فيُقرأ، وتُقرأ هي على الأبيض والكريمي
+  // (test/palette_test.dart). والذهبي أفتح منها: لا يُكتب عليه إلا بالكحلي.
+  static const Color leaf = Color(0xFF43942F);
+  static const Color orange = Color(0xFFDB5F1B);
+  static const Color pink = Color(0xFFD9547D);
+  static const Color blue = Color(0xFF3785D5);
+  static const Color violet = Color(0xFF8662CF);
+  static const Color emerald = Color(0xFF0F8C7D);
+
+  /// الذهبي حين يكون هو الرسم على ورقة بيضاء أو كريمية.
+  static const Color deepGold = Color(0xFFB07A28);
+
+  /// كلام التنبيه: رمز غير صحيح، أو بريد ناقص.
+  static const Color warning = Color(0xFFA84E2E);
+
+  /// الفارغ من شريط التقدّم، يُعرف منه ما امتلأ: على ورقة فاتحة، ثم على لون زاهٍ، ثم
+  /// على كحلي أو ليل.
+  static const Color track = Color(0xFFEFEBE3);
+  static const Color trackOnColor = Color(0x40000000);
+  static const Color trackOnDark = Color(0x33FFFFFF);
+
+  /// قفل ما لم يُفتح بعد، واسمه.
+  static const Color locked = Color(0xFF7D7567);
+
+  /// لون ما يُكتب أو يُرسم على [c]: أبيض، أو كحلي على الفاتح كالذهبي.
+  static Color on(Color c) => c.computeLuminance() < 0.3 ? Colors.white : navy;
 }
 
 class AppTheme {

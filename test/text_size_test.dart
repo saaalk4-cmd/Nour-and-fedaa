@@ -284,6 +284,20 @@ void main() {
       expect(taps, 1);
     });
 
+    testWidgets('names in rows stand close, and what is tapped has its room',
+        (t) async {
+      Future<Size> chip({VoidCallback? onTap}) async {
+        await t.pumpWidget(MaterialApp(
+          theme: AppTheme.light(),
+          home: Scaffold(body: Center(child: NameChip('الشمس', onTap: onTap))),
+        ));
+        return t.getSize(find.byType(NameChip));
+      }
+
+      expect((await chip()).height, 36);
+      expect((await chip(onTap: () {})).height, greaterThanOrEqualTo(48));
+    });
+
     testWidgets('a line is as large as its box allows, with no broken word',
         (t) async {
       const text = 'المس القطعة مرتين لتشتريها بنجومك';

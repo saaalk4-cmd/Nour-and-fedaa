@@ -631,7 +631,7 @@ class _DeedTile extends StatelessWidget {
                   const SizedBox(width: 8),
                   Icon(
                     done ? Icons.check_circle_rounded : Icons.circle_outlined,
-                    color: done ? AppColors.sun : color.withValues(alpha: 0.5),
+                    color: done ? Colors.white : color,
                     size: 30,
                   ),
                 ],
@@ -724,7 +724,7 @@ class _ReviewTile extends StatelessWidget {
       child: Text(o.contentVerified ? 'معتمدة' : 'مسودة',
           style: TextStyle(
               color: o.contentVerified
-                  ? const Color(0xFF2E7D32)
+                  ? const Color(0xFF27752D)
                   : const Color(0xFF9A5B00),
               fontSize: 13,
               fontWeight: FontWeight.w800)),
@@ -775,7 +775,7 @@ class _ReviewTile extends StatelessWidget {
                     '${displayDigits(o.hadith.length)} ${o.hadith.length == 1 ? 'حديث' : 'أحاديث'} · '
                     '${displayDigits(o.deeds.length)} أعمال',
                     style: TextStyle(
-                        color: AppColors.navy.withValues(alpha: 0.6),
+                        color: AppColors.navy.withValues(alpha: 0.75),
                         fontSize: 13),
                   ),
                   if (below)

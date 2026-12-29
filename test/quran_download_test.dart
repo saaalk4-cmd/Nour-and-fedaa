@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:buraq/core/widgets/tactile.dart';
 import 'package:buraq/data/db/app_database.dart';
 import 'package:buraq/data/models/child.dart';
 import 'package:buraq/data/providers.dart';
@@ -285,8 +286,8 @@ void main() {
               surahs: surahs, saved: const {1, 114}, now: 'الفلق'));
       expect(
           words(t), 'يُحمَّل الآن: سورة الفلق. محفوظ على الهاتف 2 من 38 سورة.');
-      final bar = t.widget<LinearProgressIndicator>(
-          find.byKey(const Key('offline_quran_bar')));
+      final bar =
+          t.widget<GlossyBar>(find.byKey(const Key('offline_quran_bar')));
       expect(bar.value, closeTo(2 / 38, 0.001));
       // لمس السطر نفسه لا يبدأ تحميلًا ثانيًا.
       await t.tap(find.byKey(const Key('offline_quran_words')));

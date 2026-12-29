@@ -126,7 +126,7 @@ class TweenHome extends StatelessWidget {
                 part.dark
                     ? const ListeningTile(margin: EdgeInsets.only(bottom: 14))
                     : const SizedBox.shrink(),
-                FamilyChallengeCard(dark: dark),
+                FamilyChallengeCard(part: part),
                 Consumer(builder: (context, ref, _) {
                   final a = ref.watch(childActivityProvider).valueOrNull ??
                       const ChildActivity();
@@ -136,7 +136,7 @@ class TweenHome extends StatelessWidget {
                   return SideBySide(
                     least: _StatCard.widthFor(context, [goal, streak]),
                     _StatCard(
-                      dark: dark,
+                      part: part,
                       title: goal,
                       value:
                           '${displayDigits(done)} من ${displayDigits(_dailyGoal)}',
@@ -145,13 +145,13 @@ class TweenHome extends StatelessWidget {
                         child: CircularProgressIndicator(
                           value: done / _dailyGoal,
                           strokeWidth: 7,
-                          backgroundColor: const Color(0x33DDAF68),
-                          color: AppColors.gold,
+                          backgroundColor: WorldSky.track(part),
+                          color: WorldSky.fill(part),
                         ),
                       ),
                     ),
                     _StatCard(
-                      dark: dark,
+                      part: part,
                       title: streak,
                       value: displayDigits(a.streak),
                       leading: const Icon3D('flame', size: 48),
@@ -189,9 +189,7 @@ class TweenHome extends StatelessWidget {
                               width: 56,
                               margin: const EdgeInsetsDirectional.only(end: 10),
                               decoration: BoxDecoration(
-                                color: dark
-                                    ? Colors.white.withValues(alpha: 0.07)
-                                    : Colors.white.withValues(alpha: 0.8),
+                                color: WorldSky.glass(part),
                                 borderRadius: BorderRadius.circular(18),
                                 border: Border.all(
                                     color: AppColors.gold.withValues(
@@ -229,13 +227,15 @@ class _StatCard extends StatelessWidget {
     required this.title,
     required this.value,
     required this.leading,
-    required this.dark,
+    required this.part,
   });
 
   final String title;
   final String value;
   final Widget leading;
-  final bool dark;
+
+  /// وقت السماء التي خلفها.
+  final DayPart part;
 
   static const picture = 56.0;
   static const _title = TextStyle(fontWeight: FontWeight.w700, fontSize: 15);
@@ -254,12 +254,10 @@ class _StatCard extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.all(_padding),
         decoration: BoxDecoration(
-          color: dark
-              ? Colors.white.withValues(alpha: 0.07)
-              : Colors.white.withValues(alpha: 0.9),
+          color: WorldSky.glass(part),
           borderRadius: BorderRadius.circular(22),
           border: Border.all(
-              color: dark
+              color: WorldSky.isDark(part)
                   ? Colors.white.withValues(alpha: 0.12)
                   : AppColors.navy.withValues(alpha: 0.06)),
         ),
@@ -272,16 +270,14 @@ class _StatCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(title,
-                      style: _title.copyWith(
-                          color:
-                              dark ? AppColors.gold : const Color(0xFF9A5A1C))),
+                      style: _title.copyWith(color: WorldSky.accent(part))),
                   FittedBox(
                     fit: BoxFit.scaleDown,
                     alignment: AlignmentDirectional.centerStart,
                     child: Text(value,
                         maxLines: 1,
                         style: TextStyle(
-                            color: dark ? AppColors.cream : AppColors.navy,
+                            color: WorldSky.ink(part),
                             fontWeight: FontWeight.w800,
                             fontSize: 22)),
                   ),
@@ -336,7 +332,8 @@ class FridayChallengeCard extends ConsumerWidget {
                       child: GlossyBar(
                           value: done / FridayChallenge.goal,
                           height: 12,
-                          color: AppColors.gold),
+                          color: AppColors.gold,
+                          track: AppColors.trackOnDark),
                     ),
                     const SizedBox(width: 8),
                     Text(

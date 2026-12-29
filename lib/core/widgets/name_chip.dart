@@ -64,7 +64,7 @@ class NameChip extends StatelessWidget {
         ),
       ),
     );
-    // ما يُلمس لا يقل عن 48، كما في أزرار فلاتر.
+    // ما يُلمس لا يقل عن 48، كما في أزرار فلاتر، وما لا يُلمس بقدر اسمه.
     return MergeSemantics(
       child: Semantics(
         button: onTap != null,
@@ -73,7 +73,8 @@ class NameChip extends StatelessWidget {
           onTap: onTap,
           excludeFromSemantics: true,
           child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 8), child: chip),
+              padding: EdgeInsets.symmetric(vertical: onTap == null ? 0 : 8),
+              child: chip),
         ),
       ),
     );

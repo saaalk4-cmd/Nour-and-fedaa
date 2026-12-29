@@ -112,11 +112,29 @@ class _GameFrame extends StatelessWidget {
                     children: [
                       const Mascot(size: 72, pose: MascotPose.clap),
                       const SizedBox(width: 8),
-                      EmojiOrText(textFree ? '⭐' : 'أحسنت!',
-                          size: 28,
-                          style: const TextStyle(
-                              color: AppColors.leaf,
-                              fontWeight: FontWeight.w800)),
+                      if (textFree)
+                        const EmojiOrText('⭐', size: 28)
+                      else
+                        // في فقاعة كأن الفانوس يقولها: تُقرأ فوق أي رسمة.
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 16, vertical: 6),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(20),
+                            boxShadow: [
+                              BoxShadow(
+                                  color: AppColors.navy.withValues(alpha: 0.12),
+                                  blurRadius: 10,
+                                  offset: const Offset(0, 4)),
+                            ],
+                          ),
+                          child: const Text('أحسنت!',
+                              style: TextStyle(
+                                  color: AppColors.leaf,
+                                  fontSize: 28,
+                                  fontWeight: FontWeight.w800)),
+                        ),
                     ],
                   ),
                 ),
@@ -538,7 +556,7 @@ class _OrderGameState extends State<_OrderGame> {
               child: FittedBox(
                 child: Text(displayDigits(i + 1),
                     style: TextStyle(
-                        color: AppColors.navy.withValues(alpha: 0.3),
+                        color: AppColors.navy.withValues(alpha: 0.55),
                         fontSize: size.width * 0.4,
                         fontWeight: FontWeight.w900)),
               ),
@@ -564,10 +582,11 @@ class _OrderGameState extends State<_OrderGame> {
                     child: IconBubble(
                       color: AppColors.leaf,
                       size: 26,
+                      shine: 0,
                       child: Text(displayDigits(i + 1),
                           style: const TextStyle(
                               color: Colors.white,
-                              fontSize: 13,
+                              fontSize: 14,
                               fontWeight: FontWeight.w800)),
                     ),
                   ),
@@ -785,6 +804,7 @@ class _OrderGameState extends State<_OrderGame> {
   Widget _number(int i, Color color, double size) => IconBubble(
         color: color,
         size: size,
+        shine: 0,
         child: Text(displayDigits(i + 1),
             style: const TextStyle(
                 color: Colors.white, fontWeight: FontWeight.w800)),

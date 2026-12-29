@@ -30,8 +30,25 @@ class WorldSky extends StatefulWidget {
   static Color ink(DayPart p) => isDark(p) ? AppColors.cream : AppColors.navy;
 
   /// لون السطر الصغير فوق اسم الطفل («السلام عليكم»).
-  static Color accent(DayPart p) =>
-      isDark(p) ? AppColors.gold : const Color(0xFF9A5A1C);
+  static Color accent(DayPart p) => switch (p) {
+        // المغرب أفتح من الليل: ذهبي أفتح، فلا يبهت على سحابه.
+        DayPart.evening => const Color(0xFFF3CF92),
+        DayPart.night => AppColors.gold,
+        _ => const Color(0xFF6B3A0E),
+      };
+
+  /// مليان شريط التقدّم على بطاقات هذا الوقت، وفارغه.
+  static Color fill(DayPart p) => isDark(p) ? accent(p) : AppColors.deepGold;
+  static Color track(DayPart p) =>
+      isDark(p) ? AppColors.trackOnDark : AppColors.track;
+
+  /// بطاقة شفافة على السماء: تظهر السماء من خلالها، ويُقرأ ما فيها حيثما وصلت.
+  static Color glass(DayPart p) => switch (p) {
+        // أسفل سماء المغرب فاتح: بنفسجي من أعلاها يُظلّل البطاقة.
+        DayPart.evening => const Color(0x99241A57),
+        DayPart.night => Colors.white.withValues(alpha: 0.07),
+        _ => Colors.white.withValues(alpha: 0.88),
+      };
 
   /// لون أساس الشاشة تحت السماء (يظهر خلف شريط التبويب عند السحب).
   static Color base(DayPart p) => switch (p) {
@@ -66,6 +83,7 @@ class _WorldSkyState extends State<WorldSky>
   @override
   Widget build(BuildContext context) {
     final p = widget.part ?? DayPart.now;
+    final top = MediaQuery.maybeViewPaddingOf(context)?.top ?? 0;
     // ما فوق السماء آخر الطبقات دائمًا، فلا يُبنى من أوله حين يحلّ الليل.
     return Stack(
       children: [
@@ -88,7 +106,7 @@ class _WorldSkyState extends State<WorldSky>
               child: AnimatedBuilder(
                 animation: _c,
                 builder: (_, __) => CustomPaint(
-                    painter: _DaySkyPainter(p, _c.value, widget.sunX)),
+                    painter: _DaySkyPainter(p, _c.value, widget.sunX, top)),
               ),
             ),
           ),
@@ -109,20 +127,25 @@ class _WorldSkyState extends State<WorldSky>
             Color(0xFF9DD8F7),
             Color(0xFFE6F5FF),
           ],
+        // تُمرَّر الصفحة فوقها: لا يفتح أسفلها عن حدّ يُقرأ عليه الكلام الفاتح.
         _ => const [
             Color(0xFF26285F),
             Color(0xFF5E4592),
-            Color(0xFFC9688A),
-            Color(0xFFF2A45F),
+            Color(0xFFB3557F),
+            Color(0xFFCF6A4F),
+            Color(0xFFD4703F),
           ],
       };
 }
 
 class _DaySkyPainter extends CustomPainter {
-  _DaySkyPainter(this.part, this.t, this.sunX);
+  _DaySkyPainter(this.part, this.t, this.sunX, this.top);
 
   final DayPart part;
   final double? sunX;
+
+  /// ما يأخذه شريط الهاتف من أعلى الشاشة.
+  final double top;
 
   /// موضع السحاب في دورته (0..1).
   final double t;
@@ -160,7 +183,8 @@ class _DaySkyPainter extends CustomPainter {
         p.color = Colors.white.withValues(alpha: 0.55);
         canvas.drawCircle(Offset(x * w, y * size.height), s, p);
       }
-      _crescent(canvas, Offset(w * 0.16, 64), 20);
+      // بين القفل والشعار أعلى الرئيسية، فلا يقف خلف الفانوس ولا خلف كلام.
+      _crescent(canvas, Offset(w * (sunX ?? 0.34), top + 36), 17);
     } else {
       _sun(
           canvas,
@@ -172,7 +196,7 @@ class _DaySkyPainter extends CustomPainter {
     }
     final cloud = Paint()
       ..color = _evening
-          ? const Color(0xFFF7B9C9).withValues(alpha: 0.45)
+          ? const Color(0xFFF7B9C9).withValues(alpha: 0.18)
           : Colors.white.withValues(alpha: 0.85);
     for (final (x0, y, s, speed) in _clouds) {
       final span = w + 220;
@@ -206,18 +230,20 @@ class _DaySkyPainter extends CustomPainter {
         Paint()..color = const Color(0xFFFFE3A3));
   }
 
-  void _cloud(Canvas c, Offset o, double r, Paint p) {
-    c.drawCircle(o, r, p);
-    c.drawCircle(o.translate(r * 0.9, r * 0.25), r * 0.75, p);
-    c.drawCircle(o.translate(-r * 0.9, r * 0.3), r * 0.65, p);
-    c.drawRRect(
-        RRect.fromRectAndRadius(
+  /// شكل واحد: لو رُسمت أجزاؤها وحدها لظهر تداخلها، لأنها شفافة.
+  void _cloud(Canvas c, Offset o, double r, Paint p) => c.drawPath(
+      Path()
+        ..addOval(Rect.fromCircle(center: o, radius: r))
+        ..addOval(Rect.fromCircle(
+            center: o.translate(r * 0.9, r * 0.25), radius: r * 0.75))
+        ..addOval(Rect.fromCircle(
+            center: o.translate(-r * 0.9, r * 0.3), radius: r * 0.65))
+        ..addRRect(RRect.fromRectAndRadius(
             Rect.fromLTWH(o.dx - r * 1.5, o.dy + r * 0.1, r * 3.1, r * 0.85),
-            Radius.circular(r * 0.45)),
-        p);
-  }
+            Radius.circular(r * 0.45))),
+      p);
 
   @override
   bool shouldRepaint(_DaySkyPainter old) =>
-      old.t != t || old.part != part || old.sunX != sunX;
+      old.t != t || old.part != part || old.sunX != sunX || old.top != top;
 }

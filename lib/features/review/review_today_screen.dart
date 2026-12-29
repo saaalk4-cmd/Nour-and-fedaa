@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/feedback/sfx.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
+import '../../core/widgets/stars_won.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/text_fit.dart';
@@ -17,7 +18,7 @@ import '../../domain/arabic_digits.dart';
 import '../../domain/lesson.dart';
 import '../../domain/next_ayah_quiz.dart';
 
-const _teal = Color(0xFF2E8B83);
+const _teal = Color(0xFF1F766F);
 
 /// سطر بطاقة المراجعة: كم درسًا ينتظر الطفل.
 String reviewWaiting(int n) => switch (n) {
@@ -81,10 +82,10 @@ class ReviewTodayCard extends ConsumerWidget {
                   Text(
                     reviewWaiting(due.length),
                     key: const Key('review_today_count'),
-                    style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.85),
+                    style: const TextStyle(
+                        color: Colors.white,
                         fontSize: 15,
-                        fontWeight: FontWeight.w600),
+                        fontWeight: FontWeight.w700),
                   ),
                 ],
               ),
@@ -486,10 +487,8 @@ class _QuizState extends ConsumerState<NextAyahQuizScreen> {
                     s <= stars
                         ? PopIn(
                             delayMs: 150 * s,
-                            child: const Icon3D('star', size: 44))
-                        : Icon(Icons.star_rounded,
-                            size: 44,
-                            color: AppColors.navy.withValues(alpha: 0.15)),
+                            child: const StarMark(won: true, size: 44))
+                        : const StarMark(won: false, size: 44),
                 ],
               ),
               const SizedBox(height: 6),

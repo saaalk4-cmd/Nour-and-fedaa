@@ -92,7 +92,7 @@ class TeenHome extends StatelessWidget {
                 const OccasionCard(),
                 const ReviewTodayCard(),
                 const TeenGrowthCards(),
-                FamilyChallengeCard(dark: dark),
+                FamilyChallengeCard(part: part),
                 Consumer(builder: (context, ref, _) {
                   final next = ref.watch(nextLessonProvider).valueOrNull;
                   if (next?.nothing ?? false) return const SizedBox.shrink();
@@ -111,12 +111,7 @@ class TeenHome extends StatelessWidget {
                                 fontSize: 22,
                                 fontWeight: FontWeight.w800)),
                         const SizedBox(height: 10),
-                        LinearProgressIndicator(
-                          value: next?.fraction ?? 0,
-                          minHeight: 8,
-                          backgroundColor: const Color(0xFFEBDDBE),
-                          color: AppColors.gold,
-                        ),
+                        GlossyBar(value: next?.fraction ?? 0, height: 12),
                         const SizedBox(height: 8),
                         Text(status,
                             key: const Key('teen_next_status'),
@@ -129,9 +124,7 @@ class TeenHome extends StatelessWidget {
                 const SizedBox(height: 22),
                 Text('مساراتي',
                     style: TextStyle(
-                        color: dark ? AppColors.gold : AppColors.navy,
-                        fontSize: 20,
-                        fontWeight: FontWeight.w800)),
+                        color: ink, fontSize: 20, fontWeight: FontWeight.w800)),
                 const SizedBox(height: 10),
                 Consumer(builder: (context, ref, _) {
                   final done = ref.watch(trackProgressProvider).valueOrNull;
@@ -142,8 +135,7 @@ class TeenHome extends StatelessWidget {
                           key: Key('track_${t.id}'),
                           section: t,
                           done: done?[t.id],
-                          dark: dark,
-                          ink: ink,
+                          part: part,
                         ),
                     ],
                   );
@@ -202,14 +194,14 @@ class _Track extends StatelessWidget {
     super.key,
     required this.section,
     required this.done,
-    required this.dark,
-    required this.ink,
+    required this.part,
   });
 
   final AppSection section;
   final SkillStat? done;
-  final bool dark;
-  final Color ink;
+
+  /// وقت السماء التي خلفه.
+  final DayPart part;
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -220,7 +212,7 @@ class _Track extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             decoration: BoxDecoration(
-              color: dark ? null : Colors.white.withValues(alpha: 0.88),
+              color: WorldSky.glass(part),
               borderRadius: BorderRadius.circular(18),
               border: Border.all(color: AppColors.gold.withValues(alpha: 0.5)),
             ),
@@ -242,16 +234,15 @@ class _Track extends StatelessWidget {
                     children: [
                       Text(section.title,
                           style: TextStyle(
-                              color: ink,
+                              color: WorldSky.ink(part),
                               fontSize: 18,
                               fontWeight: FontWeight.w700)),
                       const SizedBox(height: 8),
-                      LinearProgressIndicator(
-                        value: done?.ratio ?? 0,
-                        minHeight: 6,
-                        backgroundColor: const Color(0x33DDAF68),
-                        color: AppColors.gold,
-                      ),
+                      GlossyBar(
+                          value: done?.ratio ?? 0,
+                          height: 10,
+                          color: WorldSky.fill(part),
+                          track: WorldSky.track(part)),
                     ],
                   ),
                 ),
@@ -259,7 +250,7 @@ class _Track extends StatelessWidget {
                 Text('${displayDigits(done?.percent ?? 0)}%',
                     key: const Key('track_percent'),
                     style: TextStyle(
-                        color: dark ? AppColors.gold : const Color(0xFF9A5A1C),
+                        color: WorldSky.accent(part),
                         fontWeight: FontWeight.w800)),
               ],
             ),

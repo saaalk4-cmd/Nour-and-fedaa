@@ -177,8 +177,7 @@ class _AddChildScreenState extends ConsumerState<AddChildScreen> {
           ),
           if (ageMessage != null) ...[
             const SizedBox(height: 12),
-            Text(ageMessage,
-                style: const TextStyle(color: AppColors.terracotta)),
+            Text(ageMessage, style: const TextStyle(color: AppColors.warning)),
           ],
           const SizedBox(height: 20),
           Text('اختر رمزًا لطفلك',

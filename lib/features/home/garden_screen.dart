@@ -491,7 +491,7 @@ class _ShopBar extends StatelessWidget {
                                     style: TextStyle(
                                         color: can
                                             ? AppColors.navy
-                                            : const Color(0xFF9A9486),
+                                            : AppColors.locked,
                                         fontSize: 16,
                                         fontWeight: FontWeight.w800)),
                               ],

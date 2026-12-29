@@ -95,7 +95,7 @@ class _SurahSheet extends StatelessWidget {
                 Expanded(
                   child: _Choice(
                     tapKey: const Key('sheet_listen'),
-                    color: const Color(0xFF14A08F),
+                    color: AppColors.emerald,
                     icon: Icons.volume_up_rounded,
                     label: 'اسمع وردّد',
                     onTap: () => pick(SurahAction.listen),
@@ -119,7 +119,7 @@ class _SurahSheet extends StatelessWidget {
                 Expanded(
                   child: _Choice(
                     tapKey: const Key('sheet_quiz'),
-                    color: due ? AppColors.terracotta : const Color(0xFF8662CF),
+                    color: due ? AppColors.terracotta : AppColors.violet,
                     icon: due ? Icons.replay_rounded : Icons.extension_rounded,
                     label: due ? 'راجعها اليوم' : 'أكمل الآية',
                     onTap: () => pick(SurahAction.quiz),
@@ -197,13 +197,11 @@ class _Days extends StatelessWidget {
                     for (var i = 0; i < all; i++)
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 3),
-                        child: Icon(
-                          Icons.local_fire_department_rounded,
-                          size: 32,
-                          color: i < days
-                              ? const Color(0xFFF29A2E)
-                              : AppColors.navy.withValues(alpha: 0.14),
-                        ),
+                        child: i < days
+                            ? const Icon3D('flame', size: 32)
+                            : Icon(Icons.local_fire_department_outlined,
+                                size: 32,
+                                color: AppColors.navy.withValues(alpha: 0.5)),
                       ),
                   ],
                 ),

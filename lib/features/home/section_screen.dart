@@ -427,6 +427,7 @@ class _TitleTile extends StatelessWidget {
             IconBubble(
               color: color,
               size: 48,
+              shine: 0,
               child: Text(displayDigits(number),
                   style: const TextStyle(
                       color: Colors.white, fontWeight: FontWeight.w800)),

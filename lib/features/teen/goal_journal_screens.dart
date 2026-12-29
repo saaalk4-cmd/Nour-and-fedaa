@@ -87,6 +87,7 @@ class TeenGrowthCards extends ConsumerWidget {
               line: goal == null
                   ? 'اختر هدف الشهر'
                   : '${displayDigits(progress.clamp(0, goal.target))} من ${displayDigits(goal.target)}',
+              hasBar: goal != null,
               progress: goal == null ? null : progress / goal.target,
               onTap: () => context.push('/goal'),
             ),
@@ -100,6 +101,7 @@ class TeenGrowthCards extends ConsumerWidget {
               line: notes == 0
                   ? 'اكتب أول خاطرة'
                   : counted(notes, 'خاطرة واحدة', 'خاطرتان', 'خواطر', 'خاطرة'),
+              hasBar: goal != null,
               onTap: () => context.push('/tadabbur'),
             ),
           ),
@@ -116,6 +118,7 @@ class _MiniCard extends StatelessWidget {
     required this.title,
     required this.line,
     required this.onTap,
+    required this.hasBar,
     this.progress,
   });
 
@@ -124,6 +127,9 @@ class _MiniCard extends StatelessWidget {
   final String title;
   final String line;
   final VoidCallback onTap;
+
+  /// في البطاقتين مكان شريط، فتبقيان بطول واحد.
+  final bool hasBar;
   final double? progress;
 
   @override
@@ -151,15 +157,13 @@ class _MiniCard extends StatelessWidget {
                       color: AppColors.navy.withValues(alpha: 0.7),
                       fontSize: 14,
                       fontWeight: FontWeight.w600)),
-              if (progress != null) ...[
-                const SizedBox(height: 8),
-                LinearProgressIndicator(
-                  value: progress!.clamp(0, 1).toDouble(),
-                  minHeight: 6,
-                  backgroundColor: const Color(0xFFEBDDBE),
-                  color: AppColors.gold,
+              if (hasBar)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: progress == null
+                      ? const SizedBox(height: 10)
+                      : GlossyBar(value: progress!, height: 10),
                 ),
-              ],
             ],
           ),
         ),
@@ -248,13 +252,10 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
                 height: 1.4,
                 fontWeight: FontWeight.w800)),
         const SizedBox(height: 18),
-        LinearProgressIndicator(
-          value: (progress / g.target).clamp(0, 1).toDouble(),
-          minHeight: 12,
-          borderRadius: BorderRadius.circular(6),
-          backgroundColor: const Color(0x33DDAF68),
-          color: AppColors.gold,
-        ),
+        GlossyBar(
+            value: progress / g.target,
+            color: AppColors.gold,
+            track: AppColors.trackOnDark),
         const SizedBox(height: 10),
         Text(
           '${displayDigits(progress.clamp(0, g.target))} من ${displayDigits(g.target)}',

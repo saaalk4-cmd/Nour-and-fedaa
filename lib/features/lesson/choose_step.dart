@@ -189,7 +189,8 @@ class _ChooseStepViewState extends State<ChooseStepView> {
           child: EmojiText('👨‍👩‍👧 ${step.question!}',
               key: const Key('parent_reads_question'),
               textAlign: TextAlign.center,
-              style: t.titleSmall?.copyWith(color: Colors.black54)),
+              style: t.titleSmall
+                  ?.copyWith(color: AppColors.navy.withValues(alpha: 0.75))),
         ),
     ];
   }

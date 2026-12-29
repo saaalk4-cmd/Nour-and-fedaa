@@ -68,7 +68,8 @@ class PageTurner extends StatelessWidget {
         radius: 30,
         padding: const EdgeInsets.all(14),
         onTap: open ? () => onGo!(to) : null,
-        child: Icon(icon, color: Colors.white, size: 32, semanticLabel: words),
+        child:
+            Icon(icon, color: AppColors.navy, size: 32, semanticLabel: words),
       ),
     );
   }

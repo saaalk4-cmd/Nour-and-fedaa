@@ -180,9 +180,6 @@ Iterable<String> _uneven(Map<String, double> sizes) sync* {
   }
 }
 
-/// ينظر إلى ما هو مفتوح الآن حتى آخره، واسمه في التقرير [at].
-typedef Look = Future<void> Function(String at);
-
 /// هاتف صغير، والشاشة التي تبقى منه لمن كبّر «حجم العرض» إلى آخره.
 const _phone = Size(360, 640), _narrow = Size(320, 568);
 

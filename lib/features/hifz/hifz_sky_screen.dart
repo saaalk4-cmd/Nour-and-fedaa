@@ -213,7 +213,9 @@ class _Greeting extends StatelessWidget {
                           fontWeight: FontWeight.w700)),
                   const SizedBox(height: 4),
                   GlossyBar(
-                      value: sky.sealed / sky.lights.length, color: hifzGreen),
+                      value: sky.sealed / sky.lights.length,
+                      color: const Color(0xFF6CCB98),
+                      track: AppColors.trackOnDark),
                 ],
               ),
             ),

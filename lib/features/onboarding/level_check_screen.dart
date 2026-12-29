@@ -186,7 +186,8 @@ class _CheckState extends ConsumerState<_Check> with StepVoice<_Check> {
                 key: const Key('check_progress'),
                 value: _progress,
                 height: 16,
-                track: dark ? const Color(0x33FFFFFF) : const Color(0xFFF1E7D3),
+                color: dark ? AppColors.gold : AppColors.deepGold,
+                track: dark ? AppColors.trackOnDark : AppColors.track,
               ),
             ),
             if (widget.onLeave case final leave?)

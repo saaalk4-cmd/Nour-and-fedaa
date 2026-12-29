@@ -8,6 +8,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/name_chip.dart';
+import '../../core/widgets/stars_won.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/world_sky.dart';
 import '../../core/widgets/text_fit.dart';
@@ -192,13 +193,13 @@ class AchievementsScreen extends ConsumerWidget {
                     icon: const Icon3D('flame', size: 40),
                     value: displayDigits(a.streak),
                     label: 'أيام متتالية',
-                    color: const Color(0xFFF08A3C)),
+                    color: AppColors.orange),
                 _Stat(
                     icon: const Icon3D('trophy', size: 40),
                     value:
                         '${displayDigits(a.earned.length)}/${displayDigits(badgeDefs.length)}',
                     label: 'شارات',
-                    color: const Color(0xFF8662CF)),
+                    color: AppColors.violet),
               ]),
               const SizedBox(height: 16),
               Tactile(
@@ -232,16 +233,12 @@ class AchievementsScreen extends ConsumerWidget {
                                     color: Colors.white,
                                     fontSize: 24,
                                     fontWeight: FontWeight.w800,
-                                    shadows: [
-                                      Shadow(
-                                          color: Color(0x99000000),
-                                          blurRadius: 8,
-                                          offset: Offset(0, 2)),
-                                    ])),
+                                    shadows: _onGrass)),
                           ),
                           Icon(Icons.arrow_back_ios_new_rounded,
                               color: Colors.white,
-                              textDirection: TextDirection.ltr),
+                              textDirection: TextDirection.ltr,
+                              shadows: _onGrass),
                         ]),
                       ),
                     ]),
@@ -265,7 +262,7 @@ class AchievementsScreen extends ConsumerWidget {
                 _Card(
                   key: const Key('achievements_quran'),
                   title: '📖 من القرآن (${displayDigits(a.surahs.length)})',
-                  accent: const Color(0xFF14A08F),
+                  accent: AppColors.emerald,
                   child: _Chips(a.surahs, color: const Color(0xFFD5F1EC)),
                 ),
               if (a.hadiths.isNotEmpty)
@@ -280,13 +277,13 @@ class AchievementsScreen extends ConsumerWidget {
                 _Card(
                   key: const Key('achievements_units'),
                   title: '🏅 وحدات أتممتها',
-                  accent: const Color(0xFF55AE3F),
+                  accent: AppColors.leaf,
                   child: _Chips(a.units, color: const Color(0xFFDDF1D3)),
                 ),
               if (a.otherLessons > 0)
                 _Card(
                   title: '✏️ دروس أخرى',
-                  accent: const Color(0xFF3B8BDB),
+                  accent: AppColors.blue,
                   child: Text(
                       '${lessonCount(a.otherLessons)} في العربية والصلاة والأخلاق',
                       style:
@@ -296,14 +293,14 @@ class AchievementsScreen extends ConsumerWidget {
                 _Card(
                   key: const Key('achievements_games'),
                   title: '🧩 ألعابي (${displayDigits(a.games.length)})',
-                  accent: const Color(0xFFEE9530),
+                  accent: AppColors.orange,
                   child: Column(
                     children: [for (final g in a.games) _GameRow(g)],
                   ),
                 ),
               _Card(
                 title: 'الشارات',
-                accent: const Color(0xFF8662CF),
+                accent: AppColors.violet,
                 child: LayoutBuilder(builder: (context, c) {
                   const gap = 8.0;
                   double width(int inRow) =>
@@ -361,6 +358,12 @@ class _Stats extends StatelessWidget {
         ]);
       });
 }
+
+/// ظل ما يُكتب بالأبيض على رسمة المرج.
+const _onGrass = [
+  Shadow(color: Color(0xB3000000), blurRadius: 3, offset: Offset(0, 1)),
+  Shadow(color: Color(0x99000000), blurRadius: 8, offset: Offset(0, 2)),
+];
 
 /// رقم كبير على بلاطة ملوّنة بحافة: نجوم، أيام، شارات.
 class _Stat {
@@ -487,6 +490,7 @@ class _ChipsState extends State<_Chips> {
     return Wrap(
       spacing: 8,
       runSpacing: 8,
+      crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         for (final t in widget.items.take(shown))
           NameChip(t, style: _name, color: widget.color, side: BorderSide.none),
@@ -585,7 +589,7 @@ class _GameRow extends StatelessWidget {
       );
 }
 
-/// علامة المستوى وثلاث نجوم: الذهبية ما ناله، والباهتة ما بقي.
+/// علامة المستوى وثلاث نجوم: الذهبية ما ناله، والمفرغة ما بقي.
 class _LevelStars extends StatelessWidget {
   const _LevelStars({required this.icon, required this.stars});
 
@@ -600,10 +604,7 @@ class _LevelStars extends StatelessWidget {
               opacity: stars > 0 ? 1 : 0.45,
               child: EmojiOrText(icon, size: 16)),
           const SizedBox(width: 2),
-          for (var k = 0; k < 3; k++)
-            Icon(Icons.star_rounded,
-                size: 17,
-                color: k < stars ? AppColors.gold : const Color(0xFFE2DCCF)),
+          for (var k = 0; k < 3; k++) StarMark(won: k < stars, size: 17),
         ],
       );
 }
@@ -618,15 +619,8 @@ class _Progress extends StatelessWidget {
   Widget build(BuildContext context) => Row(
         children: [
           Expanded(
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(6),
-              child: LinearProgressIndicator(
-                value: (done / total).clamp(0.0, 1.0),
-                minHeight: 10,
-                color: const Color(0xFF55AE3F),
-                backgroundColor: const Color(0xFFE9E4DA),
-              ),
-            ),
+            child: GlossyBar(
+                value: done / total, height: 12, color: AppColors.leaf),
           ),
           const SizedBox(width: 8),
           Text('${displayDigits(done)}/${displayDigits(total)}',
@@ -684,13 +678,14 @@ class _Medal extends StatelessWidget {
               child: earned
                   ? EmojiOrText(badge.emoji, size: 28)
                   : const Icon(Icons.lock_rounded,
-                      color: Color(0xFFB0A898), size: 26),
+                      color: AppColors.locked, size: 26),
             ),
             const SizedBox(height: 4),
             Text(badge.title,
                 textAlign: TextAlign.center,
                 style: nameStyle.copyWith(
-                    color: AppColors.navy.withValues(alpha: earned ? 1 : 0.5))),
+                    color:
+                        AppColors.navy.withValues(alpha: earned ? 1 : 0.65))),
           ],
         ),
       );

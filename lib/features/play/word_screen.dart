@@ -34,8 +34,8 @@ String _levelIcon(WordLevel l) => switch (l) {
     };
 
 const _paper = Color(0xFFFFF4E0);
-const _orange = Color(0xFFEE9530);
-const _green = Color(0xFF55AE3F);
+const _orange = AppColors.orange;
+const _green = AppColors.leaf;
 
 /// «ركّب اسم الصورة»: صورة، والطفل يلمس حروف اسمها بالترتيب فتنزل في
 /// أماكنها. اللمسة الخطأ تهزّ الحرف فقط، والنجوم حسب الأخطاء.
@@ -579,12 +579,10 @@ class _LevelChip extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   for (var s = 1; s <= 3; s++)
-                    s <= stars
-                        ? const Icon3D('star', size: 14)
-                        : Icon(Icons.star_rounded,
-                            size: 14,
-                            color: (selected ? Colors.white : AppColors.navy)
-                                .withValues(alpha: 0.25)),
+                    StarMark(
+                        won: s <= stars,
+                        size: 14,
+                        empty: selected ? Colors.white : null),
                 ],
               ),
             ],
@@ -622,7 +620,7 @@ class _DonePanel extends StatelessWidget {
               key: const Key('word_again'),
               icon: Icons.refresh_rounded,
               label: 'كلمات جديدة',
-              color: const Color(0xFFE0628A),
+              color: AppColors.pink,
               onTap: onAgain,
             ),
             if (onHarder != null) ...[

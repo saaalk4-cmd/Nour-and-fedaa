@@ -16,8 +16,7 @@ import '../../data/providers.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/qaida.dart';
 
-const _orange = Color(0xFFD9733B);
-const _orangeLight = Color(0xFFF2A766);
+const _orange = AppColors.orange;
 
 String qaidaKey(int childId) => 'qaida_$childId';
 
@@ -102,10 +101,10 @@ class _MapHeader extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
         decoration: BoxDecoration(
-          gradient: const LinearGradient(
+          gradient: LinearGradient(
             begin: Alignment.topRight,
             end: Alignment.bottomLeft,
-            colors: [_orangeLight, _orange],
+            colors: [_orange, shade(_orange, -0.06)],
           ),
           borderRadius: BorderRadius.circular(26),
           border: Border.all(color: Colors.white, width: 3),
@@ -131,16 +130,18 @@ class _MapHeader extends StatelessWidget {
                           fontWeight: FontWeight.w800)),
                   const SizedBox(height: 2),
                   Text('أتقن المرحلة (80% أو أكثر) لتفتح التي بعدها.',
-                      style: TextStyle(
-                          color: Colors.white.withValues(alpha: 0.92),
+                      style: const TextStyle(
+                          color: Colors.white,
                           fontSize: 14.5,
                           fontWeight: FontWeight.w700)),
                   const SizedBox(height: 8),
                   Row(
                     children: [
                       Expanded(
-                        child:
-                            GlossyBar(value: total == 0 ? 0 : mastered / total),
+                        child: GlossyBar(
+                            value: total == 0 ? 0 : mastered / total,
+                            color: Colors.white,
+                            track: AppColors.trackOnColor),
                       ),
                       const SizedBox(width: 8),
                       Text('${displayDigits(mastered)}/${displayDigits(total)}',
@@ -200,7 +201,7 @@ class _StageTile extends StatelessWidget {
         ? AppColors.leaf
         : open
             ? _orange
-            : const Color(0xFFB9AE9A);
+            : AppColors.locked;
     return Tactile(
       tapKey: Key('qaida_stage_${stage.name}'),
       color: open ? Colors.white : const Color(0xFFEDE6D8),
@@ -225,7 +226,7 @@ class _StageTile extends StatelessWidget {
                   ? LinearGradient(
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
-                      colors: [Color.lerp(tone, Colors.white, 0.3)!, tone])
+                      colors: [tone, shade(tone, -0.08)])
                   : null,
               color: open ? null : const Color(0xFFE0D8C8),
               border: Border.all(color: Colors.white, width: 3),
@@ -248,7 +249,7 @@ class _StageTile extends StatelessWidget {
                             color: Colors.white,
                             fontWeight: FontWeight.w800)))
                 : const Icon(Icons.lock_rounded,
-                    color: Color(0xFF9C917D), size: 28),
+                    color: AppColors.locked, size: 28),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -270,8 +271,7 @@ class _StageTile extends StatelessWidget {
                   GlossyBar(
                       value: best / 100,
                       height: 9,
-                      color: done ? AppColors.leaf : _orange,
-                      track: const Color(0xFFF1E7D6)),
+                      color: done ? AppColors.leaf : _orange),
                 ],
                 const SizedBox(height: 4),
                 Text(
@@ -300,7 +300,7 @@ class _StageTile extends StatelessWidget {
                 ? const Color(0xFF2E7D32)
                 : open
                     ? _orange
-                    : const Color(0xFFB9AE9A),
+                    : AppColors.locked,
             size: 36,
           ),
         ],
@@ -407,8 +407,7 @@ class _RoundState extends ConsumerState<QaidaRoundScreen> {
                 Expanded(
                   child: GlossyBar(
                       value: (_i + (picked ? 1 : 0)) / _qs.length,
-                      color: _orange,
-                      track: const Color(0x26D9733B)),
+                      color: _orange),
                 ),
                 const SizedBox(width: 10),
                 Text('${displayDigits(_i + 1)}/${displayDigits(_qs.length)}',
@@ -565,7 +564,7 @@ class _RoundState extends ConsumerState<QaidaRoundScreen> {
                         value: v,
                         strokeWidth: 14,
                         strokeCap: StrokeCap.round,
-                        backgroundColor: const Color(0xFFEFE4CC),
+                        backgroundColor: AppColors.track,
                         color: ok ? AppColors.leaf : _orange,
                       ),
                     ),
@@ -688,10 +687,10 @@ class _PromptCard extends StatelessWidget {
         width: double.infinity,
         padding: const EdgeInsets.all(4),
         decoration: BoxDecoration(
-          gradient: const LinearGradient(
+          gradient: LinearGradient(
             begin: Alignment.topRight,
             end: Alignment.bottomLeft,
-            colors: [_orangeLight, _orange],
+            colors: [shade(_orange, 0.18), _orange],
           ),
           borderRadius: BorderRadius.circular(32),
           boxShadow: [

@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/name_chip.dart';
+import '../../core/widgets/stars_won.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/text_fit.dart';
@@ -270,7 +271,6 @@ class ChildReportScreen extends ConsumerWidget {
                       : r.course!.completed / r.course!.total,
                   height: 16,
                   color: AppColors.leaf,
-                  track: const Color(0xFFEFE6D4),
                 ),
                 if (r.course!.current != null &&
                     r.course!.completed < r.course!.total) ...[
@@ -356,8 +356,7 @@ class ChildReportScreen extends ConsumerWidget {
                 ListTile(
                   dense: true,
                   contentPadding: EdgeInsets.zero,
-                  leading:
-                      const Icon(Icons.star_rounded, color: AppColors.gold),
+                  leading: const Icon3D('star', size: 24),
                   title: Text(title),
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -739,7 +738,6 @@ Widget _hifzCard(
           value: sky.sealed / sky.lights.length,
           height: 16,
           color: hifzGreen,
-          track: const Color(0xFFEFE6D4),
         ),
         const SizedBox(height: 10),
         if (now.isNotEmpty)
@@ -920,21 +918,15 @@ class _LevelStars extends StatelessWidget {
             ? '${_names[level]}: لم يُلعب بعد'
             : '${_names[level]}: ${displayDigits(stars)} من ${displayDigits(3)} نجوم',
         excludeSemantics: true,
-        child: Opacity(
-          opacity: stars == 0 ? 0.45 : 1,
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              EmojiOrText(_icons[level], size: 14),
-              const SizedBox(width: 2),
-              for (var k = 1; k <= 3; k++)
-                Icon(Icons.star_rounded,
-                    size: 15,
-                    color: k <= stars
-                        ? AppColors.gold
-                        : AppColors.navy.withValues(alpha: 0.18)),
-            ],
-          ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Opacity(
+                opacity: stars == 0 ? 0.45 : 1,
+                child: EmojiOrText(_icons[level], size: 14)),
+            const SizedBox(width: 2),
+            for (var k = 1; k <= 3; k++) StarMark(won: k <= stars, size: 15),
+          ],
         ),
       );
 }
@@ -990,8 +982,7 @@ class _SkillRow extends StatelessWidget {
           GlossyBar(
             value: skill.ratio,
             height: 12,
-            track: const Color(0xFFEFE6D4),
-            color: skill.finished ? AppColors.leaf : AppColors.gold,
+            color: skill.finished ? AppColors.leaf : AppColors.deepGold,
           ),
         ],
       ),

@@ -6,8 +6,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/celebration.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/text_fit.dart';
+import '../../core/widgets/world_sky.dart';
 import 'sections.dart';
 import '../../data/providers.dart';
 import '../../domain/arabic_count.dart';
@@ -342,7 +344,7 @@ class TodaySessionCard extends ConsumerWidget {
                             ),
                           ),
                           Material(
-                            color: Colors.white.withValues(alpha: 0.28),
+                            color: _onPicture,
                             shape: const CircleBorder(),
                             child: IconButton(
                               key: const Key('course_map_button'),
@@ -395,7 +397,7 @@ class TodaySessionCard extends ConsumerWidget {
                                       ? 0
                                       : doneCount / s.lessons.length,
                                   color: AppColors.sun,
-                                  track: Colors.white.withValues(alpha: 0.3),
+                                  track: _onPicture,
                                 ),
                               ),
                               const SizedBox(width: 10),
@@ -421,6 +423,10 @@ class TodaySessionCard extends ConsumerWidget {
   }
 }
 
+/// كحلي شفاف تحت الأبيض المكتوب على رسمة: تظهر الرسمة من ورائه، ويُقرأ ما عليه
+/// ولو كانت بيضاء.
+const _onPicture = Color(0x990E1630);
+
 class _GlassChip extends StatelessWidget {
   const _GlassChip(this.text);
   final String text;
@@ -429,7 +435,7 @@ class _GlassChip extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
         decoration: BoxDecoration(
-          color: Colors.black.withValues(alpha: 0.28),
+          color: _onPicture,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: Colors.white.withValues(alpha: 0.35)),
         ),
@@ -657,15 +663,17 @@ class WorldTile extends StatelessWidget {
 
 /// تحدّي الأسرة: شريط واحد للأسرة كلها، بلا نصيب لكل طفل.
 class FamilyChallengeCard extends ConsumerWidget {
-  const FamilyChallengeCard({super.key, this.dark = false});
+  const FamilyChallengeCard({super.key, this.part = DayPart.morning});
 
-  final bool dark;
+  /// وقت السماء التي خلفها.
+  final DayPart part;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final c = ref.watch(familyChallengeProvider).valueOrNull;
     if (c == null) return const SizedBox.shrink();
-    final fg = dark ? AppColors.cream : AppColors.navy;
+    final dark = WorldSky.isDark(part);
+    final fg = WorldSky.ink(part);
     final title = c.kids > 1 ? 'تحدّي الأسرة هذا الأسبوع' : 'تحدّي الأسبوع';
     final status = c.reached
         ? 'ما شاء الله! حقّقتم هدف الأسبوع'
@@ -675,7 +683,7 @@ class FamilyChallengeCard extends ConsumerWidget {
       margin: const EdgeInsets.only(bottom: 16),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: dark ? Colors.white.withValues(alpha: 0.07) : Colors.white,
+        color: dark ? WorldSky.glass(part) : Colors.white,
         borderRadius: BorderRadius.circular(22),
         border: Border.all(color: AppColors.gold.withValues(alpha: 0.45)),
       ),
@@ -697,9 +705,8 @@ class FamilyChallengeCard extends ConsumerWidget {
                 GlossyBar(
                     value: c.fraction,
                     height: 12,
-                    track: dark
-                        ? Colors.white.withValues(alpha: 0.12)
-                        : const Color(0xFFEBDDBE)),
+                    color: WorldSky.fill(part),
+                    track: WorldSky.track(part)),
                 const SizedBox(height: 6),
                 Text(status, style: TextStyle(color: fg)),
               ],

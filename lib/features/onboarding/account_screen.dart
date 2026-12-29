@@ -212,8 +212,8 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
               Text(_error!,
                   key: const Key('account_error'),
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
-                      color: AppColors.terracotta, fontSize: 16)),
+                  style:
+                      const TextStyle(color: AppColors.warning, fontSize: 16)),
             ],
             if (_info != null) ...[
               const SizedBox(height: 10),

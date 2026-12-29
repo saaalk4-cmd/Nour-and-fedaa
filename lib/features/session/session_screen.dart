@@ -270,7 +270,7 @@ class _LessonTile extends ConsumerWidget {
             size: disc)
         : locked
             ? _StateDisc(
-                color: const Color(0xFFB9B2A5),
+                color: AppColors.locked,
                 icon: Icons.lock_rounded,
                 label: 'مقفول',
                 size: disc)

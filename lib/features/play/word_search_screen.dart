@@ -758,12 +758,10 @@ class _LevelChip extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   for (var s = 1; s <= 3; s++)
-                    s <= stars
-                        ? const Icon3D('star', size: 13)
-                        : Icon(Icons.star_rounded,
-                            size: 13,
-                            color: (selected ? Colors.white : AppColors.navy)
-                                .withValues(alpha: 0.25)),
+                    StarMark(
+                        won: s <= stars,
+                        size: 13,
+                        empty: selected ? Colors.white : null),
                 ],
               ),
             ],
@@ -801,7 +799,7 @@ class _DonePanel extends StatelessWidget {
               key: const Key('ws_again'),
               icon: Icons.refresh_rounded,
               label: 'شبكة جديدة',
-              color: const Color(0xFFE0628A),
+              color: AppColors.pink,
               onTap: onAgain,
             ),
             if (onHarder != null) ...[

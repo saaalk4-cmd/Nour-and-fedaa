@@ -139,11 +139,15 @@ class IconBubble extends StatelessWidget {
     required this.child,
     required this.color,
     this.size = 56,
+    this.shine = 0.18,
   });
 
   final Widget child;
   final Color color;
   final double size;
+
+  /// كم يفتح اللون عند لمعته. وصفر لرقم أو حرف أبيض: كان يبهت فيها.
+  final double shine;
 
   @override
   Widget build(BuildContext context) => Container(
@@ -155,7 +159,7 @@ class IconBubble extends StatelessWidget {
           gradient: RadialGradient(
             center: const Alignment(-0.35, -0.45),
             radius: 0.9,
-            colors: [shade(color, 0.18), color, shade(color, -0.1)],
+            colors: [shade(color, shine), color, shade(color, -0.1)],
             stops: const [0, 0.6, 1],
           ),
           boxShadow: [
@@ -406,14 +410,15 @@ class GlossyBar extends StatelessWidget {
     super.key,
     required this.value,
     this.height = 14,
-    this.color = AppColors.gold,
-    this.track = const Color(0x33FFFFFF),
+    this.color = AppColors.deepGold,
+    this.track = AppColors.track,
   });
 
   final double value;
   final double height;
-  final Color color;
-  final Color track;
+
+  /// ما امتلأ منه، وما بقي: لا يتشابهان، فلا يُظنّ الفارغ مليانًا.
+  final Color color, track;
 
   @override
   Widget build(BuildContext context) => TweenAnimationBuilder<double>(
@@ -425,6 +430,10 @@ class GlossyBar extends StatelessWidget {
           decoration: BoxDecoration(
             color: track,
             borderRadius: BorderRadius.circular(height),
+            border: Border.all(
+                color: track == AppColors.track
+                    ? AppColors.navy.withValues(alpha: 0.14)
+                    : Colors.white.withValues(alpha: 0.35)),
           ),
           alignment: AlignmentDirectional.centerStart,
           child: FractionallySizedBox(

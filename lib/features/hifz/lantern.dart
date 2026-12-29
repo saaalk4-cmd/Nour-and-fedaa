@@ -6,7 +6,7 @@ import '../../core/widgets/tactile.dart';
 import '../../domain/hifz_sky.dart';
 
 /// أخضر الختم وأشرطة الحفظ.
-const hifzGreen = Color(0xFF3FB27C);
+const hifzGreen = Color(0xFF2A9160);
 
 /// فانوس سورة في «سماء حفظي»: نوره بقدر [SurahLight.glow]، وعليه ختم الحفظ
 /// الأخضر إن وضعه ولي الأمر، وعلامة 🔁 إن حان وقت مراجعتها. يزيد النور بحركة.

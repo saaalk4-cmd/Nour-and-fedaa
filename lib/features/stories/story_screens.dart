@@ -743,11 +743,11 @@ class _ReadAloudToggle extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(on ? Icons.volume_up_rounded : Icons.volume_off_rounded,
-                    size: 20, color: on ? Colors.white : _ink),
+                    size: 20, color: _ink),
                 const SizedBox(width: 6),
                 Text('اقرأ لي',
-                    style: TextStyle(
-                        color: on ? Colors.white : _ink,
+                    style: const TextStyle(
+                        color: _ink,
                         fontSize: 15,
                         fontWeight: FontWeight.w800)),
               ],
@@ -1163,7 +1163,7 @@ class _EndView extends StatelessWidget {
           Text(story.source,
               textAlign: TextAlign.center,
               style:
-                  TextStyle(color: _ink.withValues(alpha: 0.55), fontSize: 13)),
+                  TextStyle(color: _ink.withValues(alpha: 0.75), fontSize: 13)),
           _NextStory(story: story),
           const SizedBox(height: 18),
           Tactile(
@@ -1243,7 +1243,7 @@ class _NextStory extends ConsumerWidget {
                 ),
               ),
               const Icon(Icons.arrow_forward_rounded,
-                  color: AppColors.gold, size: 28),
+                  color: AppColors.deepGold, size: 28),
             ],
           ),
         ),

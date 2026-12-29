@@ -4,18 +4,16 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_theme.dart';
 
-/// لون كل قسم في الدروس: الخلفية بتاخد درجة فاتحة منه، فكل قسم له إحساسه.
+/// لون كل قسم في الدروس كبلاطته في الرئيسية: شريط الدرس به، والخلفية درجة فاتحة منه.
 Color sectionAccent(String? section) {
   final s = (section ?? '').replaceFirst('t_', '');
   return switch (s) {
     'reward' => AppColors.gold,
-    'quran' || 'listen' => AppColors.teal,
-    'arabic' || 'letters' => const Color(0xFFF29E38),
-    'akhlaq' || 'adab' => AppColors.rose,
-    'prayer' || 'salah' => const Color(0xFF4A90D9),
-    'adhkar' => const Color(0xFF8E6FD8),
-    'aqeedah' || 'know' => const Color(0xFF3FA796),
-    'ramadan' => const Color(0xFF7C5CC4),
+    'quran' || 'listen' => AppColors.emerald,
+    'arabic' || 'letters' => AppColors.orange,
+    'prayer' || 'salah' => AppColors.blue,
+    'adhkar' => AppColors.pink,
+    'aqeedah' || 'know' || 'ramadan' => AppColors.violet,
     _ => AppColors.leaf,
   };
 }

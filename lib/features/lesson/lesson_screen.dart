@@ -11,6 +11,7 @@ import '../../core/widgets/celebration.dart';
 import '../../core/widgets/more_below.dart';
 import '../../core/widgets/paused_content.dart';
 import '../../core/widgets/read_along_text.dart';
+import '../../core/widgets/stars_won.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/text_fit.dart';
 import '../../core/widgets/when_ready.dart';
@@ -278,7 +279,6 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner>
                     color: sectionAccent(lessonArt(
                         section: widget.lesson.section,
                         sourceType: widget.lesson.sourceType)),
-                    track: const Color(0xFFF1E7D3),
                   ),
                 ),
               ),
@@ -320,13 +320,7 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner>
               for (var i = 0; i < times; i++)
                 Padding(
                   padding: const EdgeInsets.all(6),
-                  child: Icon(
-                    i < _repeats
-                        ? Icons.star_rounded
-                        : Icons.star_border_rounded,
-                    size: 40,
-                    color: AppColors.gold,
-                  ),
+                  child: StarMark(won: i < _repeats, size: 40),
                 ),
             ],
           ),
@@ -414,8 +408,7 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner>
                   delayMs: 150 * i,
                   child: _StarChime(
                     delayMs: 350 + 150 * i,
-                    child: const Icon(Icons.star_rounded,
-                        size: 64, color: AppColors.gold),
+                    child: const StarMark(won: true, size: 64),
                   ),
                 ),
             ],
@@ -476,7 +469,7 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner>
   }) =>
       Tactile(
         tapKey: key,
-        color: onTap == null ? const Color(0xFFB9B4AA) : AppColors.terracotta,
+        color: onTap == null ? const Color(0xFF968F80) : AppColors.terracotta,
         radius: 80,
         depth: 8,
         padding: EdgeInsets.zero,
@@ -647,7 +640,7 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner>
                 ? EmojiOrText('⭐', size: 34)
                 : WholeWords('أحسنت!',
                     style: t.headlineSmall!.copyWith(
-                        color: shade(AppColors.leaf, -0.2),
+                        color: const Color(0xFF2E7D32),
                         fontWeight: FontWeight.w800)),
             action: _nextButton(compact: true),
             tip: tip == null ? null : _tipLine(tip, t),

@@ -93,7 +93,7 @@ class PlayCorner extends StatelessWidget {
         children: [
           Text('أ ب',
               style: TextStyle(
-                  color: Color(0xFF3B8BDB),
+                  color: AppColors.blue,
                   fontSize: 38,
                   height: 1.1,
                   fontWeight: FontWeight.w800)),

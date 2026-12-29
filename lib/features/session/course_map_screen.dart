@@ -120,7 +120,6 @@ class _MapBody extends ConsumerWidget {
                     value: p.total == 0 ? 0 : p.completed / p.total,
                     height: 14,
                     color: AppColors.leaf,
-                    track: const Color(0xFFEDE6D6),
                   ),
                 ],
               ),
@@ -337,22 +336,23 @@ class _LandBanner extends StatelessWidget {
           children: [
             Positioned.fill(child: ColoredBox(color: land.tint)),
             Positioned.fill(child: art),
+            // المقفلة أبهت، والظل فوقها: كان يبهت معها ما يُكتب عليه.
+            if (locked)
+              Positioned.fill(
+                  child:
+                      ColoredBox(color: Colors.white.withValues(alpha: 0.15))),
             const Positioned.fill(
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
-                    stops: [0.3, 1],
+                    stops: [0.2, 0.85],
                     colors: [Color(0x000E1630), Color(0xD90E1630)],
                   ),
                 ),
               ),
             ),
-            if (locked)
-              Positioned.fill(
-                  child:
-                      ColoredBox(color: Colors.white.withValues(alpha: 0.15))),
             Padding(
               padding: const EdgeInsets.all(10),
               child: Column(
@@ -399,8 +399,8 @@ class _LandBanner extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text('الوحدة ${displayDigits(unit)}',
-                              style: TextStyle(
-                                  color: Colors.white.withValues(alpha: 0.85),
+                              style: const TextStyle(
+                                  color: Colors.white,
                                   fontSize: 14,
                                   fontWeight: FontWeight.w700)),
                           Text(title,
@@ -572,7 +572,7 @@ class _SessionDot extends ConsumerWidget {
     final (bg, fg) = switch (state) {
       SessionState.done => (AppColors.leaf, Colors.white),
       SessionState.current => (AppColors.terracotta, Colors.white),
-      SessionState.locked => (const Color(0xFFE6E1D8), const Color(0xFF9A9486)),
+      SessionState.locked => (const Color(0xFFE6E1D8), AppColors.locked),
     };
     final label = switch (state) {
       SessionState.done => 'الحصة ${session.n}، مكتملة',

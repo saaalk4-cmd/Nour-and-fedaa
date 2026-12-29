@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/theme/app_theme.dart';
 import '../../data/repositories/settings_repository.dart';
 
 class AppSection {
@@ -37,18 +38,18 @@ class AppSection {
 /// أقسام المحتوى (الفئات الأكبر من البراعم).
 const appSections = <AppSection>[
   AppSection(SectionIds.quran, '📖', 'قرآني', Color(0xFF1F3A5F),
-      icon: 'quran', tile: Color(0xFF14A08F)),
+      icon: 'quran', tile: AppColors.emerald),
   AppSection(SectionIds.prayer, '🕌', 'صلاتي', Color(0xFFCC6E4C),
-      icon: 'prayer', tile: Color(0xFF3B8BDB)),
+      icon: 'prayer', tile: AppColors.blue),
   AppSection(
       SectionIds.aqeedah, '🌙', 'ما لا يسع الطفل جهله', Color(0xFF4E7D6B),
-      icon: 'aqeedah', tile: Color(0xFF8662CF)),
+      icon: 'aqeedah', tile: AppColors.violet),
   AppSection(SectionIds.arabic, '🔤', 'عربيتي', Color(0xFF3F5F9E),
-      icon: 'arabic', tile: Color(0xFFEE9530)),
+      icon: 'arabic', tile: AppColors.orange),
   AppSection(SectionIds.adhkar, '🤲', 'أذكاري', Color(0xFF7A6BB0),
-      icon: 'adhkar', tile: Color(0xFFE0628A)),
+      icon: 'adhkar', tile: AppColors.pink),
   AppSection(SectionIds.akhlaq, '🌿', 'أخلاقي', Color(0xFF5F8F4E),
-      icon: 'akhlaq', tile: Color(0xFF55AE3F)),
+      icon: 'akhlaq', tile: AppColors.leaf),
 ];
 
 /// بلاطات البراعم (2–4): وحدات المنهج الصغيرة.

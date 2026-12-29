@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:buraq/core/theme/app_theme.dart';
+import 'package:buraq/core/widgets/tactile.dart';
 import 'package:buraq/data/db/app_database.dart';
 import 'package:buraq/data/models/child.dart';
 import 'package:buraq/data/providers.dart';
@@ -143,7 +144,7 @@ void main() {
       ),
     ));
     await t.pumpAndSettle();
-    (String, double?) track(String id) {
+    (String, double) track(String id) {
       final f = find.byKey(Key('track_$id'));
       return (
         t
@@ -151,8 +152,8 @@ void main() {
                 of: f, matching: find.byKey(const Key('track_percent'))))
             .data!,
         t
-            .widget<LinearProgressIndicator>(find.descendant(
-                of: f, matching: find.byType(LinearProgressIndicator)))
+            .widget<GlossyBar>(
+                find.descendant(of: f, matching: find.byType(GlossyBar)))
             .value
       );
     }

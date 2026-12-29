@@ -196,38 +196,6 @@ class _BouncyState extends State<Bouncy> {
       );
 }
 
-/// شريط تقدّم يمتلئ بحركة عند ظهوره أو تغيّره.
-class AnimatedBar extends StatelessWidget {
-  const AnimatedBar({
-    super.key,
-    required this.value,
-    this.minHeight = 8,
-    this.color = AppColors.gold,
-    this.background = const Color(0xFFEBDDBE),
-  });
-
-  final double value;
-  final double minHeight;
-  final Color color;
-  final Color background;
-
-  @override
-  Widget build(BuildContext context) => TweenAnimationBuilder<double>(
-        tween: Tween(begin: 0, end: value.clamp(0, 1).toDouble()),
-        duration: const Duration(milliseconds: 900),
-        curve: Curves.easeOutCubic,
-        builder: (_, v, __) => ClipRRect(
-          borderRadius: BorderRadius.circular(minHeight),
-          child: LinearProgressIndicator(
-            value: v,
-            minHeight: minHeight,
-            backgroundColor: background,
-            color: color,
-          ),
-        ),
-      );
-}
-
 /// أوضاع الفانوس: يلوّح (الافتراضي)، يحتفل، ينام، يفكّر.
 enum MascotPose {
   wave('assets/brand/mascot.png', 'assets/brand/mascot_blink.png'),

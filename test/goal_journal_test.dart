@@ -199,10 +199,14 @@ void main() {
               understood: 'خاطرة',
               act: ''))
           .encode();
-    await t.pumpWidget(app(const Material(child: TeenGrowthCards()), s));
+    await t.pumpWidget(
+        app(Material(child: ListView(children: const [TeenGrowthCards()])), s));
     await settle(t);
     expect(find.text('2 من 10'), findsOneWidget);
     expect(find.text('خاطرة واحدة'), findsOneWidget);
+    // متجاورتان بطول واحد، وإن كان لواحدة منهما شريط.
+    expect(t.getSize(find.byKey(const Key('open_goal'))).height,
+        t.getSize(find.byKey(const Key('open_tadabbur'))).height);
     expect(AgeBand.murahiqun.minAge, 12);
   });
 }

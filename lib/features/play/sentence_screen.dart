@@ -45,7 +45,7 @@ String _levelIcon(SentenceLevel l) => switch (l) {
 
 const _paper = Color(0xFFEEF4FF);
 const _indigo = Color(0xFF4F6BD8);
-const _green = Color(0xFF55AE3F);
+const _green = AppColors.leaf;
 const _edge = Color(0xFFC3D3F2);
 
 /// مدخل «رتّب الجملة» في قسم العربية لمن يقرأ.
@@ -859,12 +859,10 @@ class _LevelChip extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   for (var s = 1; s <= 3; s++)
-                    s <= stars
-                        ? const Icon3D('star', size: 14)
-                        : Icon(Icons.star_rounded,
-                            size: 14,
-                            color: (selected ? Colors.white : AppColors.navy)
-                                .withValues(alpha: 0.25)),
+                    StarMark(
+                        won: s <= stars,
+                        size: 14,
+                        empty: selected ? Colors.white : null),
                 ],
               ),
             ],
@@ -902,7 +900,7 @@ class _DonePanel extends StatelessWidget {
               key: const Key('sentence_again'),
               icon: Icons.refresh_rounded,
               label: 'جمل جديدة',
-              color: const Color(0xFFE0628A),
+              color: AppColors.pink,
               onTap: onAgain,
             ),
             if (onHarder != null) ...[

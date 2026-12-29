@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:buraq/core/theme/app_theme.dart';
+import 'package:buraq/core/widgets/stars_won.dart';
 import 'package:buraq/data/db/app_database.dart';
 import 'package:buraq/data/models/child.dart';
 import 'package:buraq/data/providers.dart';
@@ -114,16 +115,12 @@ void main() {
     await t.scrollUntilVisible(card, 200,
         scrollable: find.byType(Scrollable).first);
     expect(find.textContaining('ألعابي (2)'), findsOneWidget);
-    // نجوم ذهبية بعدد ما ناله في كل مستوى: 3 + 2.
-    final stars = find.descendant(
+    // نجوم بعدد ما ناله في كل مستوى: 3 + 2، وأربعة أماكن لم تُملأ بعد.
+    final stars = t.widgetList<StarMark>(find.descendant(
         of: find.byKey(const Key('my_game_wordsearch')),
-        matching: find.byIcon(Icons.star_rounded));
-    expect(stars, findsNWidgets(9));
-    final gold = t
-        .widgetList<Icon>(stars)
-        .where((i) => i.color == AppColors.gold)
-        .length;
-    expect(gold, 5);
+        matching: find.byType(StarMark)));
+    expect(stars.where((s) => s.won), hasLength(5));
+    expect(stars.where((s) => !s.won), hasLength(4));
     expect(
         find.descendant(
             of: find.byKey(const Key('my_game_trace')),

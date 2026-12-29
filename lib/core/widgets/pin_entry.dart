@@ -62,7 +62,7 @@ class _PinEntryState extends State<PinEntry> {
                   shape: BoxShape.circle,
                   color:
                       i < _value.length ? AppColors.gold : Colors.transparent,
-                  border: Border.all(color: AppColors.gold, width: 2.5),
+                  border: Border.all(color: AppColors.deepGold, width: 2.5),
                 ),
               ),
           ],
@@ -75,7 +75,7 @@ class _PinEntryState extends State<PinEntry> {
               : Text(
                   widget.error!,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(color: AppColors.terracotta),
+                  style: const TextStyle(color: AppColors.warning),
                 ),
         ),
         // لوحة الأرقام من اليمين للشمال: 1 على اليمين، والمسح تحت على الشمال.

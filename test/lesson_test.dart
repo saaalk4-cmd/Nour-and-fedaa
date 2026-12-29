@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:buraq/core/widgets/emoji3d.dart';
+import 'package:buraq/core/widgets/stars_won.dart';
 import 'package:buraq/data/lesson_audio.dart';
 import 'package:buraq/data/providers.dart';
 import 'package:buraq/domain/lesson.dart';
@@ -189,7 +190,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('finish_button')), findsOneWidget);
-    expect(find.byIcon(Icons.star_rounded), findsNWidgets(3));
+    expect(tester.widgetList<StarMark>(find.byType(StarMark)).map((s) => s.won),
+        [true, true, true]);
     // البراعم: فكرة لعب للوالدين في النهاية.
     expect(find.byKey(const Key('co_play_card')), findsOneWidget);
     await tester.ensureVisible(find.byKey(const Key('finish_button')));

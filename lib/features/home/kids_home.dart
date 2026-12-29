@@ -132,7 +132,7 @@ class KidsHome extends StatelessWidget {
                 const PrayerTodayCard(padding: EdgeInsets.only(top: 14)),
                 const PlayCorner(),
                 const SizedBox(height: 16),
-                FamilyChallengeCard(dark: dark),
+                FamilyChallengeCard(part: part),
                 _SectionsTitle('عالمي', color: ink),
                 const SizedBox(height: 10),
                 WorldGrid(
@@ -235,10 +235,7 @@ class _ContinueCard extends StatelessWidget {
                         height: 1.25,
                         fontWeight: FontWeight.w800)),
                 const SizedBox(height: 8),
-                GlossyBar(
-                    value: progress,
-                    height: 12,
-                    track: const Color(0xFFEBDDBE)),
+                GlossyBar(value: progress, height: 12),
               ],
             ),
           ),
