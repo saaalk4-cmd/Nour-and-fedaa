@@ -347,9 +347,16 @@ void main() {
     await outside('notifications');
     router.go('/parent/dashboard');
     final daily = find.byKey(const Key('reminder_daily'));
-    // ترك لوحته مفتوحة: من يفتح التطبيق بعده يُطلب منه الرمز.
+    // ترك لوحته مفتوحة: من يفتح التطبيق بعده يُطلب منه الرمز. والهاتف المشغول قد
+    // لا يكون أخفى التطبيق بعد ثانيتين، فيُترك أطول.
     await reach(t, daily);
-    await outside('away/2');
+    var hidden = false;
+    final leaving = AppLifecycleListener(onHide: () => hidden = true);
+    for (final seconds in [2, 10, 30]) {
+      if (!hidden) await outside('away/$seconds');
+    }
+    leaving.dispose();
+    expect(hidden, isTrue, reason: 'لم يختفِ التطبيق وقد تُرك نصف دقيقة');
     await typePin(t);
     await reach(t, daily);
     await tap(t, daily);
