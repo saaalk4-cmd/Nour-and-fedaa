@@ -9,6 +9,7 @@ import '../../core/feedback/sfx.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/emoji3d.dart';
+import '../../core/widgets/not_read.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/text_fit.dart';
 import '../../data/providers.dart';
@@ -89,10 +90,14 @@ class _GardenScreenState extends ConsumerState<GardenScreen> {
     final kept = ref.watch(savedForChildProvider(GardenWorld.key));
     const sky = Color(0xFFBFE3F5);
     // ما بقي من النجوم يُعرف من الحديقة، فننتظرها.
-    if (_world == null && kept.isLoading) {
-      return const Scaffold(
+    if (_world == null && kept.unread) {
+      return Scaffold(
         backgroundColor: sky,
-        body: Center(child: CircularProgressIndicator()),
+        appBar: AppBar(
+          backgroundColor: Colors.transparent,
+          surfaceTintColor: Colors.transparent,
+        ),
+        body: NotYet([kept]),
       );
     }
     final (child, saved) = kept.valueOrNull ?? (null, null);

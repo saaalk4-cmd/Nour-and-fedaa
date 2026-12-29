@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../data/db/app_database.dart';
 import '../../data/providers.dart';
 import 'day_watch.dart';
 
@@ -33,6 +34,9 @@ class _UsageTrackerState extends ConsumerState<UsageTracker>
   /// الطفل واليوم اللذان قُرئ وقتهما.
   (int?, DateTime)? _loadedFor;
 
+  /// من وقته ما لم يجد مكانًا على الهاتف بعد: يُحسب من يومه، ويُحفظ حين يجده.
+  int _unsaved = 0;
+
   @override
   void initState() {
     super.initState();
@@ -56,9 +60,14 @@ class _UsageTrackerState extends ConsumerState<UsageTracker>
     final id = ref.read(selectedChildIdProvider);
     if (id == null || !_resumed || ref.read(usagePauseProvider).active) return;
     final repo = ref.read(usageRepositoryProvider);
-    final secs = widget.secondsPerTick ?? widget.tick.inSeconds;
-    await repo.add(id, secs);
-    final today = await repo.secondsOn(id, DateTime.now());
+    final secs = _unsaved + (widget.secondsPerTick ?? widget.tick.inSeconds);
+    _unsaved = 0;
+    try {
+      await AppDatabase.quietly(() => repo.add(id, secs));
+    } on DatabaseException {
+      _unsaved = secs;
+    }
+    final today = await repo.secondsOn(id, DateTime.now()) + _unsaved;
     if (mounted) ref.read(todaySecondsProvider.notifier).state = today;
   }
 
@@ -66,6 +75,7 @@ class _UsageTrackerState extends ConsumerState<UsageTracker>
     final which = (id, day);
     if (which == _loadedFor) return;
     _loadedFor = which;
+    _unsaved = 0;
     if (id == null) {
       ref.read(todaySecondsProvider.notifier).state = 0;
       return;

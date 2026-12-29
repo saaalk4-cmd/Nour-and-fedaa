@@ -1,7 +1,12 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart' show ValueNotifier;
 import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart';
 
 import '../sync/cloud_id.dart';
+
+export 'package:sqflite/sqflite.dart' show DatabaseException;
 
 /// قاعدة البيانات المحلية (تعمل بدون إنترنت).
 class AppDatabase {
@@ -14,22 +19,47 @@ class AppDatabase {
     return _db ??= await _open();
   }
 
+  /// كم مرة لم يُحفظ ما فعله الطفل أو ولي أمره، وهاتف امتلأت ذاكرته هو السبب
+  /// غالبًا. يقوله لهما `SaveNotice`.
+  final notSaved = ValueNotifier(0);
+
+  /// كل ما يُحفظ يمر من هنا، فلا يضيع شيء بلا خبر. ومن طلب الحفظ يصله الخطأ أيضًا.
+  Future<T> save<T>(Future<T> Function(Database db) write) async {
+    try {
+      return await write(await database);
+    } on DatabaseException {
+      if (Zone.current[_quiet] == null) notSaved.value++;
+      rethrow;
+    }
+  }
+
+  /// ما يُحفظ في [work] لم يطلبه أحد، كعدّ الوقت: لا خبر عنه إن لم يُحفظ.
+  static Future<T> quietly<T>(Future<T> Function() work) =>
+      runZoned(work, zoneValues: {_quiet: true});
+
+  static const _quiet = #quietly;
+
   /// يمسح كل البيانات المحلية (عند حذف الحساب).
   Future<void> wipe() async {
-    final db = await database;
-    await db.transaction((txn) async {
-      for (final t in [
-        'review',
-        'placement',
-        'usage_log',
-        'badges',
-        'progress',
-        'children',
-        'settings',
-      ]) {
-        await txn.delete(t);
-      }
-    });
+    try {
+      await (await database).transaction((txn) async {
+        for (final t in [
+          'review',
+          'placement',
+          'usage_log',
+          'badges',
+          'progress',
+          'children',
+          'settings',
+        ]) {
+          await txn.delete(t);
+        }
+      });
+    } on DatabaseException {
+      // الحذف نفسه يحتاج إلى مكان لا يجده في هاتف ممتلئ، وحذف الملف كله لا يحتاج.
+      await close();
+      await deleteDatabase(await _path);
+    }
   }
 
   /// يغلق الاتصال (للاختبارات).
@@ -38,15 +68,15 @@ class AppDatabase {
     _db = null;
   }
 
-  Future<Database> _open() async {
-    final dir = await getDatabasesPath();
-    return openDatabase(
-      p.join(dir, 'buraq.db'),
-      version: 8,
-      onCreate: _onCreate,
-      onUpgrade: _onUpgrade,
-    );
-  }
+  static Future<String> get _path async =>
+      p.join(await getDatabasesPath(), 'buraq.db');
+
+  Future<Database> _open() async => openDatabase(
+        await _path,
+        version: 8,
+        onCreate: _onCreate,
+        onUpgrade: _onUpgrade,
+      );
 
   Future<void> _onCreate(Database db, int version) async {
     await _createChildren(db);

@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 import '../core/widgets/day_watch.dart';
+import 'db/app_database.dart';
 import 'models/child.dart';
 import 'models/parent_account.dart';
 import 'repositories/account_repository.dart';
@@ -65,6 +66,15 @@ extension AppOfScreen on WidgetRef {
       ProviderScope.containerOf(context, listen: false);
 }
 
+extension ReadAgain on ProviderContainer {
+  /// كل ما تعذّرت قراءته يُقرأ من جديد: ما تعرضه الصفحة، وما يعتمد عليه.
+  void readAgain() {
+    for (final e in getAllProviderElements().toList()) {
+      if (read(e.origin) case AsyncValue(hasError: true)) invalidate(e.origin);
+    }
+  }
+}
+
 final childRepositoryProvider = Provider((_) => ChildRepository());
 final settingsRepositoryProvider = Provider((_) => SettingsRepository());
 final lessonRepositoryProvider = Provider((_) => LessonRepository());
@@ -119,6 +129,10 @@ final savedForChildProvider =
 /// بعد كم دقيقة يتوقف «ركن الاستماع» وحده: آخر ما اختير.
 final listeningMinutesProvider = screenData<int>(
     (ref) => ref.watch(settingsRepositoryProvider).listeningMinutes());
+
+/// هل بقي على الهاتف مكان يُحفظ فيه ما يفعله الأطفال؟
+final hasRoomProvider =
+    screenData<bool>((ref) => ref.watch(settingsRepositoryProvider).hasRoom());
 
 final sectionStatesProvider = FutureProvider<Map<String, bool>>(
   (ref) => ref.watch(settingsRepositoryProvider).sectionStates(),
@@ -547,7 +561,8 @@ Future<void> flushReports(Ref ref) async {
   final sync = ref.read(syncServiceProvider);
   if (sync == null) return;
   try {
-    await ref.read(reportRepositoryProvider).flush(sync.store, sync.uid);
+    await AppDatabase.quietly(
+        () => ref.read(reportRepositoryProvider).flush(sync.store, sync.uid));
   } catch (_) {/* يُعاد عند الفتح التالي */}
 }
 
@@ -563,9 +578,8 @@ Future<void> refreshContentPause(Ref ref) async {
   if (sync == null) return;
   try {
     final before = await ref.read(contentPauseProvider.future);
-    final now = await ref
-        .read(contentPauseRepositoryProvider)
-        .refresh(sync.store)
+    final now = await AppDatabase.quietly(
+            () => ref.read(contentPauseRepositoryProvider).refresh(sync.store))
         .timeout(const Duration(seconds: 8));
     if (now.key != before.key) ref.invalidate(contentPauseProvider);
   } catch (_) {/* يُعاد عند الفتح التالي */}
@@ -629,5 +643,5 @@ Future<void> _keepHifzText(Ref ref) async {
   for (final n in (await ref.read(hifzRepositoryProvider).index()).order) {
     await ref.read(quranSourceProvider).surah(n);
   }
-  await settings.write(key, kQuranReciter);
+  await AppDatabase.quietly(() => settings.write(key, kQuranReciter));
 }

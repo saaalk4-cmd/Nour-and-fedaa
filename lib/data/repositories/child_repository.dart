@@ -18,36 +18,31 @@ class ChildRepository {
   }
 
   /// يحفظ طفلًا جديدًا ويعيد معرّفه.
-  Future<int> add(ChildDraft draft, {AgeBand? bandOverride}) async {
+  Future<int> add(ChildDraft draft, {AgeBand? bandOverride}) {
     assert(draft.isComplete);
-    final db = await AppDatabase.instance.database;
-    return db.insert('children', {
-      'nickname': draft.nickname.trim(),
-      'avatar': draft.avatar,
-      'birth_year': draft.birthYear,
-      'birth_month': draft.birthMonth,
-      'band_override': bandOverride?.name,
-      'cloud_id': newCloudId(),
-    });
+    return AppDatabase.instance.save((db) => db.insert('children', {
+          'nickname': draft.nickname.trim(),
+          'avatar': draft.avatar,
+          'birth_year': draft.birthYear,
+          'birth_month': draft.birthMonth,
+          'band_override': bandOverride?.name,
+          'cloud_id': newCloudId(),
+        }));
   }
 
   /// تغيير الفئة يدويًا يرجّع الطفل لأول مستوى فيها، إلا إن حُدّد [level].
-  Future<void> setBand(int id, AgeBand? band, {CourseLevel? level}) async {
-    final db = await AppDatabase.instance.database;
-    await db.update(
-      'children',
-      {'band_override': band?.name, 'course_level': level?.key},
-      where: 'id = ?',
-      whereArgs: [id],
-    );
-  }
+  Future<void> setBand(int id, AgeBand? band, {CourseLevel? level}) =>
+      AppDatabase.instance.save((db) => db.update(
+            'children',
+            {'band_override': band?.name, 'course_level': level?.key},
+            where: 'id = ?',
+            whereArgs: [id],
+          ));
 
   /// ينقل الطفل لمستوى منهج (بعد ما يخلّص اللي قبله).
-  Future<void> setCourseLevel(int id, CourseLevel level) async {
-    final db = await AppDatabase.instance.database;
-    await db.update('children', {'course_level': level.key},
-        where: 'id = ?', whereArgs: [id]);
-  }
+  Future<void> setCourseLevel(int id, CourseLevel level) => AppDatabase.instance
+      .save((db) => db.update('children', {'course_level': level.key},
+          where: 'id = ?', whereArgs: [id]));
 
   Future<int> completedLessons(int childId) async {
     final db = await AppDatabase.instance.database;
@@ -68,48 +63,46 @@ class ChildRepository {
   }
 
   /// يحذف الطفل وكل بياناته المرتبطة.
-  Future<void> delete(int id) async {
-    final db = await AppDatabase.instance.database;
-    await db.transaction((txn) async {
-      for (final t in [
-        'progress',
-        'badges',
-        'usage_log',
-        'placement',
-        'review'
-      ]) {
-        await txn.delete(t, where: 'child_id = ?', whereArgs: [id]);
-      }
-      // بيانات الطفل في الإعدادات: هدفه، دفتر تدبّره، القاعدة النورانية،
-      // حديقته، كتاب تلوينه، دفتر حروفه، نجوم الذاكرة والبالونات والكلمات والجمل
-      // والكلمات المخفية، قصصه، سجل صلواته،
-      // أعماله في المناسبات، آخر فئة رآها، أيام تدرّبه على السور، أسئلته لولي
-      // أمره، سجل رمضان.
-      // «_» في LIKE تطابق أي حرف، فنهرّبها كي لا يمسح الطفل 1 سجل الطفل 12.
-      await txn.delete('settings',
-          where:
-              r"key IN (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) OR key LIKE ? ESCAPE '\'",
-          whereArgs: [
-            'goal_$id',
-            'tadabbur_$id',
-            'qaida_$id',
-            'garden_$id',
-            'coloring_$id',
-            'trace_$id',
-            'memory_$id',
-            'balloons_$id',
-            'words_$id',
-            'sentences_$id',
-            'wordsearch_$id',
-            'stories_$id',
-            'prayers_$id',
-            'occasions_$id',
-            'band_seen_$id',
-            'hifz_$id',
-            'ask_$id',
-            'ramadan\\_log\\_$id\\_%',
-          ]);
-      await txn.delete('children', where: 'id = ?', whereArgs: [id]);
-    });
-  }
+  Future<void> delete(int id) =>
+      AppDatabase.instance.save((db) => db.transaction((txn) async {
+            for (final t in [
+              'progress',
+              'badges',
+              'usage_log',
+              'placement',
+              'review'
+            ]) {
+              await txn.delete(t, where: 'child_id = ?', whereArgs: [id]);
+            }
+            // بيانات الطفل في الإعدادات: هدفه، دفتر تدبّره، القاعدة النورانية،
+            // حديقته، كتاب تلوينه، دفتر حروفه، نجوم الذاكرة والبالونات والكلمات والجمل
+            // والكلمات المخفية، قصصه، سجل صلواته،
+            // أعماله في المناسبات، آخر فئة رآها، أيام تدرّبه على السور، أسئلته لولي
+            // أمره، سجل رمضان.
+            // «_» في LIKE تطابق أي حرف، فنهرّبها كي لا يمسح الطفل 1 سجل الطفل 12.
+            await txn.delete('settings',
+                where:
+                    r"key IN (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) OR key LIKE ? ESCAPE '\'",
+                whereArgs: [
+                  'goal_$id',
+                  'tadabbur_$id',
+                  'qaida_$id',
+                  'garden_$id',
+                  'coloring_$id',
+                  'trace_$id',
+                  'memory_$id',
+                  'balloons_$id',
+                  'words_$id',
+                  'sentences_$id',
+                  'wordsearch_$id',
+                  'stories_$id',
+                  'prayers_$id',
+                  'occasions_$id',
+                  'band_seen_$id',
+                  'hifz_$id',
+                  'ask_$id',
+                  'ramadan\\_log\\_$id\\_%',
+                ]);
+            await txn.delete('children', where: 'id = ?', whereArgs: [id]);
+          }));
 }

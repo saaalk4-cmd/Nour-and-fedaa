@@ -40,10 +40,8 @@ class SettingsRepository {
 
   Future<void> write(String key, String value) => _set(key, value);
 
-  Future<void> remove(String key) async {
-    final db = await AppDatabase.instance.database;
-    await db.delete('settings', where: 'key = ?', whereArgs: [key]);
-  }
+  Future<void> remove(String key) =>
+      AppDatabase.instance.save((db) => _put(db, key, null));
 
   Future<String?> _get(String key) async {
     final db = await AppDatabase.instance.database;
@@ -51,14 +49,23 @@ class SettingsRepository {
     return rows.isEmpty ? null : rows.first['value'] as String;
   }
 
-  Future<void> _set(String key, String value) async {
-    final db = await AppDatabase.instance.database;
-    await db.insert(
-      'settings',
-      {'key': key, 'value': value},
-      conflictAlgorithm: ConflictAlgorithm.replace,
-    );
-  }
+  Future<void> _set(String key, String value) =>
+      AppDatabase.instance.save((db) => _put(db, key, value));
+
+  /// معًا أو لا شيء منها: لا يبقى نصفها إن امتلأ الهاتف في أثنائها.
+  Future<void> _setAll(Map<String, String?> values) =>
+      AppDatabase.instance.save((db) => db.transaction((txn) async {
+            for (final MapEntry(:key, :value) in values.entries) {
+              await _put(txn, key, value);
+            }
+          }));
+
+  /// وما قيمته null يُحذف.
+  static Future<void> _put(DatabaseExecutor db, String key, String? value) =>
+      value == null
+          ? db.delete('settings', where: 'key = ?', whereArgs: [key])
+          : db.insert('settings', {'key': key, 'value': value},
+              conflictAlgorithm: ConflictAlgorithm.replace);
 
   // ---------- PIN ----------
 
@@ -68,9 +75,9 @@ class SettingsRepository {
     final salt = base64Url.encode(
       List<int>.generate(16, (_) => Random.secure().nextInt(256)),
     );
-    await _set('pin_salt', salt);
-    await _set('pin_hash', _hash(pin, salt));
-    await remove(_tries);
+    await _setAll(
+        {'pin_salt': salt, 'pin_hash': _hash(pin, salt), _tries: null});
+    _unsaved = null;
   }
 
   /// هل هو رمز ولي الأمر؟ لا يُقبل شيء حتى يمضي [pinWait].
@@ -79,20 +86,49 @@ class SettingsRepository {
     final salt = await _get('pin_salt');
     final hash = await _get('pin_hash');
     if (salt == null || hash == null) return false;
-    if (_hash(pin, salt) == hash) {
-      await remove(_tries);
-      return true;
+    final right = _hash(pin, salt) == hash;
+    final before = await _wrongTries();
+    if (!right) {
+      await _keepTries(PinTries((before?.wrong ?? 0) + 1, PinTries.now()));
+    } else if (before != null) {
+      await _keepTries(null);
     }
-    final before = PinTries.decode(await _get(_tries))?.wrong ?? 0;
-    await _set(_tries, PinTries(before + 1, PinTries.now()).encode());
-    return false;
+    return right;
   }
 
   /// كم بقي حتى المحاولة التالية، بعد رموز خاطئة كثيرة.
   Future<Duration> pinWait() async =>
-      PinTries.decode(await _get(_tries))?.left ?? Duration.zero;
+      (await _wrongTries())?.left ?? Duration.zero;
 
   static const _tries = 'pin_tries';
+
+  /// هل بقي على الهاتف مكان يُحفظ فيه شيء؟
+  Future<bool> hasRoom() async {
+    try {
+      await AppDatabase.quietly(() => write('room', '1'));
+      return true;
+    } on DatabaseException {
+      return false;
+    }
+  }
+
+  /// العدّ الذي لم يجد مكانًا على الهاتف، إلى أن يُغلق التطبيق: فلا يُرَدّ من يعرف
+  /// الرمز، ولا يُترك من يجرّب.
+  ({PinTries? tries})? _unsaved;
+
+  Future<PinTries?> _wrongTries() async => switch (_unsaved) {
+        (:final tries) => tries,
+        null => PinTries.decode(await _get(_tries)),
+      };
+
+  Future<void> _keepTries(PinTries? tries) async {
+    try {
+      await AppDatabase.quietly(() => _setAll({_tries: tries?.encode()}));
+      _unsaved = null;
+    } on DatabaseException {
+      _unsaved = (tries: tries);
+    }
+  }
 
   String _hash(String pin, String salt) =>
       sha256.convert(utf8.encode('$salt:$pin')).toString();
@@ -138,7 +174,7 @@ class SettingsRepository {
   }
 
   Future<void> setListeningMinutes(int minutes) =>
-      _set('listen_minutes', minutes.toString());
+      AppDatabase.quietly(() => _set('listen_minutes', minutes.toString()));
 
   // ---------- تذكيرات ولي الأمر ----------
 
@@ -148,11 +184,11 @@ class SettingsRepository {
         weekly: await _get('reminder_weekly') == '1',
       );
 
-  Future<void> setReminderSettings(ReminderSettings s) async {
-    await _set('reminder_daily', s.daily ? '1' : '0');
-    await _set('reminder_hour', s.hour.toString());
-    await _set('reminder_weekly', s.weekly ? '1' : '0');
-  }
+  Future<void> setReminderSettings(ReminderSettings s) => _setAll({
+        'reminder_daily': s.daily ? '1' : '0',
+        'reminder_hour': s.hour.toString(),
+        'reminder_weekly': s.weekly ? '1' : '0',
+      });
 
   // ---------- أصوات التفاعل ----------
 

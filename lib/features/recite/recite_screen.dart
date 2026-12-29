@@ -12,6 +12,7 @@ import '../../core/widgets/sound_ring.dart';
 import '../../core/widgets/stars_won.dart';
 import '../../core/feedback/sfx.dart';
 import '../../core/widgets/more_below.dart';
+import '../../core/widgets/not_read.dart';
 import '../../core/widgets/page_turner.dart';
 import '../../core/widgets/surah_missing.dart';
 import '../../core/widgets/system_bar.dart';
@@ -71,7 +72,7 @@ class ReciteSurahsScreen extends ConsumerWidget {
       ),
       body: surahs.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, __) => const Center(child: Text('تعذّر التحميل')),
+        error: (_, __) => const NotRead(),
         data: (list) => ListView(
           padding: const EdgeInsets.fromLTRB(20, 16, 20, 32)
               .clearOfSystemBar(context),

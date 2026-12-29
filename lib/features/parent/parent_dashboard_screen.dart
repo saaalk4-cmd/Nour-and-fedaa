@@ -7,6 +7,9 @@ import '../../core/feedback/sfx.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/chip_wrap.dart';
 import '../../core/widgets/emoji3d.dart';
+import '../../core/widgets/lantern_note.dart';
+import '../../core/widgets/not_read.dart';
+import '../../core/widgets/save_notice.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/when_ready.dart';
 import '../../data/models/child.dart';
@@ -69,6 +72,49 @@ final _childStatsProvider =
       due, child == null ? null : await _unfinished(ref, child));
 });
 
+/// ذاكرة الهاتف ممتلئة: خبر ثابت ما دامت كذلك، ويُسأل عنها كلما عاد ولي الأمر.
+class _RoomNote extends ConsumerStatefulWidget {
+  const _RoomNote();
+
+  @override
+  ConsumerState<_RoomNote> createState() => _RoomNoteState();
+}
+
+class _RoomNoteState extends ConsumerState<_RoomNote> {
+  late final AppLifecycleListener _phone;
+
+  @override
+  void initState() {
+    super.initState();
+    _phone =
+        AppLifecycleListener(onResume: () => ref.invalidate(hasRoomProvider));
+  }
+
+  @override
+  void dispose() {
+    _phone.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      ref.watch(hasRoomProvider).valueOrNull ?? true
+          ? const SizedBox.shrink()
+          : const Padding(
+              key: Key('no_room'),
+              padding: EdgeInsets.only(bottom: 12),
+              child: ParentCard(
+                child: NoteRow(
+                  SaveNotice.title,
+                  line: 'ذاكرة الهاتف ممتلئة على الأغلب، فلا يُحفظ ما يتعلّمه '
+                      'أطفالك ولا ما تغيّره هنا. أفرغ قليلًا منها ثم ارجع إلى '
+                      'التطبيق.',
+                  sign: SaveNotice.sign,
+                ),
+              ),
+            );
+}
+
 const _trackNames = {
   'quran': 'قرآني',
   'salah': 'صلاتي',
@@ -110,12 +156,21 @@ class _ParentDashboardScreenState extends ConsumerState<ParentDashboardScreen> {
     final limit = ref.watch(dailyLimitProvider).valueOrNull ??
         SettingsRepository.defaultDailyLimitMinutes;
 
+    const ground = Color(0xFFF4EEE2);
+    final bar = AppBar(title: const Text('لوحة ولي الأمر'));
+    if (children.hasError) {
+      return Scaffold(
+          backgroundColor: ground,
+          appBar: bar,
+          body: const NotRead(forParents: true));
+    }
     return Scaffold(
-      backgroundColor: const Color(0xFFF4EEE2),
-      appBar: AppBar(title: const Text('لوحة ولي الأمر')),
+      backgroundColor: ground,
+      appBar: bar,
       body: WhenReady(
           data: [
             childrenProvider,
+            hasRoomProvider,
             sectionStatesProvider,
             dailyLimitProvider,
             reminderSettingsProvider,
@@ -128,6 +183,7 @@ class _ParentDashboardScreenState extends ConsumerState<ParentDashboardScreen> {
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 32)
                 .clearOfSystemBar(context),
             children: [
+              const _RoomNote(),
               ParentCard(
                   child: ListTile(
                 key: const Key('parents_corner_tile'),
@@ -139,12 +195,11 @@ class _ParentDashboardScreenState extends ConsumerState<ParentDashboardScreen> {
                 onTap: () => context.push('/parent/about'),
               )),
               const ParentHeading('👨‍👩‍👧', 'الأطفال'),
-              children.when(
-                loading: () => const Center(child: CircularProgressIndicator()),
-                error: (_, __) => const Text('تعذّر تحميل البيانات'),
-                data: (list) => Column(
-                  children: [for (final c in list) _ChildCard(child: c)],
-                ),
+              Column(
+                children: [
+                  for (final c in children.valueOrNull ?? const <Child>[])
+                    _ChildCard(child: c)
+                ],
               ),
               OutlinedButton.icon(
                 key: const Key('add_child'),

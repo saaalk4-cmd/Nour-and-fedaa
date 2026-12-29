@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../core/widgets/chip_wrap.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../data/db/app_database.dart';
 import '../../data/providers.dart';
 import '../../data/repositories/report_repository.dart';
 
@@ -42,12 +43,17 @@ class _ReportDialogState extends ConsumerState<_ReportDialog> {
   Future<void> _send() async {
     setState(() => _sending = true);
     final app = ref.app;
-    await app.read(reportRepositoryProvider).add(
-          lessonId: widget.lessonId,
-          lessonTitle: widget.lessonTitle,
-          kind: _kind,
-          note: _note.text,
-        );
+    try {
+      await app.read(reportRepositoryProvider).add(
+            lessonId: widget.lessonId,
+            lessonTitle: widget.lessonTitle,
+            kind: _kind,
+            note: _note.text,
+          );
+    } on DatabaseException {
+      if (mounted) setState(() => _sending = false);
+      return;
+    }
     final sync = app.read(syncServiceProvider);
     if (sync != null) {
       try {

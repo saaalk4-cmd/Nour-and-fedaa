@@ -9,6 +9,7 @@ import '../../core/feedback/sfx.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/emoji3d.dart';
+import '../../core/widgets/not_read.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/when_ready.dart';
@@ -321,7 +322,7 @@ class _ColoringPageState extends ConsumerState<ColoringPageScreen> {
   Widget build(BuildContext context) {
     final child = ref.watch(selectedChildProvider).valueOrNull;
     final kept = ref.watch(savedForChildProvider(ColoringBook.key));
-    if (!kept.isLoading) _book ??= ColoringBook.decode(kept.valueOrNull?.$2);
+    if (!kept.unread) _book ??= ColoringBook.decode(kept.valueOrNull?.$2);
     final textFree = child?.band() == AgeBand.buraem;
     final map = ref.watch(regionMapProvider(_page.id)).valueOrNull;
     final fills = (_book ?? const ColoringBook()).page(_page.id).fills;
@@ -354,60 +355,65 @@ class _ColoringPageState extends ConsumerState<ColoringPageScreen> {
           const SizedBox(width: 6),
         ],
       ),
-      body: Column(
-        children: [
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
-              child: Center(
-                child: AspectRatio(
-                  aspectRatio: 1,
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(22),
-                      boxShadow: [
-                        BoxShadow(
-                            color: AppColors.navy.withValues(alpha: 0.12),
-                            blurRadius: 14,
-                            offset: const Offset(0, 5)),
-                      ],
-                    ),
-                    clipBehavior: Clip.antiAlias,
-                    // تظهر بألوان الطفل، لا بيضاء ثم تتلوّن.
-                    child: !ready
-                        ? const Center(child: CircularProgressIndicator())
-                        : InteractiveViewer(
-                            maxScale: 4,
-                            child: LayoutBuilder(
-                              builder: (context, box) => GestureDetector(
-                                key: const Key('coloring_canvas'),
-                                behavior: HitTestBehavior.opaque,
-                                onTapUp: (d) => _paint(map, d.localPosition,
-                                    box.maxWidth, child.id),
-                                child: PageArt(page: _page, fills: fills),
-                              ),
-                            ),
+      body: _book == null && kept.hasError
+          ? const NotRead()
+          : Column(
+              children: [
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+                    child: Center(
+                      child: AspectRatio(
+                        aspectRatio: 1,
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(22),
+                            boxShadow: [
+                              BoxShadow(
+                                  color: AppColors.navy.withValues(alpha: 0.12),
+                                  blurRadius: 14,
+                                  offset: const Offset(0, 5)),
+                            ],
                           ),
+                          clipBehavior: Clip.antiAlias,
+                          // تظهر بألوان الطفل، لا بيضاء ثم تتلوّن.
+                          child: !ready
+                              ? const Center(child: CircularProgressIndicator())
+                              : InteractiveViewer(
+                                  maxScale: 4,
+                                  child: LayoutBuilder(
+                                    builder: (context, box) => GestureDetector(
+                                      key: const Key('coloring_canvas'),
+                                      behavior: HitTestBehavior.opaque,
+                                      onTapUp: (d) => _paint(
+                                          map,
+                                          d.localPosition,
+                                          box.maxWidth,
+                                          child.id),
+                                      child: PageArt(page: _page, fills: fills),
+                                    ),
+                                  ),
+                                ),
+                        ),
+                      ),
+                    ),
                   ),
                 ),
-              ),
+                _Palette(
+                  selected: _color,
+                  celebrate: _celebrate,
+                  textFree: textFree,
+                  onPick: (c) {
+                    Sfx.play(SfxSound.tap);
+                    setState(() {
+                      _color = c;
+                      _celebrate = false;
+                    });
+                  },
+                ),
+              ],
             ),
-          ),
-          _Palette(
-            selected: _color,
-            celebrate: _celebrate,
-            textFree: textFree,
-            onPick: (c) {
-              Sfx.play(SfxSound.tap);
-              setState(() {
-                _color = c;
-                _celebrate = false;
-              });
-            },
-          ),
-        ],
-      ),
     );
   }
 }

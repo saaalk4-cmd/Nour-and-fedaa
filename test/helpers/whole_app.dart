@@ -33,7 +33,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 // ignore: depend_on_referenced_packages, implementation_imports
 import 'package:sqflite_common/src/mixin/import_mixin.dart'
-    show SqfliteInvokeHandler, buildDatabaseFactory;
+    show SqfliteDatabaseException, SqfliteInvokeHandler, buildDatabaseFactory;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import 'app_font.dart';
@@ -86,6 +86,9 @@ enum Storage { works, full, broken }
 
 var storage = Storage.works;
 
+/// كم كتابة بقي لها مكان وهي [Storage.full].
+var room = 0;
+
 /// هل يردّ الهاتف [method] بخطأ الآن؟ وبدء عملية وإنهاؤها يبقيان، كما في هاتف
 /// ممتلئ حقًّا.
 bool _refuses(String method, Object? arguments) {
@@ -97,7 +100,7 @@ bool _refuses(String method, Object? arguments) {
       };
   return switch (storage) {
     Storage.works => false,
-    Storage.full => writes(arguments),
+    Storage.full => writes(arguments) && --room < 0,
     Storage.broken => writes(arguments) || method == 'query',
   };
 }
@@ -109,7 +112,8 @@ final _disk = buildDatabaseFactory(
       final asking = work..disk += 1;
       try {
         if (_refuses(method, arguments)) {
-          throw const FileSystemException('database or disk is full');
+          throw SqfliteDatabaseException(
+              'database or disk is full (code 13 SQLITE_FULL)', null);
         }
         final answer = await (databaseFactoryFfi as SqfliteInvokeHandler)
             .invokeMethod<Object?>(method, arguments);
@@ -233,6 +237,7 @@ void useWholeApp() {
   setUp(() {
     internet = true;
     storage = Storage.works;
+    room = 0;
     final day = DayPart.clock, friday = FridayChallenge.now;
     addTearDown(() {
       DayPart.clock = day;

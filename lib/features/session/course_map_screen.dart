@@ -10,6 +10,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/feedback/sfx.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/emoji3d.dart';
+import '../../core/widgets/not_read.dart';
 import '../../core/widgets/tactile.dart';
 import '../../data/providers.dart';
 import '../../domain/arabic_digits.dart';
@@ -36,7 +37,7 @@ class CourseMapScreen extends ConsumerWidget {
           body: data.when(
             skipLoadingOnReload: true, // يبقى الطفل حيث كان من الخريطة
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (_, __) => const Center(child: Text('تعذّر تحميل المنهج')),
+            error: (_, __) => const NotRead(),
             data: (d) {
               if (d == null)
                 return const Center(child: Text('لا يوجد منهج بعد'));

@@ -5,20 +5,19 @@ String dayKey(DateTime d) =>
 
 class UsageRepository {
   /// تحديث ثم إضافة، لا «ON CONFLICT DO UPDATE»: لا يعرفها أندرويد 10 وما قبله.
-  Future<void> add(int childId, int seconds, {DateTime? now}) async {
-    final db = await AppDatabase.instance.database;
+  Future<void> add(int childId, int seconds, {DateTime? now}) {
     final day = dayKey(now ?? DateTime.now());
-    await db.transaction((txn) async {
-      final found = await txn.rawUpdate(
-        'UPDATE usage_log SET seconds = seconds + ? '
-        'WHERE child_id = ? AND day = ?',
-        [seconds, childId, day],
-      );
-      if (found == 0) {
-        await txn.insert(
-            'usage_log', {'child_id': childId, 'day': day, 'seconds': seconds});
-      }
-    });
+    return AppDatabase.instance.save((db) => db.transaction((txn) async {
+          final found = await txn.rawUpdate(
+            'UPDATE usage_log SET seconds = seconds + ? '
+            'WHERE child_id = ? AND day = ?',
+            [seconds, childId, day],
+          );
+          if (found == 0) {
+            await txn.insert('usage_log',
+                {'child_id': childId, 'day': day, 'seconds': seconds});
+          }
+        }));
   }
 
   Future<int> secondsOn(int childId, DateTime day) async {

@@ -11,6 +11,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/entry_card.dart';
+import '../../core/widgets/not_read.dart';
 import '../../core/widgets/stars_won.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/text_fit.dart';
@@ -264,11 +265,11 @@ class _WordSearchState extends ConsumerState<WordSearchScreen> {
     final kept = ref.watch(savedForChildProvider(WordSearchBook.key));
     const bar = _Bar();
     // المستوى الأول حسب العمر، وعليه نجومه من قبل: ننتظرهما قبل أول شبكة.
-    if (_book == null && kept.isLoading) {
-      return const Scaffold(
+    if (_book == null && kept.unread) {
+      return Scaffold(
         backgroundColor: _paper,
         appBar: bar,
-        body: Center(child: CircularProgressIndicator()),
+        body: NotYet([kept]),
       );
     }
     final (child, saved) = kept.valueOrNull ?? (null, null);

@@ -9,6 +9,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/feedback/sfx.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/more_below.dart';
+import '../../core/widgets/not_read.dart';
 import '../../core/widgets/paused_content.dart';
 import '../../core/widgets/read_along_text.dart';
 import '../../core/widgets/stars_won.dart';
@@ -16,6 +17,7 @@ import '../../core/widgets/tactile.dart';
 import '../../core/widgets/text_fit.dart';
 import '../../core/widgets/when_ready.dart';
 import '../../core/widgets/whole_words.dart';
+import '../../data/db/app_database.dart';
 import '../../data/providers.dart';
 import '../../domain/course_session.dart';
 import '../../domain/arabic_digits.dart';
@@ -69,8 +71,7 @@ class LessonScreen extends ConsumerWidget {
           ),
           body: lesson.when(
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (_, __) =>
-                const Center(child: Text('تعذّر تحميل الدرس، حاول لاحقًا')),
+            error: (_, __) => const NotRead(),
             data: (l) => _LessonRunner(lesson: l, review: review),
           ),
         ));
@@ -124,6 +125,8 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner>
   bool _heard = false;
   int _earned = 0;
   List<BadgeDef> _newBadges = const [];
+
+  /// حُفظ الدرس، أو يُحفظ الآن. وما تعذّر حفظه يُعاد حين يغلق الطفل الدرس.
   bool _saved = false;
 
   /// الدرس يُحفظ الآن، وتُعرف نجومه وشاراته الجديدة، ثم تظهر المكافأة كلها مرة واحدة.
@@ -170,6 +173,9 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner>
   /// تُفتح المكافأة بعد الحفظ، ولا ينتظر الطفل حفظًا تعثّر.
   Future<void> _reward() async {
     _saving = true;
+    if (_textFree && !widget.review) {
+      ref.read(toddlerSittingProvider.notifier).state++;
+    }
     try {
       await _complete().timeout(WhenReady.usual, onTimeout: () {});
     } finally {
@@ -182,6 +188,14 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner>
     _saved = true;
     // قد يخرج الطفل قبل أن ينتهي الحفظ، فيكمل بعده.
     final app = ref.app;
+    try {
+      await _save(app);
+    } on DatabaseException {
+      _saved = false;
+    }
+  }
+
+  Future<void> _save(ProviderContainer app) async {
     final childId = app.read(selectedChildIdProvider);
     if (childId == null) return;
     // إعادة الدرس ومراجعته تزيدان نور سورته في «سماء حفظي» كأول مرة.
@@ -197,7 +211,6 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner>
       app.read(syncServiceProvider)?.pushChildInBackground(childId);
       return;
     }
-    if (_textFree) app.read(toddlerSittingProvider.notifier).state++;
     final added = await app.read(progressRepositoryProvider).complete(
           childId: childId,
           lessonId: widget.lesson.id,
@@ -430,7 +443,11 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner>
             key: const Key('finish_button'),
             icon: Icons.check_rounded,
             color: AppColors.leaf,
-            onTap: () => context.canPop() ? context.pop() : context.go('/home'),
+            onTap: () {
+              // ربما صار لما لم يُحفظ مكان.
+              _complete();
+              context.canPop() ? context.pop() : context.go('/home');
+            },
           ),
         )));
     }

@@ -6,6 +6,7 @@ import 'package:buraq/core/theme/app_theme.dart';
 import 'package:buraq/core/widgets/phone_width.dart';
 import 'package:buraq/data/models/child.dart';
 import 'package:buraq/data/providers.dart';
+import 'package:buraq/data/repositories/settings_repository.dart';
 import 'package:buraq/domain/course_session.dart';
 import 'package:buraq/domain/family_challenge.dart';
 import 'package:buraq/domain/story.dart';
@@ -54,6 +55,12 @@ Child _kid(int age) => Child(
 final _story = storyProvider.overrideWith((_, id) async => Story.fromJson(
     jsonDecode(File('assets/content/stories/$id.json').readAsStringSync())
         as Map<String, dynamic>));
+
+/// هاتف لم يُحفظ عليه شيء بعد.
+class _NothingYet extends SettingsRepository {
+  @override
+  Future<String?> read(String key) async => null;
+}
 
 void main() {
   setUpAll(loadAppFont);
@@ -331,7 +338,8 @@ void main() {
       for (final (w, h) in [(1024.0, 552.0), (360.0, 640.0), (800.0, 1280.0)]) {
         _size(t, w, h);
         await t.pumpWidget(_app(const MemoryGameScreen(), overrides: [
-          selectedChildProvider.overrideWith((_) async => _kid(6))
+          selectedChildProvider.overrideWith((_) async => _kid(6)),
+          settingsRepositoryProvider.overrideWithValue(_NothingYet()),
         ]));
         await t.pumpAndSettle();
         final rows = <double, int>{};
@@ -350,7 +358,8 @@ void main() {
     testWidgets('word game: the letters are on the screen', (t) async {
       _size(t, 1024, 552);
       await t.pumpWidget(_app(const WordGameScreen(seed: 1), overrides: [
-        selectedChildProvider.overrideWith((_) async => _kid(6))
+        selectedChildProvider.overrideWith((_) async => _kid(6)),
+        settingsRepositoryProvider.overrideWithValue(_NothingYet()),
       ]));
       await t.pumpAndSettle();
       final slots = t.getRect(find.byKey(const Key('word_slots')));

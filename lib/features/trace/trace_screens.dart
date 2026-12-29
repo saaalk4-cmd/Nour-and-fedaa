@@ -11,6 +11,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/entry_card.dart';
+import '../../core/widgets/not_read.dart';
 import '../../core/widgets/speak_button.dart';
 import '../../core/widgets/stars_won.dart';
 import '../../core/widgets/system_bar.dart';
@@ -493,7 +494,7 @@ class _TraceLetterState extends ConsumerState<TraceLetterScreen> {
   Widget build(BuildContext context) {
     final child = ref.watch(selectedChildProvider).valueOrNull;
     final kept = ref.watch(savedForChildProvider(TraceBook.key));
-    if (!kept.isLoading) _book ??= TraceBook.decode(kept.valueOrNull?.$2);
+    if (!kept.unread) _book ??= TraceBook.decode(kept.valueOrNull?.$2);
     final book = _book;
     final textFree = child?.band() == AgeBand.buraem;
     final shape = ref.watch(glyphShapeProvider(_letter)).valueOrNull;
@@ -512,7 +513,7 @@ class _TraceLetterState extends ConsumerState<TraceLetterScreen> {
         title: textFree ? null : Text('اكتب حرف ال${arabicLetterNames[_i]}'),
       ),
       body: book == null
-          ? const Center(child: CircularProgressIndicator())
+          ? NotYet([kept])
           : ConfettiBurst(
               key: ValueKey('trace_confetti_${_i}_$_stars'),
               play: _stars > 0,

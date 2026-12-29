@@ -11,6 +11,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/entry_card.dart';
+import '../../core/widgets/not_read.dart';
 import '../../core/widgets/read_along_text.dart';
 import '../../core/widgets/speak_button.dart';
 import '../../core/widgets/stars_won.dart';
@@ -259,20 +260,12 @@ class _SentenceState extends ConsumerState<SentenceGameScreen> {
     final bank = ref.watch(sentenceBankProvider);
     const bar = _Bar();
     // المستوى الأول حسب العمر، وعليه نجومه من قبل: ننتظرهما والجمل قبل أول دور.
-    if ((_book == null && kept.isLoading) ||
-        (bank.isLoading && !bank.hasValue)) {
-      return const Scaffold(
-        backgroundColor: _paper,
-        appBar: bar,
-        body: Center(child: CircularProgressIndicator()),
-      );
-    }
     final b = bank.valueOrNull;
-    if (b == null) {
-      return const Scaffold(
+    if ((_book == null && kept.unread) || b == null) {
+      return Scaffold(
         backgroundColor: _paper,
         appBar: bar,
-        body: Center(child: Text('تعذّر تحميل الجمل')),
+        body: NotYet([kept, bank]),
       );
     }
     final (child, saved) = kept.valueOrNull ?? (null, null);

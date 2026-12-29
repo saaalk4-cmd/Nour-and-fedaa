@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
@@ -16,6 +18,7 @@ class LanternNote extends StatelessWidget {
     this.pose = MascotPose.think,
     this.sign,
     this.textFree = false,
+    this.night = false,
     this.button,
   });
 
@@ -24,6 +27,9 @@ class LanternNote extends StatelessWidget {
   final MascotPose pose;
   final IconData? sign;
   final bool textFree;
+
+  /// على صفحة داكنة: نور خلف الفانوس، فتُرى يداه.
+  final bool night;
   final Widget? button;
 
   static const titleStyle = TextStyle(
@@ -77,7 +83,7 @@ class LanternNote extends StatelessWidget {
   Widget get _picture => Stack(
         clipBehavior: Clip.none,
         children: [
-          Mascot(size: 140, pose: pose),
+          Mascot(size: 140, pose: pose, light: night ? 1 : 0),
           if (sign != null)
             PositionedDirectional(
                 start: -6, bottom: 0, child: NoteSign(sign!, size: 52)),
@@ -106,6 +112,34 @@ class LanternNote extends StatelessWidget {
             ],
           ],
         ),
+      );
+}
+
+/// الخبر نفسه في بطاقة لا تتسع للفانوس: علامته، وإلى جانبها كلامه.
+class NoteRow extends StatelessWidget {
+  const NoteRow(this.title,
+      {super.key, required this.line, required this.sign});
+
+  final String title, line;
+  final IconData sign;
+
+  @override
+  Widget build(BuildContext context) => Row(
+        children: [
+          NoteSign(sign, size: 48),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title,
+                    style: LanternNote.titleStyle.copyWith(fontSize: 18)),
+                Text(line, style: LanternNote.lineStyle.copyWith(fontSize: 15)),
+              ],
+            ),
+          ),
+        ],
       );
 }
 
@@ -190,4 +224,60 @@ class NoteButton extends StatelessWidget {
             ),
     );
   }
+}
+
+/// «حاول مرة أخرى»: يدور ما دام ما طُلب في الطريق ([trying])، ولو فشل في لحظة، فيعرف
+/// من لمسه أنها جرت. وما يُطلب وحده بلا لمسة لا يدور له.
+class AgainButton extends StatefulWidget {
+  const AgainButton(
+      {super.key,
+      this.tapKey,
+      this.textFree = false,
+      this.trying = false,
+      required this.onTap});
+
+  final Key? tapKey;
+  final bool textFree;
+  final bool trying;
+  final VoidCallback onTap;
+
+  @override
+  State<AgainButton> createState() => _AgainButtonState();
+}
+
+class _AgainButtonState extends State<AgainButton> {
+  bool _asked = false;
+  Timer? _seen;
+
+  @override
+  void didUpdateWidget(AgainButton old) {
+    super.didUpdateWidget(old);
+    if (!widget.trying && _seen == null) _asked = false;
+  }
+
+  @override
+  void dispose() {
+    _seen?.cancel();
+    super.dispose();
+  }
+
+  void _tapped() {
+    _seen?.cancel();
+    _seen = Timer(const Duration(milliseconds: 800), () {
+      _seen = null;
+      setState(() => _asked = widget.trying);
+    });
+    setState(() => _asked = true);
+    widget.onTap();
+  }
+
+  @override
+  Widget build(BuildContext context) => NoteButton(
+        Icons.refresh_rounded,
+        'حاول مرة أخرى',
+        tapKey: widget.tapKey,
+        textFree: widget.textFree,
+        busy: _asked,
+        onTap: _tapped,
+      );
 }

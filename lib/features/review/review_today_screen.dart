@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/feedback/sfx.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
+import '../../core/widgets/not_read.dart';
 import '../../core/widgets/stars_won.dart';
 import '../../core/widgets/surah_missing.dart';
 import '../../core/widgets/system_bar.dart';
@@ -116,7 +117,7 @@ class ReviewTodayScreen extends ConsumerWidget {
       body: due.when(
         skipLoadingOnReload: true,
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, __) => const Center(child: Text('تعذّر التحميل')),
+        error: (_, __) => const NotRead(),
         data: (list) => list.isEmpty
             ? const _AllDone()
             : ListView(

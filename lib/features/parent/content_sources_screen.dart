@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/chip_wrap.dart';
+import '../../core/widgets/not_read.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/text_fit.dart';
 import '../../data/providers.dart';
@@ -56,7 +57,7 @@ class _ContentSourcesScreenState extends ConsumerState<ContentSourcesScreen> {
       appBar: AppBar(title: const Text('سجل المصادر')),
       body: catalog.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, __) => const Center(child: Text('تعذّر تحميل سجل المصادر')),
+        error: (_, __) => const NotRead(forParents: true),
         data: (all) {
           final shown = [
             for (final e in all)

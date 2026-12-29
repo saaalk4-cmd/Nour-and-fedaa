@@ -10,6 +10,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/entry_card.dart';
+import '../../core/widgets/not_read.dart';
 import '../../core/widgets/speak_button.dart';
 import '../../core/widgets/stars_won.dart';
 import '../../core/widgets/tactile.dart';
@@ -207,10 +208,15 @@ class _BalloonState extends ConsumerState<BalloonGameScreen>
     final kept = ref.watch(savedForChildProvider(BalloonBook.key));
     final part = DayPart.now;
     // المستوى الأول حسب العمر، وعليه نجومه من قبل: ننتظرهما قبل أول دور.
-    if (_book == null && kept.isLoading) {
+    if (_book == null && kept.unread) {
       return Scaffold(
         backgroundColor: WorldSky.base(part),
-        body: const Center(child: CircularProgressIndicator()),
+        appBar: AppBar(
+          backgroundColor: Colors.transparent,
+          surfaceTintColor: Colors.transparent,
+          foregroundColor: WorldSky.ink(part),
+        ),
+        body: NotYet([kept], night: part.dark),
       );
     }
     final (child, saved) = kept.valueOrNull ?? (null, null);

@@ -7,6 +7,7 @@ import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/fill_or_scroll.dart';
 import '../../core/widgets/tactile.dart';
 import '../../data/models/child.dart';
+import '../../data/db/app_database.dart';
 import '../../data/providers.dart';
 import '../../domain/age_band.dart';
 
@@ -26,7 +27,9 @@ final graduationProvider =
   final (id, band) = key;
   final k = 'band_seen_$id';
   final result = graduatedTo(await settings.read(k), band);
-  await settings.write(k, band.name);
+  try {
+    await AppDatabase.quietly(() => settings.write(k, band.name));
+  } on DatabaseException {/* يُهنَّأ من جديد المرة القادمة */}
   return result;
 });
 

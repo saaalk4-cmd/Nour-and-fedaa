@@ -49,15 +49,14 @@ class PlacementRepository {
       ...result.levels,
       for (final s in result.surahs) '$_surah$s': 1,
     };
-    final db = await AppDatabase.instance.database;
-    await db.transaction((txn) async {
-      await txn
-          .delete('placement', where: 'child_id = ?', whereArgs: [childId]);
-      for (final e in rows.entries) {
-        await txn.insert('placement',
-            {'child_id': childId, 'track': e.key, 'level': e.value});
-      }
-    });
+    await AppDatabase.instance.save((db) => db.transaction((txn) async {
+          await txn
+              .delete('placement', where: 'child_id = ?', whereArgs: [childId]);
+          for (final e in rows.entries) {
+            await txn.insert('placement',
+                {'child_id': childId, 'track': e.key, 'level': e.value});
+          }
+        }));
   }
 
   /// نتيجة الطفل، فارغة إن لم يُجرِ الاختبار.

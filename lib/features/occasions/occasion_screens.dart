@@ -6,6 +6,8 @@ import '../../core/feedback/sfx.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/emoji3d.dart';
+import '../../core/widgets/lantern_note.dart';
+import '../../core/widgets/not_read.dart';
 import '../../core/widgets/parent_gate.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
@@ -198,26 +200,26 @@ class _OccasionScreenState extends ConsumerState<OccasionScreen> {
 
   Widget _message(String text) => Scaffold(
         appBar: AppBar(),
-        body: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Text(text,
-                key: const Key('occasion_unavailable'),
-                textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 19)),
-          ),
+        body: LanternNote(
+          text,
+          key: const Key('occasion_unavailable'),
+          pose: MascotPose.explain,
+          sign: Icons.event_busy_rounded,
         ),
       );
 
   @override
   Widget build(BuildContext context) {
     final list = ref.watch(allOccasionsProvider);
-    final child = ref.watch(selectedChildProvider).valueOrNull;
-    final offset = ref.watch(hijriOffsetProvider).valueOrNull;
-    if (list.hasError) return _message('تعذّر تحميل المناسبة');
+    final whose = ref.watch(selectedChildProvider);
+    final child = whose.valueOrNull;
+    final shift = ref.watch(hijriOffsetProvider);
+    final offset = shift.valueOrNull;
     final all = list.valueOrNull;
-    if (all == null || offset == null) {
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    if (all == null || offset == null || whose.hasError) {
+      return Scaffold(
+          appBar: AppBar(),
+          body: NotYet([list, shift, whose], forParents: widget.preview));
     }
     final o = all.where((x) => x.id == widget.id).firstOrNull;
     if (o == null) return _message('المناسبة غير موجودة');
@@ -540,7 +542,7 @@ class _HadithCard extends ConsumerWidget {
       child: h.when(
         loading: () => const SizedBox(
             height: 80, child: Center(child: CircularProgressIndicator())),
-        error: (_, __) => const Text('تعذّر تحميل الحديث'),
+        error: (_, __) => const SizedBox.shrink(),
         data: (h) => Container(
           padding: const EdgeInsets.fromLTRB(16, 14, 16, 6),
           decoration: BoxDecoration(
@@ -659,7 +661,7 @@ class OccasionsReviewScreen extends ConsumerWidget {
               child: Text('المناسبات (معاينة المراجع)'))),
       body: list.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, __) => const Center(child: Text('تعذّر تحميل المناسبات')),
+        error: (_, __) => const NotRead(forParents: true),
         // تواريخها بتعديل الأهل من أول ما تظهر.
         data: (all) => WhenReady(
             data: [hijriOffsetProvider],

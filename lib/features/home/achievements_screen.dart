@@ -8,6 +8,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/name_chip.dart';
+import '../../core/widgets/not_read.dart';
 import '../../core/widgets/stars_won.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/world_sky.dart';
@@ -161,8 +162,7 @@ class AchievementsScreen extends ConsumerWidget {
             child: a.when(
               skipLoadingOnReload: true,
               loading: () => const Center(child: CircularProgressIndicator()),
-              error: (_, __) => Center(
-                  child: Text('تعذّر التحميل', style: TextStyle(color: ink))),
+              error: (_, __) => NotRead(night: part.dark),
               data: (a) => _body(context, a),
             )),
       ),

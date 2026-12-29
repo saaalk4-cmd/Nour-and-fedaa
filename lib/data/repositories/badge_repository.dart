@@ -70,15 +70,15 @@ class BadgeRepository {
     final fresh = <BadgeDef>[];
     for (final b in badgeDefs) {
       if (have.contains(b.id) || !b.earnedBy(stats)) continue;
-      await db.insert(
-        'badges',
-        {
-          'child_id': childId,
-          'badge_id': b.id,
-          'earned_at': (now ?? DateTime.now()).toIso8601String(),
-        },
-        conflictAlgorithm: ConflictAlgorithm.ignore,
-      );
+      await AppDatabase.instance.save((db) => db.insert(
+            'badges',
+            {
+              'child_id': childId,
+              'badge_id': b.id,
+              'earned_at': (now ?? DateTime.now()).toIso8601String(),
+            },
+            conflictAlgorithm: ConflictAlgorithm.ignore,
+          ));
       fresh.add(b);
     }
     return fresh;

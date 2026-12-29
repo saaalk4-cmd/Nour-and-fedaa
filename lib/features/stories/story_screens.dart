@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
+import '../../core/widgets/not_read.dart';
 import '../../core/widgets/page_turner.dart';
 import '../../core/widgets/paused_content.dart';
 import '../../core/widgets/read_along_text.dart';
@@ -158,8 +159,7 @@ class StoriesScreen extends ConsumerWidget {
               builder: (context, box) => stories.when(
                     loading: () =>
                         const Center(child: CircularProgressIndicator()),
-                    error: (_, __) =>
-                        const Center(child: Text('تعذّر تحميل القصص')),
+                    error: (_, __) => NotRead(forParents: drafts),
                     data: (list) {
                       // أقسام الرفّ بترتيبها، وكل قسم بقصصه بترتيبها فيه.
                       final groups = [
@@ -620,7 +620,7 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
       ),
       body: story.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, __) => const Center(child: Text('تعذّر تحميل القصة')),
+        error: (_, __) => const NotRead(),
         data: (s) {
           final total = s.scenes.length + 1;
           return Column(

@@ -12,6 +12,7 @@ import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/text_fit.dart';
 import '../../core/widgets/when_ready.dart';
+import '../../data/db/app_database.dart';
 import '../../data/providers.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/qaida.dart';
@@ -361,11 +362,13 @@ class _RoundState extends ConsumerState<QaidaRoundScreen> {
     final id = app.read(selectedChildIdProvider);
     final mastered = _correct / _qs.length >= qaidaMastery;
     if (id != null) {
-      final repo = app.read(settingsRepositoryProvider);
-      final p = QaidaProgress.decode(await repo.read(qaidaKey(id)))
-          .record(widget.stage, _correct, _qs.length);
-      await repo.write(qaidaKey(id), p.encode());
-      app.invalidate(qaidaProgressProvider);
+      try {
+        final repo = app.read(settingsRepositoryProvider);
+        final p = QaidaProgress.decode(await repo.read(qaidaKey(id)))
+            .record(widget.stage, _correct, _qs.length);
+        await repo.write(qaidaKey(id), p.encode());
+        app.invalidate(qaidaProgressProvider);
+      } on DatabaseException {/* لم تُحفظ نتيجته، ويراها على كل حال */}
     }
     if (mastered) Sfx.play(SfxSound.cheer);
     if (mounted) setState(() => _mastered = mastered);

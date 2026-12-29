@@ -39,10 +39,6 @@ class _SurahMissingState extends ConsumerState<SurahMissing> {
   int _failed = 0;
   Timer? _next;
 
-  /// لمس الطفل الزر، فيدور ولو فشلت المحاولة في لحظة: يعرف أنها جرت.
-  bool _asked = false;
-  Timer? _seen;
-
   late final AppLifecycleListener _phone;
 
   @override
@@ -66,7 +62,6 @@ class _SurahMissingState extends ConsumerState<SurahMissing> {
   @override
   void dispose() {
     _next?.cancel();
-    _seen?.cancel();
     _phone.dispose();
     super.dispose();
   }
@@ -75,30 +70,21 @@ class _SurahMissingState extends ConsumerState<SurahMissing> {
   void _again() {
     _next?.cancel();
     if (ref.read(surahProvider(widget.surah)).isLoading) return;
-    _asked = false;
     ref.invalidate(surahProvider(widget.surah));
-  }
-
-  void _tapped() {
-    _failed = 0;
-    _again();
-    _seen?.cancel();
-    _seen = Timer(const Duration(milliseconds: 800), () => setState(() {}));
-    setState(() => _asked = true);
   }
 
   @override
   Widget build(BuildContext context) {
-    final onTheWay = ref.watch(surahProvider(widget.surah)).isLoading;
     final title = 'لم تصل ${widget.what} بعد';
     const line = 'تحتاج إلى الإنترنت أول مرة فقط.';
-    final button = NoteButton(
-      Icons.refresh_rounded,
-      'حاول مرة أخرى',
+    final button = AgainButton(
       tapKey: const Key('surah_retry'),
-      busy: _asked && (onTheWay || (_seen?.isActive ?? false)),
+      trying: ref.watch(surahProvider(widget.surah)).isLoading,
       textFree: widget.textFree,
-      onTap: _tapped,
+      onTap: () {
+        _failed = 0;
+        _again();
+      },
     );
     if (!widget.inCard) {
       return LanternNote(title,
@@ -110,23 +96,7 @@ class _SurahMissingState extends ConsumerState<SurahMissing> {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Row(
-          children: [
-            const NoteSign(Icons.wifi_off_rounded, size: 48),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(title,
-                      style: LanternNote.titleStyle.copyWith(fontSize: 18)),
-                  Text(line,
-                      style: LanternNote.lineStyle.copyWith(fontSize: 15)),
-                ],
-              ),
-            ),
-          ],
-        ),
+        NoteRow(title, line: line, sign: Icons.wifi_off_rounded),
         const SizedBox(height: 12),
         button,
       ],

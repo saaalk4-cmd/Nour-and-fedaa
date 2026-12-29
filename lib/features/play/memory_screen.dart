@@ -8,6 +8,7 @@ import '../../core/feedback/sfx.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/emoji3d.dart';
+import '../../core/widgets/not_read.dart';
 import '../../core/widgets/stars_won.dart';
 import '../../core/widgets/tactile.dart';
 import '../../data/providers.dart';
@@ -102,10 +103,14 @@ class _MemoryState extends ConsumerState<MemoryGameScreen> {
   Widget build(BuildContext context) {
     final kept = ref.watch(savedForChildProvider(MemoryBook.key));
     // المستوى الأول حسب العمر، وعليه نجومه من قبل: ننتظرهما قبل توزيع البطاقات.
-    if (_book == null && kept.isLoading) {
-      return const Scaffold(
-        backgroundColor: Color(0xFFF4EFFC),
-        body: Center(child: CircularProgressIndicator()),
+    if (_book == null && kept.unread) {
+      return Scaffold(
+        backgroundColor: const Color(0xFFF4EFFC),
+        appBar: AppBar(
+          backgroundColor: Colors.transparent,
+          surfaceTintColor: Colors.transparent,
+        ),
+        body: NotYet([kept]),
       );
     }
     final (child, saved) = kept.valueOrNull ?? (null, null);

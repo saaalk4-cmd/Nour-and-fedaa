@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/when_ready.dart';
+import '../../data/db/app_database.dart';
 import '../../data/providers.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/parent_questions.dart';
@@ -40,12 +41,15 @@ class _AskParentScreenState extends ConsumerState<AskParentScreen> {
     final id = ref.read(selectedChildIdProvider);
     if (id == null) return;
     final phone = ProviderScope.containerOf(context, listen: false);
-    final box = await ref.read(questionBoxProvider(id).future);
-    if (box.news == 0) return;
-    for (final q in box.all) {
-      if (!q.waiting && !q.seen) _new.add((q.askedAt, q.text));
-    }
-    await changeQuestions(phone, id, (b) => b.seen());
+    try {
+      final box = await ref.read(questionBoxProvider(id).future);
+      if (box.news == 0) return;
+      for (final q in box.all) {
+        if (!q.waiting && !q.seen) _new.add((q.askedAt, q.text));
+      }
+      await AppDatabase.quietly(
+          () => changeQuestions(phone, id, (b) => b.seen()));
+    } on DatabaseException {/* تبقى جديدة إلى المرة القادمة */}
   }
 
   Future<void> _change(QuestionBox Function(QuestionBox) change) async {
@@ -56,11 +60,17 @@ class _AskParentScreenState extends ConsumerState<AskParentScreen> {
   }
 
   Future<void> _send() async {
-    final question = _text.text, now = DateTime.now();
+    final written = _text.value, now = DateTime.now();
     _text.clear();
     FocusScope.of(context).unfocus();
     final said = ScaffoldMessenger.of(context);
-    await _change((b) => b.ask(question, now));
+    try {
+      await _change((b) => b.ask(written.text, now));
+    } on DatabaseException {
+      // لم يُحفظ: يعود إليه ما كتبه، إلا إن بدأ يكتب غيره.
+      if (mounted && _text.text.isEmpty) setState(() => _text.value = written);
+      return;
+    }
     said.showSnackBar(const SnackBar(
         content: Text('وصل سؤالك إلى لوحة ولي أمرك. أخبره أن ينظر فيها.')));
   }

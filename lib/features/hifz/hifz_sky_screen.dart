@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/feedback/sfx.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
+import '../../core/widgets/not_read.dart';
 import '../../core/widgets/parent_gate.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
@@ -82,9 +83,7 @@ class HifzSkyScreen extends ConsumerWidget {
           skipLoadingOnReload: true,
           loading: () => const Center(
               child: CircularProgressIndicator(color: AppColors.gold)),
-          error: (_, __) => const Center(
-              child: Text('تعذّر التحميل',
-                  style: TextStyle(color: AppColors.cream, fontSize: 18))),
+          error: (_, __) => const NotRead(night: true),
           data: (s) =>
               _Sky(sky: s, onTap: (l) => _open(context, ref, child!.id, l)),
         ),

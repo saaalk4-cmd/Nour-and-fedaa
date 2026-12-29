@@ -7,6 +7,7 @@ import '../../core/feedback/sfx.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/emoji3d.dart';
+import '../../core/widgets/not_read.dart';
 import '../../core/widgets/speak_button.dart';
 import '../../core/widgets/stars_won.dart';
 import '../../core/widgets/tactile.dart';
@@ -125,10 +126,14 @@ class _WordState extends ConsumerState<WordGameScreen> {
   Widget build(BuildContext context) {
     final kept = ref.watch(savedForChildProvider(WordBook.key));
     // المستوى الأول حسب العمر، وعليه نجومه من قبل: ننتظرهما قبل أول دور.
-    if (_book == null && kept.isLoading) {
-      return const Scaffold(
+    if (_book == null && kept.unread) {
+      return Scaffold(
         backgroundColor: _paper,
-        body: Center(child: CircularProgressIndicator()),
+        appBar: AppBar(
+          backgroundColor: Colors.transparent,
+          surfaceTintColor: Colors.transparent,
+        ),
+        body: NotYet([kept]),
       );
     }
     final (child, saved) = kept.valueOrNull ?? (null, null);

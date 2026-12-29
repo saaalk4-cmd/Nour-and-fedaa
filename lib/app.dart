@@ -8,6 +8,7 @@ import 'core/widgets/app_text_scaler.dart';
 import 'core/widgets/day_watch.dart';
 import 'core/widgets/phone_width.dart';
 import 'core/widgets/recitation_notice.dart';
+import 'core/widgets/save_notice.dart';
 import 'core/widgets/stay_awake.dart';
 import 'core/widgets/usage_tracker.dart';
 
@@ -46,7 +47,8 @@ class BuraqApp extends ConsumerWidget {
               child: DayWatch(
                 child: UsageTracker(
                   child: RecitationNotice(
-                    child: PhoneWidth(child: child ?? const SizedBox()),
+                    child: PhoneWidth(
+                        child: SaveNotice(child: child ?? const SizedBox())),
                   ),
                 ),
               ),

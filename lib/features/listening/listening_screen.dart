@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
+import '../../core/widgets/not_read.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/text_fit.dart';
@@ -69,7 +70,8 @@ class _ListeningScreenState extends ConsumerState<ListeningScreen> {
   @override
   Widget build(BuildContext context) {
     final child = ref.watch(selectedChildProvider).valueOrNull;
-    final shelf = ref.watch(listeningShelfProvider).valueOrNull;
+    final pieces = ref.watch(listeningShelfProvider);
+    final shelf = pieces.valueOrNull;
     final now = ref.watch(listeningProvider);
     final words = child?.band() != AgeBand.buraem;
     final piece = now.now ?? shelf?.first;
@@ -91,59 +93,59 @@ class _ListeningScreenState extends ConsumerState<ListeningScreen> {
         body: NightSky(
           // تحت القمر ما يُسمع ووقت توقفه: لا نجمة بين كلامهما.
           words: const Rect.fromLTRB(0.08, 0.38, 0.92, 0.72),
-          child: shelf == null || piece == null || minutes == null
-              ? Center(
-                  child: shelf == null || minutes == null
-                      ? const CircularProgressIndicator(color: AppColors.gold)
-                      : const Mascot(pose: MascotPose.sleep, light: 0.6))
-              : words
-                  ? ListView(
-                      padding: const EdgeInsets.fromLTRB(16, 24, 16, 28)
-                          .clearOfSystemBar(context),
-                      children: [
-                        _controls(shelf, piece, now),
-                        const SizedBox(height: 18),
-                        Text(piece.title,
-                            key: const Key('listen_title'),
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(
-                                color: Color(0xFFFFE9BE),
-                                fontSize: 26,
-                                height: 1.4,
-                                fontWeight: FontWeight.w800)),
-                        _Status(now),
-                        const SizedBox(height: 16),
-                        _StopTime(
-                            until: now.running ? now.until : null,
-                            minutes: minutes,
-                            onPick: _stopAfter),
-                        if (shelf.stories.isNotEmpty)
-                          _Shelf(
-                              title: 'القصص',
-                              pieces: shelf.stories,
-                              chosen: piece,
-                              onTap: (p) => _tap(shelf, p)),
-                        if (shelf.surahs.isNotEmpty)
-                          _Shelf(
-                              title: 'السور',
-                              pieces: shelf.surahs,
-                              chosen: piece,
-                              childId: child!.id,
-                              onTap: (p) => _tap(shelf, p)),
-                      ],
-                    )
-                  : Center(
-                      child: SingleChildScrollView(
-                        padding:
-                            const EdgeInsets.all(16).clearOfSystemBar(context),
-                        child: Column(
+          child: shelf == null || minutes == null
+              ? NotYet([pieces], night: true)
+              : piece == null
+                  ? const Center(
+                      child: Mascot(pose: MascotPose.sleep, light: 0.6))
+                  : words
+                      ? ListView(
+                          padding: const EdgeInsets.fromLTRB(16, 24, 16, 28)
+                              .clearOfSystemBar(context),
                           children: [
-                            _controls(shelf, piece, now, toddler: true),
-                            _Status(now, words: false),
+                            _controls(shelf, piece, now),
+                            const SizedBox(height: 18),
+                            Text(piece.title,
+                                key: const Key('listen_title'),
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                    color: Color(0xFFFFE9BE),
+                                    fontSize: 26,
+                                    height: 1.4,
+                                    fontWeight: FontWeight.w800)),
+                            _Status(now),
+                            const SizedBox(height: 16),
+                            _StopTime(
+                                until: now.running ? now.until : null,
+                                minutes: minutes,
+                                onPick: _stopAfter),
+                            if (shelf.stories.isNotEmpty)
+                              _Shelf(
+                                  title: 'القصص',
+                                  pieces: shelf.stories,
+                                  chosen: piece,
+                                  onTap: (p) => _tap(shelf, p)),
+                            if (shelf.surahs.isNotEmpty)
+                              _Shelf(
+                                  title: 'السور',
+                                  pieces: shelf.surahs,
+                                  chosen: piece,
+                                  childId: child!.id,
+                                  onTap: (p) => _tap(shelf, p)),
                           ],
+                        )
+                      : Center(
+                          child: SingleChildScrollView(
+                            padding: const EdgeInsets.all(16)
+                                .clearOfSystemBar(context),
+                            child: Column(
+                              children: [
+                                _controls(shelf, piece, now, toddler: true),
+                                _Status(now, words: false),
+                              ],
+                            ),
+                          ),
                         ),
-                      ),
-                    ),
         ),
       ),
     );

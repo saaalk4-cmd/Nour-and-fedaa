@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/more_below.dart';
+import '../../core/widgets/not_read.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/text_fit.dart';
@@ -86,7 +87,7 @@ class _AdhkarCardsScreenState extends ConsumerState<AdhkarCardsScreen> {
       ),
       body: cards.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, __) => const Center(child: Text('تعذّر تحميل البطاقات')),
+        error: (_, __) => const NotRead(),
         data: (list) => list.isEmpty
             ? const _Empty()
             : Column(

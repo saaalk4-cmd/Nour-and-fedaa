@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../data/db/app_database.dart';
 import '../../data/models/child.dart';
 import '../../data/providers.dart';
 import '../../domain/age_band.dart';
@@ -31,10 +32,16 @@ class _BandConfirmScreenState extends ConsumerState<BandConfirmScreen> {
     setState(() => _saving = true);
     final app = ref.app;
     final repo = app.read(childRepositoryProvider);
-    final id = await repo.add(
-      app.read(childDraftProvider),
-      bandOverride: band == suggested ? null : band,
-    );
+    final int id;
+    try {
+      id = await repo.add(
+        app.read(childDraftProvider),
+        bandOverride: band == suggested ? null : band,
+      );
+    } on DatabaseException {
+      if (mounted) setState(() => _saving = false);
+      return;
+    }
     app.read(selectedChildIdProvider.notifier).state = id;
     app.read(syncServiceProvider)?.pushChildInBackground(id);
     app.invalidate(childrenProvider);

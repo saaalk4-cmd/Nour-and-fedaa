@@ -19,16 +19,16 @@ class SqliteQuranCache implements QuranCacheStore {
   @override
   Future<void> write(int surah, String payload) async {
     try {
-      final db = await AppDatabase.instance.database;
-      await db.insert(
-        'quran_cache',
-        {
-          'surah': surah,
-          'payload': payload,
-          'fetched_at': DateTime.now().toIso8601String(),
-        },
-        conflictAlgorithm: ConflictAlgorithm.replace,
-      );
+      await AppDatabase.quietly(
+          () => AppDatabase.instance.save((db) => db.insert(
+                'quran_cache',
+                {
+                  'surah': surah,
+                  'payload': payload,
+                  'fetched_at': DateTime.now().toIso8601String(),
+                },
+                conflictAlgorithm: ConflictAlgorithm.replace,
+              )));
     } catch (_) {/* الحفظ اختياري */}
   }
 }

@@ -51,34 +51,32 @@ class ProgressRepository {
     required int stars,
     int? mistakes,
     DateTime? now,
-  }) async {
-    final db = await AppDatabase.instance.database;
-    return db.transaction((txn) async {
-      final done = await txn.query(
-        'progress',
-        where: "child_id = ? AND lesson_id = ? AND status = 'done'",
-        whereArgs: [childId, lessonId],
-      );
-      if (done.isNotEmpty) return 0;
-      await txn.insert(
-        'progress',
-        {
-          'child_id': childId,
-          'lesson_id': lessonId,
-          'status': 'done',
-          'score': stars,
-          'completed_at': (now ?? DateTime.now()).toIso8601String(),
-          'mistakes': mistakes,
-        },
-        conflictAlgorithm: ConflictAlgorithm.replace,
-      );
-      await txn.rawUpdate(
-        'UPDATE children SET stars = stars + ? WHERE id = ?',
-        [stars, childId],
-      );
-      await ReviewRepository.scheduleInTxn(
-          txn, childId, lessonId, now ?? DateTime.now());
-      return stars;
-    });
-  }
+  }) =>
+      AppDatabase.instance.save((db) => db.transaction((txn) async {
+            final done = await txn.query(
+              'progress',
+              where: "child_id = ? AND lesson_id = ? AND status = 'done'",
+              whereArgs: [childId, lessonId],
+            );
+            if (done.isNotEmpty) return 0;
+            await txn.insert(
+              'progress',
+              {
+                'child_id': childId,
+                'lesson_id': lessonId,
+                'status': 'done',
+                'score': stars,
+                'completed_at': (now ?? DateTime.now()).toIso8601String(),
+                'mistakes': mistakes,
+              },
+              conflictAlgorithm: ConflictAlgorithm.replace,
+            );
+            await txn.rawUpdate(
+              'UPDATE children SET stars = stars + ? WHERE id = ?',
+              [stars, childId],
+            );
+            await ReviewRepository.scheduleInTxn(
+                txn, childId, lessonId, now ?? DateTime.now());
+            return stars;
+          }));
 }

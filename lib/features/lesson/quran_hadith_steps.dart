@@ -12,6 +12,7 @@ import '../../core/widgets/sound_ring.dart';
 import 'meanings_view.dart';
 import 'quran_credit.dart';
 import '../../core/widgets/more_below.dart';
+import '../../core/widgets/not_read.dart';
 import '../../core/widgets/parent_gate.dart';
 import '../../core/widgets/surah_missing.dart';
 import '../../core/widgets/text_fit.dart';
@@ -396,7 +397,7 @@ class HadithStepView extends ConsumerWidget {
     final t = Theme.of(context).textTheme;
     return async.when(
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (_, __) => const Center(child: Text('تعذّر تحميل الحديث')),
+      error: (_, __) => const NotRead(),
       data: (h) => SafeArea(
         child: Column(children: [
           Expanded(

@@ -6,9 +6,11 @@ import 'package:go_router/go_router.dart';
 import '../../core/feedback/sfx.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/chip_wrap.dart';
+import '../../core/widgets/not_read.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/when_ready.dart';
+import '../../data/db/app_database.dart';
 import '../../data/providers.dart';
 import '../../domain/age_band.dart';
 import '../../domain/arabic_count.dart';
@@ -225,7 +227,7 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
           child: goal.when(
             skipLoadingOnReload: true,
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (_, __) => const Center(child: Text('تعذّر التحميل')),
+            error: (_, __) => const NotRead(night: true),
             data: (g) => g == null || _editing ? _picker() : _current(g),
           )),
     );
@@ -455,23 +457,22 @@ class TadabburScreen extends ConsumerWidget {
         key: const Key('tadabbur_add'),
         backgroundColor: _ink,
         foregroundColor: Colors.white,
-        onPressed: () async {
+        onPressed: () {
           final app = ref.app;
-          final e = await showModalBottomSheet<TadabburEntry>(
+          showModalBottomSheet<void>(
             context: context,
             isScrollControlled: true,
-            builder: (_) => const _NewEntrySheet(),
+            builder: (_) => _NewEntrySheet(
+                save: (e) async => _write(
+                    app, (await app.read(tadabburProvider.future)).add(e))),
           );
-          if (e != null) {
-            await _write(app, (await app.read(tadabburProvider.future)).add(e));
-          }
         },
         icon: const Icon(Icons.edit),
         label: const Text('خاطرة جديدة', style: TextStyle(fontSize: 17)),
       ),
       body: nb.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, __) => const Center(child: Text('تعذّر التحميل')),
+        error: (_, __) => const NotRead(),
         data: (n) => ListView(
           padding: const EdgeInsets.fromLTRB(18, 16, 18, 100)
               .clearOfSystemBar(context),
@@ -580,7 +581,9 @@ class TadabburScreen extends ConsumerWidget {
 }
 
 class _NewEntrySheet extends ConsumerStatefulWidget {
-  const _NewEntrySheet();
+  const _NewEntrySheet({required this.save});
+
+  final Future<void> Function(TadabburEntry) save;
 
   @override
   ConsumerState<_NewEntrySheet> createState() => _NewEntrySheetState();
@@ -598,9 +601,29 @@ class _NewEntrySheetState extends ConsumerState<_NewEntrySheet> {
     super.dispose();
   }
 
+  bool _saving = false;
+
   bool get _ready =>
+      !_saving &&
       _surah != null &&
       (_understood.text.trim().isNotEmpty || _act.text.trim().isNotEmpty);
+
+  /// تُغلق النافذة بعد الحفظ، فما لم يُحفظ يبقى أمامه كما كتبه.
+  Future<void> _save() async {
+    setState(() => _saving = true);
+    try {
+      await widget.save(TadabburEntry(
+        surah: _surah!.surah,
+        surahTitle: _surah!.title,
+        date: goalNow(),
+        understood: _understood.text,
+        act: _act.text,
+      ));
+      if (mounted) Navigator.pop(context);
+    } on DatabaseException {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -675,18 +698,7 @@ class _NewEntrySheetState extends ConsumerState<_NewEntrySheet> {
               style: FilledButton.styleFrom(
                   backgroundColor: _ink,
                   minimumSize: const Size.fromHeight(54)),
-              onPressed: _ready
-                  ? () => Navigator.pop(
-                        context,
-                        TadabburEntry(
-                          surah: _surah!.surah,
-                          surahTitle: _surah!.title,
-                          date: goalNow(),
-                          understood: _understood.text,
-                          act: _act.text,
-                        ),
-                      )
-                  : null,
+              onPressed: _ready ? _save : null,
               child: const Text('احفظ',
                   style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800)),
             ),

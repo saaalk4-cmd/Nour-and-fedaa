@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
+import '../../core/widgets/not_read.dart';
 import '../../core/widgets/steady_list.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
@@ -61,7 +62,7 @@ class SectionScreen extends ConsumerWidget {
           Expanded(
             child: lessons.when(
               loading: () => const Center(child: CircularProgressIndicator()),
-              error: (_, __) => const Center(child: Text('تعذّر تحميل الدروس')),
+              error: (_, __) => const NotRead(),
               data: (list) => list.isEmpty
                   ? _soon(context)
                   : _LessonList(

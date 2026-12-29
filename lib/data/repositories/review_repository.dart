@@ -52,9 +52,9 @@ class ReviewRepository {
     String lessonId, {
     required bool remembered,
     DateTime? now,
-  }) async =>
-      _record(await AppDatabase.instance.database, childId, lessonId,
-          remembered, now ?? DateTime.now());
+  }) =>
+      AppDatabase.instance.save((db) =>
+          _record(db, childId, lessonId, remembered, now ?? DateTime.now()));
 
   /// راجع الطفل سورة كاملة بلعبتها: يُسجَّل ما استحق من [lessons]، دروس السورة،
   /// وما لم يحن موعده يبقى على موعده.
@@ -62,12 +62,11 @@ class ReviewRepository {
       {required bool remembered, DateTime? now}) async {
     final today = now ?? DateTime.now();
     final waiting = (await due(childId, now: today)).toSet();
-    final db = await AppDatabase.instance.database;
-    await db.transaction((txn) async {
-      for (final l in lessons.where(waiting.contains)) {
-        await _record(txn, childId, l, remembered, today);
-      }
-    });
+    await AppDatabase.instance.save((db) => db.transaction((txn) async {
+          for (final l in lessons.where(waiting.contains)) {
+            await _record(txn, childId, l, remembered, today);
+          }
+        }));
   }
 
   static Future<void> _record(DatabaseExecutor db, int childId, String lessonId,

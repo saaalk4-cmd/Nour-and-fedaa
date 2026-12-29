@@ -8,6 +8,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/chip_wrap.dart';
 import '../../core/widgets/name_chip.dart';
+import '../../core/widgets/not_read.dart';
 import '../../core/widgets/stars_won.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
@@ -230,7 +231,7 @@ class ChildReportScreen extends ConsumerWidget {
       body: async.when(
         skipLoadingOnReload: true,
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, __) => const Center(child: Text('تعذّر تحميل التقرير')),
+        error: (_, __) => const NotRead(forParents: true),
         // بطاقة الصلوات واللوحات تأتي مع باقي البطاقات.
         data: (r) => WhenReady(
           data: [

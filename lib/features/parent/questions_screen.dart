@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/not_read.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../data/providers.dart';
 import '../../domain/arabic_digits.dart';
@@ -29,7 +30,7 @@ class QuestionsScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(name == null ? 'الأسئلة' : 'أسئلة $name')),
       body: box.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, __) => const Center(child: Text('تعذّر تحميل الأسئلة')),
+        error: (_, __) => const NotRead(forParents: true),
         data: (b) => ListView(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 32)
               .clearOfSystemBar(context),

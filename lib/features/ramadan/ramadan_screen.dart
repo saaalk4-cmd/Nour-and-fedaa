@@ -9,6 +9,7 @@ import '../../core/widgets/chip_wrap.dart';
 import '../../core/widgets/day_watch.dart';
 import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/night_tile.dart';
+import '../../core/widgets/not_read.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/when_ready.dart';
@@ -187,11 +188,14 @@ class _RamadanScreenState extends ConsumerState<RamadanScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final child = ref.watch(selectedChildProvider).valueOrNull;
-    final start = ref.watch(ramadanStartProvider).valueOrNull;
-    final log = child == null
-        ? null
-        : ref.watch(ramadanLogProvider(child.id)).valueOrNull;
+    final whose = ref.watch(selectedChildProvider);
+    final child = whose.valueOrNull;
+    final from = ref.watch(ramadanStartProvider);
+    final start = from.valueOrNull;
+    final kept = child == null
+        ? const AsyncValue<RamadanLog>.loading()
+        : ref.watch(ramadanLogProvider(child.id));
+    final log = kept.valueOrNull;
     final band = child?.band() ?? AgeBand.atfal;
     final canFast = band == AgeBand.nashia || band == AgeBand.murahiqun;
     final length = ref.watch(ramadanLengthProvider).valueOrNull ?? Ramadan.days;
@@ -215,7 +219,7 @@ class _RamadanScreenState extends ConsumerState<RamadanScreen> {
                 sectionLessonsProvider((section: 'ramadan', band: band))
               ],
               child: start == null || child == null || log == null
-                  ? const Center(child: CircularProgressIndicator())
+                  ? NotYet([whose, from, kept], night: true)
                   : ListView(
                       controller: _page,
                       padding: const EdgeInsets.only(bottom: 28)

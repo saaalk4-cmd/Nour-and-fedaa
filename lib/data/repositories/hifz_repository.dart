@@ -100,7 +100,7 @@ class HifzRepository {
 
   /// فتح الطفل هذا المقطع من سورة طويلة، فيعود إليه المرة القادمة.
   Future<void> openPart(int childId, int surah, int part) =>
-      _change(childId, (log) => log.at(surah, part));
+      AppDatabase.quietly(() => _change(childId, (log) => log.at(surah, part)));
 
   Future<void> _last = Future.value();
 
@@ -133,23 +133,19 @@ class HifzRepository {
   }
 
   /// يضع ولي الأمر ختم الحفظ (الختم القائم يبقى بتاريخه).
-  Future<void> seal(int childId, int surah, {DateTime? on}) async {
-    final db = await AppDatabase.instance.database;
-    await db.insert(
-      'badges',
-      {
-        'child_id': childId,
-        'badge_id': '$sealPrefix$surah',
-        'earned_at': (on ?? DateTime.now()).toIso8601String(),
-      },
-      conflictAlgorithm: ConflictAlgorithm.ignore,
-    );
-  }
+  Future<void> seal(int childId, int surah, {DateTime? on}) =>
+      AppDatabase.instance.save((db) => db.insert(
+            'badges',
+            {
+              'child_id': childId,
+              'badge_id': '$sealPrefix$surah',
+              'earned_at': (on ?? DateTime.now()).toIso8601String(),
+            },
+            conflictAlgorithm: ConflictAlgorithm.ignore,
+          ));
 
-  Future<void> unseal(int childId, int surah) async {
-    final db = await AppDatabase.instance.database;
-    await db.delete('badges',
-        where: 'child_id = ? AND badge_id = ?',
-        whereArgs: [childId, '$sealPrefix$surah']);
-  }
+  Future<void> unseal(int childId, int surah) =>
+      AppDatabase.instance.save((db) => db.delete('badges',
+          where: 'child_id = ? AND badge_id = ?',
+          whereArgs: [childId, '$sealPrefix$surah']));
 }

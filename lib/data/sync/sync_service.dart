@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
+import '../db/app_database.dart';
 import '../repositories/child_repository.dart';
 import '../repositories/settings_repository.dart';
 import 'child_snapshot.dart';
@@ -77,7 +78,7 @@ class SyncService {
 
   /// يشغّل عملية مزامنة بلا انتظار ولا إيقاف للتطبيق عند الفشل.
   static void quietly(Future<void> Function() op) {
-    unawaited(op().catchError((Object e) {
+    unawaited(AppDatabase.quietly(op).catchError((Object e) {
       debugPrint('sync failed (will retry later): $e');
     }));
   }

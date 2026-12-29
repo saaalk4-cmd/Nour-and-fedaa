@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/brand_mark.dart';
+import '../../core/widgets/not_read.dart';
+import '../../data/db/app_database.dart';
 import '../../data/providers.dart';
 import '../../data/sync/sync_service.dart';
 
@@ -16,10 +18,27 @@ class BootScreen extends ConsumerStatefulWidget {
 }
 
 class _BootScreenState extends ConsumerState<BootScreen> {
+  /// لم يُقرأ شيء من الهاتف، فلا يعرف التطبيق من أين يبدأ.
+  bool _stuck = false;
+
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _route());
+    WidgetsBinding.instance.addPostFrameCallback((_) => _begin());
+  }
+
+  Future<void> _begin() async {
+    try {
+      await _route();
+    } on DatabaseException {
+      if (mounted) setState(() => _stuck = true);
+    }
+  }
+
+  void _again() {
+    setState(() => _stuck = false);
+    ref.invalidate(accountProvider);
+    _begin();
   }
 
   Future<void> _route() async {
@@ -28,7 +47,8 @@ class _BootScreenState extends ConsumerState<BootScreen> {
     final sync = app.read(syncServiceProvider);
     if (sync != null) {
       try {
-        await sync.pull().timeout(const Duration(seconds: 8));
+        await AppDatabase.quietly(sync.pull)
+            .timeout(const Duration(seconds: 8));
       } catch (_) {
         // بلا إنترنت: نكمل بالبيانات المحلية.
       }
@@ -50,9 +70,11 @@ class _BootScreenState extends ConsumerState<BootScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
+    return Scaffold(
       backgroundColor: AppColors.cream,
-      body: Center(child: BrandMark(width: 160)),
+      body: _stuck
+          ? NotRead(onAgain: _again)
+          : const Center(child: BrandMark(width: 160)),
     );
   }
 }

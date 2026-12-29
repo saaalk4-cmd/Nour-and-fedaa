@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
+import '../../core/widgets/not_read.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/text_fit.dart';
 import '../../core/widgets/whole_words.dart';
@@ -39,7 +40,7 @@ class SessionScreen extends ConsumerWidget {
           body: data.when(
             skipLoadingOnReload: true, // يبقى الطفل حيث كان من الشاشة
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (_, __) => const Center(child: Text('تعذّر تحميل الحصة')),
+            error: (_, __) => const NotRead(),
             data: (d) {
               if (d == null) return const Center(child: Text('لا توجد حصة'));
               final s = d.session;

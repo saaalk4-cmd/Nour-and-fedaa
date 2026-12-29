@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/emoji3d.dart';
+import '../../core/widgets/not_read.dart';
 import '../../data/providers.dart';
 
 class WhoLearnsScreen extends ConsumerWidget {
@@ -28,8 +29,7 @@ class WhoLearnsScreen extends ConsumerWidget {
                 child: children.when(
                   loading: () =>
                       const Center(child: CircularProgressIndicator()),
-                  error: (e, _) =>
-                      const Center(child: Text('حدث خطأ، حاول مرة أخرى')),
+                  error: (_, __) => const NotRead(forParents: true),
                   data: (list) => ListView(
                     children: [
                       for (final c in list) ...[
