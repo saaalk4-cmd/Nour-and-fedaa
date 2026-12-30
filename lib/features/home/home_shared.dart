@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
+import '../../core/widgets/said.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/text_fit.dart';
 import '../../core/widgets/world_sky.dart';
@@ -209,9 +210,8 @@ class SectionCard extends StatelessWidget {
         color: color,
         padding: const EdgeInsets.all(padding),
         onTap: soon
-            ? () => ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('قريبًا إن شاء الله')),
-                )
+            ? () => say(ScaffoldMessenger.of(context), 'قريبًا إن شاء الله',
+                done: true, sign: Icons.schedule_rounded)
             : onTap,
         child: Center(
           child: FittedBox(

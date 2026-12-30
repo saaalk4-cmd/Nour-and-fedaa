@@ -15,19 +15,34 @@ class FriendlyError extends StatelessWidget {
       child: ColoredBox(
         color: AppColors.cream,
         child: Center(
-          child: Padding(
-            padding: EdgeInsets.all(24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                EmojiOrText('🌙', size: 56),
-                SizedBox(height: 12),
-                Text(
-                  'حدث خطأ بسيط، ارجع للخلف وحاول مرة أخرى',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: AppColors.navy, fontSize: 18),
+          // يحلّ محل ما تعطّل وحده، ولو كان بطاقة صغيرة: يصغر على قدّ مكانها.
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: SizedBox(
+              width: 312,
+              child: Padding(
+                padding: EdgeInsets.all(16),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    EmojiOrText('🌙', size: 88),
+                    SizedBox(height: 12),
+                    Text(
+                      'حدث خطأ بسيط، ارجع للخلف وحاول مرة أخرى',
+                      textAlign: TextAlign.center,
+                      // كل ما يصفه الخط هنا: قد تتعطّل الصفحة كلها، فلا يبقى
+                      // حول الكلام ما يأخذ منه شكله.
+                      style: TextStyle(
+                          fontFamily: 'Baloo',
+                          decoration: TextDecoration.none,
+                          color: AppColors.navy,
+                          fontSize: 20,
+                          height: 1.5,
+                          fontWeight: FontWeight.w700),
+                    ),
+                  ],
                 ),
-              ],
+              ),
             ),
           ),
         ),

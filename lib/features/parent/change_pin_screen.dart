@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/parent_gate.dart';
 import '../../core/widgets/pin_entry.dart';
+import '../../core/widgets/said.dart';
 import '../../data/providers.dart';
 
 enum _Step { current, fresh, confirm }
@@ -43,8 +44,7 @@ class _ChangePinScreenState extends ConsumerState<ChangePinScreen> {
     }
     await ref.read(settingsRepositoryProvider).setPin(pin);
     if (!mounted) return;
-    ScaffoldMessenger.of(context)
-        .showSnackBar(const SnackBar(content: Text('تم تغيير الرمز')));
+    say(ScaffoldMessenger.of(context), 'تم تغيير الرمز', done: true);
     Navigator.of(context).maybePop();
   }
 
@@ -60,10 +60,12 @@ class _ChangePinScreenState extends ConsumerState<ChangePinScreen> {
       appBar: AppBar(title: const Text('تغيير الرمز السري')),
       body: Center(
         child: SingleChildScrollView(
+          padding: const EdgeInsets.all(20),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(title,
+                  textAlign: TextAlign.center,
                   style: const TextStyle(
                       color: AppColors.navy,
                       fontSize: 24,

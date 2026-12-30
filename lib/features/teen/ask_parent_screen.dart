@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/said.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/when_ready.dart';
 import '../../data/db/app_database.dart';
@@ -63,7 +64,7 @@ class _AskParentScreenState extends ConsumerState<AskParentScreen> {
     final written = _text.value, now = DateTime.now();
     _text.clear();
     FocusScope.of(context).unfocus();
-    final said = ScaffoldMessenger.of(context);
+    final page = ScaffoldMessenger.of(context);
     try {
       await _change((b) => b.ask(written.text, now));
     } on DatabaseException {
@@ -71,8 +72,7 @@ class _AskParentScreenState extends ConsumerState<AskParentScreen> {
       if (mounted && _text.text.isEmpty) setState(() => _text.value = written);
       return;
     }
-    said.showSnackBar(const SnackBar(
-        content: Text('وصل سؤالك إلى لوحة ولي أمرك. أخبره أن ينظر فيها.')));
+    say(page, 'وصل سؤالك إلى لوحة ولي أمرك. أخبره أن ينظر فيها.', done: true);
   }
 
   Future<void> _delete(int i) async {

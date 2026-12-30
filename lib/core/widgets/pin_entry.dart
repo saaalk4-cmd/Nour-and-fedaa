@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../domain/arabic_digits.dart';
 import '../theme/app_theme.dart';
+import 'said.dart';
 
 /// أربع نقاط ولوحة أرقام.
 /// يستدعي [onCompleted] عند اكتمال 4 أرقام ثم يفرّغ الحقل. وبلا [onCompleted]
@@ -68,15 +69,17 @@ class _PinEntryState extends State<PinEntry> {
           ],
         ),
         Container(
-          constraints: const BoxConstraints(minHeight: 36),
+          // مكانه محفوظ، فلا تتحرك المفاتيح حين يظهر.
+          constraints: const BoxConstraints(minHeight: 48),
           alignment: Alignment.center,
-          child: widget.error == null
-              ? null
-              : Text(
-                  widget.error!,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(color: AppColors.warning),
-                ),
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          child: switch (widget.error) {
+            null => null,
+            // عدّ تنازلي: في سطر واحد دائمًا، ولا يُنطق كل ثانية.
+            final left when widget.onCompleted == null => FittedBox(
+                fit: BoxFit.scaleDown, child: Said(left, spoken: false)),
+            final why => Said(why),
+          },
         ),
         // لوحة الأرقام من اليمين للشمال: 1 على اليمين، والمسح تحت على الشمال.
         Column(

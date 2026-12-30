@@ -187,19 +187,22 @@ class _AllDone extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => const Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Mascot(size: 150, pose: MascotPose.cheer),
-            SizedBox(height: 12),
-            Text('لا شيء باقٍ للمراجعة اليوم، أحسنت!',
-                textAlign: TextAlign.center,
-                key: Key('review_all_done'),
-                style: TextStyle(
-                    color: AppColors.navy,
-                    fontSize: 22,
-                    fontWeight: FontWeight.w800)),
-          ],
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Mascot(size: 150, pose: MascotPose.cheer),
+              SizedBox(height: 12),
+              Text('لا شيء باقٍ للمراجعة اليوم، أحسنت!',
+                  textAlign: TextAlign.center,
+                  key: Key('review_all_done'),
+                  style: TextStyle(
+                      color: AppColors.navy,
+                      fontSize: 22,
+                      fontWeight: FontWeight.w800)),
+            ],
+          ),
         ),
       );
 }

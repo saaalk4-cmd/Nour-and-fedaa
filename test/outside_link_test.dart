@@ -55,7 +55,7 @@ Future<List<String>> _openSource(WidgetTester t,
 }
 
 void main() {
-  final noBrowser = find.text('لا يوجد على هذا الهاتف متصفح يفتح المصدر.');
+  final noBrowser = find.text('لا يوجد على هذا الهاتف متصفح يفتح المصدر');
 
   testWidgets('the parent opens a source with the PIN', (t) async {
     expect(await _openSource(t), [_source]);

@@ -23,6 +23,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import 'helpers/app_font.dart';
+import 'helpers/emoji_finder.dart';
 import 'helpers/large_text.dart';
 
 /// شاشة «اختبار المستوى» من أولها إلى الحفظ، بالأسئلة نفسها التي في التطبيق.
@@ -508,6 +509,7 @@ void main() {
     testWidgets('an age without a test starts from the beginning', (t) async {
       final o = await _open(t, age: 3);
       expect(find.text('سنبدأ من البداية'), findsOneWidget);
+      expect(findEmoji('🌱'), findsOneWidget);
       await _tap(t, find.text('متابعة'));
       expect(find.text('جاهز'), findsOneWidget);
       expect(o.placements.saved, isEmpty);

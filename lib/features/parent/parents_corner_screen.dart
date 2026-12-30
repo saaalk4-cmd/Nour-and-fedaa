@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/widgets/email_line.dart';
+import '../../core/widgets/said.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/when_ready.dart';
 import '../../data/account_deletion.dart';
@@ -134,11 +136,16 @@ class ParentsCornerScreen extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     ref.watch(accountProvider).maybeWhen(
-                          data: (a) => Text(a == null
-                              ? 'لا يوجد حساب'
-                              : a.isLocal
-                                  ? 'وضع تجريبي على هذا الجهاز: ${a.email ?? ''}'
-                                  : 'مسجّل الدخول: ${a.email ?? ''}'),
+                          data: (a) => ListTile(
+                            leading: const Icon(Icons.account_circle_outlined),
+                            title: Text(a == null
+                                ? 'لا يوجد حساب'
+                                : a.isLocal
+                                    ? 'وضع تجريبي على هذا الجهاز'
+                                    : 'مسجّل الدخول'),
+                            subtitle:
+                                a?.email == null ? null : EmailLine(a!.email!),
+                          ),
                           orElse: () => const SizedBox.shrink(),
                         ),
                     _Tile(
@@ -314,7 +321,7 @@ Future<void> _deleteAccount(BuildContext context, WidgetRef ref) async {
     app.invalidate(childrenProvider);
     router.go('/');
   } on AccountException catch (e) {
-    messages.showSnackBar(SnackBar(content: Text(e.message)));
+    say(messages, e.message);
   }
 }
 

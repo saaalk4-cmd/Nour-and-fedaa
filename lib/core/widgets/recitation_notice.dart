@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/providers.dart';
 import '../../domain/age_band.dart';
+import 'said.dart';
 
 /// يقول للطفل لماذا سكت القارئ، في أي شاشة كان. وللبراعم صورة بلا كلام، ويقرؤها
 /// قارئ الشاشة.
@@ -17,18 +18,9 @@ class RecitationNotice extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     ref.listen(recitationFailedProvider, (_, __) {
       final kid = ref.read(selectedChildProvider).valueOrNull;
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(
-          content: kid?.band() == AgeBand.buraem
-              ? const Icon(Icons.wifi_off_rounded,
-                  color: Colors.white, size: 40, semanticLabel: _why)
-              : const Row(children: [
-                  Icon(Icons.wifi_off_rounded, color: Colors.white),
-                  SizedBox(width: 12),
-                  Expanded(child: Text(_why)),
-                ]),
-        ));
+      say(ScaffoldMessenger.of(context), _why,
+          sign: Icons.wifi_off_rounded,
+          textFree: kid?.band() == AgeBand.buraem);
     });
     return child;
   }

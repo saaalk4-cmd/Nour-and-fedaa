@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/pick_list.dart';
+import '../../core/widgets/said.dart';
 import '../../core/widgets/side_by_side.dart';
 import '../../core/widgets/text_fit.dart';
 import '../../core/widgets/whole_words.dart';
@@ -149,35 +151,28 @@ class _AddChildScreenState extends ConsumerState<AddChildScreen> {
             least: widestWord(
                     context, _months, Theme.of(context).textTheme.titleMedium) +
                 24 +
-                2 * (_sides + const OutlineInputBorder().gapPadding),
-            DropdownButtonFormField<int>(
+                2 * (PickList.sides + const OutlineInputBorder().gapPadding),
+            PickList(
               key: const ValueKey('birth_month'),
-              isExpanded: true,
-              isDense: false,
-              initialValue: draft.birthMonth,
-              decoration: _listDecoration('الشهر'),
-              items: [
-                for (var i = 1; i <= 12; i++)
-                  DropdownMenuItem(value: i, child: Text(_months[i - 1])),
-              ],
+              value: draft.birthMonth,
+              decoration: _fieldDecoration('الشهر'),
+              names: {for (final (i, name) in _months.indexed) i + 1: name},
               onChanged: (v) => _update((d) => d.copyWith(birthMonth: v)),
             ),
-            DropdownButtonFormField<int>(
+            PickList(
               key: const ValueKey('birth_year'),
-              isExpanded: true,
-              isDense: false,
-              initialValue: draft.birthYear,
-              decoration: _listDecoration('السنة'),
-              items: [
+              value: draft.birthYear,
+              decoration: _fieldDecoration('السنة'),
+              names: {
                 for (var y = thisYear; y >= thisYear - 17; y--)
-                  DropdownMenuItem(value: y, child: Text(displayDigits(y))),
-              ],
+                  y: displayDigits(y),
+              },
               onChanged: (v) => _update((d) => d.copyWith(birthYear: v)),
             ),
           ),
           if (ageMessage != null) ...[
             const SizedBox(height: 12),
-            Text(ageMessage, style: const TextStyle(color: AppColors.warning)),
+            Said(ageMessage),
           ],
           const SizedBox(height: 20),
           Text('اختر رمزًا لطفلك',
@@ -208,15 +203,6 @@ class _AddChildScreenState extends ConsumerState<AddChildScreen> {
       ]),
     );
   }
-
-  static const _sides = 12.0;
-
-  /// للقائمة، وهي بطول خانة الكتابة. نتركها غير مضغوطة ونصغّر ما حولها:
-  /// المضغوطة يحسب لها فلاتر طولًا أقل من الخط الكبير، فيُقصّ كلامها.
-  InputDecoration _listDecoration(String hint) =>
-      _fieldDecoration(hint).copyWith(
-          contentPadding:
-              const EdgeInsets.symmetric(horizontal: _sides, vertical: 5.5));
 
   InputDecoration _fieldDecoration(String hint) => InputDecoration(
         hintText: hint,

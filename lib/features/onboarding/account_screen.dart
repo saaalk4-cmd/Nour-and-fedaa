@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/said.dart';
 import '../../core/widgets/text_fit.dart';
 import '../../data/models/parent_account.dart';
 import '../../data/providers.dart';
@@ -26,8 +27,9 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
   final _password = TextEditingController();
   bool _newAccount = true;
   bool _busy = false;
-  String? _error;
-  String? _info;
+
+  /// ما منعه، أو أن الرابط أُرسل.
+  Said? _said;
 
   @override
   void dispose() {
@@ -45,15 +47,13 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
   }
 
   Future<void> _submit() async {
-    final v = _validate();
-    if (v != null) {
-      setState(() => _error = v);
+    if (_validate() case final why?) {
+      setState(() => _said = Said(why));
       return;
     }
     setState(() {
       _busy = true;
-      _error = null;
-      _info = null;
+      _said = null;
     });
     final repo = ref.read(accountRepositoryProvider);
     final email = _email.text.trim();
@@ -65,8 +65,7 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
   Future<void> _google() async {
     setState(() {
       _busy = true;
-      _error = null;
-      _info = null;
+      _said = null;
     });
     await _run(() => ref.read(accountRepositoryProvider).signInWithGoogle());
   }
@@ -91,7 +90,7 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
       }
       if (mounted) context.go('/onboarding/pin');
     } on AccountException catch (e) {
-      if (mounted) setState(() => _error = e.message);
+      if (mounted) setState(() => _said = Said(e.message));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -100,19 +99,18 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
   Future<void> _forgot() async {
     final e = _email.text.trim();
     if (!e.contains('@')) {
-      setState(() => _error = 'اكتب بريدك أولًا ثم اضغط «نسيت كلمة المرور»');
+      setState(() =>
+          _said = const Said('اكتب بريدك أولًا ثم اضغط «نسيت كلمة المرور»'));
       return;
     }
     try {
       await ref.read(accountRepositoryProvider).sendPasswordReset(e);
       if (mounted) {
-        setState(() {
-          _error = null;
-          _info = 'أرسلنا رابط تغيير كلمة المرور إلى بريدك';
-        });
+        setState(() => _said =
+            const Said('أرسلنا رابط تغيير كلمة المرور إلى بريدك', done: true));
       }
     } on AccountException catch (err) {
-      if (mounted) setState(() => _error = err.message);
+      if (mounted) setState(() => _said = Said(err.message));
     }
   }
 
@@ -182,8 +180,7 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
               selected: {_newAccount},
               onSelectionChanged: (s) => setState(() {
                 _newAccount = s.first;
-                _error = null;
-                _info = null;
+                _said = null;
               }),
             ),
             const SizedBox(height: 16),
@@ -207,18 +204,7 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
               decoration: deco('كلمة المرور',
                   hint: _newAccount ? '6 أحرف على الأقل' : null),
             ),
-            if (_error != null) ...[
-              const SizedBox(height: 10),
-              Text(_error!,
-                  key: const Key('account_error'),
-                  textAlign: TextAlign.center,
-                  style:
-                      const TextStyle(color: AppColors.warning, fontSize: 16)),
-            ],
-            if (_info != null) ...[
-              const SizedBox(height: 10),
-              Text(_info!, textAlign: TextAlign.center),
-            ],
+            if (_said case final said?) ...[const SizedBox(height: 12), said],
             const SizedBox(height: 16),
             GoldButton(
               label: _busy ? '...' : (_newAccount ? 'إنشاء الحساب' : 'الدخول'),

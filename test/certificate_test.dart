@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:buraq/core/theme/app_theme.dart';
+import 'package:buraq/core/widgets/said.dart';
 import 'package:buraq/features/parent/certificate.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -129,12 +130,17 @@ void main() {
     IOOverrides.global = FullDisk();
     await t.runAsync(() async {
       await t.tap(find.byKey(const Key('share_certificate')));
-      for (var i = 0; i < 200 && !t.any(find.byType(SnackBar)); i++) {
+      for (var i = 0; i < 200 && !t.any(find.byType(Said)); i++) {
         await Future<void>.delayed(const Duration(milliseconds: 25));
         await t.pump();
       }
     });
-    expect(find.textContaining('لا مكان للصورة على الهاتف'), findsOneWidget);
+    // في النافذة نفسها، لا على الصفحة المعتمة خلفها.
+    expect(
+        find.descendant(
+            of: find.byType(AlertDialog),
+            matching: find.textContaining('لا مكان للصورة على الهاتف')),
+        findsOneWidget);
   });
 
   testWidgets('sent the moment it opens, it still has its pictures', (t) async {

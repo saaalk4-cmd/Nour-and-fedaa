@@ -77,11 +77,11 @@ class RamadanCard extends ConsumerWidget {
         color: _night,
         onTap: () => context.push('/ramadan'),
         picture: const _DoorPicture(),
-        // أقصر مما في صفحته، ليكفيه سطر.
+        // أقصر مما في صفحته، ليكفيه سطر أو سطران.
         title: day != null
             ? 'اليوم ${displayDigits(day)} من رمضان'
             : until == 1
-                ? 'رمضان غدًا إن شاء الله'
+                ? 'رمضان غدًا\nإن شاء الله'
                 : 'رمضان بعد ${dayCount(until)}',
         line: day != null ? 'ماذا فعلت من خير اليوم؟' : 'استعدّ لشهر الخير',
       ),
@@ -109,9 +109,12 @@ class _DoorPicture extends StatelessWidget {
       );
 }
 
+/// بمسافات لا ينكسر السطر عندها، فلا تنقسم العبارة.
+const _inshaAllah = 'إن\u00A0شاء\u00A0الله';
+
 String _untilText(int n) => switch (n) {
-      <= 0 => 'انتهى رمضان هذا العام، ونلقاه في العام القادم إن شاء الله',
-      1 => 'رمضان غدًا إن شاء الله',
+      <= 0 => 'انتهى رمضان هذا العام، ونلقاه في العام القادم $_inshaAllah',
+      1 => 'رمضان غدًا $_inshaAllah',
       2 => 'بقي يومان على رمضان',
       <= 10 => 'بقي ${displayDigits(n)} أيام على رمضان',
       _ => 'بقي ${displayDigits(n)} يومًا على رمضان',

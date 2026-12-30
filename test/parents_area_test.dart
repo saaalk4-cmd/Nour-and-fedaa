@@ -1,4 +1,5 @@
 import 'package:buraq/core/router/app_router.dart';
+import 'package:buraq/core/widgets/email_line.dart';
 import 'package:buraq/core/widgets/pin_entry.dart';
 import 'package:buraq/core/widgets/whole_words.dart';
 import 'package:buraq/data/models/parent_account.dart';
@@ -241,7 +242,10 @@ void main() {
 
     testWidgets('chooses another with the password of the account', (t) async {
       await forget(t, _Account());
-      expect(find.text('parent@example.com'), findsOneWidget);
+      expect(
+          find.byWidgetPredicate(
+              (w) => w is EmailLine && w.email == 'parent@example.com'),
+          findsOneWidget);
       expect(t.widget<GoldButton>(key('confirm_account')).onPressed, isNull);
       await confirm(t, 'wrong12');
       expect(find.text('البريد أو كلمة المرور غير صحيحة'), findsOneWidget);

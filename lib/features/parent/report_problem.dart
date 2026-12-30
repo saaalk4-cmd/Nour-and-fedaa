@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../core/widgets/chip_wrap.dart';
+import '../../core/widgets/said.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/db/app_database.dart';
@@ -62,8 +63,9 @@ class _ReportDialogState extends ConsumerState<_ReportDialog> {
     }
     if (!mounted) return;
     Navigator.pop(context);
-    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-        content: Text('جزاك الله خيرًا، وصل البلاغ وسيراجعه المراجع')));
+    say(ScaffoldMessenger.of(context),
+        'جزاك الله خيرًا، وصل البلاغ وسيراجعه المراجع',
+        done: true);
   }
 
   @override

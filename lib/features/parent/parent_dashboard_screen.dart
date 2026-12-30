@@ -9,6 +9,7 @@ import '../../core/widgets/chip_wrap.dart';
 import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/lantern_note.dart';
 import '../../core/widgets/not_read.dart';
+import '../../core/widgets/said.dart';
 import '../../core/widgets/save_notice.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/when_ready.dart';
@@ -508,9 +509,9 @@ class _RemindersSection extends ConsumerWidget {
       final ok = await app.read(reminderSchedulerProvider).requestPermission();
       if (!ok) {
         if (context.mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-              content: Text(
-                  'اسمح لبراق بالإشعارات من إعدادات الهاتف لتصلك التذكيرات')));
+          say(ScaffoldMessenger.of(context),
+              'اسمح لبراق بالإشعارات من إعدادات الهاتف لتصلك التذكيرات',
+              sign: Icons.notifications_off_rounded);
         }
         return;
       }

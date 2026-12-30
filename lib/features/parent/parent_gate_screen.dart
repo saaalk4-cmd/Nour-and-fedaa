@@ -26,11 +26,13 @@ class ParentGateScreen extends ConsumerWidget {
         appBar: AppBar(title: const Text('لوحة ولي الأمر')),
         body: Center(
           child: SingleChildScrollView(
+            padding: const EdgeInsets.all(20),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 const Text(
                   'أدخل رمز ولي الأمر',
+                  textAlign: TextAlign.center,
                   style: TextStyle(
                     color: AppColors.navy,
                     fontSize: 24,

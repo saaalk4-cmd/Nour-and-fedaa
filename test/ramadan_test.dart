@@ -1,3 +1,4 @@
+import 'package:buraq/core/theme/app_theme.dart';
 import 'package:buraq/data/models/child.dart';
 import 'package:buraq/data/providers.dart';
 import 'package:buraq/data/repositories/settings_repository.dart';
@@ -7,8 +8,11 @@ import 'package:buraq/features/hifz/lantern.dart';
 import 'package:buraq/features/listening/moon.dart';
 import 'package:buraq/features/ramadan/ramadan_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'helpers/app_font.dart';
 
 class _MemSettings extends SettingsRepository {
   final m = <String, String>{};
@@ -26,6 +30,7 @@ Child _kid(int age) => Child(
     birthMonth: 1);
 
 void main() {
+  setUpAll(loadAppFont);
   final start = DateTime(2027, 2, 8);
   tearDown(() => Ramadan.now = DateTime.now);
 
@@ -116,6 +121,7 @@ void main() {
   Future<_MemSettings> show(WidgetTester t, DateTime now, int age,
       {List<Lesson> lessons = const [],
       Map<int, int> deeds = const {},
+      Widget page = const RamadanScreen(),
       Size screen = const Size(432, 960)}) async {
     Ramadan.now = () => now;
     // [deeds]: كم عملًا في كل يوم.
@@ -128,15 +134,16 @@ void main() {
     t.view.devicePixelRatio = 2.5;
     addTearDown(t.view.reset);
     await t.pumpWidget(ProviderScope(
+      key: UniqueKey(),
       overrides: [
         settingsRepositoryProvider.overrideWithValue(settings),
         selectedChildProvider.overrideWith((_) async => _kid(age)),
         sectionLessonsProvider.overrideWith((ref, k) async =>
             k.section == 'ramadan' ? lessons : const <Lesson>[]),
       ],
-      child: const MaterialApp(
-          home: Directionality(
-              textDirection: TextDirection.rtl, child: RamadanScreen())),
+      child: MaterialApp(
+          theme: AppTheme.light(),
+          home: Directionality(textDirection: TextDirection.rtl, child: page)),
     ));
     for (var i = 0; i < 5; i++) {
       await t.pump(const Duration(milliseconds: 100));
@@ -148,6 +155,31 @@ void main() {
     await show(t, DateTime(2027, 1, 29), 6);
     expect(find.text('بقي 10 أيام على رمضان'), findsOneWidget);
     expect(find.byKey(const Key('deed_pray')), findsNothing);
+  });
+
+  testWidgets('«إن شاء الله» is never divided between two lines', (t) async {
+    void whole(Finder title) {
+      final p = t.renderObject<RenderParagraph>(
+          find.descendant(of: title, matching: find.byType(RichText)));
+      final text = p.text.toPlainText();
+      final from = text.indexOf('إن');
+      final lines = p
+          .getBoxesForSelection(
+              TextSelection(baseOffset: from, extentOffset: text.length))
+          .map((box) => box.top.round());
+      expect(lines.toSet(), hasLength(1), reason: '$text ${p.size}');
+    }
+
+    for (final width in [432.0, 360.0, 320.0]) {
+      final screen = Size(width, 800);
+      await show(t, DateTime(2027, 2, 7), 6, screen: screen);
+      whole(find.textContaining('رمضان غدًا'));
+      await show(t, DateTime(2027, 3, 10), 6, screen: screen);
+      whole(find.textContaining('انتهى رمضان هذا العام'));
+      await show(t, DateTime(2027, 2, 7), 6,
+          screen: screen, page: const Scaffold(body: RamadanCard()));
+      whole(find.textContaining('رمضان غدًا'));
+    }
   });
 
   testWidgets('in Ramadan the child marks deeds; fasting only for 8+',

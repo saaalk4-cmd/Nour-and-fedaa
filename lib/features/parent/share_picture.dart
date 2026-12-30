@@ -7,6 +7,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/said.dart';
 import '../../core/widgets/tactile.dart';
 
 /// مقاس الصورة واحد على كل هاتف، ونقاطها أكثر من شاشة من يستقبلها (1440×1800)،
@@ -21,51 +22,37 @@ Future<void> showPictureToShare(
   required String text,
   required String file,
   required Key shareKey,
-}) {
-  final boundary = GlobalKey();
-  return showDialog<void>(
-    context: context,
-    builder: (ctx) => AlertDialog(
-      insetPadding: const EdgeInsets.all(24),
-      contentPadding: const EdgeInsets.all(16),
-      // زواياها مدوّرة هنا فقط: الصورة المرسلة تملأ مستطيلها، فلا تسودّ زواياها
-      // في برامج المحادثة.
-      content: FittedBox(
-        fit: BoxFit.scaleDown,
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(18),
-          child: RepaintBoundary(
-              key: boundary,
-              child: SizedBox.fromSize(size: _size, child: picture)),
-        ),
-      ),
-      actions: [
-        TextButton(
-            onPressed: () => Navigator.pop(ctx), child: const Text('إغلاق')),
-        _ShareButton(key: shareKey, picture: boundary, text: text, file: file),
-      ],
-    ),
-  );
-}
+}) =>
+    showDialog<void>(
+      context: context,
+      builder: (_) => _ShareWindow(
+          picture: picture, text: text, file: file, shareKey: shareKey),
+    );
 
-class _ShareButton extends StatefulWidget {
-  const _ShareButton(
-      {super.key,
-      required this.picture,
+class _ShareWindow extends StatefulWidget {
+  const _ShareWindow(
+      {required this.picture,
       required this.text,
-      required this.file});
+      required this.file,
+      required this.shareKey});
 
-  final GlobalKey picture;
+  final Widget picture;
   final String text;
   final String file;
+  final Key shareKey;
 
   @override
-  State<_ShareButton> createState() => _ShareButtonState();
+  State<_ShareWindow> createState() => _ShareWindowState();
 }
 
-class _ShareButtonState extends State<_ShareButton> {
+class _ShareWindowState extends State<_ShareWindow> {
+  final _picture = GlobalKey();
+
   /// تُجهَّز الصورة: قد تأخذ ثانية على هاتف بطيء، فلا تُطلب مرتين.
   bool _busy = false;
+
+  /// ما منع إرسالها.
+  String? _why;
 
   /// من لمس «مشاركة» فور فتح النافذة: ما فيها من صور لم يظهر كله بعد.
   Future<void> _whole() async {
@@ -77,14 +64,14 @@ class _ShareButtonState extends State<_ShareButton> {
       e.visitChildren(find);
     }
 
-    widget.picture.currentContext!.visitChildElements(find);
+    _picture.currentContext!.visitChildElements(find);
     await Future.wait(waiting);
     await WidgetsBinding.instance.endOfFrame;
   }
 
   Future<XFile> _draw() async {
-    final box = widget.picture.currentContext!.findRenderObject()!
-        as RenderRepaintBoundary;
+    final box =
+        _picture.currentContext!.findRenderObject()! as RenderRepaintBoundary;
     final image = await box.toImage(pixelRatio: _dots);
     final png = await image.toByteData(format: ui.ImageByteFormat.png);
     image.dispose();
@@ -95,8 +82,10 @@ class _ShareButtonState extends State<_ShareButton> {
   }
 
   Future<void> _share() async {
-    final messenger = ScaffoldMessenger.of(context);
-    setState(() => _busy = true);
+    setState(() {
+      _busy = true;
+      _why = null;
+    });
     try {
       await _whole();
       if (!mounted) return; // أُغلقت النافذة قبلها
@@ -105,21 +94,53 @@ class _ShareButtonState extends State<_ShareButton> {
       await SharePlus.instance
           .share(ShareParams(files: [file], text: widget.text));
     } catch (e) {
-      messenger.showSnackBar(SnackBar(
-          content: Text(e is FileSystemException
-              ? 'لا مكان للصورة على الهاتف. أفرغ قليلًا من ذاكرته، ثم حاول '
-                  'مرة أخرى'
-              : 'تعذّرت المشاركة، حاول مرة أخرى')));
+      _why = e is FileSystemException
+          ? 'لا مكان للصورة على الهاتف. أفرغ قليلًا من ذاكرته، ثم حاول '
+              'مرة أخرى'
+          : 'تعذّرت المشاركة، حاول مرة أخرى';
     } finally {
       if (mounted) setState(() => _busy = false);
     }
   }
 
   @override
-  Widget build(BuildContext context) => FilledButton.icon(
-        icon: const Icon(Icons.share),
-        label: const Text('مشاركة'),
-        onPressed: _busy ? null : _share,
+  Widget build(BuildContext context) => AlertDialog(
+        insetPadding: const EdgeInsets.all(24),
+        contentPadding: const EdgeInsets.all(16),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Flexible(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                // زواياها مدوّرة هنا فقط: الصورة المرسلة تملأ مستطيلها، فلا تسودّ
+                // زواياها في برامج المحادثة.
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(18),
+                  child: RepaintBoundary(
+                      key: _picture,
+                      child: SizedBox.fromSize(
+                          size: _size, child: widget.picture)),
+                ),
+              ),
+            ),
+            if (_why case final why?) ...[
+              const SizedBox(height: 12),
+              SizedBox(width: _size.width, child: Said(why)),
+            ],
+          ],
+        ),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('إغلاق')),
+          FilledButton.icon(
+            key: widget.shareKey,
+            icon: const Icon(Icons.share),
+            label: const Text('مشاركة'),
+            onPressed: _busy ? null : _share,
+          ),
+        ],
       );
 }
 

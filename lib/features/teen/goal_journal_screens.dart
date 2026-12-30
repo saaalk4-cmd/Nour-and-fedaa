@@ -5,8 +5,10 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/feedback/sfx.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/celebration.dart';
 import '../../core/widgets/chip_wrap.dart';
 import '../../core/widgets/not_read.dart';
+import '../../core/widgets/pick_list.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/when_ready.dart';
@@ -268,20 +270,20 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
               fontWeight: FontWeight.w700),
         ),
         const SizedBox(height: 8),
-        EmojiText(
-          done
-              ? 'حقّقت هدفك! ما شاء الله، بارك الله في جهدك 🎉'
-              : switch (g.kind) {
+        done
+            ? const PopIn(key: Key('goal_won'), child: _Won())
+            : Text(
+                switch (g.kind) {
                   GoalKind.lessons => 'يزيد العدد تلقائيًا كلما أكملت درسًا.',
                   GoalKind.days => 'يزيد العدد تلقائيًا في كل يوم تتعلّم فيه.',
                   GoalKind.custom => 'سجّل إنجازك كل يوم تعمل فيه بهدفك.',
                 },
-          key: const Key('goal_hint'),
-          style: TextStyle(
-              color: AppColors.cream.withValues(alpha: 0.8),
-              fontSize: 16,
-              height: 1.5),
-        ),
+                key: const Key('goal_hint'),
+                style: TextStyle(
+                    color: AppColors.cream.withValues(alpha: 0.8),
+                    fontSize: 16,
+                    height: 1.5),
+              ),
         if (g.kind == GoalKind.custom) ...[
           const SizedBox(height: 18),
           FilledButton.icon(
@@ -294,7 +296,9 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
             onPressed: g.checkedOn(today)
                 ? null
                 : () async {
-                    Sfx.play(SfxSound.correct);
+                    Sfx.play(progress + 1 == g.target
+                        ? SfxSound.cheer
+                        : SfxSound.correct);
                     await _save(g.checkIn(today));
                   },
             icon: Icon(g.checkedOn(today) ? Icons.check_circle : Icons.add),
@@ -428,6 +432,45 @@ class _GoalScreenState extends ConsumerState<GoalScreen> {
       ],
     );
   }
+}
+
+/// هدف الشهر تحقّق.
+class _Won extends StatelessWidget {
+  const _Won();
+
+  @override
+  Widget build(BuildContext context) => Container(
+        margin: const EdgeInsets.only(top: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        decoration: BoxDecoration(
+          color: AppColors.gold,
+          borderRadius: BorderRadius.circular(24),
+        ),
+        child: const Row(
+          children: [
+            Icon3D('trophy', size: 64),
+            SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('حقّقت هدفك!',
+                      style: TextStyle(
+                          color: AppColors.navy,
+                          fontSize: 23,
+                          fontWeight: FontWeight.w800)),
+                  Text('ما شاء الله، بارك الله في جهدك',
+                      style: TextStyle(
+                          color: AppColors.navy,
+                          fontSize: 16,
+                          height: 1.5,
+                          fontWeight: FontWeight.w700)),
+                ],
+              ),
+            ),
+          ],
+        ),
+      );
 }
 
 /// «دفتر تدبّر»: خواطر المراهق بعد السور. خاص به ومحفوظ على جهازه فقط.
@@ -652,18 +695,11 @@ class _NewEntrySheetState extends ConsumerState<_NewEntrySheet> {
                 style: TextStyle(
                     color: _ink, fontSize: 22, fontWeight: FontWeight.w800)),
             const SizedBox(height: 12),
-            DropdownButtonFormField<int>(
+            PickList(
               key: const Key('tadabbur_surah'),
-              // المضغوطة يحسب لها فلاتر طولًا أقل من الخط الكبير، فيُقصّ كلامها.
-              isDense: false,
-              initialValue: _surah?.surah,
-              decoration: deco('اختر السورة').copyWith(
-                  contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 12, vertical: 5.5)),
-              items: [
-                for (final s in surahs)
-                  DropdownMenuItem(value: s.surah, child: Text(s.title)),
-              ],
+              value: _surah?.surah,
+              decoration: deco('اختر السورة'),
+              names: {for (final s in surahs) s.surah: s.title},
               onChanged: (v) => setState(
                   () => _surah = surahs.firstWhere((s) => s.surah == v)),
             ),

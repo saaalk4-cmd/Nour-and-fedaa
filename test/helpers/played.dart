@@ -2,10 +2,14 @@
 /// الاختبار كما يلعبها هو، والأسئلة نفسها في كل تشغيل. تمشيها `seldom_seen.dart`.
 library;
 
+import 'dart:math';
+
 import 'package:buraq/core/router/app_router.dart';
 import 'package:buraq/data/providers.dart';
+import 'package:buraq/domain/age_band.dart';
 import 'package:buraq/domain/next_ayah_quiz.dart';
 import 'package:buraq/domain/qaida.dart';
+import 'package:buraq/domain/sentence_builder.dart';
 import 'package:buraq/features/play/balloon_screen.dart';
 import 'package:buraq/features/play/sentence_screen.dart';
 import 'package:buraq/features/play/word_screen.dart';
@@ -78,6 +82,28 @@ Future<void> sentencesPlayed(WidgetTester t, Look look) =>
       }
       await look('رتّب الجملة: آخر الدور');
     });
+
+/// «رتّب الجملة» وقد رتّبها الطفل ترتيبًا صحيحًا آخر: يرى الترتيب الأول تحت ترتيبه.
+Future<void> sentenceOtherwise(WidgetTester t, Look look) async {
+  final bank = (await t.runAsync(() => app.read(sentenceBankProvider.future)))!;
+  SentenceRound dealt(int seed) =>
+      SentenceRound.start(bank, sentenceLevelFor(AgeBand.nashia),
+          random: Random(seed), shuffle: false);
+  var seed = 0;
+  while (dealt(seed).current.alts.isEmpty) {
+    seed++;
+  }
+  final round = dealt(seed);
+  await _playing(t, SentenceGameScreen(seed: seed), () async {
+    for (final word in round.current.orders[1]) {
+      final tile = round.tiles.firstWhere((x) => !x.used && x.word == word).id;
+      round.tap(tile);
+      await _tap(t, 'sentence_tile_$tile');
+    }
+    expect(key('sentence_also'), findsOneWidget);
+    await look('رتّب الجملة: ترتيب آخر صحيح');
+  });
+}
 
 /// «لعبة الذاكرة»: بطاقتان لا تتشابهان، ثم الأزواج كلها (نصفها الثاني كالأول هنا).
 Future<void> memoryPlayed(WidgetTester t, Look look) async {

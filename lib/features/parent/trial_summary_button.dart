@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../core/widgets/said.dart';
 import '../../data/providers.dart';
 import '../../domain/course_level.dart';
 import '../../domain/course_session.dart';
@@ -49,8 +50,8 @@ class TrialSummaryButton extends ConsumerWidget {
               .share(ShareParams(text: s.toText(version: version)));
         } catch (_) {
           if (context.mounted) {
-            ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-                content: Text('تعذّرت المشاركة، حاول مرة أخرى')));
+            say(ScaffoldMessenger.of(context),
+                'تعذّرت المشاركة، حاول مرة أخرى');
           }
         }
       },

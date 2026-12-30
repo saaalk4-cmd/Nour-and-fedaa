@@ -8,6 +8,7 @@ import 'dart:io';
 import 'package:buraq/core/widgets/paused_content.dart';
 import 'package:buraq/core/widgets/surah_missing.dart';
 import 'package:buraq/data/db/app_database.dart';
+import 'package:buraq/data/models/parent_account.dart';
 import 'package:buraq/data/recitation/recitation_store.dart';
 import 'package:buraq/data/recitation/voice.dart';
 import 'package:buraq/data/repositories/content_pause_repository.dart';
@@ -15,6 +16,7 @@ import 'package:buraq/data/repositories/settings_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'asked.dart';
 import 'played.dart';
 import 'reached.dart';
 import 'whole_app.dart';
@@ -61,7 +63,7 @@ final seldomSeen = [
   for (final (age, games) in [
     (3, [memoryPlayed, balloonsPlayed]),
     (6, [wordsPlayed, memoryPlayed, balloonsPlayed]),
-    (9, [sentencesPlayed, hiddenWordsPlayed]),
+    (9, [sentencesPlayed, sentenceOtherwise, hiddenWordsPlayed]),
   ])
     Seldom('the end of each game at age $age', age, (t, look) async {
       for (final game in games) {
@@ -89,6 +91,23 @@ final seldomSeen = [
   for (final age in [3, 9])
     Seldom('listening at night at age $age', age, heardAtNight,
         hour: 22, also: quietNight),
+  const Seldom('an account being made', 9, signedUp, also: hisAccount),
+  const Seldom('a PIN chosen and changed', 9, pinChosen),
+  const Seldom('a forgotten PIN', 9, pinForgotten, also: hisAccount),
+  Seldom('a parent who came with Google', 9, withGoogle,
+      also: () => hisAccount(SignInMethod.google)),
+  const Seldom('an age that is not for the app', 9, wrongAge),
+  for (final age in [3, 6, 9])
+    Seldom('the level asked at age $age', age, levelAsked),
+  const Seldom('what is seldom said in the dashboard', 8, seldomInTheDashboard,
+      first: outgrewIt, also: noReminders),
+  const Seldom('recitations being saved', 9, recitationsSaved,
+      also: itsDownload),
+  const Seldom('a report that was sent', 6, reported, first: aLesson),
+  const Seldom('the days around Ramadan', 9, aroundRamadan),
+  const Seldom('what only some lessons have', 6, inSomeLessons),
+  for (final age in [3, 9])
+    Seldom('what is said to anyone at age $age', age, saidToAnyone),
 ];
 
 /// أوقف فريق براق درسًا وقصة ليراجعهما.

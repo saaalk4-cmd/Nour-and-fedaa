@@ -140,6 +140,22 @@ void main() {
     expect(MonthlyGoal.decode(s.data['goal_5'])!.checks, {'2026-12-06'});
   });
 
+  testWidgets('the last day of the goal wins it', (t) async {
+    final s = _MemSettings()
+      ..data['goal_5'] = MonthlyGoal(
+          kind: GoalKind.custom,
+          target: 2,
+          month: '2026-12',
+          text: 'أقرأ وردي',
+          checks: const {'2026-12-01'}).encode();
+    await t.pumpWidget(app(const GoalScreen(), s));
+    await settle(t);
+    expect(find.byKey(const Key('goal_won')), findsNothing);
+    await t.tap(find.byKey(const Key('goal_check_in')));
+    await settle(t);
+    expect(find.byKey(const Key('goal_won')), findsOneWidget);
+  });
+
   testWidgets('last month\'s goal asks for a new one', (t) async {
     final s = _MemSettings()
       ..data['goal_5'] =

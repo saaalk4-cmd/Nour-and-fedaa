@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/email_line.dart';
+import '../../core/widgets/said.dart';
 import '../../data/models/parent_account.dart';
 import '../../data/providers.dart';
 import '../../data/repositories/account_repository.dart';
@@ -19,7 +21,9 @@ class ForgotPinScreen extends ConsumerStatefulWidget {
 class _ForgotPinScreenState extends ConsumerState<ForgotPinScreen> {
   final _password = TextEditingController();
   bool _busy = false;
-  String? _said;
+
+  /// ما منعه، أو أن الرابط أُرسل.
+  Said? _said;
 
   @override
   void dispose() {
@@ -36,9 +40,9 @@ class _ForgotPinScreenState extends ConsumerState<ForgotPinScreen> {
     });
     try {
       await what(ref.read(accountRepositoryProvider));
-      _said = done;
+      if (done != null) _said = Said(done, done: true);
     } on AccountException catch (e) {
-      _said = e.message;
+      _said = Said(e.message);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -77,9 +81,8 @@ class _ForgotPinScreenState extends ConsumerState<ForgotPinScreen> {
                 ),
               ),
               const SizedBox(height: 6),
-              Text(account?.email ?? '',
-                  textAlign: TextAlign.center,
-                  textDirection: TextDirection.ltr),
+              if (account?.email case final email?)
+                EmailLine(email, centered: true),
               const SizedBox(height: 16),
               if (!google)
                 TextField(
@@ -97,9 +100,11 @@ class _ForgotPinScreenState extends ConsumerState<ForgotPinScreen> {
                   ),
                   onChanged: (_) => setState(() {}),
                 ),
-              const SizedBox(height: 10),
-              Text(_said ?? '', textAlign: TextAlign.center),
-              const SizedBox(height: 10),
+              const SizedBox(height: 12),
+              if (_said case final said?) ...[
+                said,
+                const SizedBox(height: 12),
+              ],
               GoldButton(
                 key: const Key('confirm_account'),
                 label: _busy

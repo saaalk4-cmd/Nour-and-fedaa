@@ -18,6 +18,7 @@ import '../hifz/lantern.dart';
 import '../lesson/choose_step.dart';
 import '../lesson/lesson_backdrop.dart';
 import '../lesson/step_voice.dart';
+import 'level_intro_screen.dart';
 import 'onboarding_scaffold.dart';
 
 /// اختبار فئة الطفل، والسور التي قال من قبل إنه يحفظها (عند إعادته). يُقرأ مرة:
@@ -44,9 +45,9 @@ class LevelCheckScreen extends ConsumerWidget {
     return ref.watch(_levelCheckProvider).when(
           loading: () =>
               const Scaffold(body: Center(child: CircularProgressIndicator())),
-          error: (_, __) => _FromTheStart(onNext: done),
+          error: (_, __) => LevelIntro.fromTheStart(onNext: done),
           data: (loaded) => loaded == null
-              ? _FromTheStart(onNext: done)
+              ? LevelIntro.fromTheStart(onNext: done)
               : _Check(
                   check: loaded.$1,
                   known: loaded.$2,
@@ -57,22 +58,6 @@ class LevelCheckScreen extends ConsumerWidget {
                 ),
         );
   }
-}
-
-/// لا اختبار لهذه الفئة، أو تعذّر فتحه: لا يقف التسجيل.
-class _FromTheStart extends StatelessWidget {
-  const _FromTheStart({required this.onNext});
-
-  final VoidCallback onNext;
-
-  @override
-  Widget build(BuildContext context) => OnboardingScaffold(
-        title: 'سنبدأ من البداية',
-        child: Column(children: [
-          const Spacer(),
-          GoldButton(label: 'متابعة', onPressed: onNext),
-        ]),
-      );
 }
 
 class _Check extends ConsumerStatefulWidget {

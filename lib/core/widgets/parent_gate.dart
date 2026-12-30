@@ -10,6 +10,7 @@ import '../../data/providers.dart';
 import '../theme/app_theme.dart';
 import 'more_below.dart';
 import 'pin_entry.dart';
+import 'said.dart';
 
 /// بوابة ولي الأمر قبل أي رابط خارجي (شرط سياسة Google Play للأسر)، وقبل كل ما
 /// يقرّره ولي الأمر من شاشة الطفل. [reason]: لماذا نطلب الرمز.
@@ -33,8 +34,8 @@ Future<void> openExternalForParent(
     await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
   } on PlatformException {
     if (!context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-        content: Text('لا يوجد على هذا الهاتف متصفح يفتح المصدر.')));
+    say(ScaffoldMessenger.of(context),
+        'لا يوجد على هذا الهاتف متصفح يفتح المصدر');
   }
 }
 

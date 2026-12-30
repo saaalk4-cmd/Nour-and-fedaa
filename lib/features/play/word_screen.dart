@@ -178,7 +178,7 @@ class _WordState extends ConsumerState<WordGameScreen> {
               _Progress(round: r),
               if (!textFree)
                 Padding(
-                  padding: const EdgeInsets.only(top: 8),
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
                   child: Text(
                       r.wordDone
                           ? 'أحسنت! هذا اسمها'

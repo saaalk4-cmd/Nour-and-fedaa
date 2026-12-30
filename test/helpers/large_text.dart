@@ -147,6 +147,55 @@ Iterable<String> _untidy(WidgetTester t) sync* {
   }
 }
 
+/// ما يلمس حافة الشاشة من يمينها أو شمالها: كلام، أو بطاقة مستديرة. (وما في صف يُسحب
+/// إلى جانبه يصل إليه من يسحبه.)
+Iterable<String> _onTheEdge(WidgetTester t) sync* {
+  const beside = 8.0, around = 4.0;
+  final wide = t.getSize(find.byType(MaterialApp)).width;
+  bool slides(RenderObject o) {
+    for (RenderObject? up = o.parent; up != null; up = up.parent) {
+      // ignore: avoid_dynamic_calls
+      if (up is RenderAbstractViewport &&
+          (up as dynamic).axis == Axis.horizontal) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  bool touches(RenderObject o, Rect at, double room) {
+    final seen = MatrixUtils.transformRect(o.getTransformTo(null), at);
+    return (seen.left < room || seen.right > wide - room) && !slides(o);
+  }
+
+  for (final p in _texts(t)) {
+    final text = _words(p);
+    if (!text.contains(_word)) continue;
+    final boxes = [
+      for (final word in RegExp(r'\S+').allMatches(text))
+        ...p.getBoxesForSelection(
+            TextSelection(baseOffset: word.start, extentOffset: word.end)),
+    ].map((box) => box.toRect());
+    if (boxes.isNotEmpty &&
+        touches(p, boxes.reduce((a, b) => a.expandToInclude(b)), beside)) {
+      yield 'على حافة الشاشة: «$text»';
+    }
+  }
+  // (وشريط يملأ عرض الشاشة أعلاها أو أسفلها ليس مستديرًا من زواياه الأربع.)
+  for (final box in find.byType(DecoratedBox).evaluate()) {
+    final shape = (box.widget as DecoratedBox).decoration;
+    if (shape is! BoxDecoration || shape.borderRadius == null) continue;
+    final round = shape.borderRadius!.resolve(TextDirection.rtl);
+    final o = box.renderObject! as RenderBox;
+    if ([round.topLeft, round.topRight, round.bottomLeft, round.bottomRight]
+            .every((corner) => corner.x > 0) &&
+        (shape.color ?? shape.border ?? shape.gradient) != null &&
+        touches(o, Offset.zero & o.size, around)) {
+      yield 'على حافة الشاشة: بطاقة ${o.size.width}×${o.size.height}';
+    }
+  }
+}
+
 /// حجم كل كلام كما يراه الطفل: بعد تكبير الهاتف، وبعد ما صُغّر ليسعه مكانه.
 Map<String, double> textSizes(WidgetTester t) {
   final out = <String, double>{};
@@ -260,6 +309,7 @@ Future<void> readsWell(
         lost.addAll(spoiledText(t)
             .followedBy(_uneven(sizes))
             .followedBy(_untidy(t))
+            .followedBy(_onTheEdge(t))
             .followedBy(await outsideCards(t))
             .map((found) => '$at: $found'));
         if (screen != _phone) return;
