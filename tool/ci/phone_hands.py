@@ -6,6 +6,11 @@ nothing is guessed:
 
     /opened         the app has just started: once, and never again
     /shot/home      save the whole phone screen to build/phone/home.png
+    /keyboard       from now on the phone's own keyboard opens for whoever writes,
+                    though an emulator has keys of its own
+    /type/words     type them, and press the button in the keyboard's corner
+    /front          close what the phone itself put in front of the app, such as its
+                    offer to keep a password
     /look           give the phone another look, as a new wallpaper does
     /mic            allow the microphone, as a parent would
     /notifications  allow notifications, as a parent would
@@ -110,6 +115,20 @@ def first_time() -> str:
                            + phone('logcat -b events -d | grep relaunch || true'))
     opened.append(True)
     return ''
+
+
+def typed(words: str) -> None:
+    phone(f'input text {words}', twice=False)
+    phone('input keyevent KEYCODE_ENTER', twice=False)
+
+
+def front() -> str:
+    until('some window is in front', 20, lambda: keys_go_to() not in ('', 'null'))
+    if APP in (window := keys_go_to()):
+        return ''
+    phone('input keyevent KEYCODE_BACK', twice=False)
+    until(f'the app is in front again, not {window}', 20, lambda: APP in keys_go_to())
+    return f'{window} was in front'
 
 
 def look() -> str:
@@ -324,6 +343,10 @@ def restart() -> str:
 DEEDS = {
     'opened': first_time,
     'shot': shot,
+    'keyboard': lambda: phone(
+        'settings put secure show_ime_with_hard_keyboard 1'),
+    'type': typed,
+    'front': front,
     'look': look,
     'mic': lambda: phone(f'pm grant {APP} android.permission.RECORD_AUDIO'),
     'notifications': lambda: phone(

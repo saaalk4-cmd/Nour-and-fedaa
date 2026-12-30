@@ -52,9 +52,16 @@ class _NoRoom extends Fake implements File {
       _file.readAsString(encoding: encoding);
   @override
   Future<File> rename(String newPath) => _file.rename(newPath);
+
+  /// يتأخر كهاتف مشغول، فلا يمرّ من لم ينتظر الحذف.
   @override
-  Future<FileSystemEntity> delete({bool recursive = false}) =>
-      _file.delete(recursive: recursive);
+  Future<FileSystemEntity> delete({bool recursive = false}) async {
+    for (var i = 0; i < 20; i++) {
+      await _file.exists();
+    }
+    return _file.delete(recursive: recursive);
+  }
+
   @override
   Future<void> setLastModified(DateTime time) => _file.setLastModified(time);
 }

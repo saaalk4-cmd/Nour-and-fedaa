@@ -2,8 +2,8 @@
 """One loudness for every voice in the app.
 
 The generator gives each clip its own level: the quietest question was 20 dB below the
-loudest, and all of them were far below the app's own sounds and the reciter. A phone's
-player can only turn a sound down, so the level has to be right in the files.
+loudest, and nearly all of them were far below the app's own sounds. A phone's player can
+only turn a sound down, so the level has to be right in the files.
 
 Nothing is encoded again. Every MP3 frame carries its own volume (global_gain, in steps of
 1.5 dB), and that number is all that changes: same size, same length, same sound, and the

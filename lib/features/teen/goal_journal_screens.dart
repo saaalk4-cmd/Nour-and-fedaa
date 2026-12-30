@@ -9,6 +9,7 @@ import '../../core/widgets/celebration.dart';
 import '../../core/widgets/chip_wrap.dart';
 import '../../core/widgets/not_read.dart';
 import '../../core/widgets/pick_list.dart';
+import '../../core/widgets/said.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/when_ready.dart';
@@ -648,13 +649,16 @@ class _NewEntrySheetState extends ConsumerState<_NewEntrySheet> {
 
   bool _saving = false;
 
+  /// كم مرة أراد أن يحفظ قبل أن يختار السورة.
+  int _asked = 0;
+
   bool get _ready =>
       !_saving &&
-      _surah != null &&
       (_understood.text.trim().isNotEmpty || _act.text.trim().isNotEmpty);
 
   /// تُغلق النافذة بعد الحفظ، فما لم يُحفظ يبقى أمامه كما كتبه.
   Future<void> _save() async {
+    if (_surah == null) return setState(() => _asked++);
     setState(() => _saving = true);
     try {
       await widget.save(TadabburEntry(
@@ -695,13 +699,17 @@ class _NewEntrySheetState extends ConsumerState<_NewEntrySheet> {
                 style: TextStyle(
                     color: _ink, fontSize: 22, fontWeight: FontWeight.w800)),
             const SizedBox(height: 12),
-            PickList(
-              key: const Key('tadabbur_surah'),
-              value: _surah?.surah,
-              decoration: deco('اختر السورة'),
-              names: {for (final s in surahs) s.surah: s.title},
-              onChanged: (v) => setState(
-                  () => _surah = surahs.firstWhere((s) => s.surah == v)),
+            SaidUnder(
+              field: PickList(
+                key: const Key('tadabbur_surah'),
+                value: _surah?.surah,
+                decoration: deco('اختر السورة'),
+                names: {for (final s in surahs) s.surah: s.title},
+                onChanged: (v) => setState(
+                    () => _surah = surahs.firstWhere((s) => s.surah == v)),
+              ),
+              said: _asked > 0 && _surah == null ? 'اختر السورة أولًا' : null,
+              asked: _asked,
             ),
             const SizedBox(height: 12),
             Text(tadabburQuestions[0],

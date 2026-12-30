@@ -5,6 +5,7 @@ library;
 
 import 'package:buraq/core/widgets/friendly_error.dart';
 import 'package:buraq/data/db/app_database.dart';
+import 'package:buraq/data/models/child.dart';
 import 'package:buraq/data/models/parent_account.dart';
 import 'package:buraq/data/notifications/reminder_scheduler.dart';
 import 'package:buraq/data/providers.dart';
@@ -191,9 +192,20 @@ Future<void> withGoogle(WidgetTester t, Look look) async {
   await look('حذف حساب جوجل: حساب آخر');
 }
 
-/// عمر لا يناسبه التطبيق: أصغر من سنتين، أو أكبر من 14.
+/// أراد أن يكمل ولم يكتب لقبًا، ثم ولم يختر ميلاده. ثم عمر لا يناسبه التطبيق: أصغر من
+/// سنتين، أو أكبر من 14.
 Future<void> wrongAge(WidgetTester t, Look look) async {
   await goTo(t, '/onboarding/child');
+  for (final (name, says) in [
+    ('', 'اكتب لقبًا لطفلك أولًا'),
+    ('نجمة', 'اختر شهر الميلاد وسنته'),
+  ]) {
+    app.read(childDraftProvider.notifier).state = ChildDraft(nickname: name);
+    await settle(t);
+    await _tap(t, find.text('التالي'));
+    await _see(t, find.text(says));
+    await look(says);
+  }
   for (final (age, says) in [
     (0, 'براق مناسب من سنتين فما فوق'),
     (17, 'براق مخصص حتى 14 سنة'),

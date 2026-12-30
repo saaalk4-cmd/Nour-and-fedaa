@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/email_line.dart';
+import '../../core/widgets/password_field.dart';
 import '../../core/widgets/said.dart';
 import '../../data/models/parent_account.dart';
 import '../../data/providers.dart';
@@ -61,6 +62,9 @@ class _ForgotPinScreenState extends ConsumerState<ForgotPinScreen> {
   Widget build(BuildContext context) {
     final account = ref.watch(accountProvider).valueOrNull;
     final google = account?.method == SignInMethod.google;
+    final confirm = _busy || !google && _password.text.isEmpty
+        ? null
+        : () => _confirm(account);
     return Scaffold(
       backgroundColor: AppColors.cream,
       appBar: AppBar(title: const Text('نسيت الرمز؟')),
@@ -85,20 +89,18 @@ class _ForgotPinScreenState extends ConsumerState<ForgotPinScreen> {
                 EmailLine(email, centered: true),
               const SizedBox(height: 16),
               if (!google)
-                TextField(
+                PasswordField(
                   key: const Key('account_password'),
                   controller: _password,
-                  obscureText: true,
-                  textDirection: TextDirection.ltr,
-                  autofillHints: const [AutofillHints.password],
                   decoration: InputDecoration(
-                    labelText: 'كلمة مرور الحساب',
+                    labelText: 'كلمة المرور',
                     filled: true,
                     fillColor: Colors.white,
                     border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(18)),
                   ),
                   onChanged: (_) => setState(() {}),
+                  onDone: confirm,
                 ),
               const SizedBox(height: 12),
               if (_said case final said?) ...[
@@ -112,9 +114,7 @@ class _ForgotPinScreenState extends ConsumerState<ForgotPinScreen> {
                     : google
                         ? 'أكّد بحساب جوجل'
                         : 'متابعة',
-                onPressed: _busy || !google && _password.text.isEmpty
-                    ? null
-                    : () => _confirm(account),
+                onPressed: confirm,
               ),
               if (!google)
                 TextButton(

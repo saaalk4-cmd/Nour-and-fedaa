@@ -71,36 +71,35 @@ class _ReportDialogState extends ConsumerState<_ReportDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
+      scrollable: true,
       title: Text('خطأ في «${widget.lessonTitle}»'),
-      content: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            ChipWrap(
-              children: [
-                for (final e in reportKinds.entries)
-                  ChoiceChip(
-                    key: Key('report_kind_${e.key}'),
-                    label: Text(e.value),
-                    selected: _kind == e.key,
-                    onSelected: (_) => setState(() => _kind = e.key),
-                  ),
-              ],
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ChipWrap(
+            children: [
+              for (final e in reportKinds.entries)
+                ChoiceChip(
+                  key: Key('report_kind_${e.key}'),
+                  label: Text(e.value),
+                  selected: _kind == e.key,
+                  onSelected: (_) => setState(() => _kind = e.key),
+                ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            key: const Key('report_note'),
+            controller: _note,
+            maxLines: 3,
+            maxLength: 500,
+            decoration: const InputDecoration(
+              hintText: 'اكتب ما لاحظته (اختياري)',
+              border: OutlineInputBorder(),
             ),
-            const SizedBox(height: 12),
-            TextField(
-              key: const Key('report_note'),
-              controller: _note,
-              maxLines: 3,
-              maxLength: 500,
-              decoration: const InputDecoration(
-                hintText: 'اكتب ما لاحظته (اختياري)',
-                border: OutlineInputBorder(),
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
       actions: [
         TextButton(

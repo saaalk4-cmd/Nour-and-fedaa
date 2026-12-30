@@ -76,20 +76,9 @@ void main() {
   }
 
   group('add child', () {
-    testWidgets('next is disabled until everything is filled', (t) async {
+    testWidgets('asks for a nickname, not for the real name', (t) async {
       await _pump(t, const AddChildScreen());
-      expect(_next(t).onPressed, isNull);
       expect(find.text('اللقب (ليس الاسم الحقيقي)'), findsOneWidget);
-    });
-
-    testWidgets('a valid draft enables next', (t) async {
-      final y = DateTime.now().year - 5;
-      await _pump(
-        t,
-        const AddChildScreen(),
-        draft: ChildDraft(nickname: 'نجمة', birthYear: y, birthMonth: 1),
-      );
-      expect(_next(t).onPressed, isNotNull);
     });
 
     testWidgets('next is on screen without scrolling on a small phone',

@@ -96,6 +96,26 @@ Future<void> timed(WidgetTester t, String page, Finder what,
   await seen(t, what);
 }
 
+/// حتى يُفتح كيبورد الهاتف نفسه لمن يكتب في [field]، وما يكتبه كله فوقه.
+Future<void> writesIn(WidgetTester t, Finder field) async {
+  final words = find.descendant(of: field, matching: find.byType(EditableText));
+  final view = t.view;
+  double keyboard() => view.viewInsets.bottom / view.devicePixelRatio;
+  final screen = view.physicalSize.height / view.devicePixelRatio;
+  try {
+    await until(
+        t,
+        'يكتب في ${field.describeMatch(Plurality.one)} فوق الكيبورد',
+        () =>
+            t.widget<EditableText>(words).focusNode.hasFocus &&
+            keyboard() > 100 &&
+            t.getRect(words).bottom <= screen - keyboard());
+  } finally {
+    debugPrint('BURAQ typing: the keyboard takes ${keyboard().round()} of '
+        '${screen.round()}, the words end at ${t.getRect(words).bottom.round()}');
+  }
+}
+
 Future<void> typePin(WidgetTester t) async {
   await seen(t, find.byType(PinEntry));
   for (final d in ['1', '2', '3', '4']) {
@@ -145,15 +165,23 @@ void main() {
     await seen(t, find.text('ابدأ'));
     await shot(t, 'welcome');
     await tap(t, find.text('ابدأ'));
-    await seen(t, find.byKey(const Key('email_field')));
-    // النسخة النهائية لا تقبل الكتابة من الاختبار إلا هكذا.
-    t.testTextInput.register();
-    await t.enterText(
-        find.byKey(const Key('email_field')), 'parent@example.com');
-    await t.enterText(find.byKey(const Key('password_field')), '123456');
-    t.testTextInput.unregister();
+    final email = find.byKey(const Key('email_field'));
+    final password = find.byKey(const Key('password_field'));
+    await seen(t, email);
     await shot(t, 'account');
-    await tap(t, find.text('إنشاء الحساب'));
+    // بكيبورد الهاتف نفسه: زره ينقله من البريد إلى كلمة المرور، ثم ينشئ الحساب.
+    await outside('keyboard');
+    await tap(t, email);
+    await writesIn(t, email);
+    await outside('type/parent@example.com');
+    await writesIn(t, password);
+    await shot(t, 'keyboard');
+    await outside('type/123456');
+    await seen(t, find.byType(PinEntry));
+    expect(
+        (await app.read(accountProvider.future))?.email, 'parent@example.com');
+    await wait(t, 2000); // قد يعرض الهاتف أن يحفظ كلمة المرور
+    await outside('front');
     await typePin(t);
     await typePin(t);
     await seen(t, find.text('التالي'));

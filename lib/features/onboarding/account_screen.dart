@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/password_field.dart';
 import '../../core/widgets/said.dart';
 import '../../core/widgets/text_fit.dart';
 import '../../data/models/parent_account.dart';
@@ -57,9 +59,14 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
     });
     final repo = ref.read(accountRepositoryProvider);
     final email = _email.text.trim();
-    await _run(() => _newAccount
-        ? repo.signUpWithEmail(email, _password.text)
-        : repo.signInWithEmail(email, _password.text));
+    await _run(() async {
+      final account = await (_newAccount
+          ? repo.signUpWithEmail(email, _password.text)
+          : repo.signInWithEmail(email, _password.text));
+      // يعرض عليه هاتفه أن يحفظ كلمة المرور، فلا ينساها.
+      TextInput.finishAutofillContext();
+      return account;
+    });
   }
 
   Future<void> _google() async {
@@ -130,6 +137,9 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
       title: 'حساب ولي الأمر',
       subtitle: 'أنت من يدير الحساب ويتابع التقدّم',
       child: SingleChildScrollView(
+          child: AutofillGroup(
+        // وما لم يُقبل لا يُحفظ.
+        onDisposeAction: AutofillContextAction.cancel,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -188,21 +198,25 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
               key: const Key('email_field'),
               controller: _email,
               keyboardType: TextInputType.emailAddress,
+              textInputAction: TextInputAction.next,
+              autocorrect: false,
               textDirection: TextDirection.ltr,
-              autofillHints: const [AutofillHints.email],
+              autofillHints: const [
+                AutofillHints.username,
+                AutofillHints.email
+              ],
               decoration: deco('البريد الإلكتروني'),
             ),
             const SizedBox(height: 12),
-            TextField(
+            PasswordField(
               key: const Key('password_field'),
               controller: _password,
-              obscureText: true,
-              textDirection: TextDirection.ltr,
               autofillHints: [
                 _newAccount ? AutofillHints.newPassword : AutofillHints.password
               ],
               decoration: deco('كلمة المرور',
                   hint: _newAccount ? '6 أحرف على الأقل' : null),
+              onDone: _busy ? null : _submit,
             ),
             if (_said case final said?) ...[const SizedBox(height: 12), said],
             const SizedBox(height: 16),
@@ -228,7 +242,7 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
             ],
           ],
         ),
-      ),
+      )),
     );
   }
 }

@@ -41,6 +41,9 @@ class AddChildScreen extends ConsumerStatefulWidget {
 class _AddChildScreenState extends ConsumerState<AddChildScreen> {
   late final TextEditingController _nick;
 
+  /// كم مرة أراد أن يكمل قبل أن يكتب كل شيء، فيُقال له ما بقي.
+  int _asked = 0;
+
   @override
   void initState() {
     super.initState();
@@ -54,15 +57,21 @@ class _AddChildScreenState extends ConsumerState<AddChildScreen> {
   }
 
   void _update(ChildDraft Function(ChildDraft d) f) {
+    _asked = 0;
     final n = ref.read(childDraftProvider.notifier);
     n.state = f(n.state);
   }
+
+  void _next() => ref.read(childDraftProvider).isComplete
+      ? context.push('/onboarding/band')
+      : setState(() => _asked++);
 
   @override
   Widget build(BuildContext context) {
     final draft = ref.watch(childDraftProvider);
     final age = draft.ageYears();
     final unsupported = age != null && !isSupportedAge(age);
+    final nameless = draft.nickname.trim().isEmpty;
     final thisYear = DateTime.now().year;
 
     String? ageMessage;
@@ -70,6 +79,8 @@ class _AddChildScreenState extends ConsumerState<AddChildScreen> {
       ageMessage = 'براق مناسب من سنتين فما فوق، نراك قريبًا إن شاء الله.';
     } else if (age != null && age > kMaxSupportedAge) {
       ageMessage = 'براق مخصص حتى 14 سنة.';
+    } else if (_asked > 0 && !nameless && age == null) {
+      ageMessage = 'اختر شهر الميلاد وسنته';
     }
 
     return OnboardingScaffold(
@@ -136,44 +147,48 @@ class _AddChildScreenState extends ConsumerState<AddChildScreen> {
           Text('اللقب (ليس الاسم الحقيقي)',
               style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 8),
-          TextField(
-            controller: _nick,
-            maxLength: 12,
-            onChanged: (v) => _update((d) => d.copyWith(nickname: v)),
-            decoration: _fieldDecoration('اكتب لقبًا لطيفًا، مثل: نجمة'),
+          SaidUnder(
+            field: TextField(
+              controller: _nick,
+              maxLength: 12,
+              onChanged: (v) => _update((d) => d.copyWith(nickname: v)),
+              decoration: _fieldDecoration('اكتب لقبًا لطيفًا، مثل: نجمة'),
+            ),
+            said: _asked > 0 && nameless ? 'اكتب لقبًا لطفلك أولًا' : null,
+            asked: _asked,
           ),
           const SizedBox(height: 8),
           Text('شهر الميلاد وسنته',
               style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 8),
-          SideBySide(
-            // أعرض شهر، وسهم القائمة، وما على الجانبين (وفلاتر يزيد عليه).
-            least: widestWord(
-                    context, _months, Theme.of(context).textTheme.titleMedium) +
-                24 +
-                2 * (PickList.sides + const OutlineInputBorder().gapPadding),
-            PickList(
-              key: const ValueKey('birth_month'),
-              value: draft.birthMonth,
-              decoration: _fieldDecoration('الشهر'),
-              names: {for (final (i, name) in _months.indexed) i + 1: name},
-              onChanged: (v) => _update((d) => d.copyWith(birthMonth: v)),
+          SaidUnder(
+            field: SideBySide(
+              // أعرض شهر، وسهم القائمة، وما على الجانبين (وفلاتر يزيد عليه).
+              least: widestWord(context, _months,
+                      Theme.of(context).textTheme.titleMedium) +
+                  24 +
+                  2 * (PickList.sides + const OutlineInputBorder().gapPadding),
+              PickList(
+                key: const ValueKey('birth_month'),
+                value: draft.birthMonth,
+                decoration: _fieldDecoration('الشهر'),
+                names: {for (final (i, name) in _months.indexed) i + 1: name},
+                onChanged: (v) => _update((d) => d.copyWith(birthMonth: v)),
+              ),
+              PickList(
+                key: const ValueKey('birth_year'),
+                value: draft.birthYear,
+                decoration: _fieldDecoration('السنة'),
+                names: {
+                  for (var y = thisYear; y >= thisYear - 17; y--)
+                    y: displayDigits(y),
+                },
+                onChanged: (v) => _update((d) => d.copyWith(birthYear: v)),
+              ),
             ),
-            PickList(
-              key: const ValueKey('birth_year'),
-              value: draft.birthYear,
-              decoration: _fieldDecoration('السنة'),
-              names: {
-                for (var y = thisYear; y >= thisYear - 17; y--)
-                  y: displayDigits(y),
-              },
-              onChanged: (v) => _update((d) => d.copyWith(birthYear: v)),
-            ),
+            said: ageMessage,
+            asked: _asked,
           ),
-          if (ageMessage != null) ...[
-            const SizedBox(height: 12),
-            Said(ageMessage),
-          ],
           const SizedBox(height: 20),
           Text('اختر رمزًا لطفلك',
               style: Theme.of(context).textTheme.titleMedium),
@@ -193,13 +208,11 @@ class _AddChildScreenState extends ConsumerState<AddChildScreen> {
           ),
           const SizedBox(height: 12),
         ])),
-        const SizedBox(height: 8),
-        GoldButton(
-          label: 'التالي',
-          onPressed: draft.isComplete && !unsupported
-              ? () => context.push('/onboarding/band')
-              : null,
-        ),
+        // ويترك مكانه لما يُكتب ما دام الكيبورد مفتوحًا.
+        if (MediaQuery.viewInsetsOf(context).bottom == 0) ...[
+          const SizedBox(height: 8),
+          GoldButton(label: 'التالي', onPressed: unsupported ? null : _next),
+        ],
       ]),
     );
   }

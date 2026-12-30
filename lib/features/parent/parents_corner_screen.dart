@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/widgets/email_line.dart';
+import '../../core/widgets/password_field.dart';
 import '../../core/widgets/said.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/when_ready.dart';
@@ -283,13 +284,10 @@ Future<void> _deleteAccount(BuildContext context, WidgetRef ref) async {
           if (isGoogle)
             const Text('سنطلب منك اختيار حساب جوجل للتأكيد.')
           else
-            TextField(
+            PasswordField(
               key: const Key('delete_password'),
               controller: password,
-              obscureText: true,
-              textDirection: TextDirection.ltr,
-              decoration:
-                  const InputDecoration(labelText: 'كلمة المرور للتأكيد'),
+              decoration: const InputDecoration(labelText: 'كلمة المرور'),
             ),
         ],
       ),

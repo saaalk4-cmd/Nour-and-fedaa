@@ -29,6 +29,9 @@ class OnboardingScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final fg = dark ? AppColors.cream : AppColors.navy;
+    // والكيبورد مفتوح لا يبقى من الهاتف الصغير إلا نصفه: يُطوى العنوان مع صعوده، فيرى
+    // ما يكتبه.
+    final keyboard = MediaQuery.viewInsetsOf(context).bottom;
     final body = SafeArea(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(24, 12, 24, 20),
@@ -53,26 +56,35 @@ class OnboardingScaffold extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 16),
-            Text(
-              title,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: fg,
-                fontSize: 30,
-                fontWeight: FontWeight.w800,
-                height: 1.3,
+            ClipRect(
+              // وهو مفتوح كله لا يُقصّ: همزته تعلو فوق سطره.
+              clipBehavior: keyboard == 0 ? Clip.none : Clip.hardEdge,
+              child: Align(
+                heightFactor: 1 - (keyboard / 120).clamp(0, 1),
+                child: Column(children: [
+                  Text(
+                    title,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: fg,
+                      fontSize: 30,
+                      fontWeight: FontWeight.w800,
+                      height: 1.3,
+                    ),
+                  ),
+                  if (subtitle != null) ...[
+                    const SizedBox(height: 8),
+                    Text(
+                      subtitle!,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                          color: fg.withValues(alpha: 0.8), fontSize: 17),
+                    ),
+                  ],
+                  const SizedBox(height: 20),
+                ]),
               ),
             ),
-            if (subtitle != null) ...[
-              const SizedBox(height: 8),
-              Text(
-                subtitle!,
-                textAlign: TextAlign.center,
-                style:
-                    TextStyle(color: fg.withValues(alpha: 0.8), fontSize: 17),
-              ),
-            ],
-            const SizedBox(height: 20),
             Expanded(child: child),
           ],
         ),

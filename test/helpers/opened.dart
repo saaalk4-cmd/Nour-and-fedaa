@@ -156,11 +156,13 @@ Future<void> childsWindows(WidgetTester t, Look look) async {
 
   await goTo(t, '/tadabbur');
   await tap('tadabbur_add', 'tadabbur_save');
+  await type('tadabbur_understood', thought);
+  await type('tadabbur_act', thought);
+  await tap('tadabbur_save', 'tadabbur_surah');
+  expect(find.text('اختر السورة أولًا'), findsOneWidget);
   await tap('tadabbur_surah', 'tadabbur_save');
   await t.tap(find.text('الأعلى').last);
   await settle(t);
-  await type('tadabbur_understood', thought);
-  await type('tadabbur_act', thought);
   await look('خاطرة كُتبت');
   await tap('tadabbur_save', 'tadabbur_delete_0');
   await tap('tadabbur_delete_0', 'tadabbur_delete_ok');

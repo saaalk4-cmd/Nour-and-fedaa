@@ -5,8 +5,9 @@ import 'text_fit.dart';
 
 /// جواب قصير لما فعله: ما منعه، أو ما تمّ ([done]). علامة ملوّنة وكلام عريض في بطاقته،
 /// فلا يشبه كلام الصفحة من حوله. (والخبر الذي يملأ الصفحة: `LanternNote`.)
-class Said extends StatelessWidget {
-  const Said(this.text, {super.key, this.done = false, this.spoken = true});
+class Said extends StatefulWidget {
+  const Said(this.text,
+      {super.key, this.done = false, this.spoken = true, this.place});
 
   final String text;
   final bool done;
@@ -14,8 +15,88 @@ class Said extends StatelessWidget {
   /// ينطقه قارئ الشاشة فور ظهوره.
   final bool spoken;
 
+  /// ما يأتي معه أمامه وهو فيه.
+  final BuildContext? place;
+
+  @override
+  State<Said> createState() => _SaidState();
+}
+
+/// [field] وتحتها ما يُقال عنها ([said])، ويأتيان معًا أمام من لمس الزر، ولو أعاد لمسه:
+/// [asked] عدد لمساته.
+class SaidUnder extends StatelessWidget {
+  const SaidUnder(
+      {super.key, required this.field, required this.said, this.asked = 0});
+
+  final Widget field;
+  final String? said;
+  final int asked;
+
+  @override
+  Widget build(BuildContext context) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          field,
+          if (said case final said?) ...[
+            const SizedBox(height: 8),
+            Said(said, key: ValueKey(asked), place: context),
+          ],
+        ],
+      );
+}
+
+class _SaidState extends State<Said> with WidgetsBindingObserver {
+  bool _typing = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _comeToView();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _typing = View.of(context).viewInsets.bottom > 0;
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didUpdateWidget(Said old) {
+    super.didUpdateWidget(old);
+    if (old.text != widget.text) _comeToView();
+  }
+
+  /// أُغلق الكيبورد بعد ظهوره، فتغيّرت الصفحة من حوله.
+  @override
+  void didChangeMetrics() {
+    final typing = View.of(context).viewInsets.bottom > 0;
+    if (_typing && !typing) _comeToView();
+    _typing = typing;
+  }
+
+  /// قد يظهر بعيدًا عن الزر الذي لمسه، أو تحت الكيبورد، فتأتي به الصفحة إليه.
+  void _comeToView() {
+    if (!widget.spoken) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final box = (widget.place ?? context).findRenderObject()! as RenderBox;
+      box.showOnScreen(
+          rect: (Offset.zero & box.size).inflate(12),
+          duration: const Duration(milliseconds: 250),
+          curve: Curves.easeOut);
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
+    final Said(:text, :done, :spoken) = widget;
     final color = _color(done);
     return Semantics(
       liveRegion: spoken,

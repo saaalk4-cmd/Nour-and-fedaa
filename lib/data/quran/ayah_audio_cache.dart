@@ -158,8 +158,10 @@ class AyahAudioCache {
             await tmp.writeAsBytes(sound.takeBytes(), flush: true);
             await tmp.rename(f.path);
           } on FileSystemException {
-            // نصف آية لا تنفع، وتأخذ ما بقي من المكان.
-            tmp.delete().ignore();
+            // نصف آية لا تنفع، وتأخذ ما بقي من المكان. ومن يعيد المحاولة يبدأ بعد حذفها.
+            try {
+              await tmp.delete();
+            } on FileSystemException {/* لم يُكتب أصلًا */}
             rethrow;
           }
           _used = _used! + size;
