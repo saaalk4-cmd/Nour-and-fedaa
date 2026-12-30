@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ما يخرج من الهاتف من بيانات الأسرة (أندرويد 12 وما بعده؛ وما قبله يكفيه
+     allowBackup=false في الـmanifest).
+     إلى نسخة Google الاحتياطية: لا شيء. وعدنا الأهل أن يبقى على هاتفهم صوت الطفل
+     وما يكتبه، ولتقدّمه نسخته في حسابهم. ولكل مجلد سطره: root وحده لا يشمل غيره.
+     ومن هاتف الأسرة القديم إلى الجديد مباشرةً: كل شيء إلا مفاتيح الدخول إلى الحساب،
+     فيدخل ولي الأمر من جديد ويجد حديقة الطفل ودفتره كما كانت. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="root" />
+        <exclude domain="file" />
+        <exclude domain="database" />
+        <exclude domain="sharedpref" />
+        <exclude domain="external" />
+        <exclude domain="device_root" />
+        <exclude domain="device_file" />
+        <exclude domain="device_database" />
+        <exclude domain="device_sharedpref" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" />
+    </device-transfer>
+</data-extraction-rules>

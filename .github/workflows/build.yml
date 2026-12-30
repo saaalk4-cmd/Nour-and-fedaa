@@ -177,9 +177,16 @@ jobs:
       # المعلن في docs/play-data-safety.md، وصفحة السياسة مطابقة لمصدرها.
       - name: Privacy guards
         run: |
-          "$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/aapt2" dump permissions \
-            "buraq-$VERSION-arm64.apk" > "$RUNNER_TEMP/perms.txt"
+          aapt2="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/aapt2"
+          "$aapt2" dump permissions "buraq-$VERSION-arm64.apk" > "$RUNNER_TEMP/perms.txt"
           python3 tool/ci/check_permissions.py "$RUNNER_TEMP/perms.txt"
+          # صوت الطفل وما يكتبه لا يدخلان نسخة Google الاحتياطية.
+          "$aapt2" dump xmltree --file AndroidManifest.xml "buraq-$VERSION-arm64.apk" |
+            grep -aE 'allowBackup|dataExtractionRules' | tee "$RUNNER_TEMP/backup.txt"
+          if ! grep -q 'allowBackup.*=false' "$RUNNER_TEMP/backup.txt" ||
+              ! grep -q dataExtractionRules "$RUNNER_TEMP/backup.txt"; then
+            echo '::error::النسخة تسمح لأندرويد بنسخ بيانات الطفل إلى حساب Google'; exit 1
+          fi
           python3 tool/gen_privacy_html.py --check
 
       - name: Remove signing files

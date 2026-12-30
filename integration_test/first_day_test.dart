@@ -397,6 +397,9 @@ void main() {
     await tap(t, find.text('إغلاق'));
     note('share');
 
+    // نسخة Google الاحتياطية لا تأخذ من بيانات الطفل شيئًا.
+    await outside('backup', seconds: 100);
+
     // تذكير ولي الأمر: يفعّله، فيصل في موعده. وساعة الهاتف تتقدّم إليه، فهو آخر
     // ما في الرحلة.
     await outside('notifications');

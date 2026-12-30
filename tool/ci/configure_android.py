@@ -1,6 +1,8 @@
 """Configure the Android scaffold that CI generates with `flutter create`.
 
 The child stays in the lesson when the phone itself changes: see CHANGES.
+What the family is told stays on the phone does not leave with Android's backup:
+see BACKUP.
 
 flutter_local_notifications needs:
   * core library desugaring in android/app/build.gradle.kts, and compileSdk 37
@@ -39,6 +41,13 @@ MIC = '    <uses-permission android:name="android.permission.RECORD_AUDIO"/>\n'
 CHANGES = ('assetsPaths|colorMode|fontWeightAdjustment|grammaticalGender'
            '|mcc|mnc|navigation|touchscreen')
 
+# Unless an app refuses, Android copies all its data to the parents' Google account
+# by itself: here the child's voice, and what a teen writes. The rules are for
+# Android 12 and newer, where a move to a new phone does not ask allowBackup.
+BACKUP = '''        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+'''
+
 
 def patch_gradle(src: str) -> str:
     # flutter_local_notifications 23 and androidx.core 1.19 compile against API 37.
@@ -64,6 +73,11 @@ def patch_manifest(src: str) -> str:
         if src.count(anchor) != 1:
             raise SystemExit('configChanges not found in AndroidManifest.xml')
         src = src.replace(anchor, f'{anchor}{CHANGES}|', 1)
+    if BACKUP not in src:
+        anchor = '    <application\n'
+        if src.count(anchor) != 1 or 'allowBackup' in src:
+            raise SystemExit('<application> is not as expected in AndroidManifest.xml')
+        src = src.replace(anchor, anchor + BACKUP, 1)
     if 'ScheduledNotificationReceiver' not in src:
         if src.count('</application>') != 1:
             raise SystemExit('</application> not found in AndroidManifest.xml')

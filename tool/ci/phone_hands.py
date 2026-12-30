@@ -263,6 +263,24 @@ def shared() -> str:
     raise RuntimeError(f'the app is not back: {keys_go_to()}')
 
 
+def backup() -> str:
+    """Android's own copy, the one it keeps in the parents' Google account, is asked for.
+
+    It must be told that this app allows none (configure_android.py).
+    """
+    flags = ' '.join(re.findall(r'lags=\[ (.*) \]', phone(f'dumpsys package {APP}')))
+    if 'HAS_CODE' not in flags or 'ALLOW_BACKUP' in flags:
+        raise RuntimeError(f'Android may copy the child\'s data: {flags}')
+    phone('bmgr enable true')
+    local = re.search(r'\S+LocalTransport', phone('bmgr list transports'))
+    if local:
+        phone(f'bmgr transport {local[0]}')
+    says = phone(f'bmgr backupnow {APP} 2>&1 || true')
+    if f'{APP} with result: Success' in says:
+        raise RuntimeError(f'Android took a copy of the child\'s data: {says}')
+    return ' | '.join(says.split('\n'))
+
+
 def planned() -> list[str]:
     """Android's own note of each reminder still to come."""
     return re.findall(r'Alarm\{.* ' + re.escape(APP) + r'\}.*\n'
@@ -364,6 +382,7 @@ DEEDS = {
     'night': lambda seconds: night(int(seconds)),
     'silent': silent,
     'shared': shared,
+    'backup': backup,
     'reminder': lambda hour: reminder(int(hour)),
 }
 
