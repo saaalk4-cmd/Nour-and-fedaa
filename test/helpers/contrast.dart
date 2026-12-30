@@ -48,23 +48,24 @@ Future<void> loadIconFont() async {
 /// عدد نقاط الصورة لكل نقطة على الشاشة: بها يظهر لون الحرف الرفيع كما هو.
 const _ratio = 2.0;
 
-/// الكلام نفسه بلون واحد.
-InlineSpan _painted(InlineSpan span, Color color) => span is! TextSpan
-    ? span
-    : TextSpan(
-        text: span.text,
-        style: (span.style ?? const TextStyle())
-            .copyWith(color: color, decorationColor: color),
-        children: [
-          for (final s in span.children ?? const <InlineSpan>[])
-            _painted(s, color)
-        ],
-        recognizer: span.recognizer,
-        mouseCursor: span.mouseCursor,
-        semanticsLabel: span.semanticsLabel,
-        locale: span.locale,
-        spellOut: span.spellOut,
-      );
+/// الكلام نفسه بلون واحد. والشفاف (آية مغطّاة ليقرأها الطفل من حفظه) لا يُلوَّن.
+InlineSpan _painted(InlineSpan span, Color color) =>
+    span is! TextSpan || span.style?.color?.a == 0
+        ? span
+        : TextSpan(
+            text: span.text,
+            style: (span.style ?? const TextStyle())
+                .copyWith(color: color, decorationColor: color),
+            children: [
+              for (final s in span.children ?? const <InlineSpan>[])
+                _painted(s, color)
+            ],
+            recognizer: span.recognizer,
+            mouseCursor: span.mouseCursor,
+            semanticsLabel: span.semanticsLabel,
+            locale: span.locale,
+            spellOut: span.spellOut,
+          );
 
 /// صورة الشاشة، نقطة نقطة.
 class Photo {
@@ -183,7 +184,7 @@ Future<List<Seen>> seenWords(WidgetTester t) async {
     final where = p.getTransformTo(null);
     if (_under(e)) continue;
     final (:off, :fade) = _faded(e);
-    final words = p.text.toPlainText();
+    final words = p.text.toPlainText(includeSemanticsLabels: false);
     for (final m in RegExp(r'[^\s\uFFFC]+').allMatches(words)) {
       final boxes = [
         for (final box in p.getBoxesForSelection(
@@ -365,6 +366,8 @@ Future<Set<String>> faintWords(WidgetTester t, String at) async {
     }
   }
 
+  // ما مُرِّر قبل النظر قد لا يكون رُسم في مكانه الجديد بعد.
+  await t.pump();
   await look();
   faint.addAll(await dullBars(t, at));
   final lists = [

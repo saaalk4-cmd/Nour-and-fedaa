@@ -15,16 +15,19 @@ import 'package:buraq/data/repositories/settings_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'played.dart';
+import 'reached.dart';
 import 'whole_app.dart';
 
-/// [name] كما يراه طفل عمره [age] في الساعة [hour]، بعد أن يُحفظ [first]، و[also]
-/// بدل ما في التطبيق (يُصنع من جديد كل مرة).
+/// [name] كما يراه طفل عمره [age] في الساعة [hour] من [day]، بعد أن يُحفظ [first]،
+/// و[also] بدل ما في التطبيق (يُصنع من جديد كل مرة).
 class Seldom {
   const Seldom(this.name, this.age, this.walk,
-      {this.hour = 10, this.first, this.also});
+      {this.hour = 10, this.day, this.first, this.also});
 
   final String name;
   final int age, hour;
+  final DateTime? day;
   final Future<void> Function()? first;
   final List<Override> Function()? also;
   final Future<void> Function(WidgetTester t, Look look) walk;
@@ -55,6 +58,37 @@ final seldomSeen = [
       also: () => _mic(_Mic(heard: false), room: false)),
   Seldom('a surah in the voice of the child', 9, _ownVoice,
       also: () => _mic(_Mic())),
+  for (final (age, games) in [
+    (3, [memoryPlayed, balloonsPlayed]),
+    (6, [wordsPlayed, memoryPlayed, balloonsPlayed]),
+    (9, [sentencesPlayed, hiddenWordsPlayed]),
+  ])
+    Seldom('the end of each game at age $age', age, (t, look) async {
+      for (final game in games) {
+        await game(t, look);
+      }
+    }),
+  const Seldom('a stage of reading mastered or not', 6, qaidaPlayed),
+  const Seldom('the next ayah known or not', 9, nextAyahPlayed),
+  Seldom('a full day', 9, dayWon,
+      day: fridayBeforeArafah, first: aFullDay, also: itsWins),
+  const Seldom('an occasion with all its deeds', 9, occasionsKept),
+  const Seldom('a garden that is played with', 6, gardenPlayed,
+      first: aFewStars),
+  const Seldom('a goal of each kind', 13, goalsReached),
+  for (final age in [3, 6]) ...[
+    Seldom('a letter written at age $age', age, letterWritten),
+    Seldom('a picture finished at age $age', age, pictureFinished),
+  ],
+  const Seldom('a surah in every state', 9, surahsInEveryState,
+      first: itsSurahs),
+  for (final age in [3, 9])
+    Seldom('the end of the day at age $age', age, timeUp),
+  const Seldom('the end of a unit', 6, unitDone),
+  const Seldom('the end of the course', 13, endOfTheCourse, also: courseDone),
+  for (final age in [3, 9])
+    Seldom('listening at night at age $age', age, heardAtNight,
+        hour: 22, also: quietNight),
 ];
 
 /// أوقف فريق براق درسًا وقصة ليراجعهما.

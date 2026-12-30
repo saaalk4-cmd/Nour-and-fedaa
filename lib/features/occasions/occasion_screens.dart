@@ -74,13 +74,14 @@ class _Palette {
       );
 }
 
+/// الكلام أبيض من طرف البطاقة إلى طرفها، فلا يفتح أيّ لون منها عن حدّ يُقرأ عليه.
 _Palette _paletteOf(String id) => switch (id) {
       'eid_fitr' => const _Palette(Color(0xFF6A3FB5), Color(0xFFC0569E)),
-      'dhul_hijjah_10' => const _Palette(Color(0xFF1E7A52), Color(0xFF4FAE7A)),
-      'arafah' => const _Palette(Color(0xFFB0571F), Color(0xFFE39B45)),
-      'eid_adha' => const _Palette(Color(0xFF2559A0), Color(0xFF2E9C9A)),
+      'dhul_hijjah_10' => const _Palette(Color(0xFF1E7A52), Color(0xFF449A6B)),
+      'arafah' => const _Palette(Color(0xFFB0571F), Color(0xFFC2771E)),
+      'eid_adha' => const _Palette(Color(0xFF2559A0), Color(0xFF2B908E)),
       'ashura' => const _Palette(Color(0xFF1D3C73), Color(0xFF3A74B5)),
-      _ => const _Palette(AppColors.teal, Color(0xFF57B8AC)),
+      _ => const _Palette(AppColors.teal, Color(0xFF3D9086)),
     };
 
 /// «أول أيام العيد · 1 شوّال»، و«اليوم 3 من ذي الحجة» للأيام المتتالية.

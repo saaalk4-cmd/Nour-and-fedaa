@@ -323,6 +323,7 @@ class _Field extends StatelessWidget {
             final h = box.maxHeight;
             final bw = (w * round.level.size).clamp(58.0, 124.0);
             final clock = round.clock;
+            double topOf(Balloon b) => b.y * h - bw * _bodyRatio / 2;
             return Stack(
               clipBehavior: Clip.hardEdge,
               children: [
@@ -331,15 +332,18 @@ class _Field extends StatelessWidget {
                     // تمايل خفيف يمينًا ويسارًا كأن النسيم يحركه.
                     left:
                         (b.x + sin(clock * 1.3 + b.phase) * 0.015) * w - bw / 2,
-                    top: b.y * h - bw * _bodyRatio / 2,
+                    top: topOf(b),
                     width: bw,
                     height: bw * _fullRatio,
-                    child: _BalloonView(
-                      key: Key('balloon_${b.target ? 't' : 'x'}_${b.id}'),
-                      balloon: b,
-                      clock: clock,
-                      width: bw,
-                      onPop: () => onPop(b),
+                    child: _Leaving(
+                      above: -topOf(b),
+                      child: _BalloonView(
+                        key: Key('balloon_${b.target ? 't' : 'x'}_${b.id}'),
+                        balloon: b,
+                        clock: clock,
+                        width: bw,
+                        onPop: () => onPop(b),
+                      ),
                     ),
                   ),
               ],
@@ -347,6 +351,30 @@ class _Field extends StatelessWidget {
           },
         ),
       );
+}
+
+/// يذوب البالون في آخر السماء وهو يغادرها، ولا يُقطع بخط مستقيم. و[above] ما
+/// خرج منه فوقها، بالنقاط.
+class _Leaving extends StatelessWidget {
+  const _Leaving({required this.above, required this.child});
+
+  final double above;
+  final Widget child;
+
+  static const _haze = 30.0;
+
+  @override
+  Widget build(BuildContext context) => above <= -_haze
+      ? child
+      : ShaderMask(
+          blendMode: BlendMode.dstIn,
+          shaderCallback: (box) => LinearGradient(
+            begin: FractionalOffset(0.5, above / box.height),
+            end: FractionalOffset(0.5, (above + _haze) / box.height),
+            colors: const [Colors.transparent, Colors.white],
+          ).createShader(box),
+          child: child,
+        );
 }
 
 class _BalloonView extends StatelessWidget {

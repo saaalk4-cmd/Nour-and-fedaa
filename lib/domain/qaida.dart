@@ -88,6 +88,11 @@ enum QaidaStage {
 /// نسبة الإتقان المطلوبة لفتح المرحلة التالية.
 const qaidaMastery = 0.8;
 
+/// أسئلة الجولة، والإجابات الصحيحة التي تفتح المرحلة التالية. بهما نكلّم الطفل:
+/// من يتعلّم حروفه لا يعرف النسبة المئوية.
+const qaidaRound = 8;
+final qaidaNeeded = (qaidaMastery * qaidaRound).ceil();
+
 /// سؤال اختيار من متعدد.
 class QaidaQuestion {
   const QaidaQuestion({
@@ -223,7 +228,8 @@ List<QaidaQuestion> _blend(int n, Random r) {
 }
 
 /// جولة من [n] أسئلة للمرحلة.
-List<QaidaQuestion> buildQaidaRound(QaidaStage s, {int n = 8, int? seed}) {
+List<QaidaQuestion> buildQaidaRound(QaidaStage s,
+    {int n = qaidaRound, int? seed}) {
   final r = Random(seed);
   return switch (s) {
     QaidaStage.forms => _forms(n, r),

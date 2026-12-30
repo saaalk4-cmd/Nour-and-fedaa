@@ -15,6 +15,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
+import 'helpers/contrast.dart';
 import 'helpers/narrow_phone.dart';
 
 class _MemSettings extends SettingsRepository {
@@ -315,6 +316,37 @@ void main() {
       }
       return out;
     }
+
+    testWidgets('a balloon that leaves fades into the sky, it is not cut flat',
+        (t) async {
+      await open(t);
+      final sky = find.byKey(const Key('balloon_field'));
+      Iterable<Rect> balloons() => find
+          .byWidgetPredicate((w) => switch (w.key) {
+                ValueKey(:final String value) =>
+                  RegExp(r'^balloon_[tx]_').hasMatch(value),
+                _ => false,
+              })
+          .evaluate()
+          .map((e) => t.getRect(find.byWidget(e.widget)));
+      // حتى يكون وسط بالون عند سقف السماء، وهو أعرض ما فيه.
+      final top = t.getRect(sky).top;
+      Rect? leaving;
+      for (var i = 0; leaving == null && i < 900; i++) {
+        await t.pump(const Duration(milliseconds: 50));
+        leaving = balloons()
+            .where((b) => b.top < top - 30 && b.top > top - 40)
+            .firstOrNull;
+      }
+      final picture = await photo(t);
+      final dots = picture.width / t.getSize(find.byType(MaterialApp)).width;
+      Color at(double x, double y) =>
+          picture[(y * dots).round() * picture.width + (x * dots).round()];
+      double far(double y) =>
+          contrast(at(leaving!.center.dx, y), at(t.getRect(sky).left + 4, y));
+      expect(far(top + 1), lessThan(1.1));
+      expect(far(top + 34), greaterThan(1.4));
+    });
 
     testWidgets('a 6-year-old pops the letter six times and wins the stars',
         (t) async {

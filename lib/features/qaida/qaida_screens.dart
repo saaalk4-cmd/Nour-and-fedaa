@@ -141,7 +141,9 @@ class _MapHeader extends StatelessWidget {
                           fontSize: 19,
                           fontWeight: FontWeight.w800)),
                   const SizedBox(height: 2),
-                  Text('أتقن المرحلة (80% أو أكثر) لتفتح التي بعدها.',
+                  Text(
+                      'أجب صحيحًا عن ${displayDigits(qaidaNeeded)} من '
+                      '${displayDigits(qaidaRound)} لتُفتح المرحلة التالية',
                       style: const TextStyle(
                           color: Colors.white,
                           fontSize: 14.5,
@@ -208,7 +210,7 @@ class _StageTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final open = progress.unlocked(stage);
     final done = progress.mastered(stage);
-    final best = (progress.bestOf(stage) * 100).round();
+    final best = (progress.bestOf(stage) * qaidaRound).round();
     final tone = done
         ? AppColors.leaf
         : open
@@ -281,7 +283,7 @@ class _StageTile extends StatelessWidget {
                 if (open && best > 0) ...[
                   const SizedBox(height: 6),
                   GlossyBar(
-                      value: best / 100,
+                      value: best / qaidaRound,
                       height: 9,
                       color: done ? AppColors.leaf : _orange),
                 ],
@@ -291,7 +293,8 @@ class _StageTile extends StatelessWidget {
                       ? 'أتقن المرحلة السابقة أولًا'
                       : best == 0
                           ? 'ابدأ الآن'
-                          : 'أفضل نتيجة: ${displayDigits(best)}%',
+                          : 'أفضل نتيجة: ${displayDigits(best)} من '
+                              '${displayDigits(qaidaRound)}',
                   key: Key('qaida_status_${stage.name}'),
                   style: TextStyle(
                       color: AppColors.navy.withValues(alpha: 0.65),
@@ -583,13 +586,19 @@ class _RoundState extends ConsumerState<QaidaRoundScreen> {
                       ),
                     ),
                     Center(
-                      child: Text(
-                          '${displayDigits(_correct)} من ${displayDigits(_qs.length)}',
-                          key: const Key('qaida_score'),
-                          style: const TextStyle(
-                              color: AppColors.navy,
-                              fontSize: 30,
-                              fontWeight: FontWeight.w900)),
+                      child: SizedBox(
+                        width: 104,
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                              '${displayDigits(_correct)} من ${displayDigits(_qs.length)}',
+                              key: const Key('qaida_score'),
+                              style: const TextStyle(
+                                  color: AppColors.navy,
+                                  fontSize: 30,
+                                  fontWeight: FontWeight.w900)),
+                        ),
+                      ),
                     ),
                   ],
                 ),
@@ -600,7 +609,9 @@ class _RoundState extends ConsumerState<QaidaRoundScreen> {
                     ? next == null
                         ? 'رائع! أتقنت القاعدة كلها، أصبحت تقرأ الكلمات بنفسك'
                         : 'أتقنت هذه المرحلة! فُتحت المرحلة التالية'
-                    : 'اقتربت! حاول مرة أخرى لتصل إلى 80%',
+                    : '${ratio < 0.5 ? 'لا بأس!' : 'اقتربت!'} حاول مرة أخرى '
+                        'لتصل إلى ${displayDigits(qaidaNeeded)} من '
+                        '${displayDigits(qaidaRound)}',
                 key: const Key('qaida_verdict'),
                 textAlign: TextAlign.center,
                 style: const TextStyle(

@@ -1,4 +1,5 @@
 import 'package:buraq/core/theme/app_theme.dart';
+import 'package:buraq/core/widgets/app_text_scaler.dart';
 import 'package:buraq/data/models/child.dart';
 import 'package:buraq/data/providers.dart';
 import 'package:buraq/data/repositories/settings_repository.dart';
@@ -99,6 +100,10 @@ void main() {
         ],
         child: MaterialApp(
           theme: AppTheme.light(),
+          builder: (c, page) => MediaQuery(
+              data: MediaQuery.of(c).copyWith(
+                  textScaler: AppTextScaler(MediaQuery.textScalerOf(c))),
+              child: page!),
           home: Directionality(textDirection: TextDirection.rtl, child: home),
         ),
       );
@@ -116,14 +121,19 @@ void main() {
     s.data['qaida_4'] = const QaidaProgress({QaidaStage.forms: 0.875}).encode();
     await t.pumpWidget(app(const QaidaScreen(), s));
     await settle(t);
-    expect(find.text('أفضل نتيجة: 88%'), findsOneWidget);
+    expect(find.text('أفضل نتيجة: 7 من 8'), findsOneWidget);
+    expect(find.text('أجب صحيحًا عن 7 من 8 لتُفتح المرحلة التالية'),
+        findsOneWidget);
+    // النسبة المئوية ليست لغة من يتعلّم حروفه.
+    expect(find.textContaining('%'), findsNothing);
     expect(find.text('أتقن المرحلة السابقة أولًا'), findsOneWidget);
   });
 
-  Future<void> play(WidgetTester t, {required bool right}) async {
+  /// يصيب في أول [right] أسئلة، ويخطئ فيما بعدها.
+  Future<void> play(WidgetTester t, {required int right}) async {
     final qs = buildQaidaRound(QaidaStage.forms, seed: 3);
-    for (final q in qs) {
-      final j = right ? q.answer : (q.answer + 1) % 3;
+    for (final (i, q) in qs.indexed) {
+      final j = i < right ? q.answer : (q.answer + 1) % 3;
       await t.tap(find.byKey(Key('qaida_option_$j')));
       await settle(t);
       await t.tap(find.byKey(const Key('qaida_next')));
@@ -136,7 +146,7 @@ void main() {
     await t.pumpWidget(
         app(const QaidaRoundScreen(stage: QaidaStage.forms, seed: 3), s));
     await settle(t);
-    await play(t, right: true);
+    await play(t, right: 8);
     expect(find.text('8 من 8'), findsOneWidget);
     expect(
         find.text('أتقنت هذه المرحلة! فُتحت المرحلة التالية'), findsOneWidget);
@@ -150,11 +160,47 @@ void main() {
     await t.pumpWidget(
         app(const QaidaRoundScreen(stage: QaidaStage.forms, seed: 3), s));
     await settle(t);
-    await play(t, right: false);
+    await play(t, right: 0);
     expect(find.text('0 من 8'), findsOneWidget);
-    expect(find.byKey(const Key('qaida_verdict')), findsOneWidget);
+    // لا يقال «اقتربت» لمن لم يصب شيئًا.
+    expect(find.text('لا بأس! حاول مرة أخرى لتصل إلى 7 من 8'), findsOneWidget);
     expect(QaidaProgress.decode(s.data['qaida_4']).unlocked(QaidaStage.harakat),
         isFalse);
+  });
+
+  testWidgets('a child who came close is told how many more he needs',
+      (t) async {
+    await t.pumpWidget(app(
+        const QaidaRoundScreen(stage: QaidaStage.forms, seed: 3),
+        _MemSettings()));
+    await settle(t);
+    await play(t, right: 6);
+    expect(find.text('6 من 8'), findsOneWidget);
+    expect(find.text('اقتربت! حاول مرة أخرى لتصل إلى 7 من 8'), findsOneWidget);
+  });
+
+  testWidgets('the score stands clear of its ring, even in very large text',
+      (t) async {
+    t.view
+      ..devicePixelRatio = 1
+      ..physicalSize = const Size(360, 640);
+    addTearDown(t.view.reset);
+    addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+    await t.pumpWidget(app(
+        const QaidaRoundScreen(stage: QaidaStage.forms, seed: 3),
+        _MemSettings()));
+    await settle(t);
+    await play(t, right: 8);
+    for (final text in [1.0, 1.3, 2.0]) {
+      t.platformDispatcher.textScaleFactorTestValue = text;
+      await settle(t);
+      final ring = find.byType(CircularProgressIndicator);
+      final hole = t.getSize(ring).width -
+          t.widget<CircularProgressIndicator>(ring).strokeWidth!;
+      expect(t.getRect(find.byKey(const Key('qaida_score'))).width,
+          lessThan(hole - 24),
+          reason: '×$text');
+    }
   });
 
   testWidgets(
@@ -253,7 +299,7 @@ void main() {
     await t.pumpWidget(
         app(const QaidaRoundScreen(stage: QaidaStage.forms, seed: 3), s));
     await settle(t);
-    await play(t, right: false);
+    await play(t, right: 0);
     expect(find.byKey(const Key('qaida_next_stage')), findsNothing);
     await t.tap(find.byKey(const Key('qaida_retry')));
     await settle(t);

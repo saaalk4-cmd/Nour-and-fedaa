@@ -207,12 +207,16 @@ class _AllDone extends StatelessWidget {
 /// لعبة «أكمل الآية»: تُعرض آية من السورة، ويختار الطفل الآية التالية.
 /// النجاح بنسبة 80% يرفع السورة صندوقًا في جدول المراجعة، وغيره يعيدها للبداية.
 class NextAyahQuizScreen extends ConsumerStatefulWidget {
-  const NextAyahQuizScreen({super.key, required this.surah, this.due = false});
+  const NextAyahQuizScreen(
+      {super.key, required this.surah, this.due = false, this.seed});
 
   final int surah;
 
   /// من «مراجعة اليوم»: للسورة موعد تالٍ يعرفه الطفل من نتيجته.
   final bool due;
+
+  /// للاختبارات فقط: أسئلة ثابتة.
+  final int? seed;
 
   @override
   ConsumerState<NextAyahQuizScreen> createState() => _QuizState();
@@ -285,7 +289,8 @@ class _QuizState extends ConsumerState<NextAyahQuizScreen> {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, __) => SurahMissing(widget.surah),
         data: (s) {
-          _qs ??= buildNextAyahQuiz([for (final a in s.ayahs) a.text]);
+          _qs ??= buildNextAyahQuiz([for (final a in s.ayahs) a.text],
+              seed: widget.seed);
           final qs = _qs!;
           if (qs.isEmpty) {
             return const Center(
@@ -449,7 +454,7 @@ class _QuizState extends ConsumerState<NextAyahQuizScreen> {
 
   Color _optionBorder(NextAyahQuestion q, int j) {
     if (_picked != null && j == q.answer) return AppColors.leaf;
-    if (_picked != null && j == _picked) return const Color(0xFFE57C8E);
+    if (_picked != null && j == _picked) return AppColors.pink;
     return _teal.withValues(alpha: 0.3);
   }
 
@@ -686,7 +691,7 @@ class _Mark extends StatelessWidget {
         height: 28,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: s ? AppColors.leaf : const Color(0xFFE57C8E),
+          color: s ? AppColors.leaf : AppColors.pink,
         ),
         child: Icon(s ? Icons.check_rounded : Icons.close_rounded,
             color: Colors.white, size: 20),

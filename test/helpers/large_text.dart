@@ -14,6 +14,10 @@ import 'whole_app.dart';
 /// كلمة، لا رمز ولا حرف مفرد (ولو مُدّ طرفاه «ـجـ»).
 final _word = RegExp(r'[\u0621-\u063A\u0641-\u064A]{2}');
 
+/// الكلام المكتوب في [p]، لا ما يقوله عنه قارئ الشاشة.
+String _words(RenderParagraph p) =>
+    p.text.toPlainText(includeSemanticsLabels: false);
+
 /// حيث يقع حبر [p]، لا مربع سطوره: في خطنا تعلو همزة «أ» السطر بحجم الخط كله،
 /// وينزل ذيل «ي» بأقل من نصفه، ولو كان السطر أقصر من ذلك أو أطول.
 Rect _ink(RenderParagraph p) {
@@ -21,8 +25,7 @@ Rect _ink(RenderParagraph p) {
   final first = p.getDryBaseline(p.constraints, TextBaseline.alphabetic) ?? 0;
   final ends = p
       .getBoxesForSelection(
-          TextSelection(
-              baseOffset: 0, extentOffset: p.text.toPlainText().length),
+          TextSelection(baseOffset: 0, extentOffset: _words(p).length),
           boxHeightStyle: BoxHeightStyle.max)
       .map((box) => box.bottom);
   final last =
@@ -78,7 +81,7 @@ Set<int> _lines(RenderParagraph p, int start, int end) => p
 Set<String> spoiledText(WidgetTester t) {
   final out = <String>{};
   for (final p in _texts(t)) {
-    final text = p.text.toPlainText();
+    final text = _words(p);
     if (p.didExceedMaxLines ||
         p.size.height < p.textSize.height - 1 ||
         p.size.width < p.textSize.width - 1 ||
@@ -115,7 +118,7 @@ Iterable<String> _untidy(WidgetTester t) sync* {
             of: find.byWidget(button.widget), matching: find.byType(Material))
         .first);
     for (final p in under(button.renderObject!).whereType<RenderParagraph>()) {
-      final text = p.text.toPlainText();
+      final text = _words(p);
       final ink = MatrixUtils.transformRect(p.getTransformTo(null), _ink(p));
       if (text.contains(_word) &&
           (ink.top < shape.top + 2 || ink.bottom > shape.bottom - 2)) {
@@ -151,8 +154,8 @@ Map<String, double> textSizes(WidgetTester t) {
     final size = p.text.style?.fontSize;
     if (size == null) continue;
     final up = p.getTransformTo(null).getColumn(1);
-    out.update(p.text.toPlainText(),
-        (old) => min(old, p.textScaler.scale(size) * up.length),
+    out.update(
+        _words(p), (old) => min(old, p.textScaler.scale(size) * up.length),
         ifAbsent: () => p.textScaler.scale(size) * up.length);
   }
   return out;
