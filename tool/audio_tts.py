@@ -9,6 +9,9 @@
 CLI:
   python3 tool/audio_tts.py queue <band>   ← سطور path|text لما لم يُولَّد بعد (بلا تكرار)
   python3 tool/audio_tts.py attach <band>  ← يربط الملفات بدروس حصص الفئة المحفوظة
+
+وبعد وضع أي صوت جديد في assets/audio: tool/compress_audio.sh ثم python3 tool/voice_level.py
+(علوّ واحد لكل الأصوات، ويطلبه test/voice_level_test.dart).
 """
 import hashlib, json, os, re, sys
 

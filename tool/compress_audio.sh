@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # يعيد ترميز ملفات الكلام إلى MP3 أحادي 24kHz بمعدل 40kbps (كافٍ للكلام) ويحافظ على المدة.
 # الاستخدام: tool/compress_audio.sh [مجلد]   (الافتراضي assets/audio)
+# وبعده python3 tool/voice_level.py: علوّ واحد لكل الأصوات.
 set -euo pipefail
 dir="${1:-assets/audio}"
 tmp="$(mktemp -d)"
