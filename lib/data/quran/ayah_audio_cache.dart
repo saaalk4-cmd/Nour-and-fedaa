@@ -81,27 +81,30 @@ class AyahAudioCache {
   }
 
   /// يحمّل الناقص فقط، [lanes] آيات معًا، ما دام [keepGoing]. يعيد عدد الآيات
-  /// التي حُمّلت الآن. إن انقطع الإنترنت توقف، ويكمل في مرة قادمة.
+  /// التي حُمّلت الآن. إن انقطع الإنترنت توقف، ويكمل في مرة قادمة. ويرمي
+  /// [FileSystemException] إن امتلأ الهاتف.
   Future<int> prefetch(
     Iterable<String> urls, {
     int lanes = 1,
     bool Function()? keepGoing,
   }) async {
     final waiting = urls.toSet().toList();
-    var got = 0, offline = false;
+    var got = 0;
+    Object? why; // توقف التنزيل
     Future<void> lane() async {
-      while (waiting.isNotEmpty && !offline && (keepGoing?.call() ?? true)) {
+      while (waiting.isNotEmpty && why == null && (keepGoing?.call() ?? true)) {
         final url = waiting.removeAt(0);
         try {
           if (await _saved(url) != null) continue;
           if (await _download(url) != null) got++;
-        } catch (_) {
-          offline = true;
+        } catch (e) {
+          why = e;
         }
       }
     }
 
     await Future.wait([for (var i = 0; i < lanes; i++) lane()]);
+    if (why case final FileSystemException full) throw full;
     return got;
   }
 
@@ -151,8 +154,14 @@ class AyahAudioCache {
           await _makeRoom(sound.length);
           final size = sound.length;
           final tmp = File('${f.path}.part');
-          await tmp.writeAsBytes(sound.takeBytes(), flush: true);
-          await tmp.rename(f.path);
+          try {
+            await tmp.writeAsBytes(sound.takeBytes(), flush: true);
+            await tmp.rename(f.path);
+          } on FileSystemException {
+            // نصف آية لا تنفع، وتأخذ ما بقي من المكان.
+            tmp.delete().ignore();
+            rethrow;
+          }
           _used = _used! + size;
           return f;
         } finally {

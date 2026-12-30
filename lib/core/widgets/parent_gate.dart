@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../data/db/app_database.dart';
 import '../../data/providers.dart';
 import '../theme/app_theme.dart';
 import 'more_below.dart';
@@ -74,7 +75,10 @@ class _ParentPinState extends ConsumerState<ParentPin> {
   }
 
   Future<void> _askWait() async {
-    final left = await ref.read(settingsRepositoryProvider).pinWait();
+    var left = _wait;
+    try {
+      left = await ref.read(settingsRepositoryProvider).pinWait();
+    } on DatabaseException {/* يبقى ما كان، ويُسأل ثانية مع الرمز */}
     if (!mounted) return;
     _again?.cancel();
     if (left > Duration.zero) {
@@ -85,10 +89,16 @@ class _ParentPinState extends ConsumerState<ParentPin> {
   }
 
   Future<void> _check(String pin) async {
-    final right = await ref.read(settingsRepositoryProvider).verifyPin(pin);
+    var why = widget.wrong;
+    try {
+      if (await ref.read(settingsRepositoryProvider).verifyPin(pin)) {
+        return mounted ? widget.onRight() : null;
+      }
+    } on DatabaseException {
+      why = 'تعذّرت قراءة الرمز، حاول مرة أخرى';
+    }
     if (!mounted) return;
-    if (right) return widget.onRight();
-    setState(() => _error = widget.wrong);
+    setState(() => _error = why);
     await _askWait();
   }
 

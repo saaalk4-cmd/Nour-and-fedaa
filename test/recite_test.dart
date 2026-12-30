@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:buraq/core/theme/app_theme.dart';
+import 'package:buraq/data/db/app_database.dart';
 import 'package:buraq/data/models/child.dart';
 import 'package:buraq/data/providers.dart';
 import 'package:buraq/data/quran/quran_player.dart';
@@ -15,6 +16,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import 'helpers/app_font.dart';
+import 'helpers/full_disk.dart';
 
 /// مخزن في الذاكرة: بلا ملفات حقيقية داخل اختبار الواجهة.
 class _MemStore extends RecitationStore {
@@ -39,9 +41,24 @@ class _MemStore extends RecitationStore {
     return out;
   }
 
+  /// ما وصل من آخر محاولة، ولم يأخذ مكان القديم بعد.
+  bool heard = false;
+
+  /// امتلأ الهاتف: لا يكتمل عليه تسجيل.
+  bool full = false;
+
   @override
-  Future<bool> has(int childId, int surah, int ayah) async =>
-      files.contains(await pathFor(childId, surah, ayah));
+  Future<bool> hasRoom() async => !full;
+  @override
+  Future<String> newPath(int childId) async => 'new';
+  @override
+  Future<bool> keep(int childId, int surah, int ayah) async {
+    if (full || !heard) return false;
+    heard = false;
+    ratings.remove(await pathFor(childId, surah, ayah));
+    return files.add(await pathFor(childId, surah, ayah)) || true;
+  }
+
   @override
   Future<Map<int, int>> stars(int childId, int surah) async => {
         for (var a = 1; a <= 4; a++)
@@ -50,9 +67,6 @@ class _MemStore extends RecitationStore {
   @override
   Future<void> rate(int childId, int surah, int ayah, int stars) async =>
       ratings[await pathFor(childId, surah, ayah)] = stars;
-  @override
-  Future<void> clearRating(int childId, int surah, int ayah) async =>
-      ratings.remove(await pathFor(childId, surah, ayah));
 }
 
 class _FakeRecorder implements VoiceRecorder {
@@ -65,7 +79,9 @@ class _FakeRecorder implements VoiceRecorder {
 
   /// هاتف يتأخر في فتح الميكروفون.
   Completer<void>? slow;
-  String? _path;
+
+  /// أوقفه الطفل قبل أن يصل منه صوت.
+  bool silent = false;
   int starts = 0;
   int recordings = 0;
 
@@ -75,13 +91,12 @@ class _FakeRecorder implements VoiceRecorder {
   Future<void> start(String path) async {
     if (busy) throw Exception('busy');
     starts++;
-    _path = path;
     await slow?.future;
   }
 
   @override
   Future<void> stop() async {
-    store.files.add(_path!);
+    store.heard = !silent;
     recordings++;
   }
 
@@ -156,7 +171,7 @@ void main() {
   test('ratings and recordings stay per child, and deletion clears them',
       () async {
     final store = RecitationStore(baseDir: () async => tmp);
-    expect(await store.has(1, 112, 1), isFalse);
+    expect(await store.recorded(1), isEmpty);
     await File(await store.pathFor(1, 112, 1)).writeAsBytes([1]);
     await File(await store.pathFor(1, 112, 2)).writeAsBytes([1]);
     await store.rate(1, 112, 1, 5);
@@ -166,11 +181,66 @@ void main() {
     expect(await store.recorded(1), {
       112: {1, 2}
     });
-    await store.clearRating(1, 112, 1);
-    expect(await store.stars(1, 112), isEmpty);
-    expect(await store.stars(1, 12), {1: 2});
     await store.deleteAll();
-    expect(await store.has(1, 112, 1), isFalse);
+    expect(await store.recorded(1), isEmpty);
+  });
+
+  group('a try', () {
+    late RecitationStore store;
+    Future<List<int>> old() async =>
+        File(await store.pathFor(1, 112, 1)).readAsBytes();
+    setUp(() async {
+      store = RecitationStore(baseDir: () async => tmp);
+      await File(await store.pathFor(1, 112, 1)).writeAsBytes([1]);
+      await store.rate(1, 112, 1, 2);
+      await store.rate(1, 112, 2, 3);
+    });
+
+    Future<void> hear(String voice) async =>
+        File(await store.newPath(1)).writeAsString(voice);
+
+    test('takes the place of the last recording and its stars', () async {
+      await hear('ftyp..mdat..moov..');
+      expect(await store.keep(1, 112, 1), isTrue);
+      expect(await old(), hasLength(18));
+      expect(await store.stars(1, 112), {2: 3});
+      // لا يبقى منه شيء لآية أخرى.
+      expect(await store.keep(1, 112, 2), isFalse);
+      expect(await store.recorded(1), {
+        112: {1}
+      });
+    });
+
+    test('that did not end well leaves them', () async {
+      expect(await store.keep(1, 112, 1), isFalse, reason: 'لم يبدأ');
+      await hear('');
+      expect(await store.keep(1, 112, 1), isFalse, reason: 'بلا صوت');
+      await hear('ftyp..mdat..');
+      expect(await store.keep(1, 112, 1), isFalse, reason: 'انقطع في وسطه');
+      expect(await old(), [1]);
+      expect(await store.stars(1, 112), {1: 2, 2: 3});
+      expect(await store.recorded(1), {
+        112: {1}
+      });
+    });
+
+    test('never takes what the page before it left behind', () async {
+      await hear('ftyp..mdat..moov..'); // خرج الطفل وهو يسجّل آية أخرى
+      await store.newPath(1); // ثم أوقف هذه قبل أن يصل منها صوت
+      expect(await store.keep(1, 112, 1), isFalse);
+      expect(await old(), [1]);
+    });
+
+    test('for stars finds no room, and the others stay', () async {
+      expect(await store.hasRoom(), isTrue);
+      final told = AppDatabase.instance.notSaved.value;
+      await IOOverrides.runWithIOOverrides(() async {
+        expect(await store.hasRoom(), isFalse);
+        await store.rate(1, 112, 3, 3);
+      }, FullDisk());
+      expect(AppDatabase.instance.notSaved.value, told + 1);
+      expect(await store.stars(1, 112), {1: 2, 2: 3});
+    });
   });
 
   test('a recording that never got a voice does not count', () async {
@@ -317,6 +387,34 @@ void main() {
     await io(t, () => t.tap(record));
     expect(rec.recordings, 1);
     expect(busy, findsNothing);
+  });
+
+  testWidgets('a full phone says so, and leaves the last recording', (t) async {
+    final (rec, _, _) = await show(t);
+    final record = find.byKey(const Key('recite_record'));
+    final full = find.byKey(const Key('recite_full'));
+    await io(t, () => t.tap(record));
+    await io(t, () => t.tap(record));
+    await io(t, () => t.tap(find.byKey(const Key('recite_star_2'))));
+    // امتلأ والطفل يسجّل، أو قبل أن يبدأ.
+    for (final before in [false, true]) {
+      mem.full = true;
+      rec.busy = before;
+      await io(t, () => t.tap(record));
+      if (!before) await io(t, () => t.tap(record));
+      expect(full, findsOneWidget, reason: 'قبل البدء: $before');
+      expect(find.text('سجّل'), findsOneWidget);
+      expect((mem.files.length, mem.ratings.values.single), (1, 2));
+      mem.full = false;
+      rec.busy = false;
+      await io(t, () => t.tap(record));
+      expect(full, findsNothing);
+      rec.silent = true;
+      await io(t, () => t.tap(record));
+      expect(find.byKey(const Key('recite_silent')), findsOneWidget);
+      expect(mem.ratings.values, [2]);
+      rec.silent = false;
+    }
   });
 
   testWidgets('leaving while the microphone opens closes it', (t) async {

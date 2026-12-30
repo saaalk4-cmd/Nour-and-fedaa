@@ -10,6 +10,7 @@ import 'package:buraq/features/home/home_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'whole_app.dart';
@@ -395,13 +396,16 @@ Future<Set<String>> faintWords(WidgetTester t, String at) async {
 /// ويمشي فيه [walk]. وكل كلمة وأيقونة في كل ما ينظر إليه تُرى على ما خلفها.
 Future<void> staysClear(
     WidgetTester t, int age, int hour, Future<void> Function(Look look) walk,
-    {Future<void> Function()? first, DateTime? day}) async {
+    {Future<void> Function()? first,
+    DateTime? day,
+    List<Override> also = const []}) async {
   final faint = <String>{};
   final on = day ?? DateTime(2026, 12, 6);
   await openApp(t, age, DateTime(on.year, on.month, on.day, hour),
       name: 'يوسف',
       screen: const Size(360, 760),
       shows: find.byType(HomeScreen),
+      also: also,
       first: first);
   final home = t.element(find.byType(HomeScreen));
   await t.runAsync(() => Future.wait([

@@ -324,7 +324,9 @@ void main() {
         Directory('${dir.path}/recitations/c$id').existsSync();
     expect(exists(gone), isFalse);
     expect(exists(kept), isTrue);
-    expect(await t.runAsync(() => store.has(kept, 1, 1)), isTrue);
+    expect(await t.runAsync(() => store.recorded(kept)), {
+      1: {1}
+    });
     expect(await t.runAsync(() => store.stars(kept, 1)), {1: 3});
     expect(await t.runAsync(() => ChildRepository().byId(gone)), isNull);
   });

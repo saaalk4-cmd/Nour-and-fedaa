@@ -162,8 +162,9 @@ class ListeningPlayer extends AutoDisposeNotifier<Listening> {
       state = state.copyWith(at: at, waiting: true, heard: 0);
       _tellPhone();
       final after = (at + 1) % queue.length;
-      unawaited(_fetch(queue[at], run)
-          .then((_) => run == _run ? _fetch(queue[after], run) : null));
+      _fetch(queue[at], run)
+          .then((_) => run == _run ? _fetch(queue[after], run) : null)
+          .ignore();
       final heard = await _hear(queue[at], run);
       if (run != _run) return;
       if (!_clock().isBefore(state.until!)) break;

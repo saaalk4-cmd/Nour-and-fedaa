@@ -201,7 +201,8 @@ class TraceLettersScreen extends ConsumerWidget {
     final child = ref.watch(selectedChildProvider).valueOrNull;
     final saved = savedForChildProvider(TraceBook.key);
     final textFree = child?.band() == AgeBand.buraem;
-    final b = TraceBook.decode(ref.watch(saved).valueOrNull?.$2);
+    final kept = ref.watch(saved);
+    final b = TraceBook.decode(kept.valueOrNull?.$2);
     return Scaffold(
       backgroundColor: const Color(0xFFFFF6E6),
       appBar: AppBar(
@@ -210,37 +211,40 @@ class TraceLettersScreen extends ConsumerWidget {
         foregroundColor: AppColors.navy,
         title: textFree ? null : const Text('اكتب الحروف'),
       ),
-      body: WhenReady(
-          data: [saved],
-          child: CustomScrollView(
-            slivers: [
-              SliverPadding(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-                sliver: SliverToBoxAdapter(
-                  child: _Header(done: b.done, textFree: textFree),
-                ),
-              ),
-              SliverPadding(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 24)
-                    .clearOfSystemBar(context),
-                sliver: SliverGrid.count(
-                  crossAxisCount: 4,
-                  mainAxisSpacing: 12,
-                  crossAxisSpacing: 12,
-                  childAspectRatio: 0.82,
-                  children: [
-                    for (var i = 0; i < arabicLetters.length; i++)
-                      _LetterTile(
-                        index: i,
-                        stars: b.starsOf(arabicLetters[i]),
-                        onTap:
-                            child == null ? null : () => _open(context, ref, i),
-                      ),
-                  ],
-                ),
-              ),
-            ],
-          )),
+      body: kept.hasError
+          ? const NotRead()
+          : WhenReady(
+              data: [saved],
+              child: CustomScrollView(
+                slivers: [
+                  SliverPadding(
+                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                    sliver: SliverToBoxAdapter(
+                      child: _Header(done: b.done, textFree: textFree),
+                    ),
+                  ),
+                  SliverPadding(
+                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 24)
+                        .clearOfSystemBar(context),
+                    sliver: SliverGrid.count(
+                      crossAxisCount: 4,
+                      mainAxisSpacing: 12,
+                      crossAxisSpacing: 12,
+                      childAspectRatio: 0.82,
+                      children: [
+                        for (var i = 0; i < arabicLetters.length; i++)
+                          _LetterTile(
+                            index: i,
+                            stars: b.starsOf(arabicLetters[i]),
+                            onTap: child == null
+                                ? null
+                                : () => _open(context, ref, i),
+                          ),
+                      ],
+                    ),
+                  ),
+                ],
+              )),
     );
   }
 }

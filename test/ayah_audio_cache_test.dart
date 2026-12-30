@@ -6,6 +6,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 
+import 'helpers/full_disk.dart';
+
 /// مصدر وهمي يعدّ ما طُلب منه، وحجم كل آية عنده 4 بايت.
 class _Cdn {
   final asked = <String>[];
@@ -27,6 +29,9 @@ class _Cdn {
 }
 
 String _ayah(int i) => 'https://cdn.example/ayah/$i.mp3';
+
+/// لمن ينزّل مقدّمًا أن يعرف أن الهاتف امتلأ، لا أن الإنترنت انقطع.
+final _noRoom = throwsA(isA<FileSystemException>());
 
 /// هاتف مشغول: ما دام [answer] لم يكتمل، يصل ردّه على «هل الآية محفوظة؟» متأخرًا.
 final class _BusyPhone extends IOOverrides {
@@ -189,9 +194,22 @@ void main() {
         baseDir: () async => throw const FileSystemException('none'),
         client: cdn.client);
     expect(await none.ready(_ayah(1)), _ayah(1));
-    expect(await none.prefetch([_ayah(1)]), 0);
+    await expectLater(none.prefetch([_ayah(1)]), _noRoom);
     expect(await none.hasAll([_ayah(1)]), isFalse);
     expect(cdn.asked, isEmpty);
+  });
+
+  test('a phone that fills up keeps what came before, and no half ayah',
+      () async {
+    final c = cache();
+    await c.ready(_ayah(1));
+    await IOOverrides.runWithIOOverrides(() async {
+      expect(await c.ready(_ayah(2)), _ayah(2));
+      await expectLater(c.prefetch([_ayah(3), _ayah(4)]), _noRoom);
+    }, FullDisk());
+    expect(cdn.asked, [_ayah(1), _ayah(2), _ayah(3)]);
+    expect(files(), hasLength(1));
+    expect(await c.prefetch([_ayah(1), _ayah(2)]), 1);
   });
 
   test('getting ahead downloads only what is missing', () async {

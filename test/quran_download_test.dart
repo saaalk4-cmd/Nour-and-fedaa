@@ -18,6 +18,8 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+import 'helpers/full_disk.dart';
+
 /// خادم وهمي للنص والتلاوة: كلام تجريبي بعدد آيات كل سورة، وكل تلاوة 3 بايت.
 class _Server {
   final texts = <int>[];
@@ -167,6 +169,26 @@ void main() {
           reason: 'ما نُزِّل لا يُنزَّل ثانية');
     });
 
+    test('a phone that fills up is not told as a lost connection', () async {
+      addTearDown(() => IOOverrides.global = null);
+      final box = open(kids: [_kid(9)]);
+      final download = box.read(quranDownloadProvider.notifier);
+      server.onSound = () {
+        if (server.sounds.length == 60) IOOverrides.global = FullDisk();
+      };
+      await download.start();
+      final stopped = box.read(quranDownloadProvider);
+      expect(
+          (stopped.failed, stopped.full, stopped.running), (true, true, false));
+      expect(stopped.saved, isNotEmpty);
+
+      IOOverrides.global = null;
+      server.onSound = null;
+      await download.start();
+      final now = box.read(quranDownloadProvider);
+      expect((now.complete, now.failed, now.full), (true, false, false));
+    });
+
     test('the parent can stop it, and what came down stays', () async {
       final box = open(kids: [_kid(9)]);
       final download = box.read(quranDownloadProvider.notifier);
@@ -296,8 +318,7 @@ void main() {
       expect(fake.log, ['count', 'stop']);
     });
 
-    testWidgets('says when the internet was lost, and when all is saved',
-        (t) async {
+    testWidgets('says why it stopped, and when all is saved', (t) async {
       await show(t,
           QuranDownloadState(surahs: surahs, saved: const {1}, failed: true));
       expect(
@@ -305,6 +326,13 @@ void main() {
           'توقف التحميل، تأكد من الاتصال بالإنترنت. '
           'محفوظ على الهاتف 1 من 38 سورة. المس هنا لتكمل.');
       expect(find.byKey(const Key('offline_quran_bar')), findsNothing);
+      fake.put(QuranDownloadState(
+          surahs: surahs, saved: const {1}, failed: true, full: true));
+      await t.pump();
+      expect(
+          words(t),
+          'توقف التحميل، فذاكرة الهاتف ممتلئة. أفرغ قليلًا منها. '
+          'محفوظ على الهاتف 1 من 38 سورة. المس هنا لتكمل.');
       fake.put(QuranDownloadState(surahs: surahs, saved: surahs.toSet()));
       await t.pump();
       expect(words(t), 'سور الحفظ كلها على الهاتف، وتعمل بلا إنترنت.');

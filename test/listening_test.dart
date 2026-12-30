@@ -45,6 +45,9 @@ class _Cache extends Fake implements AyahAudioCache {
   /// إنترنت بطيء: لا تصل آية قبل أن يكتمل.
   Completer<void>? slow;
 
+  /// لا مكان على الهاتف لما يُحمَّل قبل موعده.
+  bool full = false;
+
   @override
   Future<String> ready(String url) async {
     await slow?.future;
@@ -54,6 +57,7 @@ class _Cache extends Fake implements AyahAudioCache {
   @override
   Future<int> prefetch(Iterable<String> urls,
       {int lanes = 1, bool Function()? keepGoing}) async {
+    if (full) throw const FileSystemException('no space');
     early.addAll(urls);
     return 0;
   }
@@ -165,6 +169,16 @@ void main() {
     expect(phone.opened, hasLength(4));
     expect(service.log, ['▶ سورة النصر', '▶ سورة الإخلاص', 'انتهى']);
     expect(OneVoice.overnight.value, isFalse);
+  });
+
+  test('a phone with no room for them still plays the surahs', () async {
+    cache.full = true;
+    unawaited(corner().play(surahs));
+    expect(await heard(), '110-1');
+    await finish();
+    expect(await heard(), '110-2');
+    await finish();
+    expect(await heard(), '112-1');
   });
 
   test('a short list starts over', () async {

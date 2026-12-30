@@ -453,23 +453,25 @@ class TadabburScreen extends ConsumerWidget {
         foregroundColor: Colors.white,
         title: const Text('دفتر تدبّر'),
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        key: const Key('tadabbur_add'),
-        backgroundColor: _ink,
-        foregroundColor: Colors.white,
-        onPressed: () {
-          final app = ref.app;
-          showModalBottomSheet<void>(
-            context: context,
-            isScrollControlled: true,
-            builder: (_) => _NewEntrySheet(
-                save: (e) async => _write(
-                    app, (await app.read(tadabburProvider.future)).add(e))),
-          );
-        },
-        icon: const Icon(Icons.edit),
-        label: const Text('خاطرة جديدة', style: TextStyle(fontSize: 17)),
-      ),
+      floatingActionButton: nb.hasError
+          ? null
+          : FloatingActionButton.extended(
+              key: const Key('tadabbur_add'),
+              backgroundColor: _ink,
+              foregroundColor: Colors.white,
+              onPressed: () {
+                final app = ref.app;
+                showModalBottomSheet<void>(
+                  context: context,
+                  isScrollControlled: true,
+                  builder: (_) => _NewEntrySheet(
+                      save: (e) async => _write(app,
+                          (await app.read(tadabburProvider.future)).add(e))),
+                );
+              },
+              icon: const Icon(Icons.edit),
+              label: const Text('خاطرة جديدة', style: TextStyle(fontSize: 17)),
+            ),
       body: nb.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, __) => const NotRead(),

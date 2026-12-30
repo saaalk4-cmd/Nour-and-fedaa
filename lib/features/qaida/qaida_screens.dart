@@ -8,6 +8,7 @@ import '../../core/feedback/sfx.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/emoji3d.dart';
+import '../../core/widgets/not_read.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/text_fit.dart';
@@ -63,8 +64,8 @@ class QaidaScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final p =
-        ref.watch(qaidaProgressProvider).valueOrNull ?? const QaidaProgress({});
+    final kept = ref.watch(qaidaProgressProvider);
+    final p = kept.valueOrNull ?? const QaidaProgress({});
     final mastered = QaidaStage.values.where(p.mastered).length;
     return Scaffold(
       backgroundColor: AppColors.cream,
@@ -74,20 +75,24 @@ class QaidaScreen extends ConsumerWidget {
         foregroundColor: AppColors.navy,
         title: const Text('القاعدة'),
       ),
-      body: WhenReady(
-          data: [qaidaProgressProvider],
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(16, 4, 16, 24)
-                .clearOfSystemBar(context),
-            children: [
-              _MapHeader(mastered: mastered, total: QaidaStage.values.length),
-              const SizedBox(height: 18),
-              for (final s in QaidaStage.values) ...[
-                _StageTile(stage: s, progress: p),
-                if (s != QaidaStage.values.last) _PathDots(lit: p.mastered(s)),
-              ],
-            ],
-          )),
+      body: kept.hasError
+          ? const NotRead()
+          : WhenReady(
+              data: [qaidaProgressProvider],
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(16, 4, 16, 24)
+                    .clearOfSystemBar(context),
+                children: [
+                  _MapHeader(
+                      mastered: mastered, total: QaidaStage.values.length),
+                  const SizedBox(height: 18),
+                  for (final s in QaidaStage.values) ...[
+                    _StageTile(stage: s, progress: p),
+                    if (s != QaidaStage.values.last)
+                      _PathDots(lit: p.mastered(s)),
+                  ],
+                ],
+              )),
     );
   }
 }

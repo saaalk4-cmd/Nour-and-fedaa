@@ -209,19 +209,16 @@ class _Recordings extends RecitationStore {
   /// الآيات المسجّلة.
   final ayahs = <int>{};
   @override
-  Future<String> pathFor(int childId, int surah, int ayah) async => 'x.m4a';
+  Future<String> newPath(int childId) async => 'x.m4a';
   @override
-  Future<bool> has(int childId, int surah, int ayah) async =>
-      ayahs.contains(ayah);
+  Future<bool> keep(int childId, int surah, int ayah) async =>
+      ayahs.add(ayah) || true;
   @override
   Future<Map<int, Set<int>>> recorded(int childId) async => {
         for (final n in kKnownAyahCounts.keys) n: {...ayahs}
       };
   @override
   Future<Map<int, int>> stars(int childId, int surah) async => const {};
-  @override
-  Future<void> clearRating(int childId, int surah, int ayah) async =>
-      ayahs.add(ayah);
 }
 
 class _NoProgress extends ProgressRepository {

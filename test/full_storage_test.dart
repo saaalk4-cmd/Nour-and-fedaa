@@ -79,6 +79,18 @@ void main() {
       await closeApp(t);
     });
 
+    onAFullPhone('hear why it does not open when it cannot be checked',
+        (t) async {
+      await open(t, 9, '/parent');
+      storage = Storage.broken;
+      await type(t, '1234');
+      expect(find.text('تعذّرت قراءة الرمز، حاول مرة أخرى'), findsOneWidget);
+      storage = Storage.works;
+      await type(t, '1234');
+      expect(find.byType(ParentDashboardScreen), findsOneWidget);
+      await closeApp(t);
+    });
+
     onAFullPhone('are the only ones who do: wrong codes are still counted',
         (t) async {
       await open(t, 9, '/parent');
@@ -461,6 +473,28 @@ void main() {
           () => SettingsRepository().read(ColoringBook.key(child))));
       expect(after.page('oasis').fills, isNotEmpty);
       expect(after.page('mosque').fills, isNotEmpty);
+      await closeApp(t);
+    });
+
+    onAFullPhone('never shows the child his own work as if it were not there',
+        (t) async {
+      await open(t, 9, '/home');
+      // لوحات بيضاء، وحروف بلا نجوم، ومراحل مقفلة، ودفتر يُكتب فيه ولا يُحفظ.
+      for (final (path, empty) in const [
+        ('/coloring', 'coloring_page_oasis'),
+        ('/trace', 'trace_letter_0'),
+        ('/qaida', 'qaida_stage_forms'),
+        ('/tadabbur', 'tadabbur_add'),
+      ]) {
+        storage = Storage.broken;
+        await goTo(t, path);
+        storage = Storage.works;
+        expect(key('read_again'), findsOneWidget, reason: path);
+        expect(key(empty), findsNothing, reason: path);
+        await t.tap(key('read_again'));
+        await settle(t);
+        expect(key(empty), findsOneWidget, reason: path);
+      }
       await closeApp(t);
     });
 

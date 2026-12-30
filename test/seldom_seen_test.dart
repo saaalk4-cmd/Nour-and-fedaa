@@ -13,12 +13,13 @@ void main() {
 
   for (final s in seldomSeen) {
     testWidgets('${s.name} reads well', (t) async {
-      await readsWell(t, s.age, (look) => s.walk(t, look), first: s.first);
+      await readsWell(t, s.age, (look) => s.walk(t, look),
+          first: s.first, also: s.also?.call() ?? const []);
     });
 
     testWidgets('${s.name} is clear', (t) async {
       await staysClear(t, s.age, s.hour, (look) => s.walk(t, look),
-          first: s.first);
+          first: s.first, also: s.also?.call() ?? const []);
     });
   }
 }

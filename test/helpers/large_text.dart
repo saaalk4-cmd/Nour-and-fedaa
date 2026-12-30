@@ -5,6 +5,7 @@ import 'package:buraq/domain/prayer_log.dart';
 import 'package:buraq/features/home/home_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'ink.dart';
@@ -188,7 +189,9 @@ const _phone = Size(360, 640), _narrow = Size(320, 568);
 /// كانت. و[first]: ما حُفظ قبل أن يُفتح التطبيق. و[day]: يوم عادي إن لم يُذكر.
 Future<void> readsWell(
     WidgetTester t, int age, Future<void> Function(Look look) walk,
-    {Future<void> Function()? first, DateTime? day}) async {
+    {Future<void> Function()? first,
+    DateTime? day,
+    List<Override> also = const []}) async {
   final lost = <String>{};
   var at = 'البداية';
   final report = FlutterError.onError;
@@ -276,6 +279,7 @@ Future<void> readsWell(
         name: 'عبد الرحمن', // أطول من أغلب الأسماء
         shows: find.byType(HomeScreen),
         screen: _phone,
+        also: also,
         first: first);
     await walk(look);
     await closeApp(t);

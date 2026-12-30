@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../domain/age_band.dart';
@@ -12,6 +14,7 @@ class QuranDownloadState {
     this.saved = const {},
     this.now,
     this.failed = false,
+    this.full = false,
   });
 
   /// سور الأسرة بترتيب الحفظ (فارغة = لم تُعدّ بعد).
@@ -23,8 +26,8 @@ class QuranDownloadState {
   /// اسم السورة التي تُحمَّل الآن (null = لا تحميل).
   final String? now;
 
-  /// توقف آخر تحميل لانقطاع الإنترنت.
-  final bool failed;
+  /// توقف آخر تحميل قبل أن يكتمل: امتلأ الهاتف ([full])، أو انقطع الإنترنت.
+  final bool failed, full;
 
   bool get running => now != null;
   bool get complete => surahs.isNotEmpty && saved.length == surahs.length;
@@ -38,9 +41,16 @@ class QuranDownloadState {
   }
 
   QuranDownloadState copyWith(
-          {Set<int>? saved, String? now, bool failed = false}) =>
+          {Set<int>? saved,
+          String? now,
+          bool failed = false,
+          bool full = false}) =>
       QuranDownloadState(
-          surahs: surahs, saved: saved ?? this.saved, now: now, failed: failed);
+          surahs: surahs,
+          saved: saved ?? this.saved,
+          now: now,
+          failed: failed,
+          full: full);
 }
 
 /// هل تُسمع السورة كلها بلا إنترنت؟
@@ -95,16 +105,18 @@ class QuranDownload extends Notifier<QuranDownloadState> {
       if (mine != _run) return;
       if (state.saved.contains(n)) continue;
       state = state.copyWith(now: names[n]);
-      var ok = false;
+      var ok = false, full = false;
       try {
         final urls = (await ref.read(quranSourceProvider).surah(n)).recitation;
         final sounds = ref.read(ayahAudioCacheProvider);
         await sounds.prefetch(urls, lanes: 3, keepGoing: () => mine == _run);
         ok = await sounds.hasAll(urls);
+      } on FileSystemException {
+        full = true;
       } catch (_) {/* لا إنترنت: ينتهي التحميل، ويكمل من هنا */}
       if (mine != _run) return;
       if (!ok) {
-        state = state.copyWith(failed: true);
+        state = state.copyWith(failed: true, full: full);
         return;
       }
       state = state.copyWith(saved: {...state.saved, n}, now: names[n]);

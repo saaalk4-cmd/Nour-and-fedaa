@@ -107,9 +107,10 @@ class _SurahStepViewState extends ConsumerState<SurahStepView> {
   /// تُنزَّل التلاوة والطفل ينظر إلى السورة، فتبدأ مع أول لمسة.
   void _getReady(Surah s) {
     final mine = ++_ahead;
-    unawaited(ref
+    ref
         .read(ayahAudioCacheProvider)
-        .prefetch(_urls(s), keepGoing: () => mounted && mine == _ahead));
+        .prefetch(_urls(s), keepGoing: () => mounted && mine == _ahead)
+        .ignore();
   }
 
   /// ما يُتلى: البسملة إن كان المعروض من أول السورة، ثم آياته.

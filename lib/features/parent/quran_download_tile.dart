@@ -19,7 +19,10 @@ class QuranDownloadTile extends ConsumerWidget {
     if (d.surahs.isEmpty) return 'لتعمل سور الحفظ بلا إنترنت.';
     if (d.complete) return 'سور الحفظ كلها على الهاتف، وتعمل بلا إنترنت.';
     if (d.failed) {
-      return 'توقف التحميل، تأكد من الاتصال بالإنترنت. $saved. المس هنا لتكمل.';
+      final why = d.full
+          ? 'فذاكرة الهاتف ممتلئة. أفرغ قليلًا منها'
+          : 'تأكد من الاتصال بالإنترنت';
+      return 'توقف التحميل، $why. $saved. المس هنا لتكمل.';
     }
     if (d.saved.isEmpty) {
       return 'كل آية يسمعها طفلك تُحفظ على الهاتف. '

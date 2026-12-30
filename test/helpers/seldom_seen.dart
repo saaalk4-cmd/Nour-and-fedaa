@@ -3,21 +3,30 @@
 /// واختبار الوضوح.
 library;
 
+import 'dart:io';
+
 import 'package:buraq/core/widgets/paused_content.dart';
 import 'package:buraq/core/widgets/surah_missing.dart';
+import 'package:buraq/data/db/app_database.dart';
+import 'package:buraq/data/recitation/recitation_store.dart';
+import 'package:buraq/data/recitation/voice.dart';
 import 'package:buraq/data/repositories/content_pause_repository.dart';
 import 'package:buraq/data/repositories/settings_repository.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'whole_app.dart';
 
-/// [name] كما يراه طفل عمره [age] في الساعة [hour]، بعد أن يُحفظ [first].
+/// [name] كما يراه طفل عمره [age] في الساعة [hour]، بعد أن يُحفظ [first]، و[also]
+/// بدل ما في التطبيق (يُصنع من جديد كل مرة).
 class Seldom {
-  const Seldom(this.name, this.age, this.walk, {this.hour = 10, this.first});
+  const Seldom(this.name, this.age, this.walk,
+      {this.hour = 10, this.first, this.also});
 
   final String name;
   final int age, hour;
   final Future<void> Function()? first;
+  final List<Override> Function()? also;
   final Future<void> Function(WidgetTester t, Look look) walk;
 }
 
@@ -29,6 +38,23 @@ final seldomSeen = [
   Seldom('a paused lesson and story at age 6', 6,
       _paused(['/lesson/a2_ar_05', '/story/s_nuh']),
       first: _pause),
+  for (final (age, paths) in const [
+    (3, ['/coloring/mosque', '/listen']),
+    (6, ['/garden', '/hifz', '/ramadan']),
+    (13, ['/parent/dashboard', '/tadabbur', '/who']),
+  ])
+    Seldom('a page that cannot be read at age $age', age, _notRead(paths)),
+  Seldom('a phone that keeps nothing', 9, _fullPhone),
+  const Seldom('the notice that nothing is kept', 6, _notice),
+  Seldom('a microphone without permission', 6, _said('recite_denied')),
+  Seldom('a busy microphone', 6, _said('recite_busy'),
+      also: () => _mic(_Mic(busy: true))),
+  Seldom('a try that brought no voice', 6, _said('recite_silent', stop: true),
+      also: () => _mic(_Mic(heard: false))),
+  Seldom('a try that found no room', 6, _said('recite_full', stop: true),
+      also: () => _mic(_Mic(heard: false), room: false)),
+  Seldom('a surah in the voice of the child', 9, _ownVoice,
+      also: () => _mic(_Mic())),
 ];
 
 /// أوقف فريق براق درسًا وقصة ليراجعهما.
@@ -43,6 +69,118 @@ Future<void> Function(WidgetTester t, Look look) _paused(List<String> paths) =>
         await look('$path موقوف للمراجعة');
       }
     };
+
+/// ذاكرة الهاتف لا تُقرأ.
+Future<void> Function(WidgetTester t, Look look) _notRead(List<String> paths) =>
+    (t, look) async {
+      for (final path in paths) {
+        storage = Storage.broken;
+        await goTo(t, path);
+        expect(key('read_again'), findsOneWidget, reason: path);
+        await look('$path لا تُقرأ');
+        storage = Storage.works;
+      }
+    };
+
+/// ذاكرة الهاتف ممتلئة: ما يقوله لولي الأمر، ورمز لا يُقرأ، ومناسبة ليست هنا.
+Future<void> _fullPhone(WidgetTester t, Look look) async {
+  storage = Storage.full;
+  await goTo(t, '/parent/dashboard');
+  expect(key('no_room'), findsOneWidget);
+  await look('لوحة ولي الأمر والهاتف ممتلئ');
+  storage = Storage.broken;
+  await goTo(t, '/parent');
+  for (final d in ['1', '2', '3', '4']) {
+    await t.ensureVisible(key('key_$d'));
+    await t.tap(key('key_$d'));
+    await t.pump();
+  }
+  await settle(t);
+  expect(find.textContaining('تعذّرت قراءة الرمز'), findsOneWidget);
+  await look('رمز لا يُقرأ');
+  storage = Storage.works;
+  await goTo(t, '/occasion/none');
+  expect(key('occasion_unavailable'), findsOneWidget);
+  await look('مناسبة ليست هنا');
+}
+
+/// الإشعار فوق صفحة لا تُمرَّر: يُنظر إليه كله قبل أن يذهب وحده.
+Future<void> _notice(WidgetTester t, Look look) async {
+  await goTo(t, '/occasion/none');
+  AppDatabase.instance.notSaved.value++;
+  await t.pump();
+  await t.pump(const Duration(milliseconds: 300));
+  await look('إشعار أن لا شيء يُحفظ');
+  expect(key('save_notice'), findsOneWidget);
+}
+
+/// «سمّعني» يقول [why] لمن ضغط «سجّل»، أو بعد أن ضغط «إيقاف».
+Future<void> Function(WidgetTester t, Look look) _said(String why,
+        {bool stop = false}) =>
+    (t, look) async {
+      await goTo(t, '/recite/112');
+      await _press(t, 'recite_record', stop ? _listening : key(why));
+      if (stop) await _press(t, 'recite_record', key(why));
+      await look('سمّعني: $why');
+    };
+
+final _listening = find.textContaining('أسمعك');
+
+/// يضغط [button]، وينتظر [then]: الملفات تُكتب خارج ما ينتظره [settle].
+Future<void> _press(WidgetTester t, String button, Finder then) async {
+  await t.ensureVisible(key(button));
+  await t.tap(key(button));
+  await sees(t, then);
+  await settle(t);
+}
+
+/// يسجّل السورة آية آية، ويقيّم نفسه، ثم يسمعها كلها بصوته.
+Future<void> _ownVoice(WidgetTester t, Look look) async {
+  await goTo(t, '/recite/112');
+  for (var ayah = 1; ayah <= 4; ayah++) {
+    await _press(t, 'recite_record', _listening);
+    if (ayah == 1) await look('سمّعني: يسجّل');
+    await _press(t, 'recite_record', key('recite_star_1'));
+    if (ayah == 1) await look('سمّعني: سجّل');
+    await _press(t, 'recite_star_${ayah == 1 ? 2 : 3}', key('recite_feedback'));
+    await look('سمّعني: قيّم الآية $ayah');
+    if (ayah < 4) await _press(t, 'recite_next', key('recite_record'));
+  }
+}
+
+/// ميكروفون يسمع الطفل، أو مشغول، أو لا يصله صوت.
+class _Mic implements VoiceRecorder {
+  _Mic({this.busy = false, this.heard = true});
+
+  final bool busy, heard;
+  String? _path;
+
+  @override
+  Future<bool> hasPermission() async => true;
+  @override
+  Future<void> start(String path) async =>
+      busy ? throw StateError('busy') : _path = path;
+  @override
+  Future<void> stop() async {
+    // ما يكتبه أندرويد في آخر كل تسجيل كامل.
+    if (heard) File(_path!).writeAsStringSync('moov');
+  }
+
+  @override
+  Future<void> dispose() async {}
+}
+
+List<Override> _mic(_Mic mic, {bool room = true}) => [
+      voiceRecorderProvider.overrideWithValue(mic),
+      if (!room) recitationStoreProvider.overrideWithValue(_NoRoom()),
+    ];
+
+class _NoRoom extends RecitationStore {
+  _NoRoom() : super(baseDir: () async => Directory.systemTemp.createTempSync());
+
+  @override
+  Future<bool> hasRoom() async => false;
+}
 
 /// ما يحتاج نص سورة لم يُحمَّل بعد، ولا إنترنت.
 Future<void> Function(WidgetTester t, Look look) _noSurah(int age) =>

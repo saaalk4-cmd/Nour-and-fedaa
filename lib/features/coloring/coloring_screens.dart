@@ -43,7 +43,8 @@ class ColoringBookScreen extends ConsumerWidget {
     final child = ref.watch(selectedChildProvider).valueOrNull;
     final saved = savedForChildProvider(ColoringBook.key);
     final textFree = child?.band() == AgeBand.buraem;
-    final b = ColoringBook.decode(ref.watch(saved).valueOrNull?.$2);
+    final kept = ref.watch(saved);
+    final b = ColoringBook.decode(kept.valueOrNull?.$2);
     return Scaffold(
       backgroundColor: const Color(0xFFFFF6E6),
       appBar: AppBar(
@@ -52,71 +53,79 @@ class ColoringBookScreen extends ConsumerWidget {
         foregroundColor: AppColors.navy,
         title: textFree ? null : const Text('لوّن'),
       ),
-      // تفتح الصفحات بألوان الطفل، لا بيضاء ثم تتلوّن.
-      body: WhenReady(
-          data: [saved, for (final p in coloringPages) regionMapProvider(p.id)],
-          child: GridView.builder(
-            padding: const EdgeInsets.fromLTRB(16, 4, 16, 24)
-                .clearOfSystemBar(context),
-            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              mainAxisSpacing: 14,
-              crossAxisSpacing: 14,
-              childAspectRatio: textFree ? 1 : 0.84,
-            ),
-            itemCount: coloringPages.length,
-            itemBuilder: (context, i) {
-              final p = coloringPages[i];
-              final fills = b.page(p.id);
-              return Semantics(
-                label: p.name,
-                button: true,
-                excludeSemantics: true,
-                onTap: child == null ? null : () => _open(context, ref, p.id),
-                child: Tactile(
-                  tapKey: Key('coloring_page_${p.id}'),
-                  color: Colors.white,
-                  gradient: false,
-                  radius: 24,
-                  depth: 5,
-                  padding: const EdgeInsets.all(8),
-                  onTap: child == null ? null : () => _open(context, ref, p.id),
-                  child: Column(
-                    children: [
-                      Expanded(
-                        child: Stack(
-                          children: [
-                            Positioned.fill(
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(16),
-                                child: PageArt(
-                                    page: p, fills: fills.fills, stride: 4),
-                              ),
-                            ),
-                            if (fills.done)
-                              const PositionedDirectional(
-                                top: 4,
-                                end: 4,
-                                child: Icon3D('star', size: 30),
-                              ),
-                          ],
-                        ),
-                      ),
-                      if (!textFree)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 6),
-                          child: Text(p.name,
-                              style: const TextStyle(
-                                  color: AppColors.navy,
-                                  fontSize: 17,
-                                  fontWeight: FontWeight.w800)),
-                        ),
-                    ],
-                  ),
+      // تفتح الصفحات بألوان الطفل، لا بيضاء ثم تتلوّن، ولا بيضاء إن لم تُقرأ.
+      body: kept.hasError
+          ? const NotRead()
+          : WhenReady(
+              data: [
+                  saved,
+                  for (final p in coloringPages) regionMapProvider(p.id)
+                ],
+              child: GridView.builder(
+                padding: const EdgeInsets.fromLTRB(16, 4, 16, 24)
+                    .clearOfSystemBar(context),
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  mainAxisSpacing: 14,
+                  crossAxisSpacing: 14,
+                  childAspectRatio: textFree ? 1 : 0.84,
                 ),
-              );
-            },
-          )),
+                itemCount: coloringPages.length,
+                itemBuilder: (context, i) {
+                  final p = coloringPages[i];
+                  final fills = b.page(p.id);
+                  return Semantics(
+                    label: p.name,
+                    button: true,
+                    excludeSemantics: true,
+                    onTap:
+                        child == null ? null : () => _open(context, ref, p.id),
+                    child: Tactile(
+                      tapKey: Key('coloring_page_${p.id}'),
+                      color: Colors.white,
+                      gradient: false,
+                      radius: 24,
+                      depth: 5,
+                      padding: const EdgeInsets.all(8),
+                      onTap: child == null
+                          ? null
+                          : () => _open(context, ref, p.id),
+                      child: Column(
+                        children: [
+                          Expanded(
+                            child: Stack(
+                              children: [
+                                Positioned.fill(
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(16),
+                                    child: PageArt(
+                                        page: p, fills: fills.fills, stride: 4),
+                                  ),
+                                ),
+                                if (fills.done)
+                                  const PositionedDirectional(
+                                    top: 4,
+                                    end: 4,
+                                    child: Icon3D('star', size: 30),
+                                  ),
+                              ],
+                            ),
+                          ),
+                          if (!textFree)
+                            Padding(
+                              padding: const EdgeInsets.only(top: 6),
+                              child: Text(p.name,
+                                  style: const TextStyle(
+                                      color: AppColors.navy,
+                                      fontSize: 17,
+                                      fontWeight: FontWeight.w800)),
+                            ),
+                        ],
+                      ),
+                    ),
+                  );
+                },
+              )),
     );
   }
 }

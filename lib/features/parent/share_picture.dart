@@ -104,9 +104,12 @@ class _ShareButtonState extends State<_ShareButton> {
       if (!mounted) return;
       await SharePlus.instance
           .share(ShareParams(files: [file], text: widget.text));
-    } catch (_) {
-      messenger.showSnackBar(
-          const SnackBar(content: Text('تعذّرت المشاركة، حاول مرة أخرى')));
+    } catch (e) {
+      messenger.showSnackBar(SnackBar(
+          content: Text(e is FileSystemException
+              ? 'لا مكان للصورة على الهاتف. أفرغ قليلًا من ذاكرته، ثم حاول '
+                  'مرة أخرى'
+              : 'تعذّرت المشاركة، حاول مرة أخرى')));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
