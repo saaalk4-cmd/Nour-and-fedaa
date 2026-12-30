@@ -370,9 +370,10 @@ typedef Look = Future<void> Function(String at);
 
 /// يلعب الطفل درس [id] كله، ويعود إلى الشاشة التي فتحه منها. و[hurried] لا ينتظر
 /// نجومه: يرجع بعد آخر خطوة، والحفظ لم ينتهِ. و[seen] يُنادى عند كل ما يتغيّر أمام
-/// الطفل: الخطوة، ثم خطؤه فيها، ثم حلّها، حتى النجوم.
+/// الطفل: الخطوة، ثم خطؤه فيها، ثم حلّها، حتى النجوم. ويبدأ من الخطوة [from] إن
+/// كان قد وصل إليها، ويقف عند [upTo] والدرس مفتوح.
 Future<void> playLesson(WidgetTester t, String id,
-    {bool hurried = false, Look? seen}) async {
+    {bool hurried = false, Look? seen, int from = 0, int? upTo}) async {
   // على الهاتف الصغير قد يكون الزر تحت آخر الشاشة.
   Future<void> tap(String name) async {
     if (seen != null) {
@@ -388,7 +389,8 @@ Future<void> playLesson(WidgetTester t, String id,
   app.read(routerProvider).push('/lesson/$id');
   await settle(t);
   final lesson = (await t.runAsync(() => app.read(lessonProvider(id).future)))!;
-  for (final (i, step) in lesson.steps.indexed) {
+  for (final (i, step) in lesson.steps.indexed.skip(from)) {
+    if (i == upTo) return;
     final at = '$id، الخطوة ${i + 1} (${step.type.name})';
     // النجوم تظهر بعد الحفظ.
     if (step.type == StepType.reward && !hurried) {

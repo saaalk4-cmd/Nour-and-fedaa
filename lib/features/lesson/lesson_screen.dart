@@ -9,6 +9,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/feedback/sfx.dart';
 import '../../core/widgets/badge_medal.dart';
 import '../../core/widgets/celebration.dart';
+import '../../core/widgets/from_the_start.dart';
 import '../../core/widgets/more_below.dart';
 import '../../core/widgets/not_read.dart';
 import '../../core/widgets/paused_content.dart';
@@ -24,6 +25,7 @@ import '../../domain/course_session.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/badges.dart';
 import '../../domain/co_play.dart';
+import '../../domain/halfway.dart';
 import '../../domain/lesson.dart';
 import '../../domain/praise.dart';
 import 'ayah_steps.dart';
@@ -73,7 +75,10 @@ class LessonScreen extends ConsumerWidget {
           body: lesson.when(
             loading: () => const Center(child: CircularProgressIndicator()),
             error: (_, __) => const NotRead(),
-            data: (l) => _LessonRunner(lesson: l, review: review),
+            data: (l) => WhenReady(
+              data: [savedForChildProvider(Halfway.key)],
+              child: _LessonRunner(lesson: l, review: review),
+            ),
           ),
         ));
   }
@@ -138,6 +143,17 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner>
   /// أخطاء الطفل في أسئلة الاختيار طول الدرس (بتتسجّل أول مرة يخلّصه بس).
   int _mistakes = 0;
 
+  /// أين القارئ في سورة هذه الخطوة.
+  int _ayah = 0;
+
+  /// فُتح الدرس من حيث خرج منه الطفل اليوم، ولم يمضِ بعد: له أن يبدأه من أوله.
+  bool _resumed = false;
+
+  /// كم مرة أعاده من أوله.
+  int _again = 0;
+
+  late final _place = Halfway.lesson(widget.lesson.id, review: widget.review);
+
   LessonStep get _step => widget.lesson.steps[_index];
 
   @override
@@ -148,8 +164,26 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner>
   @override
   void initState() {
     super.initState();
-    readQuestionTo(widget.lesson.band);
+    final kept = ref.read(savedForChildProvider(Halfway.key)).valueOrNull;
+    final left = Halfway.decode(kept?.$2, DateTime.now()).of(_place);
+    if (left != null && left.step < widget.lesson.steps.length - 1) {
+      _resumed = left.step > 0 || left.ayah > 0;
+      _index = left.step;
+      _mistakes = left.mistakes;
+      _ayah = left.ayah;
+      _heard = _solved = left.done;
+    }
+    if (!_solved) readQuestionTo(widget.lesson.band);
   }
+
+  /// إن خرج الآن أكمل من هنا. والدرس الذي بلغ نجومه انتهى.
+  void _keep() => keepPlace(
+      ref.app,
+      _place,
+      _step.type == StepType.reward
+          ? null
+          : Stop(_index,
+              mistakes: _mistakes, ayah: _ayah, done: _heard || _solved));
 
   void _next() {
     hush();
@@ -157,9 +191,22 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner>
         widget.lesson.steps[_index + 1].type != StepType.reward) {
       Sfx.play(SfxSound.step);
     }
+    _open(_index + 1);
+  }
+
+  void _fromTheStart() {
+    hush();
+    _mistakes = 0;
+    _again++;
+    _open(0);
+  }
+
+  void _open(int index) {
     setState(() {
-      _index++;
+      _index = index;
+      _resumed = false;
       _repeats = 0;
+      _ayah = 0;
       _heard = false;
       _wrong.clear();
       _solved = false;
@@ -168,6 +215,7 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner>
         _reward();
       }
     });
+    _keep();
     readQuestionTo(widget.lesson.band);
   }
 
@@ -242,6 +290,7 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner>
   void _gameSolved() {
     Sfx.play(SfxSound.cheer);
     setState(() => _solved = true);
+    _keep();
   }
 
   Future<void> _play() async {
@@ -262,6 +311,7 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner>
       // انتقل الطفل قبل أن ينتهي الصوت: لا يُحسب سماعًا للخطوة الجديدة.
       if (_index == at) _heard = true;
     });
+    _keep();
   }
 
   @override
@@ -273,6 +323,10 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner>
           padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
           child: Row(
             children: [
+              if (_resumed) ...[
+                FromTheStart(onTap: _fromTheStart),
+                const SizedBox(width: 8),
+              ],
               Expanded(
                 child: Container(
                   padding: const EdgeInsets.all(4),
@@ -301,7 +355,9 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner>
             ],
           ),
         ),
-        Expanded(child: StepTransition(index: _index, child: _stepView())),
+        Expanded(
+            key: ValueKey(_again),
+            child: StepTransition(index: _index, child: _stepView())),
       ],
     );
   }
@@ -365,7 +421,15 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner>
           textFree: widget.lesson.textFreeForChild,
           meanings: showsMeanings(widget.lesson.band),
           icon: widget.lesson.icon ?? '🎧',
-          onDone: () => setState(() => _heard = true),
+          from: _ayah,
+          onAyah: (i) {
+            _ayah = i;
+            _keep();
+          },
+          onDone: () {
+            setState(() => _heard = true);
+            _keep();
+          },
           next: _heard ? _nextButton() : null,
         );
       case StepType.hadith:
@@ -641,6 +705,7 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner>
         Sfx.play(SfxSound.wrong);
       }
     });
+    _keep();
     // لوحة الرد تأخذ من أسفل الشاشة: بعد الخطأ تبقى الاختيارات ظاهرة فوقها،
     // وبعد الصواب الصحيحُ بعلامته.
     keepOnScreen(right ? tile : all);

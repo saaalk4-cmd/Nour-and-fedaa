@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
+import '../../core/widgets/from_the_start.dart';
 import '../../core/widgets/not_read.dart';
 import '../../core/widgets/page_turner.dart';
 import '../../core/widgets/paused_content.dart';
@@ -26,6 +27,7 @@ import '../../data/providers.dart';
 import '../../data/quran/quran_player.dart';
 import '../../domain/age_band.dart';
 import '../../domain/arabic_digits.dart';
+import '../../domain/halfway.dart';
 import '../../domain/read_along.dart';
 import '../../domain/story.dart';
 import '../../domain/story_shelf.dart';
@@ -443,8 +445,12 @@ class StoryScreen extends ConsumerStatefulWidget {
 }
 
 class _StoryScreenState extends ConsumerState<StoryScreen> {
-  final _pages = PageController();
   int _page = 0;
+  late final _pages = PageController(initialPage: _page);
+
+  /// فُتحت القصة من حيث خرج منها الطفل اليوم، ولم يقلّب بعد: له أن يبدأها من
+  /// أولها.
+  bool _resumed = false;
 
   /// «اقرأ لي»: الراوي يقرأ كل صفحة حين تُفتح. يبدأ مفعّلًا لمن هم دون
   /// الثامنة؛ والأكبر يقرأ بنفسه، ومعه زر في الأعلى وسماعة على كل رسمة.
@@ -554,8 +560,15 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
   }
 
   void _onPage(Story s, int i) {
-    setState(() => _page = i);
-    if (i == s.scenes.length) _finish(s);
+    setState(() {
+      _page = i;
+      _resumed = false;
+    });
+    final end = i == s.scenes.length;
+    if (end) _finish(s);
+    if (s.contentVerified) {
+      keepPlace(ref.app, Halfway.story(s.id), i == 0 || end ? null : Stop(i));
+    }
     if (_readAloud ?? false) {
       _say(s, i);
     } else {
@@ -574,10 +587,19 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
     }
   }
 
-  /// أول مرة تتوفر فيها القصة وفئة الطفل: نقرر «اقرأ لي» ونقرأ أول صفحة.
+  /// أول مرة تتوفر فيها القصة وفئة الطفل وموضعه منها: نقرر «اقرأ لي» ونقرأ له
+  /// الصفحة.
   void _startOnce(Story s, AsyncValue<Child?> child) {
-    if (_started || child.isLoading) return;
+    if (_started) return;
+    final kept = ref.watch(savedForChildProvider(Halfway.key));
+    if (child.isLoading || kept.isLoading) return;
     _started = true;
+    final left = Halfway.decode(kept.valueOrNull?.$2, DateTime.now())
+        .of(Halfway.story(s.id));
+    if (left != null && left.step < s.scenes.length) {
+      _page = left.step;
+      _resumed = true;
+    }
     final band = child.valueOrNull?.band();
     _readAloud =
         s.narrated && (band == null || band.index <= AgeBand.atfal.index);
@@ -622,6 +644,9 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, __) => const NotRead(),
         data: (s) {
+          if (!_started) {
+            return const Center(child: CircularProgressIndicator());
+          }
           final total = s.scenes.length + 1;
           return Column(
             children: [
@@ -678,6 +703,9 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
                 count: total,
                 label: '${displayDigits(_page + 1)} من ${displayDigits(total)}',
                 onGo: _go,
+                child: _resumed
+                    ? FromTheStart(onTap: () => _pages.jumpToPage(0))
+                    : null,
               ),
             ],
           );

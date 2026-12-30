@@ -72,6 +72,9 @@ final seldomSeen = [
     }),
   const Seldom('a stage of reading mastered or not', 6, qaidaPlayed),
   const Seldom('the next ayah known or not', 9, nextAyahPlayed),
+  for (final age in [3, 6, 9])
+    Seldom('what was left halfway at age $age', age, goesOn(age),
+        first: leftHalfway(age)),
   Seldom('a full day', 9, dayWon,
       day: fridayBeforeArafah, first: aFullDay, also: itsWins),
   const Seldom('an occasion with all its deeds', 9, occasionsKept),

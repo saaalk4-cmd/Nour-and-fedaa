@@ -9,6 +9,7 @@ import 'package:buraq/data/listening/listening_player.dart';
 import 'package:buraq/data/models/child.dart';
 import 'package:buraq/data/providers.dart';
 import 'package:buraq/features/lesson/ayah_text.dart';
+import 'package:buraq/features/lesson/lesson_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -207,7 +208,14 @@ void main() {
     // تغيّرت خلفية الهاتف وألوانه والطفل في الدرس: يبقى في مكانه.
     await outside('look');
     await tap(t, find.byKey(const Key('listen_button')));
-    await seen(t, find.byKey(const Key('next_button')));
+    await tap(t, find.byKey(const Key('next_button')));
+    // خرج منه بزر الرجوع: حين يعود يكمل من الخطوة التي وصل إليها.
+    await outside('back');
+    await until(
+        t, 'خرج من الدرس', () => find.byType(LessonScreen).evaluate().isEmpty);
+    await tap(t, find.byKey(const Key('continue_title')));
+    await seen(t, find.byKey(const Key('from_the_start')));
+    await shot(t, 'halfway');
 
     // كل شاشة تُفتح بلا خطأ، ويُجمع ما فيها من أخطاء ليُرى كله مرة واحدة.
     final child = (await app.read(childrenProvider.future)).single.id;

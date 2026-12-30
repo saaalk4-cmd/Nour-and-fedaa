@@ -31,6 +31,8 @@ class SurahStepView extends ConsumerStatefulWidget {
     required this.textFree,
     this.meanings = false,
     required this.icon,
+    this.from = 0,
+    this.onAyah,
     required this.onDone,
     this.next,
     this.practice,
@@ -42,6 +44,12 @@ class SurahStepView extends ConsumerStatefulWidget {
   /// إظهار «معاني الآيات» (للناشئة والمراهقين).
   final bool meanings;
   final String icon;
+
+  /// الآية التي خرج الطفل عندها: يكمل القارئ منها.
+  final int from;
+
+  /// أين القارئ الآن. وحين تنتهي التلاوة يعود إلى 0: أول السورة.
+  final ValueChanged<int>? onAyah;
   final VoidCallback onDone;
   final Widget? next;
 
@@ -75,9 +83,9 @@ class _SurahStepViewState extends ConsumerState<SurahStepView> {
   /// سُمع صوت أول آية من هذا التشغيل.
   bool _sounding = false;
 
-  /// الآية التي تُتلى، أو التي أوقف الطفل التلاوة عندها. -1 = البسملة،
-  /// وnull = لا شيء.
-  int? _current;
+  /// الآية التي تُتلى، أو التي توقفت التلاوة عندها. -1 = البسملة، وnull = لا
+  /// شيء.
+  late int? _current = widget.from > 0 ? widget.from : null;
 
   /// يزيد مع كل تشغيل وإيقاف: ما أوقفه الطفل لا يُحسب تلاوة مكتملة.
   int _run = 0;
@@ -97,7 +105,11 @@ class _SurahStepViewState extends ConsumerState<SurahStepView> {
     super.initState();
     _player = ref.read(quranPlayerProvider);
     ref.listenManual(surahProvider(widget.step.surah), (_, s) {
-      if (s.valueOrNull case final loaded?) _getReady(loaded);
+      if (s.valueOrNull case final loaded?) {
+        // درس تغيّر بعد أن خرج منه الطفل: من أول السورة.
+        if ((_current ?? 0) >= _shown(loaded).length) _current = null;
+        _getReady(loaded);
+      }
     }, fireImmediately: true);
   }
 
@@ -202,17 +214,22 @@ class _SurahStepViewState extends ConsumerState<SurahStepView> {
           _sounding = true;
           _current = first + from + i;
         });
+        widget.onAyah?.call(max(_current!, 0));
         _follow(s);
       },
     );
     if (!mounted || run != _run) return;
+    final whole = reached == urls.length - 1;
     setState(() {
       _playing = false;
-      _current = null;
+      // ما انقطع في وسطه يكمل من آيته.
+      if (whole) _current = null;
     });
-    if (reached == urls.length - 1 &&
-        _heard.where((i) => i >= 0).length == _shown(s).length) {
-      widget.practice?.onHeard();
+    if (whole) {
+      widget.onAyah?.call(0);
+      if (_heard.where((i) => i >= 0).length == _shown(s).length) {
+        widget.practice?.onHeard();
+      }
     }
     widget.onDone();
   }
@@ -247,6 +264,9 @@ class _SurahStepViewState extends ConsumerState<SurahStepView> {
             curve: Curves.easeInOut);
       });
 
+  /// فُتحت السورة، فتصعد إلى الآية التي خرج الطفل عندها.
+  bool _opened = false;
+
   @override
   Widget build(BuildContext context) {
     final async = ref.watch(surahProvider(widget.step.surah));
@@ -258,11 +278,12 @@ class _SurahStepViewState extends ConsumerState<SurahStepView> {
       loading: () => waiting,
       error: (_, __) =>
           SurahMissing(widget.step.surah, textFree: widget.textFree),
-      data: (s) => meanings?.isLoading ?? false
-          ? waiting
-          : widget.textFree
-              ? _toddler(s)
-              : _withText(context, s),
+      data: (s) {
+        if (meanings?.isLoading ?? false) return waiting;
+        if (!_opened && _current != null) _follow(s);
+        _opened = true;
+        return widget.textFree ? _toddler(s) : _withText(context, s);
+      },
     );
   }
 

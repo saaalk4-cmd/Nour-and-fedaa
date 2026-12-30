@@ -27,6 +27,7 @@ import '../domain/course_level.dart';
 import '../domain/course_session.dart';
 import 'repositories/usage_repository.dart';
 import '../domain/hadith.dart';
+import '../domain/halfway.dart';
 import '../domain/hifz_sky.dart';
 import '../domain/listening.dart';
 import 'quran/ayah_audio_cache.dart';
@@ -294,6 +295,22 @@ Future<void> logHifzPractice(ProviderContainer box, List<int> surahs,
         .read(hifzRepositoryProvider)
         .practiced(childId, surahs, parts: parts);
   } catch (_) {/* لا يوقف التسجيل الطفلَ عن سورته */}
+}
+
+/// يحفظ أين توقف الطفل المختار في [what]، فإن خرج منه أكمل من هنا. وnull: أكمله.
+Future<void> keepPlace(ProviderContainer app, String what, Stop? at) async {
+  final childId = app.read(selectedChildIdProvider);
+  if (childId == null) return;
+  final settings = app.read(settingsRepositoryProvider);
+  final key = Halfway.key(childId);
+  try {
+    final kept = Halfway.decode(await settings.read(key), DateTime.now());
+    if (at == null && kept.of(what) == null) return;
+    await AppDatabase.quietly(
+        () => settings.write(key, kept.put(what, at).encode()));
+    // من يعود والصفحة ما زالت تُغلق يجد موضعه الجديد.
+    app.invalidate(savedForChildProvider(Halfway.key));
+  } on DatabaseException {/* هاتف ممتلئ: إن خرج بدأ من الأول */}
 }
 
 final cloudStoreProvider = Provider<CloudStore>((_) => FirestoreCloudStore());

@@ -10,6 +10,7 @@ import 'package:buraq/domain/coloring.dart';
 import 'package:buraq/domain/course_level.dart';
 import 'package:buraq/domain/family_challenge.dart';
 import 'package:buraq/domain/garden_world.dart';
+import 'package:buraq/domain/halfway.dart';
 import 'package:buraq/domain/my_goal.dart';
 import 'package:buraq/domain/prayer_log.dart';
 import 'package:buraq/features/home/prayer_card.dart';
@@ -43,6 +44,33 @@ Future<void> _afterTheConfetti(WidgetTester t) async {
   await t.pump(const Duration(seconds: 2));
   await settle(t);
 }
+
+/// ما خرج منه الطفل اليوم في نصفه، لكل عمر.
+const _halfway = {
+  3: {'/lesson/bs_s010_t': Stop(1), '/lesson/bs_s041_q': Stop(1, ayah: 2)},
+  6: {'/lesson/a2_ar_05': Stop(2), '/story/s_dove_ant': Stop(2)},
+  9: {
+    '/lesson/ny_s001_q': Stop(0, ayah: 2),
+    '/lesson/ny_ar_01': Stop(2, done: true),
+  },
+};
+
+Future<void> Function() leftHalfway(int age) => () => _keep(
+    Halfway.key(child),
+    _halfway[age]!
+        .entries
+        .fold(Halfway(DateTime.now()),
+            (kept, e) => kept.put(e.key.substring(1), e.value))
+        .encode());
+
+Future<void> Function(WidgetTester t, Look look) goesOn(int age) =>
+    (t, look) async {
+      for (final path in _halfway[age]!.keys) {
+        await goTo(t, path);
+        expect(key('from_the_start'), findsOneWidget);
+        await look('$path من حيث توقف');
+      }
+    };
 
 /// جمعة، وغدًا يوم عرفة: لكل منهما بطاقة في الرئيسية.
 final fridayBeforeArafah = DateTime(2027, 5, 14, 12);
