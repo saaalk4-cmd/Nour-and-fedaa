@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/badge_medal.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/name_chip.dart';
@@ -636,7 +637,7 @@ class _Progress extends StatelessWidget {
       );
 }
 
-/// شارة على الرفّ: ميدالية ذهبية برمزها لما يستحقها الطفل، ورمادية بقفل قبلها.
+/// شارة على الرفّ: ميدالية نالها الطفل، أو مكانها رماديًا بقفل قبل ذلك.
 class _Medal extends StatelessWidget {
   const _Medal({required this.badge, required this.earned});
 
@@ -655,37 +656,22 @@ class _Medal extends StatelessWidget {
         child: Column(
           key: Key('achievement_badge_${badge.id}'),
           children: [
-            Container(
-              key: Key(earned
-                  ? 'badge_earned_${badge.id}'
-                  : 'badge_locked_${badge.id}'),
-              width: 62,
-              height: 62,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: earned
-                    ? const RadialGradient(
-                        center: Alignment(-0.3, -0.4),
-                        colors: [Color(0xFFFFF0C2), AppColors.gold])
-                    : null,
-                color: earned ? null : const Color(0xFFE9E4DA),
-                border: Border.all(
-                    color: earned ? Colors.white : const Color(0xFFD5CEC1),
-                    width: 3),
-                boxShadow: earned
-                    ? [
-                        BoxShadow(
-                            color: shade(AppColors.gold, -0.2),
-                            offset: const Offset(0, 4)),
-                      ]
-                    : null,
+            if (earned)
+              BadgeMedal(badge, key: Key('badge_earned_${badge.id}'), size: 62)
+            else
+              Container(
+                key: Key('badge_locked_${badge.id}'),
+                width: 62,
+                height: 62,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: const Color(0xFFE9E4DA),
+                  border: Border.all(color: const Color(0xFFD5CEC1), width: 3),
+                ),
+                child: const Icon(Icons.lock_rounded,
+                    color: AppColors.locked, size: 26),
               ),
-              child: earned
-                  ? EmojiOrText(badge.emoji, size: 28)
-                  : const Icon(Icons.lock_rounded,
-                      color: AppColors.locked, size: 26),
-            ),
             const SizedBox(height: 4),
             Text(badge.title,
                 textAlign: TextAlign.center,

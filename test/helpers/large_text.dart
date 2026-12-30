@@ -8,6 +8,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'font_glyphs.dart';
 import 'ink.dart';
 import 'whole_app.dart';
 
@@ -196,6 +197,30 @@ Iterable<String> _onTheEdge(WidgetTester t) sync* {
   }
 }
 
+/// ما يُترك لخط الهاتف: كلام بغير خطّي التطبيق، أو حرف أو رمز ليس فيهما. فيرسمه كل
+/// هاتف بشكل، والقديم مربعًا فارغًا.
+Iterable<String> _inPhonesFont(WidgetTester t) sync* {
+  Iterable<(String, String?)> pieces(InlineSpan span, String? font) sync* {
+    if (span is! TextSpan) return;
+    final own = span.style?.fontFamily ?? font;
+    if (span.text case final text?) yield (text, own);
+    for (final part in span.children ?? const <InlineSpan>[]) {
+      yield* pieces(part, own);
+    }
+  }
+
+  for (final p in _texts(t)) {
+    for (final (text, font) in pieces(p.text, null)) {
+      if (text.trim().isEmpty || font == 'MaterialIcons') continue;
+      if (!appGlyphs.containsKey(font)) {
+        yield 'بخط الهاتف ($font): «$text»';
+      } else if (notDrawn(text, font!) case final signs when signs.isNotEmpty) {
+        yield 'ليس في خطنا: ${signs.join(' ')} في «$text»';
+      }
+    }
+  }
+}
+
 /// حجم كل كلام كما يراه الطفل: بعد تكبير الهاتف، وبعد ما صُغّر ليسعه مكانه.
 Map<String, double> textSizes(WidgetTester t) {
   final out = <String, double>{};
@@ -310,6 +335,7 @@ Future<void> readsWell(
             .followedBy(_uneven(sizes))
             .followedBy(_untidy(t))
             .followedBy(_onTheEdge(t))
+            .followedBy(_inPhonesFont(t))
             .followedBy(await outsideCards(t))
             .map((found) => '$at: $found'));
         if (screen != _phone) return;

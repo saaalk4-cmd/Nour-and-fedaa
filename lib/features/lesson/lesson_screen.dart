@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/feedback/sfx.dart';
+import '../../core/widgets/badge_medal.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/more_below.dart';
 import '../../core/widgets/not_read.dart';
@@ -426,12 +427,13 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner>
                 ),
             ],
           ),
-          caption: [
-            _earned > 0
-                ? '${praiseFor(widget.lesson.id)} +${displayDigits(_earned)}'
-                : praiseFor(widget.lesson.id),
-            for (final b in _newBadges) '${b.emoji} ${b.title}',
-          ].join('\n'),
+          caption: _earned > 0
+              ? '${praiseFor(widget.lesson.id)} +${displayDigits(_earned)}'
+              : praiseFor(widget.lesson.id),
+          won: _newBadges.isEmpty
+              ? null
+              : _NewBadges(_newBadges,
+                  textFree: _textFree, delayMs: 150 * _step.stars + 350),
           button: _textFree && !widget.review
               ? CoPlayCard(
                   section: widget.lesson.section,
@@ -519,6 +521,7 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner>
     Widget? button,
     Widget? progress,
     String? caption,
+    Widget? won,
     Widget? next,
   }) =>
       SafeArea(
@@ -545,6 +548,7 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner>
                             style: Theme.of(context).textTheme.headlineMedium),
                         const SizedBox(height: 24),
                       ],
+                      if (won != null) ...[won, const SizedBox(height: 24)],
                       if (button != null) ...[
                         button,
                         const SizedBox(height: 32)
@@ -758,6 +762,52 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner>
             ),
           ],
         ),
+      );
+}
+
+/// شارات نالها الطفل بهذا الدرس، تقفز بعد نجومه واحدة بعد أخرى. ولمن لا يقرأ
+/// ([textFree]) ميدالية بلا اسم، ويقرؤه له قارئ الشاشة.
+class _NewBadges extends StatelessWidget {
+  const _NewBadges(this.badges,
+      {required this.textFree, required this.delayMs});
+
+  final List<BadgeDef> badges;
+  final bool textFree;
+  final int delayMs;
+
+  @override
+  Widget build(BuildContext context) => Wrap(
+        alignment: WrapAlignment.center,
+        spacing: 20,
+        runSpacing: 16,
+        children: [
+          for (final (i, badge) in badges.indexed)
+            PopIn(
+              key: Key('won_${badge.id}'),
+              delayMs: delayMs + 300 * i,
+              child: _StarChime(
+                delayMs: delayMs + 300 * i + 200,
+                child: Semantics(
+                  label: 'شارة «${badge.title}»',
+                  excludeSemantics: true,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      BadgeMedal(badge, size: 84),
+                      const SizedBox(height: 8),
+                      if (!textFree)
+                        Text('شارة «${badge.title}»',
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                                color: AppColors.navy,
+                                fontSize: 19,
+                                fontWeight: FontWeight.w800)),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+        ],
       );
 }
 

@@ -106,4 +106,38 @@ void main() {
       await closeApp(t);
     });
   }
+
+  // ولمن لا يقرأ ميدالية بلا كلام، وقارئ الشاشة يقول اسمها.
+  for (final (age, lesson) in [
+    (3, 'bs_s010_t'),
+    (6, 'a2_s008_f'),
+    (9, 'n2_s052_f'),
+    (13, 'm2_s002_f'),
+  ]) {
+    testWidgets('at age $age the badge of the first lesson comes as a medal',
+        (t) async {
+      final spoken = t.ensureSemantics();
+      await openApp(t, age, DateTime(2026, 12, 6, 12),
+          shows: find.byType(HomeScreen));
+      const name = 'شارة «أول درس»';
+      final medal = find.byKey(const Key('won_first_lesson'));
+      final seen = <(bool, bool, bool)>[];
+      // والإعادة لا تأتي بها ثانية.
+      for (var i = 0; i < 2; i++) {
+        await playLesson(t, lesson, seen: (at) async {
+          if (!at.contains('reward')) return;
+          await t.pump(const Duration(seconds: 2));
+          seen.add((
+            t.any(medal),
+            t.any(find.text(name)),
+            t.any(find.bySemanticsLabel(name)),
+          ));
+        });
+        await goTo(t, '/home');
+      }
+      expect(seen, [(true, age > 4, true), (false, false, false)]);
+      await closeApp(t);
+      spoken.dispose();
+    });
+  }
 }

@@ -390,7 +390,7 @@ void main() {
       }
       await comesWhole(
           t, 'next_button', 'finish_button', selectedChildProvider);
-      expect(find.textContaining('أول درس'), findsOneWidget);
+      expect(key('won_first_lesson'), findsOneWidget);
       await closeApp(t);
     });
   }
