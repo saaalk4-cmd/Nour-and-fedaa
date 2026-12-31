@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'first_sight.dart';
+
 /// يظهر [child] حين تصل [data] كلها، مرة واحدة وكل شيء في مكانه. بطاقة تصل
 /// بياناتها متأخرة تدفع ما تحتها، والطفل يهمّ بلمسه.
 class WhenReady extends ConsumerStatefulWidget {
@@ -55,6 +57,7 @@ class _WhenReadyState extends ConsumerState<WhenReady> {
       _ready = true;
       _patience?.cancel();
     }
-    return _ready ? widget.child : widget.waiting;
+    return Unfinished(
+        done: _ready, child: _ready ? widget.child : widget.waiting);
   }
 }

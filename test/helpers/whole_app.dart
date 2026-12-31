@@ -314,7 +314,7 @@ Future<void> goTo(WidgetTester t, String path) async {
 
 /// [path] لطفل عمره [age]، على شاشة تسعها كلها، بعد أن يظهر [shows]. [also]: ما
 /// يُبدَّل في هذا الاختبار وحده، كحساب ولي الأمر. و[first]: ما حُفظ قبل أن يُفتح
-/// التطبيق.
+/// التطبيق. و[opens] يُنادى وهو يُفتح، قبل أن تأتي أول صفحة.
 Future<void> openApp(WidgetTester t, int age, DateTime at,
     {String path = '/home',
     String name = 'نجمة',
@@ -322,7 +322,8 @@ Future<void> openApp(WidgetTester t, int age, DateTime at,
     Size screen = const Size(400, 3600),
     int used = 0,
     List<Override> also = const [],
-    Future<void> Function()? first}) async {
+    Future<void> Function()? first,
+    Future<void> Function()? opens}) async {
   setClocks(at);
   t.view.physicalSize = screen;
   t.view.devicePixelRatio = 1;
@@ -359,6 +360,7 @@ Future<void> openApp(WidgetTester t, int age, DateTime at,
   final from = t.binding.clock.now();
   await t.pumpWidget(
       UncontrolledProviderScope(container: app, child: const BuraqApp()));
+  await opens?.call();
   // يبدأ من الترحيب من لا حساب له، ومن رئيسية الطفل من له حساب، ومن أول التسجيل
   // من لم يكمله، ومن له أكثر من طفل يختار من يتعلّم.
   await until(t, () => find.byType(BootScreen).evaluate().isEmpty);

@@ -2,7 +2,8 @@
 
 The child stays in the lesson when the phone itself changes: see CHANGES.
 What the family is told stays on the phone does not leave with Android's backup:
-see BACKUP.
+see BACKUP. And from the tap on the icon Android shows the app's own cream and mark:
+see first_sight.
 
 flutter_local_notifications needs:
   * core library desugaring in android/app/build.gradle.kts, and compileSdk 37
@@ -14,6 +15,7 @@ Idempotent, and fails loudly if the generated files change shape.
 
     python3 tool/ci/configure_android.py android
 """
+import glob
 import os
 import shutil
 import sys
@@ -91,6 +93,28 @@ def patch_manifest(src: str) -> str:
     return src
 
 
+def first_sight(root: str, main_dir: str) -> None:
+    """The mark is one picture for Android and for the app, and our themes the only ones.
+
+    The scaffold's own are white, and black in dark mode, when the app has no dark pages.
+    """
+    with open(os.path.join(main_dir, 'AndroidManifest.xml'), encoding='utf-8') as f:
+        manifest = f.read()
+    res = os.path.join(main_dir, 'res')
+    picture = os.path.join(res, 'drawable-nodpi')
+    os.makedirs(picture, exist_ok=True)
+    shutil.copy(os.path.join(root, 'assets', 'brand', 'mark_gold.png'), picture)
+    night = os.path.join(res, 'values-night', 'styles.xml')
+    if os.path.exists(night):
+        os.remove(night)
+    for theme in ('LaunchTheme', 'NormalTheme'):
+        found = [os.path.relpath(path, res)
+                 for path in glob.glob(os.path.join(res, 'values*', '*.xml'))
+                 if f'name="{theme}"' in open(path, encoding='utf-8').read()]
+        if found != [os.path.join('values', 'styles.xml')] or f'@style/{theme}' not in manifest:
+            raise SystemExit(f'{theme} is not as expected: {found}')
+
+
 def edit(path, fn):
     with open(path, encoding='utf-8') as f:
         src = f.read()
@@ -100,13 +124,14 @@ def edit(path, fn):
 
 
 def main() -> None:
-    root = sys.argv[1]
-    edit(os.path.join(root, 'app', 'build.gradle.kts'), patch_gradle)
-    main_dir = os.path.join(root, 'app', 'src', 'main')
+    android = sys.argv[1]
+    edit(os.path.join(android, 'app', 'build.gradle.kts'), patch_gradle)
+    main_dir = os.path.join(android, 'app', 'src', 'main')
     edit(os.path.join(main_dir, 'AndroidManifest.xml'), patch_manifest)
-    shutil.copytree(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'res'),
-                    os.path.join(main_dir, 'res'), dirs_exist_ok=True)
-    print('android scaffold configured for scheduled notifications')
+    here = os.path.dirname(os.path.abspath(__file__))
+    shutil.copytree(os.path.join(here, 'res'), os.path.join(main_dir, 'res'), dirs_exist_ok=True)
+    first_sight(os.path.dirname(os.path.dirname(here)), main_dir)
+    print('android scaffold configured')
 
 
 if __name__ == '__main__':

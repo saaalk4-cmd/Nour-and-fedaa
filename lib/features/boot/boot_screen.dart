@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/brand_mark.dart';
+import '../../core/widgets/first_sight.dart';
 import '../../core/widgets/not_read.dart';
 import '../../data/db/app_database.dart';
 import '../../data/providers.dart';
@@ -11,6 +12,9 @@ import '../../data/providers.dart';
 /// شاشة البداية: تقرر أين يذهب المستخدم حسب ما أُنجز من التسجيل.
 class BootScreen extends ConsumerStatefulWidget {
   const BootScreen({super.key});
+
+  /// يعرضها أندرويد بهذا المقاس قبل أن يرسم التطبيق (tool/ci/res).
+  static const mark = BrandMark(width: 160);
 
   @override
   ConsumerState<BootScreen> createState() => _BootScreenState();
@@ -72,7 +76,7 @@ class _BootScreenState extends ConsumerState<BootScreen> {
       backgroundColor: AppColors.cream,
       body: _stuck
           ? NotRead(onAgain: _again)
-          : const Center(child: BrandMark(width: 160)),
+          : const Unfinished(child: Center(child: BootScreen.mark)),
     );
   }
 }

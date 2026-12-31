@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ما يعرضه أندرويد من لمس الأيقونة حتى يرسم التطبيق أول صفحة (first_sight.dart):
+     كريمي وعليه علامة براق. وهو واحد في النهار وفي الوضع الليلي، كصفحات التطبيق. -->
+<resources>
+    <color name="cream">#FBF3E4</color>
+    <!-- وراء أزرار الهاتف: بيضاء دائمًا قبل أندرويد 8.1، وبعده كحلية (values-v27). -->
+    <color name="buttons">#000000</color>
+
+    <style name="LaunchTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowBackground">@drawable/first_sight</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:statusBarColor">@color/cream</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">@color/buttons</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <!-- من أندرويد 12 يرسمها النظام من هذه، ومن 13 تظهر العلامة من أينما فُتح. -->
+        <item name="android:windowSplashScreenBackground">@color/cream</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/first_sight_icon</item>
+        <item name="android:windowSplashScreenBehavior">icon_preferred</item>
+    </style>
+
+    <!-- ما وراء الصفحات: يظهر لحظة حين تُفتح لوحة المفاتيح أو تُغلق. -->
+    <style name="NormalTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowBackground">@color/cream</item>
+    </style>
+</resources>

@@ -6,13 +6,15 @@ class BrandMark extends StatelessWidget {
 
   final double width;
 
+  /// مكانها محفوظ قبل أن تُقرأ، فلا تدفع ما تحتها (الصورة 640×285).
+  double get height => width * 285 / 640;
+
   @override
   Widget build(BuildContext context) {
     return Image.asset(
       'assets/brand/mark_gold.png',
       width: width,
-      // مكانها محفوظ قبل أن تُقرأ، فلا تدفع ما تحتها (الصورة 640×285).
-      height: width * 285 / 640,
+      height: height,
       semanticLabel: 'شعار براق',
       filterQuality: FilterQuality.medium,
     );

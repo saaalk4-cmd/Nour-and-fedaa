@@ -20,6 +20,8 @@ Future<void> main() async {
           [f], await rootBundle.loadString('assets/fonts/OFL-$f.txt'));
     }
   });
+  // يبدأ مع قراءة الإعدادات، فلا ينتظر أحدهما الآخر.
+  final firebase = _startFirebase();
   var calm = false;
   var big = false;
   try {
@@ -28,17 +30,7 @@ Future<void> main() async {
     big = await settings.bigText();
     Sfx.enabled = await settings.sfxEnabled() && !calm;
   } catch (_) {/* الافتراضي: مفعّلة */}
-  var firebaseReady = false;
-  final options = DefaultFirebaseOptions.currentPlatform;
-  if (options != null) {
-    try {
-      await Firebase.initializeApp(options: options);
-      firebaseReady = true;
-    } catch (e) {
-      // التطبيق يعمل بالوضع المحلي إن تعذّرت التهيئة.
-      debugPrint('Firebase init failed: $e');
-    }
-  }
+  final firebaseReady = await firebase;
   runApp(ProviderScope(
     overrides: [
       firebaseReadyProvider.overrideWithValue(firebaseReady),
@@ -47,4 +39,17 @@ Future<void> main() async {
     ],
     child: const BuraqApp(),
   ));
+}
+
+Future<bool> _startFirebase() async {
+  final options = DefaultFirebaseOptions.currentPlatform;
+  if (options == null) return false;
+  try {
+    await Firebase.initializeApp(options: options);
+    return true;
+  } catch (e) {
+    // التطبيق يعمل بالوضع المحلي إن تعذّرت التهيئة.
+    debugPrint('Firebase init failed: $e');
+    return false;
+  }
 }

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/widgets/day_watch.dart';
+import '../../core/widgets/first_sight.dart';
 import '../../core/widgets/not_read.dart';
 import '../../core/widgets/when_ready.dart';
 import '../../data/models/child.dart';
@@ -34,8 +35,8 @@ class HomeScreen extends ConsumerWidget {
         const <String, bool>{};
 
     return child.when(
-      loading: () =>
-          const Scaffold(body: Center(child: CircularProgressIndicator())),
+      loading: () => const Unfinished(
+          child: Scaffold(body: Center(child: CircularProgressIndicator()))),
       error: (_, __) => const Scaffold(body: NotRead()),
       data: (c) {
         if (c == null) {

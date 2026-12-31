@@ -44,6 +44,17 @@ class AppColors {
   static Color on(Color c) => c.computeLuminance() < 0.3 ? Colors.white : navy;
 }
 
+/// انتقال ناعم بين الشاشات: الجديدة تنزلق وتظهر، والقديمة تتلاشى. وأول صفحة تأتي في
+/// مكانها: لم يُرسم قبلها شيء تنزلق فوقه ([FirstSight]).
+class _PageChange extends FadeForwardsPageTransitionsBuilder {
+  const _PageChange();
+
+  @override
+  Duration get transitionDuration => WidgetsBinding.instance.sendFramesToEngine
+      ? super.transitionDuration
+      : Duration.zero;
+}
+
 class AppTheme {
   static const _button = ButtonStyle(foregroundBuilder: _buttonWords);
 
@@ -74,9 +85,8 @@ class AppTheme {
       fontFamily: 'Baloo',
       colorScheme: scheme,
       scaffoldBackgroundColor: AppColors.cream,
-      // انتقال ناعم بين الشاشات: الجديدة تنزلق وتظهر، والقديمة تتلاشى.
       pageTransitionsTheme: const PageTransitionsTheme(builders: {
-        TargetPlatform.android: FadeForwardsPageTransitionsBuilder(),
+        TargetPlatform.android: _PageChange(),
       }),
       textTheme: const TextTheme(
         headlineMedium: TextStyle(

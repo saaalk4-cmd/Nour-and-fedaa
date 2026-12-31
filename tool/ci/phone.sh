@@ -112,6 +112,8 @@ open() {
     seen 'إنشاء الحساب' 30 || ok=0
   fi
   shot open_account
+  # من لمس الأيقونة إلى أول صفحة: كريمي وعلامة براق، لا شاشة بيضاء ولا سوداء.
+  python3 -u tool/ci/opening.py
   timeout 30 adb logcat -d > "$OUT/open.log"
   if grep -aE 'FATAL EXCEPTION|E[/ ]flutter|Fatal signal' "$OUT/open.log"; then
     fail 'ظهر عطل حين فُتحت النسخة'
