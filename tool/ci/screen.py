@@ -12,18 +12,24 @@ class Screen:
     """What is on the phone's screen now."""
 
     def __init__(self) -> None:
-        for again in (True, True, False):
+        # Android 7's emulator now and then sends a part of the picture and says
+        # nothing, and then every dot would be read from another place.
+        for left in range(4, -1, -1):
             try:
                 self.raw = subprocess.run(
                     ['adb', 'exec-out', 'screencap'], stdin=subprocess.DEVNULL,
                     check=True, capture_output=True, timeout=60).stdout
-                break
-            except subprocess.CalledProcessError:
-                if not again:
+                self.wide, self.tall = struct.unpack('<2I', self.raw[:8])
+            except (subprocess.CalledProcessError, struct.error):
+                if not left:
                     raise
-        self.wide, self.tall = struct.unpack('<2I', self.raw[:8])
-        # Android 9 and newer say more before the picture.
-        self.start = len(self.raw) - self.wide * self.tall * 4
+                continue
+            # The size and the kind come first: 12 bytes, and 16 from Android 9 on.
+            self.start = len(self.raw) - self.wide * self.tall * 4
+            if self.start >= 12:
+                return
+        raise RuntimeError(f'only {len(self.raw)} bytes of a screen of '
+                           f'{self.wide}x{self.tall}, five times')
 
     def dots(self, left: int, top: int, right: int, bottom: int,
              step: tuple[int, int]) -> list[tuple[int, int, int]]:

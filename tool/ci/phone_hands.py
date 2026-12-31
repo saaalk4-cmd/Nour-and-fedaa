@@ -22,9 +22,10 @@ nothing is guessed:
     /back           press Android's Back button
     /away/30        press Home, and open the app again after 30 seconds
     /impatient      from now on the screen goes off after 15 seconds
-    /awake/40       watch the screen for 40 seconds: it must stay on
-    /asleep         wait until the screen goes off by itself, then wake the phone:
-                    from now on it is patient again
+    /awake/40       watch the screen for 40 seconds: it must stay on. From now on the
+                    phone is patient again
+    /asleep         make it impatient once more, wait until the screen goes off by
+                    itself, and wake the phone: from now on it is patient
     /night/100      the sound must obey a headset's button; then turn the screen off
                     and put the phone in its deepest sleep: the sound must obey the
                     button there too, and go on for 100 seconds
@@ -110,8 +111,9 @@ def density() -> int:
 
 def shot(name: str) -> str:
     png = OUT / f'{name}.png'
-    for _ in range(3):
-        if picture := adb('exec-out', 'screencap', '-p'):
+    for _ in range(5):
+        # Every PNG ends so, unless only a part of it came.
+        if (picture := adb('exec-out', 'screencap', '-p')).endswith(b'IEND\xaeB`\x82'):
             break
     png.write_bytes(picture)
     said = f'{png.stat().st_size // 1024} KB, {_bars()}'
@@ -148,12 +150,13 @@ def page(name: str, foot: str) -> str:
     """A page of the app itself. What is lost on it fails the walk, when it is over.
 
     With the three buttons the app sees 48 dp of them over its foot, and before
-    Android 10 none: there they are under it.
+    Android 10 none: there they are under it. Nor on 10 itself while the keyboard
+    is open: there Flutter counts them as a part of the keyboard.
     """
     said = shot(name)
     if _faint and name not in DIMMED:
         lost.append(f'{", ".join(_faint)} on {name}')
-    if int(foot) != (48 if API >= 29 else 0):
+    if int(foot) != (48 if API > 29 or API == 29 and name != 'keyboard' else 0):
         lost.append(f'the buttons, for the app sees {foot} dp of them on {name}')
     return said
 
@@ -165,7 +168,22 @@ def _asked() -> str:
     light = phone('dumpsys activity service com.android.systemui/.SystemUIService '
                   'LightBarController | grep -iE "nav|appearance" | head -12 || true')
     mode = phone('settings get secure navigation_mode; getprop qemu.hw.mainkeys')
-    return ' | '.join(' '.join(part.split()) for part in (window, light, mode))
+    return ' | '.join(' '.join(part.split()) for part in (window, light, mode)) + _whose()
+
+
+def _whose() -> str:
+    """Who draws the three buttons: System UI, or from Android 15 on the launcher."""
+    if API != 35:
+        return ''
+    asked = (
+        'getprop ro.build.fingerprint',
+        'dumpsys window windows | grep -E "^  Window #" | cut -c1-120',
+        'cmd overlay list | grep navbar',
+        'aflags list 2> /dev/null | grep -iE "taskbar|navbar|nav_bar" | cut -c1-140',
+        'dumpsys activity service TouchInteractionService | '
+        'grep -iE "nav|taskbar|color|dark" | head -90 | cut -c1-170',
+    )
+    return '\n' + '\n'.join(f'--- {ask}\n{phone(ask + " || true")}' for ask in asked)
 
 
 opened: list[bool] = []
@@ -223,6 +241,15 @@ def away(seconds: int) -> None:
     open_app()
 
 
+def patience(seconds: int) -> None:
+    """How long the screen stays on when nobody touches it.
+
+    What the walk taps is the app's own test at work, and no touch to Android.
+    """
+    phone(f'settings put system screen_off_timeout {seconds * 1000};'
+          'svc power stayon false')
+
+
 def stays_awake(seconds: int) -> None:
     since = time.monotonic()
     while (so_far := time.monotonic() - since) < seconds:
@@ -230,12 +257,14 @@ def stays_awake(seconds: int) -> None:
             wake()
             raise RuntimeError(f'the screen went off after {so_far:.0f} s')
         time.sleep(2)
+    patience(600)
 
 
 def asleep() -> str:
+    patience(15)
     took = until('the screen goes off', 240, lambda: not awake())
     time.sleep(5)
-    phone('settings put system screen_off_timeout 600000')
+    patience(600)
     wake()
     return f'after {took:.0f} s'
 
@@ -437,8 +466,7 @@ DEEDS = {
                              f'{ROOT}svc data disable 2>&1'),
     'back': lambda: phone('input keyevent KEYCODE_BACK', twice=False),
     'away': lambda seconds: away(int(seconds)),
-    'impatient': lambda: phone('settings put system screen_off_timeout 15000;'
-                               'svc power stayon false'),
+    'impatient': lambda: patience(15),
     'awake': lambda seconds: stays_awake(int(seconds)),
     'asleep': asleep,
     'night': lambda seconds: night(int(seconds)),

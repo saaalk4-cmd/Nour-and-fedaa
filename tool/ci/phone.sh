@@ -56,17 +56,35 @@ start() {
   timeout 420 adb wait-for-device
   timeout 420 adb shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
   if [ "$api" -ge 30 ]; then
-    # أزرار الرجوع والرئيسية الثلاثة تأخذ من أسفل الشاشة أكثر من الإيماءات. وهي
-    # بدلها لا معها: إن بقيت الإيماءات مفعّلة كان ارتفاع الشريط ارتفاعها.
-    phone cmd overlay list | grep navbar || true
-    phone cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.threebutton
-    phone cmd overlay list | grep navbar || true
+    buttons "$dpi"
   else
     # المحاكي القديم ينام معالجه مع شاشته فلا يرد على شيء، والهاتف الحقيقي لا
     # يفعلها وهو على كابل. تنطفئ الشاشة كعادتها ويبقى المعالج.
     phone 'su 0 sh -c "echo buraq > /sys/power/wake_lock"'
   fi
   echo "أندرويد $(phone getprop ro.build.version.release)، $(phone wm size), $(phone wm density)"
+}
+
+# أزرار الرجوع والرئيسية الثلاثة بدل الإيماءات، وتأخذ من أسفل الشاشة 48 وحدة لا
+# 24. وأندرويد 16 يقول بعد الإقلاع إنها مفعّلة ويبقى للشريط ارتفاع الإيماءات،
+# حتى تُطفأ وتُفعَّل من جديد: فلا يُصدَّق إلا الارتفاع نفسه.
+buttons() {
+  local bar=com.android.internal.systemui.navbar.threebutton tall=0
+  for _ in 1 2 3 4 5; do
+    phone cmd overlay enable-exclusive --category $bar
+    sleep "${PAUSE:-4}"
+    tall=$(phone dumpsys window |
+      sed -nE 's/.*type=(ITYPE_NAVIGATION_BAR|navigationBars) frame=\[[0-9]+,([0-9]+)\]\[[0-9]+,([0-9]+)\].*/\2 \3/p' |
+      awk -v dpi="$1" '{ t = ($2 - $1) * 160 / dpi; if (t > most) most = t } END { printf "%.0f", most }')
+    echo "أزرار الهاتف: $tall وحدة"
+    [ "$tall" != 48 ] || return 0
+    phone cmd overlay disable $bar
+    sleep "${PAUSE:-4}"
+  done
+  echo '::warning::أزرار الهاتف الثلاثة لم تأخذ مكانها'
+  phone cmd overlay enable-exclusive --category $bar
+  phone cmd overlay list | grep navbar || true
+  phone dumpsys window | grep -iE 'navigation_?bar' | head -20 || true
 }
 
 # يثبّت النسخة: ثوانٍ في العادة، ونصف دقيقة على أبطأ هاتف. لكن الأمر يعلق
