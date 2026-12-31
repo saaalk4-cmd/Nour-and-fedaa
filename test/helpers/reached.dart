@@ -271,8 +271,17 @@ Future<void> surahsInEveryState(WidgetTester t, Look look) async {
   await look('يقرأ من حفظه');
 }
 
+/// الهاتف مع الطفل، و«براق» وحده على الشاشة.
+Future<void> handedOver(WidgetTester t, Look look) async {
+  screenPin.alone = true;
+  await goTo(t, '/parent/dashboard');
+  await sees(t, key('take_back'));
+  await look('الهاتف مع الطفل');
+}
+
 /// انتهى وقت اليوم.
 Future<void> timeUp(WidgetTester t, Look look) async {
+  usage.today = 700;
   app.read(todaySecondsProvider.notifier).state = 700;
   await goTo(t, '/home');
   expect(find.byType(TimeUpScreen), findsOneWidget);

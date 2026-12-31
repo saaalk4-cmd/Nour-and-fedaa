@@ -87,6 +87,7 @@ final seldomSeen = [
   ],
   const Seldom('a surah in every state', 9, surahsInEveryState,
       first: itsSurahs),
+  const Seldom('a phone that is with the child', 6, handedOver),
   for (final age in [3, 9])
     Seldom('the end of the day at age $age', age, timeUp),
   const Seldom('the end of a unit', 6, unitDone),

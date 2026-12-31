@@ -35,6 +35,9 @@ dependencies:
   # خدمة أندرويد صغيرة من عندنا لـ«ركن الاستماع».
   listening_service:
     path: packages/listening_service
+  # وأخرى تُبقي التطبيق وحده على الشاشة حين يسلّم ولي الأمر الهاتف لطفله.
+  screen_pin:
+    path: packages/screen_pin
 
 dev_dependencies:
   flutter_test:

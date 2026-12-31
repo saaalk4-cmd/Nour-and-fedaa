@@ -26,6 +26,7 @@ import '../../domain/course_level.dart';
 import '../../domain/course_session.dart';
 import '../../domain/level_check.dart';
 import '../home/sections.dart';
+import 'hand_over.dart';
 import 'parent_card.dart';
 
 /// مستوى انتقل عنه الطفل لأنه كبر، قبل أن يكمل حصصه.
@@ -176,6 +177,7 @@ class _ParentDashboardScreenState extends ConsumerState<ParentDashboardScreen> {
             sectionStatesProvider,
             dailyLimitProvider,
             reminderSettingsProvider,
+            aloneOnScreenProvider,
             for (final c in children.valueOrNull ?? const <Child>[]) ...[
               _childStatsProvider(c.id),
               questionBoxProvider(c.id),
@@ -186,6 +188,7 @@ class _ParentDashboardScreenState extends ConsumerState<ParentDashboardScreen> {
                 .clearOfSystemBar(context),
             children: [
               const _RoomNote(),
+              const HandOver(),
               ParentCard(
                   child: ListTile(
                 key: const Key('parents_corner_tile'),

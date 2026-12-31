@@ -14,6 +14,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
+import 'helpers/fake_pin.dart';
+
 class _MemSettings extends SettingsRepository {
   final data = <String, String>{};
   @override
@@ -72,6 +74,7 @@ void main() {
         selectedChildIdProvider.overrideWith((_) => _teen.id),
         childrenProvider.overrideWith((_) async => [_teen, _small]),
         settingsRepositoryProvider.overrideWithValue(s),
+        screenPinProvider.overrideWithValue(FakeScreenPin()),
         dueReviewProvider.overrideWith((_) async => const []),
         familyChallengeProvider.overrideWith(
             (_) async => const FamilyChallenge(done: 3, goal: 4, kids: 2)),

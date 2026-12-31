@@ -40,6 +40,7 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'app_font.dart';
 import 'fake_listening.dart';
 import 'fake_phone_audio.dart';
+import 'fake_pin.dart';
 
 List<Map<String, dynamic>> _editions(int n) =>
     ((jsonDecode(File('test/fixtures/alquran_surah_$n.json').readAsStringSync())
@@ -207,6 +208,7 @@ class WatchedApp extends ProviderContainer {
 
 late WatchedApp app;
 late FakePhoneAudio phone;
+late FakeScreenPin screenPin;
 late TodayUsage usage;
 var work = Work();
 
@@ -332,6 +334,7 @@ Future<void> openApp(WidgetTester t, int age, DateTime at,
   rootBundle.clear();
   final dir = Directory.systemTemp.createTempSync('buraq_whole_app');
   phone = FakePhoneAudio();
+  screenPin = FakeScreenPin();
   usage = TodayUsage()..today = used;
   work = Work();
   app = WatchedApp(observers: [
@@ -343,6 +346,7 @@ Future<void> openApp(WidgetTester t, int age, DateTime at,
         .overrideWithValue(RecitationStore(baseDir: () async => dir)),
     usageRepositoryProvider.overrideWithValue(usage),
     listeningServiceProvider.overrideWithValue(FakeListeningService()),
+    screenPinProvider.overrideWithValue(screenPin),
     ...also,
   ]);
   addTearDown(app.dispose);

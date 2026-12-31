@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:screen_pin/screen_pin.dart';
 
 import '../core/widgets/day_watch.dart';
 import 'db/app_database.dart';
@@ -134,6 +135,17 @@ final savedForChildProvider =
 /// بعد كم دقيقة يتوقف «ركن الاستماع» وحده: آخر ما اختير.
 final listeningMinutesProvider = screenData<int>(
     (ref) => ref.watch(settingsRepositoryProvider).listeningMinutes());
+
+final screenPinProvider = Provider<ScreenPin>((_) => AndroidScreenPin());
+
+/// هل «براق» وحده على الشاشة الآن؟ أندرويد لا يخبر التطبيق، فيُسأل ما دامت الصفحة
+/// مفتوحة.
+final aloneOnScreenProvider = StreamProvider.autoDispose<bool>((ref) async* {
+  final phone = ref.watch(screenPinProvider);
+  yield await phone.pinned();
+  yield* Stream.periodic(const Duration(milliseconds: 500))
+      .asyncMap((_) => phone.pinned());
+});
 
 /// هل بقي على الهاتف مكان يُحفظ فيه ما يفعله الأطفال؟
 final hasRoomProvider =
