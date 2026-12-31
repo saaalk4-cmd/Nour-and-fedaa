@@ -348,6 +348,13 @@ def rings() -> str:
     return f'{said}; {changed(before, now)}\n  {state()}'
 
 
+def loose() -> str:
+    said = phone('am task lock stop 2>&1 || true')
+    open_app()
+    until('the app is in front again', 20, lambda: APP in keys_go_to())
+    return said
+
+
 def answered() -> str:
     time.sleep(6)
     said = state()
@@ -609,6 +616,7 @@ DEEDS = {
     'held': held,
     'allow': allow,
     'pin': pin,
+    'loose': loose,
     'rings': rings,
     'answered': answered,
     'lock': lambda: phone('locksettings set-pin 1111 2>&1 || true'),

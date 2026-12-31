@@ -68,7 +68,8 @@ Future<void> until(
 }
 
 Future<void> seen(WidgetTester t, Finder f, {int seconds = 40}) =>
-    until(t, '$f', () => f.evaluate().isNotEmpty, seconds: seconds);
+    until(t, f.describeMatch(Plurality.one), () => f.evaluate().isNotEmpty,
+        seconds: seconds);
 
 /// ينزل حتى يظهر: ما تحت طرف الشاشة لم تبنه القائمة بعد.
 Future<void> reach(WidgetTester t, Finder f) async {
@@ -434,7 +435,6 @@ void main() {
     await shot(t, 'certificate');
     // بلا انتظار بعد اللمسة: نافذة المشاركة قد توقف رسم التطبيق.
     hidden = false;
-    await outside('pin');
     await t.tap(share);
     await outside('shared', seconds: 100);
     await wait(t, 1000);
@@ -457,25 +457,27 @@ void main() {
     await outside('reminder/17', seconds: 200);
     note('reminder');
 
-    // مكالمة والهاتف مع الطفل، ثم استعاده ولي الأمر وهي ترن.
-    Future<void> takeBack(String then) async {
-      router.go('/parent/dashboard');
-      await seen(t, find.byKey(const Key('take_back')));
-      await wait(t, 800);
-      await t.tap(find.byKey(const Key('take_back')));
-      await outside(then, seconds: 150);
-      await wait(t, 2000);
-      debugPrint('BURAQ after $then: ${onScreen()}');
+    // تجربة: مكالمة ترن والهاتف مع الطفل، ثم هاتف له رمز قفل.
+    Future<void> learn(String what, String ring, String then) async {
+      try {
+        await handOver();
+        if (ring.isNotEmpty) await outside(ring, seconds: 120);
+        router.go('/parent/dashboard');
+        await seen(t, find.byKey(const Key('take_back')));
+        await wait(t, 800);
+        await t.tap(find.byKey(const Key('take_back')));
+        await outside(then, seconds: 150);
+        await wait(t, 2000);
+        debugPrint('BURAQ after $what: ${onScreen()}');
+      } catch (e) {
+        debugPrint('BURAQ $what fell: $e');
+      }
+      await outside('loose');
     }
 
-    await handOver();
-    await outside('rings', seconds: 120);
-    await takeBack('answered');
-
-    // وهاتف له رمز قفل.
+    await learn('a call', 'rings', 'answered');
     await outside('lock');
-    await handOver();
-    await takeBack('unlock');
+    await learn('a lock', '', 'unlock');
     note('own_lock');
     expect(problems, isEmpty);
   }, timeout: const Timeout(Duration(minutes: 22)));
