@@ -4,6 +4,7 @@
 
 مفاتيح الحروف في الحزمة مكتوب عليها «abc»، فنمسحها ونكتب عليها حروفنا بخط التطبيق.
 وعائلتها أمها بلا حجاب، فنركّب عائلتنا من رسومها: أم بخمار وأمامها أب وطفله.
+ورموزها للانحناء والجثوّ ليست من الصلاة، فمكانها رسومنا التي وافق عليها المراجع.
 """
 import glob, os, shutil, sys
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
@@ -24,6 +25,14 @@ FAMILIES = {
     '1f468-200d-1f469-200d-1f466': '1f468-200d-1f466',
 }
 MOTHER = '1f9d5'
+
+# هيئات الصلاة: tool/salah_figures/<اسم الهيئة>.webp كما وافق عليها المراجع الشرعي.
+POSTURES = {
+    '1f64c': 'takbir',
+    '1f647': 'ruku',
+    '1f9ce': 'sujood',
+    '1f9ce-200d-2642': 'juloos',
+}
 
 # كل رمز يبدأ به ملف في الحزمة، عدا الأرقام و# و* (تبدأ بها رموز المفاتيح) و© و®.
 STARTS = {int(f.split('-')[0].split('.')[0], 16) for f in os.listdir(SRC) if f.endswith('.webp')}
@@ -120,7 +129,9 @@ for g in sorted(found):
         p = os.path.join(SRC, cand + '.webp')
         if os.path.exists(p):
             dst = os.path.join(OUT, k + '.webp')
-            if k not in LETTERS and k not in FAMILIES:
+            if k in POSTURES:
+                shutil.copyfile(f'tool/salah_figures/{POSTURES[k]}.webp', dst)
+            elif k not in LETTERS and k not in FAMILIES:
                 # كما هي في الحزمة (256): أوضح من نسخة نصغّرها، وأخف منها.
                 shutil.copyfile(p, dst)
             elif not os.path.exists(dst):

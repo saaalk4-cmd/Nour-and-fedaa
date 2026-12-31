@@ -72,6 +72,65 @@ void main() {
     }
   });
 
+  test('the postures of the prayer are the drawings the reviewer approved', () {
+    // بصمة كل رسم كما وافق عليه (content/drafts/salah_pictures): رسم غيره
+    // يحتاج موافقة جديدة، ورموز الحزمة نفسها ليست من هيئات الصلاة.
+    const approved = {
+      '🙌': 'a90c8ae62369a26c94cd6934a1a4e0d8be1f2f44', // التكبير
+      '🙇': 'e40a215d56de0f589bfe527435a6ba80435d8011', // الركوع
+      '🧎': 'd05c9962a3427c5bf14f9cfc3b4e2072dd5cda4b', // السجود
+      '🧎‍♂️': '45ec2cfd05fdcf8ea2aea80dec4356257e868943', // الجلوس
+    };
+    expect({
+      for (final sign in approved.keys)
+        sign: switch (emojiAsset(sign)) {
+          final picture? => '${sha1.convert(File(picture).readAsBytesSync())}',
+          _ => null,
+        },
+    }, approved);
+  });
+
+  test('each posture stands where its name is said', () {
+    // من يسمع «أين السجود؟» يختار الصورة، ومن يُسأل عن الجلوس لا يرى ساجدًا.
+    const names = {
+      '🙌': 'أكبر',
+      '🙇': 'ركع|ركوع',
+      '🧎': 'سجود',
+      '🧎‍♂️': 'جلس|ركعة'
+    };
+    String plain(Object? s) =>
+        '$s'.replaceAll(RegExp('[\u064B-\u0652\u0670]'), '');
+    final wrong = <String>[];
+    var seen = 0;
+    for (final f in Directory('assets/content/lessons').listSync()) {
+      final lesson =
+          jsonDecode(File(f.path).readAsStringSync()) as Map<String, dynamic>;
+      void at(Object? sign, String said, String where) {
+        if (names[sign] case final name?) {
+          seen++;
+          if (!RegExp(name).hasMatch(plain(said))) {
+            wrong.add('${lesson['id']} $where: $sign «$said»');
+          }
+        }
+      }
+
+      final title = '${lesson['title']}';
+      at(lesson['icon'], title, 'icon');
+      for (final (i, s) in (lesson['steps'] as List).indexed) {
+        final step = s as Map<String, dynamic>;
+        final said = '${step['question'] ?? title}';
+        final right = switch (step) {
+          {'options': final List<dynamic> all, 'answer': final int n} => all[n],
+          _ => '',
+        };
+        at(step['prompt'], '$said $right', '$i');
+        at(right, said, '$i answer');
+      }
+    }
+    expect(wrong, isEmpty);
+    expect(seen, greaterThan(50));
+  });
+
   testWidgets('the pictures are sharp when drawn large', (t) async {
     // صورة السؤال 143 نقطة، والهاتف العادي يرسم كل نقطة 2.6 بكسل.
     final blurred = <String, int>{};
@@ -90,7 +149,7 @@ void main() {
   test('no picture that does not suit a Muslim child', () {
     const unfit = {
       'رموز أديان أخرى وأعيادها':
-          '⛪ ✝️ ☦️ 🕍 ✡️ 🔯 🕎 🛕 🕉️ ☸️ ☯️ ⛩️ 🎄 🎅 🤶 🎃',
+          '⛪ ✝️ ☦️ 🕍 ✡️ 🔯 🕎 🛕 🕉️ ☸️ ☯️ ⛩️ 🎄 🎅 🤶 🎃 🙏 🤞',
       'خمر وخنزير وقمار ودخان':
           '🍷 🍺 🍻 🥂 🍾 🍸 🍹 🥃 🍶 🐷 🐖 🐽 🥓 🎰 🃏 🚬',
       'سحر وتنجيم': '🔮 🧿 🧙 🧛 🧟 👻 😈 👿',
@@ -167,6 +226,20 @@ void main() {
         expect(tops, hasLength(1), reason: text);
         expect(
             t.getSize(find.byType(EmojiOrText)).width, lessThanOrEqualTo(300));
+      }
+    });
+
+    testWidgets('a posture of the prayer is named by its name', (t) async {
+      // قارئ الشاشة يقول «شخص ينحني» للرمز نفسه، والصورة صورة ركوع.
+      for (final (sign, name) in [
+        ('🙌', 'التكبير'),
+        ('🙇', 'الركوع'),
+        ('🧎', 'السجود'),
+        ('🧎‍♂️', 'الجلوس'),
+        ('🕌', '🕌'),
+      ]) {
+        await show(t, EmojiOrText(sign, size: 60));
+        expect(find.bySemanticsLabel(name), findsOneWidget, reason: sign);
       }
     });
 

@@ -1,7 +1,7 @@
 {
   "id": "bs_s003_t",
   "title": "الشكر",
-  "icon": "🙏",
+  "icon": "🎁",
   "section": "course",
   "band": "buraem",
   "source_type": "educational",
@@ -10,13 +10,13 @@
   "steps": [
     {
       "type": "listen",
-      "prompt": "🙏",
+      "prompt": "🎁",
       "audio": "assets/audio/t_akhlaq_thanks.mp3"
     },
     {
       "type": "repeat",
       "times": 2,
-      "prompt": "🙏"
+      "prompt": "🎁"
     },
     {
       "type": "choose",

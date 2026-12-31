@@ -15,6 +15,15 @@ String? emojiAsset(String s) {
   return emojiAssets.contains(key) ? 'assets/emoji/$key.webp' : null;
 }
 
+/// رموز رسمنا مكانها هيئات الصلاة (tool/salah_figures): يسمعها من لا يرى باسم
+/// الهيئة، لا باسم الرمز.
+const _postures = {
+  '🙌': 'التكبير',
+  '🙇': 'الركوع',
+  '🧎': 'السجود',
+  '🧎‍♂️': 'الجلوس',
+};
+
 final _emoji = RegExp(r'\p{Extended_Pictographic}', unicode: true);
 
 /// هل [c] (حرف واحد كما يراه القارئ) رمز مصوّر؟
@@ -51,7 +60,8 @@ class EmojiOrText extends StatelessWidget {
   Widget build(BuildContext context) {
     final style = (this.style ?? const TextStyle()).copyWith(fontSize: size);
     if (emojiAsset(text) case final picture?) {
-      return Semantics(label: text, child: _Picture(picture, size));
+      return Semantics(
+          label: _postures[text] ?? text, child: _Picture(picture, size));
     }
     if (!text.characters.any(isEmoji)) {
       return Text(text, textAlign: TextAlign.center, style: style);
