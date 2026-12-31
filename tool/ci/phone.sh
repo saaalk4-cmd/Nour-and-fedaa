@@ -42,8 +42,10 @@ start() {
   # نسخة المحاكي من ملفه: «emulator -version» يطلب مكتبة صوت ليست على الخادم.
   echo "المحاكي $(sed -n 's/^Pkg.Revision *= *//p' "$ANDROID_HOME/emulator/source.properties")"
   echo no | avdmanager create avd --force --name phone --package "$image"
+  # mainKeys=no: أزرار الرجوع والرئيسية على الشاشة كأغلب الهواتف، لا تحتها.
   printf '%s\n' "hw.lcd.width=${size%x*}" "hw.lcd.height=${size#*x}" \
-    "hw.lcd.density=$dpi" hw.ramSize=3072 disk.dataPartition.size=4G \
+    "hw.lcd.density=$dpi" hw.mainKeys=no hw.ramSize=3072 \
+    disk.dataPartition.size=4G \
     >> "$ANDROID_AVD_HOME/phone.avd/config.ini"
   local x=""
   [ "${GPU:-}" != host ] || x="xvfb-run -a"
@@ -64,11 +66,19 @@ start() {
   echo "أندرويد $(phone getprop ro.build.version.release)، $(phone wm size), $(phone wm density)"
 }
 
-# يثبّت النسخة. وبمهلة: الأمر علق مرات بلا نهاية على أندرويد 7.
+# يثبّت النسخة: ثوانٍ في العادة، ونصف دقيقة على أبطأ هاتف. لكن الأمر يعلق
+# أحيانًا بلا رد على محاكي أندرويد 7، فيُقطع ويُكتب ما كان الهاتف يفعله، ثم
+# يُجرَّب الطريق الآخر: يُنسخ الملف كله إلى الهاتف أولًا ثم يُثبَّت.
 put() {
-  for try in 1 2 3; do
-    if timeout 150 adb install -r "$1" < /dev/null; then return; fi
-    echo "::warning::النسخة لم تُثبَّت في المحاولة $try"
+  local way
+  for way in -r '-r --no-streaming' -r '-r --no-streaming'; do
+    # shellcheck disable=SC2086
+    if timeout 60 adb install $way "$1" < /dev/null; then return; fi
+    echo "::warning::النسخة لم تُثبَّت (adb install $way)"
+    timeout 10 adb shell 'ps | grep -E "cmd|pm|install|dex2oat|adbd"' < /dev/null ||
+      echo 'الهاتف نفسه لا يرد'
+    timeout 10 adb logcat -d -t 400 2> /dev/null |
+      grep -E 'Package|install|dex2oat|adbd' | tail -12 || true
   done
   fail 'النسخة لا تُثبَّت'
 }
@@ -143,6 +153,13 @@ story() {
   fi
   grep -aE -A3 'FATAL EXCEPTION|Fatal signal|E/flutter|E flutter|ANR in|lowmemorykiller: Kill' "$OUT/$1.log" | tail -40 || true
   grep -aoE 'DEBUG +: +(pid: |signal |Abort message|#[0-9]+ pc ).*' "$OUT/$1.log" | head -60 || true
+  # وأين كانت بقية خيوط التطبيق لحظتها: من أفسد الذاكرة قد لا يكون من وقع.
+  if grep -aq 'Fatal signal' "$OUT/$1.log"; then
+    # shellcheck disable=SC2016
+    timeout 30 adb shell 'su 0 sh -c "for t in /data/tombstones/tombstone_??; do cat \$t; done"' \
+      < /dev/null > "$OUT/$1-fall.txt" || true
+    grep -aE '^pid: .* name: |^ +#0[0-7] pc ' "$OUT/$1-fall.txt" | head -300 || true
+  fi
   grep -aoE 'Using the Impeller rendering backend.*' "$OUT/$1.log" | head -1 || true
   grep -iE 'renderer|vulkan|gles|angle|crash|abort|fatal' "$OUT/emulator.log" | head -20 || true
   tail -15 "$OUT/emulator.log" || true

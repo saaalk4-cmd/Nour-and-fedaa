@@ -5,6 +5,7 @@ With no picture library on the machine, `screencap` gives the dots as they are.
 import struct
 import subprocess
 from collections import Counter
+from typing import NamedTuple
 
 
 class Screen:
@@ -38,22 +39,37 @@ def light(color: tuple[int, int, int]) -> float:
     return .2126 * r + .7152 * g + .0722 * b
 
 
-def clear(dots: list[tuple[int, int, int]]) -> str:
-    """The contrast of what stands on [dots] with the color most of them have."""
+class Icon(NamedTuple):
+    """What stands on a part of the screen: its color, and its contrast with the rest."""
+
+    contrast: float
+    color: str
+    behind: str
+
+    def __str__(self) -> str:
+        return f'{self.contrast:.1f} of {self.color} on {self.behind}'
+
+
+def clear(dots: list[tuple[int, int, int]]) -> Icon:
+    """What stands on [dots]: whatever is not the color most of them have."""
     behind = Counter(dots).most_common(1)[0][0]
     of = light(behind) + .05
-    all_ = sorted(max(of, light(dot) + .05) / min(of, light(dot) + .05) for dot in dots)
+    all_ = sorted((max(of, light(dot) + .05) / min(of, light(dot) + .05), dot)
+                  for dot in dots)
     # An icon covers more than one dot in a hundred of its place, a stray star less.
-    return f'{all_[-len(all_) // 100]:.1f} on {bytes(behind).hex()}'
+    contrast, color = all_[-len(all_) // 100]
+    return Icon(contrast, bytes(color).hex(), bytes(behind).hex())
 
 
-def bars(density: int) -> str:
+def bars(density: int) -> dict[str, Icon]:
     """How clear the phone's clock, battery and home button are on this page.
 
     Android 8 and older have the clock beside the battery, and maybe nothing left."""
     now, dp = Screen(), density / 160
     wide, tall, third, top = now.wide, now.tall, now.wide // 3, int(20 * dp)
-    return (f'left {clear(now.dots(0, 0, third, top, (2, 2)))}, '
-            f'right {clear(now.dots(2 * third, 0, wide, top, (2, 2)))}, buttons ' +
-            clear(now.dots(wide // 2 - int(32 * dp), tall - int(44 * dp),
-                           wide // 2 + int(32 * dp), tall - int(4 * dp), (2, 2))))
+    return {
+        'left': clear(now.dots(0, 0, third, top, (2, 2))),
+        'right': clear(now.dots(2 * third, 0, wide, top, (2, 2))),
+        'buttons': clear(now.dots(wide // 2 - int(32 * dp), tall - int(44 * dp),
+                                  wide // 2 + int(32 * dp), tall - int(4 * dp), (2, 2))),
+    }

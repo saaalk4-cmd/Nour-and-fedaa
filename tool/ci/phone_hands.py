@@ -112,7 +112,34 @@ def shot(name: str) -> str:
         if picture := adb('exec-out', 'screencap', '-p'):
             break
     png.write_bytes(picture)
-    return f'{png.stat().st_size // 1024} KB, {bars(density())}'
+    said = f'{png.stat().st_size // 1024} KB, {_bars()}'
+    if _faint:
+        # Android fades its icons from one color to the other, so once more.
+        time.sleep(1.5)
+        said += f'; and then {_bars()}'
+        if _faint:
+            print(f'BURAQ faint on {name}: {", ".join(_faint)}. {_asked()}')
+    return said
+
+
+_faint: list[str] = []
+
+
+def _bars() -> str:
+    """The phone's clock, battery and home button on this page, and those lost on it."""
+    seen = bars(density())
+    _faint[:] = [name for name, icon in seen.items() if icon.contrast < 3]
+    return ', '.join(f'{name} {icon}' for name, icon in seen.items())
+
+
+def _asked() -> str:
+    """What the page asked of Android for its bars, in Android's own words."""
+    window = phone('dumpsys window windows | grep -A 30 "Window{.*' + APP + '/" | '
+                   'grep -oE "(sysui|vsysui|apr|bhv|fmt)=[^=]*" || true')
+    light = phone('dumpsys activity service com.android.systemui/.SystemUIService '
+                  'LightBarController | grep -iE "nav|appearance" | head -12 || true')
+    mode = phone('settings get secure navigation_mode; getprop qemu.hw.mainkeys')
+    return ' | '.join(' '.join(part.split()) for part in (window, light, mode))
 
 
 opened: list[bool] = []
