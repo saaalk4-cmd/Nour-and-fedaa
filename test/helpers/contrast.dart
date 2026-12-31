@@ -13,6 +13,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'phone_bars.dart';
 import 'whole_app.dart';
 
 /// كلمة أو أيقونة على الشاشة، وتباينها مع ما خلفها: من 1 (لا تُرى) إلى 21.
@@ -364,6 +365,7 @@ Future<Set<String>> faintWords(WidgetTester t, String at) async {
       if (lost < 0.2) continue;
       faint.add('$at: الفانوس يضيع ${(lost * 100).round()}% من حدّه');
     }
+    faint.addAll(await lostBars(t, at));
   }
 
   // ما مُرِّر قبل النظر قد لا يكون رُسم في مكانه الجديد بعد.
@@ -387,6 +389,8 @@ Future<Set<String>> faintWords(WidgetTester t, String at) async {
   while (list.pixels < list.maxScrollExtent) {
     list.jumpTo(min(list.pixels + step, list.maxScrollExtent));
     await t.pump(const Duration(milliseconds: 300));
+    // شريط العنوان يأخذ لونه في خُمس ثانية بعد أن يمرّ شيء تحته.
+    await t.pump(const Duration(milliseconds: 200));
     await look();
     faint.addAll(await dullBars(t, at));
   }
@@ -404,6 +408,7 @@ Future<void> staysClear(
     List<Override> also = const []}) async {
   final faint = <String>{};
   final on = day ?? DateTime(2026, 12, 6);
+  t.view.padding = t.view.viewPadding = phoneBars;
   await openApp(t, age, DateTime(on.year, on.month, on.day, hour),
       name: 'يوسف',
       screen: const Size(360, 760),

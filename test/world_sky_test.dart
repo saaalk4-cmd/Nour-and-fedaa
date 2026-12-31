@@ -12,6 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'helpers/app_font.dart';
 import 'helpers/contrast.dart';
+import 'helpers/phone_bars.dart';
 
 /// ما يُكتب على السماء يُقرأ حيثما وصل في التمرير، تحته سحابة أو صفاء.
 void main() {
@@ -64,6 +65,35 @@ void main() {
       expect(await least(t, part, WorldSky.accent(part), over: card),
           greaterThan(3),
           reason: 'عنوان ذهبي في بطاقة');
+    });
+  }
+
+  // تحت شريط عنوان لا يعرف جسم الصفحة ارتفاع شريط الهاتف، فكان الهلال يقف وراء
+  // الساعة.
+  for (final part in [DayPart.noon, DayPart.evening]) {
+    testWidgets('the ${part.name} sky keeps its light away from the clock',
+        (t) async {
+      t.view.physicalSize = size;
+      t.view.devicePixelRatio = 1;
+      t.view.padding = t.view.viewPadding = phoneBars;
+      addTearDown(t.view.reset);
+      await t.pumpWidget(MaterialApp(
+        theme: AppTheme.light(),
+        home: Scaffold(
+          extendBodyBehindAppBar: true,
+          appBar: AppBar(),
+          body:
+              WorldSky(part: part, sunX: 0.13, child: const SizedBox.expand()),
+        ),
+      ));
+      final sky = await photo(t);
+      const moon = Color(0xFFFFE3A3), sun = Color(0xFFFFD45C);
+      final light = [
+        for (var dot = 0; dot < sky.width * sky.height; dot++)
+          if (sky[dot] case moon || sun) dot ~/ sky.width / 2,
+      ];
+      expect(light, isNotEmpty);
+      expect(light.reduce(min), greaterThan(34), reason: 'أسفل الساعة 30');
     });
   }
 

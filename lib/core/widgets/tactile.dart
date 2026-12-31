@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../feedback/sfx.dart';
 import '../theme/app_theme.dart';
+import 'phone_bars.dart';
 
 /// يُغمّق اللون أو يفتّحه بنسبة (سالب = أغمق).
 Color shade(Color c, double amount) {
@@ -177,7 +178,7 @@ class IconBubble extends StatelessWidget {
 }
 
 /// سماء الليل: تدرّج كحلي، نجوم ثابتة تتلألأ بهدوء، وزخرفة نجمة ثمانية خافتة.
-class NightSky extends StatefulWidget {
+class NightSky extends StatelessWidget {
   const NightSky({super.key, required this.child, this.words});
 
   final Widget child;
@@ -197,10 +198,26 @@ class NightSky extends StatefulWidget {
   );
 
   @override
-  State<NightSky> createState() => _NightSkyState();
+  Widget build(BuildContext context) => PhoneBars(
+        on: gradient.colors.last,
+        child: Stack(
+          children: [Positioned.fill(child: NightStars(words: words)), child],
+        ),
+      );
 }
 
-class _NightSkyState extends State<NightSky>
+/// السماء وحدها: تدرّجها ونجومها.
+class NightStars extends StatefulWidget {
+  const NightStars({super.key, this.words});
+
+  /// انظر [NightSkyPainter.words].
+  final Rect? words;
+
+  @override
+  State<NightStars> createState() => _NightStarsState();
+}
+
+class _NightStarsState extends State<NightStars>
     with SingleTickerProviderStateMixin {
   late final AnimationController _c =
       AnimationController(vsync: this, duration: const Duration(seconds: 4));
@@ -221,24 +238,16 @@ class _NightSkyState extends State<NightSky>
   }
 
   @override
-  Widget build(BuildContext context) => Stack(
-        children: [
-          const Positioned.fill(
-            child: DecoratedBox(
-              decoration: BoxDecoration(gradient: NightSky.gradient),
-            ),
+  Widget build(BuildContext context) => DecoratedBox(
+        decoration: const BoxDecoration(gradient: NightSky.gradient),
+        child: RepaintBoundary(
+          child: AnimatedBuilder(
+            animation: _c,
+            builder: (_, __) => CustomPaint(
+                size: Size.infinite,
+                painter: NightSkyPainter(_c.value, words: widget.words)),
           ),
-          Positioned.fill(
-            child: RepaintBoundary(
-              child: AnimatedBuilder(
-                animation: _c,
-                builder: (_, __) => CustomPaint(
-                    painter: NightSkyPainter(_c.value, words: widget.words)),
-              ),
-            ),
-          ),
-          widget.child,
-        ],
+        ),
       );
 }
 

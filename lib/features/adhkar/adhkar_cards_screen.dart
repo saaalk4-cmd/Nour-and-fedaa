@@ -197,7 +197,7 @@ class _CardState extends ConsumerState<_Card> {
                   key: Key('adhkar_ref_${widget.index}'),
                   textAlign: TextAlign.center,
                   style: _source.copyWith(
-                      color: AppColors.navy.withValues(alpha: 0.6))),
+                      color: AppColors.navy.withValues(alpha: 0.72))),
             ],
           ),
         ),

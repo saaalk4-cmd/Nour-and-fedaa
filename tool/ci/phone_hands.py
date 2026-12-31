@@ -5,7 +5,8 @@ over `adb reverse`. The test waits for each answer, so nothing is missed and
 nothing is guessed:
 
     /opened         the app has just started: once, and never again
-    /shot/home      save the whole phone screen to build/phone/home.png
+    /shot/home      save the whole phone screen to build/phone/home.png, and say how
+                    clear the phone's own clock and buttons are on the page
     /keyboard       from now on the phone's own keyboard opens for whoever writes,
                     though an emulator has keys of its own
     /type/words     type them, and press the button in the keyboard's corner
@@ -44,6 +45,7 @@ gets a release build, shrunk like the one families download.
 
     python3 tool/ci/phone_hands.py 8765 build/phone
 """
+import functools
 import os
 import re
 import subprocess
@@ -52,6 +54,8 @@ import time
 from datetime import datetime, timedelta
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
+
+from screen import bars
 
 APP = 'com.buraq.buraq'
 API = int(os.environ.get('API') or 99)
@@ -97,13 +101,18 @@ def until(what: str, seconds: int, happened) -> float:
     return time.monotonic() - since
 
 
+@functools.cache
+def density() -> int:
+    return int(phone('wm density').split()[-1])
+
+
 def shot(name: str) -> str:
     png = OUT / f'{name}.png'
     for _ in range(3):
         if picture := adb('exec-out', 'screencap', '-p'):
             break
     png.write_bytes(picture)
-    return f'{png.stat().st_size // 1024} KB'
+    return f'{png.stat().st_size // 1024} KB, {bars(density())}'
 
 
 opened: list[bool] = []

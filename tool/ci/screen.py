@@ -1,0 +1,59 @@
+"""The phone's screen in numbers: its dots, and how clear the phone's own icons are.
+
+With no picture library on the machine, `screencap` gives the dots as they are.
+"""
+import struct
+import subprocess
+from collections import Counter
+
+
+class Screen:
+    """What is on the phone's screen now."""
+
+    def __init__(self) -> None:
+        for again in (True, True, False):
+            try:
+                self.raw = subprocess.run(
+                    ['adb', 'exec-out', 'screencap'], stdin=subprocess.DEVNULL,
+                    check=True, capture_output=True, timeout=60).stdout
+                break
+            except subprocess.CalledProcessError:
+                if not again:
+                    raise
+        self.wide, self.tall = struct.unpack('<2I', self.raw[:8])
+        # Android 9 and newer say more before the picture.
+        self.start = len(self.raw) - self.wide * self.tall * 4
+
+    def dots(self, left: int, top: int, right: int, bottom: int,
+             step: tuple[int, int]) -> list[tuple[int, int, int]]:
+        """The dots of a part of the screen, [step] apart across and down."""
+        across, down = step
+        return [tuple(self.raw[(at := self.start + 4 * (y * self.wide + x)):at + 3])
+                for y in range(top, bottom, down) for x in range(left, right, across)]
+
+
+def light(color: tuple[int, int, int]) -> float:
+    r, g, b = (c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4
+               for c in (c / 255 for c in color))
+    return .2126 * r + .7152 * g + .0722 * b
+
+
+def clear(dots: list[tuple[int, int, int]]) -> str:
+    """The contrast of what stands on [dots] with the color most of them have."""
+    behind = Counter(dots).most_common(1)[0][0]
+    of = light(behind) + .05
+    all_ = sorted(max(of, light(dot) + .05) / min(of, light(dot) + .05) for dot in dots)
+    # An icon covers more than one dot in a hundred of its place, a stray star less.
+    return f'{all_[-len(all_) // 100]:.1f} on {bytes(behind).hex()}'
+
+
+def bars(density: int) -> str:
+    """How clear the phone's clock, battery and home button are on this page.
+
+    Android 8 and older have the clock beside the battery, and maybe nothing left."""
+    now, dp = Screen(), density / 160
+    wide, tall, third, top = now.wide, now.tall, now.wide // 3, int(20 * dp)
+    return (f'left {clear(now.dots(0, 0, third, top, (2, 2)))}, '
+            f'right {clear(now.dots(2 * third, 0, wide, top, (2, 2)))}, buttons ' +
+            clear(now.dots(wide // 2 - int(32 * dp), tall - int(44 * dp),
+                           wide // 2 + int(32 * dp), tall - int(4 * dp), (2, 2))))

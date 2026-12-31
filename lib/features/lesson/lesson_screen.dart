@@ -65,7 +65,6 @@ class LessonScreen extends ConsumerWidget {
         child: Scaffold(
           backgroundColor: Colors.transparent,
           appBar: AppBar(
-            backgroundColor: Colors.transparent,
             surfaceTintColor: Colors.transparent,
             toolbarHeight: named?.subtitle == null ? null : twoLineBar(context),
             title: named == null

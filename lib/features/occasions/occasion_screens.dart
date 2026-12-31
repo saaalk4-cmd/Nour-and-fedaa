@@ -9,6 +9,7 @@ import '../../core/widgets/emoji3d.dart';
 import '../../core/widgets/lantern_note.dart';
 import '../../core/widgets/not_read.dart';
 import '../../core/widgets/parent_gate.dart';
+import '../../core/widgets/phone_bars.dart';
 import '../../core/widgets/system_bar.dart';
 import '../../core/widgets/tactile.dart';
 import '../../core/widgets/text_fit.dart';
@@ -271,157 +272,165 @@ class _OccasionScreenState extends ConsumerState<OccasionScreen> {
                 !ref.watch(pausedStoriesProvider).contains(s.id);
           }).firstOrNull;
 
-    return Scaffold(
-      backgroundColor: const Color(0xFFFFF8EE),
-      body: WhenReady(
-          data: [
-            for (final id in o.hadith) hadithProvider(id),
-            if (o.story != null) allStoriesProvider,
-            if (!widget.preview && child != null) occasionLogProvider(child.id),
-          ],
-          child: ConfettiBurst(
-            key: ValueKey('occasion_confetti_$_celebrations'),
-            play: _celebrations > 0,
-            child: CustomScrollView(
-              slivers: [
-                SliverToBoxAdapter(
-                  child:
-                      _Header(occasion: o, date: active ? h : null, palette: p),
-                ),
-                SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 32)
-                      .clearOfSystemBar(context),
-                  sliver: SliverList.list(
-                    children: [
-                      if (widget.preview)
-                        Container(
-                          key: const Key('occasion_preview_note'),
-                          margin: const EdgeInsets.only(bottom: 14),
-                          padding: const EdgeInsets.all(12),
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFFFF0C2),
-                            borderRadius: BorderRadius.circular(16),
-                          ),
-                          child: Text(
-                            o.contentVerified
-                                ? 'معاينة المراجع: معتمدة، وتظهر للأطفال في أيامها. '
-                                    'العلامات هنا لا تُحفظ.'
-                                : 'معاينة المراجع: مسودة لا تظهر للأطفال حتى يوافق '
-                                    'المراجع الشرعي. العلامات هنا لا تُحفظ.',
-                            style: const TextStyle(fontSize: 15, height: 1.6),
-                          ),
-                        ),
-                      Container(
-                        padding: const EdgeInsets.all(16),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(22),
-                          border:
-                              Border.all(color: p.a.withValues(alpha: 0.25)),
-                        ),
-                        child: Text(o.intro,
-                            key: const Key('occasion_intro'),
-                            style: const TextStyle(
-                                fontSize: 19,
-                                height: 1.75,
-                                color: AppColors.navy,
-                                fontWeight: FontWeight.w600)),
-                      ),
-                      const SizedBox(height: 18),
-                      _SectionTitle('من السنة النبوية', color: p.a),
-                      for (final id in o.hadith)
-                        _HadithCard(id: id, color: p.a),
-                      const SizedBox(height: 8),
-                      Row(
+    const page = Color(0xFFFFF8EE);
+    return PhoneBars(
+        on: page,
+        clock: p.a,
+        child: Scaffold(
+          backgroundColor: page,
+          body: WhenReady(
+              data: [
+                for (final id in o.hadith) hadithProvider(id),
+                if (o.story != null) allStoriesProvider,
+                if (!widget.preview && child != null)
+                  occasionLogProvider(child.id),
+              ],
+              child: ConfettiBurst(
+                key: ValueKey('occasion_confetti_$_celebrations'),
+                play: _celebrations > 0,
+                child: CustomScrollView(
+                  slivers: [
+                    SliverToBoxAdapter(
+                      child: _Header(
+                          occasion: o, date: active ? h : null, palette: p),
+                    ),
+                    SliverPadding(
+                      padding: const EdgeInsets.fromLTRB(16, 16, 16, 32)
+                          .clearOfSystemBar(context),
+                      sliver: SliverList.list(
                         children: [
-                          Expanded(
-                              child: _SectionTitle(_deedsTitle(o), color: p.a)),
-                          Text(
-                              '${displayDigits(count)} من ${displayDigits(o.deeds.length)}',
-                              key: const Key('occasion_count'),
-                              style: TextStyle(
-                                  color: p.a,
-                                  fontSize: 17,
-                                  fontWeight: FontWeight.w800)),
-                        ],
-                      ),
-                      if (!canMark)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 10),
-                          child: Text(
-                            'تُفتح هذه الأعمال في أيام المناسبة إن شاء الله.',
-                            key: const Key('occasion_closed'),
-                            style: TextStyle(
-                                color: AppColors.navy.withValues(alpha: 0.7),
-                                fontSize: 15),
+                          if (widget.preview)
+                            Container(
+                              key: const Key('occasion_preview_note'),
+                              margin: const EdgeInsets.only(bottom: 14),
+                              padding: const EdgeInsets.all(12),
+                              decoration: BoxDecoration(
+                                color: const Color(0xFFFFF0C2),
+                                borderRadius: BorderRadius.circular(16),
+                              ),
+                              child: Text(
+                                o.contentVerified
+                                    ? 'معاينة المراجع: معتمدة، وتظهر للأطفال في أيامها. '
+                                        'العلامات هنا لا تُحفظ.'
+                                    : 'معاينة المراجع: مسودة لا تظهر للأطفال حتى يوافق '
+                                        'المراجع الشرعي. العلامات هنا لا تُحفظ.',
+                                style:
+                                    const TextStyle(fontSize: 15, height: 1.6),
+                              ),
+                            ),
+                          Container(
+                            padding: const EdgeInsets.all(16),
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(22),
+                              border: Border.all(
+                                  color: p.a.withValues(alpha: 0.25)),
+                            ),
+                            child: Text(o.intro,
+                                key: const Key('occasion_intro'),
+                                style: const TextStyle(
+                                    fontSize: 19,
+                                    height: 1.75,
+                                    color: AppColors.navy,
+                                    fontWeight: FontWeight.w600)),
                           ),
-                        ),
-                      for (var i = 0; i < o.deeds.length; i++)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 10),
-                          child: _DeedTile(
-                            index: i,
-                            deed: o.deeds[i],
-                            done: done(i),
-                            color: p.a,
-                            onTap: canMark ? () => toggle(i) : null,
-                          ),
-                        ),
-                      if (count == o.deeds.length)
-                        const PopIn(
-                          child: Padding(
-                            padding: EdgeInsets.only(top: 4, bottom: 8),
-                            child: EmojiText(
-                                'ما شاء الله! فعلت كل هذه الأعمال الطيبة 🌟',
-                                key: Key('occasion_all_done'),
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                    color: Color(0xFF2E7D32),
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.w800)),
-                          ),
-                        ),
-                      if (story != null) ...[
-                        const SizedBox(height: 8),
-                        Tactile(
-                          tapKey: const Key('occasion_story'),
-                          color: const Color(0xFF2F5F9E),
-                          onTap: () => context.push('/story/${story.id}'),
-                          child: Row(
+                          const SizedBox(height: 18),
+                          _SectionTitle('من السنة النبوية', color: p.a),
+                          for (final id in o.hadith)
+                            _HadithCard(id: id, color: p.a),
+                          const SizedBox(height: 8),
+                          Row(
                             children: [
-                              EmojiOrText(story.icon, size: 30),
-                              const SizedBox(width: 12),
                               Expanded(
-                                child: Text('اقرأ قصة: ${story.title}',
-                                    style: const TextStyle(
-                                        color: Colors.white,
+                                  child: _SectionTitle(_deedsTitle(o),
+                                      color: p.a)),
+                              Text(
+                                  '${displayDigits(count)} من ${displayDigits(o.deeds.length)}',
+                                  key: const Key('occasion_count'),
+                                  style: TextStyle(
+                                      color: p.a,
+                                      fontSize: 17,
+                                      fontWeight: FontWeight.w800)),
+                            ],
+                          ),
+                          if (!canMark)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 10),
+                              child: Text(
+                                'تُفتح هذه الأعمال في أيام المناسبة إن شاء الله.',
+                                key: const Key('occasion_closed'),
+                                style: TextStyle(
+                                    color:
+                                        AppColors.navy.withValues(alpha: 0.7),
+                                    fontSize: 15),
+                              ),
+                            ),
+                          for (var i = 0; i < o.deeds.length; i++)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 10),
+                              child: _DeedTile(
+                                index: i,
+                                deed: o.deeds[i],
+                                done: done(i),
+                                color: p.a,
+                                onTap: canMark ? () => toggle(i) : null,
+                              ),
+                            ),
+                          if (count == o.deeds.length)
+                            const PopIn(
+                              child: Padding(
+                                padding: EdgeInsets.only(top: 4, bottom: 8),
+                                child: EmojiText(
+                                    'ما شاء الله! فعلت كل هذه الأعمال الطيبة 🌟',
+                                    key: Key('occasion_all_done'),
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                        color: Color(0xFF2E7D32),
                                         fontSize: 18,
                                         fontWeight: FontWeight.w800)),
                               ),
-                              const Icon(Icons.chevron_right_rounded,
-                                  color: Colors.white, size: 30),
-                            ],
+                            ),
+                          if (story != null) ...[
+                            const SizedBox(height: 8),
+                            Tactile(
+                              tapKey: const Key('occasion_story'),
+                              color: const Color(0xFF2F5F9E),
+                              onTap: () => context.push('/story/${story.id}'),
+                              child: Row(
+                                children: [
+                                  EmojiOrText(story.icon, size: 30),
+                                  const SizedBox(width: 12),
+                                  Expanded(
+                                    child: Text('اقرأ قصة: ${story.title}',
+                                        style: const TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 18,
+                                            fontWeight: FontWeight.w800)),
+                                  ),
+                                  const Icon(Icons.chevron_right_rounded,
+                                      color: Colors.white, size: 30),
+                                ],
+                              ),
+                            ),
+                          ],
+                          const SizedBox(height: 16),
+                          Text(
+                            'التاريخ الهجري بتقويم أم القرى، ويعدّله الأهل يومًا '
+                            'من قسم الوالدين إن اختلف في بلدكم.',
+                            key: const Key('occasion_calendar_note'),
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                                color: AppColors.navy.withValues(alpha: 0.72),
+                                fontSize: 13,
+                                height: 1.6),
                           ),
-                        ),
-                      ],
-                      const SizedBox(height: 16),
-                      Text(
-                        'التاريخ الهجري بتقويم أم القرى، ويعدّله الأهل يومًا '
-                        'من قسم الوالدين إن اختلف في بلدكم.',
-                        key: const Key('occasion_calendar_note'),
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                            color: AppColors.navy.withValues(alpha: 0.6),
-                            fontSize: 13,
-                            height: 1.6),
+                        ],
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
-              ],
-            ),
-          )),
-    );
+              )),
+        ));
   }
 }
 

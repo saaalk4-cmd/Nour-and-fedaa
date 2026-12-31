@@ -107,7 +107,6 @@ class _MemoryState extends ConsumerState<MemoryGameScreen> {
       return Scaffold(
         backgroundColor: const Color(0xFFF4EFFC),
         appBar: AppBar(
-          backgroundColor: Colors.transparent,
           surfaceTintColor: Colors.transparent,
         ),
         body: NotYet([kept]),
@@ -121,7 +120,6 @@ class _MemoryState extends ConsumerState<MemoryGameScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFFF4EFFC),
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,
         foregroundColor: AppColors.navy,
         title: textFree ? null : const Text('لعبة الذاكرة'),

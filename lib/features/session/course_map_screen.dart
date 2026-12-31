@@ -30,7 +30,6 @@ class CourseMapScreen extends ConsumerWidget {
         child: Scaffold(
           backgroundColor: Colors.transparent,
           appBar: AppBar(
-            backgroundColor: Colors.transparent,
             surfaceTintColor: Colors.transparent,
             title: const Text('خريطة المنهج'),
           ),

@@ -28,15 +28,22 @@ class SessionScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final data = ref.watch(sessionByNumberProvider(number));
+    final unit = data.valueOrNull?.session.unit;
+    final night = unit != null && landForUnit(unit).night;
     return LessonBackdrop(
         section: 'prayer',
         child: Scaffold(
           backgroundColor: Colors.transparent,
           extendBodyBehindAppBar: true,
           appBar: AppBar(
-              backgroundColor: Colors.transparent,
+              // فوق سماء الأرض، وحين تمرّ الدروس تحته يغطّيها بلون السماء.
+              backgroundColor: WidgetStateColor.resolveWith((bar) =>
+                  (night ? AppColors.navy : AppColors.cream).withValues(
+                      alpha:
+                          bar.contains(WidgetState.scrolledUnder) ? 0.94 : 0)),
+              animateColor: true,
               surfaceTintColor: Colors.transparent,
-              foregroundColor: Colors.white),
+              foregroundColor: night ? Colors.white : AppColors.navy),
           body: data.when(
             skipLoadingOnReload: true, // يبقى الطفل حيث كان من الشاشة
             loading: () => const Center(child: CircularProgressIndicator()),
@@ -132,11 +139,10 @@ class _SessionBanner extends StatelessWidget {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    Colors.black.withValues(alpha: 0.35),
-                    Colors.black.withValues(alpha: 0.0),
+                    Colors.black.withValues(alpha: 0),
                     Colors.black.withValues(alpha: 0.6),
                   ],
-                  stops: const [0, 0.35, 1],
+                  stops: const [0.35, 1],
                 ),
               ),
             ),

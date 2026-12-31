@@ -70,7 +70,6 @@ class QaidaScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: AppColors.cream,
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,
         foregroundColor: AppColors.navy,
         title: const Text('القاعدة'),
@@ -297,7 +296,7 @@ class _StageTile extends StatelessWidget {
                               '${displayDigits(qaidaRound)}',
                   key: Key('qaida_status_${stage.name}'),
                   style: TextStyle(
-                      color: AppColors.navy.withValues(alpha: 0.65),
+                      color: AppColors.navy.withValues(alpha: 0.72),
                       fontSize: 14.5,
                       fontWeight: FontWeight.w700),
                 ),
@@ -395,7 +394,6 @@ class _RoundState extends ConsumerState<QaidaRoundScreen> {
   Widget build(BuildContext context) => Scaffold(
         backgroundColor: AppColors.cream,
         appBar: AppBar(
-          backgroundColor: Colors.transparent,
           surfaceTintColor: Colors.transparent,
           foregroundColor: AppColors.navy,
           title: Text(widget.stage.title),

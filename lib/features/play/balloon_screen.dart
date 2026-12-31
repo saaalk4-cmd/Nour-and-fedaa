@@ -212,7 +212,7 @@ class _BalloonState extends ConsumerState<BalloonGameScreen>
       return Scaffold(
         backgroundColor: WorldSky.base(part),
         appBar: AppBar(
-          backgroundColor: Colors.transparent,
+          backgroundColor: WorldSky.base(part).withValues(alpha: 0),
           surfaceTintColor: Colors.transparent,
           foregroundColor: WorldSky.ink(part),
         ),
@@ -229,7 +229,7 @@ class _BalloonState extends ConsumerState<BalloonGameScreen>
       backgroundColor: WorldSky.base(part),
       extendBodyBehindAppBar: true,
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
+        backgroundColor: WorldSky.base(part).withValues(alpha: 0),
         surfaceTintColor: Colors.transparent,
         foregroundColor: WorldSky.ink(part),
         title: textFree ? null : const Text('بالونات الحروف'),

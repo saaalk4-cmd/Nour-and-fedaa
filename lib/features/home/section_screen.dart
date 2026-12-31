@@ -447,7 +447,7 @@ class _TitleTile extends StatelessWidget {
                   if (lesson.subtitle != null)
                     Text(lesson.subtitle!,
                         style: TextStyle(
-                            color: AppColors.navy.withValues(alpha: 0.65),
+                            color: AppColors.navy.withValues(alpha: 0.72),
                             fontSize: 16,
                             fontWeight: FontWeight.w600)),
                 ],

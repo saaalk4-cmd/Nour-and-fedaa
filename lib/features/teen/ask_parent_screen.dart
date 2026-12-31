@@ -217,7 +217,7 @@ class _Question extends StatelessWidget {
                 child: Text(
                     '${displayDigits(q.askedAt.day)}/${displayDigits(q.askedAt.month)}',
                     style: TextStyle(
-                        color: AppColors.navy.withValues(alpha: 0.6),
+                        color: AppColors.navy.withValues(alpha: 0.72),
                         fontSize: 14,
                         fontWeight: FontWeight.w700)),
               ),

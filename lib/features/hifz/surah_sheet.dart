@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/phone_bars.dart';
 import '../../core/widgets/tactile.dart';
 import '../../domain/arabic_digits.dart';
 import '../../domain/hifz_sky.dart';
@@ -17,7 +18,9 @@ Future<SurahAction?> showSurahSheet(BuildContext context, SurahLight light) =>
       backgroundColor: AppColors.cream,
       shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(top: Radius.circular(32))),
-      builder: (_) => _SurahSheet(light: light),
+      // ورقة كريمية فوق سماء ليل.
+      builder: (_) =>
+          PhoneBars(on: AppColors.cream, child: _SurahSheet(light: light)),
     );
 
 class _SurahSheet extends StatelessWidget {

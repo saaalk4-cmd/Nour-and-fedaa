@@ -329,7 +329,6 @@ class PrayerWeekScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: const Color(0xFFFFF6E6),
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,
         foregroundColor: AppColors.navy,
         title: const Text('صلواتي هذا الأسبوع'),

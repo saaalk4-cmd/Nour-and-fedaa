@@ -659,7 +659,6 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFFFFF8EA),
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
         toolbarHeight: twoLineBar(context),
         title: _BarTitle(loaded?.title ?? ''),
         actions: [

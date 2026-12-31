@@ -69,7 +69,7 @@ class MeaningsPanel extends ConsumerWidget {
             ),
           Text(m.source,
               style: TextStyle(
-                  color: AppColors.navy.withValues(alpha: 0.7), fontSize: 12)),
+                  color: AppColors.navy.withValues(alpha: 0.8), fontSize: 12)),
         ],
       ),
     );
@@ -157,7 +157,7 @@ class TafsirMeaningCard extends ConsumerWidget {
           const SizedBox(height: 4),
           Text(m.source,
               style: TextStyle(
-                  color: AppColors.navy.withValues(alpha: 0.7), fontSize: 12)),
+                  color: AppColors.navy.withValues(alpha: 0.8), fontSize: 12)),
         ],
       ),
     );

@@ -951,7 +951,7 @@ class _GameRow extends StatelessWidget {
                 if (!g.played)
                   Text('لم تُجرَّب بعد',
                       style: t.bodySmall?.copyWith(
-                          color: AppColors.navy.withValues(alpha: 0.6)))
+                          color: AppColors.navy.withValues(alpha: 0.72)))
                 else if (g.levels.isNotEmpty)
                   Wrap(
                     spacing: 10,

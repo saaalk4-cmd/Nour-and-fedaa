@@ -48,7 +48,6 @@ class ColoringBookScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: const Color(0xFFFFF6E6),
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,
         foregroundColor: AppColors.navy,
         title: textFree ? null : const Text('لوّن'),
@@ -339,7 +338,6 @@ class _ColoringPageState extends ConsumerState<ColoringPageScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFFFFF6E6),
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,
         foregroundColor: AppColors.navy,
         title: textFree ? null : Text(_page.name),

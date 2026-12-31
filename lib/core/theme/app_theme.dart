@@ -101,8 +101,9 @@ class AppTheme {
         ),
         bodyLarge: TextStyle(fontSize: 18, color: AppColors.ink),
       ),
-      appBarTheme: const AppBarTheme(
-        backgroundColor: Colors.transparent,
+      appBarTheme: AppBarTheme(
+        // شفاف من لون الصفحة لا أسود شفاف: منه يعرف فلاتر لون ساعة الهاتف فوقه.
+        backgroundColor: AppColors.cream.withValues(alpha: 0),
         elevation: 0,
         centerTitle: true,
         foregroundColor: AppColors.ink,

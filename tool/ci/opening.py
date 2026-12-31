@@ -6,10 +6,11 @@ so is a mark that never comes.
 
     python3 tool/ci/opening.py
 """
-import struct
 import subprocess
 import sys
 import time
+
+from screen import Screen
 
 APP = 'com.buraq.buraq'
 CREAM, GOLD = (0xFB, 0xF3, 0xE4), (0xDD, 0xAF, 0x68)
@@ -30,26 +31,12 @@ def share(points: list, wanted) -> float:
 
 def screen() -> tuple[str, str]:
     """What is on the screen now, in a word and in numbers."""
-    for again in (True, True, False):
-        try:
-            raw = adb('exec-out', 'screencap')
-            break
-        except subprocess.CalledProcessError:
-            if not again:
-                raise
-    wide, tall = struct.unpack('<2I', raw[:8])
-    # Android 9 and newer say more before the picture.
-    start = len(raw) - wide * tall * 4
-
-    def points(left, top, right, bottom, n):
-        return [tuple(raw[(at := start + 4 * (y * wide + x)):at + 3])
-                for y in range(top, bottom, max(1, (bottom - top) // n))
-                for x in range(left, right, max(1, (right - left) // n))]
-
-    whole = points(0, 0, wide, tall, 24)
+    now = Screen()
+    wide, tall = now.wide, now.tall
+    whole = now.dots(0, 0, wide, tall, (wide // 24, tall // 24))
     # The mark is 160dp of a phone some 360dp to 411dp wide.
-    middle = points(wide * 3 // 10, tall // 2 - wide // 10, wide * 7 // 10,
-                    tall // 2 + wide // 10, 40)
+    middle = now.dots(wide * 3 // 10, tall // 2 - wide // 10, wide * 7 // 10,
+                      tall // 2 + wide // 10, (wide // 100, wide // 200))
     cream = share(whole, lambda p: near(p, CREAM))
     white = share(whole, lambda p: min(p) >= 250)
     black = share(whole, lambda p: max(p) <= 10)

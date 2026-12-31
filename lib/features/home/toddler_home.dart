@@ -7,6 +7,7 @@ import '../../core/widgets/celebration.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/brand_mark.dart';
 import '../../core/widgets/fill_or_scroll.dart';
+import '../../core/widgets/phone_bars.dart';
 import '../../data/models/child.dart';
 import '../../data/providers.dart';
 import '../../core/widgets/tactile.dart';
@@ -28,49 +29,53 @@ class ToddlerHome extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.cream,
-      body: Stack(fit: StackFit.expand, children: [
-        // رسمة المرج (Canva): الشمس وقوس قزح فوق والمرج تحت البلاطات.
-        Image.asset('assets/brand/bg/toddler.webp',
-            fit: BoxFit.cover,
-            alignment: Alignment.bottomCenter,
-            excludeFromSemantics: true,
-            errorBuilder: (_, __, ___) => const SizedBox.shrink()),
-        LayoutBuilder(builder: (context, box) {
-          final padding = MediaQuery.paddingOf(context) +
-              const EdgeInsets.fromLTRB(20, 8, 20, 16);
-          return FillOrScroll(
-            key: const Key('toddler_scroll'),
-            padding: padding,
-            child: Column(
-              children: [
-                Row(
+    // سماء الرسمة ومرجها: يغيب فيهما ما يُمرَّر تحت الساعة والأزرار.
+    return PhoneBars(
+        on: const Color(0xFF9CCB93),
+        clock: const Color(0xFFFDE7D5),
+        child: Scaffold(
+          backgroundColor: AppColors.cream,
+          body: Stack(fit: StackFit.expand, children: [
+            // رسمة المرج (Canva): الشمس وقوس قزح فوق والمرج تحت البلاطات.
+            Image.asset('assets/brand/bg/toddler.webp',
+                fit: BoxFit.cover,
+                alignment: Alignment.bottomCenter,
+                excludeFromSemantics: true,
+                errorBuilder: (_, __, ___) => const SizedBox.shrink()),
+            LayoutBuilder(builder: (context, box) {
+              final padding = MediaQuery.paddingOf(context) +
+                  const EdgeInsets.fromLTRB(20, 8, 20, 16);
+              return FillOrScroll(
+                key: const Key('toddler_scroll'),
+                padding: padding,
+                child: Column(
                   children: [
-                    const BrandMark(width: 70),
-                    const Spacer(),
-                    const ParentLockButton(),
+                    Row(
+                      children: [
+                        const BrandMark(width: 70),
+                        const Spacer(),
+                        const ParentLockButton(),
+                      ],
+                    ),
+                    _Greeting(child, width: box.maxWidth - padding.horizontal),
+                    const SizedBox(height: 12),
+                    if (ready) ...[
+                      // أهم زر للصغار فوق: حصة اليوم، وكل درس فيها زهرة تتفتّح.
+                      const _TodaySessionButton(),
+                      const _ReviewButton(),
+                      Expanded(
+                          child: _SectionTiles(
+                              width: box.maxWidth - padding.horizontal)),
+                      const SizedBox(height: 10),
+                      const DailyRoutineStrip(),
+                      PlayCorner(stars: child.stars, words: false),
+                    ],
                   ],
                 ),
-                _Greeting(child, width: box.maxWidth - padding.horizontal),
-                const SizedBox(height: 12),
-                if (ready) ...[
-                  // أهم زر للصغار فوق: حصة اليوم، وكل درس فيها زهرة تتفتّح.
-                  const _TodaySessionButton(),
-                  const _ReviewButton(),
-                  Expanded(
-                      child: _SectionTiles(
-                          width: box.maxWidth - padding.horizontal)),
-                  const SizedBox(height: 10),
-                  const DailyRoutineStrip(),
-                  PlayCorner(stars: child.stars, words: false),
-                ],
-              ],
-            ),
-          );
-        }),
-      ]),
-    );
+              );
+            }),
+          ]),
+        ));
   }
 }
 

@@ -64,7 +64,8 @@ void main() {
         [10],
         (child) => [
               for (final path in screensForAll(child))
-                if (!path.startsWith('/parent')) path
+                if (!path.startsWith('/parent')) path,
+              '/session/51', // أرضها «صحراء النجوم»: سماؤها ليل
             ],
         first: () => monthsOfUse(CourseLevel.nashia));
   });

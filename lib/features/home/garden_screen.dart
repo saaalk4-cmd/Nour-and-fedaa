@@ -94,7 +94,6 @@ class _GardenScreenState extends ConsumerState<GardenScreen> {
       return Scaffold(
         backgroundColor: sky,
         appBar: AppBar(
-          backgroundColor: Colors.transparent,
           surfaceTintColor: Colors.transparent,
         ),
         body: NotYet([kept]),
@@ -109,7 +108,6 @@ class _GardenScreenState extends ConsumerState<GardenScreen> {
       backgroundColor: sky,
       extendBodyBehindAppBar: true,
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,
         foregroundColor: AppColors.navy,
         title: textFree ? null : const Text('حديقتي'),

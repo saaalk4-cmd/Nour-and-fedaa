@@ -208,6 +208,7 @@ class _RamadanScreenState extends ConsumerState<RamadanScreen> {
       backgroundColor: AppColors.navy,
       extendBodyBehindAppBar: true,
       appBar: AppBar(
+        backgroundColor: AppColors.navy.withValues(alpha: 0),
         foregroundColor: Colors.white,
         title: const Text('رمضان'),
       ),

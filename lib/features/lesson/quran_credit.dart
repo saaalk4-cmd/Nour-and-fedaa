@@ -19,7 +19,7 @@ class QuranCredit extends StatelessWidget {
           child: Text('$kQuranTextAttribution\n$kQuranAudioAttribution',
               textAlign: TextAlign.center,
               style: TextStyle(
-                  fontSize: 12, color: AppColors.navy.withValues(alpha: 0.7))),
+                  fontSize: 12, color: AppColors.navy.withValues(alpha: 0.8))),
         ),
       );
 }

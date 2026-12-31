@@ -4,7 +4,8 @@ import 'package:flutter/material.dart';
 /// الرسومات من كانفا (زخرفية فقط: بلا نص ولا أشخاص)، والترتيب ثابت في كل
 /// المستويات، فالوحدة الأولى دائمًا واحة النخيل والسابعة مدينة النور.
 class JourneyLand {
-  const JourneyLand(this.name, this.asset, this.tint, this.props);
+  const JourneyLand(this.name, this.asset, this.tint, this.props,
+      {this.night = false});
 
   final String name;
   final String asset;
@@ -14,6 +15,9 @@ class JourneyLand {
 
   /// زينة صغيرة على جانبي الطريق.
   final List<String> props;
+
+  /// سماؤها ليل: ما يُكتب فوقها فاتح.
+  final bool night;
 }
 
 const journeyLands = <JourneyLand>[
@@ -28,7 +32,8 @@ const journeyLands = <JourneyLand>[
   JourneyLand('الغابة الخضراء', 'assets/brand/lands/land5.webp',
       Color(0xFFDCEFD2), ['🌳', '🍄', '🐦']),
   JourneyLand('صحراء النجوم', 'assets/brand/lands/land6.webp',
-      Color(0xFFE6DEF5), ['⭐', '🌙', '🏕️']),
+      Color(0xFFE6DEF5), ['⭐', '🌙', '🏕️'],
+      night: true),
   JourneyLand('مدينة النور', 'assets/brand/lands/land7.webp', Color(0xFFFCEBD0),
       ['🕌', '✨', '🌟']),
 ];

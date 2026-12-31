@@ -272,7 +272,7 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
                 kLocalAccountNotice,
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: AppColors.navy.withValues(alpha: 0.6),
+                  color: AppColors.navy.withValues(alpha: 0.72),
                   fontSize: 14,
                 ),
               ),

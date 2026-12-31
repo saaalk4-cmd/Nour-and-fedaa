@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 import 'celebration.dart';
+import 'phone_bars.dart';
 import 'tactile.dart';
 
 /// سماء الرئيسية تعيش مع يوم الطفل، مثل الفانوس: صبح فاتح بشمس وسحاب،
@@ -83,37 +84,39 @@ class _WorldSkyState extends State<WorldSky>
   @override
   Widget build(BuildContext context) {
     final p = widget.part ?? DayPart.now;
-    final top = MediaQuery.maybeViewPaddingOf(context)?.top ?? 0;
+    final top = PhoneBars.of(context).top;
     // ما فوق السماء آخر الطبقات دائمًا، فلا يُبنى من أوله حين يحلّ الليل.
-    return Stack(
-      children: [
-        if (p == DayPart.night)
-          const Positioned.fill(child: NightSky(child: SizedBox.shrink()))
-        else ...[
-          Positioned.fill(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: _gradient(p),
+    return PhoneBars(
+        on: WorldSky.base(p),
+        child: Stack(
+          children: [
+            if (p == DayPart.night)
+              const Positioned.fill(child: NightStars())
+            else ...[
+              Positioned.fill(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: _gradient(p),
+                    ),
+                  ),
                 ),
               ),
-            ),
-          ),
-          Positioned.fill(
-            child: RepaintBoundary(
-              child: AnimatedBuilder(
-                animation: _c,
-                builder: (_, __) => CustomPaint(
-                    painter: _DaySkyPainter(p, _c.value, widget.sunX, top)),
+              Positioned.fill(
+                child: RepaintBoundary(
+                  child: AnimatedBuilder(
+                    animation: _c,
+                    builder: (_, __) => CustomPaint(
+                        painter: _DaySkyPainter(p, _c.value, widget.sunX, top)),
+                  ),
+                ),
               ),
-            ),
-          ),
-        ],
-        widget.child,
-      ],
-    );
+            ],
+            widget.child,
+          ],
+        ));
   }
 
   static List<Color> _gradient(DayPart p) => switch (p) {
@@ -189,7 +192,7 @@ class _DaySkyPainter extends CustomPainter {
       _sun(
           canvas,
           sunX != null
-              ? Offset(w * sunX!, 40)
+              ? Offset(w * sunX!, top + 30)
               : part == DayPart.morning
                   ? Offset(w * 0.42, 34)
                   : Offset(w * 0.55, 14));

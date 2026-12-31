@@ -7,6 +7,7 @@ import 'core/theme/app_theme.dart';
 import 'core/widgets/app_text_scaler.dart';
 import 'core/widgets/day_watch.dart';
 import 'core/widgets/first_sight.dart';
+import 'core/widgets/phone_bars.dart';
 import 'core/widgets/phone_width.dart';
 import 'core/widgets/recitation_notice.dart';
 import 'core/widgets/save_notice.dart';
@@ -43,14 +44,17 @@ class BuraqApp extends ConsumerWidget {
             disableAnimations: mq.disableAnimations || calm,
             textScaler: AppTextScaler(mq.textScaler, larger: big),
           ),
-          child: PortraitPhones(
-            child: StayAwake(
-              child: DayWatch(
-                child: UsageTracker(
-                  child: RecitationNotice(
-                    child: PhoneWidth(
-                      child: SaveNotice(
-                          child: FirstSight(child: child ?? const SizedBox())),
+          child: EdgeToEdge(
+            child: PortraitPhones(
+              child: StayAwake(
+                child: DayWatch(
+                  child: UsageTracker(
+                    child: RecitationNotice(
+                      child: PhoneWidth(
+                        child: SaveNotice(
+                            child:
+                                FirstSight(child: child ?? const SizedBox())),
+                      ),
                     ),
                   ),
                 ),

@@ -206,7 +206,6 @@ class TraceLettersScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: const Color(0xFFFFF6E6),
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,
         foregroundColor: AppColors.navy,
         title: textFree ? null : const Text('اكتب الحروف'),
@@ -511,7 +510,6 @@ class _TraceLetterState extends ConsumerState<TraceLetterScreen> {
     return Scaffold(
       backgroundColor: const Color(0xFFFFF6E6),
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,
         foregroundColor: AppColors.navy,
         title: textFree ? null : Text('اكتب حرف ال${arabicLetterNames[_i]}'),

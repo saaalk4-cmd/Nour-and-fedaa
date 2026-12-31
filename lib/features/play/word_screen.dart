@@ -130,7 +130,6 @@ class _WordState extends ConsumerState<WordGameScreen> {
       return Scaffold(
         backgroundColor: _paper,
         appBar: AppBar(
-          backgroundColor: Colors.transparent,
           surfaceTintColor: Colors.transparent,
         ),
         body: NotYet([kept]),
@@ -145,7 +144,6 @@ class _WordState extends ConsumerState<WordGameScreen> {
     return Scaffold(
       backgroundColor: _paper,
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,
         foregroundColor: AppColors.navy,
         title: textFree ? null : const Text('ركّب اسم الصورة'),

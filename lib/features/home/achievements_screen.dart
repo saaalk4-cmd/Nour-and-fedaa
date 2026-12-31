@@ -150,7 +150,7 @@ class AchievementsScreen extends ConsumerWidget {
       backgroundColor: WorldSky.base(part),
       extendBodyBehindAppBar: true,
       appBar: AppBar(
-          backgroundColor: Colors.transparent,
+          backgroundColor: WorldSky.base(part).withValues(alpha: 0),
           foregroundColor: ink,
           title: const Text('إنجازاتي')),
       body: WorldSky(

@@ -26,9 +26,7 @@ class PausedContentScreen extends ConsumerWidget {
     return Scaffold(
       key: const Key('content_paused'),
       backgroundColor: AppColors.cream,
-      appBar: AppBar(
-          backgroundColor: Colors.transparent,
-          surfaceTintColor: Colors.transparent),
+      appBar: AppBar(surfaceTintColor: Colors.transparent),
       body: LanternNote(
         _title,
         line: _line,
