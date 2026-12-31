@@ -15,7 +15,15 @@ nothing is guessed:
     /front          close what the phone itself put in front of the app, such as its
                     offer to keep a password
     /look           give the phone another look, as a new wallpaper does
-    /mic            allow the microphone, as a parent would
+    /agree          Android asks whether the app may stay alone on the screen: say yes
+    /held           now the child has the phone: neither Home, nor Back, nor the list
+                    of apps, nor another app may take the app's place
+    /allow          Android asks whether the app may use the microphone: say yes
+    /pin            keep the app alone on the screen without asking anybody
+    /rings          somebody calls, and the phone rings on
+    /answered       what is in front once the parent has the phone back; the call ends
+    /lock           from now on the phone has a lock of its own, 1111
+    /unlock         what the phone does with its lock once the app lets it go; open it
     /notifications  allow notifications, as a parent would
     /tours          answers "only" if the walk is to end once every screen was open
     /offline        turn Wi-Fi and mobile data off
@@ -58,7 +66,7 @@ from datetime import datetime, timedelta
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
-from screen import Icon, bars, contrast
+from screen import Icon, Screen, bars, contrast
 
 APP = 'com.buraq.buraq'
 API = int(os.environ.get('API') or 99)
@@ -236,6 +244,134 @@ def look() -> str:
         phone(f'cmd overlay {change} com.android.internal.systemui.navbar.threebutton')
         time.sleep(4)
     return ''
+
+
+def windows() -> list[str]:
+    """The names of the windows on the screen, the one in front first."""
+    return re.findall(r'Window #\d+ Window\{\w+ u\d+ ([^}]*)\}',
+                      phone('dumpsys window windows'))
+
+
+def alone() -> bool:
+    """Whether Android keeps the app alone on the screen: "app pinning"."""
+    return 'mLockTaskModeState=PINNED' in phone('dumpsys activity activities')
+
+
+def agree() -> str:
+    """Say yes to Android's own question, whether the app may stay alone.
+
+    Its window takes no keys, so nothing can be asked where its button is. That is
+    40 dp from the right side, over a picture of the phone's three buttons.
+    """
+    until('Android asks', 30, lambda: any('ScreenPinning' in w for w in windows()))
+    time.sleep(1)  # it slides in
+    shot('asked')
+    dp = density() / 160
+    wide, tall = map(int, re.findall(r'(\d+)x(\d+)', phone('wm size'))[-1])
+    for up in range(56, int(tall / dp * .7), 24):
+        phone(f'input tap {wide - 76 * dp:.0f} {tall - up * dp:.0f}')
+        time.sleep(1)
+        if alone():
+            return f'its button is {up} dp over the foot'
+    raise RuntimeError(f'no button there says yes: {windows()}')
+
+
+def held() -> str:
+    for what, command in (
+            ('Home', 'input keyevent KEYCODE_HOME'),
+            ('Back', 'input keyevent KEYCODE_BACK'),
+            ('the list of apps', 'input keyevent KEYCODE_APP_SWITCH'),
+            ('another app', 'am start -a android.settings.SETTINGS 2>&1 || true')):
+        said = phone(command, twice=False)
+        time.sleep(3)
+        if APP not in (front := keys_go_to()) or not alone():
+            raise RuntimeError(f'{what} took the app\'s place: {front} {said}')
+    return ' '.join(said.split())
+
+
+def allow() -> str:
+    """Press the button that allows, in the window Android asks with."""
+    until('Android asks', 30, lambda: 'GrantPermissions' in keys_go_to())
+    for _ in range(5):
+        time.sleep(2)
+        phone('uiautomator dump /sdcard/asked.xml 2>&1 || true')
+        page = phone('cat /sdcard/asked.xml || true')
+        if button := re.search(r':id/(permission_allow\w*)"[^>]*'
+                               r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', page):
+            break
+    else:
+        raise RuntimeError(f'no button there allows: {page[:3000]}')
+    left, top, right, bottom = map(int, button.groups()[1:])
+    phone(f'input tap {(left + right) // 2} {(top + bottom) // 2}', twice=False)
+    until('the app is in front again', 20, lambda: APP in keys_go_to())
+    return button[1]
+
+
+def pin() -> str:
+    task = re.search(r'#(\d+)[^\n]*' + re.escape(APP),
+                     phone('dumpsys activity activities'))
+    said = phone(f'am task lock {task[1]} 2>&1')
+    until('the app is alone', 20, alone)
+    return said
+
+
+def state() -> str:
+    """Everything about calls, locks and windows that may matter."""
+    asked = (
+        "dumpsys telephony.registry | grep -m2 mCallState",
+        "dumpsys telecom | grep -iE 'state|ring' | head -8",
+        "dumpsys statusbar | grep -iE 'disable' | head -8",
+        "dumpsys window | grep -iE 'lockscreen|keyguard' | head -8",
+        "dumpsys activity activities | grep -iE 'keyguard|mLockTask|ResumedActivity' | head -8",
+    )
+    said = [' '.join(phone(f'{a} || true').split()) for a in asked]
+    return '\n  '.join([f'keys go to {keys_go_to()}', f'windows {windows()[:14]}', *said])
+
+
+def changed(one: Screen, other: Screen) -> str:
+    """How much of each strip of 40 dp, from the top, is another picture."""
+    strip = int(40 * density() / 160)
+    said = []
+    for top in range(0, strip * 8, strip):
+        a, b = (s.dots(0, top, s.wide, top + strip, (4, 4)) for s in (one, other))
+        said.append(sum(max(abs(p - q) for p, q in zip(x, y)) > 40
+                        for x, y in zip(a, b)) * 100 // len(a))
+    return f'changed from the top, in hundredths: {said}'
+
+
+def rings() -> str:
+    before = Screen()
+    said = adb('emu', 'gsm', 'call', '5551234').decode(errors='replace').strip()
+    time.sleep(10)
+    now = Screen()
+    shot('rings')
+    return f'{said}; {changed(before, now)}\n  {state()}'
+
+
+def answered() -> str:
+    time.sleep(6)
+    said = state()
+    shot('answered')
+    adb('emu', 'gsm', 'cancel', '5551234')
+    time.sleep(3)
+    open_app()
+    until('the app is in front again', 20, lambda: APP in keys_go_to())
+    return said
+
+
+def unlock() -> str:
+    time.sleep(6)
+    said = [state()]
+    shot('locked')
+    wake()
+    time.sleep(3)
+    said.append(state())
+    phone('input text 1111', twice=False)
+    phone('input keyevent KEYCODE_ENTER', twice=False)
+    time.sleep(5)
+    said.append(state())
+    said.append(phone('locksettings clear --old 1111 2>&1 || true'))
+    return '\n  then '.join(said)
 
 
 def awake() -> bool:
@@ -469,7 +605,14 @@ DEEDS = {
     'type': typed,
     'front': front,
     'look': look,
-    'mic': lambda: phone(f'pm grant {APP} android.permission.RECORD_AUDIO'),
+    'agree': agree,
+    'held': held,
+    'allow': allow,
+    'pin': pin,
+    'rings': rings,
+    'answered': answered,
+    'lock': lambda: phone('locksettings set-pin 1111 2>&1 || true'),
+    'unlock': unlock,
     'notifications': lambda: phone(
         f'pm grant {APP} android.permission.POST_NOTIFICATIONS')
     if API >= 33 else 'no need before Android 13',

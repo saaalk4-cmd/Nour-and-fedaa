@@ -350,11 +350,56 @@ void main() {
     router.go('/home');
     await outside('silent');
 
-    // «سمّعني»: يسجّل الطفل تلاوته ويسمع نفسه.
-    await outside('mic');
+    // «سلّم الهاتف لطفلك»: يوافق ولي الأمر في نافذة أندرويد، فيبقى التطبيق وحده على
+    // الشاشة. ما اختفى عنها ثم عاد يُطلب بعده الرمز.
+    var hidden = false;
+    final leaving = AppLifecycleListener(onHide: () => hidden = true);
+    Future<void> handOver() async {
+      router.go('/parent/dashboard');
+      await tap(t, find.byKey(const Key('hand_over')));
+      await outside('agree', seconds: 150);
+      await seen(t, find.text('حصة اليوم'));
+    }
+
+    await handOver();
+    hidden = false;
+    await outside('held', seconds: 120);
+    expect(hidden, isFalse, reason: 'خرج الطفل من التطبيق');
+    note('held');
+
+    // «سمّعني»: يسجّل الطفل تلاوته ويسمع نفسه. وأول مرة يسأله أندرويد عن الميكروفون،
+    // والتطبيق وحده على الشاشة.
     unawaited(router.push('/recite/112'));
     final record = find.byKey(const Key('recite_record'));
     await tap(t, record);
+    await outside('allow', seconds: 120);
+    await seen(t, find.text('إيقاف'));
+    await tap(t, record);
+    await seen(t, find.text('كيف كانت تلاوتك؟'));
+    note('first_recording');
+
+    // يستعيد ولي الأمر هاتفه برمزه، ويخرج منه. ومن يفتح التطبيق بعده ولوحته مفتوحة
+    // يُطلب منه الرمز. والهاتف المشغول قد لا يكون أخفى التطبيق بعد ثانيتين، فيُترك أطول.
+    router.go('/home');
+    await wait(t, 800);
+    unawaited(router.push('/parent'));
+    await typePin(t);
+    await tap(t, find.byKey(const Key('take_back')));
+    await seen(t, find.byKey(const Key('hand_over')));
+    hidden = false;
+    for (final seconds in [2, 10, 30]) {
+      if (!hidden) await outside('away/$seconds');
+    }
+    expect(hidden, isTrue, reason: 'لم يختفِ التطبيق وقد تُرك نصف دقيقة');
+    await typePin(t);
+    await seen(t, find.byKey(const Key('hand_over')));
+    note('taken_back');
+
+    router.go('/home');
+    await wait(t, 800);
+    unawaited(router.push('/recite/112'));
+    await tap(t, record);
+    await seen(t, find.text('إيقاف'));
     await shot(t, 'recording');
     await tap(t, record);
     await seen(t, find.text('كيف كانت تلاوتك؟'));
@@ -380,10 +425,6 @@ void main() {
             .secondsOn(child, DateTime.now()),
         greaterThan(60));
 
-    // ما اختفى التطبيق فيه عن الشاشة ثم عاد يُطلب بعده الرمز.
-    var hidden = false;
-    final leaving = AppLifecycleListener(onHide: () => hidden = true);
-
     // يختم ولي الأمر سورة حفظها طفله، ويرسل شهادتها صورةً إلى العائلة.
     router.go('/parent/hifz/$child');
     await tap(t, find.byKey(const Key('seal_1')));
@@ -392,10 +433,13 @@ void main() {
     await seen(t, share);
     await shot(t, 'certificate');
     // بلا انتظار بعد اللمسة: نافذة المشاركة قد توقف رسم التطبيق.
+    hidden = false;
+    await outside('pin');
     await t.tap(share);
     await outside('shared', seconds: 100);
     await wait(t, 1000);
     if (hidden) await typePin(t);
+    leaving.dispose();
     await tap(t, find.text('إغلاق'));
     note('share');
 
@@ -407,21 +451,32 @@ void main() {
     await outside('notifications');
     router.go('/parent/dashboard');
     final daily = find.byKey(const Key('reminder_daily'));
-    // ترك لوحته مفتوحة: من يفتح التطبيق بعده يُطلب منه الرمز. والهاتف المشغول قد
-    // لا يكون أخفى التطبيق بعد ثانيتين، فيُترك أطول.
-    await reach(t, daily);
-    hidden = false;
-    for (final seconds in [2, 10, 30]) {
-      if (!hidden) await outside('away/$seconds');
-    }
-    leaving.dispose();
-    expect(hidden, isTrue, reason: 'لم يختفِ التطبيق وقد تُرك نصف دقيقة');
-    await typePin(t);
     await reach(t, daily);
     await tap(t, daily);
     await seen(t, find.byKey(const Key('reminder_hour_17')));
     await outside('reminder/17', seconds: 200);
     note('reminder');
+
+    // مكالمة والهاتف مع الطفل، ثم استعاده ولي الأمر وهي ترن.
+    Future<void> takeBack(String then) async {
+      router.go('/parent/dashboard');
+      await seen(t, find.byKey(const Key('take_back')));
+      await wait(t, 800);
+      await t.tap(find.byKey(const Key('take_back')));
+      await outside(then, seconds: 150);
+      await wait(t, 2000);
+      debugPrint('BURAQ after $then: ${onScreen()}');
+    }
+
+    await handOver();
+    await outside('rings', seconds: 120);
+    await takeBack('answered');
+
+    // وهاتف له رمز قفل.
+    await outside('lock');
+    await handOver();
+    await takeBack('unlock');
+    note('own_lock');
     expect(problems, isEmpty);
   }, timeout: const Timeout(Duration(minutes: 22)));
 }
