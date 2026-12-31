@@ -410,6 +410,25 @@ void main() {
       }
     });
 
+    testWidgets('the praise never touches the button beside it', (t) async {
+      final c = _questions.firstWhere((c) =>
+          c.lesson['band'] != 'buraem' &&
+          _options(c).every((o) => o.runes.length <= 8));
+      for (final (size, font) in [(const Size(320, 480), 2.0), (_phone, 1.0)]) {
+        await _open(t, c, size, font: font);
+        final answer = find.byKey(Key('option_${c.step['answer']}'));
+        await t.ensureVisible(answer);
+        await t.tap(answer);
+        await t.pumpAndSettle();
+        final praise = t.getRect(find.descendant(
+            of: find.byKey(const Key('well_done')),
+            matching: find.text('أحسنت!')));
+        final button = t.getRect(find.byKey(const Key('next_button')));
+        expect(praise.left - button.right, greaterThanOrEqualTo(8),
+            reason: '$size ×$font');
+      }
+    });
+
     testWidgets('words too wide for their tiles get wide rows', (t) async {
       final all = _longest(
         _all('choose').where((c) =>

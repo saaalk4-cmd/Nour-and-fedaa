@@ -794,7 +794,7 @@ class _LessonRunnerState extends ConsumerState<_LessonRunner>
                     child: Align(
                         alignment: AlignmentDirectional.centerStart,
                         child: label)),
-                if (action != null) action,
+                if (action != null) ...[const SizedBox(width: 10), action],
               ],
             ),
             if (tip != null) tip,
