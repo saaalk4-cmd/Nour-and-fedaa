@@ -1,10 +1,45 @@
+import 'dart:convert';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
+
+/// ما يجمعه الطفل مع الأيام، على أي هاتف كان. كل درس وشارة منه بند وحده.
+const collectedFields = {'progress', 'badges', 'review'};
+
+/// ما يكتبه [data] في مستند الطفل، وما عداه يبقى كما هو: ما يجمعه الطفل يُضاف
+/// بندًا بندًا، فلا يمحو هاتف درسًا رفعه هاتف آخر للأسرة ولم يصل إليه.
+List<List<String>> childFields(Map<String, dynamic> data) => [
+      for (final MapEntry(:key, :value) in data.entries)
+        if (collectedFields.contains(key))
+          for (final id in (value as Map<String, dynamic>).keys) [key, id]
+        else
+          [key]
+    ];
+
+/// يكتب [data] في [doc] كما تكتبه السحابة.
+void addToChild(Map<String, dynamic> doc, Map<String, dynamic> data) {
+  for (final path in childFields(data)) {
+    final field = path.first;
+    if (path case [_, final id]) {
+      ((doc[field] ??= <String, dynamic>{}) as Map)[id] =
+          (data[field] as Map)[id];
+    } else {
+      doc[field] = data[field];
+    }
+  }
+}
 
 /// التخزين السحابي لبيانات الأسرة. كل ولي أمر تحت parents/{uid} فقط
 /// (انظر firestore.rules).
 abstract class CloudStore {
+  /// كما هي في السحابة الآن. وخطأ إن لم تُجب: ما حُفظ منها على الهاتف لا جديد فيه.
   Future<List<Map<String, dynamic>>> loadChildren(String uid);
+
+  /// يضيف [data] إلى مستند الطفل ([childFields])، أو ينشئه.
   Future<void> saveChild(String uid, String cloudId, Map<String, dynamic> data);
+
+  /// رُفع [badge] في هذا الوقت: يُحذف من المستند ويُكتب متى رُفع، فلا يعيده هاتف آخر
+  /// ما زال عليه.
+  Future<void> liftBadge(String uid, String cloudId, String badge, String at);
   Future<void> deleteChild(String uid, String cloudId);
   Future<Map<String, dynamic>?> loadSettings(String uid);
   Future<void> saveSettings(String uid, Map<String, dynamic> data);
@@ -29,27 +64,41 @@ class FirestoreCloudStore implements CloudStore {
   DocumentReference<Map<String, dynamic>> _parent(String uid) =>
       _db.collection('parents').doc(uid);
 
+  DocumentReference<Map<String, dynamic>> _child(String uid, String cloudId) =>
+      _parent(uid).collection('children').doc(cloudId);
+
+  static const _asked = GetOptions(source: Source.server);
+
   @override
   Future<List<Map<String, dynamic>>> loadChildren(String uid) async {
-    final snap = await _parent(uid).collection('children').get();
+    final snap = await _parent(uid).collection('children').get(_asked);
     return snap.docs.map((d) => d.data()).toList();
   }
 
   @override
   Future<void> saveChild(
           String uid, String cloudId, Map<String, dynamic> data) =>
-      _parent(uid).collection('children').doc(cloudId).set({
-        ...data,
-        'updated_at': FieldValue.serverTimestamp(),
+      _child(uid, cloudId).set(
+          {...data, 'updated_at': FieldValue.serverTimestamp()},
+          SetOptions(mergeFields: [
+            for (final path in childFields(data)) FieldPath(path),
+            'updated_at',
+          ]));
+
+  @override
+  Future<void> liftBadge(String uid, String cloudId, String badge, String at) =>
+      _child(uid, cloudId).update({
+        FieldPath(['badges', badge]): FieldValue.delete(),
+        FieldPath(['lifted', badge]): at,
       });
 
   @override
   Future<void> deleteChild(String uid, String cloudId) =>
-      _parent(uid).collection('children').doc(cloudId).delete();
+      _child(uid, cloudId).delete();
 
   @override
   Future<Map<String, dynamic>?> loadSettings(String uid) async =>
-      (await _parent(uid).get()).data();
+      (await _parent(uid).get(_asked)).data();
 
   @override
   Future<void> saveSettings(String uid, Map<String, dynamic> data) =>
@@ -95,14 +144,27 @@ class MemoryCloudStore implements CloudStore {
   Future<void> addReport(String uid, Map<String, dynamic> data) async =>
       (reports[uid] ??= []).add(Map.of(data));
 
+  /// نسخة كما تصل من السحابة، لا الأصل.
   @override
-  Future<List<Map<String, dynamic>>> loadChildren(String uid) async =>
-      (children[uid] ?? const {}).values.toList();
+  Future<List<Map<String, dynamic>>> loadChildren(String uid) async => [
+        for (final d in (children[uid] ?? const {}).values)
+          jsonDecode(jsonEncode(d)) as Map<String, dynamic>
+      ];
 
   @override
   Future<void> saveChild(
-          String uid, String cloudId, Map<String, dynamic> data) async =>
-      (children[uid] ??= {})[cloudId] = Map.of(data);
+      String uid, String cloudId, Map<String, dynamic> data) async {
+    final doc = (children[uid] ??= {})[cloudId] ??= {};
+    addToChild(doc, jsonDecode(jsonEncode(data)) as Map<String, dynamic>);
+  }
+
+  @override
+  Future<void> liftBadge(
+      String uid, String cloudId, String badge, String at) async {
+    final doc = children[uid]![cloudId]!;
+    (doc['badges'] as Map?)?.remove(badge);
+    ((doc['lifted'] ??= <String, dynamic>{}) as Map)[badge] = at;
+  }
 
   @override
   Future<void> deleteChild(String uid, String cloudId) async =>

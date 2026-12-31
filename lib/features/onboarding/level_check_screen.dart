@@ -139,7 +139,7 @@ class _CheckState extends ConsumerState<_Check> with StepVoice<_Check> {
             .read(placementRepositoryProvider)
             .save(id, widget.check.placement(_answers, _known));
         app.invalidate(selectedChildProvider); // الرئيسية تحته عند إعادته
-        app.read(syncServiceProvider)?.pushChildInBackground(id);
+        app.read(syncServiceProvider)?.pushChildInBackground(id, chosen: true);
       }
     } catch (_) {/* لم تُحفظ النتيجة: يبدأ الطفل من أول الدروس، ولا يقف هنا */}
     if (mounted) widget.onDone();

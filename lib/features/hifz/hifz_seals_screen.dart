@@ -27,7 +27,10 @@ class HifzSealsScreen extends ConsumerWidget {
         ? await repo.seal(childId, l.surah)
         : await repo.unseal(childId, l.surah);
     app.invalidate(hifzSkyProvider(childId));
-    app.read(syncServiceProvider)?.pushChildInBackground(childId);
+    final sync = app.read(syncServiceProvider);
+    seal
+        ? sync?.pushChildInBackground(childId)
+        : sync?.unsealInBackground(childId, l.surah);
   }
 
   Future<void> _unseal(

@@ -43,7 +43,7 @@ class _BandConfirmScreenState extends ConsumerState<BandConfirmScreen> {
       return;
     }
     app.read(selectedChildIdProvider.notifier).state = id;
-    app.read(syncServiceProvider)?.pushChildInBackground(id);
+    app.read(syncServiceProvider)?.pushChildInBackground(id, chosen: true);
     app.invalidate(childrenProvider);
     app.read(childDraftProvider.notifier).state = const ChildDraft();
     if (mounted) context.go('/onboarding/level');

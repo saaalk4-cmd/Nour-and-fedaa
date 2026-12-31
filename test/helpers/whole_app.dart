@@ -21,7 +21,7 @@ import 'package:buraq/domain/friday.dart';
 import 'package:buraq/domain/lesson.dart';
 import 'package:buraq/domain/occasions.dart';
 import 'package:buraq/domain/ramadan.dart';
-import 'package:buraq/features/home/home_screen.dart';
+import 'package:buraq/features/boot/boot_screen.dart';
 import 'package:buraq/features/home/prayer_card.dart';
 import 'package:buraq/features/lesson/game_steps.dart';
 import 'package:buraq/features/lesson/quran_hadith_steps.dart';
@@ -209,6 +209,9 @@ late FakePhoneAudio phone;
 late TodayUsage usage;
 var work = Work();
 
+/// كم بقي على علامة براق قبل أن يفتح آخر مرة.
+var opening = Duration.zero;
+
 /// رقم الطفل في قاعدة البيانات.
 late int child;
 
@@ -353,13 +356,13 @@ Future<void> openApp(WidgetTester t, int age, DateTime at,
     await first?.call();
   });
   app.read(selectedChildIdProvider.notifier).state = child;
+  final from = t.binding.clock.now();
   await t.pumpWidget(
       UncontrolledProviderScope(container: app, child: const BuraqApp()));
-  // يبدأ من الترحيب من لا حساب له، ومن رئيسية الطفل من له حساب.
-  await until(
-      t,
-      () => [find.text('ابدأ'), find.byType(HomeScreen)]
-          .any((f) => f.evaluate().isNotEmpty));
+  // يبدأ من الترحيب من لا حساب له، ومن رئيسية الطفل من له حساب، ومن أول التسجيل
+  // من لم يكمله، ومن له أكثر من طفل يختار من يتعلّم.
+  await until(t, () => find.byType(BootScreen).evaluate().isEmpty);
+  opening = t.binding.clock.now().difference(from);
   app.read(routerProvider).go(path);
   await sees(t, shows);
   await settle(t);

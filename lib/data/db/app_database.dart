@@ -73,7 +73,7 @@ class AppDatabase {
 
   Future<Database> _open() async => openDatabase(
         await _path,
-        version: 8,
+        version: 9,
         onCreate: _onCreate,
         onUpgrade: _onUpgrade,
       );
@@ -161,6 +161,7 @@ class AppDatabase {
         birth_month INTEGER NOT NULL,
         band_override TEXT,
         course_level TEXT,
+        chosen_at TEXT,
         cloud_id TEXT,
         stars INTEGER NOT NULL DEFAULT 0,
         points INTEGER NOT NULL DEFAULT 0
@@ -207,6 +208,10 @@ class AppDatabase {
       if (cols.isNotEmpty && !cols.any((c) => c['name'] == 'mistakes')) {
         await db.execute('ALTER TABLE progress ADD COLUMN mistakes INTEGER');
       }
+    }
+    if (oldVersion < 9 && oldVersion >= 2) {
+      // v9: متى اختيرت للطفل فئته ومستواه، فيغلب الأحدث بين هاتفين.
+      await db.execute('ALTER TABLE children ADD COLUMN chosen_at TEXT');
     }
   }
 }

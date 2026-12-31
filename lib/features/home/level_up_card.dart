@@ -32,7 +32,9 @@ class LevelUpCard extends ConsumerWidget {
         await app
             .read(childRepositoryProvider)
             .setCourseLevel(up.child.id, up.to);
-        app.read(syncServiceProvider)?.pushChildInBackground(up.child.id);
+        app
+            .read(syncServiceProvider)
+            ?.pushChildInBackground(up.child.id, chosen: true);
         app.invalidate(childrenProvider);
         app.invalidate(selectedChildProvider);
       },

@@ -120,6 +120,12 @@ void main() {
           options: OpenDatabaseOptions(
             version: 7,
             onCreate: (db, _) async {
+              await db.execute('''CREATE TABLE children(
+                id INTEGER PRIMARY KEY AUTOINCREMENT, nickname TEXT NOT NULL,
+                avatar TEXT NOT NULL DEFAULT 'star', birth_year INTEGER NOT NULL,
+                birth_month INTEGER NOT NULL, band_override TEXT,
+                course_level TEXT, cloud_id TEXT,
+                stars INTEGER NOT NULL DEFAULT 0, points INTEGER NOT NULL DEFAULT 0)''');
               await db.execute('''CREATE TABLE progress(
                 id INTEGER PRIMARY KEY AUTOINCREMENT, child_id INTEGER NOT NULL,
                 lesson_id TEXT NOT NULL, status TEXT NOT NULL, score INTEGER,

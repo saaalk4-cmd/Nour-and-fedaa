@@ -190,6 +190,7 @@ void main() {
           hifzSkyProvider(child),
           todayOccasionProvider,
           ramadanStartProvider,
+          familySyncProvider,
           reminderBootProvider,
           reportsBootProvider,
           contentPauseBootProvider,

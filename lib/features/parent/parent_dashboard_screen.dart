@@ -59,6 +59,7 @@ Future<_Unfinished?> _unfinished(Ref ref, Child child) async {
 
 final _childStatsProvider =
     screenDataFor<_ChildStats, int>((ref, childId) async {
+  ref.eachNews();
   final repo = ref.watch(childRepositoryProvider);
   final lessons = await repo.completedLessons(childId);
   final seconds = await repo.totalSecondsUsed(childId);
@@ -277,12 +278,16 @@ class _ChildCard extends ConsumerWidget {
 
   final Child child;
 
-  /// ويبدأ من أول مستوى في الفئة، إلا إن حُدّد [level].
+  /// ويبدأ من أول مستوى في الفئة، إلا إن حُدّد [level]، أو كان في الفئة نفسها من قبل.
   Future<void> _changeBand(WidgetRef ref, AgeBand? b,
       {CourseLevel? level}) async {
     final app = ref.app;
+    final now = child.course();
+    if (now.band == (b ?? bandForAge(child.ageYears()))) level ??= now;
     await app.read(childRepositoryProvider).setBand(child.id, b, level: level);
-    app.read(syncServiceProvider)?.pushChildInBackground(child.id);
+    app
+        .read(syncServiceProvider)
+        ?.pushChildInBackground(child.id, chosen: true);
     app.invalidate(childrenProvider);
     app.invalidate(selectedChildProvider);
     app.invalidate(_childStatsProvider(child.id));
@@ -290,12 +295,18 @@ class _ChildCard extends ConsumerWidget {
 
   Future<void> _delete(BuildContext context, WidgetRef ref) async {
     final app = ref.app;
+    // هاتف آخر للأسرة لا يُحذف منه الطفل، ويعيده إلى الحساب إن فُتح.
+    final inAccount = app.read(syncServiceProvider) != null;
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
+        scrollable: true,
         title: Text('حذف ${child.nickname}؟'),
-        content: const Text(
-            'سيُحذف ملف الطفل وتقدّمه وتسجيلات «سمّعني» من هذا الهاتف نهائيًا.'),
+        content: Text(inAccount
+            ? 'سيُحذف ملف الطفل وتقدّمه من هذا الهاتف ومن حساب الأسرة نهائيًا، '
+                'ومعهما تسجيلات «سمّعني» على هذا الهاتف.\n\n'
+                'وإن كان الطفل على هاتف آخر للأسرة فاحذفه منه أيضًا.'
+            : 'سيُحذف ملف الطفل وتقدّمه وتسجيلات «سمّعني» من هذا الهاتف نهائيًا.'),
         actions: [
           TextButton(
               onPressed: () => Navigator.pop(ctx, false),
@@ -436,14 +447,14 @@ class _ChildCard extends ConsumerWidget {
                   key: Key('band_auto_${child.id}'),
                   label: Text('تلقائي (${auto.label})'),
                   selected: child.bandOverride == null,
-                  onSelected: (_) => _changeBand(ref, null),
+                  onSelected: (on) => on ? _changeBand(ref, null) : null,
                 ),
                 for (final b in AgeBand.values)
                   ChoiceChip(
                     key: Key('band_${b.name}_${child.id}'),
                     label: Text(b.label),
                     selected: child.bandOverride == b,
-                    onSelected: (_) => _changeBand(ref, b),
+                    onSelected: (on) => on ? _changeBand(ref, b) : null,
                   ),
               ],
             ),

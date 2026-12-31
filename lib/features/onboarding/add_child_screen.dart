@@ -48,6 +48,15 @@ class _AddChildScreenState extends ConsumerState<AddChildScreen> {
   void initState() {
     super.initState();
     _nick = TextEditingController(text: ref.read(childDraftProvider).nickname);
+    final repo = ref.read(childRepositoryProvider);
+    // هاتف جديد لم ينتظر أطفال الأسرة: إن وصلوا من حسابها فلا يُضافون مرة أخرى.
+    final nobody =
+        repo.all().then((kids) => kids.isEmpty, onError: (_) => false);
+    ref.listenManual(familyNewsProvider, (_, __) async {
+      if (await nobody && (await repo.all()).isNotEmpty && mounted) {
+        context.go('/');
+      }
+    });
   }
 
   @override

@@ -318,6 +318,8 @@ void main() {
     await t.ensureVisible(del);
     await t.tap(del);
     await settle();
+    // حساب على الهاتف وحده.
+    expect(find.textContaining('حساب الأسرة'), findsNothing);
     await t.tap(find.byKey(const Key('confirm_delete')));
     await settle();
     bool exists(int id) =>

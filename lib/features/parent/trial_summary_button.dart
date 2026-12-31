@@ -9,6 +9,7 @@ import '../../domain/course_session.dart';
 import '../../domain/trial_summary.dart';
 
 final trialSummaryProvider = screenDataFor<TrialSummary, int>((ref, id) async {
+  ref.eachNews();
   final child = await ref.watch(childRepositoryProvider).byId(id);
   if (child == null) throw StateError('الطفل غير موجود');
   final progress = ref.watch(progressRepositoryProvider);

@@ -4,13 +4,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/lantern_note.dart';
 import '../../core/widgets/password_field.dart';
 import '../../core/widgets/said.dart';
 import '../../core/widgets/text_fit.dart';
 import '../../data/models/parent_account.dart';
 import '../../data/providers.dart';
 import '../../data/repositories/account_repository.dart';
-import '../../data/sync/sync_service.dart';
+import '../lesson/lesson_backdrop.dart';
 import 'onboarding_scaffold.dart';
 
 /// تنبيه يظهر ما دام الحساب محليًا (حين لا يتوفر Firebase).
@@ -29,6 +30,9 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
   final _password = TextEditingController();
   bool _newAccount = true;
   bool _busy = false;
+
+  /// دخل حسابه، ولم يصل منه أطفاله.
+  bool _alone = false;
 
   /// ما منعه، أو أن الرابط أُرسل.
   Said? _said;
@@ -66,7 +70,7 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
       // يعرض عليه هاتفه أن يحفظ كلمة المرور، فلا ينساها.
       TextInput.finishAutofillContext();
       return account;
-    });
+    }, empty: _newAccount);
   }
 
   Future<void> _google() async {
@@ -77,25 +81,24 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
     await _run(() => ref.read(accountRepositoryProvider).signInWithGoogle());
   }
 
-  /// يكمّل بعد أي طريقة دخول: يحدّث الحساب، ويستعيد بيانات الأسرة، ويروح لرمز ولي الأمر.
-  Future<void> _run(Future<ParentAccount> Function() signIn) async {
+  /// يكمّل بعد أي طريقة دخول: يحدّث الحساب، ويروح لرمز ولي الأمر. و[empty]: حساب جديد
+  /// لا أحد فيه بعد.
+  Future<void> _run(Future<ParentAccount> Function() signIn,
+      {bool empty = false}) async {
     final app = ref.app;
     try {
-      final acc = await signIn();
+      await signIn();
       app.invalidate(accountProvider);
       await app.read(accountProvider.future);
-      // جهاز جديد لحساب قديم: نستعيد ملفات الأطفال وتقدّمهم من السحابة.
-      if (acc.uid != null && app.read(firebaseReadyProvider)) {
-        try {
-          await SyncService(uid: acc.uid!, store: app.read(cloudStoreProvider))
-              .pull()
-              .timeout(const Duration(seconds: 10));
-          app.invalidate(childrenProvider);
-        } catch (_) {
-          // بلا إنترنت أو خطأ مؤقت: نكمل محليًا، وتُعاد المحاولة عند التشغيل التالي.
-        }
-      }
-      if (mounted) context.go('/onboarding/pin');
+      final came = app.read(familySyncProvider.future);
+      // هاتف جديد لحساب قديم: ملفات الأطفال وتقدّمهم في السحابة، فينتظرها.
+      final alone = !empty &&
+          app.read(syncServiceProvider) != null &&
+          (await app.read(childRepositoryProvider).all()).isEmpty &&
+          !await came.timeout(const Duration(seconds: 10),
+              onTimeout: () => false);
+      if (!mounted) return;
+      alone ? setState(() => _alone = true) : context.go('/onboarding/pin');
     } on AccountException catch (e) {
       if (mounted) setState(() => _said = Said(e.message));
     } finally {
@@ -121,8 +124,42 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
     }
   }
 
+  /// يصلون وحدهم حين يعود الإنترنت، أو يكمل بدونهم.
+  Widget _withoutThem() {
+    ref.listen(familySyncProvider, (_, now) {
+      if (!now.isLoading && now.value == true) context.go('/onboarding/pin');
+    });
+    return Scaffold(
+      backgroundColor: AppColors.cream,
+      body: LessonBackdrop(
+        child: LanternNote(
+          'لم تصل ملفات أطفالك بعد',
+          line: 'دخلت إلى حسابك. تأكد من اتصال هاتفك بالإنترنت، ثم حاول مرة '
+              'أخرى.',
+          sign: Icons.wifi_off_rounded,
+          button: Column(
+            children: [
+              AgainButton(
+                tapKey: const Key('family_again'),
+                trying: ref.watch(familySyncProvider).isLoading,
+                onTap: () => ref.invalidate(familySyncProvider),
+              ),
+              const SizedBox(height: 12),
+              TextButton(
+                key: const Key('go_on_without'),
+                onPressed: () => context.go('/onboarding/pin'),
+                child: const Text('أكمل الآن بدونها'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    if (_alone) return _withoutThem();
     final repo = ref.watch(accountRepositoryProvider);
     final isReal = repo.isReal;
     InputDecoration deco(String label, {String? hint}) => InputDecoration(

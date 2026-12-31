@@ -1,3 +1,7 @@
+import 'dart:convert';
+
+import 'package:sqflite/sqflite.dart';
+
 import '../db/app_database.dart';
 import '../sync/cloud_id.dart';
 import '../models/child.dart';
@@ -26,6 +30,7 @@ class ChildRepository {
           'birth_year': draft.birthYear,
           'birth_month': draft.birthMonth,
           'band_override': bandOverride?.name,
+          'chosen_at': chosenNow(),
           'cloud_id': newCloudId(),
         }));
   }
@@ -34,15 +39,24 @@ class ChildRepository {
   Future<void> setBand(int id, AgeBand? band, {CourseLevel? level}) =>
       AppDatabase.instance.save((db) => db.update(
             'children',
-            {'band_override': band?.name, 'course_level': level?.key},
+            {
+              'band_override': band?.name,
+              'course_level': level?.key,
+              'chosen_at': chosenNow(),
+            },
             where: 'id = ?',
             whereArgs: [id],
           ));
 
   /// ينقل الطفل لمستوى منهج (بعد ما يخلّص اللي قبله).
-  Future<void> setCourseLevel(int id, CourseLevel level) => AppDatabase.instance
-      .save((db) => db.update('children', {'course_level': level.key},
+  Future<void> setCourseLevel(int id, CourseLevel level) =>
+      AppDatabase.instance.save((db) => db.update(
+          'children', {'course_level': level.key, 'chosen_at': chosenNow()},
           where: 'id = ?', whereArgs: [id]));
+
+  /// وقت ما يُختار للطفل من فئة ومستوى ونتيجة اختبار: يغلب به الأحدث إن اختير له
+  /// على هاتف آخر أيضًا.
+  static String chosenNow() => DateTime.now().toUtc().toIso8601String();
 
   Future<int> completedLessons(int childId) async {
     final db = await AppDatabase.instance.database;
@@ -62,9 +76,32 @@ class ChildRepository {
     return (rows.first['s'] as int?) ?? 0;
   }
 
+  static const _deleted = 'deleted_children';
+
+  /// من حُذفوا من هذا الهاتف، بمعرّفاتهم في السحابة: لا يعيدهم إليه هاتف آخر للأسرة
+  /// ما زالوا عليه.
+  static Future<List<String>> deleted(DatabaseExecutor db) async {
+    final rows =
+        await db.query('settings', where: 'key = ?', whereArgs: [_deleted]);
+    final saved = rows.firstOrNull?['value'] as String?;
+    return saved == null ? const [] : (jsonDecode(saved) as List).cast();
+  }
+
   /// يحذف الطفل وكل بياناته المرتبطة.
   Future<void> delete(int id) =>
       AppDatabase.instance.save((db) => db.transaction((txn) async {
+            final rows = await txn.query('children',
+                columns: ['cloud_id'], where: 'id = ?', whereArgs: [id]);
+            final cloudId = rows.firstOrNull?['cloud_id'] as String?;
+            if (cloudId != null) {
+              await txn.insert(
+                  'settings',
+                  {
+                    'key': _deleted,
+                    'value': jsonEncode([...await deleted(txn), cloudId]),
+                  },
+                  conflictAlgorithm: ConflictAlgorithm.replace);
+            }
             for (final t in [
               'progress',
               'badges',

@@ -7,7 +7,6 @@ import '../../core/widgets/brand_mark.dart';
 import '../../core/widgets/not_read.dart';
 import '../../data/db/app_database.dart';
 import '../../data/providers.dart';
-import '../../data/sync/sync_service.dart';
 
 /// شاشة البداية: تقرر أين يذهب المستخدم حسب ما أُنجز من التسجيل.
 class BootScreen extends ConsumerStatefulWidget {
@@ -44,22 +43,21 @@ class _BootScreenState extends ConsumerState<BootScreen> {
   Future<void> _route() async {
     final app = ref.app;
     final account = await app.read(accountProvider.future);
-    final sync = app.read(syncServiceProvider);
-    if (sync != null) {
-      try {
-        await AppDatabase.quietly(sync.pull)
-            .timeout(const Duration(seconds: 8));
-      } catch (_) {
-        // بلا إنترنت: نكمل بالبيانات المحلية.
-      }
-      SyncService.quietly(sync.pushAll);
-    }
+    // ما فعلته الأسرة على هاتف آخر يصل والتطبيق مفتوح.
+    final family = app.read(familySyncProvider.future);
     final hasPin = await app.read(settingsRepositoryProvider).hasPin();
-    final children = await app.read(childRepositoryProvider).all();
+    final repo = app.read(childRepositoryProvider);
+    var children = await repo.all();
     if (!mounted) return;
 
     if (account == null) return context.go('/welcome');
     if (!hasPin) return context.go('/onboarding/pin');
+    if (children.isEmpty) {
+      // هاتف جديد: أطفال الأسرة في حسابها، ولا بداية بغيرهم.
+      await family.timeout(const Duration(seconds: 8), onTimeout: () => false);
+      children = await repo.all();
+      if (!mounted) return;
+    }
     if (children.isEmpty) return context.go('/onboarding/child');
     if (children.length == 1) {
       ref.read(selectedChildIdProvider.notifier).state = children.first.id;

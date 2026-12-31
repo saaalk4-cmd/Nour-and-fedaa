@@ -54,9 +54,11 @@ class _Account extends Fake implements AccountRepository {
   Future<void> confirmIdentity(String password) => _answer(null);
 }
 
-List<Override> hisAccount([SignInMethod method = SignInMethod.email]) => [
+List<Override> hisAccount(
+        [SignInMethod method = SignInMethod.email, CloudStore? cloud]) =>
+    [
       accountRepositoryProvider.overrideWithValue(_Account(method)),
-      cloudStoreProvider.overrideWithValue(MemoryCloudStore()),
+      cloudStoreProvider.overrideWithValue(cloud ?? MemoryCloudStore()),
     ];
 
 /// يجيب الحساب بعدها بـ[code] من أخطاء Firebase، أو يقبل إن كان فارغًا.
@@ -291,6 +293,34 @@ Future<void> seldomInTheDashboard(WidgetTester t, Look look) async {
   await _press(t, 'reminder_daily');
   expect(find.textContaining('اسمح لبراق بالإشعارات'), findsOneWidget);
   await look('الهاتف يمنع التذكير');
+}
+
+/// حساب الأسرة على الهاتف، ولا إنترنت يصل به إلى ملفات أطفالها.
+class _FarCloud extends MemoryCloudStore {
+  @override
+  Future<List<Map<String, dynamic>>> loadChildren(String uid) async =>
+      throw Exception('unavailable');
+}
+
+List<Override> farFromTheFamily() => [
+      ...hisAccount(SignInMethod.email, _FarCloud()),
+      firebaseReadyProvider.overrideWithValue(true),
+    ];
+
+/// يحذف طفلًا له حساب، ثم يدخل حسابه ولا طفل على الهاتف.
+Future<void> familyNotHere(WidgetTester t, Look look) async {
+  await goTo(t, '/parent/dashboard');
+  await _press(t, 'delete_$child');
+  await look('حذف طفل من حساب الأسرة');
+  await _press(t, 'confirm_delete');
+
+  await goTo(t, '/onboarding/account');
+  await _tap(t, find.text('لدي حساب'));
+  await t.enterText(key('email_field'), 'parent@example.com');
+  await t.enterText(key('password_field'), '123456');
+  await _tap(t, find.text('الدخول'));
+  expect(key('go_on_without'), findsOneWidget);
+  await look('لم تصل ملفات الأطفال');
 }
 
 /// التلاوة بلا إنترنت: تُحمّل، ثم انقطعت، ثم امتلأ الهاتف، ثم اكتملت.

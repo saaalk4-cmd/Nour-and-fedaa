@@ -124,6 +124,7 @@ class ChildReport {
 }
 
 final childReportProvider = screenDataFor<ChildReport, int>((ref, id) async {
+  ref.eachNews();
   final child = await ref.watch(childRepositoryProvider).byId(id);
   if (child == null) throw StateError('الطفل غير موجود');
   final usage = await ref.watch(usageRepositoryProvider).lastDays(id, 7);

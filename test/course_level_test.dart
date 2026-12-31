@@ -155,7 +155,7 @@ void main() {
         nickname: 'م', avatar: 'star', birthYear: 2020, birthMonth: 1));
     await repo.setCourseLevel(id, CourseLevel.nashia);
     final sync = SyncService(uid: 'u1', store: store);
-    await sync.pushChild(id);
+    await sync.pushChild(id, chosen: true);
 
     await _freshDevice();
     await sync.pull();

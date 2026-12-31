@@ -99,6 +99,8 @@ final seldomSeen = [
   const Seldom('a forgotten PIN', 9, pinForgotten, also: hisAccount),
   Seldom('a parent who came with Google', 9, withGoogle,
       also: () => hisAccount(SignInMethod.google)),
+  const Seldom('a family that is not on the phone', 9, familyNotHere,
+      also: farFromTheFamily),
   const Seldom('an age that is not for the app', 9, wrongAge),
   for (final age in [3, 6, 9])
     Seldom('the level asked at age $age', age, levelAsked),

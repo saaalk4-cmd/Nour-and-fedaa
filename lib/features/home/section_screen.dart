@@ -169,10 +169,11 @@ class _Header extends StatelessWidget {
   }
 }
 
-final _doneProvider = screenDataFor<bool, ({int childId, String lessonId})>(
-  (ref, k) =>
-      ref.watch(progressRepositoryProvider).isDone(k.childId, k.lessonId),
-);
+final _doneProvider =
+    screenDataFor<bool, ({int childId, String lessonId})>((ref, k) {
+  ref.eachNews();
+  return ref.watch(progressRepositoryProvider).isDone(k.childId, k.lessonId);
+});
 
 class _LessonList extends ConsumerWidget {
   const _LessonList({

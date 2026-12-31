@@ -25,6 +25,7 @@ class HomeScreen extends ConsumerWidget {
     final child = ref.watch(selectedChildProvider);
     // التحية والسماء وما يُقترح مع اليوم ووقته.
     final part = ref.watch(momentProvider).part;
+    ref.watch(familySyncProvider);
     ref.watch(reminderBootProvider);
     ref.watch(reportsBootProvider);
     ref.watch(contentPauseBootProvider);

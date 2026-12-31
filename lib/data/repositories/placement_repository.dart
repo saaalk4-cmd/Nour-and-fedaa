@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import '../../domain/age_band.dart';
 import '../../domain/level_check.dart';
 import '../db/app_database.dart';
+import 'child_repository.dart';
 import 'lesson_repository.dart';
 
 class PlacementRepository {
@@ -56,6 +57,9 @@ class PlacementRepository {
             await txn.insert('placement',
                 {'child_id': childId, 'track': e.key, 'level': e.value});
           }
+          await txn.update(
+              'children', {'chosen_at': ChildRepository.chosenNow()},
+              where: 'id = ?', whereArgs: [childId]);
         }));
   }
 

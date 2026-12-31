@@ -172,6 +172,8 @@ void main() {
       await openDashboard(t);
       await t.tap(key('delete_$child'));
       await settle(t);
+      expect(
+          find.textContaining('من هذا الهاتف ومن حساب الأسرة'), findsOneWidget);
       await t.tap(key('confirm_delete'));
       app.read(routerProvider).go('/who');
       // أُغلقت اللوحة قبل أن يردّ الحذف.

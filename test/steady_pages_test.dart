@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:buraq/core/router/app_router.dart';
-import 'package:buraq/core/widgets/tactile.dart';
 import 'package:buraq/core/widgets/when_ready.dart';
 import 'package:buraq/data/models/child.dart';
 import 'package:buraq/data/providers.dart';
@@ -12,8 +11,6 @@ import 'package:buraq/domain/lesson.dart';
 import 'package:buraq/domain/occasions.dart';
 import 'package:buraq/domain/prayer_log.dart';
 import 'package:buraq/domain/reminders.dart';
-import 'package:buraq/features/coloring/coloring_screens.dart';
-import 'package:buraq/features/hifz/lantern.dart';
 import 'package:buraq/features/home/home_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -22,33 +19,21 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'helpers/every_screen.dart';
 import 'helpers/months_of_use.dart';
+import 'helpers/shown.dart';
 import 'helpers/whole_app.dart';
 
 typedef _Look = List<(String, int)>;
 typedef _Data = ProviderBase<Object?>;
 
-/// ما يراه الطفل من [w]: كلام بلونه، وصورة، وما يُرسم بقدر.
-String? _shown(Widget w) => switch (w) {
-      RichText(:final text) =>
-        '${text.toPlainText()} ${text.style?.color?.toARGB32().toRadixString(16)}',
-      Image(:final image) => '$image',
-      GlossyBar(:final value) => 'شريط $value',
-      ProgressIndicator(:final value?) => 'مؤشر $value',
-      Switch(:final value) => 'مفتاح $value',
-      SurahLantern(:final glow) => 'فانوس نوره $glow',
-      FillLayer(:final fills) => 'رسمة ألوانها $fills',
-      _ => null,
-    };
-
 /// كل ما على الشاشة، وبُعده عن أعلاها.
 _Look _seen(WidgetTester t) {
   final screen = Offset.zero & t.view.physicalSize;
   return [
-    for (final e in find.byWidgetPredicate((w) => _shown(w) != null).evaluate())
+    for (final e in find.byWidgetPredicate((w) => shown(w) != null).evaluate())
       if (e.renderObject! as RenderBox case final box)
         if (box.localToGlobal(Offset.zero) & box.size case final Rect at
             when at.overlaps(screen))
-          (_shown(e.widget)!, at.top.round()),
+          (shown(e.widget)!, at.top.round()),
   ];
 }
 
@@ -158,6 +143,7 @@ List<String> _unawaited(WidgetTester t) {
     accountProvider,
     childrenProvider,
     contentPauseBootProvider,
+    familySyncProvider,
     offlinePrefetchProvider,
     reminderBootProvider,
     reportsBootProvider,

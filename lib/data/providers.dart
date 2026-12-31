@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
@@ -100,9 +101,10 @@ final accountProvider = FutureProvider<ParentAccount?>(
   (ref) => ref.watch(accountRepositoryProvider).current(),
 );
 
-final childrenProvider = FutureProvider<List<Child>>(
-  (ref) => ref.watch(childRepositoryProvider).all(),
-);
+final childrenProvider = FutureProvider<List<Child>>((ref) {
+  ref.eachNews();
+  return ref.watch(childRepositoryProvider).all();
+});
 
 /// الطفل المختار حاليًا (null = لم يُختر بعد).
 final selectedChildIdProvider = StateProvider<int?>((_) => null);
@@ -110,7 +112,9 @@ final selectedChildIdProvider = StateProvider<int?>((_) => null);
 /// بيانات الطفل المختار. تتجدد كل يوم، ومعها كل ما يُحسب له: عمره وفئته، ومراجعته،
 /// ومناسبة اليوم.
 final selectedChildProvider = FutureProvider<Child?>((ref) async {
-  ref.eachDay();
+  ref
+    ..eachDay()
+    ..eachNews();
   final id = ref.watch(selectedChildIdProvider);
   if (id == null) return null;
   return ref.watch(childRepositoryProvider).byId(id);
@@ -135,9 +139,10 @@ final listeningMinutesProvider = screenData<int>(
 final hasRoomProvider =
     screenData<bool>((ref) => ref.watch(settingsRepositoryProvider).hasRoom());
 
-final sectionStatesProvider = FutureProvider<Map<String, bool>>(
-  (ref) => ref.watch(settingsRepositoryProvider).sectionStates(),
-);
+final sectionStatesProvider = FutureProvider<Map<String, bool>>((ref) {
+  ref.eachNews();
+  return ref.watch(settingsRepositoryProvider).sectionStates();
+});
 
 final contentPauseRepositoryProvider = Provider(
     (ref) => ContentPauseRepository(ref.watch(settingsRepositoryProvider)));
@@ -172,9 +177,10 @@ final childDraftProvider = StateProvider<ChildDraft>((_) => const ChildDraft());
 
 final usageRepositoryProvider = Provider((_) => UsageRepository());
 
-final dailyLimitProvider = FutureProvider<int>(
-  (ref) => ref.watch(settingsRepositoryProvider).dailyLimitMinutes(),
-);
+final dailyLimitProvider = FutureProvider<int>((ref) {
+  ref.eachNews();
+  return ref.watch(settingsRepositoryProvider).dailyLimitMinutes();
+});
 
 /// ثواني استخدام الطفل المختار اليوم (يحدّثها UsageTracker).
 final todaySecondsProvider = StateProvider<int>((_) => 0);
@@ -266,7 +272,9 @@ final bandSurahsProvider =
 
 /// «سماء حفظي» لطفل بعينه: نور كل سورة وختمها، وما يُراجَع منها اليوم.
 final hifzSkyProvider = screenDataFor<HifzSky, int>((ref, childId) async {
-  ref.eachDay();
+  ref
+    ..eachDay()
+    ..eachNews();
   final child = await ref.watch(childRepositoryProvider).byId(childId);
   CourseSession? today;
   if (child != null) {
@@ -321,6 +329,36 @@ final syncServiceProvider = Provider<SyncService?>((ref) {
   final acc = ref.watch(accountProvider).valueOrNull;
   if (acc == null || acc.uid == null) return null;
   return SyncService(uid: acc.uid!, store: ref.watch(cloudStoreProvider));
+});
+
+/// يزيد كلما وصل من السحابة جديد: ما فعلته الأسرة على هاتف آخر.
+final familyNewsProvider = StateProvider((_) => 0);
+
+extension EachNews on Ref {
+  /// لما يُقرأ من بيانات الأسرة: يُعاد حسابه كلما وصل منها جديد، ويبقى ما قبله حتى يصل.
+  void eachNews() => listen(familyNewsProvider, (_, __) => invalidateSelf());
+}
+
+/// يجلب ما فعلته الأسرة على هواتفها الأخرى، ثم يرفع ما على هذا الهاتف وليس في
+/// السحابة: حين يُفتح التطبيق، وحين يعود إليه أحد بعد مدة. ولا ينتظره من يتعلّم. هل
+/// أجابت السحابة؟ إن لم تُجب بقي ما على الهاتف، وتُسأل حين يعود إليه أحد.
+final familySyncProvider = FutureProvider<bool>((ref) async {
+  ref.eachDay();
+  final sync = ref.watch(syncServiceProvider);
+  if (sync == null) return false;
+  final phone = AppLifecycleListener(onShow: () {
+    if (sync.isStale) ref.invalidateSelf();
+  });
+  ref.onDispose(phone.dispose);
+  try {
+    if (await AppDatabase.quietly(sync.pull)) {
+      ref.read(familyNewsProvider.notifier).state++;
+    }
+  } catch (_) {
+    return false;
+  }
+  SyncService.quietly(sync.pushAll);
+  return true;
 });
 
 final quranSourceProvider = Provider<QuranSource>((_) => CachingQuranSource(
@@ -533,15 +571,20 @@ final reminderServiceProvider = Provider((ref) => ReminderService(
 final reminderSettingsProvider = FutureProvider<ReminderSettings>(
     (ref) => ref.watch(settingsRepositoryProvider).reminderSettings());
 
-/// إعادة جدولة التذكيرات عند فتح التطبيق، وكل يوم وهو مفتوح (تُقرأ في الرئيسية).
+/// إعادة جدولة التذكيرات عند فتح التطبيق، وكل يوم وهو مفتوح (تُقرأ في الرئيسية)، ومع
+/// ما تعلّمه الأطفال على هاتف آخر.
 final reminderBootProvider = FutureProvider<void>((ref) async {
-  ref.eachDay();
+  ref
+    ..eachDay()
+    ..eachNews();
   await ref.read(reminderServiceProvider).refresh();
 });
 
 /// تحدّي الأسرة لهذا الأسبوع (null = لا أطفال).
 final familyChallengeProvider = screenData<FamilyChallenge?>((ref) async {
-  ref.eachDay();
+  ref
+    ..eachDay()
+    ..eachNews();
   final kids = await ref.watch(childRepositoryProvider).all();
   if (kids.isEmpty) return null;
   final since = weekStart(DateTime.now());
