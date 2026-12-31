@@ -14,6 +14,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+import 'helpers/fake_pin.dart';
+
 CourseSession _s(int n, List<String> l) =>
     CourseSession(n: n, unit: 1, unitTitle: 'و', lessons: l);
 
@@ -80,6 +82,7 @@ void main() {
     const phone = MethodChannel('dev.fluttercommunity.plus/share');
     final messenger = t.binding.defaultBinaryMessenger;
     String? sent;
+    final pinned = FakeScreenPin();
     messenger.setMockMethodCallHandler(phone, (call) async {
       sent = (call.arguments as Map)['text'] as String?;
       return '';
@@ -96,6 +99,7 @@ void main() {
       overrides: [
         trialSummaryProvider(1).overrideWith((_) async => summary),
         appVersionProvider.overrideWith((_) async => '0.1.455'),
+        screenPinProvider.overrideWithValue(pinned),
       ],
       child: const MaterialApp(
           home: Scaffold(body: TrialSummaryButton(childId: 1))),
@@ -103,6 +107,16 @@ void main() {
     await t.tap(find.byKey(const Key('trial_summary_share')));
     await t.pump();
     expect(sent, summary.toText(version: '0.1.455'));
+
+    // والهاتف مع الطفل لا يفتح تطبيقًا آخر، فيُقال له لماذا.
+    sent = null;
+    pinned.alone = true;
+    await t.tap(find.byKey(const Key('trial_summary_share')));
+    await t.pump();
+    await t.pump(const Duration(seconds: 1));
+    expect(sent, isNull);
+    expect(find.text('استعِد الهاتف من طفلك أولًا، من لوحة ولي الأمر'),
+        findsOneWidget);
   });
 
   group('database', () {

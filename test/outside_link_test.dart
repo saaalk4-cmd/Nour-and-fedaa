@@ -7,6 +7,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'helpers/fake_pin.dart';
+
 const _source = 'https://sunnah.com/bukhari:6224';
 
 class _Settings extends SettingsRepository {
@@ -18,7 +20,7 @@ class _Settings extends SettingsRepository {
 
 /// يلمس «المصدر» ويكتب الرمز، ويعيد الروابط التي وصلت إلى متصفح الهاتف.
 Future<List<String>> _openSource(WidgetTester t,
-    {String pin = '1234', bool browser = true}) async {
+    {String pin = '1234', bool browser = true, bool alone = false}) async {
   final opened = <String>[];
   const channel = MethodChannel('plugins.flutter.io/url_launcher');
   t.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, (c) async {
@@ -31,7 +33,10 @@ Future<List<String>> _openSource(WidgetTester t,
       t.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, null));
 
   await t.pumpWidget(ProviderScope(
-    overrides: [settingsRepositoryProvider.overrideWithValue(_Settings())],
+    overrides: [
+      settingsRepositoryProvider.overrideWithValue(_Settings()),
+      screenPinProvider.overrideWithValue(FakeScreenPin()..alone = alone),
+    ],
     child: MaterialApp(
       home: Scaffold(
         body: Consumer(
@@ -60,6 +65,12 @@ void main() {
   testWidgets('the parent opens a source with the PIN', (t) async {
     expect(await _openSource(t), [_source]);
     expect(noBrowser, findsNothing);
+  });
+
+  testWidgets('the phone is taken back from the child first', (t) async {
+    expect(await _openSource(t, alone: true), isEmpty);
+    expect(find.text('استعِد الهاتف من طفلك أولًا، من لوحة ولي الأمر'),
+        findsOneWidget);
   });
 
   testWidgets('a wrong PIN opens nothing', (t) async {

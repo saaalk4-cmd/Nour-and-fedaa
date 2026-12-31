@@ -29,7 +29,14 @@ Future<bool> askParentPin(
 /// يفتح رابط مصدر بعد رمز ولي الأمر.
 Future<void> openExternalForParent(
     BuildContext context, WidgetRef ref, String url) async {
+  final app = ref.app;
   if (!await askParentPin(context, ref)) return;
+  if (await isWithTheChild(app)) {
+    if (context.mounted) {
+      say(ScaffoldMessenger.of(context), takeItBackFirst);
+    }
+    return;
+  }
   try {
     await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
   } on PlatformException {

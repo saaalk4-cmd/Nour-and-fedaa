@@ -5,10 +5,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/said.dart';
 import '../../core/widgets/tactile.dart';
+import '../../data/providers.dart';
 
 /// مقاس الصورة واحد على كل هاتف، ونقاطها أكثر من شاشة من يستقبلها (1440×1800)،
 /// فتكفي للطباعة أيضًا.
@@ -87,6 +89,11 @@ class _ShareWindowState extends State<_ShareWindow> {
       _why = null;
     });
     try {
+      if (await isWithTheChild(
+          ProviderScope.containerOf(context, listen: false))) {
+        _why = takeItBackFirst;
+        return;
+      }
       await _whole();
       if (!mounted) return; // أُغلقت النافذة قبلها
       final file = await _draw();

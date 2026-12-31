@@ -44,6 +44,12 @@ class TrialSummaryButton extends ConsumerWidget {
       label: const Text('مشاركة ملخص التجربة'),
       onPressed: () async {
         final app = ref.app;
+        if (await isWithTheChild(app)) {
+          if (context.mounted) {
+            say(ScaffoldMessenger.of(context), takeItBackFirst);
+          }
+          return;
+        }
         try {
           final s = await app.read(trialSummaryProvider(childId).future);
           final version = await app.read(appVersionProvider.future);

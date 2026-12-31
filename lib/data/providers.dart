@@ -138,6 +138,18 @@ final listeningMinutesProvider = screenData<int>(
 
 final screenPinProvider = Provider<ScreenPin>((_) => AndroidScreenPin());
 
+/// يُقال لولي الأمر حين يشارك شيئًا أو يفتح رابطًا والهاتف مع الطفل: أندرويد لا يفتح
+/// حينها تطبيقًا آخر، ولا يقول لماذا.
+const takeItBackFirst = 'استعِد الهاتف من طفلك أولًا، من لوحة ولي الأمر';
+
+Future<bool> isWithTheChild(ProviderContainer app) async {
+  try {
+    return await app.read(screenPinProvider).pinned();
+  } on Exception {
+    return false;
+  }
+}
+
 /// هل «براق» وحده على الشاشة الآن؟ أندرويد لا يخبر التطبيق، فيُسأل ما دامت الصفحة
 /// مفتوحة.
 final aloneOnScreenProvider = StreamProvider.autoDispose<bool>((ref) async* {
