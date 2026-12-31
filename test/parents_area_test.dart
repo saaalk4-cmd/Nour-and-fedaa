@@ -94,7 +94,7 @@ void main() {
       await openHome(t);
       for (final path in [
         ...screensForAll(child).where((p) => p.startsWith('/parent/')),
-        '/story/s_kaaba', // مسودة يعاينها المراجع
+        '/story/s_kaaba', // قصة يعاينها المراجع
       ]) {
         await goTo(t, '/home');
         if (path.startsWith('/story/')) await _open(t, '/parent/stories');

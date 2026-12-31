@@ -56,10 +56,10 @@ const _ayahCounts = {
   110: 3,
 };
 
-/// قصص الأنبياء الأولى (ورقة المراجعة 8)، وما بعدها مسودات ورقة المراجعة 16.
+/// قصص الأنبياء الأولى (ورقة المراجعة 8)، وما بعدها من ورقة المراجعة 16.
 const _anbiyaApproved = ['s_ibrahim', 's_musa_baby', 's_nuh', 's_yunus'];
 
-/// أسماء سور المسودات، ليُذكر في مصدر القصة كل سورة أُخذت منها.
+/// أسماء سور قصص الورقة 16، ليُذكر في مصدر القصة كل سورة أُخذت منها.
 const _surahNames = {
   2: 'البقرة',
   3: 'آل عمران',
@@ -301,7 +301,7 @@ void main() {
     }
   });
 
-  test('the new prophet stories are hidden drafts with a basis for each scene',
+  test('the later prophet stories are approved, with a basis for each scene',
       () {
     final stories = [
       for (final s in _assetStories())
@@ -326,13 +326,15 @@ void main() {
         jsonDecode(File('content/drafts/stories/notes.json').readAsStringSync())
             as Map<String, dynamic>;
     for (final s in stories) {
-      // مسودات: لا تصل لأي طفل حتى يوافق المراجع الشرعي.
-      expect(s.contentVerified, isFalse, reason: s.id);
-      expect(s.sourceNote, contains('مسودة بانتظار المراجع الشرعي'),
-          reason: s.id);
+      // وافق عليها المراجع الشرعي كما هي (ورقة المراجعة 16، 30 ديسمبر 2026):
+      // تصل للأطفال والناشئة وحدهم.
+      expect(s.contentVerified, isTrue, reason: s.id);
+      expect(s.sourceNote, contains('ورقة المراجعة 16'), reason: s.id);
+      expect(s.sourceNote, isNot(contains('مسودة')), reason: s.id);
       expect(s.bands, {AgeBand.atfal, AgeBand.nashia}, reason: s.id);
       for (final band in AgeBand.values) {
-        expect(s.visibleFor(band), isFalse, reason: '${s.id}: ${band.name}');
+        expect(s.visibleFor(band), s.bands.contains(band),
+            reason: '${s.id}: ${band.name}');
       }
       expect(s.lesson, isNotEmpty, reason: s.id);
       // المرجع داخل السورة، والسورة مذكورة في مصدر القصة.
@@ -615,10 +617,16 @@ void main() {
       's_seerah_7_khuluq',
     ];
     expect(kids.read().value!.map((s) => s.id), [
+      's_adam',
+      's_ayyub',
+      's_dawud',
       's_dove_ant',
       's_elephant_spring',
       's_ibrahim',
+      's_isa',
+      's_kaaba',
       's_musa_baby',
+      's_musa_sea',
       's_nuh',
       // قصص الصحابة الثماني (ورقة المراجعة 11).
       for (final n in [
@@ -632,15 +640,21 @@ void main() {
         '8_fatima'
       ])
         's_sahaba_$n',
+      's_salih',
       // قصص السيرة السبع، بعد موافقة المراجع (ورقة المراجعة 9).
       ...seerah,
+      's_sulayman_1_naml',
+      's_sulayman_2_hudhud',
       's_tortoise_rabbit',
       's_yunus',
+      's_yusuf_1_bir',
+      's_yusuf_2_misr',
+      's_zakariya',
     ]);
     expect(teens.read().value, isEmpty);
-    // المراجع يرى معها مسودات «قصص الأنبياء» الاثنتي عشرة (ورقة المراجعة 16).
-    expect(all.read().value!.length, 22 + 12);
-    expect(all.read().value!.where((s) => !s.contentVerified), hasLength(12));
+    // لا مسودة تنتظر المراجع.
+    expect(all.read().value!.length, 34);
+    expect(all.read().value!.where((s) => !s.contentVerified), isEmpty);
   });
 
   testWidgets('a drawn tale shows its pictures and ends with its lesson',
@@ -695,7 +709,7 @@ void main() {
       ),
     ));
     await _settle(t);
-    expect(find.text('قصص مصوّرة (22)'), findsOneWidget);
+    expect(find.text('قصص مصوّرة (34)'), findsOneWidget);
     expect(
         find.descendant(
             of: find.byKey(const Key('stories_fan')),
@@ -716,8 +730,25 @@ void main() {
     // وقصص الأنبياء والسيرة والصحابة بلا رسوم فغلافها أيقونة.
     const drawn = {'s_dove_ant', 's_elephant_spring', 's_tortoise_rabbit'};
     final sections = {
-      // بترتيب القصص المشهور لا بترتيب الملفات، وبلا المسودات.
-      StoryCollection.anbiya: ['s_nuh', 's_ibrahim', 's_musa_baby', 's_yunus'],
+      // بترتيب القصص المشهور لا بترتيب الملفات.
+      StoryCollection.anbiya: [
+        's_adam',
+        's_nuh',
+        's_salih',
+        's_ibrahim',
+        's_kaaba',
+        's_yusuf_1_bir',
+        's_yusuf_2_misr',
+        's_ayyub',
+        's_musa_baby',
+        's_musa_sea',
+        's_dawud',
+        's_sulayman_1_naml',
+        's_sulayman_2_hudhud',
+        's_yunus',
+        's_zakariya',
+        's_isa',
+      ],
       // قصص السيرة السبع، ثم قصص الصحابة الثماني في قسمها.
       StoryCollection.seerah: [
         for (final n in [
@@ -889,8 +920,8 @@ void main() {
       for (final s in _assetStories())
         if (s.contentVerified) s,
     ];
-    expect(approved, hasLength(22));
-    // قصص سيرة وصحابة معتمدة تنتظر رصيد ElevenLabs الجديد (12 يناير 2027)
+    expect(approved, hasLength(34));
+    // قصص معتمدة تنتظر رصيد ElevenLabs الجديد (12 يناير 2027)
     // لصوت راويها، وتُقرأ حتى ذلك الحين بلا راوٍ. تُحذف من هنا حين يُربط صوتها.
     const waitingForVoice = {
       's_seerah_3_iqra',
@@ -906,6 +937,18 @@ void main() {
       's_sahaba_6_huraira',
       's_sahaba_7_abu_bakr',
       's_sahaba_8_fatima',
+      's_adam',
+      's_salih',
+      's_kaaba',
+      's_yusuf_1_bir',
+      's_yusuf_2_misr',
+      's_ayyub',
+      's_musa_sea',
+      's_dawud',
+      's_sulayman_1_naml',
+      's_sulayman_2_hudhud',
+      's_zakariya',
+      's_isa',
     };
     for (final s in approved) {
       if (waitingForVoice.contains(s.id)) {
@@ -967,8 +1010,8 @@ void main() {
               child: StoryScreen(storyId: state.pathParameters['id']!))),
     ]);
     addTearDown(router.dispose);
-    // قرأ قصة إبراهيم عليه السلام من قبل، فالتالية بعد نوح عليه السلام هي موسى.
-    settings.data[StoryShelf.key(1)] = const StoryShelf(['s_ibrahim']).encode();
+    // قرأ قصة صالح عليه السلام من قبل، فالتالية بعد نوح هي إبراهيم عليهما السلام.
+    settings.data[StoryShelf.key(1)] = const StoryShelf(['s_salih']).encode();
     await t.pumpWidget(ProviderScope(
       overrides: [
         settingsRepositoryProvider.overrideWithValue(settings),
@@ -995,18 +1038,18 @@ void main() {
     expect(find.text('انتهت القصة'), findsOneWidget);
     expect(
         t.widget<WholeWords>(find.byKey(const Key('story_next_up_title'))).text,
-        'موسى عليه السلام في النهر');
+        'إبراهيم عليه السلام والنار');
     expect(StoryShelf.decode(settings.data[StoryShelf.key(1)]).done,
-        ['s_ibrahim', 's_nuh']);
+        ['s_salih', 's_nuh']);
     await t.ensureVisible(card);
     await _settle(t);
     await t.tap(card);
     await _settle(t);
     // فُتحت القصة التالية من أولها مكان القديمة.
-    expect(find.widgetWithText(AppBar, 'موسى عليه السلام في النهر'),
+    expect(find.widgetWithText(AppBar, 'إبراهيم عليه السلام والنار'),
         findsOneWidget);
     expect(
-        t.widget<Text>(find.byKey(const Key('story_counter'))).data, '1 من 8');
+        t.widget<Text>(find.byKey(const Key('story_counter'))).data, '1 من 7');
     // والرجوع منها للرف مباشرة، لا للقصة التي انتهت.
     router.pop();
     await _settle(t);
@@ -1108,7 +1151,7 @@ void main() {
     await _settle(t);
     // الحكايات آخر الأقسام: ننزل إليها.
     await t.scrollUntilVisible(
-        find.byKey(const Key('story_s_elephant_spring')), 120);
+        find.byKey(const Key('story_s_elephant_spring')), 300);
     expect(find.byKey(const Key('story_read_s_dove_ant')), findsOneWidget);
     expect(find.byKey(const Key('story_read_s_elephant_spring')), findsNothing);
     expect(find.bySemanticsLabel(RegExp('قرأتها')), findsOneWidget);

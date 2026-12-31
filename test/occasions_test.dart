@@ -341,6 +341,7 @@ void main() {
       expect(find.byKey(const Key('occasion_card')), findsNothing);
     });
 
+    // القصتان من ورقة المراجعة 16.
     testWidgets('Ashura links its approved story for the child', (t) async {
       OccasionCalendar.now = () => DateTime(2027, 6, 15, 9);
       await pump(t, occasions: _all());
@@ -349,7 +350,17 @@ void main() {
       expect(find.text('اليوم · 10 محرّم'), findsOneWidget);
       await tap(t, 'open_occasion');
       await tap(t, 'occasion_story');
-      expect(find.text('story s_musa_baby'), findsOneWidget);
+      expect(find.text('story s_musa_sea'), findsOneWidget);
+    });
+
+    testWidgets('and so do the ten days of Dhul Hijja', (t) async {
+      OccasionCalendar.now = () => DateTime(2027, 5, 10, 9);
+      await pump(t, occasions: _all());
+      await settle(t, find.byKey(const Key('occasion_card')));
+      expect(find.text('العشر الأوائل من ذي الحجة'), findsOneWidget);
+      await tap(t, 'open_occasion');
+      await tap(t, 'occasion_story');
+      expect(find.text('story s_kaaba'), findsOneWidget);
     });
 
     testWidgets('the parent picks the Hijri date of their country', (t) async {

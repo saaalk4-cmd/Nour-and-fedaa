@@ -9,9 +9,11 @@ import 'package:go_router/go_router.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/celebration.dart';
 import '../../core/widgets/from_the_start.dart';
+import '../../core/widgets/more_below.dart';
 import '../../core/widgets/not_read.dart';
 import '../../core/widgets/page_turner.dart';
 import '../../core/widgets/paused_content.dart';
+import '../../core/widgets/picture_and_words.dart';
 import '../../core/widgets/read_along_text.dart';
 import '../../core/widgets/sound_ring.dart';
 import '../../core/widgets/speak_button.dart';
@@ -330,7 +332,7 @@ class _StoryCard extends StatelessWidget {
             Text(story.title, style: _title),
             Text('${displayDigits(story.scenes.length)} مشاهد',
                 style: _count.copyWith(
-                    color: AppColors.navy.withValues(alpha: 0.6))),
+                    color: AppColors.navy.withValues(alpha: 0.7))),
           ],
         ),
       );
@@ -457,6 +459,10 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
   bool? _readAloud;
   bool _started = false;
 
+  /// طال انتظار آية الصفحة الأولى: تفتح القصة بدونها.
+  bool _verseIsLate = false;
+  Timer? _patience;
+
   /// الطفل الذي يقرأ (null = لا طفل مختار، كمعاينة المراجع).
   Child? _kid;
   late final LessonAudio _audio;
@@ -483,6 +489,7 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
 
   @override
   void dispose() {
+    _patience?.cancel();
     _progress?.cancel();
     _audio.stop();
     _quran.stop();
@@ -564,6 +571,7 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
       _page = i;
       _resumed = false;
     });
+    _askForVerses(s);
     final end = i == s.scenes.length;
     if (end) _finish(s);
     if (s.contentVerified) {
@@ -587,27 +595,55 @@ class _StoryScreenState extends ConsumerState<StoryScreen> {
     }
   }
 
+  /// آيات القصة كلها تُطلب من أولها، فلا تنتظر صفحةٌ آيتها، وتبقى لمن انقطع عنه
+  /// الإنترنت بعدها. وما لم يصل يُطلب من جديد مع كل صفحة.
+  void _askForVerses(Story s) {
+    final surahs = {
+      for (final scene in s.scenes)
+        if (scene.ayah case final at?) at.surah,
+    };
+    for (final n in surahs) {
+      final surah = surahProvider(n);
+      if (ref.read(surah) case AsyncValue(hasError: true, isLoading: false)) {
+        ref.invalidate(surah);
+      }
+      ref.read(surah);
+    }
+  }
+
   /// أول مرة تتوفر فيها القصة وفئة الطفل وموضعه منها: نقرر «اقرأ لي» ونقرأ له
   /// الصفحة.
   void _startOnce(Story s, AsyncValue<Child?> child) {
     if (_started) return;
+    if (_patience == null) {
+      _patience =
+          Timer(WhenReady.usual, () => setState(() => _verseIsLate = true));
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _askForVerses(s);
+      });
+    }
     final kept = ref.watch(savedForChildProvider(Halfway.key));
     if (child.isLoading || kept.isLoading) return;
-    _started = true;
     final left = Halfway.decode(kept.valueOrNull?.$2, DateTime.now())
         .of(Halfway.story(s.id));
-    if (left != null && left.step < s.scenes.length) {
-      _page = left.step;
-      _resumed = true;
+    final resumed = left != null && left.step < s.scenes.length;
+    final page = resumed ? left.step : 0;
+    // آيتها محفوظة على الهاتف غالبًا، وتُقرأ في لحظة: تفتح الصفحة وهي فيها،
+    // وتنتظر الآتية من الإنترنت قليلًا كما تنتظر كل صفحة.
+    if (s.scenes[page].ayah case final at?
+        when !_verseIsLate && ref.watch(surahProvider(at.surah)).isLoading) {
+      return;
     }
+    _patience?.cancel();
+    _started = true;
+    _page = page;
+    _resumed = resumed;
     final band = child.valueOrNull?.band();
     _readAloud =
         s.narrated && (band == null || band.index <= AgeBand.atfal.index);
-    if (_readAloud!) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) _say(s, _page);
-      });
-    }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _readAloud!) _say(s, _page);
+    });
   }
 
   @override
@@ -827,7 +863,7 @@ class _PageDots extends StatelessWidget {
       );
 }
 
-class _SceneView extends StatelessWidget {
+class _SceneView extends ConsumerStatefulWidget {
   const _SceneView({
     required this.scene,
     required this.index,
@@ -853,14 +889,32 @@ class _SceneView extends StatelessWidget {
   final Future<void> Function() beforeAyah;
 
   @override
+  ConsumerState<_SceneView> createState() => _SceneViewState();
+}
+
+class _SceneViewState extends ConsumerState<_SceneView> {
+  /// ارتفاع اللوحة حين لا يزاحمها الكلام، وأصغر ما تبقى به واضحة.
+  static const _most = 230.0, _least = 120.0;
+
+  /// كلام الصفحة كله معروف حين فُتحت. والآية التي تصل بعدها لا تحرّك ما يقرؤه
+  /// الطفل: تبقى اللوحة صغيرة من أول لحظة.
+  bool? _known;
+
+  @override
   Widget build(BuildContext context) {
+    final scene = widget.scene, index = widget.index;
+    final known = _known ??= switch (scene.ayah) {
+      final at? => ref.watch(surahProvider(at.surah)).hasValue,
+      null => true,
+    };
+    final drawn = scene.image != null;
     final picture = Stack(
-      // passthrough: اللوحة تملأ العرض كما في العمود (لا تنكمش على محتواها).
+      // passthrough: اللوحة تملأ ما يُعطى لها (لا تنكمش على محتواها).
       fit: StackFit.passthrough,
       clipBehavior: Clip.none,
       children: [
-        _picture(),
-        if (onSpeak != null)
+        drawn ? _drawing() : _panel(),
+        if (widget.onSpeak != null)
           PositionedDirectional(
             end: 10,
             bottom: 10,
@@ -868,12 +922,13 @@ class _SceneView extends StatelessWidget {
               key: Key('story_speak_$index'),
               label: 'اسمع الراوي',
               size: 26,
-              onTap: onSpeak!,
+              onTap: widget.onSpeak!,
             ),
           ),
       ],
     );
-    final words = [
+    final words =
+        Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       if (scene.narration != null)
         // السرد على ورقة بيضاء كصفحة كتاب.
         Container(
@@ -891,7 +946,7 @@ class _SceneView extends StatelessWidget {
           ),
           child: ReadAlongText(scene.narration!,
               key: Key('story_text_$index'),
-              word: word,
+              word: widget.word,
               style: const TextStyle(
                   color: _ink,
                   fontSize: 22,
@@ -900,11 +955,12 @@ class _SceneView extends StatelessWidget {
         ),
       if (scene.narration != null && scene.ayah != null)
         const SizedBox(height: 16),
-      if (scene.ayah != null) _AyahBox(at: scene.ayah!, before: beforeAyah),
-    ];
+      if (scene.ayah != null)
+        _AyahBox(at: scene.ayah!, before: widget.beforeAyah),
+    ]);
     return LayoutBuilder(builder: (context, box) {
       // تابلت صغير بالعرض: الصورة بجانب الكلام كصفحتي كتاب، فلا يختفي تحتها.
-      if (words.isNotEmpty && box.maxWidth > 520 && box.maxHeight < 460) {
+      if (box.maxWidth > 520 && box.maxHeight < 460) {
         return Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Row(
@@ -912,40 +968,39 @@ class _SceneView extends StatelessWidget {
             children: [
               Expanded(
                 child: Padding(
-                    padding: const EdgeInsets.only(top: 8), child: picture),
+                    padding: const EdgeInsets.only(top: 8),
+                    child:
+                        SizedBox(height: drawn ? null : _most, child: picture)),
               ),
               const SizedBox(width: 16),
               Expanded(
-                child: SingleChildScrollView(
-                  key: Key('story_scene_$index'),
-                  padding: const EdgeInsets.symmetric(vertical: 8),
-                  child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: words),
+                child: MoreBelow(
+                  child: SingleChildScrollView(
+                    key: Key('story_scene_$index'),
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    child: words,
+                  ),
                 ),
               ),
             ],
           ),
         );
       }
-      return SingleChildScrollView(
-        key: Key('story_scene_$index'),
-        padding: const EdgeInsets.fromLTRB(20, 8, 20, 8),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            picture,
-            if (words.isNotEmpty) const SizedBox(height: 16),
-            ...words,
-          ],
-        ),
+      const padding = EdgeInsets.fromLTRB(20, 8, 20, 8);
+      // الرسمة من القصة نفسها، فلا تصغر.
+      final whole = drawn ? (box.maxWidth - padding.horizontal) * 3 / 4 : _most;
+      return PictureAndWords(
+        page: Key('story_scene_$index'),
+        padding: padding,
+        least: drawn ? whole : _least,
+        most: drawn || known ? whole : _least,
+        picture: picture,
+        words: words,
       );
     });
   }
 
-  Widget _picture() {
-    if (scene.image != null) {
-      return AspectRatio(
+  Widget _drawing() => AspectRatio(
         aspectRatio: 4 / 3,
         child: Container(
           decoration: BoxDecoration(
@@ -954,15 +1009,16 @@ class _SceneView extends StatelessWidget {
           ),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(29),
-            child: Image.asset(scene.image!,
-                key: Key('story_image_$index'), fit: BoxFit.cover),
+            child: Image.asset(widget.scene.image!,
+                key: Key('story_image_${widget.index}'), fit: BoxFit.cover),
           ),
         ),
       );
-    }
+
+  Widget _panel() {
+    final palette = widget.palette;
     return Container(
-      key: Key('story_panel_$index'),
-      height: 230,
+      key: Key('story_panel_${widget.index}'),
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         gradient: LinearGradient(
@@ -984,16 +1040,20 @@ class _SceneView extends StatelessWidget {
         children: [
           Positioned(top: -30, right: -20, child: _glow(130, 0.16)),
           Positioned(bottom: -40, left: -30, child: _glow(150, 0.12)),
-          Container(
-            padding: const EdgeInsets.all(18),
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              gradient: RadialGradient(colors: [
-                Colors.white.withValues(alpha: 0.55),
-                Colors.white.withValues(alpha: 0),
-              ]),
+          // الرمز يصغر مع لوحته.
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Container(
+              padding: const EdgeInsets.all(18),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: RadialGradient(colors: [
+                  Colors.white.withValues(alpha: 0.55),
+                  Colors.white.withValues(alpha: 0),
+                ]),
+              ),
+              child: PopIn(child: EmojiOrText(widget.scene.emoji, size: 110)),
             ),
-            child: PopIn(child: EmojiOrText(scene.emoji, size: 110)),
           ),
         ],
       ),
@@ -1150,13 +1210,18 @@ class _EndView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      key: const Key('story_end'),
-      padding: const EdgeInsets.all(24),
-      child: Column(
+    return PictureAndWords(
+      page: const Key('story_end'),
+      padding: const EdgeInsets.fromLTRB(24, 16, 24, 16),
+      least: 96,
+      most: 170,
+      gap: 12,
+      picture: const Center(
+        child: ConfettiBurst(
+            child: FittedBox(child: Mascot(size: 170, pose: MascotPose.clap))),
+      ),
+      words: Column(
         children: [
-          const ConfettiBurst(child: Mascot(size: 170, pose: MascotPose.clap)),
-          const SizedBox(height: 12),
           const Text('انتهت القصة',
               style: TextStyle(
                   color: _ink, fontSize: 26, fontWeight: FontWeight.w800)),
