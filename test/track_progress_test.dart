@@ -183,9 +183,9 @@ void main() {
 
   group('the extra lesson', () {
     test('goes on to the sections inside a section', () async {
-      // أتمّ الأقسام الستة: بقي ما بداخلها، التجويد والتدبّر والفقه.
+      // أتمّ الأقسام الستة: بقي ما بداخلها، التجويد والتدبّر والفقه وأسماء الله.
       final main = _ids('nashia', SectionIds.all.toSet());
-      final inside = _ids('nashia', {'tajweed', 'tadabbur', 'fiqh'});
+      final inside = _ids('nashia', {'tajweed', 'tadabbur', 'fiqh', 'asma'});
       final (c, id) = await kid(9, main);
       final next = await c.read(nextLessonProvider.future);
       expect(

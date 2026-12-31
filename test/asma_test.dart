@@ -217,8 +217,8 @@ void main() {
     });
   });
 
-  group('the drafts waiting for review sheet 17', () {
-    const folder = 'content/drafts/asma';
+  group('the lessons approved in review sheet 17', () {
+    const folder = 'assets/content/lessons';
     final files = [
       for (final f in Directory(folder).listSync().whereType<File>())
         if (f.uri.pathSegments.last.startsWith('as_')) f
@@ -229,9 +229,9 @@ void main() {
       for (final f in files) Lesson.fromJsonString(f.readAsStringSync())
     ];
     final verses = VerseMeanings.fromJsonString(
-        File('$folder/tafsir_ayat.json').readAsStringSync());
+        File('assets/content/tafsir/ayat.json').readAsStringSync());
 
-    /// المعنى كما سيعرضه التطبيق: من ملف السورة، وإلا فمن الآيات المفردة.
+    /// المعنى كما يعرضه التطبيق: من ملف السورة، وإلا فمن الآيات المفردة.
     AyahTafsir? meaningOf(int surah, int ayah) {
       final whole = File('assets/content/tafsir/$surah.json');
       return whole.existsSync()
@@ -240,26 +240,42 @@ void main() {
           : verses.of(surah, ayah);
     }
 
-    test('twelve lessons for each age, all outside the app', () async {
+    test('twelve approved lessons for each age, and no drafts left', () {
       expect([
         for (final l in lessons) l.id
       ], [
         for (final p in ['m', 'n'])
           for (var i = 1; i <= 12; i++) 'as_${p}_${'$i'.padLeft(2, '0')}',
       ]);
+      // انتقلت من content/drafts/asma بعد موافقة المراجع، فلا مسودة باقية.
+      final left = Directory('content/drafts/asma');
+      expect(left.existsSync() && left.listSync().isNotEmpty, isFalse);
       for (final f in files) {
         final j = read(f);
-        // مسودة لم يراجعها الشيخ بعد: لا تصل للأطفال.
-        expect(j['content_verified'], isFalse, reason: f.path);
-        expect(j['source_note'], contains('مسودة'));
+        // وافق عليها المراجع الشرعي كما هي (ورقة المراجعة 17، 31 ديسمبر 2026).
+        expect(j['content_verified'], isTrue, reason: f.path);
+        expect(j['source_note'], isNot(contains('مسودة')));
         expect(j['source_note'], contains('ورقة المراجعة 17'));
         expect(j['source_note'], contains('التفسير الميسّر'));
       }
-      for (final band in AgeBand.values) {
-        expect(
-            await LessonRepository().bySection(SectionIds.asma, band), isEmpty);
+    });
+
+    test('the app lists them in «أسماء الله الحسنى» for 8-14 only', () async {
+      final repo = LessonRepository();
+      for (final (band, p) in [
+        (AgeBand.nashia, 'n'),
+        (AgeBand.murahiqun, 'm'),
+      ]) {
+        final ls = await repo.bySection(SectionIds.asma, band);
+        expect([
+          for (final l in ls) l.id
+        ], [
+          for (var i = 1; i <= 12; i++) 'as_${p}_${'$i'.padLeft(2, '0')}',
+        ]);
       }
-      expect(File('assets/content/tafsir/ayat.json').existsSync(), isFalse);
+      for (final band in [AgeBand.buraem, AgeBand.atfal]) {
+        expect(await repo.bySection(SectionIds.asma, band), isEmpty);
+      }
     });
 
     test('each is a lesson the app can show', () {

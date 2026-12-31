@@ -18,8 +18,9 @@
 - أسئلة العمل عن سلوكنا نحن، وخياراتها الخاطئة سلوك خاطئ لا كلام عن الله.
 - لا نقول إن هذه هي الأسماء التسعة والتسعون: هي أسماء نتعلّمها من القرآن.
 
-LESSONS مسودات تنتظر المراجع الشرعي (ورقة المراجعة 17)، وتُكتب خارج التطبيق في
-content/drafts/asma. موضع الإجابة الصحيحة يُحسب من نص السؤال (placed في gen_fiqh.py).
+LESSONS وافق عليها المراجع الشرعي كما هي (ورقة المراجعة 17، 31 ديسمبر 2026)، وتُكتب
+في assets/content/lessons، فأي تغيير في الشرح أو الأسئلة يُعرض عليه قبل أن يصل للأطفال.
+موضع الإجابة الصحيحة يُحسب من نص السؤال (placed في gen_fiqh.py).
 """
 import json, os, sys
 
@@ -30,14 +31,14 @@ from gen_tadabbur import ayah, write  # noqa: E402
 from tajweed_check import surah  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, 'content/drafts/asma')
-MEANINGS_OUT = os.path.join(OUT, 'tafsir_ayat.json')
+OUT = os.path.join(ROOT, 'assets/content/lessons')
 WHOLE = os.path.join(ROOT, 'assets/content/tafsir')
+MEANINGS_OUT = os.path.join(WHOLE, 'ayat.json')
 
 SOURCE = ('أسماء من القرآن، كل اسم بآيته من المصحف بالمرجع (Tanzil عبر AlQuran Cloud) بتلاوة الشيخ '
           'محمد أيوب، ومعنى الآية من «التفسير الميسّر» (مجمع الملك فهد لطباعة المصحف الشريف) بنصه، '
-          'وشرحها مأخوذ منه، والأحاديث من صحيح البخاري. مسودة تنتظر المراجع الشرعي (ورقة '
-          'المراجعة 17).')
+          'وشرحها مأخوذ منه، والأحاديث من صحيح البخاري. الشرح والأسئلة روجعت شرعيًا ووُوفق '
+          'عليها (ورقة المراجعة 17، 31 ديسمبر 2026، بتأكيد صاحب المشروع).')
 
 # الاسم: (معناه في الأسئلة، ومعناه القصير في لعبة التوصيل)، من التفسير الميسّر لآيته.
 NAMES = {
@@ -330,7 +331,7 @@ def verse_meanings():
 
 def main():
     write(OUT, [(num, title, sub, icon, steps) for num, title, sub, icon, _, steps in LESSONS],
-          1, SOURCE, False, prefix='as', section='asma')
+          1, SOURCE, True, prefix='as', section='asma')
     m = verse_meanings()
     with open(MEANINGS_OUT, 'w', encoding='utf-8') as f:
         f.write(json.dumps(m, ensure_ascii=False, indent=1) + '\n')
