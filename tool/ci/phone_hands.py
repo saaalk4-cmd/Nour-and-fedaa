@@ -58,7 +58,7 @@ from datetime import datetime, timedelta
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
-from screen import bars
+from screen import Icon, bars, contrast
 
 APP = 'com.buraq.buraq'
 API = int(os.environ.get('API') or 99)
@@ -131,17 +131,20 @@ def shot(name: str) -> str:
 # The dark buttons are a solid grey: 5 on our light pages, and 3.3 on a night one,
 # where white ones were asked for.
 LEAST = {'left': 3, 'right': 3, 'buttons': 4}
+_seen: dict[str, Icon] = {}
 _faint: list[str] = []
 
 
 def _bars() -> str:
     """The phone's clock, battery and home button on this page, and those lost on it."""
-    seen = bars(density())
-    _faint[:] = [name for name, icon in seen.items() if icon.contrast < LEAST[name]]
-    return ', '.join(f'{name} {icon}' for name, icon in seen.items())
+    _seen.update(bars(density()))
+    _faint[:] = [name for name, icon in _seen.items() if icon.contrast < LEAST[name]]
+    return ', '.join(f'{name} {icon}' for name, icon in _seen.items())
 
 
 lost: list[str] = []
+# Pages whose buttons are faint by the launcher's own doing.
+launchers: list[str] = []
 
 
 def page(name: str, foot: str) -> str:
@@ -149,9 +152,15 @@ def page(name: str, foot: str) -> str:
 
     With the three buttons the app sees 48 dp of them over its foot, and before
     Android 10 none: there they are under it. Nor on 10 itself while the keyboard
-    is open: there Flutter counts them as a part of the keyboard.
+    is open: there Flutter counts them as a part of the keyboard. And whatever the
+    Android, they then stand on the phone's keyboard, in its colors and not ours.
     """
     said = shot(name)
+    if 'buttons' in _faint and name == 'keyboard':
+        _faint.remove('buttons')
+    if 'buttons' in _faint and _launchers_color():
+        _faint.remove('buttons')
+        launchers.append(name)
     if _faint:
         lost.append(f'{", ".join(_faint)} on {name}')
     if int(foot) != (48 if API > 29 or API == 29 and name != 'keyboard' else 0):
@@ -166,22 +175,27 @@ def _asked() -> str:
     light = phone('dumpsys activity service com.android.systemui/.SystemUIService '
                   'LightBarController | grep -iE "nav|appearance" | head -12 || true')
     mode = phone('settings get secure navigation_mode; getprop qemu.hw.mainkeys')
-    return ' | '.join(' '.join(part.split()) for part in (window, light, mode)) + _whose()
+    return ' | '.join(' '.join(part.split()) for part in (window, light, mode))
 
 
-def _whose() -> str:
-    """Who draws the three buttons: System UI, or from Android 15 on the launcher."""
-    if API != 35:
-        return ''
-    asked = (
-        'getprop ro.build.fingerprint',
-        'dumpsys window windows | grep -E "^  Window #" | cut -c1-120',
-        'cmd overlay list | grep navbar',
-        'aflags list 2> /dev/null | grep -iE "taskbar|navbar|nav_bar" | cut -c1-140',
-        'dumpsys activity service TouchInteractionService | '
-        'grep -iE "nav|taskbar|color|dark" | head -90 | cut -c1-170',
-    )
-    return '\n' + '\n'.join(f'--- {ask}\n{phone(ask + " || true")}' for ask in asked)
+def _launchers_color() -> bool:
+    """Whether the buttons are faint in a color that no app can change.
+
+    From Android 15 on the launcher draws the three buttons, not System UI. The one
+    in the emulator's Android 15 (AE3A.240806.043) is told what the page asks for,
+    0 for white buttons and 1 for dark ones, and draws a dark grey of its own in the
+    place of both. There the page answers for what it asked: that must be clear.
+    """
+    told = dict(re.findall(r'(m\w*NavButton\w*)=([\d.]+)', phone(
+        'dumpsys activity service TouchInteractionService | grep NavButton || true')))
+    if any(float(told.get(own, 0)) < 1 for own in (
+            'mOnTaskbarBackgroundNavButtonColorOverride',
+            'mOnBackgroundNavButtonColorOverrideMultiplier')):
+        return False
+    behind = tuple(bytes.fromhex(_seen['buttons'].behind))
+    dark = tuple(int(c * .4) for c in behind)  # black, 60% of it
+    asked = dark if float(told['mTaskbarNavButtonDarkIntensity']) > .5 else (255,) * 3
+    return contrast(asked, behind) >= LEAST['buttons']
 
 
 opened: list[bool] = []
@@ -512,6 +526,7 @@ class Hands(BaseHTTPRequestHandler):
 def walk(server: HTTPServer) -> str:
     opened.clear()
     lost.clear()
+    launchers.clear()
     server.verdict = ''
     open_app()
     server.heard = time.monotonic()
@@ -533,6 +548,9 @@ def walk(server: HTTPServer) -> str:
             server.heard = time.monotonic()
         elif not phone(f'pidof {APP} || true'):
             server.verdict = 'the app is gone'
+    if launchers:
+        print("::warning::the phone's launcher draws the three buttons in a color of its "
+              f'own, faint on {", ".join(launchers)}. The app asked for a clear one there')
     if server.verdict == 'passed' and lost:
         server.verdict = f"the phone's own icons are lost: {'; '.join(lost)}"
     return server.verdict

@@ -45,6 +45,11 @@ def light(color: tuple[int, int, int]) -> float:
     return .2126 * r + .7152 * g + .0722 * b
 
 
+def contrast(one: tuple[int, int, int], other: tuple[int, int, int]) -> float:
+    dark, bright = sorted((light(one) + .05, light(other) + .05))
+    return bright / dark
+
+
 class Icon(NamedTuple):
     """What stands on a part of the screen: its color, and its contrast with the rest."""
 
@@ -59,12 +64,10 @@ class Icon(NamedTuple):
 def clear(dots: list[tuple[int, int, int]]) -> Icon:
     """What stands on [dots]: whatever is not the color most of them have."""
     behind = Counter(dots).most_common(1)[0][0]
-    of = light(behind) + .05
-    all_ = sorted((max(of, light(dot) + .05) / min(of, light(dot) + .05), dot)
-                  for dot in dots)
+    all_ = sorted((contrast(dot, behind), dot) for dot in dots)
     # An icon covers more than one dot in a hundred of its place, a stray star less.
-    contrast, color = all_[-len(all_) // 100]
-    return Icon(contrast, bytes(color).hex(), bytes(behind).hex())
+    much, color = all_[-len(all_) // 100]
+    return Icon(much, bytes(color).hex(), bytes(behind).hex())
 
 
 def bars(density: int) -> dict[str, Icon]:
