@@ -39,7 +39,9 @@ Future<String> outside(String what, {int seconds = 70}) async {
 
 Future<void> shot(WidgetTester t, String name) async {
   await wait(t, 1200);
-  await outside('shot/$name');
+  // ما يراه التطبيق من أزرار الهاتف فوق أسفله.
+  final foot = t.view.viewPadding.bottom / t.view.devicePixelRatio;
+  await outside('shot/$name/${foot.round()}');
 }
 
 /// كل كلام على الشاشة الآن، ليُعرف من السجل أين توقفت الرحلة.

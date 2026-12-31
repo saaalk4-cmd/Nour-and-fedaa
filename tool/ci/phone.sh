@@ -56,8 +56,11 @@ start() {
   timeout 420 adb wait-for-device
   timeout 420 adb shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
   if [ "$api" -ge 30 ]; then
-    # أزرار الرجوع والرئيسية الثلاثة تأخذ من أسفل الشاشة أكثر من الإيماءات.
-    phone cmd overlay enable com.android.internal.systemui.navbar.threebutton
+    # أزرار الرجوع والرئيسية الثلاثة تأخذ من أسفل الشاشة أكثر من الإيماءات. وهي
+    # بدلها لا معها: إن بقيت الإيماءات مفعّلة كان ارتفاع الشريط ارتفاعها.
+    phone cmd overlay list | grep navbar || true
+    phone cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.threebutton
+    phone cmd overlay list | grep navbar || true
   else
     # المحاكي القديم ينام معالجه مع شاشته فلا يرد على شيء، والهاتف الحقيقي لا
     # يفعلها وهو على كابل. تنطفئ الشاشة كعادتها ويبقى المعالج.

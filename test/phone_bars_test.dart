@@ -22,6 +22,15 @@ void main() {
         screen: const Size(360, 760), shows: find.byType(HomeScreen));
   }
 
+  /// كم من الضوء في منتصف الشاشة فوق أسفلها بهذا القدر.
+  Future<double Function(double up)> foot(WidgetTester t) async {
+    final seen = await photo(t);
+    final tall = t.view.physicalSize.height;
+    return (up) =>
+        seen[((tall - up) * 2).round() * seen.width + seen.width ~/ 2]
+            .computeLuminance();
+  }
+
   testWidgets('the app takes the whole screen, from edge to edge', (t) async {
     final asked = <Object?>[];
     final phone = TestDefaultBinaryMessengerBinding.instance;
@@ -86,13 +95,34 @@ void main() {
             on: Colors.black, child: ColoredBox(color: Colors.white)),
       ));
       await t.pumpAndSettle();
-      final seen = await photo(t);
-      double light(double up) =>
-          seen[((size.height - up) * 2).round() * seen.width + seen.width ~/ 2]
-              .computeLuminance();
+      final light = await foot(t);
       expect(light(4), lessThan(0.01));
       expect(light(40), lessThan(0.01));
       expect(light(48 + 30), 1);
     });
   }
+
+  // يبدّل صاحب الهاتف بين الإيماءات والأزرار من إعداداته، والصفحة مفتوحة.
+  testWidgets('buttons that come while a page is open have their place too',
+      (t) async {
+    t.view.physicalSize = const Size(360, 760);
+    t.view.devicePixelRatio = 1;
+    t.view.viewPadding = const FakeViewPadding(bottom: 24);
+    addTearDown(t.view.reset);
+    await t.pumpWidget(MaterialApp(
+      builder: (_, page) => EdgeToEdge(child: page!),
+      home: const PhoneBars(
+          on: Colors.black, child: ColoredBox(color: Colors.white)),
+    ));
+    await t.pumpAndSettle();
+    expect((await foot(t))(4), 1);
+
+    t.view.viewPadding = const FakeViewPadding(bottom: 48);
+    await t.pumpAndSettle();
+    expect((await foot(t))(4), lessThan(0.01));
+
+    t.view.viewPadding = const FakeViewPadding(bottom: 24);
+    await t.pumpAndSettle();
+    expect((await foot(t))(4), 1);
+  });
 }

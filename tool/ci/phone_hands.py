@@ -5,8 +5,10 @@ over `adb reverse`. The test waits for each answer, so nothing is missed and
 nothing is guessed:
 
     /opened         the app has just started: once, and never again
-    /shot/home      save the whole phone screen to build/phone/home.png, and say how
-                    clear the phone's own clock and buttons are on the page
+    /shot/home/48   save the whole phone screen to build/phone/home.png, and say how
+                    clear the phone's own clock and buttons are on the page. The app
+                    sees buttons of 48 dp over its foot. Where one of them is lost
+                    the walk goes on, but it does not pass
     /keyboard       from now on the phone's own keyboard opens for whoever writes,
                     though an emulator has keys of its own
     /type/words     type them, and press the button in the keyboard's corner
@@ -113,23 +115,47 @@ def shot(name: str) -> str:
             break
     png.write_bytes(picture)
     said = f'{png.stat().st_size // 1024} KB, {_bars()}'
-    if _faint:
+    for _ in range(2):
+        if not _faint:
+            break
         # Android fades its icons from one color to the other, so once more.
         time.sleep(1.5)
         said += f'; and then {_bars()}'
-        if _faint:
-            print(f'BURAQ faint on {name}: {", ".join(_faint)}. {_asked()}')
+    if _faint:
+        print(f'BURAQ faint on {name}: {", ".join(_faint)}. {_asked()}')
     return said
 
 
+# The dark buttons are a solid grey: 5 on our light pages, and 3.3 on a night one,
+# where white ones were asked for.
+LEAST = {'left': 3, 'right': 3, 'buttons': 4}
 _faint: list[str] = []
 
 
 def _bars() -> str:
     """The phone's clock, battery and home button on this page, and those lost on it."""
     seen = bars(density())
-    _faint[:] = [name for name, icon in seen.items() if icon.contrast < 3]
+    _faint[:] = [name for name, icon in seen.items() if icon.contrast < LEAST[name]]
     return ', '.join(f'{name} {icon}' for name, icon in seen.items())
+
+
+# The page lies behind an open window, dimmed on purpose, and the clock with it.
+DIMMED = {'certificate'}
+lost: list[str] = []
+
+
+def page(name: str, foot: str) -> str:
+    """A page of the app itself. What is lost on it fails the walk, when it is over.
+
+    With the three buttons the app sees 48 dp of them over its foot, and before
+    Android 10 none: there they are under it.
+    """
+    said = shot(name)
+    if _faint and name not in DIMMED:
+        lost.append(f'{", ".join(_faint)} on {name}')
+    if int(foot) != (48 if API >= 29 else 0):
+        lost.append(f'the buttons, for the app sees {foot} dp of them on {name}')
+    return said
 
 
 def _asked() -> str:
@@ -396,7 +422,7 @@ def restart() -> str:
 
 DEEDS = {
     'opened': first_time,
-    'shot': shot,
+    'shot': page,
     'keyboard': lambda: phone(
         'settings put secure show_ime_with_hard_keyboard 1'),
     'type': typed,
@@ -459,6 +485,7 @@ class Hands(BaseHTTPRequestHandler):
 
 def walk(server: HTTPServer) -> str:
     opened.clear()
+    lost.clear()
     server.verdict = ''
     open_app()
     server.heard = time.monotonic()
@@ -480,6 +507,8 @@ def walk(server: HTTPServer) -> str:
             server.heard = time.monotonic()
         elif not phone(f'pidof {APP} || true'):
             server.verdict = 'the app is gone'
+    if server.verdict == 'passed' and lost:
+        server.verdict = f"the phone's own icons are lost: {'; '.join(lost)}"
     return server.verdict
 
 

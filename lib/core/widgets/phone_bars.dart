@@ -48,15 +48,13 @@ class PhoneBars extends StatelessWidget {
   /// الأزرار الثلاثة ارتفاعها 48، وخط الإيماءات أقل: تمرّ الصفحة تحته كما هي.
   static const _buttons = 40.0;
 
-  static double _foot(BuildContext context) {
-    final view = View.of(context);
-    return view.viewPadding.bottom / view.devicePixelRatio;
-  }
+  static double _foot(BuildContext context) =>
+      _Bars.of(context, View.of(context).devicePixelRatio).bottom;
 
   /// ارتفاع الشريطين بمقاس الواجهة، وهي تُكبَّر على التابلت ([PhoneWidth]) ولا
-  /// يكبران معها. وليس من [MediaQuery]: `Scaffold` يخفي عن صفحته ما غطّاه منهما.
-  static EdgeInsets of(BuildContext context) => EdgeInsets.fromViewPadding(
-      View.of(context).viewPadding, MediaQuery.devicePixelRatioOf(context));
+  /// يكبران معها.
+  static EdgeInsets of(BuildContext context) =>
+      _Bars.of(context, MediaQuery.devicePixelRatioOf(context));
 
   @override
   Widget build(BuildContext context) => AnnotatedRegion<SystemUiOverlayStyle>(
@@ -114,6 +112,24 @@ class _Veil extends StatelessWidget {
       );
 }
 
+/// شريطا الهاتف كما هما على الشاشة. ليسا من [MediaQuery] مباشرة: `Scaffold` يخفي عن
+/// صفحته ما غطّاه منهما. ومن سأل عنهما يُبنى من جديد حين يتغيّران، كمن بدّل الإيماءات
+/// بالأزرار من إعدادات هاتفه والصفحة مفتوحة.
+class _Bars extends InheritedWidget {
+  const _Bars(this.size, {required super.child});
+
+  final EdgeInsets size;
+
+  /// بمقاس من في وحدته [dots] من نقاط الشاشة.
+  static EdgeInsets of(BuildContext context, double dots) {
+    context.dependOnInheritedWidgetOfExactType<_Bars>();
+    return EdgeInsets.fromViewPadding(View.of(context).viewPadding, dots);
+  }
+
+  @override
+  bool updateShouldNotify(_Bars old) => size != old.size;
+}
+
 /// في جذر التطبيق: صفحاته من حافة الشاشة إلى حافتها، كريمية ما لم تقل غير ذلك.
 class EdgeToEdge extends StatefulWidget {
   const EdgeToEdge({super.key, required this.child});
@@ -133,11 +149,11 @@ class _EdgeToEdgeState extends State<EdgeToEdge> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    MediaQuery.viewPaddingOf(context); // يتغيّر الشريط، فيتغيّر معه ما يلي
-    return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: PhoneBars._style(context, AppColors.cream, strip: true),
-      child: widget.child,
-    );
-  }
+  Widget build(BuildContext context) => _Bars(
+        MediaQuery.viewPaddingOf(context),
+        child: AnnotatedRegion<SystemUiOverlayStyle>(
+          value: PhoneBars._style(context, AppColors.cream, strip: true),
+          child: widget.child,
+        ),
+      );
 }

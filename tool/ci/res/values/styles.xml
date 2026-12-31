@@ -22,5 +22,10 @@
     <!-- ما وراء الصفحات: يظهر لحظة حين تُفتح لوحة المفاتيح أو تُغلق. -->
     <style name="NormalTheme" parent="@android:style/Theme.Light.NoTitleBar">
         <item name="android:windowBackground">@color/cream</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <!-- من أندرويد 15 يختاره النظام إن لم يُذكر: لون النافذة، ومعه أزرار داكنة
+             لا يغيّرها التطبيق على صفحات الليل. -->
+        <item name="android:navigationBarColor">@color/buttons</item>
     </style>
 </resources>
