@@ -37,10 +37,12 @@ SOURCE = EVIDENCE + ('الشرح والأسئلة روجعت شرعيًا ووُ
                      'بتأكيد صاحب المشروع).')
 
 
-def ayah(s, n, words, check, prompt):
-    """آية بكلماتها الملوّنة، وتحت الشرح معناها من التفسير الميسّر."""
-    return {'type': 'ayah', 'surah': s, 'ayah': n, 'words': words, 'check': check,
-            'prompt': prompt, 'meaning': True}
+def ayah(s, n, words, check, prompt, span=None):
+    """آية بكلماتها الملوّنة (أو مقطع "span" منها)، وتحت الشرح معناها من التفسير الميسّر."""
+    st = {'type': 'ayah', 'surah': s, 'ayah': n, 'words': words}
+    if span:
+        st['span'] = list(span)
+    return {**st, 'check': check, 'prompt': prompt, 'meaning': True}
 
 
 # وافق عليها المراجع كما هي (ورقة المراجعة 15، 23 ديسمبر 2026).
@@ -266,15 +268,15 @@ LESSONS = [
 ]
 
 
-def write(out, lessons, level, source, verified):
+def write(out, lessons, level, source, verified, prefix='td', section='tadabbur'):
     os.makedirs(out, exist_ok=True)
     for band, p in (('nashia', 'n'), ('murahiqun', 'm')):
         for num, title, subtitle, icon, steps in lessons:
             d = {
-                'id': f'td_{p}_{num}',
+                'id': f'{prefix}_{p}_{num}',
                 'title': title,
                 'subtitle': subtitle,
-                'section': 'tadabbur',
+                'section': section,
                 'icon': icon,
                 'level': level,
                 'band': band,

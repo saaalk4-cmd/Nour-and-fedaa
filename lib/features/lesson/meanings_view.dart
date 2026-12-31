@@ -19,6 +19,24 @@ final meaningsProvider =
   }
 });
 
+/// معاني آيات مفردة من سور أخرى (tool/gen_asma.py)، وnull ما لم يدخل ملفها.
+final verseMeaningsProvider = FutureProvider<VerseMeanings?>((ref) async {
+  try {
+    return VerseMeanings.fromJsonString(
+        await rootBundle.loadString('assets/content/tafsir/ayat.json'));
+  } catch (_) {
+    return null;
+  }
+});
+
+/// معنى آية: من معاني سورتها إن كانت في التطبيق، وإلا فمن الآيات المفردة.
+final ayahMeaningProvider =
+    FutureProvider.family<AyahTafsir?, ({int surah, int ayah})>((ref,
+            at) async =>
+        (await ref.watch(meaningsProvider(at.surah).future))
+            ?.tafsirOf(at.ayah) ??
+        (await ref.watch(verseMeaningsProvider.future))?.of(at.surah, at.ayah));
+
 /// المعنى للناشئة والمراهقين: الفهم قبل الحفظ.
 bool showsMeanings(AgeBand band) =>
     band == AgeBand.nashia || band == AgeBand.murahiqun;
@@ -109,8 +127,8 @@ String meaningTitle(int first, int last) => first == last
         ? 'معنى الآيتين ${displayDigits(first)} و${displayDigits(last)} في التفسير الميسّر'
         : 'معنى الآيات ${displayDigits(first)}–${displayDigits(last)} في التفسير الميسّر';
 
-/// معنى الآية تحت شرحها في دروس التدبّر: نص التفسير الميسّر كما في مصدره،
-/// وعنوان يذكر الآيات التي يشرحها معًا، والمصدر تحته.
+/// معنى الآية تحت شرحها في دروس التدبّر وأسماء الله الحسنى: نص التفسير الميسّر
+/// كما في مصدره، وعنوان يذكر الآيات التي يشرحها معًا، والمصدر تحته.
 class TafsirMeaningCard extends ConsumerWidget {
   const TafsirMeaningCard({super.key, required this.surah, required this.ayah});
 
@@ -119,10 +137,9 @@ class TafsirMeaningCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final m = ref.watch(meaningsProvider(surah)).valueOrNull;
-    final text = m?.of(ayah);
-    if (m == null || text == null) return const SizedBox.shrink();
-    final (first, last) = m.groupOf(ayah);
+    final m =
+        ref.watch(ayahMeaningProvider((surah: surah, ayah: ayah))).valueOrNull;
+    if (m == null) return const SizedBox.shrink();
     return Container(
       key: const Key('tafsir_meaning'),
       width: double.infinity,
@@ -140,7 +157,7 @@ class TafsirMeaningCard extends ConsumerWidget {
               const EmojiOrText('📘', size: 24),
               const SizedBox(width: 8),
               Expanded(
-                child: Text(meaningTitle(first, last),
+                child: Text(meaningTitle(m.first, m.last),
                     key: const Key('tafsir_meaning_title'),
                     style: const TextStyle(
                         color: AppColors.navy,
@@ -150,7 +167,7 @@ class TafsirMeaningCard extends ConsumerWidget {
             ],
           ),
           const SizedBox(height: 6),
-          Text(text,
+          Text(m.text,
               key: const Key('tafsir_meaning_text'),
               style: const TextStyle(
                   color: AppColors.navy, fontSize: 17, height: 1.8)),

@@ -72,7 +72,8 @@ class SectionScreen extends ConsumerWidget {
                       cards: sectionId == SectionIds.adhkar && !textFree,
                       recite: sectionId == SectionIds.quran && !textFree,
                       // الأقسام الفرعية للناشئة والمراهقين (8–14):
-                      // «أحكام التجويد» و«وقفات تدبّر» في «قرآني»، و«فقه عباداتي» في «صلاتي».
+                      // «أحكام التجويد» و«وقفات تدبّر» في «قرآني»، و«فقه عباداتي» في «صلاتي»،
+                      // و«أسماء الله الحسنى» في «ما لا يسع الطفل جهله».
                       subBand: child?.band() == AgeBand.nashia ||
                               child?.band() == AgeBand.murahiqun
                           ? child?.band()

@@ -793,6 +793,28 @@ void main() {
       expect(_inView(t, 'hadith_ref'), isTrue);
     });
 
+    testWidgets(
+        'in the largest text the lantern never breaks a word of a verse',
+        (t) async {
+      const word = 'والمستغفرينهم،';
+      await _open(
+          t,
+          (
+            lesson: _lesson('nashia'),
+            step: {
+              'type': 'ayah',
+              'surah': 112,
+              'ayah': 1,
+              'words': [0],
+              'prompt': 'كلام فيه كلمة طويلة: $word ثم كلام بعدها.',
+            }
+          ),
+          const Size(320, 2000),
+          font: 2);
+      expect(find.textContaining(word), findsOneWidget);
+      expect(spoiledText(t), isEmpty);
+    });
+
     testWidgets('the longest lesson titles are never cut', (t) async {
       final all = _longest([
         for (final l in _lessons)

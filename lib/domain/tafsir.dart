@@ -1,5 +1,8 @@
 import 'dart:convert';
 
+/// معنى آية بعينها، وأول آية وآخر آية يشرحهما نصه معًا، ومصدره.
+typedef AyahTafsir = ({int first, int last, String text, String source});
+
 /// معاني آيات سورة من «التفسير الميسّر» كما نُسخت من مصدرها حرفيًا.
 class SurahMeanings {
   const SurahMeanings({
@@ -32,6 +35,13 @@ class SurahMeanings {
     return (first, last);
   }
 
+  AyahTafsir? tafsirOf(int ayah) {
+    final text = of(ayah);
+    if (text == null) return null;
+    final (first, last) = groupOf(ayah);
+    return (first: first, last: last, text: text, source: source);
+  }
+
   factory SurahMeanings.fromJson(Map<String, dynamic> j) {
     final m = (j['meanings'] as List<dynamic>? ?? const []).cast<String>();
     final source = j['source'] as String?;
@@ -46,4 +56,47 @@ class SurahMeanings {
 
   factory SurahMeanings.fromJsonString(String s) =>
       SurahMeanings.fromJson(jsonDecode(s) as Map<String, dynamic>);
+}
+
+/// معاني آيات مفردة من سور ليست للحفظ، فلا تدخل معانيها كلها التطبيق (دروس
+/// «أسماء الله الحسنى»)، وكل معنى بالآيات التي يشرحها معًا.
+class VerseMeanings {
+  const VerseMeanings({required this.source, required this.meanings});
+
+  final String source;
+  final List<({int surah, int first, int last, String text})> meanings;
+
+  AyahTafsir? of(int surah, int ayah) {
+    for (final m in meanings) {
+      if (m.surah == surah && m.first <= ayah && ayah <= m.last) {
+        return (first: m.first, last: m.last, text: m.text, source: source);
+      }
+    }
+    return null;
+  }
+
+  factory VerseMeanings.fromJson(Map<String, dynamic> j) {
+    final source = j['source'] as String?;
+    if (source == null || source.isEmpty) {
+      throw const FormatException('المعاني بلا مصدر');
+    }
+    final meanings = [
+      for (final m in (j['meanings'] as List<dynamic>? ?? const [])
+          .cast<Map<String, dynamic>>())
+        (
+          surah: m['surah'] as int,
+          first: m['first'] as int,
+          last: m['last'] as int,
+          text: m['text'] as String,
+        )
+    ];
+    if (meanings.isEmpty ||
+        meanings.any((m) => m.text.trim().isEmpty || m.last < m.first)) {
+      throw const FormatException('معانٍ ناقصة');
+    }
+    return VerseMeanings(source: source, meanings: meanings);
+  }
+
+  factory VerseMeanings.fromJsonString(String s) =>
+      VerseMeanings.fromJson(jsonDecode(s) as Map<String, dynamic>);
 }

@@ -50,32 +50,58 @@ const _ayahs = {
   114: 6,
 };
 
+/// ما يظهر للأطفال من معاني السورة [n] كلها، إن كان لها ملف.
+SurahMeanings? _whole(int n) {
+  final f = File('assets/content/tafsir/$n.json');
+  return f.existsSync()
+      ? SurahMeanings.fromJsonString(f.readAsStringSync())
+      : null;
+}
+
+/// كل خطوات الدروس، ومع كلٍّ درسها.
+Iterable<(String, Map<String, dynamic>)> _steps() sync* {
+  for (final f in Directory('assets/content/lessons').listSync()) {
+    final j = jsonDecode(File(f.path).readAsStringSync());
+    for (final st in j['steps'] as List) {
+      yield (j['id'] as String, st as Map<String, dynamic>);
+    }
+  }
+}
+
 void main() {
   test('every curriculum surah has its meanings, one per ayah, with source',
       () {
-    final used = <int>{};
-    for (final f in Directory('assets/content/lessons').listSync()) {
-      final j = jsonDecode(File(f.path).readAsStringSync());
-      for (final st in j['steps'] as List) {
-        // سور الحفظ (خطوة السورة ولعبة ترتيب آياتها)، والآية التي يظهر معناها
-        // تحتها في دروس التدبّر؛ الآية دليلًا أو مثالًا في التجويد والفقه لا
-        // تحتاج تفسير سورتها كلها.
-        if ((st['type'] == 'surah' ||
-                st['type'] == 'order' ||
-                (st['type'] == 'ayah' && st['meaning'] == true)) &&
-            st['surah'] is int &&
-            st['surah'] > 0) {
-          used.add(st['surah']);
-        }
-      }
-    }
+    // سور الحفظ: خطوة السورة، ولعبة ترتيب آياتها.
+    final used = {
+      for (final (_, st) in _steps())
+        if (st case {'type': 'surah' || 'order', 'surah': final int n}
+            when n > 0)
+          n
+    };
+    expect(used, hasLength(38));
     for (final n in used) {
-      final m = SurahMeanings.fromJsonString(
-          File('assets/content/tafsir/$n.json').readAsStringSync());
+      final m = _whole(n)!;
       expect(m.surah, n);
       expect(m.meanings.length, _ayahs[n], reason: 'سورة $n');
       expect(m.source, contains('الميسّر'));
     }
+  });
+
+  test('a verse that shows its meaning has it, from its surah or by itself',
+      () {
+    final alone = File('assets/content/tafsir/ayat.json');
+    final verses = alone.existsSync()
+        ? VerseMeanings.fromJsonString(alone.readAsStringSync())
+        : null;
+    var shown = 0;
+    for (final (lesson, st) in _steps()) {
+      if (st['type'] != 'ayah' || st['meaning'] != true) continue;
+      final (surah, ayah) = (st['surah'] as int, st['ayah'] as int);
+      final m = _whole(surah)?.tafsirOf(ayah) ?? verses?.of(surah, ayah);
+      expect(m, isNotNull, reason: '$lesson: $surah:$ayah بلا معنى');
+      shown++;
+    }
+    expect(shown, greaterThan(50));
   });
 
   test('meanings are for 8 and older', () {

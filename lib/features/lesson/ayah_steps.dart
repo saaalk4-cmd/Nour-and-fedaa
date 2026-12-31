@@ -8,6 +8,7 @@ import '../../core/widgets/sound_ring.dart';
 import '../../core/widgets/surah_missing.dart';
 import '../../core/widgets/text_fit.dart';
 import '../../core/widgets/when_ready.dart';
+import '../../core/widgets/whole_words.dart';
 import '../../data/providers.dart';
 import '../../data/quran/quran_player.dart';
 import '../../data/quran/quran_source.dart';
@@ -253,7 +254,8 @@ class AyahStepView extends StatelessWidget {
                 patience: null,
                 data: [
                   surahProvider(step.surah),
-                  if (step.meaning) meaningsProvider(step.surah),
+                  if (step.meaning)
+                    ayahMeaningProvider((surah: step.surah, ayah: step.ayah)),
                 ],
                 child: MoreBelow(
                     child: ListView(
@@ -286,9 +288,9 @@ class AyahStepView extends StatelessWidget {
                                     offset: const Offset(0, 4)),
                               ],
                             ),
-                            child: Text(step.prompt!,
+                            child: WholeWords(step.prompt!,
                                 key: const Key('ayah_explain'),
-                                style: t.titleLarge?.copyWith(
+                                style: t.titleLarge!.copyWith(
                                     color: AppColors.navy, height: 1.6)),
                           ),
                         ),

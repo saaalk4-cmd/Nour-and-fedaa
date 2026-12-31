@@ -75,6 +75,8 @@ const subSections = <AppSection>[
   // بنفسجي بلون بطاقة المعنى تحت الآية.
   AppSection(SectionIds.tadabbur, '💡', 'وقفات تدبّر', Color(0xFF5B4B9E),
       icon: 'quran', parent: SectionIds.quran),
+  AppSection(SectionIds.asma, '✨', 'أسماء الله الحسنى', Color(0xFF6C3FA3),
+      icon: 'aqeedah', parent: SectionIds.aqeedah),
 ];
 
 /// الأقسام الفرعية التي تُفتح من داخل القسم [parent].
