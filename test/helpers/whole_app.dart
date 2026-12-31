@@ -9,6 +9,7 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:buraq/app.dart';
 import 'package:buraq/core/router/app_router.dart';
 import 'package:buraq/core/widgets/celebration.dart';
+import 'package:buraq/core/widgets/first_sight.dart';
 import 'package:buraq/data/db/app_database.dart';
 import 'package:buraq/data/listening/listening_player.dart';
 import 'package:buraq/data/models/child.dart';
@@ -368,6 +369,10 @@ Future<void> openApp(WidgetTester t, int age, DateTime at,
   app.read(routerProvider).go(path);
   await sees(t, shows);
   await settle(t);
+  // ما وراء العلامة لا يُرسم حتى تأتي صوره، ولا تأتي هنا إلا لمن طلبها.
+  if (!t.binding.sendFramesToEngine) await t.pump(FirstSight.patience);
+  await t.pump();
+  await t.pump();
 }
 
 /// ينظر إلى ما هو مفتوح الآن حتى آخره، واسمه في التقرير [at].

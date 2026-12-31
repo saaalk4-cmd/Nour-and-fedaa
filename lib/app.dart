@@ -13,6 +13,7 @@ import 'core/widgets/recitation_notice.dart';
 import 'core/widgets/save_notice.dart';
 import 'core/widgets/stay_awake.dart';
 import 'core/widgets/usage_tracker.dart';
+import 'features/boot/boot_screen.dart';
 
 /// إعدادات الراحة من ركن الوالدين، تُقرأ عند التشغيل وتتغير فورًا.
 final calmModeProvider = StateProvider<bool>((_) => false);
@@ -50,10 +51,11 @@ class BuraqApp extends ConsumerWidget {
                 child: DayWatch(
                   child: UsageTracker(
                     child: RecitationNotice(
-                      child: PhoneWidth(
-                        child: SaveNotice(
-                            child:
-                                FirstSight(child: child ?? const SizedBox())),
+                      child: FirstSight(
+                        mark: BootScreen.mark,
+                        child: PhoneWidth(
+                          child: SaveNotice(child: child ?? const SizedBox()),
+                        ),
                       ),
                     ),
                   ),

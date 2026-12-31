@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:buraq/core/router/app_router.dart';
 import 'package:buraq/core/theme/app_theme.dart';
+import 'package:buraq/core/widgets/first_sight.dart';
 import 'package:buraq/core/widgets/lantern_note.dart';
 import 'package:buraq/data/models/child.dart';
 import 'package:buraq/data/models/parent_account.dart';
@@ -17,7 +18,9 @@ import 'package:buraq/features/onboarding/welcome_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'helpers/contrast.dart';
 import 'helpers/opened.dart';
+import 'helpers/phone_bars.dart';
 import 'helpers/shown.dart';
 import 'helpers/whole_app.dart';
 
@@ -136,6 +139,60 @@ void main() {
           expect(find.byType(GraduationScreen), findsOneWidget);
         });
     await closeApp(t);
+  });
+
+  // أندرويد يرفع علامته مع أول رسمة للتطبيق. فإن كانت الصفحة نفسها بقيت الشاشة
+  // فارغة حتى يرسمها الهاتف: ثانيتان على محاكي أندرويد 16.
+  for (final (name, screen) in [
+    ('a phone', const Size(360, 760)),
+    ('a tablet', const Size(1280, 800)),
+  ]) {
+    testWidgets('on $name the mark stays until the page is drawn', (t) async {
+      t.view.padding = t.view.viewPadding = phoneBars;
+      await openApp(t, 9, noon, shows: home, also: [family], screen: screen,
+          opens: () async {
+        await until(t, () => drawn(t), step: 16);
+        await t.pump();
+        final sight = await photo(t);
+        const cream = AppColors.cream, gold = Color(0xFFDDAF68);
+        // حدّ العلامة خليط من اللونين.
+        bool mixed(double c, double a, double b) => c > a - .03 && c < b + .03;
+        var mark = Rect.zero, other = 0;
+        for (var dot = 0; dot < sight.width * sight.height; dot++) {
+          final color = sight[dot];
+          if (color == cream) continue;
+          if (!mixed(color.r, gold.r, cream.r) ||
+              !mixed(color.g, gold.g, cream.g) ||
+              !mixed(color.b, gold.b, cream.b)) {
+            other++;
+          }
+          final spot = Offset(dot % sight.width / 2, dot ~/ sight.width / 2) &
+              const Size(0.5, 0.5);
+          mark = mark.isEmpty ? spot : mark.expandToInclude(spot);
+        }
+        expect(other, 0, reason: 'dots of something else');
+        // حيث يرسمها أندرويد، وبمقاسها.
+        expect(mark.width, closeTo(BootScreen.mark.width, 2));
+        expect(
+            (mark.center - screen.center(Offset.zero)).distance, lessThan(1));
+
+        await t.pump();
+        expect(find.byWidget(BootScreen.mark), findsNothing);
+        expect(await photo(t).then((p) => p[0]), isNot(cream));
+      });
+      await closeApp(t);
+    });
+  }
+
+  testWidgets('a mark whose picture does not come keeps nobody waiting',
+      (t) async {
+    addTearDown(t.view.reset);
+    t.view.padding = t.view.viewPadding = phoneBars;
+    await t.pumpWidget(const MaterialApp(
+        home: FirstSight(mark: BootScreen.mark, child: Text('الصفحة'))));
+    await t.pump();
+    expect(drawn(t), isTrue);
+    expect(find.byWidget(BootScreen.mark), findsNothing);
   });
 
   testWidgets('the first page is there at once, and the next ones slide in',
