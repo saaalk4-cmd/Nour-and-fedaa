@@ -49,6 +49,69 @@ const _marks = [
 
 Color _markOf(int i) => _marks[i % _marks.length];
 
+/// أضيق خانة يصيبها الإصبع في الشبكة، وما حول الشبكة من إطارها.
+const _finger = 24.0;
+const _frame = 8.0;
+
+/// الكلمة في القائمة، والصورة قبلها، وما حولهما في بطاقتها.
+const _word = TextStyle(
+    color: AppColors.navy,
+    fontSize: 16,
+    height: 1.5,
+    fontWeight: FontWeight.w800);
+const _picture = 21.0;
+const _around = EdgeInsetsDirectional.fromSTEB(6, 0, 10, 0);
+const _border = 1.5;
+const _beside = 5.0;
+const _gap = 6.0;
+
+/// كيف تُكتب [words] فوق الشبكة: حجم الكلمة على الشاشة، وهل القائمة سطر واحد
+/// يُسحب بالإصبع.
+///
+/// الحجم كما طلب صاحب الهاتف، أو أصغر حتى لا تعلو القائمة على [best]: ما يبقى لها
+/// والشبكة بعرض الشاشة. ولا يقل في الخط الكبير عن المعتاد وربعه. فإن علت مع ذلك على
+/// [most]، ما يبقى لها والخانة على قدر الإصبع، فهي سطر واحد.
+({double size, bool oneLine}) _listOf(
+    BuildContext context, List<HiddenWord> words, double width,
+    {required double best, required double most}) {
+  final usual = _word.fontSize!;
+  final asked = MediaQuery.textScalerOf(context).scale(usual);
+  final least = min(asked, usual * 1.25);
+  // عرض كل كلمة بمقدار حجمها.
+  final wide = [
+    for (final w in words) textWidth(context, w.word, _word) / asked
+  ];
+
+  double height(double size, {bool oneLine = false}) {
+    var lines = 1;
+    var line = 0.0;
+    for (final w in wide) {
+      final chip =
+          _around.horizontal + 2 * _border + _picture + _beside + w * size + 1;
+      if (!oneLine && line > 0 && line + _gap + chip > width) {
+        lines++;
+        line = 0;
+      }
+      line += (line > 0 ? _gap : 0) + chip;
+    }
+    return lines * (size * _word.height! + textGrowth(context) + 2 * _border) +
+        (lines - 1) * _gap;
+  }
+
+  double fitted({bool oneLine = false}) {
+    var size = asked;
+    while (size > least && height(size, oneLine: oneLine) > best) {
+      size = max(least, size - 1);
+    }
+    return size;
+  }
+
+  final size = fitted();
+  return height(size) <= most
+      ? (size: size, oneLine: false)
+      : (size: fitted(oneLine: true), oneLine: true);
+}
+
 /// مدخل «الكلمات المخفية» في قسم العربية للناشئة والمراهقين.
 class WordSearchEntryTile extends StatelessWidget {
   const WordSearchEntryTile({super.key, this.compact = false});
@@ -306,46 +369,66 @@ class _WordSearchState extends ConsumerState<WordSearchScreen> {
                 ),
               ),
               _Banner(game: g, onHint: g.canHint ? _hint : null),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
-                child: _Words(game: g, last: _lastFound),
-              ),
               Expanded(
                 child: LayoutBuilder(builder: (context, box) {
-                  // مربع بأكبر ما يتسع، والحواف 12 وإطار الشبكة 6.
-                  final side = max(0.0,
-                      min(min(box.maxWidth - 24, box.maxHeight - 8), 560.0));
-                  final board = max(0.0, side - 12);
-                  final cell = board / p.size;
-                  return Center(
-                    child: Container(
-                      width: side,
-                      height: side,
-                      padding: const EdgeInsets.all(6),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(22),
-                        border: Border.all(color: _edge, width: 2),
-                        boxShadow: [
-                          BoxShadow(
-                              color: _teal.withValues(alpha: 0.16),
-                              offset: const Offset(0, 6)),
-                        ],
-                      ),
-                      child: _Board(
-                        game: g,
-                        side: board,
-                        line: _line,
-                        miss: _miss,
-                        anchor: _anchor,
-                        onTapCell: (c) => _tapCell(c, child?.id),
-                        onDragStart: _dragStart,
-                        onDragMove: (o) => _dragMove(o, p.size, cell),
-                        onDragEnd: () => _dragEnd(child?.id),
-                        onDragCancel: () => _dragEnd(child?.id, cancel: true),
-                      ),
+                  // سحبة من حافة الشاشة «رجوع» عند الهاتف نفسه: الحروف بعيدة عنها.
+                  final back = MediaQuery.systemGestureInsetsOf(context);
+                  final edge = max(12.0, max(back.left, back.right) - _frame);
+                  final widest = min(box.maxWidth - 2 * edge, 560.0);
+                  // فوق القائمة 8 وتحتها 10، وتحت الشبكة ظلها.
+                  final room = box.maxHeight - 26;
+                  final (:size, :oneLine) = _listOf(
+                      context, p.words, box.maxWidth - 24,
+                      best: room - widest,
+                      most: room - min(widest, p.size * _finger + 2 * _frame));
+                  return Column(children: [
+                    Padding(
+                      padding: const EdgeInsets.only(top: 8, bottom: 10),
+                      child: _Words(
+                          game: g,
+                          last: _lastFound,
+                          size: size,
+                          oneLine: oneLine),
                     ),
-                  );
+                    Expanded(
+                      child: LayoutBuilder(builder: (context, box) {
+                        // مربع بأكبر ما يتسع.
+                        final side = max(0.0, min(widest, box.maxHeight - 8));
+                        final board = max(0.0, side - 2 * _frame);
+                        final cell = board / p.size;
+                        return Center(
+                          child: Container(
+                            width: side,
+                            height: side,
+                            padding: const EdgeInsets.all(_frame - 2),
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(22),
+                              border: Border.all(color: _edge, width: 2),
+                              boxShadow: [
+                                BoxShadow(
+                                    color: _teal.withValues(alpha: 0.16),
+                                    offset: const Offset(0, 6)),
+                              ],
+                            ),
+                            child: _Board(
+                              game: g,
+                              side: board,
+                              line: _line,
+                              miss: _miss,
+                              anchor: _anchor,
+                              onTapCell: (c) => _tapCell(c, child?.id),
+                              onDragStart: _dragStart,
+                              onDragMove: (o) => _dragMove(o, p.size, cell),
+                              onDragEnd: () => _dragEnd(child?.id),
+                              onDragCancel: () =>
+                                  _dragEnd(child?.id, cancel: true),
+                            ),
+                          ),
+                        );
+                      }),
+                    ),
+                  ]);
                 }),
               ),
               // تحت الشبكة: كيف يلعب، وحين يجد الكلمات كلها نجومه وما بعدها.
@@ -363,13 +446,7 @@ class _WordSearchState extends ConsumerState<WordSearchScreen> {
               else
                 const Padding(
                   padding: EdgeInsets.fromLTRB(16, 6, 16, 10),
-                  child: Text('اسحب إصبعك على كل كلمة تجدها',
-                      key: Key('ws_how'),
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                          color: AppColors.navy,
-                          fontSize: 15,
-                          fontWeight: FontWeight.w700)),
+                  child: _How(),
                 ),
             ],
           ),
@@ -390,6 +467,25 @@ class _Bar extends StatelessWidget implements PreferredSizeWidget {
         surfaceTintColor: Colors.transparent,
         foregroundColor: AppColors.navy,
         title: const Text('الكلمات المخفية'),
+      );
+}
+
+/// كيف يلعب، في سطر واحد: كل ما فوقه للشبكة.
+class _How extends StatelessWidget {
+  const _How();
+
+  static const _text = 'اسحب إصبعك على كل كلمة تجدها';
+  static const _style = TextStyle(
+      color: AppColors.navy, fontSize: 15, fontWeight: FontWeight.w700);
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+        builder: (context, box) => Text(_text,
+            key: const Key('ws_how'),
+            textAlign: TextAlign.center,
+            style: _style.copyWith(
+                fontSize:
+                    sizeToFit(context, const [_text], _style, box.maxWidth))),
       );
 }
 
@@ -425,6 +521,7 @@ class _Banner extends StatelessWidget {
                       box.maxWidth)),
             ),
           ),
+          const SizedBox(width: 10),
           Semantics(
             container: true,
             label: 'وجدت ${displayDigits(found)} من ${displayDigits(total)}',
@@ -476,30 +573,61 @@ class _Banner extends StatelessWidget {
 
 /// الكلمات المخفية بصورها؛ ما وجده يتلوّن بلون خطّه في الشبكة.
 class _Words extends StatelessWidget {
-  const _Words({required this.game, required this.last});
+  const _Words({
+    required this.game,
+    required this.last,
+    required this.size,
+    required this.oneLine,
+  });
 
   final WordSearchGame game;
   final int? last;
 
+  /// حجم الكلمة على الشاشة.
+  final double size;
+
+  /// سطر واحد يُسحب، وأوله ما لم يجده بعد.
+  final bool oneLine;
+
   @override
   Widget build(BuildContext context) {
     final words = game.puzzle.words;
-    return Wrap(
-      key: const Key('ws_words'),
-      alignment: WrapAlignment.center,
-      spacing: 6,
-      runSpacing: 6,
-      children: [
-        for (var i = 0; i < words.length; i++)
-          _WordChip(
-            key: ValueKey('ws_chip_${i}_${game.found.containsKey(i)}'),
-            index: i,
-            word: words[i],
-            found: game.found.containsKey(i),
-            pop: last == i,
-          ),
-      ],
-    );
+    final order = [for (var i = 0; i < words.length; i++) i];
+    if (oneLine) {
+      order.sort((a, b) {
+        int found(int i) => game.found.containsKey(i) ? words.length : 0;
+        return a + found(a) - b - found(b);
+      });
+    }
+    final chips = [
+      for (final i in order)
+        _WordChip(
+          key: ValueKey('ws_chip_${i}_${game.found.containsKey(i)}'),
+          index: i,
+          word: words[i],
+          size: size,
+          found: game.found.containsKey(i),
+          pop: last == i,
+        ),
+    ];
+    const edge = EdgeInsets.symmetric(horizontal: 12);
+    return oneLine
+        ? SingleChildScrollView(
+            key: const Key('ws_words'),
+            scrollDirection: Axis.horizontal,
+            padding: edge,
+            child: Row(spacing: _gap, children: chips),
+          )
+        : Padding(
+            padding: edge,
+            child: Wrap(
+              key: const Key('ws_words'),
+              alignment: WrapAlignment.center,
+              spacing: _gap,
+              runSpacing: _gap,
+              children: chips,
+            ),
+          );
   }
 }
 
@@ -508,12 +636,14 @@ class _WordChip extends StatelessWidget {
     super.key,
     required this.index,
     required this.word,
+    required this.size,
     required this.found,
     required this.pop,
   });
 
   final int index;
   final HiddenWord word;
+  final double size;
   final bool found;
   final bool pop;
 
@@ -522,27 +652,30 @@ class _WordChip extends StatelessWidget {
     final chip = Container(
       key: Key('ws_word_$index'),
       // الهمزة فوق الألف أعلى من السطر بقليل: مكانها فوقه، ولا تصغر الشبكة تحته.
-      padding: EdgeInsetsDirectional.fromSTEB(6, textGrowth(context), 10, 0),
+      padding: _around.add(EdgeInsets.only(top: textGrowth(context))),
       decoration: BoxDecoration(
         color: found ? _markOf(index) : Colors.white,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: found ? _markOf(index) : _edge, width: 1.5),
+        border:
+            Border.all(color: found ? _markOf(index) : _edge, width: _border),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          EmojiOrText(word.emoji, size: 16),
-          const SizedBox(width: 5),
+          // العلامة مكان الصورة: لا تعرض البطاقة، فلا تتحرك الشبكة تحتها.
+          SizedBox(
+            width: _picture,
+            child: Center(
+              child: found
+                  ? const Icon(Icons.check_rounded,
+                      color: AppColors.navy, size: _picture)
+                  : EmojiOrText(word.emoji, size: 16),
+            ),
+          ),
+          const SizedBox(width: _beside),
           Text(word.word,
-              style: const TextStyle(
-                  color: AppColors.navy,
-                  fontSize: 16,
-                  height: 1.5,
-                  fontWeight: FontWeight.w800)),
-          if (found) ...[
-            const SizedBox(width: 3),
-            const Icon(Icons.check_rounded, color: AppColors.navy, size: 18),
-          ],
+              textScaler: TextScaler.noScaling,
+              style: _word.copyWith(fontSize: size)),
         ],
       ),
     );
@@ -585,8 +718,9 @@ class _Board extends StatelessWidget {
     final p = game.puzzle;
     final n = p.size;
     final cell = side / n;
-    // الحرف نصف خانته، ويأخذ منها أكثر مع الخط الكبير: الشبكة لا تكبر معه.
-    final letter = cell * min(0.5 * textGrowth(context), 0.72);
+    // الحرف نصف خانته، ويأخذ منها أكثر مع الخط الكبير: الشبكة لا تكبر معه. وفوق
+    // هذا القدر يلمس العريض («ض») جاره.
+    final letter = cell * min(0.5 * textGrowth(context), 0.64);
     return GestureDetector(
       key: const Key('ws_board'),
       behavior: HitTestBehavior.opaque,

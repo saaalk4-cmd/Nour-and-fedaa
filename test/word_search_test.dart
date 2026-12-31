@@ -379,6 +379,128 @@ void main() {
       await t.pump(const Duration(seconds: 1));
     });
 
+    // الهاتف الصغير وأضيق هاتف، وحدهما وتحت شريطي أندرويد، وأضيق خانة في كل منها.
+    for (final (size, bigger, least) in [
+      (const Size(360, 640), 1.3, 27),
+      (const Size(360, 640), 2.0, 24),
+      (const Size(360, 568), 2.0, 23),
+      (const Size(320, 568), 1.3, 24),
+      (const Size(320, 568), 2.0, 23),
+      (const Size(320, 496), 1.0, 22),
+      (const Size(320, 496), 2.0, 16),
+    ]) {
+      testWidgets('a finger finds each letter at $size, text $bigger',
+          (t) async {
+        for (var seed = 0; seed < 6; seed++) {
+          await t.pumpWidget(const SizedBox());
+          await open(t, age: 9, size: size * 3, seed: seed, bigger: bigger);
+          for (final l in SearchLevel.values) {
+            await t.tap(find.byKey(Key('ws_level_${l.name}')));
+            await t.pump(const Duration(milliseconds: 100));
+            expect(t.takeException(), isNull);
+            final cell =
+                t.getSize(find.byKey(const Key('ws_cell_0_0'))).shortestSide;
+            expect(cell, greaterThanOrEqualTo(least),
+                reason: '${l.name}، $seed');
+            // كل خانة كاملة داخل إطار الشبكة.
+            final board = t.getRect(find.byKey(const Key('ws_board')));
+            for (final c in ['0_0', '${l.size - 1}_${l.size - 1}']) {
+              expect(
+                  board.inflate(0.1).expandToInclude(
+                      t.getRect(find.byKey(Key('ws_cell_$c')))),
+                  board.inflate(0.1),
+                  reason: '${l.name}، $c');
+            }
+          }
+        }
+        await t.pump(const Duration(seconds: 1));
+      });
+    }
+
+    // سحبة تبدأ من حافة الشاشة يأخذها الهاتف «رجوعًا»: 24 على أندرويد، وحتى 40
+    // لمن زاد حساسيتها. والكلمة تبدأ من أول عمود في اليمين.
+    for (final back in [24.0, 40.0]) {
+      testWidgets('no letter lies where a swipe goes back: $back', (t) async {
+        t.view.systemGestureInsets =
+            FakeViewPadding(left: back * 3, right: back * 3);
+        await open(t, age: 9, size: const Size(360, 640) * 3);
+        for (final l in SearchLevel.values) {
+          await t.tap(find.byKey(Key('ws_level_${l.name}')));
+          await t.pump(const Duration(milliseconds: 100));
+          final last = l.size - 1;
+          expect(t.getRect(find.byKey(const Key('ws_cell_0_0'))).right,
+              lessThanOrEqualTo(360 - back));
+          expect(t.getRect(find.byKey(Key('ws_cell_0_$last'))).left,
+              greaterThanOrEqualTo(back));
+        }
+        await t.pump(const Duration(seconds: 1));
+      });
+    }
+
+    testWidgets('where words fill one line, those still hidden come first',
+        (t) async {
+      await open(t, age: 13, size: const Size(320, 496) * 3);
+      final p = WordSearchPuzzle.start(SearchLevel.medium, random: Random(1));
+      Rect chip(int i) => t.getRect(find.byKey(Key('ws_word_$i')));
+      for (var i = 1; i < p.words.length; i++) {
+        expect(chip(i).top, chip(0).top);
+        expect(chip(i).right, lessThan(chip(i - 1).left));
+      }
+      expect(chip(0).right, lessThanOrEqualTo(320));
+      expect(chip(p.words.length - 1).left, lessThan(0));
+      await swipe(t, p.places[0].first, p.places[0].last);
+      expect(found(t, 0), isTrue);
+      expect(chip(1).right, greaterThan(300));
+      expect(chip(0).right, lessThan(chip(p.words.length - 1).left));
+      // وبقية القائمة يسحبها بإصبعه.
+      await t.drag(find.byKey(const Key('ws_word_2')), const Offset(700, 0));
+      await t.pump(const Duration(seconds: 1));
+      expect(chip(0).left, greaterThanOrEqualTo(0));
+    });
+
+    testWidgets('the grid stays in its place while words are found', (t) async {
+      for (var seed = 0; seed < 6; seed++) {
+        await t.pumpWidget(const SizedBox());
+        await open(t, age: 13, size: const Size(320, 568) * 3, seed: seed);
+        await t.tap(find.byKey(const Key('ws_level_hard')));
+        await t.pump(const Duration(milliseconds: 100));
+        Rect board() => t.getRect(find.byKey(const Key('ws_board')));
+        final before = board();
+        // الشبكة نفسها: فُتحت الصفحة بالمتوسط، ثم اختار الصعب.
+        final same = Random(seed);
+        final first =
+            WordSearchPuzzle.start(SearchLevel.medium, random: same).theme.id;
+        final p = WordSearchPuzzle.start(SearchLevel.hard,
+            avoid: {first}, random: same);
+        // كل كلمة إلا الأخيرة: بعدها تأتي لوحة النجوم.
+        for (var i = 0; i < p.words.length - 1; i++) {
+          await swipe(t, p.places[i].first, p.places[i].last);
+          expect(found(t, i), isTrue, reason: p.words[i].word);
+          expect(board(), before, reason: '${p.theme.title}، بعد ${i + 1}');
+        }
+      }
+      await t.pump(const Duration(seconds: 1));
+    });
+
+    testWidgets('the name of the grid never touches the count beside it',
+        (t) async {
+      final names = <String>{};
+      for (var seed = 0; seed < 40; seed++) {
+        await t.pumpWidget(const SizedBox());
+        await open(t,
+            age: 9, size: const Size(320, 568) * 3, seed: seed, bigger: 2);
+        final name = find.byKey(const Key('ws_theme'));
+        if (!names.add(t.widget<Text>(name).data!)) continue;
+        expect(
+            t.getRect(name).left -
+                t.getRect(find.byKey(const Key('ws_count'))).right,
+            greaterThanOrEqualTo(8),
+            reason: names.last);
+      }
+      expect(names.length, greaterThan(5));
+      await t.pump(const Duration(seconds: 1));
+    });
+
     testWidgets('the arabic section opens it for ages 8 to 14 only', (t) async {
       for (final age in [7, 10, 13]) {
         final band = bandForAge(age);
