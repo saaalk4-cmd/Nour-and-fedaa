@@ -141,8 +141,6 @@ def _bars() -> str:
     return ', '.join(f'{name} {icon}' for name, icon in seen.items())
 
 
-# The page lies behind an open window, dimmed on purpose, and the clock with it.
-DIMMED = {'certificate'}
 lost: list[str] = []
 
 
@@ -154,7 +152,7 @@ def page(name: str, foot: str) -> str:
     is open: there Flutter counts them as a part of the keyboard.
     """
     said = shot(name)
-    if _faint and name not in DIMMED:
+    if _faint:
         lost.append(f'{", ".join(_faint)} on {name}')
     if int(foot) != (48 if API > 29 or API == 29 and name != 'keyboard' else 0):
         lost.append(f'the buttons, for the app sees {foot} dp of them on {name}')

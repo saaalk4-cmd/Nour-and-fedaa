@@ -11,14 +11,6 @@ const phoneBars = FakeViewPadding(top: 40, bottom: 48);
 /// ما يضيع من الشريطين على الصفحة المفتوحة الآن. يرسمهما أندرويد لا التطبيق، ولا
 /// يعرف ما تحتهما: بيضاء، أو سوداء شفافيتها 60%، كما يطلب التطبيق منه.
 Future<Set<String>> lostBars(WidgetTester t, String at) async {
-  // تحت نافذة مفتوحة تُظلَّل الصفحة عمدًا، ويبقى الشريطان كما كانا. إلا ورقة تطلع من
-  // أسفل الشاشة: الأزرار فوقها هي.
-  final shaded = find
-      .byWidgetPredicate((w) => w is ModalBarrier && (w.color?.a ?? 0) > 0.05)
-      .evaluate()
-      .isNotEmpty;
-  final sheet = find.byType(BottomSheet).evaluate().isNotEmpty;
-  if (shaded && !sheet) return {};
   final style = SystemChrome.latestStyle ?? const SystemUiOverlayStyle();
   final page = await photo(t);
   final size = t.view.physicalSize;
@@ -47,11 +39,10 @@ Future<Set<String>> lostBars(WidgetTester t, String at) async {
       ('ساعة الهاتف', Rect.fromLTWH(0, 0, third, phoneBars.top)),
       ('بطاريته', Rect.fromLTWH(2 * third, 0, third, phoneBars.top)),
     ])
-      if (!shaded)
-        if (lost(area, style.statusBarIconBrightness,
-                style.statusBarColor ?? const Color(0x40000000))
-            case final x when x > 0.1)
-          '$at: $what تضيع على ${(x * 100).round()}% من مكانها',
+      if (lost(area, style.statusBarIconBrightness,
+              style.statusBarColor ?? const Color(0x40000000))
+          case final x when x > 0.1)
+        '$at: $what تضيع على ${(x * 100).round()}% من مكانها',
     if (lost(
             Rect.fromLTRB(
                 size.width / 8, foot, size.width * 7 / 8, size.height),

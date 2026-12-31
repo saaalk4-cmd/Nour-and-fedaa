@@ -56,6 +56,10 @@ class _PageChange extends FadeForwardsPageTransitionsBuilder {
 }
 
 class AppTheme {
+  /// ما يغطي الصفحة وراء نافذة مفتوحة: كحلي خفيف لا أسود، فتبقى ساعة الهاتف وبطاريته
+  /// الداكنتان تُقرآن عليها.
+  static const _veil = Color(0x660E1630);
+
   static const _button = ButtonStyle(foregroundBuilder: _buttonWords);
 
   /// كلام الزر في وسطه ولو أخذ أكثر من سطر، وبعيد عن حافتيه مهما كبر.
@@ -110,6 +114,7 @@ class AppTheme {
       ),
       dialogTheme: const DialogThemeData(
         backgroundColor: AppColors.cream,
+        barrierColor: _veil,
         titleTextStyle: TextStyle(
           fontFamily: 'Baloo',
           fontSize: 22,
@@ -118,8 +123,8 @@ class AppTheme {
           color: AppColors.ink,
         ),
       ),
-      bottomSheetTheme:
-          const BottomSheetThemeData(backgroundColor: AppColors.cream),
+      bottomSheetTheme: const BottomSheetThemeData(
+          backgroundColor: AppColors.cream, modalBarrierColor: _veil),
       filledButtonTheme: const FilledButtonThemeData(style: _button),
       outlinedButtonTheme: const OutlinedButtonThemeData(style: _button),
       textButtonTheme: const TextButtonThemeData(style: _button),
