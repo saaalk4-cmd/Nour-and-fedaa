@@ -19,11 +19,6 @@ nothing is guessed:
     /held           now the child has the phone: neither Home, nor Back, nor the list
                     of apps, nor another app may take the app's place
     /allow          Android asks whether the app may use the microphone: say yes
-    /pin            keep the app alone on the screen without asking anybody
-    /rings          somebody calls, and the phone rings on
-    /answered       what is in front once the parent has the phone back; the call ends
-    /lock           from now on the phone has a lock of its own, 1111
-    /unlock         what the phone does with its lock once the app lets it go; open it
     /notifications  allow notifications, as a parent would
     /tours          answers "only" if the walk is to end once every screen was open
     /offline        turn Wi-Fi and mobile data off
@@ -66,7 +61,7 @@ from datetime import datetime, timedelta
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
-from screen import Icon, Screen, bars, contrast
+from screen import Icon, bars, contrast
 
 APP = 'com.buraq.buraq'
 API = int(os.environ.get('API') or 99)
@@ -307,80 +302,6 @@ def allow() -> str:
     return button[1]
 
 
-def pin() -> str:
-    task = re.search(r'#(\d+)[^\n]*' + re.escape(APP),
-                     phone('dumpsys activity activities'))
-    said = phone(f'am task lock {task[1]} 2>&1')
-    until('the app is alone', 20, alone)
-    return said
-
-
-def state() -> str:
-    """Everything about calls, locks and windows that may matter."""
-    asked = (
-        "dumpsys telephony.registry | grep -m2 mCallState",
-        "dumpsys telecom | grep -iE 'state|ring' | head -8",
-        "dumpsys statusbar | grep -iE 'disable' | head -8",
-        "dumpsys window | grep -iE 'lockscreen|keyguard' | head -8",
-        "dumpsys activity activities | grep -iE 'keyguard|mLockTask|ResumedActivity' | head -8",
-    )
-    said = [' '.join(phone(f'{a} || true').split()) for a in asked]
-    return '\n  '.join([f'keys go to {keys_go_to()}', f'windows {windows()[:14]}', *said])
-
-
-def changed(one: Screen, other: Screen) -> str:
-    """How much of each strip of 40 dp, from the top, is another picture."""
-    strip = int(40 * density() / 160)
-    said = []
-    for top in range(0, strip * 8, strip):
-        a, b = (s.dots(0, top, s.wide, top + strip, (4, 4)) for s in (one, other))
-        said.append(sum(max(abs(p - q) for p, q in zip(x, y)) > 40
-                        for x, y in zip(a, b)) * 100 // len(a))
-    return f'changed from the top, in hundredths: {said}'
-
-
-def rings() -> str:
-    before = Screen()
-    said = adb('emu', 'gsm', 'call', '5551234').decode(errors='replace').strip()
-    time.sleep(10)
-    now = Screen()
-    shot('rings')
-    return f'{said}; {changed(before, now)}\n  {state()}'
-
-
-def loose() -> str:
-    said = phone('am task lock stop 2>&1 || true')
-    open_app()
-    until('the app is in front again', 20, lambda: APP in keys_go_to())
-    return said
-
-
-def answered() -> str:
-    time.sleep(6)
-    said = state()
-    shot('answered')
-    adb('emu', 'gsm', 'cancel', '5551234')
-    time.sleep(3)
-    open_app()
-    until('the app is in front again', 20, lambda: APP in keys_go_to())
-    return said
-
-
-def unlock() -> str:
-    time.sleep(6)
-    said = [state()]
-    shot('locked')
-    wake()
-    time.sleep(3)
-    said.append(state())
-    phone('input text 1111', twice=False)
-    phone('input keyevent KEYCODE_ENTER', twice=False)
-    time.sleep(5)
-    said.append(state())
-    said.append(phone('locksettings clear --old 1111 2>&1 || true'))
-    return '\n  then '.join(said)
-
-
 def awake() -> bool:
     return 'mWakefulness=Awake' in phone('dumpsys power')
 
@@ -615,12 +536,6 @@ DEEDS = {
     'agree': agree,
     'held': held,
     'allow': allow,
-    'pin': pin,
-    'loose': loose,
-    'rings': rings,
-    'answered': answered,
-    'lock': lambda: phone('locksettings set-pin 1111 2>&1 || true'),
-    'unlock': unlock,
     'notifications': lambda: phone(
         f'pm grant {APP} android.permission.POST_NOTIFICATIONS')
     if API >= 33 else 'no need before Android 13',

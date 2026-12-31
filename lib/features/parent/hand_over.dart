@@ -60,8 +60,8 @@ class _HandOverState extends ConsumerState<HandOver> {
                 leading: const Icon(Icons.screen_lock_portrait_outlined),
                 title: const Text('سلّم الهاتف لطفلك'),
                 subtitle: const Text(
-                    'يبقى «براق» وحده على الشاشة حتى تستعيده من هنا برمزك. '
-                    'يسألك الهاتف أولًا، فوافق'),
+                    'يبقى «براق» وحده على الشاشة حتى تستعيده من هنا برمزك، '
+                    'ولو لترد على مكالمة. يسألك الهاتف أولًا، فوافق'),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () {
                   _asked = true;

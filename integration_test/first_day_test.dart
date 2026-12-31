@@ -456,29 +456,6 @@ void main() {
     await seen(t, find.byKey(const Key('reminder_hour_17')));
     await outside('reminder/17', seconds: 200);
     note('reminder');
-
-    // تجربة: مكالمة ترن والهاتف مع الطفل، ثم هاتف له رمز قفل.
-    Future<void> learn(String what, String ring, String then) async {
-      try {
-        await handOver();
-        if (ring.isNotEmpty) await outside(ring, seconds: 120);
-        router.go('/parent/dashboard');
-        await seen(t, find.byKey(const Key('take_back')));
-        await wait(t, 800);
-        await t.tap(find.byKey(const Key('take_back')));
-        await outside(then, seconds: 150);
-        await wait(t, 2000);
-        debugPrint('BURAQ after $what: ${onScreen()}');
-      } catch (e) {
-        debugPrint('BURAQ $what fell: $e');
-      }
-      await outside('loose');
-    }
-
-    await learn('a call', 'rings', 'answered');
-    await outside('lock');
-    await learn('a lock', '', 'unlock');
-    note('own_lock');
     expect(problems, isEmpty);
   }, timeout: const Timeout(Duration(minutes: 22)));
 }
